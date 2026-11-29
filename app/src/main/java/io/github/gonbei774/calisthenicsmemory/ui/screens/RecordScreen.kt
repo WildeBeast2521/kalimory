@@ -1925,14 +1925,15 @@ private fun InlineStepperRow(
             contentDescription = stringResource(R.string.nav_step_increment),
             onStep = onIncrement
         )
-        // 「前回」値（読み取り専用の参考表示）。null のときは表示しない。
+        // The previous value, read-only. Not shown when there is none. At large text it wraps to
+        // "Last / 15" rather than being clipped to "Last 1".
         if (previousText != null) {
             Text(
                 text = previousText,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.End,
-                maxLines = 1,
+                maxLines = if (isLargeFontScale()) Int.MAX_VALUE else 1,
                 modifier = Modifier.widthIn(min = 44.dp)
             )
         }
