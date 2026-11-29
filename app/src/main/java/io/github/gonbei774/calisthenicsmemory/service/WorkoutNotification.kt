@@ -3,6 +3,7 @@ package io.github.gonbei774.calisthenicsmemory.service
 import android.app.Notification
 import android.app.PendingIntent
 import android.content.Context
+import android.content.Intent
 import android.text.format.DateUtils
 import androidx.core.app.NotificationCompat
 import io.github.gonbei774.calisthenicsmemory.R
@@ -74,5 +75,17 @@ fun buildWorkoutNotification(
     if (content.progressTotal > 0) {
         builder.setProgress(content.progressTotal, content.progressDone, false)
     }
+    // During a rest the lock screen can end it, so the phone can stay in the pocket.
+    if (progress.phase == WorkoutPhase.REST && progress.canSkipRest && !progress.paused) {
+        val skip = PendingIntent.getService(
+            context,
+            SKIP_REST_REQUEST_CODE,
+            Intent(context, WorkoutTimerService::class.java).setAction(WorkoutTimerService.ACTION_SKIP_REST),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+        builder.addAction(0, context.getString(R.string.notification_skip_rest), skip)
+    }
     return builder.build()
 }
+
+private const val SKIP_REST_REQUEST_CODE = 1

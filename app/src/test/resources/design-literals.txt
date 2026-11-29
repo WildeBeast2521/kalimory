@@ -36,7 +36,7 @@ fixedHeight	ui/screens/ProgramEditScreen.kt	1
 fixedHeight	ui/screens/ProgramExecutionScreen.kt	1
 fixedHeight	ui/screens/RecordScreen.kt	1
 fixedHeight	ui/screens/ToDoScreen.kt	1
-fixedHeight	ui/screens/WorkoutScreen.kt	13
+fixedHeight	ui/screens/WorkoutScreen.kt	10
 fixedHeight	ui/screens/onboarding/WelcomeGuide.kt	1
 fixedHeight	ui/screens/review/TrendView.kt	1
 fixedHeight	ui/screens/today/TodayParts.kt	1

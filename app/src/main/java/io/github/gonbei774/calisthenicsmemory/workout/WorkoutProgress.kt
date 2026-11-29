@@ -27,6 +27,8 @@ data class WorkoutProgress(
     val paused: Boolean = false,
     val stepsDone: Int = 0,
     val stepsTotal: Int = 0,
+    /** Whether the screen can end this rest when the notification asks (WorkoutCommands.skipRest). */
+    val canSkipRest: Boolean = false,
 )
 
 /** The words the notification uses, from the app's strings; a plain interface keeps the text testable. */
