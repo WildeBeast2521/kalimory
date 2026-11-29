@@ -720,6 +720,7 @@
     <string name="workout_set_done" tools:ignore="PluralsCandidate">Set %1$d complete</string>
     <string name="backup_last">Last backup: %1$s</string>
     <string name="backup_never">No backup yet</string>
+    <string name="backup_reminder">Your training lives only on this phone, and there is no recent backup.</string>
     <string name="record_mixed_title">Record which sets?</string>
     <string name="record_mixed_message">Ticked as done: %1$d/%2$d. Record every set that has a value, or only the ticked ones?</string>
     <string name="record_all_sets">Record all (%1$d)</string>
