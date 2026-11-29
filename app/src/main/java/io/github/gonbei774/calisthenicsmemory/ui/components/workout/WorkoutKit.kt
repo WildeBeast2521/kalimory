@@ -2,6 +2,8 @@
 
 package io.github.gonbei774.calisthenicsmemory.ui.components.workout
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.rungStates
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.Rungs
 import io.github.gonbei774.calisthenicsmemory.ui.theme.TrainingColors
 import android.os.VibrationAttributes
 import android.os.Build
@@ -161,32 +163,13 @@ private const val MAX_SEGMENTS = 20
 
 @Composable
 private fun SetSegments(setNumber: Int, totalSets: Int, accent: Color, modifier: Modifier = Modifier) {
-    val done = WorkoutTone.done
-    val upcoming = MaterialTheme.colorScheme.surfaceContainerHighest
-    Row(
-        // Decorative: the set line above already says which set this is.
+    // Decorative: the set line above already says which set this is. Brass while working, slate in rest.
+    Rungs(
+        rungStates(total = totalSets, done = setNumber - 1, now = true),
+        description = null,
         modifier = modifier.widthIn(max = 280.dp),
-        horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
-    ) {
-        for (number in 1..totalSets) {
-            // A segment eases into its new state as a set finishes.
-            val color by animateColorAsState(
-                when {
-                    number < setNumber -> done
-                    number == setNumber -> accent
-                    else -> upcoming
-                },
-                label = "set segment",
-            )
-            Box(
-                Modifier
-                    .weight(1f)
-                    .height(6.dp)
-                    .clip(MaterialTheme.shapes.extraSmall)
-                    .background(color)
-            )
-        }
-    }
+        nowColor = accent,
+    )
 }
 
 /**

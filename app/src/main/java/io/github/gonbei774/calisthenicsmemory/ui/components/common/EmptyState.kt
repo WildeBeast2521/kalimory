@@ -68,7 +68,7 @@ private fun Ghost(kind: EmptyGhost) {
             EmptyGhost.Rows -> repeat(3) {
                 Box(Modifier.fillMaxWidth().height(Sizes.row).border(Sizes.hairline, line, MaterialTheme.shapes.large))
             }
-            EmptyGhost.Rungs -> Rungs(rungStates(total = 7, done = 0), description = "")
+            EmptyGhost.Rungs -> Rungs(rungStates(total = 7, done = 0), description = null)
             EmptyGhost.Chart -> Canvas(Modifier.fillMaxWidth().height(Sizes.row * 2)) {
                 val stroke = Stroke(Sizes.hairline.toPx(), cap = StrokeCap.Round)
                 drawLine(line, Offset(0f, 0f), Offset(0f, size.height), stroke.width)

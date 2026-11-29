@@ -28,7 +28,6 @@ fixedHeight	ui/components/program/ProgramConfirmComponents.kt	1
 fixedHeight	ui/components/program/ProgramEditDialogs.kt	1
 fixedHeight	ui/components/program/ProgramNavigationSheet.kt	4
 fixedHeight	ui/components/program/ProgramResultComponents.kt	8
-fixedHeight	ui/components/workout/WorkoutKit.kt	1
 fixedHeight	ui/screens/CommunityShareExportScreen.kt	2
 fixedHeight	ui/screens/CreateScreen.kt	4
 fixedHeight	ui/screens/IntervalEditScreen.kt	1

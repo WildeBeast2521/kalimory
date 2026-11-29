@@ -12,6 +12,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -28,23 +29,25 @@ enum class RungState { Done, Now, Ahead }
  * set, a day, a step, an exercise. Spruce is done, brass is happening now, and the track is what is
  * still ahead ([TrainingColors]). A rung fills over [Motion.RUNG_MS], and at once when the system's
  * animations are off. The bar is one item for TalkBack: [description] says where it stands in words,
- * such as "2 of 3 sets done", and the segments themselves are silent.
+ * such as "2 of 3 sets done", and the segments themselves are silent. A [nowColor] other than brass
+ * shows the same bar during rest.
  */
 @Composable
-fun Rungs(states: List<RungState>, description: String, modifier: Modifier = Modifier) {
+fun Rungs(states: List<RungState>, description: String?, modifier: Modifier = Modifier, nowColor: Color? = null) {
     Row(
-        modifier.fillMaxWidth().semantics { contentDescription = description },
+        // With no description the bar is decoration: a line beside it already says where the work stands.
+        modifier.fillMaxWidth().then(if (description != null) Modifier.semantics { contentDescription = description } else Modifier.clearAndSetSemantics {}),
         horizontalArrangement = Arrangement.spacedBy(Sizes.rungGap),
     ) {
-        states.forEach { state -> Rung(state, Modifier.weight(1f)) }
+        states.forEach { state -> Rung(state, Modifier.weight(1f), nowColor) }
     }
 }
 
 @Composable
-private fun Rung(state: RungState, modifier: Modifier) {
+private fun Rung(state: RungState, modifier: Modifier, nowColor: Color?) {
     val target = when (state) {
         RungState.Done -> TrainingColors.done
-        RungState.Now -> TrainingColors.now
+        RungState.Now -> nowColor ?: TrainingColors.now
         RungState.Ahead -> TrainingColors.ahead
     }
     val color = if (motionEnabled()) animateColorAsState(target, tween(Motion.RUNG_MS), label = "rung").value else target
