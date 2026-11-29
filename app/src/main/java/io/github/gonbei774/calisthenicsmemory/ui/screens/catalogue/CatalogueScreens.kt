@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.catalogue
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.AppSheet
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.RowGroup
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingSwitchRow
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingsCard
@@ -43,7 +44,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
@@ -258,7 +258,7 @@ fun CatalogueChainScreen(viewModel: TrainingViewModel, chainId: String, onNaviga
 private fun StepSheet(viewModel: TrainingViewModel, step: CatalogueStep, number: Int, chainName: String, inLibrary: Boolean, onDismiss: () -> Unit) {
     val name = stringResource(step.name)
     val description = stringResource(step.description)
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+    AppSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         StepDetails(step, number = number, inLibrary = inLibrary) {
             viewModel.addFromCatalogue(step, name, description, chainName)
             onDismiss()

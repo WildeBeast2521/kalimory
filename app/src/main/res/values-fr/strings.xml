@@ -343,13 +343,12 @@
     <string name="todo_title">À faire</string>
     <string name="body_weight_title">Poids de corps</string>
     <string name="body_weight_add">Ajouter le poids de corps</string>
+    <string name="body_weight_deleted">Poids supprimé</string>
     <string name="body_weight_edit">Modifier le poids de corps</string>
     <string name="body_weight_empty">Ajoutez votre poids de corps pour le compter dans le volume des exercices qui ont une part du poids de corps</string>
     <string name="body_weight_kg_label">Poids (kg)</string>
     <string name="body_weight_date_label">Date</string>
     <string name="body_weight_date_exists">Cette date a déjà un poids ; l\'enregistrement le modifie</string>
-    <string name="body_weight_delete_title">Supprimer le poids de corps</string>
-    <string name="body_weight_delete_message">Supprimer le poids du %1$s ?</string>
     <string name="body_weight_share">Part du poids de corps</string>
     <string name="body_weight_share_description">Chaque répétition compte cette part de votre poids de corps du jour, plus la charge ajoutée, dans le volume. Laissez vide pour ne compter que la charge ajoutée.</string>
     <string name="body_weight_not_counted">Les jours avant votre premier poids de corps ne sont pas comptés : %1$d</string>
@@ -418,6 +417,8 @@
     <string name="discard_changes_title">Abandonner les modifications ?</string>
     <string name="discard_changes_message">Vos modifications seront perdues.</string>
     <string name="discard">Abandonner</string>
+    <string name="undo">Annuler</string>
+    <string name="keep_editing">Continuer la modification</string>
     <string name="program_exercises_required">Ajoutez au moins un exercice</string>
     <string name="target_value_label">Objectif</string>
     <string name="interval_seconds_label">Durée du repos (sec.)</string>
