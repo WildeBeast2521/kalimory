@@ -371,7 +371,7 @@
     <string name="body_weight_import_kg_note">体重按千克读取。如果 openScale 使用磅或英石，请在导出前切换为 kg。</string>
     <string name="body_weight_import_undo">撤销上次导入（%1$d）</string>
     <string name="csv_not_recognised">此文件不是分组、动作、记录或体重的 CSV 文件</string>
-    <string name="todo_empty">点击 + 添加动作</string>
+    <string name="todo_empty">待办清单是空的</string>
     <string name="todo_all_added">所有动作已添加到列表中</string>
     <string name="todo_drag_to_reorder">拖动以重新排序</string>
     <string name="todo_choose_mode">选择模式</string>
@@ -401,7 +401,7 @@
     </plurals>
     <!-- Program Feature -->
     <string name="program_list_title">训练计划</string>
-    <string name="program_empty">暂无训练计划\n点击 + 创建</string>
+    <string name="program_empty">暂无训练计划</string>
     <string name="edit_program">编辑计划</string>
     <string name="program_name">计划名称</string>
     <string name="program_name_hint">例如：晨间训练</string>
@@ -483,7 +483,7 @@
     <string name="loop_rest_between_rounds">回合间休息（秒）</string>
     <string name="loop_rest_format">休息：%d秒</string>
     <string name="loop_current_round">回合 %1$d/%2$d</string>
-    <string name="loop_empty">点击+添加动作</string>
+    <string name="loop_empty">还没有动作</string>
     <string name="add_exercise_to_loop">添加动作</string>
     <string name="move_to_loop">移动到循环</string>
     <string name="loop_number_format">循环 %d</string>

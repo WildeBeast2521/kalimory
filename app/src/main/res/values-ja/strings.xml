@@ -417,7 +417,7 @@
     <string name="body_weight_import_kg_note">体重はキログラムとして読み取ります。openScale がlbやstの場合は、書き出す前にkgに切り替えてください。</string>
     <string name="body_weight_import_undo">直前のインポートを取り消す（%1$d）</string>
     <string name="csv_not_recognised">このファイルはグループ、種目、記録、体重のCSVではありません</string>
-    <string name="todo_empty">右下の + で種目を追加</string>
+    <string name="todo_empty">To Do はまだありません</string>
     <string name="todo_all_added">すべての種目が追加済みです</string>
     <string name="todo_drag_to_reorder">ドラッグで並び替え</string>
     <string name="todo_choose_mode">モード選択</string>
@@ -449,7 +449,7 @@
     <string name="single_mode_description">種目を選んで開始</string>
     <string name="start_one_exercise">1種目</string>
     <string name="program_list_title">プログラム</string>
-    <string name="program_empty">プログラムがありません\n+ をタップして作成</string>
+    <string name="program_empty">プログラムがありません</string>
     <string name="new_program">新規プログラム</string>
     <string name="edit_program">プログラムを編集</string>
     <string name="program_name">プログラム名</string>
@@ -542,7 +542,7 @@
     <string name="loop_rest_between_rounds">ラウンド間の休憩 (秒)</string>
     <string name="loop_rest_format">休憩: %d秒</string>
     <string name="loop_current_round">ラウンド %1$d/%2$d</string>
-    <string name="loop_empty">+をタップして種目を追加</string>
+    <string name="loop_empty">種目がまだありません</string>
     <string name="add_exercise_to_loop">種目を追加</string>
     <string name="move_to_loop">ループに移動</string>
     <string name="loop_number_format">ループ %d</string>

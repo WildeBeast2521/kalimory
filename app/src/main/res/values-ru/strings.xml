@@ -619,7 +619,7 @@
     <string name="body_weight_import_kg_note">Вес читается в килограммах. Если в openScale используются фунты или стоуны, переключите на кг перед экспортом.</string>
     <string name="body_weight_import_undo">Отменить последний импорт (%1$d)</string>
     <string name="csv_not_recognised">Этот файл не является CSV групп, упражнений, записей или веса тела</string>
-    <string name="todo_empty">Нажмите +, чтобы добавить</string>
+    <string name="todo_empty">Список дел пока пуст</string>
     <string name="todo_all_added">Все упражнения уже в списке</string>
     <string name="todo_drag_to_reorder">Перетащите, чтобы изменить порядок</string>
     <string name="todo_choose_mode">Выберите режим</string>
@@ -652,7 +652,7 @@
     <string name="single_mode_description">Выберите упражнение и начните</string>
     <string name="start_one_exercise">Одно упражнение</string>
     <string name="program_list_title">Программы</string>
-    <string name="program_empty">Программ пока нет\nНажмите +, чтобы создать</string>
+    <string name="program_empty">Программ пока нет</string>
     <string name="new_program">Новая программа</string>
     <string name="edit_program">Изменить программу</string>
     <string name="program_name">Название программы</string>
@@ -728,7 +728,7 @@
     <string name="loop_rest_between_rounds">Отдых между кругами (с)</string>
     <string name="loop_rest_format">Отдых: %d с</string>
     <string name="loop_current_round">Круг %1$d/%2$d</string>
-    <string name="loop_empty">Нажмите +, чтобы добавить</string>
+    <string name="loop_empty">Упражнений пока нет</string>
     <string name="add_exercise_to_loop">Добавить упражнение</string>
     <string name="move_to_loop">Перенести в круг</string>
     <string name="loop_number_format">Круг %d</string>
