@@ -601,13 +601,12 @@
     <string name="todo_title">المهام</string>
     <string name="body_weight_title">وزن الجسم</string>
     <string name="body_weight_add">إضافة وزن الجسم</string>
+    <string name="body_weight_deleted">تم حذف الوزن</string>
     <string name="body_weight_edit">تعديل وزن الجسم</string>
     <string name="body_weight_empty">أضف وزن جسمك ليُحتسب في حجم التمارين التي لها نسبة من وزن الجسم</string>
     <string name="body_weight_kg_label">الوزن (كغ)</string>
     <string name="body_weight_date_label">التاريخ</string>
     <string name="body_weight_date_exists">لهذا التاريخ وزن مسجّل؛ الحفظ يغيّره</string>
-    <string name="body_weight_delete_title">حذف وزن الجسم</string>
-    <string name="body_weight_delete_message">حذف الوزن المسجّل في %1$s؟</string>
     <string name="body_weight_share">نسبة من وزن الجسم</string>
     <string name="body_weight_share_description">تُحتسب كل عدّة بهذه النسبة من وزن جسمك في ذلك اليوم، إضافةً إلى أي وزن مضاف، في الحجم. اتركها فارغة لاحتساب الوزن المضاف فقط.</string>
     <string name="body_weight_not_counted">الأيام التي تسبق أول وزن جسم مسجّل لا تُحتسب: %1$d</string>

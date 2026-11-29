@@ -591,13 +591,12 @@
     <string name="todo_title">Список дел</string>
     <string name="body_weight_title">Вес тела</string>
     <string name="body_weight_add">Добавить вес тела</string>
+    <string name="body_weight_deleted">Вес удалён</string>
     <string name="body_weight_edit">Изменить вес тела</string>
     <string name="body_weight_empty">Добавьте вес тела, чтобы он учитывался в объёме упражнений с долей веса тела</string>
     <string name="body_weight_kg_label">Вес (кг)</string>
     <string name="body_weight_date_label">Дата</string>
     <string name="body_weight_date_exists">На эту дату уже есть вес; сохранение изменит его</string>
-    <string name="body_weight_delete_title">Удалить вес тела</string>
-    <string name="body_weight_delete_message">Удалить вес за %1$s?</string>
     <string name="body_weight_share">Доля веса тела</string>
     <string name="body_weight_share_description">Каждое повторение учитывает эту долю веса тела в тот день плюс добавленный вес в объёме. Оставьте пустым, чтобы учитывался только добавленный вес.</string>
     <string name="body_weight_not_counted">Дни до первой записи веса тела не учитываются: %1$d</string>

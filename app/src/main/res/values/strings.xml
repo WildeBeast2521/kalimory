@@ -405,13 +405,12 @@
     <string name="todo_title">To Do</string>
     <string name="body_weight_title">Body weight</string>
     <string name="body_weight_add">Add body weight</string>
+    <string name="body_weight_deleted">Weight deleted</string>
     <string name="body_weight_edit">Edit body weight</string>
     <string name="body_weight_empty">Add your body weight to count it in the volume of exercises that have a share of body weight</string>
     <string name="body_weight_kg_label">Weight (kg)</string>
     <string name="body_weight_date_label">Date</string>
     <string name="body_weight_date_exists">This date already has a weight; saving changes it</string>
-    <string name="body_weight_delete_title">Delete body weight</string>
-    <string name="body_weight_delete_message">Delete the weight from %1$s?</string>
     <string name="body_weight_share">Share of body weight</string>
     <string name="body_weight_share_description">Each rep counts this share of your body weight on the day, plus any added weight, in the volume. Leave it empty to count only added weight.</string>
     <string name="body_weight_not_counted">Days before your first body weight are not counted: %1$d</string>
