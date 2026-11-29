@@ -687,6 +687,7 @@
     <string name="workout_set_done">Satz %1$d abgeschlossen</string>
     <string name="backup_last">Letzte Sicherung: %1$s</string>
     <string name="backup_never">Noch keine Sicherung</string>
+    <string name="backup_reminder">Dein Training liegt nur auf diesem Telefon, und es gibt keine aktuelle Sicherung.</string>
     <string name="record_mixed_title">Welche Sätze speichern?</string>
     <string name="record_mixed_message">Einige Sätze sind als erledigt markiert (%1$d von %2$d mit Werten). Alle Sätze mit Wert speichern oder nur die markierten?</string>
     <string name="record_all_sets">Alle speichern (%1$d)</string>
