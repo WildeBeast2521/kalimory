@@ -71,7 +71,12 @@ fun IntervalListScreen(
         }
     ) { paddingValues ->
         if (programs.isEmpty()) {
-            EmptyState(text = stringResource(R.string.interval_empty), modifier = Modifier.padding(paddingValues))
+            EmptyState(
+                text = stringResource(R.string.interval_empty),
+                actionLabel = stringResource(R.string.new_interval_program),
+                onAction = { onNavigateToEdit(null) },
+                modifier = Modifier.padding(paddingValues),
+            )
         } else {
             val copySuffix = stringResource(R.string.program_copy_suffix)
             var searchQuery by remember { mutableStateOf("") }
