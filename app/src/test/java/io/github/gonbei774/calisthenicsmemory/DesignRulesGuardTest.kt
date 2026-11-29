@@ -66,15 +66,10 @@ class DesignRulesGuardTest {
         ),
     )
 
-    @Test fun `the wave means a clock is running`() = ratchet(
-        "LinearWavyProgressIndicator",
-        offenders({ "LinearWavyProgressIndicator" in it }),
-        mapOf(
-            "ui/screens/view/ProgressionsView.kt" to "Wave on a progress value, not a clock; replaced by Rungs (Phase 3)",
-            "ui/screens/view/ViewScreen.kt" to "Wave on a progress value, not a clock; replaced by Rungs (Phase 3)",
-            "ui/components/program/ProgramNavigationSheet.kt" to "Wave on a progress value, not a clock; replaced by Rungs (Phase 3)",
-        ),
-    )
+    @Test fun `the wave means a clock is running`() {
+        val found = offenders({ "LinearWavyProgressIndicator" in it })
+        assertEquals("A progress value is shown with Rungs, not a wave", emptySet<String>(), found)
+    }
 
     @Test fun `bottom sheets share one wrapper`() {
         val found = offenders({ Regex("""\bModalBottomSheet\(""").containsMatchIn(it) })
