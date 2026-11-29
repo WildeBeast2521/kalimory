@@ -35,4 +35,13 @@ class RungsTest {
         }
         compose.onNodeWithContentDescription("1 of 3 sets done").assertIsDisplayed()
     }
+
+    @Test fun `a fraction fills in proportion and is full only at 1`() {
+        assertEquals(0, fractionRungs(0f).count { it == RungState.Done })
+        assertEquals(3, fractionRungs(0.37f).count { it == RungState.Done })
+        assertEquals(9, fractionRungs(0.99f).count { it == RungState.Done })
+        assertEquals(10, fractionRungs(1f).count { it == RungState.Done })
+        assertEquals(RungState.Now, fractionRungs(0.5f, now = true)[5])
+        assertEquals(0, fractionRungs(1f, now = true).count { it == RungState.Now })
+    }
 }

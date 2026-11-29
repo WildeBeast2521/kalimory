@@ -66,3 +66,13 @@ fun rungStates(total: Int, done: Int, now: Boolean = false): List<RungState> =
             else -> RungState.Ahead
         }
     }
+
+/**
+ * Rungs for a share of something that has no natural units, such as how much of a standard has been
+ * reached: [total] marks, filled in proportion to [fraction] (a full bar only at 1), and the next one
+ * in brass while the work is not finished and [now] is true.
+ */
+fun fractionRungs(fraction: Float, total: Int = 10, now: Boolean = false): List<RungState> {
+    val done = if (fraction >= 1f) total else (fraction.coerceIn(0f, 1f) * total).toInt()
+    return rungStates(total, done, now = now && done < total)
+}
