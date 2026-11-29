@@ -63,6 +63,12 @@ application ID changed.
   committed files differ from what the spec generates.
 - **Room schemas.** Bump the database version, add a migration and let the build export the new
   schema. Committed schema files are immutable; `scripts/check-room-schemas.sh` enforces it.
+- **Design literals.** `DesignLiteralsRatchetTest` counts hard-coded font sizes and weights, fixed
+  heights and widths, padding in dp, alpha on colours and screen-local row/card composables per file
+  (`app/src/test/resources/design-literals.txt`). A count may only fall. Style through the theme and the
+  shared components; after removing literals run the test with `KALIMORY_RATCHET_UPDATE=1` and check
+  that every changed number went down. `DesignRulesGuardTest` lists the other rules with a reason for
+  each file still breaking one.
 - **Lint.** There is no baseline: every lint warning is an error and fails the build. Fix the finding,
   or suppress it at the line with a comment saying why the rule does not apply there. Never add a
   baseline or disable a check to get a change through. The only checks turned off are the ones that
