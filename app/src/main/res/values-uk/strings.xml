@@ -225,6 +225,7 @@
     <string name="notification_workout_text">Таймер запущено</string>
     <string name="notification_hold">Утримання</string>
     <string name="notification_paused">Пауза</string>
+    <string name="notification_skip_rest">Пропустити відпочинок</string>
     <string name="notification_paused_time_left">Пауза, залишилося %1$s</string>
     <plurals name="notification_reps_progress">
         <item quantity="one">%1$d / %2$d раз</item>

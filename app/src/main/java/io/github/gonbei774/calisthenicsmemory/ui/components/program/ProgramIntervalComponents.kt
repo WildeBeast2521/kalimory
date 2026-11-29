@@ -1,5 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.program
 
+import androidx.compose.runtime.getValue
+import io.github.gonbei774.calisthenicsmemory.service.WorkoutCommands
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.rememberCountdownHaptics
 import io.github.gonbei774.calisthenicsmemory.workout.restDialProgress
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.RestToolbar
@@ -150,6 +152,9 @@ internal fun ProgramIntervalStep(
     onSkip: () -> Unit,
     showEffort: Boolean = false,
 ) {
+    val currentSkip by androidx.compose.runtime.rememberUpdatedState(onSkip)
+    // The notification's "Skip rest" button ends this rest like the on-screen Skip.
+    androidx.compose.runtime.LaunchedEffect(Unit) { WorkoutCommands.skipRest.collect { currentSkip() } }
     val cues = rememberCountdownHaptics()
     val cs = MaterialTheme.colorScheme
     val currentSet = session.sets[currentSetIndex]
@@ -211,6 +216,7 @@ internal fun ProgramIntervalStep(
             now, restTitle, restDetail, WorkoutPhase.REST,
             totalInterval * 1_000L + extraMillis - stopwatch.elapsedMillis, !effectivelyRunning,
             session.setsDone(), session.sets.size,
+            canSkipRest = true,
         )
     }
 
