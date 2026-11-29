@@ -12,6 +12,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Added
 
+- Deleting a To Do task is immediate and can be undone. ([#326](https://github.com/WildeBeast2521/kalimory/pull/326))
 - Deleting a body weight entry is immediate and can be undone. ([#320](https://github.com/WildeBeast2521/kalimory/pull/320))
 
 ### Changed

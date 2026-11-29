@@ -618,6 +618,7 @@
     <string name="body_weight_import_undo">Отменить последний импорт (%1$d)</string>
     <string name="csv_not_recognised">Этот файл не является CSV групп, упражнений, записей или веса тела</string>
     <string name="todo_empty">Список дел пока пуст</string>
+    <string name="todo_deleted">Задача удалена</string>
     <string name="todo_all_added">Все упражнения уже в списке</string>
     <string name="todo_drag_to_reorder">Перетащите, чтобы изменить порядок</string>
     <string name="todo_choose_mode">Выберите режим</string>
@@ -628,7 +629,6 @@
     <string name="todo_tab_programs">Программы</string>
     <string name="todo_tab_intervals">Интервалы</string>
     <string name="todo_no_groups">Нет групп</string>
-    <string name="todo_delete_confirm_message">Убрать «%s» из списка дел?</string>
     <string name="todo_no_programs">Нет программ</string>
     <string name="todo_no_intervals">Нет интервалов</string>
     <string name="todo_add_items">Добавить</string>
@@ -1121,5 +1121,4 @@
     <string name="delete_group_title">Удалить эту группу?</string>
     <string name="delete_exercise_title">Удалить это упражнение?</string>
     <string name="delete_workout_title">Удалить эту тренировку?</string>
-    <string name="delete_task_title">Удалить эту задачу?</string>
 </resources>
