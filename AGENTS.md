@@ -22,7 +22,7 @@ These hold for every change. A change that breaks one is wrong, however good it 
 - **One behaviour everywhere.** Use the shared components (`AppFab`, `StartButton`,
   `NumberStepButton`/`NumberStepper`, `SwipeToDeleteBackground`, `CalmTopBar`, `TimerDial`,
   `RollingNumber`, `WorkoutPrimaryButton`, `DestructiveButton`, `FitText`, `ExerciseBadges`, `ExercisePickRow`,
-  `ExerciseCheckRow`, `EmptyState`) instead of a local variant. `ConsistencyGuardTest` fails when a
+  `ExerciseCheckRow`, `EmptyState`, `ListRow`, `Rungs`, `StatTile`) instead of a local variant. `ConsistencyGuardTest` fails when a
   screen brings its own. `docs/ux.md` has the rest: text styles, colour roles, spacing and 200 % text.
 - **No private material in git.** Never commit keystores, `keystore.properties`,
   `local.properties`, tokens, databases, real backups or exports. Fixtures use made-up data.
