@@ -419,6 +419,8 @@
     <string name="discard_changes_title">Abandonner les modifications ?</string>
     <string name="discard_changes_message">Vos modifications seront perdues.</string>
     <string name="discard">Abandonner</string>
+    <string name="undo">Annuler</string>
+    <string name="keep_editing">Continuer la modification</string>
     <string name="program_exercises_required">Ajoutez au moins un exercice</string>
     <string name="target_value_label">Objectif</string>
     <string name="interval_seconds_label">Durée du repos (sec.)</string>

@@ -414,6 +414,8 @@
     <string name="discard_changes_title">Änderungen verwerfen?</string>
     <string name="discard_changes_message">Deine Änderungen gehen verloren.</string>
     <string name="discard">Verwerfen</string>
+    <string name="undo">Rückgängig</string>
+    <string name="keep_editing">Weiter bearbeiten</string>
     <string name="program_exercises_required">Mindestens eine Übung hinzufügen</string>
     <string name="target_value_label">Ziel</string>
     <string name="interval_seconds_label">Pausendauer (Sek.)</string>

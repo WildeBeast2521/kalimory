@@ -469,6 +469,8 @@
     <string name="discard_changes_title">変更を破棄しますか？</string>
     <string name="discard_changes_message">変更内容は失われます。</string>
     <string name="discard">破棄</string>
+    <string name="undo">元に戻す</string>
+    <string name="keep_editing">編集を続ける</string>
     <string name="program_exercises_required">種目を1つ以上追加してください</string>
     <string name="program_validation_missing_sets">セットがない種目があります</string>
     <string name="exercise_settings">種目設定</string>

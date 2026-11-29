@@ -209,6 +209,8 @@
     <string name="flash_notification_description">Ліхтарик блимає з кожним звуком тренування</string>
     <string name="flash_notification_setting">Спалах разом зі звуками</string>
     <string name="discard">Відхилити</string>
+    <string name="undo">Скасувати</string>
+    <string name="keep_editing">Продовжити редагування</string>
     <string name="nav_discard">Відхилити</string>
     <string name="discard_changes_title">Відхилити зміни?</string>
     <string name="discard_changes_message">Зміни буде втрачено.</string>
