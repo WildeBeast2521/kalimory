@@ -60,6 +60,10 @@ android {
     }
 
     buildTypes {
+        debug {
+            // en-XA (long accented text) and ar-XB (mirrored) let the screen audits stress every layout.
+            isPseudoLocalesEnabled = true
+        }
         release {
             // R8 shrinks, optimises and obfuscates the release build; unused resources go too.
             // The mapping file (build/outputs/mapping/release/mapping.txt) turns a reported stack
