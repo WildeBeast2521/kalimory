@@ -153,7 +153,7 @@ class UnifiedWorkoutFlowTest {
         // Sets and targets start blank; this fills them from the exercise (2 sets of 3 reps).
         waitForText(text(R.string.apply_exercise_settings))
         rule.onNodeWithText(text(R.string.apply_exercise_settings)).performScrollTo().performClick()
-        rule.onNodeWithText(text(R.string.start_workout)).performScrollTo().performClick()
+        rule.onNodeWithText(text(R.string.start_workout)).performClick()
     }
 
     /** Finishes the set on screen with the Complete button and saves it at its target value. */

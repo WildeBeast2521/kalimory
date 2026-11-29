@@ -393,6 +393,7 @@
     <string name="notification_workout_text">计时器正在运行</string>
     <string name="notification_hold">保持</string>
     <string name="notification_paused">已暂停</string>
+    <string name="notification_skip_rest">跳过休息</string>
     <string name="notification_paused_time_left">已暂停，剩余 %1$s</string>
     <plurals name="notification_reps_progress">
         <item quantity="other">%1$d / %2$d次</item>
