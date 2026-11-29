@@ -98,7 +98,10 @@ Use these instead of a local version.
 | Choose one exercise | `ExercisePickRow` |
 | Tick several exercises | `ExerciseCheckRow` |
 | Nothing here yet | `EmptyState` |
-| Text and the buttons that act on it | `InfoActionRow` |
+| A list row (title, detail, leading and trailing parts) | `ListRow`; `SettingRow` is built on it |
+| Text and the buttons that act on it | `InfoActionRow` (new rows use `ListRow` with `stackTrailing`) |
+| How far work has come (sets, days, steps) | `Rungs` with `rungStates`, never a bar or a percentage |
+| A statistic | `StatTile`, in `StatTiles` so it wraps at large text |
 | Swipe to delete | `SwipeToDeleteBackground` |
 | Delete or discard something | `DestructiveButton` |
 | Group name on a row | `GroupBadge` |

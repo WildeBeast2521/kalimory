@@ -124,6 +124,39 @@ class SharedComponentScreenshotTest(private val theme: ScreenshotTheme) {
         )
     }
 
+    // Rungs: spruce done, brass now, the track ahead.
+    @Test
+    fun rungs() = snap("Rungs") {
+        Column(modifier = Modifier.width(328.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(16.dp)) {
+            io.github.gonbei774.calisthenicsmemory.ui.components.common.Rungs(
+                io.github.gonbei774.calisthenicsmemory.ui.components.common.rungStates(total = 4, done = 2, now = true), "2 of 4 sets done",
+            )
+            io.github.gonbei774.calisthenicsmemory.ui.components.common.Rungs(
+                io.github.gonbei774.calisthenicsmemory.ui.components.common.rungStates(total = 7, done = 3), "3 of 7 days",
+            )
+        }
+    }
+
+    @Test
+    fun statTiles() = snap("StatTiles") {
+        io.github.gonbei774.calisthenicsmemory.ui.components.common.StatTiles(Modifier.width(328.dp)) {
+            io.github.gonbei774.calisthenicsmemory.ui.components.common.StatTile("18", "Total sets")
+            io.github.gonbei774.calisthenicsmemory.ui.components.common.StatTile("124", "Reps")
+            io.github.gonbei774.calisthenicsmemory.ui.components.common.StatTile("2:10", "Hold", unit = "min")
+        }
+    }
+
+    @Test
+    fun listRows() = snap("ListRows") {
+        io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingsCard(Modifier.width(328.dp)) {
+            io.github.gonbei774.calisthenicsmemory.ui.components.common.ListRow(
+                title = "Upper body", supporting = "3 exercises, about 12 min",
+                leading = { androidx.compose.material3.Icon(io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons.Forward, null) }, onClick = {},
+            )
+            io.github.gonbei774.calisthenicsmemory.ui.components.common.ListRow(title = "Legs", supporting = "4 exercises, about 20 min", onClick = {})
+        }
+    }
+
     @Test
     fun rollingNumber() = snap("RollingNumber") {
         RollingNumber(text = "128", style = MaterialTheme.typography.displayLarge, color = MaterialTheme.colorScheme.onSurface)

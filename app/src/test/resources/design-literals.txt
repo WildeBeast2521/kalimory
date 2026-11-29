@@ -2,7 +2,6 @@ alpha	ui/components/common/GroupBadge.kt	1
 alpha	ui/components/common/NumberStepButton.kt	2
 alpha	ui/components/common/RecordAdjustDialog.kt	1
 alpha	ui/components/common/RepPaceIndicator.kt	3
-alpha	ui/components/common/SettingRows.kt	2
 alpha	ui/components/common/SwitchRow.kt	2
 alpha	ui/components/program/ProgramConfirmComponents.kt	2
 alpha	ui/components/program/ProgramEditExerciseItems.kt	1
@@ -52,7 +51,6 @@ fixedWidth	ui/components/common/MetricStepper.kt	2
 fixedWidth	ui/components/common/NumberStepButton.kt	2
 fixedWidth	ui/components/common/PreviousTargetRow.kt	1
 fixedWidth	ui/components/common/RecordAdjustDialog.kt	2
-fixedWidth	ui/components/common/SettingRows.kt	1
 fixedWidth	ui/components/program/ProgramConfirmComponents.kt	3
 fixedWidth	ui/components/program/ProgramEditLoopComponents.kt	1
 fixedWidth	ui/components/program/ProgramNavigationSheet.kt	11
