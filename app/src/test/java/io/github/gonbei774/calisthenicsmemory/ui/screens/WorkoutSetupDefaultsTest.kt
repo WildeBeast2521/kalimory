@@ -40,7 +40,7 @@ class WorkoutSetupDefaultsTest {
                 SettingsStep(exercise = Exercise(id = 99, name = "Hollow hold", type = "Dynamic"), viewModel = vm, onStartWorkout = { started++ })
             }
         }
-        compose.onNodeWithText("Start").performScrollTo().performClick()
+        compose.onNodeWithText("Start").performClick()
         compose.onNodeWithText("Enter a number").assertExists()
         assertEquals(0, started)
     }

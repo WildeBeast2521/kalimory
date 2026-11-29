@@ -29,6 +29,7 @@ fun countdownProgress(
     paused: Boolean,
     stepsDone: Int,
     stepsTotal: Int,
+    canSkipRest: Boolean = false,
 ) = WorkoutProgress(
     title = title,
     detail = detail,
@@ -38,6 +39,7 @@ fun countdownProgress(
     paused = paused,
     stepsDone = stepsDone,
     stepsTotal = stepsTotal,
+    canSkipRest = canSkipRest,
 )
 
 /** Reps counted so far against the set's goal. */

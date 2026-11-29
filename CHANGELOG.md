@@ -12,12 +12,14 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Added
 
+- The workout notification has a Skip rest button during rests. ([#327](https://github.com/WildeBeast2521/kalimory/pull/327))
 - Deleting a To Do task is immediate and can be undone. ([#326](https://github.com/WildeBeast2521/kalimory/pull/326))
 - Settings reminds you to back up when you have training history and no backup in 30 days. ([#325](https://github.com/WildeBeast2521/kalimory/pull/325))
 - Deleting a body weight entry is immediate and can be undone. ([#320](https://github.com/WildeBeast2521/kalimory/pull/320))
 
 ### Changed
 
+- Setting up a workout shows the plan first, with Start always in view at the bottom. ([#327](https://github.com/WildeBeast2521/kalimory/pull/327))
 - Progress shows its three shortcuts as labelled chips instead of unlabelled icons. ([#323](https://github.com/WildeBeast2521/kalimory/pull/323))
 - The workout menu is a Workout paused sheet with Keep training first, and the exit message no longer names a button it does not have. ([#322](https://github.com/WildeBeast2521/kalimory/pull/322))
 - Today has no floating button: the next-up card shows a rung per exercise and a Start a workout button that opens the four ways to train. The week reads "2 of 7 days". ([#321](https://github.com/WildeBeast2521/kalimory/pull/321))
