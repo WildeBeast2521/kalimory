@@ -433,7 +433,7 @@
     <string name="body_weight_import_kg_note">Weights are read as kilograms. If openScale uses lb or st, switch it to kg before exporting.</string>
     <string name="body_weight_import_undo">Undo the last import (%1$d)</string>
     <string name="csv_not_recognised">This file is not a groups, exercises, records or body weight CSV file</string>
-    <string name="todo_empty">Tap + to add exercises</string>
+    <string name="todo_empty">Your to do list is empty</string>
     <string name="todo_all_added">All exercises are already in the list</string>
     <string name="todo_drag_to_reorder">Drag to reorder</string>
     <string name="todo_choose_mode">Choose mode</string>
@@ -466,7 +466,7 @@
     <string name="single_mode_description">Pick an exercise and start</string>
     <string name="start_one_exercise">One exercise</string>
     <string name="program_list_title">Programs</string>
-    <string name="program_empty">No programs yet\nTap + to create one</string>
+    <string name="program_empty">No programs yet</string>
     <string name="new_program">New program</string>
     <string name="edit_program">Edit program</string>
     <string name="program_name">Program name</string>
@@ -551,7 +551,7 @@
     <string name="loop_rest_between_rounds">Rest between rounds (sec)</string>
     <string name="loop_rest_format">Rest: %ds</string>
     <string name="loop_current_round">Round %1$d/%2$d</string>
-    <string name="loop_empty">Tap + to add exercises</string>
+    <string name="loop_empty">No exercises yet</string>
     <string name="add_exercise_to_loop">Add exercise</string>
     <string name="move_to_loop">Move to loop</string>
     <string name="loop_number_format">Loop %d</string>

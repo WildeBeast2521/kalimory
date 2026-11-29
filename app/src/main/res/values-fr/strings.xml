@@ -371,7 +371,7 @@
     <string name="body_weight_import_kg_note">Les poids sont lus en kilogrammes. Si openScale utilise les lb ou les st, passez-le en kg avant d\'exporter.</string>
     <string name="body_weight_import_undo">Annuler le dernier import (%1$d)</string>
     <string name="csv_not_recognised">Ce fichier n\'est pas un CSV de groupes, d\'exercices, d\'enregistrements ou de poids de corps</string>
-    <string name="todo_empty">Appuyez sur + pour ajouter des exercices</string>
+    <string name="todo_empty">Votre liste à faire est vide</string>
     <string name="todo_all_added">Tous les exercices sont déjà dans la liste</string>
     <string name="todo_drag_to_reorder">Glisser pour réorganiser</string>
     <string name="todo_choose_mode">Choisir le mode</string>
@@ -403,7 +403,7 @@
     </plurals>
     <!-- Program Feature -->
     <string name="program_list_title">Programmes</string>
-    <string name="program_empty">Aucun programme\nAppuyez sur + pour en créer un</string>
+    <string name="program_empty">Aucun programme</string>
     <string name="edit_program">Modifier le programme</string>
     <string name="program_name">Nom du programme</string>
     <string name="program_name_hint">ex. Routine matinale</string>
@@ -485,7 +485,7 @@
     <string name="loop_rest_between_rounds">Repos entre les tours (sec)</string>
     <string name="loop_rest_format">Repos : %ds</string>
     <string name="loop_current_round">Tour %1$d/%2$d</string>
-    <string name="loop_empty">Appuyez sur + pour ajouter des exercices</string>
+    <string name="loop_empty">Aucun exercice pour le moment</string>
     <string name="add_exercise_to_loop">Ajouter un exercice</string>
     <string name="move_to_loop">Déplacer vers la boucle</string>
     <string name="loop_number_format">Boucle %d</string>
