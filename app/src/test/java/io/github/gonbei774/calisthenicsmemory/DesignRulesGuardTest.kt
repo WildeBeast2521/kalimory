@@ -47,14 +47,10 @@ class DesignRulesGuardTest {
         assertEquals(setOf("ui/components/common/ConnectedChoices.kt"), found)
     }
 
-    @Test fun `the animator scale is read in one place`() = ratchet(
-        "ANIMATOR_DURATION_SCALE",
-        offenders({ "ANIMATOR_DURATION_SCALE" in it }),
-        mapOf(
-            "ui/screens/whatsnew/WhatsNewSheet.kt" to "Private copy of the animator-scale check; moves to theme/Motion.kt (Phase 1)",
-            "ui/screens/WorkoutSetCard.kt" to "Private copy of the animator-scale check; moves to theme/Motion.kt (Phase 1)",
-        ),
-    )
+    @Test fun `the animator scale is read in one place`() {
+        val found = offenders({ "ANIMATOR_DURATION_SCALE" in it }, exceptTheme = false)
+        assertEquals(setOf("ui/theme/Motion.kt"), found)
+    }
 
     @Test fun `no colour is a hex literal outside the theme`() {
         val found = offenders({ Regex("""\bColor\(0x""").containsMatchIn(it) })

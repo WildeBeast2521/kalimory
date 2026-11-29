@@ -15,14 +15,20 @@ Pick text by its role and take the style from `MaterialTheme.typography`, not fr
 | Row title | `titleMedium` (`titleSmall` in a dense picker) |
 | Row detail, description | `bodyMedium`, `onSurfaceVariant` |
 | Tags, badges, meta text | `labelMedium`; `labelSmall` is the smallest |
-| Number in a stepper | `headlineMedium` |
-| Workout counts and times | `WorkoutNumerals` |
+| Number in a stepper | `Numerals.stepper` (tabular digits) |
+| Workout counts and times | `Numerals.timer` (`WorkoutNumerals`) |
+| The one big number of a screen | `Numerals.hero`; its unit is `titleMedium` in `onSurfaceVariant` |
+| A statistic in a tile | `Numerals.stat` |
+| A number inside a line or row | `Numerals.inline` |
 
 A bare `fontSize = 14.sp` inherits a line height meant for larger text. Where the size matches a
 style, use the style.
 
 ## Layout
 
+- **Sizes** with a name (touch target, row height, step button, badge, floating-button clearance) come
+  from `Sizes`; **motion** comes from `Motion`, and `motionEnabled()` is the one read of the system's
+  animation setting. Nothing loops except a running clock, no list staggers, and nothing bounces.
 - **Spacing** comes from `Spacing`, on a 4 dp grid. Screen sides and card padding are 16 dp. Keep the
   bottom of a scrolling list clear of the floating button.
 - **Group related rows in one card** (`surfaceContainerLow`, large corners), as the Library tab does.
@@ -38,7 +44,10 @@ style, use the style.
 
 - **Primary** marks the one main action on a screen, filled, and things that are done.
 - **Tertiary** is only for what is happening now: the current set, a countdown.
-- **Error** is only for destructive actions and warnings.
+- **Rest** is a cool stone (`TrainingColors.rest`), apart from spruce (done) and brass (now).
+  `TrainingColors` names these meanings once; use it instead of picking a colour role per screen.
+- **Error** is only for destructive actions and warnings, never for a muscle or a state. The muscle
+  figure and volume map use the spruce ramp (`TrainingColors.muscle`).
 - Numbers and emphasis use `onSurface` and weight, not the primary colour. A plan's sets, reps and rest
   share one muted colour.
 - In dark themes, unselected choices must still stand apart from the card behind them.
