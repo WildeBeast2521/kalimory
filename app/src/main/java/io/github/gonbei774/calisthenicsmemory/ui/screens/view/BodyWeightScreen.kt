@@ -112,7 +112,9 @@ internal fun BodyWeightContent(
     val deletedText = stringResource(R.string.body_weight_deleted)
     val undoText = stringResource(R.string.undo)
     val shown = weights.filter { it.id !in hidden }
-    val delete: (BodyWeight) -> Unit = { entry ->
+    val delete: (BodyWeight) -> Unit = delete@{ entry ->
+        // A swipe can report twice; a second report must not replace the snackbar that offers Undo.
+        if (entry.id in hidden) return@delete
         hidden = hidden + entry.id
         scope.launch {
             val undone = snackbar.showUndo(deletedText, undoText)

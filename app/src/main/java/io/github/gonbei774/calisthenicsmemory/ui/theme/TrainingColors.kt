@@ -23,8 +23,8 @@ object TrainingColors {
     /** Rest between sets. */
     val rest: Color @Composable get() = MaterialTheme.colorScheme.restTone()
 
-    /** What is still ahead: an unfilled rung, the empty part of a ring. */
-    val ahead: Color @Composable get() = MaterialTheme.colorScheme.surfaceContainerHighest
+    /** What is still ahead: an unfilled rung. The outline variant shows on the page and on a tinted card alike. */
+    val ahead: Color @Composable get() = MaterialTheme.colorScheme.outlineVariant
 
     /** A muscle shade from 0 (not worked) to 3 (the most), as a spruce ramp over the body colour. */
     @Composable
