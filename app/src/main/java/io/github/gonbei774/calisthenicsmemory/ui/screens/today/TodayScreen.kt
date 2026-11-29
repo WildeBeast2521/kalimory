@@ -84,6 +84,10 @@ import io.github.gonbei774.calisthenicsmemory.ui.components.common.isLargeFontSc
 @Composable
 fun TodayScreen(
     viewModel: TrainingViewModel,
+    onStartWorkout: () -> Unit,
+    onStartProgram: () -> Unit,
+    onStartInterval: () -> Unit,
+    onLogPast: () -> Unit,
     onResume: (ResumableWorkout) -> Unit,
     onOpenTask: (TodoTask) -> Unit,
     onOpenToDo: () -> Unit,
@@ -110,6 +114,18 @@ fun TodayScreen(
     var resumeSources by remember { mutableStateOf<ResumeSources?>(null) }
     LaunchedEffect(Unit) {
         resumeSources = withContext(Dispatchers.IO) { ResumeSources.load(context) }
+    }
+
+    var showStartSheet by remember { mutableStateOf(false) }
+    val startSheetLabel = stringResource(R.string.today_start_workout)
+    if (showStartSheet) {
+        StartWorkoutSheet(
+            onDismiss = { showStartSheet = false },
+            onExercise = onStartWorkout,
+            onProgram = onStartProgram,
+            onInterval = onStartInterval,
+            onLogPast = onLogPast,
+        )
     }
 
     val exerciseNames = remember(exercises) { exercises.associate { it.id to it.name } }
@@ -157,7 +173,7 @@ fun TodayScreen(
     fun programDetail(programId: Long): String = programSummaries[programId].describe().ifEmpty { programLabel }
 
     val lastDone by viewModel.lastDone.collectAsState()
-    data class Item(val icon: ImageVector, val name: String, val kind: String, val note: String? = null, val open: () -> Unit)
+    data class Item(val icon: ImageVector, val name: String, val kind: String, val note: String? = null, val exercises: Int = 0, val open: () -> Unit)
 
     val resumeItems = resumable.map { workout ->
         when (workout) {
@@ -167,6 +183,7 @@ fun TodayScreen(
                 AppIcons.Program,
                 programNames.getValue(workout.programId),
                 if (workout.savedByUser) "$programLabel · $savedForLater" else programLabel,
+                exercises = programSummaries[workout.programId]?.exerciseCount ?: 0,
             ) { onResume(workout) }
             is ResumableWorkout.Interval ->
                 Item(AppIcons.Interval, intervalNames.getValue(workout.programId), intervalLabel) { onResume(workout) }
@@ -188,7 +205,7 @@ fun TodayScreen(
             TodoTask.TYPE_INTERVAL -> lastDoneText(lastDone.intervals[task.referenceId])
             else -> null
         }
-        name?.let { Item(icon, it, kind, note) { onOpenTask(task) } }
+        name?.let { Item(icon, it, kind, note, exercises = if (task.type == TodoTask.TYPE_PROGRAM) programSummaries[task.referenceId]?.exerciseCount ?: 0 else 0) { onOpenTask(task) } }
     }
 
     Column(
@@ -196,8 +213,8 @@ fun TodayScreen(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
             .verticalScroll(rememberScrollState())
-            // Extra room at the bottom so the start-workout button never covers the last row.
-            .padding(start = Spacing.l, end = Spacing.l, top = Spacing.xl, bottom = Spacing.xl + 88.dp),
+            .padding(Spacing.l)
+            .padding(vertical = Spacing.s),
         verticalArrangement = Arrangement.spacedBy(Spacing.xl),
     ) {
         // Date and title
@@ -224,7 +241,7 @@ fun TodayScreen(
         val goal = viewModel.weeklyGoal.collectAsState().value
         // With a weekly goal the week counts against it ("2 of 4"), else against its seven days.
         val weekSummary = when {
-            goal == null -> stringResource(R.string.today_week_summary, trainedThisWeek, week.size)
+            goal == null -> stringResource(R.string.weekly_goal_days, trainedThisWeek)
             trainedThisWeek >= goal -> stringResource(R.string.today_week_goal_met, trainedThisWeek, goal)
             else -> stringResource(R.string.today_week_summary, trainedThisWeek, goal)
         }
@@ -273,14 +290,20 @@ fun TodayScreen(
         val heroFromDue = resumeItems.isEmpty() && dueItems.isNotEmpty()
         when {
             resumeItems.isNotEmpty() -> resumeItems.first().let {
-                HeroCard(stringResource(R.string.today_resume_title), it.name, it.kind, stringResource(R.string.resume_button), it.icon, onClick = it.open)
+                HeroCard(
+                    stringResource(R.string.today_resume_title), it.name, it.kind, stringResource(R.string.resume_button), it.icon, onClick = it.open,
+                    rungs = it.exercises, secondaryLabel = startSheetLabel, onSecondary = { showStartSheet = true },
+                )
             }
             heroFromDue -> dueItems.first().let {
-                HeroCard(stringResource(R.string.today_next_up), it.name, it.kind, stringResource(R.string.today_start), it.icon, onClick = it.open)
+                HeroCard(
+                    stringResource(R.string.today_next_up), it.name, it.kind, stringResource(R.string.today_start), it.icon, onClick = it.open,
+                    rungs = it.exercises, secondaryLabel = startSheetLabel, onSecondary = { showStartSheet = true },
+                )
             }
             else -> HeroCard(
                 stringResource(R.string.today_nothing_planned), stringResource(R.string.today_start_workout), stringResource(R.string.today_start_workout_detail),
-                stringResource(R.string.today_start), AppIcons.Workout, onClick = onOpenTrain,
+                stringResource(R.string.today_start), AppIcons.Workout, onClick = { showStartSheet = true },
             )
         }
         if (resumeItems.size > 1) {
