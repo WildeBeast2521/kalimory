@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.onboarding
 
+import androidx.compose.material3.FilledTonalButton
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
@@ -64,7 +65,7 @@ private val Decelerate = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
  * Skip is always there.
  */
 @Composable
-fun WelcomeGuide(onFinish: () -> Unit, onAddExercise: () -> Unit) {
+fun WelcomeGuide(onFinish: () -> Unit, onAddExercise: () -> Unit, onOpenCatalogue: () -> Unit = {}) {
     val pager = rememberPagerState(pageCount = { PAGE_COUNT })
     val scope = rememberCoroutineScope()
     val last = pager.currentPage == PAGE_COUNT - 1
@@ -100,6 +101,11 @@ fun WelcomeGuide(onFinish: () -> Unit, onAddExercise: () -> Unit) {
         if (last) {
             Button(onClick = onAddExercise, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
                 Text(stringResource(R.string.guide_add_exercise), style = MaterialTheme.typography.titleMedium)
+            }
+            Spacer(Modifier.height(Spacing.s))
+            // Another way in: pick a progression such as Push-up and follow it, instead of starting from nothing.
+            FilledTonalButton(onClick = onOpenCatalogue, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+                Text(stringResource(R.string.library_catalogue), style = MaterialTheme.typography.titleMedium)
             }
             Spacer(Modifier.height(Spacing.s))
             OutlinedButton(onClick = onFinish, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
