@@ -4,7 +4,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.ButtonGroupDefaults
@@ -37,6 +39,27 @@ fun <T> ConnectedChoices(
     allowNone: Boolean = false,
     fill: Boolean = true,
 ) {
+    // At a large font a word can be wider than its share of the row, and shrinking it out of reach
+    // cut "Not worked" to "Not" (body map, 200 %). The options stack and the label wraps instead.
+    if (fill && isLargeFontScale()) {
+        Column(modifier.fillMaxWidth().selectableGroup(), verticalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
+            options.forEach { option ->
+                val checked = option == selected
+                val spoken = description?.invoke(option)
+                ToggleButton(
+                    checked = checked,
+                    onCheckedChange = { onSelect(if (checked && allowNone) null else option) },
+                    modifier = Modifier.fillMaxWidth().semantics {
+                        role = Role.RadioButton
+                        if (spoken != null) contentDescription = spoken
+                    },
+                    colors = ToggleButtonDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest),
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
+                ) { Text(label(option), style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center) }
+            }
+        }
+        return
+    }
     Row(
         (if (fill) modifier.fillMaxWidth() else modifier).selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
