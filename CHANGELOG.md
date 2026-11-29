@@ -10,6 +10,10 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ## [Unreleased]
 
+### Added
+
+- Deleting a body weight entry is immediate and can be undone. ([#320](https://github.com/WildeBeast2521/kalimory/pull/320))
+
 ### Changed
 
 - Empty lists show an outline of what will appear and a button for the next step, and Body weight keeps one Add button. ([#318](https://github.com/WildeBeast2521/kalimory/pull/318))

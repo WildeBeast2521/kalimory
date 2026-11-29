@@ -389,13 +389,12 @@
     <string name="todo_title">To Do</string>
     <string name="body_weight_title">体重</string>
     <string name="body_weight_add">体重を追加</string>
+    <string name="body_weight_deleted">体重を削除しました</string>
     <string name="body_weight_edit">体重を編集</string>
     <string name="body_weight_empty">体重を追加すると、体重の割合を設定した種目のボリュームに反映されます</string>
     <string name="body_weight_kg_label">体重（kg）</string>
     <string name="body_weight_date_label">日付</string>
     <string name="body_weight_date_exists">この日付にはすでに体重があります。保存すると変更されます</string>
-    <string name="body_weight_delete_title">体重を削除</string>
-    <string name="body_weight_delete_message">%1$s の体重を削除しますか？</string>
     <string name="body_weight_share">体重の割合</string>
     <string name="body_weight_share_description">1回ごとに、その日の体重のこの割合に追加の重さを加えた値がボリュームに数えられます。空欄の場合は追加の重さだけを数えます。</string>
     <string name="body_weight_not_counted">最初の体重より前の日は数えません：%1$d 日</string>
@@ -468,6 +467,8 @@
     <string name="discard_changes_title">変更を破棄しますか？</string>
     <string name="discard_changes_message">変更内容は失われます。</string>
     <string name="discard">破棄</string>
+    <string name="undo">元に戻す</string>
+    <string name="keep_editing">編集を続ける</string>
     <string name="program_exercises_required">種目を1つ以上追加してください</string>
     <string name="program_validation_missing_sets">セットがない種目があります</string>
     <string name="exercise_settings">種目設定</string>

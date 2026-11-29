@@ -1,5 +1,10 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.view
 
+import kotlinx.coroutines.launch
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.showUndo
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarHost
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -100,16 +105,33 @@ internal fun BodyWeightContent(
     val locale = LocalConfiguration.current.locales[0]
     // The entry being edited by id, or -1 for a new one; null while no dialog is open.
     var editingId by rememberSaveable { mutableStateOf<Long?>(null) }
-    var deleting by remember { mutableStateOf<BodyWeight?>(null) }
+    // A deleted entry leaves the list at once and is removed for real only when Undo is not tapped.
+    var hidden by remember { mutableStateOf(emptySet<Long>()) }
+    val snackbar = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    val deletedText = stringResource(R.string.body_weight_deleted)
+    val undoText = stringResource(R.string.undo)
+    val shown = weights.filter { it.id !in hidden }
+    val delete: (BodyWeight) -> Unit = delete@{ entry ->
+        // A swipe can report twice; a second report must not replace the snackbar that offers Undo.
+        if (entry.id in hidden) return@delete
+        hidden = hidden + entry.id
+        scope.launch {
+            val undone = snackbar.showUndo(deletedText, undoText)
+            if (!undone) onDelete(entry)
+            hidden = hidden - entry.id
+        }
+    }
     val topBarScroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
 
     Scaffold(
         modifier = Modifier.nestedScroll(topBarScroll.nestedScrollConnection),
         topBar = { CalmTopBar(title = stringResource(R.string.body_weight_title), onBack = onNavigateBack, scrollBehavior = topBarScroll) },
+        snackbarHost = { SnackbarHost(snackbar) },
         // While empty, the empty state carries the one Add button.
-        floatingActionButton = { if (weights.isNotEmpty()) AppFab(onClick = { editingId = -1L }, contentDescription = stringResource(R.string.body_weight_add)) },
+        floatingActionButton = { if (shown.isNotEmpty()) AppFab(onClick = { editingId = -1L }, contentDescription = stringResource(R.string.body_weight_add)) },
     ) { padding ->
-        if (weights.isEmpty()) {
+        if (shown.isEmpty()) {
             Box(Modifier.padding(padding)) {
                 EmptyState(
                     text = stringResource(R.string.body_weight_empty),
@@ -124,8 +146,8 @@ internal fun BodyWeightContent(
                 contentPadding = PaddingValues(start = Spacing.l, end = Spacing.l, top = Spacing.m, bottom = 96.dp),
                 verticalArrangement = Arrangement.spacedBy(Spacing.s),
             ) {
-                items(weights.asReversed(), key = { it.id }) { entry ->
-                    BodyWeightRow(entry, formatDate(LocalDate.parse(entry.date), locale), onEdit = { editingId = entry.id }, onDelete = { deleting = entry })
+                items(shown.asReversed(), key = { it.id }) { entry ->
+                    BodyWeightRow(entry, formatDate(LocalDate.parse(entry.date), locale), onEdit = { editingId = entry.id }, onDelete = { delete(entry) })
                 }
                 item { footer() }
             }
@@ -142,15 +164,6 @@ internal fun BodyWeightContent(
             onSave = { date, grams -> onSave(date, grams, editing); editingId = null },
         )
     }
-    deleting?.let { entry ->
-        AlertDialog(
-            onDismissRequest = { deleting = null },
-            title = { Text(stringResource(R.string.body_weight_delete_title)) },
-            text = { Text(stringResource(R.string.body_weight_delete_message, formatDate(LocalDate.parse(entry.date), locale))) },
-            confirmButton = { DestructiveButton(stringResource(R.string.delete), onClick = { onDelete(entry); deleting = null }) },
-            dismissButton = { OutlinedButton(onClick = { deleting = null }) { Text(stringResource(R.string.cancel)) } },
-        )
-    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -159,7 +172,7 @@ private fun BodyWeightRow(entry: BodyWeight, date: String, onEdit: () -> Unit, o
     val dismissState = rememberSwipeToDismissBoxState(
         confirmValueChange = { value ->
             if (value == SwipeToDismissBoxValue.EndToStart) onDelete()
-            false // the entry goes only once the dialog is confirmed
+            false // the row leaves the list itself, with Undo
         }
     )
     SwipeToDismissBox(

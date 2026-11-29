@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.view
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.AppSheet
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.ExerciseBadges
 import io.github.gonbei774.calisthenicsmemory.util.AppClock
 import io.github.gonbei774.calisthenicsmemory.ui.components.countText
@@ -460,7 +461,7 @@ fun ViewScreen(
 
     // Filter BottomSheet
     if (showFilterBottomSheet) {
-        ModalBottomSheet(
+        AppSheet(
             onDismissRequest = { showFilterBottomSheet = false }
         ) {
             FilterBottomSheetContent(
