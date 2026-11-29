@@ -10,6 +10,10 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ## [Unreleased]
 
+### Fixed
+
+- Choice buttons and "Last" values are no longer cut off at large text sizes. ([#309](https://github.com/WildeBeast2521/kalimory/pull/309))
+
 ## [1.1.2] - 2026-11-27
 
 ### Added
