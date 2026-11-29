@@ -11,7 +11,7 @@ import androidx.compose.ui.graphics.Color
  * Every text/background pair is checked by CalmPaletteContrastTest.
  */
 object CalmPalette {
-    val light: ColorScheme = lightColorScheme(
+    val light: ColorScheme = withFixedRoles(lightColorScheme(
         primary = Color(0xFF2F6B5E), // spruce: done, primary actions
         onPrimary = Color(0xFFFFFFFF),
         primaryContainer = Color(0xFFCFE6DE),
@@ -48,9 +48,9 @@ object CalmPalette {
         surfaceContainer = Color(0xFFEDF0EC),
         surfaceContainerHigh = Color(0xFFE6EAE6),
         surfaceContainerHighest = Color(0xFFDFE4E0),
-    )
+    ))
 
-    val dark: ColorScheme = darkColorScheme(
+    val dark: ColorScheme = withFixedRoles(darkColorScheme(
         primary = Color(0xFF7DB8A9),
         onPrimary = Color(0xFF0B372E),
         primaryContainer = Color(0xFF1E4F45),
@@ -87,5 +87,25 @@ object CalmPalette {
         surfaceContainer = Color(0xFF1E2724),
         surfaceContainerHigh = Color(0xFF28312E),
         surfaceContainerHighest = Color(0xFF333C39),
+    ))
+
+    /**
+     * The "fixed" roles keep the same colour in Light and Dark. Left unset they fall back to
+     * Material's baseline purple, which would leak into Expressive components (ColorRolesTest).
+     * They reuse the palette's own spruce, stone and brass.
+     */
+    private fun withFixedRoles(scheme: ColorScheme) = scheme.copy(
+        primaryFixed = Color(0xFFCFE6DE),
+        primaryFixedDim = Color(0xFF7DB8A9),
+        onPrimaryFixed = Color(0xFF0E3A31),
+        onPrimaryFixedVariant = Color(0xFF1E4F45),
+        secondaryFixed = Color(0xFFDCE6E1),
+        secondaryFixedDim = Color(0xFFB2C4BD),
+        onSecondaryFixed = Color(0xFF1B2B26),
+        onSecondaryFixedVariant = Color(0xFF34443F),
+        tertiaryFixed = Color(0xFFF3DEB8),
+        tertiaryFixedDim = Color(0xFFE2B866),
+        onTertiaryFixed = Color(0xFF3A2605),
+        onTertiaryFixedVariant = Color(0xFF5C420F),
     )
 }

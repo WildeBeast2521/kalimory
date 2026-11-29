@@ -55,4 +55,6 @@ internal fun ColorScheme.trueBlack(): ColorScheme = copy(
     surface = Color.Black,
     surfaceDim = Color.Black,
     surfaceContainerLowest = Color.Black,
+    // Hairlines and rings (the future days on Today) are 3:1 on black; the Dark value is 2.1:1 and nearly vanishes.
+    outlineVariant = Color(0xFF5C6863),
 )
