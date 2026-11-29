@@ -75,29 +75,15 @@ fun SettingRow(
     onClick: (() -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
 ) {
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .defaultMinSize(minHeight = 56.dp)
-            .let { if (onClick != null) it.clickable(enabled = enabled, onClick = onClick) else it }
-            .padding(horizontal = Spacing.l, vertical = Spacing.m),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(Spacing.l),
-    ) {
-        if (icon != null) {
-            Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(24.dp))
-        } else {
-            Spacer(Modifier.width(24.dp))
-        }
-        val alpha = if (enabled) 1f else 0.38f
-        Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface.copy(alpha = alpha))
-            if (description != null) {
-                Text(description, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = alpha))
-            }
-        }
-        trailing?.invoke()
-    }
+    ListRow(
+        title = title,
+        modifier = modifier,
+        supporting = description,
+        leading = icon?.let { { Icon(it, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) } },
+        onClick = onClick,
+        enabled = enabled,
+        trailing = trailing,
+    )
 }
 
 /** A row that opens somewhere: the chevron says so. */
