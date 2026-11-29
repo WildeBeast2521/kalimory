@@ -1,8 +1,9 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.program
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.Rungs
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.fractionRungs
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.DestructiveButton
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.DialogSystemBars
-import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.ui.res.pluralStringResource
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.NumberStepButton
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
@@ -236,12 +237,7 @@ private fun NavigationProgressSection(
                 fontWeight = FontWeight.SemiBold,
                 color = cs.onSurface
             )
-            LinearWavyProgressIndicator(
-                progress = { progress },
-                modifier = Modifier.weight(1f),
-                color = cs.primary,
-                trackColor = cs.surfaceContainerHighest,
-            )
+            Rungs(fractionRungs(progress), description = null, modifier = Modifier.weight(1f))
         }
     }
 }
