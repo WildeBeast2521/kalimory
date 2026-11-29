@@ -46,7 +46,7 @@ fixedHeight	ui/screens/view/CalendarView.kt	1
 fixedHeight	ui/screens/view/GraphView.kt	5
 fixedHeight	ui/screens/view/ProgressTabRow.kt	2
 fixedHeight	ui/screens/view/ViewScreen.kt	5
-fixedHeight	ui/screens/whatsnew/WhatsNewSheet.kt	2
+fixedHeight	ui/screens/whatsnew/WhatsNewSheet.kt	1
 fixedWidth	ui/components/common/MetricStepper.kt	2
 fixedWidth	ui/components/common/NumberStepButton.kt	2
 fixedWidth	ui/components/common/PreviousTargetRow.kt	1
