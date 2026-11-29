@@ -629,7 +629,7 @@
     <string name="body_weight_import_kg_note">تُقرأ الأوزان بالكيلوغرام. إذا كان openScale يستخدم الرطل أو الستون، فبدّله إلى كغ قبل التصدير.</string>
     <string name="body_weight_import_undo">التراجع عن آخر استيراد (%1$d)</string>
     <string name="csv_not_recognised">هذا الملف ليس ملف CSV للمجموعات أو التمارين أو السجلات أو وزن الجسم</string>
-    <string name="todo_empty">اضغط + لإضافة تمارين</string>
+    <string name="todo_empty">قائمة المهام فارغة</string>
     <string name="todo_all_added">كل التمارين في القائمة بالفعل</string>
     <string name="todo_drag_to_reorder">اسحب لإعادة الترتيب</string>
     <string name="todo_choose_mode">اختر الوضع</string>
@@ -664,7 +664,7 @@
     <string name="single_mode_description">اختر تمرينًا وابدأ</string>
     <string name="start_one_exercise">تمرين واحد</string>
     <string name="program_list_title">البرامج</string>
-    <string name="program_empty">لا توجد برامج بعد\nاضغط + لإنشاء برنامج</string>
+    <string name="program_empty">لا توجد برامج بعد</string>
     <string name="new_program">برنامج جديد</string>
     <string name="edit_program">تعديل البرنامج</string>
     <string name="program_name">اسم البرنامج</string>
@@ -740,7 +740,7 @@
     <string name="loop_rest_between_rounds">الراحة بين الجولات (ث)</string>
     <string name="loop_rest_format">الراحة: %d ث</string>
     <string name="loop_current_round">الجولة %1$d/%2$d</string>
-    <string name="loop_empty">اضغط + لإضافة تمارين</string>
+    <string name="loop_empty">لا توجد تمارين بعد</string>
     <string name="add_exercise_to_loop">إضافة تمرين</string>
     <string name="move_to_loop">نقل إلى الحلقة</string>
     <string name="loop_number_format">الحلقة %d</string>

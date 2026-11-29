@@ -12,6 +12,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Changed
 
+- Empty To Do, program and loop screens say what is empty instead of telling you which button to tap. ([#313](https://github.com/WildeBeast2521/kalimory/pull/313))
 - The AMOLED theme draws its dividers and the rings for future days brighter, so they can be seen on black. ([#312](https://github.com/WildeBeast2521/kalimory/pull/312))
 
 ### Fixed
