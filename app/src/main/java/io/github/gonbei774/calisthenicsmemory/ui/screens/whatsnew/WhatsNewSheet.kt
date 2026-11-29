@@ -58,6 +58,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -75,7 +76,6 @@ import io.github.gonbei774.calisthenicsmemory.data.ChangeSection
 import io.github.gonbei774.calisthenicsmemory.data.Changelog
 import io.github.gonbei774.calisthenicsmemory.data.Release
 import io.github.gonbei774.calisthenicsmemory.data.WhatsNewAssets
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.EmptyState
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SectionHeading
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.isLargeFontScale
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.RollingNumber
@@ -112,7 +112,13 @@ fun WhatsNewSheet(lastSeenVersion: String?, celebrate: Boolean, onDismiss: () ->
                 val loaded = data
                 when {
                     loaded == null -> Spacer(Modifier.height(160.dp))
-                    loaded.releases.isEmpty() -> EmptyState(stringResource(R.string.whats_new_unreadable), Modifier.height(200.dp))
+                    loaded.releases.isEmpty() -> Text(
+                        stringResource(R.string.whats_new_unreadable),
+                        Modifier.fillMaxWidth().padding(Spacing.xl),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                    )
                     else -> WhatsNewList(loaded.releases, loaded.summary, lastSeenVersion, celebrate, visible = sheetState.currentValue == SheetValue.Expanded)
                 }
             }

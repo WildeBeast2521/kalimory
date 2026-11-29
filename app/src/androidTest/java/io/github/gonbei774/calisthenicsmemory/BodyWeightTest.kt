@@ -1,6 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory
 
 import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
@@ -48,7 +49,8 @@ class BodyWeightTest {
         rule.onNodeWithText(text(R.string.body_weight_empty)).assertExists()
 
         // Add today's weight; a decimal comma is read.
-        rule.onNode(hasContentDescription(text(R.string.body_weight_add))).performClick()
+        // While the list is empty the empty state carries the Add button; the floating button appears with the first entry.
+        rule.onNode(hasText(text(R.string.body_weight_add)) and hasClickAction()).performClick()
         rule.onNodeWithText(text(R.string.body_weight_kg_label)).performTextInput("62,5")
         rule.onNodeWithText(text(R.string.save)).performClick()
         rule.waitUntil(10_000) { rule.onAllNodes(hasText("62.5 kg")).fetchSemanticsNodes().isNotEmpty() }

@@ -467,7 +467,6 @@
     <string name="avg_daily_volume">متوسط الحجم اليومي</string>
     <string name="max_weight">أقصى وزن</string>
     <string name="avg_weight">متوسط الوزن</string>
-    <string name="no_exercises_add_with_plus">لا توجد تمارين بعد\nأضف تمرينًا بزر + في الأسفل</string>
     <string name="delete_group_confirm_message">حذف «%s»؟\nستُنقل تمارين هذه المجموعة إلى «بلا مجموعة».</string>
     <string name="delete_exercise_confirm_title">حذف «%s»؟</string>
     <string name="delete_exercise_record_count">السجلات التي ستُحذف: %d</string>

@@ -25,4 +25,6 @@ object Sizes {
     /** One segment of a rung bar, and the gap between segments. */
     val rung = 6.dp
     val rungGap = 3.dp
+    /** A hairline: the outline of a ghost, a divider. */
+    val hairline = 1.dp
 }

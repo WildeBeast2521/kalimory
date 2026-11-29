@@ -457,7 +457,6 @@
     <string name="avg_daily_volume">Средний объём за день</string>
     <string name="max_weight">Макс. вес</string>
     <string name="avg_weight">Средний вес</string>
-    <string name="no_exercises_add_with_plus">Упражнений пока нет\nДобавьте кнопкой + внизу</string>
     <string name="delete_group_confirm_message">Удалить «%s»?\nУпражнения этой группы перейдут в «Без группы».</string>
     <string name="delete_exercise_confirm_title">Удалить «%s»?</string>
     <string name="delete_exercise_record_count">Будет удалено записей: %d</string>

@@ -158,6 +158,19 @@ class SharedComponentScreenshotTest(private val theme: ScreenshotTheme) {
     }
 
     @Test
+    fun emptyStates() = snap("EmptyStates") {
+        Column(modifier = Modifier.width(328.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
+            for (ghost in io.github.gonbei774.calisthenicsmemory.ui.components.common.EmptyGhost.entries) {
+                Box(Modifier.height(380.dp)) {
+                    io.github.gonbei774.calisthenicsmemory.ui.components.common.EmptyState(
+                        text = "No programs yet", actionLabel = "New program", onAction = {}, ghost = ghost,
+                    )
+                }
+            }
+        }
+    }
+
+    @Test
     fun rollingNumber() = snap("RollingNumber") {
         RollingNumber(text = "128", style = MaterialTheme.typography.displayLarge, color = MaterialTheme.colorScheme.onSurface)
     }
