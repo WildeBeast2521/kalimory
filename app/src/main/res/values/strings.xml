@@ -455,6 +455,7 @@
     <string name="notification_workout_text">Timer is running</string>
     <string name="notification_hold">Hold</string>
     <string name="notification_paused">Paused</string>
+    <string name="notification_skip_rest">Skip rest</string>
     <string name="notification_paused_time_left">Paused, %1$s left</string>
     <plurals name="notification_reps_progress">
         <item quantity="one">%1$d / %2$d rep</item>

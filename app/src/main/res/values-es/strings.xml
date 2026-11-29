@@ -393,6 +393,7 @@
     <string name="notification_workout_text">El temporizador está activo</string>
     <string name="notification_hold">Mantener</string>
     <string name="notification_paused">En pausa</string>
+    <string name="notification_skip_rest">Saltar descanso</string>
     <string name="notification_paused_time_left">En pausa, quedan %1$s</string>
     <plurals name="notification_reps_progress">
         <item quantity="one">%1$d / %2$d rep</item>

@@ -393,6 +393,7 @@
     <string name="notification_workout_text">Il timer è attivo</string>
     <string name="notification_hold">Tenuta</string>
     <string name="notification_paused">In pausa</string>
+    <string name="notification_skip_rest">Salta il riposo</string>
     <string name="notification_paused_time_left">In pausa, mancano %1$s</string>
     <plurals name="notification_reps_progress">
         <item quantity="one">%1$d / %2$d rip</item>

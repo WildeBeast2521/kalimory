@@ -1,5 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import androidx.compose.runtime.getValue
+import io.github.gonbei774.calisthenicsmemory.service.WorkoutCommands
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutPausedSheet
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.AppSheet
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.isLargeFontScale
@@ -1311,11 +1313,12 @@ fun SettingsStep(
         }
     }
 
+    Column(Modifier.fillMaxSize()) {
     Column(
         modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp)
-            .verticalScroll(rememberScrollState()),
+            .weight(1f)
+            .verticalScroll(rememberScrollState())
+            .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text(
@@ -1339,33 +1342,36 @@ fun SettingsStep(
             )
         }
 
-        // 実行設定セクション（上部に配置）
-        WorkoutSectionHeader(text = stringResource(R.string.settings))
-        SingleWorkoutSettingsSection(
-            isAutoMode = isAutoMode,
-            isDynamicCountSoundEnabled = isDynamicCountSoundEnabled,
-            isIsometricIntervalSoundEnabled = isIsometricIntervalSoundEnabled,
-            isometricIntervalSeconds = isometricIntervalSeconds,
-            isDynamicExercise = exercise.type == "Dynamic",
-            onAutoModeChange = { value ->
-                isAutoMode = value
-                workoutPrefs.setAutoMode(value)
-            },
-            onDynamicCountSoundChange = { value ->
-                isDynamicCountSoundEnabled = value
-                workoutPrefs.setDynamicCountSoundEnabled(value)
-            },
-            onIsometricIntervalSoundChange = { value ->
-                isIsometricIntervalSoundEnabled = value
-                workoutPrefs.setIsometricIntervalSoundEnabled(value)
-            },
-            onIsometricIntervalSecondsChange = { value ->
-                isometricIntervalSeconds = value
-                workoutPrefs.setIsometricIntervalSeconds(value)
-            }
-        )
+        val repsUnit = stringResource(R.string.unit_reps)
+        val secUnit = stringResource(R.string.unit_seconds)
+        val cmUnit = stringResource(R.string.unit_cm)
+        val kgUnit = stringResource(R.string.unit_kg)
 
-        Spacer(modifier = Modifier.height(8.dp))
+        // ===== 目標 =====
+        WorkoutSectionHeader(text = stringResource(R.string.workout_section_target))
+        WorkoutSettingsCard {
+            WorkoutStepperItem(
+                label = stringResource(R.string.target_sets_label),
+                value = sets,
+                unit = null,
+                accentColor = MaterialTheme.colorScheme.primary,
+                onValueChange = { if (it.isEmpty() || it.all { c -> c.isDigit() }) sets = it },
+                decrementEnabled = canDecrementInt(sets, 1),
+                onDecrement = { sets = stepIntValue(sets, -1, 1, null, 3); canDecrementInt(sets, 1) },
+                onIncrement = { sets = stepIntValue(sets, 1, 1, null, 3); true }
+            )
+            WorkoutStepperDivider()
+            WorkoutStepperItem(
+                label = stringResource(if (exercise.type == "Dynamic") R.string.target_reps_label else R.string.target_duration_label),
+                value = targetValue,
+                unit = if (exercise.type == "Dynamic") repsUnit else secUnit,
+                accentColor = MaterialTheme.colorScheme.primary,
+                onValueChange = { if (it.isEmpty() || it.all { c -> c.isDigit() }) targetValue = it },
+                decrementEnabled = canDecrementInt(targetValue, 1),
+                onDecrement = { targetValue = stepIntValue(targetValue, -1, 1, null, 10); canDecrementInt(targetValue, 1) },
+                onIncrement = { targetValue = stepIntValue(targetValue, 1, 1, null, 10); true }
+            )
+        }
 
         // A helper for the fields above, so a tonal button: the one filled button on this screen is Start.
         FilledTonalButton(
@@ -1405,39 +1411,6 @@ fun SettingsStep(
                 text = stringResource(R.string.apply_exercise_settings),
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Bold
-            )
-        }
-
-        Spacer(modifier = Modifier.height(8.dp))
-
-        val repsUnit = stringResource(R.string.unit_reps)
-        val secUnit = stringResource(R.string.unit_seconds)
-        val cmUnit = stringResource(R.string.unit_cm)
-        val kgUnit = stringResource(R.string.unit_kg)
-
-        // ===== 目標 =====
-        WorkoutSectionHeader(text = stringResource(R.string.workout_section_target))
-        WorkoutSettingsCard {
-            WorkoutStepperItem(
-                label = stringResource(R.string.target_sets_label),
-                value = sets,
-                unit = null,
-                accentColor = MaterialTheme.colorScheme.primary,
-                onValueChange = { if (it.isEmpty() || it.all { c -> c.isDigit() }) sets = it },
-                decrementEnabled = canDecrementInt(sets, 1),
-                onDecrement = { sets = stepIntValue(sets, -1, 1, null, 3); canDecrementInt(sets, 1) },
-                onIncrement = { sets = stepIntValue(sets, 1, 1, null, 3); true }
-            )
-            WorkoutStepperDivider()
-            WorkoutStepperItem(
-                label = stringResource(if (exercise.type == "Dynamic") R.string.target_reps_label else R.string.target_duration_label),
-                value = targetValue,
-                unit = if (exercise.type == "Dynamic") repsUnit else secUnit,
-                accentColor = MaterialTheme.colorScheme.primary,
-                onValueChange = { if (it.isEmpty() || it.all { c -> c.isDigit() }) targetValue = it },
-                decrementEnabled = canDecrementInt(targetValue, 1),
-                onDecrement = { targetValue = stepIntValue(targetValue, -1, 1, null, 10); canDecrementInt(targetValue, 1) },
-                onIncrement = { targetValue = stepIntValue(targetValue, 1, 1, null, 10); true }
             )
         }
 
@@ -1636,8 +1609,35 @@ fun SettingsStep(
             }
         }
 
-        Spacer(modifier = Modifier.height(24.dp))
+        // How the workout runs: after the plan, which is what a person comes here to set.
+        WorkoutSectionHeader(text = stringResource(R.string.settings))
+        SingleWorkoutSettingsSection(
+            isAutoMode = isAutoMode,
+            isDynamicCountSoundEnabled = isDynamicCountSoundEnabled,
+            isIsometricIntervalSoundEnabled = isIsometricIntervalSoundEnabled,
+            isometricIntervalSeconds = isometricIntervalSeconds,
+            isDynamicExercise = exercise.type == "Dynamic",
+            onAutoModeChange = { value ->
+                isAutoMode = value
+                workoutPrefs.setAutoMode(value)
+            },
+            onDynamicCountSoundChange = { value ->
+                isDynamicCountSoundEnabled = value
+                workoutPrefs.setDynamicCountSoundEnabled(value)
+            },
+            onIsometricIntervalSoundChange = { value ->
+                isIsometricIntervalSoundEnabled = value
+                workoutPrefs.setIsometricIntervalSoundEnabled(value)
+            },
+            onIsometricIntervalSecondsChange = { value ->
+                isometricIntervalSeconds = value
+                workoutPrefs.setIsometricIntervalSeconds(value)
+            }
+        )
+    }
 
+    // Start stays in view at the bottom; the plan scrolls above it.
+    Column(Modifier.padding(horizontal = Spacing.l, vertical = Spacing.m)) {
         val isValid = (sets.toIntOrNull() ?: 0) >= 1 && (targetValue.toIntOrNull() ?: 0) >= 1 &&
                 (exercise.type != "Dynamic" || !isDynamicCountSoundEnabled || repDuration.toIntOrNull()?.let { it >= 1 } == true)
         var triedToStart by remember { mutableStateOf(false) }
@@ -1731,6 +1731,7 @@ fun SettingsStep(
             },
             icon = AppIcons.Play,
         )
+    }
     }
 }
 
@@ -1851,6 +1852,9 @@ fun IntervalStep(
     onUpdateInterval: (Int) -> Unit,
     showEffort: Boolean = false,
 ) {
+    val currentSkip by androidx.compose.runtime.rememberUpdatedState(onSkip)
+    // The notification's "Skip rest" button ends this rest like the on-screen Skip.
+    androidx.compose.runtime.LaunchedEffect(Unit) { WorkoutCommands.skipRest.collect { currentSkip() } }
     val cues = rememberCountdownHaptics()
     var isRunning by remember { mutableStateOf(true) }
 
@@ -1896,6 +1900,7 @@ fun IntervalStep(
             now, session.exercise.name, restDetail, WorkoutPhase.REST,
             session.intervalDuration * 1_000L + extraMillis - stopwatch.elapsedMillis, !isRunning || isNavigationOpen,
             session.sets.count { it.isCompleted || it.isSkipped }, session.sets.size,
+            canSkipRest = true,
         )
     }
     val previousSet = session.sets.getOrNull(nextSetIndex - 1)

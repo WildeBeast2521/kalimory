@@ -651,6 +651,7 @@
     <string name="notification_workout_text">المؤقت يعمل</string>
     <string name="notification_hold">ثبات</string>
     <string name="notification_paused">متوقف مؤقتًا</string>
+    <string name="notification_skip_rest">تخطي الراحة</string>
     <string name="notification_paused_time_left">متوقف مؤقتًا، متبقٍّ %1$s</string>
     <plurals name="notification_reps_progress">
         <item quantity="zero">%1$d / %2$d تكرار</item>

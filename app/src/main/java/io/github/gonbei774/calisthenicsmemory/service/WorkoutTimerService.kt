@@ -42,6 +42,7 @@ class WorkoutTimerService : Service() {
         // Actions
         const val ACTION_START = "io.github.gonbei774.calisthenicsmemory.action.START"
         const val ACTION_STOP = "io.github.gonbei774.calisthenicsmemory.action.STOP"
+        const val ACTION_SKIP_REST = "io.github.gonbei774.calisthenicsmemory.action.SKIP_REST"
 
         /**
          * Starts or renews the foreground service. Android refuses a start while the app is in the
@@ -115,6 +116,8 @@ class WorkoutTimerService : Service() {
                 foreground = true
                 acquireWakeLock()
             }
+            // The notification's "Skip rest" button: the screen that is resting reacts to it.
+            ACTION_SKIP_REST -> WorkoutCommands.requestSkipRest()
             ACTION_STOP -> {
                 // Stop only if no start came after this stop. A plain stopSelf() would destroy the
                 // service while a newer start waits, and Android ends the app when that start never
