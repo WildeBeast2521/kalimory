@@ -236,10 +236,9 @@ fun CommunityShareExportScreen(
                             text = {
                                 Text(
                                     text = title,
-                                    fontSize = 13.sp,
+                                    style = MaterialTheme.typography.titleSmall,
                                     color = if (pagerState.currentPage == index) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
+                                    maxLines = 1
                                 )
                             }
                         )

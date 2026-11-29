@@ -111,7 +111,9 @@ Check every new or changed screen against this list; the tests named enforce it 
 - **Contrast.** Text at least 4.5:1 on what it sits on, borders at least 3:1, in Light, Dark and
   AMOLED; wallpaper colours go through `withReadableText`.
 - **Right to left and TalkBack.** Check the screen in Arabic, and that TalkBack reads it in order.
-- **Tests.** Add a new screen to `MainScreenAccessibilityTest`/`LargeTextTest` or
+- **Tests.** Add a new screen to `ScreenCatalogue` (`ScreenCatalogueCoverageTest` fails without it; it is
+  audited at 200 % in en, de, ru and ar, and an accepted problem goes in `ScreenCatalogueKnown` with a
+  reason, never to hide a new one), and to `MainScreenAccessibilityTest`/`LargeTextTest` or
   `WorkoutScreensAccessibilityTest` (tap targets via `tapTargetProblems`, text via `textFitProblems`);
   `CalmPaletteContrastTest` covers the colours.
 

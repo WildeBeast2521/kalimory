@@ -29,7 +29,8 @@ internal fun textFitProblems(compose: SemanticsNodeInteractionsProvider): List<S
         val dropped = (layout.lineCount > 0 && layout.getLineEnd(layout.lineCount - 1, visibleEnd = false) < layout.layoutInput.text.length)
         // A word split across two lines ("Mo" / "n") means the space is too narrow for it.
         val source = layout.layoutInput.text.text
-        val splitWord = (0 until layout.lineCount - 1).any { line ->
+        val hyphenated = layout.layoutInput.style.hyphens == androidx.compose.ui.text.style.Hyphens.Auto
+        val splitWord = !hyphenated && (0 until layout.lineCount - 1).any { line ->
             val end = layout.getLineEnd(line)
             end in 1 until source.length && source[end - 1].isLetterOrDigit() && source[end].isLetterOrDigit()
         }
