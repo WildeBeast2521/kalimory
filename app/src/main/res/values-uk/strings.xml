@@ -234,6 +234,7 @@
     </plurals>
     <string name="notification_workout_title">Триває тренування</string>
     <string name="todo_empty">Список справ поки порожній</string>
+    <string name="todo_deleted">Завдання видалено</string>
     <string name="timer_settings_description">Налаштуйте таймери для цієї вправи. Залиште порожнім, щоб використовувати значення за замовчуванням.</string>
     <string name="nav_save_and_exit">Зберегти і вийти</string>
     <string name="graph_type_total">Разом</string>
@@ -410,7 +411,6 @@
     <string name="todo_tab_intervals">Інтервали</string>
     <string name="todo_tab_groups">Групи</string>
     <string name="todo_no_groups">Немає груп</string>
-    <string name="todo_delete_confirm_message">Видалити «%s» зі списку завдань?</string>
     <string name="todo_no_programs">Немає програм</string>
     <string name="todo_no_intervals">Немає інтервалів</string>
     <string name="todo_add_items">Додати елементи</string>
@@ -1125,5 +1125,4 @@
     <string name="delete_group_title">Видалити цю групу?</string>
     <string name="delete_exercise_title">Видалити цю вправу?</string>
     <string name="delete_workout_title">Видалити це тренування?</string>
-    <string name="delete_task_title">Видалити це завдання?</string>
 </resources>

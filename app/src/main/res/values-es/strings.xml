@@ -370,6 +370,7 @@
     <string name="body_weight_import_undo">Deshacer la última importación (%1$d)</string>
     <string name="csv_not_recognised">Este archivo no es un CSV de grupos, ejercicios, registros o peso corporal</string>
     <string name="todo_empty">Tu lista de tareas está vacía</string>
+    <string name="todo_deleted">Tarea eliminada</string>
     <string name="todo_all_added">Todos los ejercicios ya están en la lista</string>
     <string name="todo_drag_to_reorder">Arrastra para reordenar</string>
     <string name="todo_choose_mode">Elegir modo</string>
@@ -380,7 +381,6 @@
     <string name="todo_tab_intervals">Intervalos</string>
     <string name="todo_tab_groups">Grupos</string>
     <string name="todo_no_groups">Sin grupos</string>
-    <string name="todo_delete_confirm_message">¿Eliminar \"%s\" de ToDo?</string>
     <string name="todo_no_programs">Sin programas</string>
     <string name="todo_no_intervals">Sin intervalos</string>
     <string name="todo_add_items">Añadir elementos</string>
@@ -1148,5 +1148,4 @@
     <string name="delete_group_title">¿Eliminar este grupo?</string>
     <string name="delete_exercise_title">¿Eliminar este ejercicio?</string>
     <string name="delete_workout_title">¿Eliminar este entrenamiento?</string>
-    <string name="delete_task_title">¿Eliminar esta tarea?</string>
 </resources>
