@@ -1,5 +1,9 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.view
 
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.AppSheet
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.ExerciseBadges
 import io.github.gonbei774.calisthenicsmemory.util.AppClock
@@ -113,7 +117,7 @@ internal fun historyCards(records: List<HistorySet>): List<SessionInfo> =
                 .thenByDescending { it.time }
         )
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class, ExperimentalLayoutApi::class)
 @Composable
 fun ViewScreen(
     viewModel: TrainingViewModel,
@@ -226,38 +230,24 @@ fun ViewScreen(
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
-            // The same large title as the other primary destinations, with its shortcuts at the end. At large text
-            // three icons would squeeze the title, so they sit in a row of their own under it.
-            val title = @Composable { modifier: Modifier ->
+            // The same large title as the other primary destinations. Its three shortcuts are labelled
+            // chips under it, not three unlabelled icons; they wrap when a large font leaves no room.
+            Column {
                 Text(
                     text = stringResource(R.string.nav_progress),
                     style = MaterialTheme.typography.displaySmall,
                     color = MaterialTheme.colorScheme.onBackground,
-                    modifier = modifier
+                    modifier = Modifier
                         .semantics { heading() }
                         .padding(start = Spacing.l, end = Spacing.l, top = Spacing.xl, bottom = Spacing.s)
                 )
-            }
-            val shortcuts = @Composable { top: androidx.compose.ui.unit.Dp ->
-                IconButton(onClick = onOpenWeeklyReview, modifier = Modifier.padding(top = top)) {
-                    Icon(AppIcons.Chart, contentDescription = stringResource(R.string.weekly_review_open), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                IconButton(onClick = onOpenBodyWeight, modifier = Modifier.padding(top = top)) {
-                    Icon(AppIcons.BodyWeight, contentDescription = stringResource(R.string.body_weight_title), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                IconButton(onClick = onOpenBodyMap, modifier = Modifier.padding(top = top, end = Spacing.s)) {
-                    Icon(AppIcons.BodyMap, contentDescription = stringResource(R.string.body_map_open), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-            }
-            if (isLargeFontScale()) {
-                Column {
-                    title(Modifier.fillMaxWidth())
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { shortcuts(0.dp) }
-                }
-            } else {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    title(Modifier.weight(1f))
-                    shortcuts(Spacing.xl)
+                FlowRow(
+                    Modifier.fillMaxWidth().padding(horizontal = Spacing.l),
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.s),
+                ) {
+                    ShortcutChip(stringResource(R.string.weekly_review_open), AppIcons.Chart, onOpenWeeklyReview)
+                    ShortcutChip(stringResource(R.string.body_map_open), AppIcons.BodyMap, onOpenBodyMap)
+                    ShortcutChip(stringResource(R.string.body_weight_title), AppIcons.BodyWeight, onOpenBodyWeight)
                 }
             }
         },
@@ -1359,5 +1349,16 @@ fun calculateChallengeStatus(
         status = status,
         achievementRate = bestRate,
         lastAchievedDate = null
+    )
+}
+/** One of Progress's shortcuts to another view of the same data. */
+@Composable
+private fun ShortcutChip(label: String, icon: androidx.compose.ui.graphics.vector.ImageVector, onClick: () -> Unit) {
+    androidx.compose.material3.AssistChip(
+        onClick = onClick,
+        label = { Text(label) },
+        leadingIcon = { Icon(icon, contentDescription = null, modifier = Modifier.size(androidx.compose.material3.AssistChipDefaults.IconSize)) },
+        // The label is also the description, as the icon buttons these replace were named.
+        modifier = Modifier.semantics { contentDescription = label },
     )
 }
