@@ -2,6 +2,10 @@
 
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.showUndo
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarHost
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.TopBarAction
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.RowAction
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.RowMenu
@@ -81,14 +85,30 @@ fun ToDoScreen(
     onNavigateToProgramPreview: (Long) -> Unit,
     onNavigateToIntervalPreview: (Long) -> Unit
 ) {
-    val todoTasks by viewModel.todoTasks.collectAsState()
+    val allTodoTasks by viewModel.todoTasks.collectAsState()
+    // A deleted task leaves the list at once and is removed for real only when Undo is not tapped.
+    var hiddenTasks by remember { mutableStateOf(emptySet<Long>()) }
+    val todoTasks = remember(allTodoTasks, hiddenTasks) { allTodoTasks.filter { it.id !in hiddenTasks } }
+    val snackbar = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    val taskDeletedText = stringResource(R.string.todo_deleted)
+    val undoText = stringResource(R.string.undo)
+    val deleteTask: (TodoTask) -> Unit = delete@{ task ->
+        // A swipe can report twice; a second report must not replace the snackbar that offers Undo.
+        if (task.id in hiddenTasks) return@delete
+        hiddenTasks = hiddenTasks + task.id
+        scope.launch {
+            val undone = snackbar.showUndo(taskDeletedText, undoText)
+            if (!undone) viewModel.deleteTodoTask(task.id)
+            hiddenTasks = hiddenTasks - task.id
+        }
+    }
     val exercises by viewModel.exercises.collectAsState()
     val groups by viewModel.groups.collectAsState()
     val programs by viewModel.programs.collectAsState()
     val intervalPrograms by viewModel.intervalPrograms.collectAsState()
     var showAddDialog by remember { mutableStateOf(false) }
     var repeatDialogTask by remember { mutableStateOf<TodoTask?>(null) }
-    var deleteConfirmTask by remember { mutableStateOf<TodoTask?>(null) }
 
     // Map IDs to objects for display
     val exerciseMap = remember(exercises) {
@@ -159,6 +179,7 @@ fun ToDoScreen(
     Scaffold(
         modifier = Modifier.nestedScroll(topBarScroll.nestedScrollConnection),
         topBar = { CalmTopBar(title = stringResource(R.string.todo_title), onBack = onNavigateBack, scrollBehavior = topBarScroll) },
+        snackbarHost = { SnackbarHost(snackbar) },
         floatingActionButton = {
             AppFab(onClick = { showAddDialog = true }, contentDescription = stringResource(R.string.add))
         }
@@ -209,7 +230,7 @@ fun ToDoScreen(
                                 val dismissState = rememberSwipeToDismissBoxState(
                                     confirmValueChange = { value ->
                                         if (value == SwipeToDismissBoxValue.EndToStart) {
-                                            deleteConfirmTask = task
+                                            deleteTask(task)
                                         }
                                         false
                                     }
@@ -239,7 +260,7 @@ fun ToDoScreen(
                                         onNavigateToProgramPreview = onNavigateToProgramPreview,
                                         onNavigateToIntervalPreview = onNavigateToIntervalPreview,
                                         onLongClick = { repeatDialogTask = task },
-                                        onDelete = { deleteConfirmTask = task }
+                                        onDelete = { deleteTask(task) }
                                     )
                                 }
                             }
@@ -260,7 +281,7 @@ fun ToDoScreen(
                             val dismissState = rememberSwipeToDismissBoxState(
                                 confirmValueChange = { value ->
                                     if (value == SwipeToDismissBoxValue.EndToStart) {
-                                        deleteConfirmTask = task
+                                        deleteTask(task)
                                     }
                                     false
                                 }
@@ -282,7 +303,7 @@ fun ToDoScreen(
                                     intervalProgramMap = intervalProgramMap,
                                     intervalExerciseCounts = intervalExerciseCounts,
                                     onLongClick = { repeatDialogTask = task },
-                                        onDelete = { deleteConfirmTask = task }
+                                        onDelete = { deleteTask(task) }
                                 )
                             }
                         }
@@ -293,33 +314,6 @@ fun ToDoScreen(
     }
 
     // Delete confirmation dialog
-    deleteConfirmTask?.let { task ->
-        val taskName = when (task.type) {
-            TodoTask.TYPE_EXERCISE -> exerciseMap[task.referenceId]?.name
-            TodoTask.TYPE_GROUP -> groupMap[task.referenceId]?.name
-            TodoTask.TYPE_PROGRAM -> programMap[task.referenceId]?.name
-            TodoTask.TYPE_INTERVAL -> intervalProgramMap[task.referenceId]?.name
-            else -> null
-        } ?: "?"
-        AlertDialog(
-            onDismissRequest = { deleteConfirmTask = null },
-            title = { Text(stringResource(R.string.delete_task_title), color = MaterialTheme.colorScheme.onSurface) },
-            text = { Text(stringResource(R.string.todo_delete_confirm_message, taskName), color = MaterialTheme.colorScheme.onSurface) },
-            confirmButton = {
-                Button(onClick = {
-                    viewModel.deleteTodoTask(task.id)
-                    deleteConfirmTask = null
-                }, colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error, contentColor = MaterialTheme.colorScheme.onError)) {
-                    Text(stringResource(R.string.delete))
-                }
-            },
-            dismissButton = {
-                OutlinedButton(onClick = { deleteConfirmTask = null }) {
-                    Text(stringResource(R.string.cancel))
-                }
-            })
-    }
-
     // Repeat days dialog
     repeatDialogTask?.let { task ->
         RepeatDaysDialog(

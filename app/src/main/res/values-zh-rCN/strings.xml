@@ -370,6 +370,7 @@
     <string name="body_weight_import_undo">撤销上次导入（%1$d）</string>
     <string name="csv_not_recognised">此文件不是分组、动作、记录或体重的 CSV 文件</string>
     <string name="todo_empty">待办清单是空的</string>
+    <string name="todo_deleted">已删除任务</string>
     <string name="todo_all_added">所有动作已添加到列表中</string>
     <string name="todo_drag_to_reorder">拖动以重新排序</string>
     <string name="todo_choose_mode">选择模式</string>
@@ -380,7 +381,6 @@
     <string name="todo_tab_intervals">间歇</string>
     <string name="todo_tab_groups">分组</string>
     <string name="todo_no_groups">无分组</string>
-    <string name="todo_delete_confirm_message">从ToDo中移除“%s”？</string>
     <string name="todo_no_programs">无计划</string>
     <string name="todo_no_intervals">无间歇</string>
     <string name="todo_add_items">添加项目</string>
@@ -1093,5 +1093,4 @@
     <string name="delete_group_title">删除此分组？</string>
     <string name="delete_exercise_title">删除此动作？</string>
     <string name="delete_workout_title">删除此训练？</string>
-    <string name="delete_task_title">删除此任务？</string>
 </resources>
