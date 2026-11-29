@@ -722,6 +722,7 @@
     <string name="workout_set_done">セット %1$d 完了</string>
     <string name="backup_last">最終バックアップ: %1$s</string>
     <string name="backup_never">バックアップはまだありません</string>
+    <string name="backup_reminder">トレーニングの記録はこの端末にだけあり、最近のバックアップがありません。</string>
     <string name="record_mixed_title">どのセットを記録しますか？</string>
     <string name="record_mixed_message">一部のセットだけ完了チェックが付いています（値のある %2$d セット中 %1$d）。値のあるすべてのセットを記録しますか？チェック済みのみにしますか？</string>
     <string name="record_all_sets">すべて記録（%1$d）</string>
