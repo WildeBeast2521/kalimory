@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.AppSheet
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.isLargeFontScale
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.MetricStepper
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SectionHeading
@@ -624,7 +625,7 @@ fun WorkoutScreen(
 
                     // ナビゲーションシート（中止・やり直し）
                     if (showNavigationSheet) {
-                        ModalBottomSheet(
+                        AppSheet(
                             onDismissRequest = { showNavigationSheet = false }
                         ) {
                             Column(
@@ -1764,7 +1765,7 @@ private fun TimerAbortSheet(
     onDismiss: () -> Unit,
     onAbort: () -> Unit
 ) {
-    ModalBottomSheet(
+    AppSheet(
         onDismissRequest = onDismiss
     ) {
         Column(

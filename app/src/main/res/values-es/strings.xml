@@ -419,6 +419,8 @@
     <string name="discard_changes_title">¿Descartar cambios?</string>
     <string name="discard_changes_message">Se perderán tus cambios.</string>
     <string name="discard">Descartar</string>
+    <string name="undo">Deshacer</string>
+    <string name="keep_editing">Seguir editando</string>
     <string name="program_exercises_required">Añade al menos un ejercicio</string>
     <string name="target_value_label">Objetivo</string>
     <string name="interval_seconds_label">Duración del descanso (seg.)</string>

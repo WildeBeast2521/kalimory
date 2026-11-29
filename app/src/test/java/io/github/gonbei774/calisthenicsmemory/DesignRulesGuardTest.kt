@@ -76,13 +76,10 @@ class DesignRulesGuardTest {
         ),
     )
 
-    @Test fun `bottom sheets share one wrapper`() = ratchet(
-        "ModalBottomSheet(",
-        offenders({ Regex("""\bModalBottomSheet\(""").containsMatchIn(it) }),
-        listOf(
-            "ui/screens/WorkoutScreen.kt", "ui/screens/view/ViewScreen.kt", "ui/screens/catalogue/CatalogueScreens.kt", "ui/screens/whatsnew/WhatsNewSheet.kt",
-        ).associateWith { "Direct ModalBottomSheet; moves to the AppSheet wrapper (Phase 2)" },
-    )
+    @Test fun `bottom sheets share one wrapper`() {
+        val found = offenders({ Regex("""\bModalBottomSheet\(""").containsMatchIn(it) })
+        assertEquals(setOf("ui/components/common/AppSheet.kt"), found)
+    }
 
     @Test fun `a dialog asks and a sheet collects input`() {
         val form = Regex("""\b(OutlinedTextField|TextField|BasicTextField|NumberStepper|MetricStepper|RadioButton|NumberStepButton|ConnectedChoices)\(""")

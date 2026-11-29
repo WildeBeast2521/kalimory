@@ -686,6 +686,8 @@
     <string name="discard_changes_title">تجاهل التغييرات؟</string>
     <string name="discard_changes_message">ستفقد تغييراتك.</string>
     <string name="discard">تجاهل</string>
+    <string name="undo">تراجع</string>
+    <string name="keep_editing">متابعة التعديل</string>
     <string name="program_exercises_required">أضف تمرينًا واحدًا على الأقل</string>
     <string name="program_validation_missing_sets">بعض التمارين بلا مجموعات</string>
     <string name="exercise_settings">إعدادات التمرين</string>

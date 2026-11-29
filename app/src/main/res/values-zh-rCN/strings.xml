@@ -417,6 +417,8 @@
     <string name="discard_changes_title">放弃更改？</string>
     <string name="discard_changes_message">你的更改将丢失。</string>
     <string name="discard">放弃</string>
+    <string name="undo">撤销</string>
+    <string name="keep_editing">继续编辑</string>
     <string name="program_exercises_required">请至少添加一个动作</string>
     <string name="target_value_label">目标</string>
     <string name="interval_seconds_label">休息时长（秒）</string>

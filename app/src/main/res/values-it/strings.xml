@@ -419,6 +419,8 @@
     <string name="discard_changes_title">Annullare le modifiche?</string>
     <string name="discard_changes_message">Le modifiche andranno perse.</string>
     <string name="discard">Annulla</string>
+    <string name="undo">Annulla</string>
+    <string name="keep_editing">Continua a modificare</string>
     <string name="program_exercises_required">Aggiungi almeno un esercizio</string>
     <string name="target_value_label">Obiettivo</string>
     <string name="interval_seconds_label">Durata riposo (sec.)</string>
