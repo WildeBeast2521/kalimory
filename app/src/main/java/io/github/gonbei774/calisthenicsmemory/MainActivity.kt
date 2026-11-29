@@ -99,7 +99,6 @@ import io.github.gonbei774.calisthenicsmemory.ui.screens.catalogue.CatalogueChai
 import io.github.gonbei774.calisthenicsmemory.ui.screens.catalogue.CatalogueScreen
 import io.github.gonbei774.calisthenicsmemory.ui.screens.library.LibraryScreen
 import io.github.gonbei774.calisthenicsmemory.ui.screens.today.ResumableWorkout
-import io.github.gonbei774.calisthenicsmemory.ui.screens.today.StartWorkoutMenu
 import io.github.gonbei774.calisthenicsmemory.ui.screens.today.TodayScreen
 import io.github.gonbei774.calisthenicsmemory.ui.screens.summary.WorkoutSummaryScreen
 import io.github.gonbei774.calisthenicsmemory.ui.screens.train.TrainScreen
@@ -505,6 +504,10 @@ fun CalisthenicsMemoryApp(
                             when (destination) {
                                 PrimaryDestination.TODAY -> TodayScreen(
                                     viewModel = viewModel,
+                                    onStartWorkout = { currentScreen = Screen.Workout(fromToday = true) },
+                                    onStartProgram = { currentScreen = Screen.ProgramList },
+                                    onStartInterval = { currentScreen = Screen.IntervalList },
+                                    onLogPast = { currentScreen = Screen.Record() },
                                     onStartExercise = { id, target -> currentScreen = Screen.Workout(exerciseId = id, fromToday = true, suggestedTarget = target) },
                                     onOpenChain = { chainId -> currentScreen = Screen.CatalogueChain(chainId, fromHome = true) },
                                     onOpenWeeklyReview = { currentScreen = Screen.WeeklyReview },
@@ -576,16 +579,6 @@ fun CalisthenicsMemoryApp(
                                 )
                             }
                             }
-                        }
-                        // Today's Expressive FAB menu: start any kind of workout from the home screen.
-                        if (primaryDestination == PrimaryDestination.TODAY) {
-                            StartWorkoutMenu(
-                                onExercise = { currentScreen = Screen.Workout(fromToday = true) },
-                                onProgram = { currentScreen = Screen.ProgramList },
-                                onInterval = { currentScreen = Screen.IntervalList },
-                                onLogPast = { currentScreen = Screen.Record() },
-                                modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
-                            )
                         }
                         }
                         // The navigation bar belongs to the home screens and slides with them. It steps

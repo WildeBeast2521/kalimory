@@ -1,5 +1,11 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.today
 
+import androidx.compose.material3.OutlinedButton
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.rungStates
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.Rungs
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SectionHeading
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.FitText
 import androidx.compose.ui.unit.Dp
@@ -224,9 +230,10 @@ internal fun TodayRow(icon: ImageVector, name: String, kind: String, trailing: I
 
 /**
  * The one thing to do next, large: a workout to resume, or the first thing due. Everything
- * else on Today stays quiet around it.
+ * else on Today stays quiet around it. A program shows one rung per exercise ([rungs]), and a
+ * second button ([secondaryLabel]) offers the other ways to start.
  */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun HeroCard(
     label: String,
@@ -235,59 +242,57 @@ internal fun HeroCard(
     action: String,
     icon: ImageVector,
     onClick: () -> Unit,
+    rungs: Int = 0,
+    secondaryLabel: String? = null,
+    onSecondary: (() -> Unit)? = null,
 ) {
     val scheme = MaterialTheme.colorScheme
     // One card for every "what to do now" moment (resume, next up, start from scratch), on Today
-    // and Train alike: a tonal container with the app's primary only on the badge and the button.
-    val container = scheme.surfaceContainerHigh
-    val content = scheme.onSurface
+    // and Train alike: a container with a faint spruce tint, and the primary on the badge and button.
+    val container = lerp(scheme.surfaceContainerHigh, scheme.primaryContainer, HERO_TINT)
     Surface(
         onClick = onClick,
         shape = MaterialTheme.shapes.extraLarge,
         color = container,
-        contentColor = content,
+        contentColor = scheme.onSurface,
         modifier = Modifier.fillMaxWidth(),
     ) {
-      Box {
-        // One large, faint organic shape in the corner gives the card depth without noise.
-        Box(
-            Modifier
-                .align(Alignment.TopEnd)
-                .offset(x = 72.dp, y = (-56).dp)
-                .size(240.dp)
-                .rotate(18f)
-                .clip(MaterialShapes.Cookie9Sided.toShape())
-                .background(content.copy(alpha = 0.07f))
-        )
         Column(Modifier.padding(Spacing.xl)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                ShapeBadge(
-                    icon,
-                    container = scheme.primaryContainer,
-                    content = scheme.onPrimaryContainer,
-                )
+                ShapeBadge(icon, container = scheme.primary, content = scheme.onPrimary)
                 Spacer(Modifier.width(Spacing.m))
                 Text(label, style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { heading() })
             }
             Spacer(Modifier.height(Spacing.xl))
             Text(title, style = MaterialTheme.typography.headlineMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Spacer(Modifier.height(Spacing.xs))
-            Text(detail, style = MaterialTheme.typography.bodyLarge, color = content.copy(alpha = 0.8f))
+            Text(detail, style = MaterialTheme.typography.bodyLarge, color = scheme.onSurfaceVariant)
+            if (rungs > 1) {
+                Spacer(Modifier.height(Spacing.l))
+                Rungs(rungStates(rungs, done = 0), pluralStringResource(R.plurals.exercise_count, rungs, rungs))
+            }
             Spacer(Modifier.height(Spacing.xl))
-            Button(
-                onClick = onClick,
-                shape = CircleShape,
-                contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
-            ) {
-                // The play icon every Start button in the app carries.
-                Icon(AppIcons.Play, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
-                Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                Text(action, style = MaterialTheme.typography.labelLarge)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                Button(
+                    onClick = onClick,
+                    shape = CircleShape,
+                    contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
+                ) {
+                    // The play icon every Start button in the app carries.
+                    Icon(AppIcons.Play, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                    Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+                    Text(action, style = MaterialTheme.typography.labelLarge)
+                }
+                if (secondaryLabel != null && onSecondary != null) {
+                    OutlinedButton(onClick = onSecondary) { Text(secondaryLabel) }
+                }
             }
         }
-      }
     }
 }
+
+/** How much of the primary container tints the hero card. */
+private const val HERO_TINT = 0.45f
 
 /** A heading kept close to its rows, with a way to see and edit everything in it when there is one. */
 @Composable

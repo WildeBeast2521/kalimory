@@ -18,7 +18,6 @@ alpha	ui/screens/ShareHubScreen.kt	4
 alpha	ui/screens/ToDoScreen.kt	6
 alpha	ui/screens/WorkoutScreen.kt	4
 alpha	ui/screens/WorkoutSetCard.kt	1
-alpha	ui/screens/today/TodayParts.kt	2
 alpha	ui/screens/view/CalendarView.kt	6
 alpha	ui/screens/view/GraphView.kt	18
 alpha	ui/screens/view/ViewScreen.kt	5
@@ -177,7 +176,6 @@ paddingDp	ui/screens/ToDoScreen.kt	38
 paddingDp	ui/screens/WorkoutScreen.kt	28
 paddingDp	ui/screens/WorkoutSetCard.kt	2
 paddingDp	ui/screens/today/TodayParts.kt	1
-paddingDp	ui/screens/today/TodayScreen.kt	1
 paddingDp	ui/screens/view/CalendarView.kt	7
 paddingDp	ui/screens/view/GraphView.kt	14
 paddingDp	ui/screens/view/ProgressTabRow.kt	2

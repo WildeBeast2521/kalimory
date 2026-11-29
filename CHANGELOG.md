@@ -16,6 +16,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Changed
 
+- Today has no floating button: the next-up card shows a rung per exercise and a Start a workout button that opens the four ways to train. The week reads "2 of 7 days". ([#321](https://github.com/WildeBeast2521/kalimory/pull/321))
 - Empty lists show an outline of what will appear and a button for the next step, and Body weight keeps one Add button. ([#318](https://github.com/WildeBeast2521/kalimory/pull/318))
 - The rest timer is a cool slate, apart from the brass of a running set. ([#316](https://github.com/WildeBeast2521/kalimory/pull/316))
 - The muscle figure on an exercise step shows muscles in spruce instead of red. ([#316](https://github.com/WildeBeast2521/kalimory/pull/316))
