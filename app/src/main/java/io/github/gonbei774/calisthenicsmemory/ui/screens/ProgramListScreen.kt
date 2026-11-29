@@ -77,7 +77,12 @@ fun ProgramListScreen(
     ) { paddingValues ->
         if (programs.isEmpty()) {
             // Empty state
-            EmptyState(text = stringResource(R.string.program_empty), modifier = Modifier.padding(paddingValues))
+            EmptyState(
+                text = stringResource(R.string.program_empty),
+                actionLabel = stringResource(R.string.new_program),
+                onAction = { onNavigateToEdit(null) },
+                modifier = Modifier.padding(paddingValues),
+            )
         } else {
             // Program list with swipe-to-delete
             val copySuffix = stringResource(R.string.program_copy_suffix)

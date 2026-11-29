@@ -48,6 +48,7 @@ import io.github.gonbei774.calisthenicsmemory.data.BodyWeight
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.AppFab
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.CalmTopBar
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.DestructiveButton
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.EmptyGhost
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.EmptyState
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SwipeToDeleteBackground
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.kgStringToG
@@ -105,10 +106,18 @@ internal fun BodyWeightContent(
     Scaffold(
         modifier = Modifier.nestedScroll(topBarScroll.nestedScrollConnection),
         topBar = { CalmTopBar(title = stringResource(R.string.body_weight_title), onBack = onNavigateBack, scrollBehavior = topBarScroll) },
-        floatingActionButton = { AppFab(onClick = { editingId = -1L }, contentDescription = stringResource(R.string.body_weight_add)) },
+        // While empty, the empty state carries the one Add button.
+        floatingActionButton = { if (weights.isNotEmpty()) AppFab(onClick = { editingId = -1L }, contentDescription = stringResource(R.string.body_weight_add)) },
     ) { padding ->
         if (weights.isEmpty()) {
-            Box(Modifier.padding(padding)) { EmptyState(stringResource(R.string.body_weight_empty)) }
+            Box(Modifier.padding(padding)) {
+                EmptyState(
+                    text = stringResource(R.string.body_weight_empty),
+                    actionLabel = stringResource(R.string.body_weight_add),
+                    onAction = { editingId = -1L },
+                    ghost = EmptyGhost.Chart,
+                )
+            }
         } else {
             LazyColumn(
                 Modifier.fillMaxSize().padding(padding),

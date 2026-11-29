@@ -130,7 +130,12 @@ fun CreateScreen(
         }
     ) { paddingValues ->
         if (hierarchicalData.isEmpty()) {
-            EmptyState(text = stringResource(R.string.no_exercises_add_with_plus), modifier = Modifier.padding(paddingValues))
+            EmptyState(
+                text = stringResource(R.string.no_exercises_yet_workout),
+                actionLabel = stringResource(R.string.guide_add_exercise),
+                onAction = { showAddDialog = true },
+                modifier = Modifier.padding(paddingValues),
+            )
         } else {
             // 階層データを3つに分離
             val favoriteGroup = hierarchicalData.firstOrNull {

@@ -220,7 +220,6 @@
     <string name="graph_type_max">最大</string>
     <string name="graph_type_total">合計</string>
     <!-- Additional hardcoded strings that need to be moved -->
-    <string name="no_exercises_add_with_plus">種目がまだありません\n右下の + ボタンから追加してください</string>
     <string name="delete_group_confirm_message">「%s」を削除しますか？\nこのグループの種目は「グループなし」に移動します。</string>
     <string name="delete_exercise_confirm_title">「%s」を削除しますか？</string>
     <string name="delete_exercise_record_count">削除される記録: %d件</string>
