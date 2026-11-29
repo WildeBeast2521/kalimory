@@ -426,8 +426,10 @@
     <string name="program_use_previous">Vorherig</string>
     <!-- Exit Workout Confirmation -->
     <string name="exit_workout_title">Training abbrechen?</string>
-    <string name="exit_workout_message">Nicht gespeicherte Sätze gehen verloren. Mit „Speichern &amp; Beenden“ bleiben sie erhalten.</string>
+    <string name="exit_workout_message">Nicht gespeicherte Sätze gehen verloren.</string>
     <string name="exit_workout_confirm">Abbrechen</string>
+    <string name="workout_paused">Training pausiert</string>
+    <string name="keep_training">Weiter trainieren</string>
     <!-- Discard Result Confirmation -->
     <!-- Missing keys -->
     <string name="interval_short">Pause:</string>

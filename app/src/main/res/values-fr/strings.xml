@@ -431,8 +431,10 @@
     <string name="program_use_previous">Précédent</string>
     <!-- Exit Workout Confirmation -->
     <string name="exit_workout_title">Quitter l\'entraînement ?</string>
-    <string name="exit_workout_message">Les séries non enregistrées seront perdues. Utilisez « Sauvegarder et quitter » pour les garder.</string>
+    <string name="exit_workout_message">Les séries non enregistrées seront perdues.</string>
     <string name="exit_workout_confirm">Quitter</string>
+    <string name="workout_paused">Entraînement en pause</string>
+    <string name="keep_training">Continuer l’entraînement</string>
     <!-- Discard Result Confirmation -->
     <!-- Missing keys -->
     <string name="interval_short">Repos :</string>

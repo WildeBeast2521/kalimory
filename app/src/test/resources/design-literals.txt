@@ -173,7 +173,7 @@ paddingDp	ui/screens/RecordScreen.kt	18
 paddingDp	ui/screens/SettingsScreenNew.kt	1
 paddingDp	ui/screens/ShareHubScreen.kt	13
 paddingDp	ui/screens/ToDoScreen.kt	38
-paddingDp	ui/screens/WorkoutScreen.kt	28
+paddingDp	ui/screens/WorkoutScreen.kt	24
 paddingDp	ui/screens/WorkoutSetCard.kt	2
 paddingDp	ui/screens/today/TodayParts.kt	1
 paddingDp	ui/screens/view/CalendarView.kt	7

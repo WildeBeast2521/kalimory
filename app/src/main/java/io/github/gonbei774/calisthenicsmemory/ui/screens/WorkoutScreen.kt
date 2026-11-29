@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutPausedSheet
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.AppSheet
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.isLargeFontScale
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.MetricStepper
@@ -623,48 +624,23 @@ fun WorkoutScreen(
                         }
                     }
 
-                    // ナビゲーションシート（中止・やり直し）
+                    // The paused-workout sheet: keep training, restart the set, or save and exit.
                     if (showNavigationSheet) {
-                        AppSheet(
-                            onDismissRequest = { showNavigationSheet = false }
-                        ) {
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 20.dp)
-                                    .padding(bottom = 32.dp),
-                                verticalArrangement = Arrangement.spacedBy(12.dp)
-                            ) {
-                                OutlinedButton(
-                                    onClick = {
-                                        showNavigationSheet = false
-                                        onRetry()
-                                    },
-                                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                                ) {
-                                    Text(
-                                        text = stringResource(R.string.retry_set_button),
-                                        style = MaterialTheme.typography.bodyLarge
-                                    )
+                        WorkoutPausedSheet(
+                            onKeepTraining = { showNavigationSheet = false },
+                            onRestartSet = {
+                                showNavigationSheet = false
+                                onRetry()
+                            },
+                            onSave = {
+                                showNavigationSheet = false
+                                val currentSet = step.session.sets.getOrNull(step.currentSetIndex)
+                                if (currentSet != null) {
+                                    currentSet.isSkipped = true
                                 }
-                                Button(
-                                    onClick = {
-                                        showNavigationSheet = false
-                                        val currentSet = step.session.sets.getOrNull(step.currentSetIndex)
-                                        if (currentSet != null) {
-                                            currentSet.isSkipped = true
-                                        }
-                                        onAbort(step.session)
-                                    },
-                                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                                ) {
-                                    Text(
-                                        text = stringResource(R.string.save_and_exit_button),
-                                        style = MaterialTheme.typography.bodyLarge
-                                    )
-                                }
-                            }
-                        }
+                                onAbort(step.session)
+                            },
+                        )
                     }
                 }
                 is WorkoutStep.Interval -> {
@@ -1765,27 +1741,7 @@ private fun TimerAbortSheet(
     onDismiss: () -> Unit,
     onAbort: () -> Unit
 ) {
-    AppSheet(
-        onDismissRequest = onDismiss
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp)
-                .padding(bottom = 32.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            Button(
-                onClick = onAbort,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-            ) {
-                Text(
-                    text = stringResource(R.string.save_and_exit_button),
-                    style = MaterialTheme.typography.bodyLarge
-                )
-            }
-        }
-    }
+    WorkoutPausedSheet(onKeepTraining = onDismiss, onSave = onAbort)
 }
 
 // 開始前インターバル
