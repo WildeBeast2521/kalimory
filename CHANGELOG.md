@@ -13,6 +13,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 ### Added
 
 - The workout notification has a Skip rest button during rests. ([#327](https://github.com/WildeBeast2521/kalimory/pull/327))
+- Deleting a To Do task is immediate and can be undone. ([#326](https://github.com/WildeBeast2521/kalimory/pull/326))
 - Settings reminds you to back up when you have training history and no backup in 30 days. ([#325](https://github.com/WildeBeast2521/kalimory/pull/325))
 - Deleting a body weight entry is immediate and can be undone. ([#320](https://github.com/WildeBeast2521/kalimory/pull/320))
 
