@@ -431,8 +431,10 @@
     <string name="program_use_previous">Anterior</string>
     <!-- Exit Workout Confirmation -->
     <string name="exit_workout_title">¿Salir del entrenamiento?</string>
-    <string name="exit_workout_message">Las series sin guardar se perderán. Usa Guardar y salir para conservarlas.</string>
+    <string name="exit_workout_message">Las series sin guardar se perderán.</string>
     <string name="exit_workout_confirm">Salir</string>
+    <string name="workout_paused">Entrenamiento en pausa</string>
+    <string name="keep_training">Seguir entrenando</string>
     <!-- Discard Result Confirmation -->
     <!-- Missing keys -->
     <string name="interval_short">Descanso:</string>

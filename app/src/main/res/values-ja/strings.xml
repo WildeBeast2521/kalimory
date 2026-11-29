@@ -488,8 +488,10 @@
     <string name="complete_with_time">完了（%d秒で記録）</string>
     <!-- Exit Workout Confirmation -->
     <string name="exit_workout_title">トレーニングを中断しますか？</string>
-    <string name="exit_workout_message">保存していないセットは失われます。残すには「保存して終了」を使ってください。</string>
+    <string name="exit_workout_message">保存していないセットは失われます。</string>
     <string name="exit_workout_confirm">中断する</string>
+    <string name="workout_paused">ワークアウトを一時停止中</string>
+    <string name="keep_training">トレーニングを続ける</string>
     <!-- Discard Result Confirmation -->
     <!-- Short labels -->
     <string name="interval_short">休憩:</string>

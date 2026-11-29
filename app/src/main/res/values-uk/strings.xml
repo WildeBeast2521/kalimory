@@ -353,6 +353,8 @@
     <string name="record_weight_for_graph">Записувати вагу для цієї вправи</string>
     <string name="show_all">Показати всі</string>
     <string name="exit_workout_confirm">Вийти</string>
+    <string name="workout_paused">Тренування призупинено</string>
+    <string name="keep_training">Продовжити тренування</string>
     <string name="nav_jump">Перейти</string>
     <string name="nav_redo">Повторити</string>
     <string name="app_description">Додаток для запису тренувань із власною вагою</string>
@@ -364,7 +366,7 @@
     <string name="legend_distance">Відстань</string>
     <string name="invert">Обернути</string>
     <string name="program_result_zero_warning">Підходи з 0 зберігаються як пропущені й не показуються в історії.</string>
-    <string name="exit_workout_message">Незбережені підходи буде втрачено. Щоб зберегти їх, натисніть «Зберегти і вийти».</string>
+    <string name="exit_workout_message">Незбережені підходи буде втрачено.</string>
     <string name="exit_workout_title">Закрити тренування?</string>
     <string name="current_language">Поточна: %s</string>
     <string name="nav_current">Поточна</string>

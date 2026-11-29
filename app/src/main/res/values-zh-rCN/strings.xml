@@ -429,8 +429,10 @@
     <string name="program_use_previous">上次值</string>
     <!-- Exit Workout Confirmation -->
     <string name="exit_workout_title">退出训练？</string>
-    <string name="exit_workout_message">未保存的组将会丢失。要保留它们，请使用“保存并退出”。</string>
+    <string name="exit_workout_message">未保存的组将会丢失。</string>
     <string name="exit_workout_confirm">退出</string>
+    <string name="workout_paused">训练已暂停</string>
+    <string name="keep_training">继续训练</string>
     <!-- Discard Result Confirmation -->
     <!-- Missing keys -->
     <string name="interval_short">休息:</string>
