@@ -241,7 +241,7 @@
         <item quantity="many">إكمال (%d تكرارًا)</item>
         <item quantity="other">إكمال (%d تكرار)</item>
     </plurals>
-    <string name="exit_workout_message">ستُفقد المجموعات غير المحفوظة. استخدم «حفظ وخروج» للاحتفاظ بها.</string>
+    <string name="exit_workout_message">ستُفقد المجموعات غير المحفوظة.</string>
     <string name="new_interval_program">فاصل جديد</string>
     <string name="edit_interval_program">تعديل الفاصل</string>
     <string name="interval_delete_program">حذف الفاصل</string>
@@ -711,6 +711,8 @@
     <string name="record_set_to_target">تعيين إلى الهدف (%1$d %2$s)</string>
     <string name="exit_workout_title">الخروج من التمرين؟</string>
     <string name="exit_workout_confirm">خروج</string>
+    <string name="workout_paused">التمرين متوقف مؤقتًا</string>
+    <string name="keep_training">متابعة التمرين</string>
     <string name="dynamic_count_sound_label">مؤقت التكرارات</string>
     <string name="dynamic_count_sound_description">يعدّ التكرارات بسرعتك مع صوت لكل تكرار. عند الإيقاف: العدّ بـ − و +</string>
     <string name="isometric_interval_sound_label">صوت أثناء الثبات</string>
