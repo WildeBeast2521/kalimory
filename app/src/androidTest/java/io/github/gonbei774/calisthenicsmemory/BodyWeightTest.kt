@@ -54,7 +54,8 @@ class BodyWeightTest {
         runBlocking { database.bodyWeightDao().insert(io.github.gonbei774.calisthenicsmemory.data.BodyWeight(date = "2020-01-01", weightG = 70_000)) }
         openBodyWeight()
         rule.waitUntil(10_000) { rule.onAllNodes(hasText("70 kg")).fetchSemanticsNodes().isNotEmpty() }
-        rule.onNodeWithText("70 kg").performTouchInput { swipeLeft() }
+        // The whole row is the swipe target, not just its text.
+        rule.onNode(hasClickAction() and hasText("70 kg")).performTouchInput { swipeLeft() }
         rule.waitUntil(10_000) { rule.onAllNodes(hasText(text(R.string.undo))).fetchSemanticsNodes().isNotEmpty() }
         rule.onNodeWithText(text(R.string.undo)).performClick()
         rule.waitUntil(10_000) { rule.onAllNodes(hasText("70 kg")).fetchSemanticsNodes().isNotEmpty() }
