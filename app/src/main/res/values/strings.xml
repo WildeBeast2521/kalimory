@@ -516,8 +516,10 @@
     <string name="record_set_to_target">Set to target (%1$d %2$s)</string>
     <!-- Exit Workout Confirmation -->
     <string name="exit_workout_title">Exit workout?</string>
-    <string name="exit_workout_message">Sets you haven\'t saved will be lost. Use Save &amp; exit to keep them.</string>
+    <string name="exit_workout_message">Sets you haven\'t saved will be lost.</string>
     <string name="exit_workout_confirm">Exit</string>
+    <string name="workout_paused">Workout paused</string>
+    <string name="keep_training">Keep training</string>
     <!-- Discard Result Confirmation -->
     <!-- Sound Settings (Program Confirm) -->
     <string name="dynamic_count_sound_label">Rep timer</string>

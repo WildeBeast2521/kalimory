@@ -431,8 +431,10 @@
     <string name="program_use_previous">Precedente</string>
     <!-- Exit Workout Confirmation -->
     <string name="exit_workout_title">Uscire dall\'allenamento?</string>
-    <string name="exit_workout_message">Le serie non salvate andranno perse. Usa Salva ed esci per conservarle.</string>
+    <string name="exit_workout_message">Le serie non salvate andranno perse.</string>
     <string name="exit_workout_confirm">Esci</string>
+    <string name="workout_paused">Allenamento in pausa</string>
+    <string name="keep_training">Continua ad allenarti</string>
     <!-- Discard Result Confirmation -->
     <!-- Missing keys -->
     <string name="interval_short">Riposo:</string>

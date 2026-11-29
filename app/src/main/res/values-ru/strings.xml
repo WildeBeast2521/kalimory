@@ -295,7 +295,7 @@
         <item quantity="many">Завершить (%d повторений)</item>
         <item quantity="other">Завершить (%d повторений)</item>
     </plurals>
-    <string name="exit_workout_message">Несохранённые подходы будут потеряны. Чтобы сохранить их, нажмите «Сохранить и выйти».</string>
+    <string name="exit_workout_message">Несохранённые подходы будут потеряны.</string>
     <string name="new_interval_program">Новый интервал</string>
     <string name="edit_interval_program">Изменить интервал</string>
     <string name="interval_delete_program">Удалить интервал</string>
@@ -699,6 +699,8 @@
     <string name="record_set_to_target">По цели (%1$d %2$s)</string>
     <string name="exit_workout_title">Выйти из тренировки?</string>
     <string name="exit_workout_confirm">Выйти</string>
+    <string name="workout_paused">Тренировка на паузе</string>
+    <string name="keep_training">Продолжить тренировку</string>
     <string name="dynamic_count_sound_label">Таймер повторений</string>
     <string name="dynamic_count_sound_description">Считает повторения в вашем темпе со звуком на каждое. Выкл.: счёт кнопками − и +</string>
     <string name="isometric_interval_sound_label">Звук во время удержания</string>
