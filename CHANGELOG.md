@@ -18,6 +18,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Changed
 
+- Progress towards a standard, an exercise's goal and a program's sets show as rungs instead of a wavy line. ([#328](https://github.com/WildeBeast2521/kalimory/pull/328))
 - Progress shows its three shortcuts as labelled chips instead of unlabelled icons. ([#323](https://github.com/WildeBeast2521/kalimory/pull/323))
 - The workout menu is a Workout paused sheet with Keep training first, and the exit message no longer names a button it does not have. ([#322](https://github.com/WildeBeast2521/kalimory/pull/322))
 - Today has no floating button: the next-up card shows a rung per exercise and a Start a workout button that opens the four ways to train. The week reads "2 of 7 days". ([#321](https://github.com/WildeBeast2521/kalimory/pull/321))

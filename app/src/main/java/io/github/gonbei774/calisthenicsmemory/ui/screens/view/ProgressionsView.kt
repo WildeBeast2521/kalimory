@@ -1,5 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.view
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.Rungs
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.fractionRungs
 import androidx.compose.foundation.layout.Box
 import io.github.gonbei774.calisthenicsmemory.data.v2.ExerciseKind
 import androidx.compose.foundation.layout.Arrangement
@@ -11,7 +13,6 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -102,13 +103,8 @@ private fun ChainCard(progress: ChainProgress, onClick: () -> Unit) {
                 Icon(AppIcons.Forward, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Text(progress.exercise.name, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurface)
-            // Brass while working towards the standard, spruce once it has been met (ADR 0004).
-            LinearWavyProgressIndicator(
-                progress = { progress.percent / 100f },
-                modifier = Modifier.fillMaxWidth(),
-                color = if (progress.mastered) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.tertiary,
-                trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-            )
+            // Spruce for what has been reached, with brass at the frontier while the standard is not met yet.
+            Rungs(fractionRungs(progress.percent / 100f, now = !progress.mastered), description = null)
             Row {
                 Text(
                     progress.lastSession?.let { session ->

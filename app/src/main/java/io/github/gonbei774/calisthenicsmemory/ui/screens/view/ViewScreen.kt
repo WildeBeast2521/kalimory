@@ -1,5 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.view
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.Rungs
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.fractionRungs
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -10,7 +12,6 @@ import io.github.gonbei774.calisthenicsmemory.util.AppClock
 import io.github.gonbei774.calisthenicsmemory.ui.components.countText
 import androidx.compose.animation.AnimatedVisibility
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.CalmSearchField
-import androidx.compose.material3.LinearWavyProgressIndicator
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
 import io.github.gonbei774.calisthenicsmemory.ui.theme.firstDayOfWeek
 import java.time.DayOfWeek
@@ -1060,12 +1061,7 @@ fun ChallengeExerciseCard(
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    LinearWavyProgressIndicator(
-                        progress = { progress },
-                        modifier = Modifier.weight(1f),
-                        color = MaterialTheme.colorScheme.primary,
-                        trackColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                    )
+                    Rungs(fractionRungs(progress), description = null, modifier = Modifier.weight(1f))
                     Text(
                         text = "${status.achievementRate}%",
                         fontSize = 15.sp,
