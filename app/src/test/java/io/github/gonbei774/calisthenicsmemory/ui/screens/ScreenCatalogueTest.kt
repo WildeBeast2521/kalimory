@@ -55,7 +55,7 @@ class ScreenCatalogueTest(private val name: String, private val locale: String) 
     companion object {
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0} {1}")
-        fun cases() = ScreenCatalogue.screens.keys.flatMap { screen -> listOf("en", "de", "ru", "ar").map { arrayOf<Any>(screen, it) } }
+        fun cases() = ScreenCatalogue.screens.keys.flatMap { screen -> listOf("en", "de", "ru", "ar", "en-rXA", "ar-rXB").map { arrayOf<Any>(screen, it) } }
     }
 }
 
