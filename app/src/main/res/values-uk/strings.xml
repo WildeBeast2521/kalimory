@@ -115,7 +115,7 @@
     <string name="dynamic_count_sound_description">Рахує повторення у вашому темпі зі звуком на кожне. Вимк.: рахунок кнопками − і +</string>
     <string name="isometric_interval_sound_description">Короткий сигнал кожні кілька секунд під час утримання</string>
     <string name="program_copy_suffix">(копія)</string>
-    <string name="program_empty">Програм ще немає.\nДодайте першу за допомогою кнопки +</string>
+    <string name="program_empty">Програм ще немає</string>
     <string name="edit_exercise_title">Редагувати вправу</string>
     <string name="edit_program">Редагувати програму</string>
     <string name="restore_from_backup">Відновити з резервної копії</string>
@@ -232,7 +232,7 @@
         <item quantity="other">%1$d / %2$d разів</item>
     </plurals>
     <string name="notification_workout_title">Триває тренування</string>
-    <string name="todo_empty">Щоб додати вправу, натисніть +</string>
+    <string name="todo_empty">Список справ поки порожній</string>
     <string name="timer_settings_description">Налаштуйте таймери для цієї вправи. Залиште порожнім, щоб використовувати значення за замовчуванням.</string>
     <string name="nav_save_and_exit">Зберегти і вийти</string>
     <string name="graph_type_total">Разом</string>
@@ -392,7 +392,7 @@
     <string name="loop_label">Цикл</string>
     <string name="loop_round_current">Раунд %1$d/%2$d</string>
     <string name="round_badge">Р%1$d</string>
-    <string name="loop_empty">Щоб додати вправу, натисніть +</string>
+    <string name="loop_empty">Вправ ще немає</string>
     <string name="loop_round_rest">Відпочинок раунду</string>
     <string name="warning_title">Попередження</string>
     <string name="csv_import_description">Імпорт груп, вправ або записів (автоматично виявлених)</string>

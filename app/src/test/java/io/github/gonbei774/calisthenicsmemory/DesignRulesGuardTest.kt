@@ -117,8 +117,8 @@ class DesignRulesGuardTest {
         val keys = Regex("""<string name="(\w+)"[^>]*>([^<]*)</string>""").findAll(strings)
             .filter { Regex("""(?i)tap [+＋]""").containsMatchIn(it.groupValues[2]) }.map { it.groupValues[1] }.toSet()
         assertEquals(
-            "Say what is empty and offer the action as a button (docs/ux.md); the copy pass (Phase 0) removes these",
-            setOf("todo_empty", "program_empty", "loop_empty"),
+            "Say what is empty and offer the action as a button (docs/ux.md), never which button to tap",
+            emptySet<String>(),
             keys,
         )
     }
