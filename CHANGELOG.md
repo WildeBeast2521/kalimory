@@ -12,6 +12,8 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Changed
 
+- The rest timer is a cool slate, apart from the brass of a running set. ([#316](https://github.com/WildeBeast2521/kalimory/pull/316))
+- The muscle figure on an exercise step shows muscles in spruce instead of red. ([#316](https://github.com/WildeBeast2521/kalimory/pull/316))
 - Empty To Do, program and loop screens say what is empty instead of telling you which button to tap. ([#313](https://github.com/WildeBeast2521/kalimory/pull/313))
 - The AMOLED theme draws its dividers and the rings for future days brighter, so they can be seen on black. ([#312](https://github.com/WildeBeast2521/kalimory/pull/312))
 
