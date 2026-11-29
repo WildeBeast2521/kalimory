@@ -6,6 +6,7 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import io.github.gonbei774.calisthenicsmemory.R
@@ -28,6 +29,9 @@ private fun style(size: Int, line: Int, weight: Int, tracking: Double = 0.0) = T
     fontSize = size.sp,
     lineHeight = line.sp,
     letterSpacing = tracking.em,
+    // A long word (German, Russian) that cannot fit a narrow column at a large font breaks at a
+    // syllable with a hyphen, not mid-word without one.
+    hyphens = Hyphens.Auto,
 )
 
 /** The Material type scale, set in Onest with calm weights: bold only where it leads. */
