@@ -5,8 +5,12 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.graphics.vector.ImageVector
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
+
+/** Marks a floating action button for the layout audits, which check that content can scroll clear of it. */
+const val FAB_TAG = "fab"
 
 /**
  * The app's one floating action button: the size, shape and colours of Today's start-workout
@@ -16,7 +20,7 @@ import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
 fun AppFab(onClick: () -> Unit, contentDescription: String, modifier: Modifier = Modifier, icon: ImageVector = AppIcons.Add) {
     FloatingActionButton(
         onClick = onClick,
-        modifier = modifier,
+        modifier = modifier.testTag(FAB_TAG),
         containerColor = MaterialTheme.colorScheme.primaryContainer,
         contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
     ) {
