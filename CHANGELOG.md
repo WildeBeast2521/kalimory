@@ -10,6 +10,10 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ## [Unreleased]
 
+### Changed
+
+- The AMOLED theme draws its dividers and the rings for future days brighter, so they can be seen on black. ([#312](https://github.com/WildeBeast2521/kalimory/pull/312))
+
 ### Fixed
 
 - Long German and Russian words break at a syllable instead of mid-word, and the Share tab names are no longer cut off at large text. ([#310](https://github.com/WildeBeast2521/kalimory/pull/310))
