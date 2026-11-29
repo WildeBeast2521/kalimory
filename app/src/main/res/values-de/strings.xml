@@ -366,6 +366,7 @@
     <string name="body_weight_import_undo">Letzten Import rückgängig machen (%1$d)</string>
     <string name="csv_not_recognised">Diese Datei ist keine CSV-Datei für Gruppen, Übungen, Aufzeichnungen oder Körpergewicht</string>
     <string name="todo_empty">Deine To-do-Liste ist leer</string>
+    <string name="todo_deleted">Aufgabe gelöscht</string>
     <string name="todo_all_added">Alle Übungen sind bereits in der Liste</string>
     <string name="todo_drag_to_reorder">Ziehen zum Sortieren</string>
     <string name="todo_choose_mode">Modus wählen</string>
@@ -376,7 +377,6 @@
     <string name="todo_tab_intervals">Intervalle</string>
     <string name="todo_tab_groups">Gruppen</string>
     <string name="todo_no_groups">Keine Gruppen</string>
-    <string name="todo_delete_confirm_message">\"%s\" aus ToDo entfernen?</string>
     <string name="todo_no_programs">Keine Programme</string>
     <string name="todo_no_intervals">Keine Intervalle</string>
     <string name="todo_add_items">Einträge hinzufügen</string>
@@ -1116,5 +1116,4 @@
     <string name="delete_group_title">Diese Gruppe löschen?</string>
     <string name="delete_exercise_title">Diese Übung löschen?</string>
     <string name="delete_workout_title">Dieses Training löschen?</string>
-    <string name="delete_task_title">Diese Aufgabe löschen?</string>
 </resources>
