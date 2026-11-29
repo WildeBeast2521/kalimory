@@ -4,7 +4,6 @@ alpha	ui/components/common/RecordAdjustDialog.kt	1
 alpha	ui/components/common/RepPaceIndicator.kt	3
 alpha	ui/components/common/SettingRows.kt	2
 alpha	ui/components/common/SwitchRow.kt	2
-alpha	ui/components/muscles/MuscleMap.kt	3
 alpha	ui/components/program/ProgramConfirmComponents.kt	2
 alpha	ui/components/program/ProgramEditExerciseItems.kt	1
 alpha	ui/components/program/ProgramEditLoopComponents.kt	5

@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.whatsnew
 
+import io.github.gonbei774.calisthenicsmemory.ui.theme.motionEnabled
 import android.provider.Settings
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
@@ -122,12 +123,6 @@ fun WhatsNewSheet(lastSeenVersion: String?, celebrate: Boolean, onDismiss: () ->
     }
 }
 
-@Composable
-private fun animationsEnabled(): Boolean {
-    val resolver = LocalContext.current.contentResolver
-    return remember { Settings.Global.getFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) != 0f }
-}
-
 @OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalLayoutApi::class)
 @Composable
 internal fun WhatsNewList(
@@ -147,7 +142,7 @@ internal fun WhatsNewList(
 
     // One deliberate moment when the sheet settles: the badge springs into place, the version rolls
     // from the one last seen to this one, and the first cards rise in. Nothing moves after that.
-    val animate = animationsEnabled() && celebrate
+    val animate = motionEnabled() && celebrate
     var entered by remember { mutableStateOf(!animate) }
     var shown by remember { mutableStateOf(if (animate && lastSeen != null) lastSeen else installed) }
     var played by rememberSaveable { mutableStateOf(false) }

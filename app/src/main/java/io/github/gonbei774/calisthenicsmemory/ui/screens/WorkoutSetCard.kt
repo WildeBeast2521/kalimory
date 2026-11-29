@@ -1,8 +1,8 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.theme.motionEnabled
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
 import androidx.compose.material3.MaterialTheme
-import android.provider.Settings
 import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -37,7 +37,6 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -93,19 +92,12 @@ fun SetCardContainer(
 }
 
 /**
- * 「NOW」バッジ。実行中セットのヘッダーに表示。緑のピル + 拡張するパルスリング。
- * システムのアニメーション無効設定（ANIMATOR_DURATION_SCALE == 0）時はパルスを止める。
+ * The "NOW" badge in the header of the set in progress: a green pill with an expanding pulse ring.
+ * The pulse stops when the system's animations are off.
  */
 @Composable
 fun NowBadge(modifier: Modifier = Modifier) {
-    val context = LocalContext.current
-    val animate = remember {
-        Settings.Global.getFloat(
-            context.contentResolver,
-            Settings.Global.ANIMATOR_DURATION_SCALE,
-            1f
-        ) != 0f
-    }
+    val animate = motionEnabled()
 
     val progress = if (animate) {
         val transition = rememberInfiniteTransition(label = "now")

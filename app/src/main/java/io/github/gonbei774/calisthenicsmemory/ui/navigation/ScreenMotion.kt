@@ -3,7 +3,6 @@ package io.github.gonbei774.calisthenicsmemory.ui.navigation
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.EnterExitState
-import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -15,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import io.github.gonbei774.calisthenicsmemory.Screen
+import io.github.gonbei774.calisthenicsmemory.ui.theme.Motion
 
 /**
  * How far a screen sits from the primary destinations. Moving to a deeper screen is forward, and
@@ -35,25 +35,24 @@ internal fun Screen.depth(): Int = when (this) {
     is Screen.WorkoutSummary -> 4
 }
 
-// Material's emphasized curves: entering content decelerates, leaving content accelerates.
-private val EmphasizedDecelerate = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
-private val EmphasizedAccelerate = CubicBezierEasing(0.3f, 0f, 0.8f, 0.15f)
+private val EmphasizedDecelerate = Motion.EmphasizedDecelerate
+private val EmphasizedAccelerate = Motion.EmphasizedAccelerate
 
 /** Forward slides the new screen in from the end; back reverses it. */
 internal fun screenTransition(forward: Boolean): ContentTransform {
     val sign = if (forward) 1 else -1
-    val enter = slideInHorizontally(tween(400, easing = EmphasizedDecelerate)) { width -> sign * width * 3 / 10 } +
-        fadeIn(tween(250, delayMillis = 50, easing = EmphasizedDecelerate))
-    val exit = slideOutHorizontally(tween(250, easing = EmphasizedAccelerate)) { width -> -sign * width / 5 } +
-        fadeOut(tween(150, easing = EmphasizedAccelerate))
+    val enter = slideInHorizontally(tween(Motion.PAGE_ENTER_MS, easing = EmphasizedDecelerate)) { width -> sign * width * 3 / 10 } +
+        fadeIn(tween(Motion.PAGE_FADE_IN_MS, delayMillis = Motion.PAGE_FADE_IN_DELAY_MS, easing = EmphasizedDecelerate))
+    val exit = slideOutHorizontally(tween(Motion.PAGE_EXIT_MS, easing = EmphasizedAccelerate)) { width -> -sign * width / 5 } +
+        fadeOut(tween(Motion.PAGE_FADE_OUT_MS, easing = EmphasizedAccelerate))
     return enter togetherWith exit
 }
 
 /** Tabs are peers, so they fade through instead of sliding. */
 internal fun tabTransition(): ContentTransform =
-    (fadeIn(tween(210, delayMillis = 90, easing = EmphasizedDecelerate)) +
-        scaleIn(tween(210, delayMillis = 90, easing = EmphasizedDecelerate), initialScale = 0.96f)) togetherWith
-        fadeOut(tween(90, easing = EmphasizedAccelerate))
+    (fadeIn(tween(Motion.TAB_IN_MS, delayMillis = Motion.TAB_IN_DELAY_MS, easing = EmphasizedDecelerate)) +
+        scaleIn(tween(Motion.TAB_IN_MS, delayMillis = Motion.TAB_IN_DELAY_MS, easing = EmphasizedDecelerate), initialScale = 0.96f)) togetherWith
+        fadeOut(tween(Motion.TAB_OUT_MS, easing = EmphasizedAccelerate))
 
 /** Identifies a screen and its arguments, for keeping its saved state while it is on the way back. */
 internal fun Screen.stateKey(): String = toString()

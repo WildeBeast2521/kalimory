@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.muscles
 
+import io.github.gonbei774.calisthenicsmemory.ui.theme.TrainingColors
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.material3.MaterialTheme
@@ -8,7 +9,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.res.stringResource
 import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.data.review.VolumeTier
@@ -43,18 +43,18 @@ internal fun muscleRegions(muscle: Muscle): Set<BodyRegion> = when (muscle) {
 
 /**
  * The muscle map (ADR 0008, decision 1): the body from the front and the back, with the muscles
- * doing the work in red and the ones helping in a lighter red. It is decorative: the same muscles
+ * doing the work in spruce and the ones helping in a lighter spruce. It is decorative: the same muscles
  * are always listed as text next to it.
  */
 @Composable
 fun MuscleMap(primary: Set<Muscle>, secondary: Set<Muscle>, modifier: Modifier = Modifier) {
     val main = remember(primary) { primary.flatMap(::muscleRegions).toSet() }
     val helping = remember(secondary, main) { secondary.flatMap(::muscleRegions).toSet() - main }
-    val body = MaterialTheme.colorScheme.surfaceContainerHighest
-    val red = MaterialTheme.colorScheme.error
-    // Blended over the body colour, so it reads the same on any surface.
-    val lightRed = red.copy(alpha = 0.4f).compositeOver(body)
-    BodyFigure(fill = { region -> if (region in main) red else if (region in helping) lightRed else body }, modifier = modifier)
+    // The same spruce ramp as the volume map: crimson means a destructive action, never a muscle.
+    val body = TrainingColors.muscle(0)
+    val working = TrainingColors.muscle(3)
+    val helpingColor = TrainingColors.muscle(2)
+    BodyFigure(fill = { region -> if (region in main) working else if (region in helping) helpingColor else body }, modifier = modifier)
 }
 
 /**
@@ -101,14 +101,14 @@ internal fun regionTiers(tiers: Map<Muscle, VolumeTier>): Map<BodyRegion, Volume
 /** The fill for a shade, shared by the figure and the legend; blended over the body colour. */
 @Composable
 internal fun tierColor(tier: VolumeTier): Color {
-    val body = MaterialTheme.colorScheme.surfaceContainerHighest
-    val accent = MaterialTheme.colorScheme.primary
-    return when (tier) {
-        VolumeTier.NONE -> body
-        VolumeTier.LOW -> accent.copy(alpha = 0.3f).compositeOver(body)
-        VolumeTier.MID -> accent.copy(alpha = 0.6f).compositeOver(body)
-        VolumeTier.HIGH -> accent
-    }
+    return TrainingColors.muscle(
+        when (tier) {
+            VolumeTier.NONE -> 0
+            VolumeTier.LOW -> 1
+            VolumeTier.MID -> 2
+            VolumeTier.HIGH -> 3
+        },
+    )
 }
 
 /** The body from the front and the back, each region filled by [fill] and outlined by [stroke] where it gives a colour. */

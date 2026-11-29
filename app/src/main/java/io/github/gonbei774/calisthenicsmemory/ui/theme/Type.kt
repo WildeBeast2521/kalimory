@@ -65,3 +65,48 @@ val WorkoutNumerals = TextStyle(
     letterSpacing = (-0.03).em,
     fontFeatureSettings = "tnum",
 )
+
+/**
+ * The number voices (one numeral style per job, one loud number per screen). Weight and tracking
+ * come from here, never from a screen. The unit beside a numeral is always titleMedium in
+ * onSurfaceVariant, set on the numeral's baseline.
+ */
+object Numerals {
+    /** The workout clock and rep counter: heavy, with tabular digits so they do not shift as they change. */
+    val timer = WorkoutNumerals
+
+    /** The one big number of a screen at rest ("18 sets this week"). Proportional: it does not tick. */
+    val hero = TextStyle(
+        fontFamily = Onest,
+        fontWeight = FontWeight(800),
+        fontSize = 64.sp,
+        lineHeight = 68.sp,
+        letterSpacing = (-0.03).em,
+    )
+
+    /** A statistic in a tile. */
+    val stat = TextStyle(
+        fontFamily = Onest,
+        fontWeight = FontWeight(700),
+        fontSize = 32.sp,
+        lineHeight = 36.sp,
+        letterSpacing = (-0.01).em,
+    )
+
+    /** The value between a stepper's buttons; tabular so it does not jump as it changes. */
+    val stepper = TextStyle(
+        fontFamily = Onest,
+        fontWeight = FontWeight(700),
+        fontSize = 28.sp,
+        lineHeight = 36.sp,
+        fontFeatureSettings = "tnum",
+    )
+
+    /** A number inside a line of text or a row. */
+    val inline = TextStyle(
+        fontFamily = Onest,
+        fontWeight = FontWeight(600),
+        fontSize = 16.sp,
+        lineHeight = 24.sp,
+    )
+}
