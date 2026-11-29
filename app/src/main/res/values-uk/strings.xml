@@ -72,7 +72,6 @@
     <string name="create_button">Створити</string>
     <string name="add_button">Додати</string>
     <string name="example_bilateral">напр., віджимання, присідання</string>
-    <string name="no_exercises_add_with_plus">Вправ ще немає.\nДодайте першу за допомогою кнопки + нижче</string>
     <string name="create_group_title">Створити нову групу</string>
     <string name="add_exercise_title">Додати нову вправу</string>
     <string name="csv_export_groups">Групи</string>

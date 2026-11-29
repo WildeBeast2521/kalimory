@@ -12,6 +12,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Changed
 
+- Empty lists show an outline of what will appear and a button for the next step, and Body weight keeps one Add button. ([#318](https://github.com/WildeBeast2521/kalimory/pull/318))
 - The rest timer is a cool slate, apart from the brass of a running set. ([#316](https://github.com/WildeBeast2521/kalimory/pull/316))
 - The muscle figure on an exercise step shows muscles in spruce instead of red. ([#316](https://github.com/WildeBeast2521/kalimory/pull/316))
 - Empty To Do, program and loop screens say what is empty instead of telling you which button to tap. ([#313](https://github.com/WildeBeast2521/kalimory/pull/313))

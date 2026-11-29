@@ -171,7 +171,12 @@ fun ToDoScreen(
 
         if (todoTasks.isEmpty()) {
             // Empty state
-            EmptyState(text = stringResource(R.string.todo_empty), modifier = Modifier.padding(paddingValues))
+            EmptyState(
+                text = stringResource(R.string.todo_empty),
+                actionLabel = stringResource(R.string.todo_add_items),
+                onAction = { showAddDialog = true },
+                modifier = Modifier.padding(paddingValues),
+            )
         } else {
             val scrollState = rememberScrollState()
             Column(
