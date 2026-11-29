@@ -41,7 +41,7 @@ class ScreenCatalogueTest(private val name: String, private val locale: String) 
             val content = ScreenCatalogue.screens.getValue(name)
             compose.setContent { CalisthenicsMemoryTheme { content(vm) } }
             repeat(3) { compose.waitForIdle(); Thread.sleep(300) }
-            val found = textFitProblems(compose)
+            val found = textFitProblems(compose) + layoutProblems(compose, RuntimeEnvironment.getApplication().resources.displayMetrics.widthPixels) + fabClearanceProblems(compose)
             val known = ScreenCatalogueKnown.matching(name, locale)
             val problems = found.filterNot { problem -> known.any { problem.startsWith(it.start) } }
             assertTrue("$name ($locale):\n" + problems.joinToString("\n"), problems.isEmpty())
