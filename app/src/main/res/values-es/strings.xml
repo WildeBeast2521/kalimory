@@ -343,13 +343,12 @@
     <string name="todo_title">Pendientes</string>
     <string name="body_weight_title">Peso corporal</string>
     <string name="body_weight_add">Añadir peso corporal</string>
+    <string name="body_weight_deleted">Peso eliminado</string>
     <string name="body_weight_edit">Editar peso corporal</string>
     <string name="body_weight_empty">Añade tu peso corporal para contarlo en el volumen de los ejercicios con una parte del peso corporal</string>
     <string name="body_weight_kg_label">Peso (kg)</string>
     <string name="body_weight_date_label">Fecha</string>
     <string name="body_weight_date_exists">Esta fecha ya tiene un peso; al guardar se cambia</string>
-    <string name="body_weight_delete_title">Eliminar peso corporal</string>
-    <string name="body_weight_delete_message">¿Eliminar el peso del %1$s?</string>
     <string name="body_weight_share">Parte del peso corporal</string>
     <string name="body_weight_share_description">Cada repetición cuenta esta parte de tu peso corporal del día, más el peso añadido, en el volumen. Déjalo vacío para contar solo el peso añadido.</string>
     <string name="body_weight_not_counted">Los días anteriores a tu primer peso corporal no se cuentan: %1$d</string>

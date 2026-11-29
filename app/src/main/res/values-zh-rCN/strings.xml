@@ -343,13 +343,12 @@
     <string name="todo_title">待办事项</string>
     <string name="body_weight_title">体重</string>
     <string name="body_weight_add">添加体重</string>
+    <string name="body_weight_deleted">已删除体重</string>
     <string name="body_weight_edit">编辑体重</string>
     <string name="body_weight_empty">添加体重，即可计入设有体重占比的动作的训练量</string>
     <string name="body_weight_kg_label">体重（kg）</string>
     <string name="body_weight_date_label">日期</string>
     <string name="body_weight_date_exists">此日期已有体重，保存将覆盖</string>
-    <string name="body_weight_delete_title">删除体重</string>
-    <string name="body_weight_delete_message">删除 %1$s 的体重？</string>
     <string name="body_weight_share">体重占比</string>
     <string name="body_weight_share_description">每次重复按当天体重的这一比例，加上额外负重，计入训练量。留空则只计入额外负重。</string>
     <string name="body_weight_not_counted">首次记录体重之前的日子不计入：%1$d</string>

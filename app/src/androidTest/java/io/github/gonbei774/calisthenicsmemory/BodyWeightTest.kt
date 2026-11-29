@@ -10,6 +10,8 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -40,12 +42,27 @@ class BodyWeightTest {
 
     private fun text(id: Int) = context.getString(id)
 
-    @Test fun anEntryIsAddedChangedAndDeleted() {
+    private fun openBodyWeight() {
         scenario = ActivityScenario.launch(MainActivity::class.java)
         val progress = hasText(text(PrimaryDestination.PROGRESS.label)) and hasAnyAncestor(hasTestTag(PRIMARY_NAVIGATION_BAR_TAG))
         rule.waitUntil(10_000) { rule.onAllNodes(progress).fetchSemanticsNodes().isNotEmpty() }
         rule.onNode(progress).performClick()
         rule.onNode(hasContentDescription(text(R.string.body_weight_title))).performClick()
+    }
+
+    @Test fun aDeletedEntryIsGoneAtOnceAndCanBeTakenBack() {
+        runBlocking { database.bodyWeightDao().insert(io.github.gonbei774.calisthenicsmemory.data.BodyWeight(date = "2020-01-01", weightG = 70_000)) }
+        openBodyWeight()
+        rule.waitUntil(10_000) { rule.onAllNodes(hasText("70 kg")).fetchSemanticsNodes().isNotEmpty() }
+        rule.onNodeWithText("70 kg").performTouchInput { swipeLeft() }
+        rule.waitUntil(10_000) { rule.onAllNodes(hasText(text(R.string.undo))).fetchSemanticsNodes().isNotEmpty() }
+        rule.onNodeWithText(text(R.string.undo)).performClick()
+        rule.waitUntil(10_000) { rule.onAllNodes(hasText("70 kg")).fetchSemanticsNodes().isNotEmpty() }
+        check(runBlocking { database.backupDao().bodyWeights() }.size == 1) { "Undo must keep the entry" }
+    }
+
+    @Test fun anEntryIsAddedChangedAndDeleted() {
+        openBodyWeight()
         rule.onNodeWithText(text(R.string.body_weight_empty)).assertExists()
 
         // Add today's weight; a decimal comma is read.
@@ -63,7 +80,7 @@ class BodyWeightTest {
         rule.waitUntil(10_000) { rule.onAllNodes(hasText("62.51 kg")).fetchSemanticsNodes().isNotEmpty() }
         check(runBlocking { database.backupDao().bodyWeights() }.size == 1) { "editing must not add a second entry" }
 
-        // The list is the user's: it is in a backup, and deleting asks first.
+        // The list is the user's: it is in a backup, and a deleted entry can be taken back.
         runBlocking { database.bodyWeightDao().insert(io.github.gonbei774.calisthenicsmemory.data.BodyWeight(date = "2020-01-01", weightG = 70_000)) }
         rule.waitUntil(10_000) { rule.onAllNodes(hasText("70 kg")).fetchSemanticsNodes().isNotEmpty() }
         check(runBlocking { database.backupDao().snapshot() }.bodyWeights.size == 2)

@@ -283,13 +283,12 @@
     <string name="todo_title">Список завдань</string>
     <string name="body_weight_title">Вага тіла</string>
     <string name="body_weight_add">Додати вагу тіла</string>
+    <string name="body_weight_deleted">Вагу видалено</string>
     <string name="body_weight_edit">Змінити вагу тіла</string>
     <string name="body_weight_empty">Додайте вагу тіла, щоб вона враховувалась в обсязі вправ із часткою ваги тіла</string>
     <string name="body_weight_kg_label">Вага (кг)</string>
     <string name="body_weight_date_label">Дата</string>
     <string name="body_weight_date_exists">На цю дату вже є вага; збереження змінить її</string>
-    <string name="body_weight_delete_title">Видалити вагу тіла</string>
-    <string name="body_weight_delete_message">Видалити вагу за %1$s?</string>
     <string name="body_weight_share">Частка ваги тіла</string>
     <string name="body_weight_share_description">Кожне повторення враховує цю частку ваги тіла в той день плюс додану вагу в обсязі. Залиште порожнім, щоб враховувалась лише додана вага.</string>
     <string name="body_weight_not_counted">Дні до першого запису ваги тіла не враховуються: %1$d</string>
