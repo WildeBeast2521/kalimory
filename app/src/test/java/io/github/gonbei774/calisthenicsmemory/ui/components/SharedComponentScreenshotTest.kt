@@ -105,6 +105,25 @@ class SharedComponentScreenshotTest(private val theme: ScreenshotTheme) {
         TimerDial(progress = 0.6f, value = "0:45", accent = MaterialTheme.colorScheme.primary, paused = true, onToggle = {})
     }
 
+    // Rest is a cool stone, work is brass: the two dials must not look alike.
+    @Test
+    fun timerDialRest() = snap("TimerDial_rest") {
+        androidx.compose.foundation.layout.Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(16.dp)) {
+            TimerDial(progress = 0.6f, value = "0:45", accent = io.github.gonbei774.calisthenicsmemory.ui.theme.TrainingColors.rest, paused = false, onToggle = {}, size = 152.dp)
+            TimerDial(progress = 0.6f, value = "0:45", accent = io.github.gonbei774.calisthenicsmemory.ui.theme.TrainingColors.now, paused = false, onToggle = {}, size = 152.dp)
+        }
+    }
+
+    // The muscles doing the work and the ones helping, in the spruce ramp (crimson is only for destructive actions).
+    @Test
+    fun muscleMap() = snap("MuscleMap") {
+        io.github.gonbei774.calisthenicsmemory.ui.components.muscles.MuscleMap(
+            primary = setOf(io.github.gonbei774.calisthenicsmemory.data.catalogue.Muscle.CHEST, io.github.gonbei774.calisthenicsmemory.data.catalogue.Muscle.TRICEPS),
+            secondary = setOf(io.github.gonbei774.calisthenicsmemory.data.catalogue.Muscle.SHOULDERS, io.github.gonbei774.calisthenicsmemory.data.catalogue.Muscle.ABDOMINALS),
+            modifier = Modifier.width(220.dp),
+        )
+    }
+
     @Test
     fun rollingNumber() = snap("RollingNumber") {
         RollingNumber(text = "128", style = MaterialTheme.typography.displayLarge, color = MaterialTheme.colorScheme.onSurface)

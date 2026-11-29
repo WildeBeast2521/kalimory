@@ -2,6 +2,7 @@
 
 package io.github.gonbei774.calisthenicsmemory.ui.components.workout
 
+import io.github.gonbei774.calisthenicsmemory.ui.theme.TrainingColors
 import android.os.VibrationAttributes
 import android.os.Build
 import android.media.AudioAttributes
@@ -100,13 +101,13 @@ import io.github.gonbei774.calisthenicsmemory.ui.theme.WorkoutNumerals
 
 /**
  * Shared parts of the in-workout screens. Colour means state, as in [CalmPalette]: the set in
- * progress and getting ready for it use tertiary (brass, active), rest uses the quiet
- * secondary, and anything done uses primary (spruce).
+ * progress and getting ready for it use tertiary (brass, active), rest uses a cool stone
+ * ([TrainingColors.rest]), and anything done uses primary (spruce).
  */
 object WorkoutTone {
     val work: Color @Composable get() = MaterialTheme.colorScheme.tertiary
     val prepare: Color @Composable get() = MaterialTheme.colorScheme.tertiary
-    val rest: Color @Composable get() = MaterialTheme.colorScheme.secondary
+    val rest: Color @Composable get() = TrainingColors.rest
     val done: Color @Composable get() = MaterialTheme.colorScheme.primary
 }
 
