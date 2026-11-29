@@ -48,7 +48,8 @@ class LargeTextTest {
         }
         compose.waitUntil(STARTUP_TIMEOUT_MS) { compose.onAllNodes(hasText(waitFor)).fetchSemanticsNodes().isNotEmpty() }
         compose.waitForIdle()
-        val problems = textFitProblems(compose).map { "$label: $it" }
+        val width = compose.activity.resources.displayMetrics.widthPixels
+        val problems = (textFitProblems(compose) + layoutProblems(compose, width) + fabClearanceProblems(compose)).map { "$label: $it" }
         assertTrue(problems.joinToString("\n"), problems.isEmpty())
     }
 
@@ -72,6 +73,8 @@ class LargeTextTest {
     }
 
     @Test fun today() = show(null, MainScreenFixture.PROGRAM)
+
+    @Test fun `today at 100 percent`() { RuntimeEnvironment.setFontScale(1f); show(null, MainScreenFixture.PROGRAM) }
     @Test fun train() = show("Train", MainScreenFixture.PROGRAM)
     @Test fun progress() = show("Progress", "Progress")
     @Test fun library() = show("Library", "4")
