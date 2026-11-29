@@ -133,6 +133,7 @@
     <string name="workout_set_done">Подход %1$d выполнен</string>
     <string name="backup_last">Последняя резервная копия: %1$s</string>
     <string name="backup_never">Резервных копий пока нет</string>
+    <string name="backup_reminder">Ваши тренировки хранятся только на этом телефоне, а свежей резервной копии нет.</string>
     <string name="record_mixed_title">Какие подходы записать?</string>
     <string name="record_mixed_message">Часть подходов отмечена как выполненные (%1$d из %2$d со значениями). Записать все подходы со значениями или только отмеченные?</string>
     <string name="record_all_sets">Записать все (%1$d)</string>

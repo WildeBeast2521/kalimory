@@ -1,5 +1,9 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.NoticeKind
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.Notice
+import io.github.gonbei774.calisthenicsmemory.data.backupReminderDue
+import io.github.gonbei774.calisthenicsmemory.data.BackupPreferences
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingRow
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingChoiceRow
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingValueRow
@@ -85,6 +89,19 @@ fun SettingsScreenNew(
                 .padding(horizontal = Spacing.l, vertical = Spacing.m),
             verticalArrangement = Arrangement.spacedBy(Spacing.xl)
         ) {
+            // A reminder, never nagging: only when there is history and no backup in 30 days.
+            item {
+                val history by viewModel.history.collectAsState()
+                val lastBackup = remember { BackupPreferences(context).getLastBackupAtMillis() }
+                if (backupReminderDue(lastBackup, System.currentTimeMillis(), history.isNotEmpty())) {
+                    Notice(
+                        stringResource(R.string.backup_reminder),
+                        kind = NoticeKind.Warning,
+                        action = stringResource(R.string.section_full_backup) to onNavigateToBackup,
+                    )
+                }
+            }
+
             // Language
             item {
                 val languagePrefs = remember { LanguagePreferences(context) }
