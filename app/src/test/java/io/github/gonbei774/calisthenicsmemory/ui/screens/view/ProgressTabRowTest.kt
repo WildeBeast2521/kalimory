@@ -30,7 +30,7 @@ class ProgressTabRowTest(private val locale: String) {
     fun noLabelIsCut() {
         RuntimeEnvironment.setQualifiers("$locale-w360dp-h740dp-xhdpi")
         val context = compose.activity
-        val titles = listOf(R.string.tab_calendar, R.string.tab_list, R.string.tab_graph, R.string.tab_progressions)
+        val titles = listOf(R.string.tab_calendar, R.string.tab_list, R.string.tab_graph)
             .map { context.getString(it) }
         compose.setContent {
             CalisthenicsMemoryTheme(darkTheme = false) { ProgressTabRow(titles, selected = 0, onSelect = {}) }

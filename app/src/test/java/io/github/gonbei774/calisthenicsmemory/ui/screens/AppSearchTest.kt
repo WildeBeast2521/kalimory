@@ -65,12 +65,11 @@ class AppSearchTest {
     }
 
     @Test fun `a picker finds an exercise by its group and shows the group`() {
-        open("Train")
-        // The row is at the end of Train's list, below the fold.
-        val logPast = hasText("Log a past workout") and hasClickAction()
-        waitFor(hasScrollAction())
-        compose.onAllNodes(hasScrollAction()).onFirst().performScrollToNode(logPast)
-        compose.onNode(logPast).performClick()
+        // Log past is one of the four ways to train in Today's Start sheet.
+        waitFor(hasText("Something else") and hasClickAction())
+        compose.onNode(hasText("Something else") and hasClickAction()).performClick()
+        waitFor(hasText("Log a past workout") and hasClickAction())
+        compose.onNode(hasText("Log a past workout") and hasClickAction()).performClick()
         search("pull")
         waitFor(hasText("Australian row", substring = true))
         // The result's card carries the group's badge beside the name.
