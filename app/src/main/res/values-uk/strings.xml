@@ -318,6 +318,9 @@
     <string name="statistics_summary">Статистика</string>
     <string name="import_data_preview_title">Відновити з копії</string>
     <string name="data_management">Ваші дані</string>
+    <string name="data_last_backup">Остання копія</string>
+    <string name="data_never_backed_up">Копій ще не було</string>
+    <string name="data_back_up_now">Створити копію зараз</string>
     <string name="section_partial_data_management">Вибіркове керування даними (CSV)</string>
     <string name="csv_export_record_template">Шаблон запису</string>
     <string name="csv_export_record_template_description">Експорт шаблону для додавання записів</string>
