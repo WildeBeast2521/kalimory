@@ -117,7 +117,7 @@ fun TodayScreen(
     }
 
     var showStartSheet by remember { mutableStateOf(false) }
-    val startSheetLabel = stringResource(R.string.today_start_workout)
+    val startSheetLabel = stringResource(R.string.today_something_else)
     if (showStartSheet) {
         StartWorkoutSheet(
             onDismiss = { showStartSheet = false },
