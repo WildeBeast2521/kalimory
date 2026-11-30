@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.ExercisePickList
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.CalmTopBar
 import androidx.compose.runtime.getValue
 import io.github.gonbei774.calisthenicsmemory.service.WorkoutCommands
@@ -779,149 +780,19 @@ fun ExerciseSelectionStep(
             )
         }
     } else {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(16.dp)
-        ) {
-            // Search field
-            CalmSearchField(
-                query = searchQuery,
-                onQueryChange = { searchQuery = it },
-                placeholder = stringResource(R.string.search_placeholder),
-                modifier = Modifier.fillMaxWidth(),
-            )
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            LazyColumn(
-                state = listState,
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                if (searchQuery.isNotBlank()) {
-                    // Flat search results
-                    if (searchResults.isEmpty()) {
-                        item {
-                            Text(
-                                text = stringResource(R.string.no_results),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(16.dp)
-                            )
-                        }
-                    } else {
-                        items(
-                            count = searchResults.size,
-                            key = { index -> searchResults[index].id }
-                        ) { index ->
-                            val exercise = searchResults[index]
-                            ExercisePickRow(
-                                exercise = exercise,
-                                onClick = { onExerciseSelected(exercise) },
-                                showGroup = true,
-                            )
-                        }
-                    }
-                } else {
-                    // Hierarchical group view
-                    items(
-                        count = hierarchicalData.size,
-                        key = { index -> hierarchicalData[index].groupName ?: "ungrouped" }
-                    ) { index ->
-                        val group = hierarchicalData[index]
-                        WorkoutHierarchicalGroup(
-                            group = group,
-                            lastDone = lastDone.exercises,
-                            isExpanded = (group.groupName ?: "ungrouped") !in collapsedGroups,
-                            onExpandToggle = {
-                                val key = group.groupName ?: "ungrouped"
-                                viewModel.togglePickerGroup(key)
-                            },
-                            onExerciseSelected = onExerciseSelected
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
-
-// ワークアウト用階層グループ
-@Composable
-fun WorkoutHierarchicalGroup(
-    group: TrainingViewModel.GroupWithExercises,
-    lastDone: Map<Long, java.time.LocalDate>,
-    isExpanded: Boolean,
-    onExpandToggle: () -> Unit,
-    onExerciseSelected: (Exercise) -> Unit
-) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-        shape = MaterialTheme.shapes.large
-    ) {
-        Column {
-            // グループヘッダー
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                color = Color.Transparent,
-                onClick = onExpandToggle
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 16.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            imageVector = if (isExpanded) AppIcons.ExpandMore else AppIcons.Forward,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurface
-                        )
-                        Text(
-                            text = when (group.groupName) {
-                                TrainingViewModel.FAVORITE_GROUP_KEY -> stringResource(R.string.favorite)
-                                null -> stringResource(R.string.no_group_workout)
-                                else -> group.groupName
-                            },
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Text(
-                            text = pluralStringResource(R.plurals.exercise_count, group.exercises.size, group.exercises.size),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
-            }
-
-            // 種目リスト
-            AnimatedVisibility(
-                visible = isExpanded,
-                enter = expandVertically(),
-                exit = shrinkVertically()
-            ) {
-                Column(
-                    modifier = Modifier.padding(start = 40.dp, end = 16.dp, bottom = 16.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    group.exercises.forEach { exercise ->
-                        ExercisePickRow(
-                            exercise = exercise,
-                            onClick = { onExerciseSelected(exercise) },
-                            lastDone = lastDoneText(lastDone[exercise.id]),
-                        )
-                    }
-                }
-            }
-        }
+        ExercisePickList(
+            hierarchicalData = hierarchicalData,
+            searchResults = searchResults,
+            searchQuery = searchQuery,
+            onQueryChange = { searchQuery = it },
+            collapsedGroups = collapsedGroups,
+            onToggleGroup = { viewModel.togglePickerGroup(it) },
+            onPick = onExerciseSelected,
+            listState = listState,
+            noGroupLabel = stringResource(R.string.no_group_workout),
+            lastDone = lastDone.exercises,
+            modifier = Modifier.fillMaxSize().padding(Spacing.l),
+        )
     }
 }
 
