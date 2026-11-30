@@ -16,6 +16,11 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import io.github.gonbei774.calisthenicsmemory.data.OnboardingPreferences
 import io.github.gonbei774.calisthenicsmemory.ui.navigation.PRIMARY_NAVIGATION_BAR_TAG
+import io.github.gonbei774.calisthenicsmemory.data.AppDatabase
+import io.github.gonbei774.calisthenicsmemory.data.catalogue.Catalogue
+import io.github.gonbei774.calisthenicsmemory.data.catalogue.Placement
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -73,7 +78,7 @@ class WelcomeGuideTest {
     fun walksToTheEndAndReopensFromSettings() {
         scenario = ActivityScenario.launch(MainActivity::class.java)
         waitForText(text(R.string.guide_welcome_title))
-        repeat(3) { rule.onNodeWithText(text(R.string.guide_next)).performClick() }
+        repeat(4) { rule.onNodeWithText(text(R.string.guide_next)).performClick() }
         rule.onNodeWithText(text(R.string.guide_go_to_today)).performClick()
         waitForText(text(R.string.nav_climb))
 
@@ -82,6 +87,31 @@ class WelcomeGuideTest {
         rule.onNode(hasScrollAction()).performScrollToNode(hasText(text(R.string.settings_welcome_guide)))
         rule.onNodeWithText(text(R.string.settings_welcome_guide)).performClick()
         rule.onNode(hasText(text(R.string.guide_welcome_title)) and isHeading()).assertExists()
+    }
+
+    @Test
+    fun placementAddsTheMatchingStepOfEachProgression() {
+        val database = AppDatabase.getDatabase(context)
+        runBlocking(Dispatchers.IO) { database.clearAllTables() }
+        try {
+            scenario = ActivityScenario.launch(MainActivity::class.java)
+            waitForText(text(R.string.guide_welcome_title))
+            repeat(4) { rule.onNodeWithText(text(R.string.guide_next)).performClick() }
+            waitForText(text(R.string.placement_title))
+            rule.onNodeWithText(text(R.string.placement_confirm)).performClick()
+            waitForText(text(R.string.nav_climb))
+            // Nothing was entered, so each progression starts on its easiest step of that kind.
+            rule.waitUntil(TIMEOUT_MS) {
+                runBlocking(Dispatchers.IO) { database.exerciseDao().getExerciseByCatalogId("push.wall") } != null
+            }
+            Placement.questions.forEach { q ->
+                val step = Placement.stepFor(Catalogue.chain(q.chainId)!!, q.kind, 0)!!
+                val added = runBlocking(Dispatchers.IO) { database.exerciseDao().getExerciseByCatalogId(step.id) }
+                assertTrue(step.id, added != null)
+            }
+        } finally {
+            runBlocking(Dispatchers.IO) { database.clearAllTables() }
+        }
     }
 
     private companion object {

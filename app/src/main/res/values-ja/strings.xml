@@ -774,6 +774,13 @@
     <string name="guide_next">次へ</string>
     <string name="guide_add_exercise">最初の種目を追加</string>
     <string name="guide_go_to_today">「今日」へ</string>
+    <string name="placement_title">今のレベルは？</string>
+    <string name="placement_body">今日の1セットの最高回数を入力してください。まだできない場合は0です。Kalimoryが各プログレッションに合ったステップを追加します。あとからすべて変更できます。</string>
+    <string name="placement_push">腕立て伏せ（1セット）</string>
+    <string name="placement_pull">懸垂（1セット）</string>
+    <string name="placement_squat">スクワット（1セット）</string>
+    <string name="placement_plank">プランクの保持</string>
+    <string name="placement_confirm">最初のステップを追加</string>
     <string name="guide_page_position">%2$d ページ中 %1$d ページ目</string>
     <string name="guide_welcome_title">Kalimory へようこそ</string>
     <string name="guide_welcome_body">自重トレーニングを計画し、実行し、記録するための落ち着いた場所です。アカウントは不要で、オンラインにもなりません。ワークアウトはこの端末に保存されます。</string>

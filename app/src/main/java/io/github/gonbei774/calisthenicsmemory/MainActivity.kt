@@ -392,7 +392,7 @@ fun CalisthenicsMemoryApp(
             primaryDestination = PrimaryDestination.TODAY
             currentScreen = next
         }
-        WelcomeGuide(onFinish = { close(Screen.Home) }, onAddExercise = { close(Screen.Create) }, onOpenCatalogue = { close(Screen.Catalogue) })
+        WelcomeGuide(onFinish = { close(Screen.Home) }, onAddExercise = { close(Screen.Create) }, onOpenCatalogue = { close(Screen.Catalogue) }, onPlace = { viewModel.addPlacedSteps(it) })
         return
     }
 
