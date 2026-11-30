@@ -1,5 +1,12 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.onboarding
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.LabelledNumberStepper
+import io.github.gonbei774.calisthenicsmemory.data.v2.ExerciseKind
+import io.github.gonbei774.calisthenicsmemory.data.catalogue.Placement
+import io.github.gonbei774.calisthenicsmemory.data.catalogue.CatalogueStepText
+import io.github.gonbei774.calisthenicsmemory.data.catalogue.CatalogueStep
+import io.github.gonbei774.calisthenicsmemory.data.catalogue.Catalogue
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.material3.FilledTonalButton
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
@@ -56,7 +63,7 @@ import io.github.gonbei774.calisthenicsmemory.ui.screens.today.ShapeBadge
 import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
 import kotlinx.coroutines.launch
 
-private const val PAGE_COUNT = 4
+private const val BASE_PAGES = 4
 private val Decelerate = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
 
 /**
@@ -65,10 +72,24 @@ private val Decelerate = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
  * Skip is always there.
  */
 @Composable
-fun WelcomeGuide(onFinish: () -> Unit, onAddExercise: () -> Unit, onOpenCatalogue: () -> Unit = {}) {
-    val pager = rememberPagerState(pageCount = { PAGE_COUNT })
+fun WelcomeGuide(
+    onFinish: () -> Unit,
+    onAddExercise: () -> Unit,
+    onOpenCatalogue: () -> Unit = {},
+    /** When set, a last page asks for best sets and this adds the steps they place the user on. */
+    onPlace: ((List<Pair<CatalogueStep, CatalogueStepText>>) -> Unit)? = null,
+) {
+    val pageCount = BASE_PAGES + if (onPlace != null) 1 else 0
+    val pager = rememberPagerState(pageCount = { pageCount })
+    val answers = remember { mutableStateMapOf<String, Int>() }
+    // The steps the answers place the user on, with their texts read here where resources are resolved.
+    val placed = Placement.questions.mapNotNull { q ->
+        val chain = Catalogue.chain(q.chainId) ?: return@mapNotNull null
+        val step = Placement.stepFor(chain, q.kind, answers[q.chainId] ?: 0) ?: return@mapNotNull null
+        step to CatalogueStepText(stringResource(step.name), stringResource(step.description), stringResource(chain.name))
+    }
     val scope = rememberCoroutineScope()
-    val last = pager.currentPage == PAGE_COUNT - 1
+    val last = pager.currentPage == pageCount - 1
     // Back steps to the previous page; on the first page it leaves as usual.
     BackHandler(enabled = pager.currentPage > 0) {
         scope.launch { pager.animateScrollToPage(pager.currentPage - 1) }
@@ -86,21 +107,34 @@ fun WelcomeGuide(onFinish: () -> Unit, onAddExercise: () -> Unit, onOpenCatalogu
             else Spacer(Modifier.height(48.dp))
         }
         HorizontalPager(state = pager, modifier = Modifier.weight(1f)) { page ->
-            val position = stringResource(R.string.guide_page_position, page + 1, PAGE_COUNT)
+            val position = stringResource(R.string.guide_page_position, page + 1, pageCount)
             GuidePage(visible = pager.currentPage == page, position = position) {
                 when (page) {
                     0 -> WelcomePage()
                     1 -> PlacesPage()
                     2 -> WorkoutPage()
-                    else -> DataPage()
+                    3 -> DataPage()
+                    else -> PlacementPage(answers)
                 }
             }
         }
-        PageDots(pager.currentPage)
+        PageDots(pager.currentPage, pageCount)
         Spacer(Modifier.height(Spacing.l))
         if (last) {
-            Button(onClick = onAddExercise, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
-                Text(stringResource(R.string.guide_add_exercise), style = MaterialTheme.typography.titleMedium)
+            if (onPlace != null) {
+                Button(
+                    onClick = {
+                        onPlace(placed)
+                        onFinish()
+                    },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                ) {
+                    Text(stringResource(R.string.placement_confirm), style = MaterialTheme.typography.titleMedium)
+                }
+            } else {
+                Button(onClick = onAddExercise, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+                    Text(stringResource(R.string.guide_add_exercise), style = MaterialTheme.typography.titleMedium)
+                }
             }
             Spacer(Modifier.height(Spacing.s))
             // Another way in: pick a progression such as Push-up and follow it, instead of starting from nothing.
@@ -220,13 +254,38 @@ private fun DataPage() {
     Body(stringResource(R.string.guide_data_body, stringResource(R.string.settings) + " › " + backupLabel))
 }
 
+/** Best single sets, to place the user on the matching step of four progressions; 0 means not yet. */
 @Composable
-private fun PageDots(current: Int) {
+private fun PlacementPage(answers: MutableMap<String, Int>) {
+    Title(stringResource(R.string.placement_title))
+    Body(stringResource(R.string.placement_body))
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+        Placement.questions.forEach { q ->
+            val label = when (q.chainId) {
+                "push" -> R.string.placement_push
+                "pull" -> R.string.placement_pull
+                "squat" -> R.string.placement_squat
+                else -> R.string.placement_plank
+            }
+            LabelledNumberStepper(
+                label = stringResource(label),
+                value = (answers[q.chainId] ?: 0).toString(),
+                onValueChange = { answers[q.chainId] = it.toIntOrNull() ?: 0 },
+                range = 0..300,
+                unit = stringResource(if (q.kind == ExerciseKind.ISOMETRIC) R.string.unit_seconds else R.string.unit_reps),
+                step = if (q.kind == ExerciseKind.ISOMETRIC) 5 else 1,
+            )
+        }
+    }
+}
+
+@Composable
+private fun PageDots(current: Int, count: Int) {
     Row(
         Modifier.fillMaxWidth().clearAndSetSemantics {},
         horizontalArrangement = Arrangement.spacedBy(Spacing.s, Alignment.CenterHorizontally),
     ) {
-        repeat(PAGE_COUNT) { index ->
+        repeat(count) { index ->
             Box(
                 Modifier
                     .size(width = if (index == current) 24.dp else 8.dp, height = 8.dp)

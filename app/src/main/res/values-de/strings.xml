@@ -742,6 +742,13 @@
     <string name="guide_next">Weiter</string>
     <string name="guide_add_exercise">Erste Übung hinzufügen</string>
     <string name="guide_go_to_today">Zu „Heute“</string>
+    <string name="placement_title">Wo stehst du gerade?</string>
+    <string name="placement_body">Gib deinen besten einzelnen Satz von heute ein, oder 0, wenn du noch keinen schaffst. Kalimory fügt die passende Stufe jeder Progression hinzu, und du kannst später alles ändern.</string>
+    <string name="placement_push">Liegestütze in einem Satz</string>
+    <string name="placement_pull">Klimmzüge in einem Satz</string>
+    <string name="placement_squat">Kniebeugen in einem Satz</string>
+    <string name="placement_plank">Planke halten</string>
+    <string name="placement_confirm">Meine Startstufen hinzufügen</string>
     <string name="guide_page_position">Seite %1$d von %2$d</string>
     <string name="guide_welcome_title">Willkommen bei Kalimory</string>
     <string name="guide_welcome_body">Ein ruhiger Ort, um dein Training mit dem eigenen Körpergewicht zu planen, durchzuführen und festzuhalten. Kein Konto, keine Internetverbindung: Deine Trainings bleiben auf diesem Handy.</string>
