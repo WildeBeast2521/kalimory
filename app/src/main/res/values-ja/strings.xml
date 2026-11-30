@@ -744,6 +744,7 @@
     </plurals>
     <!-- A day in Today's week strip, read by screen readers: the full date, then that it was trained. -->
     <string name="today_day_trained">%1$s：トレーニング済み</string>
+    <string name="today_day_planned">%1$s: 予定あり</string>
     <!-- When an exercise or program was last done, under its name in lists. -->
     <string name="last_done">前回 %1$s</string>
     <string name="last_done_today">今日実施済み</string>
@@ -797,6 +798,7 @@
     <string name="catalogue_in_library_count">ライブラリに %1$d 件</string>
     <string name="catalogue_add">自分の種目に追加</string>
     <string name="catalogue_in_library">ライブラリにあります</string>
+    <string name="catalogue_you_are_here">現在地</string>
     <string name="catalogue_journey_started">%1$s に開始</string>
     <string name="catalogue_journey_met">%1$s に開始、%2$s に達成</string>
     <string name="catalogue_added">%1$s を種目に追加しました</string>

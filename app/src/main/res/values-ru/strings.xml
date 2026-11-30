@@ -165,6 +165,7 @@
     </plurals>
     <!-- A day in Today's week strip, read by screen readers: the full date, then that it was trained. -->
     <string name="today_day_trained">%1$s: была тренировка</string>
+    <string name="today_day_planned">%1$s: запланировано</string>
     <!-- When an exercise or program was last done, under its name in lists. -->
     <string name="last_done">Последний раз: %1$s</string>
     <string name="last_done_today">Сделано сегодня</string>
@@ -222,6 +223,7 @@
     <string name="catalogue_in_library_count">%1$d в вашей библиотеке</string>
     <string name="catalogue_add">Добавить в мои упражнения</string>
     <string name="catalogue_in_library">В вашей библиотеке</string>
+    <string name="catalogue_you_are_here">Вы здесь</string>
     <string name="catalogue_journey_started">Начато %1$s</string>
     <string name="catalogue_journey_met">Начато %1$s, выполнено %2$s</string>
     <string name="catalogue_added">%1$s добавлено в ваши упражнения</string>

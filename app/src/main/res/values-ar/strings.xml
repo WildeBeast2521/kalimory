@@ -106,6 +106,7 @@
     </plurals>
     <!-- A day in Today's week strip, read by screen readers: the full date, then that it was trained. -->
     <string name="today_day_trained">%1$s: تم التمرين</string>
+    <string name="today_day_planned">%1$s: مخطّط</string>
     <!-- When an exercise or program was last done, under its name in lists. -->
     <string name="last_done">آخر مرة: %1$s</string>
     <string name="last_done_today">تم اليوم</string>
@@ -165,6 +166,7 @@
     <string name="catalogue_in_library_count">%1$d في مكتبتك</string>
     <string name="catalogue_add">أضف إلى تماريني</string>
     <string name="catalogue_in_library">في مكتبتك</string>
+    <string name="catalogue_you_are_here">أنت هنا</string>
     <string name="catalogue_journey_started">بدأت في %1$s</string>
     <string name="catalogue_journey_met">بدأت في %1$s، وحققت المعيار في %2$s</string>
     <string name="catalogue_added">تمت إضافة %1$s إلى تمارينك</string>
