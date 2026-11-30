@@ -20,6 +20,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Changed
 
+- Today's second button reads Something else, a choice with several options flows into rows instead of shrinking its labels, and a progression no longer prints its name twice. ([#334](https://github.com/WildeBeast2521/kalimory/pull/334))
 - Adding or changing a body weight and renaming a group open a bottom sheet instead of a dialog. ([#333](https://github.com/WildeBeast2521/kalimory/pull/333))
 - Choosing an exercise to start looks the same as choosing one to log. ([#330](https://github.com/WildeBeast2521/kalimory/pull/330))
 - Progress towards a standard, an exercise's goal and a program's sets show as rungs instead of a wavy line. ([#328](https://github.com/WildeBeast2521/kalimory/pull/328))

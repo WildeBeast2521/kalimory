@@ -89,11 +89,11 @@ private fun ChainCard(progress: ChainProgress, onClick: () -> Unit) {
         Column(Modifier.fillMaxWidth().padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.weight(1f)) {
-                    Text(
-                        stringResource(progress.chain.name),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                    // The chain's name is only news when it is not the exercise's own, as "Push-up" under "Push-up" was.
+                    val chainName = stringResource(progress.chain.name)
+                    if (chainName != progress.exercise.name) {
+                        Text(chainName, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                 }
                 Text(
                     stringResource(R.string.progressions_step_of, steps.indexOf(progress.step) + 1, steps.size),

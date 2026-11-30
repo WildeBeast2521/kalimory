@@ -654,6 +654,7 @@
     <string name="today_start">Starten</string>
     <string name="today_nothing_planned">Noch nichts geplant</string>
     <string name="today_start_workout">Training starten</string>
+    <string name="today_something_else">Etwas anderes</string>
     <string name="today_start_workout_detail">Wähle eine Übung, ein Programm oder ein Intervall.</string>
     <string name="today_week_summary">Diese Woche: %1$d von %2$d</string>
     <string name="today_week_goal_met">Diese Woche: %1$d von %2$d. Ziel erreicht</string>
