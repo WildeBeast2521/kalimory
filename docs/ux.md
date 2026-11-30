@@ -84,7 +84,8 @@ The app is checked at 200 % font size on a 360 dp phone.
 
 ## Shared components
 
-Use these instead of a local version.
+Use these instead of a local version. `ComponentAdoptionTest` fails when a component in `ui/components/common`
+is called from no other file, so a component is either used on a screen or deleted.
 
 | For | Use |
 | --- | --- |
@@ -111,11 +112,12 @@ Use these instead of a local version.
 | Take back a small delete | `showUndo` on a `SnackbarHostState` |
 | The workout menu | `WorkoutPausedSheet` |
 | Group name on a row | `GroupBadge` |
+| One exercise: best, sets, recent days and Start | `ExerciseScreen`, opened from a Library row and from a target on Climb |
 
 ## Dialog, sheet or screen
 
 - A **dialog** asks yes or no and holds no form: at most two actions, no text field, stepper or radio
-  button (`DesignRulesGuardTest` lists the few that still do, each to become a sheet).
+  button. `DesignRulesGuardTest` fails on a dialog with a form control, and no exceptions are left.
 - A **sheet** (`AppSheet`) collects input, offers choices or previews something.
 - A **screen** edits an object, or is a picker with search.
 
