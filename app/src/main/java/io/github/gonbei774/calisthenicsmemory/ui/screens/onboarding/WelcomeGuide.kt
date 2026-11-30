@@ -191,7 +191,7 @@ private fun PlacesPage() {
     Title(stringResource(R.string.guide_places_title))
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
         Item(AppIcons.Today, stringResource(R.string.nav_today), stringResource(R.string.guide_place_today))
-        Item(AppIcons.Train, stringResource(R.string.nav_train), stringResource(R.string.guide_place_train))
+        Item(AppIcons.Climb, stringResource(R.string.nav_climb), stringResource(R.string.guide_place_climb))
         Item(AppIcons.Progress, stringResource(R.string.nav_progress), stringResource(R.string.guide_place_progress))
         Item(AppIcons.Library, stringResource(R.string.nav_library), stringResource(R.string.guide_place_library))
     }

@@ -240,8 +240,6 @@
     <string name="graph_type_total">Разом</string>
     <string name="nav_overall_progress">Загальний прогрес</string>
     <string name="auto_mode_disabled_hint">Потрібен таймер повторень</string>
-    <string name="single_mode_description">Виберіть вправу й почніть</string>
-    <string name="start_one_exercise">Одна вправа</string>
     <string name="no_group_workout">Без групи</string>
     <string name="no_group_display">Без групи</string>
     <string name="level_format">Складність %d</string>
@@ -612,7 +610,7 @@
     <string name="program_resume_message">Це тренування було перервано. Продовжити з того самого місця? Незавершений підхід почнеться знову.</string>
     <!-- Primary navigation -->
     <string name="nav_today">Сьогодні</string>
-    <string name="nav_train">Тренування</string>
+    <string name="nav_climb">Підйом</string>
     <string name="nav_progress">Прогрес</string>
     <string name="nav_library">Бібліотека</string>
     <!-- Today -->
@@ -650,12 +648,7 @@
     <string name="first_day_of_week">Перший день тижня</string>
     <string name="first_day_of_week_automatic">Автоматично (%1$s)</string>
     <string name="first_day_of_week_auto">Авто</string>
-    <string name="train_no_programs">Програм поки немає</string>
-    <string name="train_no_intervals">Інтервалів поки немає</string>
-    <string name="train_log_title">Записати минуле тренування</string>
-    <string name="train_log_detail">Ввести вже виконані підходи</string>
     <string name="train_see_all">Показати все</string>
-    <string name="train_quick_label">Швидкий старт</string>
     <string name="library_exercises">Вправи та групи</string>
     <string name="workout_count_decrease">На один менше</string>
     <string name="workout_count_increase">На один більше</string>
@@ -732,9 +725,9 @@
     <string name="guide_welcome_title">Ласкаво просимо до Kalimory</string>
     <string name="guide_welcome_body">Спокійне місце, щоб планувати, виконувати й запам’ятовувати тренування з власною вагою. Без облікового запису й без інтернету: ваші тренування залишаються на цьому телефоні.</string>
     <string name="guide_places_title">Чотири розділи</string>
-    <string name="guide_place_today">Ваш тиждень одним поглядом, що далі і що ви зробили сьогодні.</string>
-    <string name="guide_place_train">Почніть тренування: одну вправу, програму або інтервали. Можна також записати минуле тренування.</string>
-    <string name="guide_place_progress">Ваша історія в календарі, списку й графіках, а також ваші прогресії.</string>
+    <string name="guide_place_today">Тиждень одним поглядом, що далі і будь-який спосіб почати тренування.</string>
+    <string name="guide_place_climb">Ваші прогресії крок за кроком і каталог вправ.</string>
+    <string name="guide_place_progress">Історія у вигляді календаря, списку і графіків.</string>
     <string name="guide_place_library">Ваші вправи, програми та інтервали, список справ, каталог вправ і налаштування.</string>
     <string name="guide_workout_title">Як проходить тренування</string>
     <string name="guide_workout_sets_title">Підхід за підходом</string>
@@ -797,7 +790,6 @@
     <string name="equipment_anchor">Фіксація для щиколоток</string>
     <string name="equipment_pole">Вертикальний стовп</string>
     <string name="equipment_rings">Гімнастичні кільця</string>
-    <string name="tab_progressions">Прогресії</string>
     <string name="progressions_yours">Ваші прогресії</string>
     <string name="progressions_targets">Цілі</string>
     <string name="progressions_empty">Додайте крок із каталогу вправ, щоб стежити тут за прогресією.</string>

@@ -47,7 +47,7 @@ class WeeklyGoalTest {
 
     private fun launch() {
         scenario = ActivityScenario.launch(MainActivity::class.java)
-        rule.waitUntil(TIMEOUT_MS) { rule.onAllNodesWithText(text(R.string.nav_train)).fetchSemanticsNodes().isNotEmpty() }
+        rule.waitUntil(TIMEOUT_MS) { rule.onAllNodesWithText(text(R.string.nav_climb)).fetchSemanticsNodes().isNotEmpty() }
     }
 
     @Test
