@@ -744,6 +744,7 @@
     </plurals>
     <!-- A day in Today's week strip, read by screen readers: the full date, then that it was trained. -->
     <string name="today_day_trained">%1$s: trained</string>
+    <string name="today_day_planned">%1$s: planned</string>
     <!-- When an exercise or program was last done, under its name in lists. -->
     <string name="last_done">Last done %1$s</string>
     <string name="last_done_today">Done today</string>
@@ -798,6 +799,7 @@
     <string name="catalogue_in_library_count">%1$d in your library</string>
     <string name="catalogue_add">Add to my exercises</string>
     <string name="catalogue_in_library">In your library</string>
+    <string name="catalogue_you_are_here">You are here</string>
     <string name="catalogue_journey_started">Started %1$s</string>
     <string name="catalogue_journey_met">Started %1$s, met %2$s</string>
     <string name="catalogue_added">%1$s added to your exercises</string>
