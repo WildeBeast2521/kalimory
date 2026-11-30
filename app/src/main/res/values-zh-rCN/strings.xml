@@ -711,6 +711,13 @@
     <string name="guide_next">下一步</string>
     <string name="guide_add_exercise">添加第一个动作</string>
     <string name="guide_go_to_today">前往“今天”</string>
+    <string name="placement_title">你现在处于什么水平？</string>
+    <string name="placement_body">输入你今天单组的最好成绩，还做不了就填 0。Kalimory 会为每个进阶添加对应的阶段，之后都可以修改。</string>
+    <string name="placement_push">单组俯卧撑</string>
+    <string name="placement_pull">单组引体向上</string>
+    <string name="placement_squat">单组深蹲</string>
+    <string name="placement_plank">平板支撑保持</string>
+    <string name="placement_confirm">添加我的起始阶段</string>
     <string name="guide_page_position">第 %1$d 页，共 %2$d 页</string>
     <string name="guide_welcome_title">欢迎使用 Kalimory</string>
     <string name="guide_welcome_body">一个安静的地方，用来计划、进行和记录你的自重训练。无需账户，也不联网：你的训练都保存在这部手机上。</string>

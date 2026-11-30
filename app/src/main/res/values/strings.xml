@@ -775,6 +775,13 @@
     <string name="guide_next">Next</string>
     <string name="guide_add_exercise">Add your first exercise</string>
     <string name="guide_go_to_today">Go to Today</string>
+    <string name="placement_title">Where are you now?</string>
+    <string name="placement_body">Enter your best single set today, and 0 if you cannot do one yet. Kalimory adds the matching step of each progression, and you can change any of it later.</string>
+    <string name="placement_push">Push-ups in one set</string>
+    <string name="placement_pull">Pull-ups in one set</string>
+    <string name="placement_squat">Squats in one set</string>
+    <string name="placement_plank">Plank hold</string>
+    <string name="placement_confirm">Add my starting steps</string>
     <string name="guide_page_position">Page %1$d of %2$d</string>
     <string name="guide_welcome_title">Welcome to Kalimory</string>
     <string name="guide_welcome_body">A calm place to plan, run and remember your bodyweight training. There is no account and nothing goes online: your workouts stay on this phone.</string>

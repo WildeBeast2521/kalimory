@@ -254,6 +254,17 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
+    /** Adds the steps a first-run answer placed the user on, quietly: the guide closes onto Today, which shows them. */
+    fun addPlacedSteps(steps: List<Pair<CatalogueStep, CatalogueStepText>>) {
+        viewModelScope.launch {
+            try {
+                steps.forEach { (step, text) -> CatalogueLibrary.add(database, step, text) }
+            } catch (e: Exception) {
+                _snackbarMessage.value = UiMessage.ErrorOccurred
+            }
+        }
+    }
+
     // Exercise operations
     fun addExercise(
         name: String,

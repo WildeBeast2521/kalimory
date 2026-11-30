@@ -199,6 +199,13 @@
     <string name="guide_next">Далее</string>
     <string name="guide_add_exercise">Добавить первое упражнение</string>
     <string name="guide_go_to_today">Перейти в «Сегодня»</string>
+    <string name="placement_title">На каком вы уровне?</string>
+    <string name="placement_body">Введите свой лучший подход сегодня или 0, если пока не получается. Kalimory добавит подходящую ступень каждой прогрессии, и всё можно будет изменить позже.</string>
+    <string name="placement_push">Отжимания за подход</string>
+    <string name="placement_pull">Подтягивания за подход</string>
+    <string name="placement_squat">Приседания за подход</string>
+    <string name="placement_plank">Планка, удержание</string>
+    <string name="placement_confirm">Добавить мои начальные ступени</string>
     <string name="guide_page_position">Страница %1$d из %2$d</string>
     <string name="guide_welcome_title">Добро пожаловать в Kalimory</string>
     <string name="guide_welcome_body">Спокойное место, чтобы планировать, выполнять и запоминать тренировки с собственным весом. Без аккаунта и без интернета: ваши тренировки остаются на этом телефоне.</string>
