@@ -19,6 +19,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Changed
 
+- Choosing an exercise to start looks the same as choosing one to log. ([#330](https://github.com/WildeBeast2521/kalimory/pull/330))
 - Progress towards a standard, an exercise's goal and a program's sets show as rungs instead of a wavy line. ([#328](https://github.com/WildeBeast2521/kalimory/pull/328))
 - Setting up a workout shows the plan first, with Start always in view at the bottom. ([#327](https://github.com/WildeBeast2521/kalimory/pull/327))
 - Progress shows its three shortcuts as labelled chips instead of unlabelled icons. ([#323](https://github.com/WildeBeast2521/kalimory/pull/323))
