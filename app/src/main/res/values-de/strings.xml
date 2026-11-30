@@ -771,6 +771,7 @@
     <string name="catalogue_in_library_count">%1$d in deiner Bibliothek</string>
     <string name="catalogue_add">Zu meinen Übungen hinzufügen</string>
     <string name="catalogue_in_library">In deiner Bibliothek</string>
+    <string name="catalogue_you_are_here">Hier bist du</string>
     <string name="catalogue_journey_started">Begonnen am %1$s</string>
     <string name="catalogue_journey_met">Begonnen am %1$s, erreicht am %2$s</string>
     <string name="catalogue_added">%1$s zu deinen Übungen hinzugefügt</string>

@@ -1,5 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.catalogue
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.rungStates
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.Rungs
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.AppSheet
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.RowGroup
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingSwitchRow
@@ -238,11 +240,22 @@ fun CatalogueChainScreen(viewModel: TrainingViewModel, chainId: String, onNaviga
         }
         // The climb so far (#161), once a step has been trained.
         climb?.let { item { ClimbChart(it) } }
+        // Where you are on the chain: the hardest step you have trained. Steps behind you are spruce, this one
+        // is brass, the rest are still ahead. Every step can be started; none of them is a gate.
+        val here = chain.steps.indexOfLast { it.id in journey }
+        if (here >= 0) {
+            item {
+                Rungs(
+                    rungStates(chain.steps.size, done = here, now = true),
+                    description = stringResource(R.string.progressions_step_of, here + 1, chain.steps.size),
+                )
+            }
+        }
         item {
             RowGroup {
                 // Numbered by place in the chain, as Progressions counts "Step 3 of 11"; equal difficulty
                 // would repeat a number.
-                chain.steps.forEachIndexed { index, step -> StepRow(index + 1, step, step.id in linked, journey[step.id]) { open = step } }
+                chain.steps.forEachIndexed { index, step -> StepRow(index + 1, step, step.id in linked, journey[step.id], here = index == here) { open = step } }
             }
         }
     }
@@ -344,15 +357,20 @@ private fun LevelBadge(level: Int) {
 }
 
 @Composable
-private fun StepRow(number: Int, step: CatalogueStep, inLibrary: Boolean, journey: StepJourney?, onClick: () -> Unit) {
+private fun StepRow(number: Int, step: CatalogueStep, inLibrary: Boolean, journey: StepJourney?, here: Boolean = false, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).clickable(onClick = onClick).padding(horizontal = Spacing.l, vertical = Spacing.m),
+        Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium)
+            .then(if (here) Modifier.background(MaterialTheme.colorScheme.tertiaryContainer) else Modifier)
+            .clickable(onClick = onClick).padding(horizontal = Spacing.l, vertical = Spacing.m),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         LevelBadge(number)
         Spacer(Modifier.width(Spacing.l))
         Column(Modifier.weight(1f)) {
-            Text(stringResource(step.name), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
+            if (here) {
+                Text(stringResource(R.string.catalogue_you_are_here), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onTertiaryContainer)
+            }
+            Text(stringResource(step.name), style = MaterialTheme.typography.titleMedium, color = if (here) MaterialTheme.colorScheme.onTertiaryContainer else MaterialTheme.colorScheme.onSurface)
             Text(
                 standardText(step.working, step.kind) + " → " + standardText(step.moveOn, step.kind),
                 style = MaterialTheme.typography.bodyMedium,
