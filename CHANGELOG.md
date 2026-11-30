@@ -21,6 +21,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 ### Changed
 
 - A progression shows one rung per step, and its page marks the step you are on. ([#338](https://github.com/WildeBeast2521/kalimory/pull/338))
+- Train is replaced by Climb: your progressions and the catalogue have a tab of their own, and Progress keeps the calendar, list and graph. Start any workout from Today. ([#337](https://github.com/WildeBeast2521/kalimory/pull/337))
 - Choosing an exercise to start and to log share one searchable, grouped list. ([#336](https://github.com/WildeBeast2521/kalimory/pull/336))
 - The workout screens and the program and interval editors share one slim top bar whose title wraps instead of being cut. ([#335](https://github.com/WildeBeast2521/kalimory/pull/335))
 - Today's second button reads Something else, a choice with several options flows into rows instead of shrinking its labels, and a progression no longer prints its name twice. ([#334](https://github.com/WildeBeast2521/kalimory/pull/334))

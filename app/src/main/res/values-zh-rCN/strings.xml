@@ -439,8 +439,6 @@
     <string name="sets_label_short">组数:</string>
     <string name="unit_seconds_short">秒</string>
     <string name="new_program">新建方案</string>
-    <string name="single_mode_description">选择一个动作并开始</string>
-    <string name="start_one_exercise">单个动作</string>
     <string name="start_countdown">开始倒计时</string>
     <string name="timer_mode_on_description">达到目标时该组自动结束</string>
     <string name="timer_mode_off_description">每组手动结束</string>
@@ -610,7 +608,7 @@
     <string name="program_resume_message">此训练已中断。要从中断处继续吗？进行中的那一组将重新开始。</string>
     <!-- Primary navigation -->
     <string name="nav_today">今天</string>
-    <string name="nav_train">训练</string>
+    <string name="nav_climb">进阶</string>
     <string name="nav_progress">进度</string>
     <string name="nav_library">资料库</string>
     <!-- Today -->
@@ -648,12 +646,7 @@
     <string name="first_day_of_week">每周第一天</string>
     <string name="first_day_of_week_automatic">自动（%1$s）</string>
     <string name="first_day_of_week_auto">自动</string>
-    <string name="train_no_programs">暂无计划</string>
-    <string name="train_no_intervals">还没有间歇训练</string>
-    <string name="train_log_title">记录过去的训练</string>
-    <string name="train_log_detail">输入已完成的组</string>
     <string name="train_see_all">查看全部</string>
-    <string name="train_quick_label">快速开始</string>
     <string name="library_exercises">动作和分组</string>
     <string name="workout_count_decrease">减一</string>
     <string name="workout_count_increase">加一</string>
@@ -720,9 +713,9 @@
     <string name="guide_welcome_title">欢迎使用 Kalimory</string>
     <string name="guide_welcome_body">一个安静的地方，用来计划、进行和记录你的自重训练。无需账户，也不联网：你的训练都保存在这部手机上。</string>
     <string name="guide_places_title">四个地方</string>
-    <string name="guide_place_today">本周概况、接下来要做的，以及今天完成的。</string>
-    <string name="guide_place_train">开始训练：单个动作、训练计划或间歇训练。也可以补记之前的训练。</string>
-    <string name="guide_place_progress">以日历、列表和图表查看历史，还有你的进阶。</string>
+    <string name="guide_place_today">一周概览、接下来做什么，以及开始训练的各种方式。</string>
+    <string name="guide_place_climb">你的进阶路线（逐步推进）和动作目录。</string>
+    <string name="guide_place_progress">以日历、列表和图表查看你的历史记录。</string>
     <string name="guide_place_library">你的动作、训练计划和间歇训练，待办清单、动作目录，以及设置。</string>
     <string name="guide_workout_title">训练如何进行</string>
     <string name="guide_workout_sets_title">一组接一组</string>
@@ -786,7 +779,6 @@
     <string name="equipment_anchor">脚踝固定物</string>
     <string name="equipment_pole">竖杆</string>
     <string name="equipment_rings">吊环</string>
-    <string name="tab_progressions">进阶</string>
     <string name="progressions_yours">你的进阶</string>
     <string name="progressions_targets">目标</string>
     <string name="progressions_empty">从动作目录添加一个步骤，即可在这里跟踪它的进阶。</string>

@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory
 
+import androidx.compose.ui.test.hasClickAction
 import android.content.Context
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
@@ -95,11 +96,13 @@ class ProgramEstimateTest {
     }
 
     @Test
-    fun theTrainListAndTheStartScreenShowTheSameEstimate() {
+    fun theProgramListAndTheStartScreenShowTheSameEstimate() {
         scenario = ActivityScenario.launch(MainActivity::class.java)
-        val train = text(PrimaryDestination.TRAIN.label)
-        rule.waitUntil(TIMEOUT_MS) { rule.onAllNodesWithText(train).fetchSemanticsNodes().isNotEmpty() }
-        rule.onNode(hasText(train) and hasAnyAncestor(hasTestTag(PRIMARY_NAVIGATION_BAR_TAG))).performClick()
+        val library = text(PrimaryDestination.LIBRARY.label)
+        rule.waitUntil(TIMEOUT_MS) { rule.onAllNodesWithText(library).fetchSemanticsNodes().isNotEmpty() }
+        rule.onNode(hasText(library) and hasAnyAncestor(hasTestTag(PRIMARY_NAVIGATION_BAR_TAG))).performClick()
+        // The Programs list: its row shows the estimate, and its Start button opens the start screen.
+        rule.onNodeWithText(text(R.string.program_list_title)).performClick()
 
         // The row's summary reads "1 exercise · ~N min" once the estimate has loaded; the row
         // merges its texts, so the program's own node carries its estimate.
@@ -109,7 +112,7 @@ class ProgramEstimateTest {
         rule.waitUntil(TIMEOUT_MS) { rowEstimate() != null }
         val listEstimate = rowEstimate()
 
-        rule.onNodeWithText(programName).performScrollTo().performClick()
+        rule.onNode(hasText(text(R.string.start_workout)) and hasClickAction()).performClick()
         rule.waitUntil(TIMEOUT_MS) {
             rule.onAllNodesWithText(text(R.string.auto_fill_target_label)).fetchSemanticsNodes().isNotEmpty()
         }

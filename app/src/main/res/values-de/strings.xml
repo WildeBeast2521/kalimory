@@ -436,8 +436,6 @@
     <string name="sets_label_short">Sätze:</string>
     <string name="unit_seconds_short">s</string>
     <string name="new_program">Neues Programm</string>
-    <string name="single_mode_description">Übung wählen und loslegen</string>
-    <string name="start_one_exercise">Eine Übung</string>
     <string name="start_countdown">Start-Countdown</string>
     <string name="timer_mode_on_description">Ein Satz endet, sobald du das Ziel erreichst</string>
     <string name="timer_mode_off_description">Jeden Satz selbst beenden</string>
@@ -638,7 +636,7 @@
     <string name="program_resume_message">Dieses Training wurde unterbrochen. An der Stelle fortsetzen, an der es aufgehört hat? Der laufende Satz beginnt von vorn.</string>
     <!-- Primary navigation -->
     <string name="nav_today">Heute</string>
-    <string name="nav_train">Training</string>
+    <string name="nav_climb">Aufstieg</string>
     <string name="nav_progress">Fortschritt</string>
     <string name="nav_library">Bibliothek</string>
     <!-- Today -->
@@ -676,12 +674,7 @@
     <string name="first_day_of_week">Erster Tag der Woche</string>
     <string name="first_day_of_week_automatic">Automatisch (%1$s)</string>
     <string name="first_day_of_week_auto">Auto</string>
-    <string name="train_no_programs">Noch keine Programme</string>
-    <string name="train_no_intervals">Noch keine Intervalle</string>
-    <string name="train_log_title">Vergangenes Training eintragen</string>
-    <string name="train_log_detail">Bereits absolvierte Sätze eingeben</string>
     <string name="train_see_all">Alle anzeigen</string>
-    <string name="train_quick_label">Schnellstart</string>
     <string name="library_exercises">Übungen und Gruppen</string>
     <string name="workout_count_decrease">Eins weniger</string>
     <string name="workout_count_increase">Eins mehr</string>
@@ -751,9 +744,9 @@
     <string name="guide_welcome_title">Willkommen bei Kalimory</string>
     <string name="guide_welcome_body">Ein ruhiger Ort, um dein Training mit dem eigenen Körpergewicht zu planen, durchzuführen und festzuhalten. Kein Konto, keine Internetverbindung: Deine Trainings bleiben auf diesem Handy.</string>
     <string name="guide_places_title">Vier Bereiche</string>
-    <string name="guide_place_today">Deine Woche auf einen Blick, was als Nächstes ansteht und was du heute gemacht hast.</string>
-    <string name="guide_place_train">Starte ein Training: eine Übung, ein Programm oder Intervalle. Du kannst auch ein früheres Training nachtragen.</string>
-    <string name="guide_place_progress">Dein Verlauf als Kalender, Liste und Diagramme, dazu deine Progressionen.</string>
+    <string name="guide_place_today">Deine Woche auf einen Blick, was als Nächstes ansteht, und jeder Weg, ein Training zu starten.</string>
+    <string name="guide_place_climb">Deine Progressionen, Stufe für Stufe, und der Übungskatalog.</string>
+    <string name="guide_place_progress">Dein Verlauf als Kalender, Liste und Diagramme.</string>
     <string name="guide_place_library">Deine Übungen, Programme und Intervalle, die To-do-Liste, der Übungskatalog und die Einstellungen.</string>
     <string name="guide_workout_title">So läuft ein Training</string>
     <string name="guide_workout_sets_title">Satz für Satz</string>
@@ -817,7 +810,6 @@
     <string name="equipment_anchor">Fußfixierung</string>
     <string name="equipment_pole">Senkrechte Stange</string>
     <string name="equipment_rings">Turnringe</string>
-    <string name="tab_progressions">Progressionen</string>
     <string name="progressions_yours">Deine Progressionen</string>
     <string name="progressions_targets">Ziele</string>
     <string name="progressions_empty">Füge eine Stufe aus dem Übungskatalog hinzu, um ihre Progression hier zu verfolgen.</string>
