@@ -339,6 +339,9 @@
     <string name="no_exercises_available">Нет доступных упражнений</string>
     <string name="no_exercises_in_period">Нет упражнений за период: %s</string>
     <string name="data_management">Ваши данные</string>
+    <string name="data_last_backup">Последняя копия</string>
+    <string name="data_never_backed_up">Копий ещё не было</string>
+    <string name="data_back_up_now">Создать копию сейчас</string>
     <string name="export_data">Экспорт данных</string>
     <string name="import_data">Восстановить из копии</string>
     <string name="restore_from_backup">Восстановить из резервной копии</string>
