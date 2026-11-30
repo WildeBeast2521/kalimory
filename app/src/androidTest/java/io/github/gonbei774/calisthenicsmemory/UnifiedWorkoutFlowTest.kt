@@ -154,7 +154,8 @@ class UnifiedWorkoutFlowTest {
         val row = hasText(label) and hasClickAction()
         fun present() = rule.onAllNodes(row).fetchSemanticsNodes().isNotEmpty()
         repeat(3) {
-            if (!present()) rule.onAllNodes(hasText(text(R.string.today_start)) and hasClickAction()).onFirst().performClick()
+            if (!present()) // On a short screen the hero's button is under the navigation bar until scrolled into view.
+            rule.onAllNodes(hasText(text(R.string.today_start)) and hasClickAction()).onFirst().performScrollTo().performClick()
             try {
                 rule.waitUntil(6_000) { present() }
                 rule.onNode(row).performClick()
