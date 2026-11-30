@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.ExercisePickList
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.EmptyState
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.ExercisePickRow
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.ExerciseBadges
@@ -370,137 +371,18 @@ fun ExerciseSelectionScreen(
                     modifier = Modifier.padding(bottom = 16.dp)
                 )
 
-                // Search field
-                CalmSearchField(
-                    query = searchQuery,
+                ExercisePickList(
+                    hierarchicalData = hierarchicalData,
+                    searchResults = searchResults,
+                    searchQuery = searchQuery,
                     onQueryChange = { searchQuery = it },
-                    placeholder = stringResource(R.string.search_placeholder),
-                    modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
+                    collapsedGroups = collapsedGroups,
+                    onToggleGroup = { viewModel.togglePickerGroup(it) },
+                    onPick = onExerciseSelected,
+                    listState = listState,
+                    noGroupLabel = stringResource(R.string.no_group),
+                    modifier = Modifier.weight(1f),
                 )
-
-                LazyColumn(
-                    state = listState,
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    if (searchQuery.isNotBlank()) {
-                        // Flat search results
-                        if (searchResults.isEmpty()) {
-                            item {
-                                Text(
-                                    text = stringResource(R.string.no_results),
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.padding(16.dp)
-                                )
-                            }
-                        } else {
-                            items(
-                                count = searchResults.size,
-                                key = { index -> searchResults[index].id }
-                            ) { index ->
-                                val exercise = searchResults[index]
-                                ExercisePickRow(
-                                    exercise = exercise,
-                                    onClick = { onExerciseSelected(exercise) },
-                                    showGroup = true,
-                                )
-                            }
-                        }
-                    } else {
-                        // Hierarchical group view
-                        items(
-                            count = hierarchicalData.size,
-                            key = { index -> hierarchicalData[index].groupName ?: "ungrouped" }
-                        ) { index ->
-                            val group = hierarchicalData[index]
-                            HierarchicalExerciseGroup(
-                                group = group,
-                                isExpanded = (group.groupName ?: "ungrouped") !in collapsedGroups,
-                                onExpandToggle = {
-                                    val key = group.groupName ?: "ungrouped"
-                                    viewModel.togglePickerGroup(key)
-                                },
-                                onExerciseSelected = onExerciseSelected
-                            )
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-// 記録画面用の階層グループ
-@Composable
-fun HierarchicalExerciseGroup(
-    group: TrainingViewModel.GroupWithExercises,
-    isExpanded: Boolean,
-    onExpandToggle: () -> Unit,
-    onExerciseSelected: (Exercise) -> Unit
-) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-        shape = MaterialTheme.shapes.large
-    ) {
-        Column {
-            // グループヘッダー
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                color = Color.Transparent,
-                onClick = onExpandToggle
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 16.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            imageVector = if (isExpanded) AppIcons.ExpandMore else AppIcons.Forward,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurface
-                        )
-                        Text(
-                            text = when (group.groupName) {
-                                TrainingViewModel.FAVORITE_GROUP_KEY -> stringResource(R.string.favorite)
-                                null -> stringResource(R.string.no_group)
-                                else -> group.groupName
-                            },
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Text(
-                            text = pluralStringResource(R.plurals.exercise_count, group.exercises.size, group.exercises.size),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
-            }
-
-            // 種目リスト
-            androidx.compose.animation.AnimatedVisibility(
-                visible = isExpanded,
-                enter = androidx.compose.animation.expandVertically(),
-                exit = androidx.compose.animation.shrinkVertically()
-            ) {
-                Column(
-                    modifier = Modifier.padding(start = 40.dp, end = 16.dp, bottom = 16.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    group.exercises.forEach { exercise ->
-                        ExercisePickRow(
-                            exercise = exercise,
-                            onClick = { onExerciseSelected(exercise) }
-                        )
-                    }
-                }
             }
         }
     }
