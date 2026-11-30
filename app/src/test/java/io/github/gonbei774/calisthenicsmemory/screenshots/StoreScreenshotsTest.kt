@@ -98,7 +98,8 @@ class StoreScreenshotsTest(private val theme: AppTheme) {
 
     @Test fun calendar() {
         open("Progress")
-        waitFor("Pike push-up")
+        // The week's totals sit above the day's list, so this is on screen; the list below it is not.
+        waitFor("Total sets")
         save("calendar")
     }
 
