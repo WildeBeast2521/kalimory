@@ -33,10 +33,9 @@ fixedHeight	ui/screens/CreateScreen.kt	4
 fixedHeight	ui/screens/IntervalEditScreen.kt	1
 fixedHeight	ui/screens/IntervalExecutionScreen.kt	6
 fixedHeight	ui/screens/ProgramEditScreen.kt	1
-fixedHeight	ui/screens/ProgramExecutionScreen.kt	1
 fixedHeight	ui/screens/RecordScreen.kt	1
 fixedHeight	ui/screens/ToDoScreen.kt	1
-fixedHeight	ui/screens/WorkoutScreen.kt	10
+fixedHeight	ui/screens/WorkoutScreen.kt	9
 fixedHeight	ui/screens/onboarding/WelcomeGuide.kt	1
 fixedHeight	ui/screens/review/TrendView.kt	1
 fixedHeight	ui/screens/today/TodayParts.kt	1
@@ -77,7 +76,6 @@ fontSize	ui/screens/DatabaseUnavailableScreen.kt	1
 fontSize	ui/screens/IntervalEditScreen.kt	1
 fontSize	ui/screens/IntervalExecutionScreen.kt	8
 fontSize	ui/screens/ProgramEditScreen.kt	2
-fontSize	ui/screens/ProgramExecutionScreen.kt	1
 fontSize	ui/screens/RecordScreen.kt	6
 fontSize	ui/screens/ShareHubScreen.kt	5
 fontSize	ui/screens/ToDoScreen.kt	6
@@ -108,7 +106,6 @@ fontWeight	ui/screens/IntervalEditScreen.kt	3
 fontWeight	ui/screens/IntervalExecutionScreen.kt	16
 fontWeight	ui/screens/IntervalListScreen.kt	2
 fontWeight	ui/screens/ProgramEditScreen.kt	4
-fontWeight	ui/screens/ProgramExecutionScreen.kt	1
 fontWeight	ui/screens/ProgramListScreen.kt	2
 fontWeight	ui/screens/RecordScreen.kt	13
 fontWeight	ui/screens/SettingsScreenNew.kt	1
@@ -166,13 +163,12 @@ paddingDp	ui/screens/IntervalEditScreen.kt	10
 paddingDp	ui/screens/IntervalExecutionScreen.kt	22
 paddingDp	ui/screens/IntervalListScreen.kt	4
 paddingDp	ui/screens/ProgramEditScreen.kt	5
-paddingDp	ui/screens/ProgramExecutionScreen.kt	1
 paddingDp	ui/screens/ProgramListScreen.kt	3
 paddingDp	ui/screens/RecordScreen.kt	18
 paddingDp	ui/screens/SettingsScreenNew.kt	1
 paddingDp	ui/screens/ShareHubScreen.kt	13
 paddingDp	ui/screens/ToDoScreen.kt	38
-paddingDp	ui/screens/WorkoutScreen.kt	20
+paddingDp	ui/screens/WorkoutScreen.kt	19
 paddingDp	ui/screens/WorkoutSetCard.kt	2
 paddingDp	ui/screens/today/TodayParts.kt	1
 paddingDp	ui/screens/view/CalendarView.kt	7
