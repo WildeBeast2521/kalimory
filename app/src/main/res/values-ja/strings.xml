@@ -689,6 +689,7 @@
     <string name="today_start">開始</string>
     <string name="today_nothing_planned">まだ予定はありません</string>
     <string name="today_start_workout">トレーニングを始める</string>
+    <string name="today_something_else">ほかのトレーニング</string>
     <string name="today_start_workout_detail">種目、プログラム、インターバルを選びましょう。</string>
     <string name="today_week_summary">今週: %2$d日中%1$d日</string>
     <string name="today_week_goal_met">今週: %2$d日中%1$d日。目標達成</string>
