@@ -1,7 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.view
 
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.Rungs
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.fractionRungs
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.rungStates
 import androidx.compose.foundation.layout.Box
 import io.github.gonbei774.calisthenicsmemory.data.v2.ExerciseKind
 import androidx.compose.foundation.layout.Arrangement
@@ -103,8 +103,10 @@ private fun ChainCard(progress: ChainProgress, onClick: () -> Unit) {
                 Icon(AppIcons.Forward, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Text(progress.exercise.name, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurface)
-            // Spruce for what has been reached, with brass at the frontier while the standard is not met yet.
-            Rungs(fractionRungs(progress.percent / 100f, now = !progress.mastered), description = null)
+            // The chain itself: a rung per step, spruce for the steps behind you, brass for the one you are on
+            // (or, once its standard is met, the next one to try). Every rung can be started; none is a gate.
+            val stepIndex = steps.indexOf(progress.step)
+            Rungs(rungStates(steps.size, done = stepIndex + if (progress.mastered) 1 else 0, now = true), description = null)
             Row {
                 Text(
                     progress.lastSession?.let { session ->
@@ -117,7 +119,9 @@ private fun ChainCard(progress: ChainProgress, onClick: () -> Unit) {
                     modifier = Modifier.weight(1f),
                 )
                 Text(
-                    stringResource(R.string.catalogue_move_on_at, standardText(progress.moveOn, progress.step.kind)),
+                    // How close the last session came, when the standard is not met yet.
+                    stringResource(R.string.catalogue_move_on_at, standardText(progress.moveOn, progress.step.kind)) +
+                        if (!progress.mastered && progress.lastSession != null) " · ${progress.percent}%" else "",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
