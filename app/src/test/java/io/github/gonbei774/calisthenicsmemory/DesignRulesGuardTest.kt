@@ -94,8 +94,8 @@ class DesignRulesGuardTest {
             "AlertDialog with a form control",
             found,
             listOf(
-                "ui/screens/WorkoutScreen.kt", "ui/screens/CreateScreen.kt", "ui/screens/view/RecordListView.kt",
-                "ui/screens/view/BodyWeightScreen.kt", "ui/components/program/ProgramEditDialogs.kt",
+                "ui/screens/WorkoutScreen.kt", "ui/screens/view/RecordListView.kt",
+                "ui/components/program/ProgramEditDialogs.kt",
             ).associateWith { "A form in a dialog; becomes a sheet in the dialog-to-sheet migration (Phase 3)" },
         )
     }

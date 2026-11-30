@@ -1,5 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.view
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.AppSheet
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.keyboardInsets
 import kotlinx.coroutines.launch
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.showUndo
 import androidx.compose.runtime.rememberCoroutineScope
@@ -205,28 +207,30 @@ internal fun BodyWeightDialog(editing: BodyWeight?, weights: List<BodyWeight>, t
     val grams = kgStringToG(text)?.takeIf { it in 1_000..500_000 }
     val taken = weights.any { it.date == date && it.id != editing?.id }
 
-    AlertDialog(
+    // A form collects input, so it is a sheet (docs/ux.md); the date picker stays a dialog.
+    AppSheet(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(if (editing == null) R.string.body_weight_add else R.string.body_weight_edit)) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-                Text(stringResource(R.string.body_weight_date_label), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                OutlinedButton(onClick = { picking = true }, modifier = Modifier.fillMaxWidth()) { Text(formatDate(LocalDate.parse(date), locale)) }
-                OutlinedTextField(
-                    value = text,
-                    onValueChange = { text = it },
-                    label = { Text(stringResource(R.string.body_weight_kg_label)) },
-                    singleLine = true,
-                    isError = text.isNotBlank() && grams == null,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                if (taken) Text(stringResource(R.string.body_weight_date_exists), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        title = stringResource(if (editing == null) R.string.body_weight_add else R.string.body_weight_edit),
+    ) {
+        Column(Modifier.padding(horizontal = Spacing.l).keyboardInsets(), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+            Text(stringResource(R.string.body_weight_date_label), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            OutlinedButton(onClick = { picking = true }, modifier = Modifier.fillMaxWidth()) { Text(formatDate(LocalDate.parse(date), locale)) }
+            OutlinedTextField(
+                value = text,
+                onValueChange = { text = it },
+                label = { Text(stringResource(R.string.body_weight_kg_label)) },
+                singleLine = true,
+                isError = text.isNotBlank() && grams == null,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                modifier = Modifier.fillMaxWidth(),
+            )
+            if (taken) Text(stringResource(R.string.body_weight_date_exists), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Row(Modifier.fillMaxWidth().padding(bottom = Spacing.l), horizontalArrangement = Arrangement.spacedBy(Spacing.s, Alignment.End)) {
+                OutlinedButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
+                Button(onClick = { grams?.let { onSave(LocalDate.parse(date), it) } }, enabled = grams != null) { Text(stringResource(R.string.save)) }
             }
-        },
-        confirmButton = { Button(onClick = { grams?.let { onSave(LocalDate.parse(date), it) } }, enabled = grams != null) { Text(stringResource(R.string.save)) } },
-        dismissButton = { OutlinedButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
-    )
+        }
+    }
 
     if (picking) {
         val state = rememberDatePickerState(initialSelectedDateMillis = LocalDate.parse(date).toEpochDay() * 86_400_000)

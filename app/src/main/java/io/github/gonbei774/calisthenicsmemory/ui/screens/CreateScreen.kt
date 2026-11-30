@@ -1,5 +1,9 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import androidx.compose.material3.ExperimentalMaterial3Api
+import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.AppSheet
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.keyboardInsets
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.LabelledNumberStepper
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SwitchRow
 import io.github.gonbei774.calisthenicsmemory.ui.components.muscles.muscleLabel
@@ -1459,7 +1463,8 @@ fun UnifiedAddDialog(
     }
 }
 
-// グループ編集ダイアログ
+/** Renaming a group collects input, so it is a sheet, not a dialog. */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun GroupEditDialog(
     oldName: String,
@@ -1470,32 +1475,22 @@ fun GroupEditDialog(
     // A group from the catalogue or a shared file may be longer than the limit; it stays renamable.
     val limit = TextLimits.allowed(TextLimits.GROUP_NAME, oldName)
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.rename_group)) },
-        text = {
+    AppSheet(onDismissRequest = onDismiss, title = stringResource(R.string.rename_group)) {
+        Column(Modifier.padding(horizontal = Spacing.l).keyboardInsets(), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
             OutlinedTextField(
                 value = newName,
                 onValueChange = { if (it.length <= limit) newName = it },
                 label = { Text(stringResource(R.string.group_name)) },
                 singleLine = true,
-                supportingText = { Text(stringResource(R.string.character_count, newName.length, limit)) }
+                supportingText = { Text(stringResource(R.string.character_count, newName.length, limit)) },
+                modifier = Modifier.fillMaxWidth(),
             )
-        },
-        confirmButton = {
-            Button(
-                onClick = { onConfirm(newName) },
-                enabled = newName.isNotBlank() && newName != oldName
-            ) {
-                Text(stringResource(R.string.save))
-            }
-        },
-        dismissButton = {
-            OutlinedButton(onClick = onDismiss) {
-                Text(stringResource(R.string.cancel))
+            Row(Modifier.fillMaxWidth().padding(bottom = Spacing.l), horizontalArrangement = Arrangement.spacedBy(Spacing.s, Alignment.End)) {
+                OutlinedButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
+                Button(onClick = { onConfirm(newName) }, enabled = newName.isNotBlank() && newName != oldName) { Text(stringResource(R.string.save)) }
             }
         }
-    )
+    }
 }
 
 /** An edited exercise keeps its stored level (0 = not set) unless the user moved the slider. */
