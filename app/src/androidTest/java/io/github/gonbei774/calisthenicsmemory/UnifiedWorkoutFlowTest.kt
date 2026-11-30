@@ -147,10 +147,16 @@ class UnifiedWorkoutFlowTest {
         waitForText(text(R.string.today_start_workout))
     }
 
+    /** The sheet's rows appear after its title; a slow emulator must not click before they are there. */
+    private fun clickSheetRow(label: String) {
+        rule.waitUntil(TIMEOUT_MS) { rule.onAllNodes(hasText(label) and hasClickAction()).fetchSemanticsNodes().isNotEmpty() }
+        rule.onNode(hasText(label) and hasClickAction()).performClick()
+    }
+
     /** Today's Start sheet, then Exercise, then the seeded exercise, then Start. */
     private fun startSingleWorkout() {
         launchAndOpenStartSheet()
-        rule.onNode(hasText(text(R.string.exercise)) and hasClickAction()).performClick()
+        clickSheetRow(text(R.string.exercise))
         waitForText(exerciseName)
         rule.onNodeWithText(exerciseName).performClick()
         // Sets and targets start blank; this fills them from the exercise (2 sets of 3 reps).
@@ -293,7 +299,7 @@ class UnifiedWorkoutFlowTest {
     @Test
     fun pastWorkoutIsRecordedAsEnteredWithoutTickingSets() = runBlocking {
         launchAndOpenStartSheet()
-        rule.onNode(hasText(text(R.string.home_record)) and hasClickAction()).performClick()
+        clickSheetRow(text(R.string.home_record))
         waitForText(exerciseName)
         rule.onNodeWithText(exerciseName).performClick()
         // Fills 2 sets of 3 reps from the exercise; no set is ticked as done.
@@ -313,7 +319,7 @@ class UnifiedWorkoutFlowTest {
     @Test
     fun pastWorkoutWithSeveralExercisesIsOneSession() = runBlocking {
         launchAndOpenStartSheet()
-        rule.onNode(hasText(text(R.string.home_record)) and hasClickAction()).performClick()
+        clickSheetRow(text(R.string.home_record))
         repeat(2) { round ->
             waitForText(exerciseName)
             rule.onNodeWithText(exerciseName).performClick()
