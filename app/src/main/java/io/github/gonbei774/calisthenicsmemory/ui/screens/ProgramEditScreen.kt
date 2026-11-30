@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.ConfirmDeleteDialog
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.DestructiveButton
 import io.github.gonbei774.calisthenicsmemory.data.defaultPlan
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.recommendedRestSeconds
@@ -549,36 +550,15 @@ OutlinedTextField(
 
     // Delete Confirmation Dialog
     if (showDeleteConfirmDialog) {
-        AlertDialog(
-            onDismissRequest = { showDeleteConfirmDialog = false },
-            title = {
-                Text(
-                    text = stringResource(R.string.delete_program),
-                    color = MaterialTheme.colorScheme.onSurface,
-                    fontWeight = FontWeight.Bold
-                )
+        ConfirmDeleteDialog(
+            title = stringResource(R.string.delete_program),
+            message = stringResource(R.string.delete_program_warning, name),
+            onConfirm = {
+                programId?.let { viewModel.deleteProgram(it) }
+                showDeleteConfirmDialog = false
+                onNavigateBack()
             },
-            text = {
-                Text(
-                    text = stringResource(R.string.delete_program_warning, name),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        programId?.let { viewModel.deleteProgram(it) }
-                        showDeleteConfirmDialog = false
-                        onNavigateBack()
-                    }, colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error, contentColor = MaterialTheme.colorScheme.onError)) {
-                    Text(stringResource(R.string.delete))
-                }
-            },
-            dismissButton = {
-                OutlinedButton(onClick = { showDeleteConfirmDialog = false }) {
-                    Text(stringResource(R.string.cancel))
-                }
-            }
+            onDismiss = { showDeleteConfirmDialog = false },
         )
     }
 
