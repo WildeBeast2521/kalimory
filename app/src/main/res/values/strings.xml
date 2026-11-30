@@ -461,8 +461,6 @@
         <item quantity="other">%1$d / %2$d reps</item>
     </plurals>
     <!-- Program Mode -->
-    <string name="single_mode_description">Pick an exercise and start</string>
-    <string name="start_one_exercise">One exercise</string>
     <string name="program_list_title">Programs</string>
     <string name="program_empty">No programs yet</string>
     <string name="new_program">New program</string>
@@ -670,7 +668,7 @@
     <string name="program_resume_message">This workout was interrupted. Continue where it left off? The set that was in progress starts again.</string>
     <!-- Primary navigation -->
     <string name="nav_today">Today</string>
-    <string name="nav_train">Train</string>
+    <string name="nav_climb">Climb</string>
     <string name="nav_progress">Progress</string>
     <string name="nav_library">Library</string>
     <!-- Today -->
@@ -708,12 +706,7 @@
     <string name="first_day_of_week">First day of the week</string>
     <string name="first_day_of_week_automatic">Automatic (%1$s)</string>
     <string name="first_day_of_week_auto">Auto</string>
-    <string name="train_no_programs">No programs yet</string>
-    <string name="train_no_intervals">No intervals yet</string>
-    <string name="train_log_title">Already trained</string>
-    <string name="train_log_detail">Enter sets you already did</string>
     <string name="train_see_all">See all</string>
-    <string name="train_quick_label">Quick start</string>
     <string name="library_exercises">Exercises and groups</string>
     <string name="workout_count_decrease">One fewer</string>
     <string name="workout_count_increase">One more</string>
@@ -785,9 +778,9 @@
     <string name="guide_welcome_title">Welcome to Kalimory</string>
     <string name="guide_welcome_body">A calm place to plan, run and remember your bodyweight training. There is no account and nothing goes online: your workouts stay on this phone.</string>
     <string name="guide_places_title">Four places</string>
-    <string name="guide_place_today">Your week at a glance, what is next, and what you did today.</string>
-    <string name="guide_place_train">Start a workout: one exercise, a program or intervals. You can also log one you did earlier.</string>
-    <string name="guide_place_progress">Your history as a calendar, a list and graphs, plus your progressions.</string>
+    <string name="guide_place_today">Your week at a glance, what is next, and every way to start a workout.</string>
+    <string name="guide_place_climb">Your progressions, step by step, and the exercise catalogue.</string>
+    <string name="guide_place_progress">Your history as a calendar, a list and graphs.</string>
     <string name="guide_place_library">Your exercises, programs and intervals, the To Do list, the exercise catalogue, and Settings.</string>
     <string name="guide_workout_title">How a workout runs</string>
     <string name="guide_workout_sets_title">Set by set</string>
@@ -850,7 +843,6 @@
     <string name="equipment_anchor">Ankle anchor</string>
     <string name="equipment_pole">Vertical pole</string>
     <string name="equipment_rings">Gymnastic rings</string>
-    <string name="tab_progressions">Progressions</string>
     <string name="progressions_yours">Your progressions</string>
     <string name="progressions_targets">Targets</string>
     <string name="progressions_empty">Add a step from the exercise catalogue to follow its progression here.</string>

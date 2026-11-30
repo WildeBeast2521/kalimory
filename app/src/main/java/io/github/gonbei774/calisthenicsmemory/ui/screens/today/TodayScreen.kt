@@ -93,7 +93,6 @@ fun TodayScreen(
     onOpenToDo: () -> Unit,
     onOpenHistory: () -> Unit,
     onOpenSettings: () -> Unit,
-    onOpenTrain: () -> Unit = {},
     onOpenDay: (LocalDate) -> Unit = {},
     onStartExercise: (Long, Standard) -> Unit = { _, _ -> },
     onOpenChain: (String) -> Unit = {},

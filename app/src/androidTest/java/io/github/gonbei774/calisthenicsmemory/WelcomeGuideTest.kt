@@ -65,7 +65,7 @@ class WelcomeGuideTest {
         // The next launch goes straight to Today.
         scenario.close()
         scenario = ActivityScenario.launch(MainActivity::class.java)
-        waitForText(text(R.string.nav_train))
+        waitForText(text(R.string.nav_climb))
         rule.onNodeWithText(text(R.string.guide_welcome_title)).assertDoesNotExist()
     }
 
@@ -75,7 +75,7 @@ class WelcomeGuideTest {
         waitForText(text(R.string.guide_welcome_title))
         repeat(3) { rule.onNodeWithText(text(R.string.guide_next)).performClick() }
         rule.onNodeWithText(text(R.string.guide_go_to_today)).performClick()
-        waitForText(text(R.string.nav_train))
+        waitForText(text(R.string.nav_climb))
 
         rule.onNode(hasContentDescription(text(R.string.settings))).performClick()
         // Settings is a lazy list; the row exists once scrolled to.

@@ -28,8 +28,8 @@ object AppIcons {
     // Primary destinations: outlined, and filled when selected
     val Today: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ms_today)
     val TodaySelected: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ms_today_fill)
-    val Train: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ms_fitness_center)
-    val TrainSelected: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ms_fitness_center_fill)
+    val Climb: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ms_stairs)
+    val ClimbSelected: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ms_stairs_fill)
     val Progress: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ms_insights)
     val ProgressSelected: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ms_insights_fill)
     val Library: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ms_book_2)
