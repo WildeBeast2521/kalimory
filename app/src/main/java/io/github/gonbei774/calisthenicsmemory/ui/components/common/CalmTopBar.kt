@@ -1,5 +1,14 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.common
 
+import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
+import io.github.gonbei774.calisthenicsmemory.ui.theme.Sizes
+import androidx.compose.ui.Alignment
+import androidx.compose.material3.Surface
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.Icon
@@ -36,8 +45,15 @@ fun CalmTopBar(
     // Full-screen editors close rather than go back.
     backIcon: ImageVector = AppIcons.Back,
     backDescription: String = stringResource(R.string.back),
+    // A slim, non-collapsing bar for editors and the workout flows: the title wraps (never cut) and
+    // stays beside its actions, which the collapsed large title could not do at a large font.
+    compact: Boolean = false,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
+    if (compact) {
+        CompactBar(title, onBack, modifier, backIcon, backDescription, actions)
+        return
+    }
     MediumFlexibleTopAppBar(
         title = {
             Text(title, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.semantics { heading() })
@@ -70,5 +86,35 @@ fun TopBarAction(text: String, enabled: Boolean, onClick: () -> Unit) {
         modifier = Modifier.padding(end = 8.dp),
     ) {
         Text(text)
+    }
+}
+
+@Composable
+private fun CompactBar(
+    title: String,
+    onBack: (() -> Unit)?,
+    modifier: Modifier,
+    backIcon: ImageVector,
+    backDescription: String,
+    actions: @Composable RowScope.() -> Unit,
+) {
+    Surface(modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.background) {
+        Row(
+            Modifier.fillMaxWidth().defaultMinSize(minHeight = Sizes.row + Spacing.s).padding(horizontal = Spacing.xs),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (onBack != null) {
+                IconButton(onClick = onBack) { Icon(backIcon, contentDescription = backDescription) }
+            } else {
+                Spacer(Modifier.width(Spacing.l))
+            }
+            Text(
+                title,
+                Modifier.weight(1f).padding(horizontal = Spacing.s).semantics { heading() },
+                style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            Row(verticalAlignment = Alignment.CenterVertically, content = actions)
+        }
     }
 }
