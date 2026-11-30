@@ -154,7 +154,7 @@ class UnifiedWorkoutFlowTest {
             rule.waitUntil(TIMEOUT_MS) { rule.onAllNodes(hasText(label) and hasClickAction()).fetchSemanticsNodes().isNotEmpty() }
         } catch (e: androidx.compose.ui.test.ComposeTimeoutException) {
             // Say what was on screen, so a failure on a machine we cannot watch can be read.
-            val onScreen = rule.onAllNodes(androidx.compose.ui.semantics.SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsProperties.Text), useUnmergedTree = true)
+            val onScreen = rule.onAllNodes(androidx.compose.ui.test.SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsProperties.Text), useUnmergedTree = true)
                 .fetchSemanticsNodes().flatMap { it.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.Text).orEmpty().map { t -> t.text } }
             throw AssertionError("No clickable '$label'. Texts on screen: $onScreen", e)
         }
