@@ -105,6 +105,9 @@
     <string name="no_exercises_in_period">%sに取り組んだ種目がありません</string>
     <!-- Settings Screen -->
     <string name="data_management">データ</string>
+    <string name="data_last_backup">最後のバックアップ</string>
+    <string name="data_never_backed_up">まだバックアップなし</string>
+    <string name="data_back_up_now">今すぐバックアップ</string>
     <string name="export_data">データをエクスポート</string>
     <string name="import_data">バックアップから復元</string>
     <string name="restore_from_backup">バックアップから復元</string>

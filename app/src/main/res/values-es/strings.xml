@@ -92,6 +92,9 @@
     <string name="no_exercises_in_period">No hay ejercicios realizados en %s</string>
     <!-- Settings Screen -->
     <string name="data_management">Tus datos</string>
+    <string name="data_last_backup">Última copia</string>
+    <string name="data_never_backed_up">Sin copia todavía</string>
+    <string name="data_back_up_now">Hacer copia ahora</string>
     <string name="export_data">Exportar Datos</string>
     <string name="import_data">Restaurar copia de seguridad</string>
     <string name="restore_from_backup">Restaurar desde Copia de Seguridad</string>

@@ -110,6 +110,9 @@
     <string name="no_exercises_in_period">No exercises worked on in %s</string>
     <!-- Settings Screen -->
     <string name="data_management">Your data</string>
+    <string name="data_last_backup">Last backup</string>
+    <string name="data_never_backed_up">Never backed up</string>
+    <string name="data_back_up_now">Back up now</string>
     <string name="export_data">Export data</string>
     <string name="import_data">Restore backup</string>
     <string name="restore_from_backup">Restore from backup</string>

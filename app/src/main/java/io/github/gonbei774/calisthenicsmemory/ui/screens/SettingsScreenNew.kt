@@ -1,5 +1,10 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.FilledTonalButton
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.StatTiles
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.StatTile
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.NoticeKind
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.Notice
 import io.github.gonbei774.calisthenicsmemory.data.backupReminderDue
@@ -98,6 +103,31 @@ fun SettingsScreenNew(
                         stringResource(R.string.backup_reminder),
                         kind = NoticeKind.Warning,
                         action = stringResource(R.string.section_full_backup) to onNavigateToBackup,
+                    )
+                }
+            }
+
+            // Your data
+            item {
+                SettingsGroup(stringResource(R.string.data_management)) {
+                    DataStatus(viewModel, onBackUp = onNavigateToBackup)
+                    SettingLinkRow(
+                        title = stringResource(R.string.section_full_backup),
+                        description = stringResource(R.string.section_full_backup_description),
+                        icon = AppIcons.Save,
+                        onClick = onNavigateToBackup,
+                    )
+                    SettingLinkRow(
+                        title = stringResource(R.string.section_partial_data_management),
+                        description = stringResource(R.string.section_partial_data_management_description),
+                        icon = AppIcons.List,
+                        onClick = onNavigateToCsvDataManagement,
+                    )
+                    SettingLinkRow(
+                        title = stringResource(R.string.share_section_title),
+                        description = stringResource(R.string.share_section_description),
+                        icon = AppIcons.Share,
+                        onClick = onNavigateToShareHub,
                     )
                 }
             }
@@ -392,30 +422,6 @@ fun SettingsScreenNew(
                 }
             }
 
-            // Your data
-            item {
-                SettingsGroup(stringResource(R.string.data_management)) {
-                    SettingLinkRow(
-                        title = stringResource(R.string.section_full_backup),
-                        description = stringResource(R.string.section_full_backup_description),
-                        icon = AppIcons.Save,
-                        onClick = onNavigateToBackup,
-                    )
-                    SettingLinkRow(
-                        title = stringResource(R.string.section_partial_data_management),
-                        description = stringResource(R.string.section_partial_data_management_description),
-                        icon = AppIcons.List,
-                        onClick = onNavigateToCsvDataManagement,
-                    )
-                    SettingLinkRow(
-                        title = stringResource(R.string.share_section_title),
-                        description = stringResource(R.string.share_section_description),
-                        icon = AppIcons.Share,
-                        onClick = onNavigateToShareHub,
-                    )
-                }
-            }
-
             // About
             item {
                 SettingsGroup(stringResource(R.string.section_app_info)) {
@@ -518,3 +524,20 @@ private const val REPOSITORY_URL = "https://github.com/WildeBeast2521/kalimory"
 
 /** The upstream project this app is based on. */
 private const val UPSTREAM_URL = "https://codeberg.org/Gonbei774/CalisthenicsMemory"
+
+/** What is kept and when it was last backed up, so the data group opens with the answer people look for. */
+@Composable
+private fun DataStatus(viewModel: TrainingViewModel, onBackUp: () -> Unit) {
+    val context = LocalContext.current
+    val history by viewModel.history.collectAsState()
+    val lastBackup = remember { BackupPreferences(context).getLastBackupAtMillis() }
+    val locale = LocalConfiguration.current.locales[0]
+    val last = lastBackup?.let { java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM, locale).format(java.util.Date(it)) }
+    Column(Modifier.padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+        StatTiles(Modifier.fillMaxWidth()) {
+            StatTile(last ?: stringResource(R.string.data_never_backed_up), stringResource(R.string.data_last_backup))
+            StatTile(history.size.toString(), stringResource(R.string.total_sets))
+        }
+        FilledTonalButton(onClick = onBackUp, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.data_back_up_now)) }
+    }
+}
