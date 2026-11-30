@@ -936,117 +936,14 @@ fun WorkoutHierarchicalGroup(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     group.exercises.forEach { exercise ->
-                        WorkoutExerciseItem(
+                        ExercisePickRow(
                             exercise = exercise,
+                            onClick = { onExerciseSelected(exercise) },
                             lastDone = lastDoneText(lastDone[exercise.id]),
-                            onClick = { onExerciseSelected(exercise) }
                         )
                     }
                 }
             }
-        }
-    }
-}
-
-// ワークアウト用種目アイテム
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-fun WorkoutExerciseItem(
-    exercise: Exercise,
-    onClick: () -> Unit,
-    lastDone: String? = null,
-) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-        shape = MaterialTheme.shapes.extraSmall,
-        onClick = onClick
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = exercise.name,
-                    style = MaterialTheme.typography.bodyLarge,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                    modifier = Modifier.padding(top = 4.dp)
-                ) {
-                    ExerciseBadges(exercise)
-
-                    // 有効化している記録オプション（荷重/距離/アシスト）
-                    if (exercise.weightTrackingEnabled) {
-                        Text(
-                            text = stringResource(R.string.legend_weight),
-                            style = MaterialTheme.typography.bodySmall,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                    }
-                    if (exercise.distanceTrackingEnabled) {
-                        Text(
-                            text = stringResource(R.string.legend_distance),
-                            style = MaterialTheme.typography.bodySmall,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.secondary
-                        )
-                    }
-                    if (exercise.assistanceTrackingEnabled) {
-                        Text(
-                            text = stringResource(R.string.legend_assistance),
-                            style = MaterialTheme.typography.bodySmall,
-                            fontWeight = FontWeight.Bold,
-                            color = Pink600
-                        )
-                    }
-                }
-
-                // 課題情報
-                if (exercise.targetSets != null && exercise.targetValue != null) {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                        modifier = Modifier.padding(top = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = targetText(
-                                exercise.targetSets ?: 0,
-                                exercise.targetValue ?: 0,
-                                dynamic = exercise.type == "Dynamic",
-                                unilateral = exercise.laterality == "Unilateral",
-                            ),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.primary,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                }
-                if (lastDone != null) {
-                    Text(
-                        lastDone,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 4.dp)
-                    )
-                }
-            }
-
-            Icon(
-                AppIcons.Back,
-                contentDescription = stringResource(R.string.select),
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.rotate(180f)
-            )
         }
     }
 }

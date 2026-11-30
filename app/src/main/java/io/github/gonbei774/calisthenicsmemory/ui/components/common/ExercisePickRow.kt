@@ -28,11 +28,11 @@ import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
 /**
  * An exercise in a list where one is chosen, to start a workout or log one: tapping the row picks it. It
  * says what [ExerciseCheckRow] says, with a chevron for "opens". [showGroup] is for search results, which
- * are not under their group's heading.
+ * are not under their group's heading; [lastDone] is when it was last done.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun ExercisePickRow(exercise: Exercise, onClick: () -> Unit, showGroup: Boolean = false) {
+fun ExercisePickRow(exercise: Exercise, onClick: () -> Unit, showGroup: Boolean = false, lastDone: String? = null) {
     val tag = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -66,6 +66,10 @@ fun ExercisePickRow(exercise: Exercise, onClick: () -> Unit, showGroup: Boolean 
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(top = Spacing.xs),
                     )
+                }
+                // When it was last done, in the same quiet line as the target.
+                if (lastDone != null) {
+                    Text(lastDone, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = Spacing.xs))
                 }
             }
             Icon(AppIcons.Forward, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
