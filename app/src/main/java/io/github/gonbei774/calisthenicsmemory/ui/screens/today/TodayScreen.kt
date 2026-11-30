@@ -142,14 +142,7 @@ fun TodayScreen(
     val trainedDays = remember(history, intervalHistory) {
         trainedDays(history.map { it.date } + intervalHistory.map { it.record.date })
     }
-    val doneToday = remember(history, today) {
-        history.filter { it.date == today.toString() }
-            .groupBy { it.exerciseId }
-            .map { (exerciseId, sets) -> exerciseId to sets.sortedWith(compareBy({ it.time }, { it.setNumber })) }
-            // In the order they were done.
-            .sortedBy { (_, sets) -> sets.first().time }
-    }
-
+    val doneToday = remember(history, today) { TodayModel.doneOn(history, today) }
     val programSummaries = rememberProgramSummaries(viewModel, programs, exercises)
     val exercisesById = remember(exercises) { exercises.associateBy { it.id } }
     val workoutLabel = stringResource(R.string.home_workout)
@@ -246,10 +239,9 @@ fun TodayScreen(
         }
         Column {
             // The week's work as one big number: the anchor of the page.
-            val weekDates = remember(week) { week.map { it.toString() }.toSet() }
             // Interval work counts too: each work interval done is one set, as the summary counts it.
-            val setsThisWeek = remember(history, intervalHistory, weekDates) {
-                history.count { it.countsAsWork && it.date in weekDates } + intervalHistory.filter { it.record.date in weekDates }.sumOf { it.completedSets }
+            val setsThisWeek = remember(history, intervalHistory, week) {
+                TodayModel.setsInWeek(history, intervalHistory.map { it.record.date to it.completedSets }, week)
             }
             val setsLabel = pluralStringResource(R.plurals.today_week_sets, setsThisWeek)
             Row(
@@ -265,9 +257,7 @@ fun TodayScreen(
                 )
             }
             Spacer(Modifier.height(Spacing.m))
-            val plannedDays = remember(week, todoTasks) {
-                week.filter { day -> todoTasks.any { it.isRepeating() && day.dayOfWeek.value in it.getRepeatDayNumbers() } }.toSet()
-            }
+            val plannedDays = remember(week, todoTasks) { TodayModel.plannedDays(week, todoTasks) }
             WeekStrip(week, trainedDays, today, locale, weekSummary, onDayClick = onOpenDay, planned = plannedDays)
             Spacer(Modifier.height(Spacing.s))
             val summaryText: @Composable (Modifier) -> Unit = { m ->
