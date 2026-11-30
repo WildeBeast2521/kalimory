@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory
 
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.hasClickAction
 import android.content.Context
@@ -149,7 +150,14 @@ class UnifiedWorkoutFlowTest {
 
     /** The sheet's rows appear after its title; a slow emulator must not click before they are there. */
     private fun clickSheetRow(label: String) {
-        rule.waitUntil(TIMEOUT_MS) { rule.onAllNodes(hasText(label) and hasClickAction()).fetchSemanticsNodes().isNotEmpty() }
+        try {
+            rule.waitUntil(TIMEOUT_MS) { rule.onAllNodes(hasText(label) and hasClickAction()).fetchSemanticsNodes().isNotEmpty() }
+        } catch (e: androidx.compose.ui.test.ComposeTimeoutException) {
+            // Say what was on screen, so a failure on a machine we cannot watch can be read.
+            val onScreen = rule.onAllNodes(androidx.compose.ui.semantics.SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsProperties.Text), useUnmergedTree = true)
+                .fetchSemanticsNodes().flatMap { it.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.Text).orEmpty().map { t -> t.text } }
+            throw AssertionError("No clickable '$label'. Texts on screen: $onScreen", e)
+        }
         rule.onNode(hasText(label) and hasClickAction()).performClick()
     }
 
