@@ -444,8 +444,6 @@
         <item quantity="other">%1$d / %2$d回</item>
     </plurals>
     <!-- Program Mode -->
-    <string name="single_mode_description">種目を選んで開始</string>
-    <string name="start_one_exercise">1種目</string>
     <string name="program_list_title">プログラム</string>
     <string name="program_empty">プログラムがありません</string>
     <string name="new_program">新規プログラム</string>
@@ -673,7 +671,7 @@
     <string name="program_resume_message">このワークアウトは中断されました。続きから再開しますか？実行中だったセットは最初からやり直します。</string>
     <!-- Primary navigation -->
     <string name="nav_today">今日</string>
-    <string name="nav_train">トレーニング</string>
+    <string name="nav_climb">ステップアップ</string>
     <string name="nav_progress">進捗</string>
     <string name="nav_library">ライブラリ</string>
     <!-- Today -->
@@ -711,12 +709,7 @@
     <string name="first_day_of_week">週の始まり</string>
     <string name="first_day_of_week_automatic">自動（%1$s）</string>
     <string name="first_day_of_week_auto">自動</string>
-    <string name="train_no_programs">プログラムはまだありません</string>
-    <string name="train_no_intervals">インターバルはまだありません</string>
-    <string name="train_log_title">過去のトレーニングを記録</string>
-    <string name="train_log_detail">すでに行ったセットを入力</string>
     <string name="train_see_all">すべて表示</string>
-    <string name="train_quick_label">クイックスタート</string>
     <string name="library_exercises">種目とグループ</string>
     <string name="workout_count_decrease">1つ減らす</string>
     <string name="workout_count_increase">1つ増やす</string>
@@ -783,9 +776,9 @@
     <string name="guide_welcome_title">Kalimory へようこそ</string>
     <string name="guide_welcome_body">自重トレーニングを計画し、実行し、記録するための落ち着いた場所です。アカウントは不要で、オンラインにもなりません。ワークアウトはこの端末に保存されます。</string>
     <string name="guide_places_title">4 つの場所</string>
-    <string name="guide_place_today">今週の様子、次にやること、今日やったこと。</string>
-    <string name="guide_place_train">ワークアウトを開始：1 種目、プログラム、インターバル。過去のワークアウトも記録できます。</string>
-    <string name="guide_place_progress">履歴をカレンダー、リスト、グラフで。プログレッションもここに。</string>
+    <string name="guide_place_today">1 週間の概要、次にやること、そしてあらゆる方法でワークアウトを始められます。</string>
+    <string name="guide_place_climb">ステップごとの上達の道すじと、種目カタログ。</string>
+    <string name="guide_place_progress">カレンダー、リスト、グラフで見る記録。</string>
     <string name="guide_place_library">種目、プログラム、インターバル、To Do、種目カタログ、そして設定。</string>
     <string name="guide_workout_title">ワークアウトの流れ</string>
     <string name="guide_workout_sets_title">セットごとに</string>
@@ -848,7 +841,6 @@
     <string name="equipment_anchor">足首を固定するもの</string>
     <string name="equipment_pole">縦のポール</string>
     <string name="equipment_rings">体操リング</string>
-    <string name="tab_progressions">プログレッション</string>
     <string name="progressions_yours">あなたのプログレッション</string>
     <string name="progressions_targets">目標</string>
     <string name="progressions_empty">種目カタログからステップを追加すると、ここで進み具合を確認できます。</string>

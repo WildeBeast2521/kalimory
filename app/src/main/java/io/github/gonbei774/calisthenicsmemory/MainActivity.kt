@@ -101,7 +101,7 @@ import io.github.gonbei774.calisthenicsmemory.ui.screens.library.LibraryScreen
 import io.github.gonbei774.calisthenicsmemory.ui.screens.today.ResumableWorkout
 import io.github.gonbei774.calisthenicsmemory.ui.screens.today.TodayScreen
 import io.github.gonbei774.calisthenicsmemory.ui.screens.summary.WorkoutSummaryScreen
-import io.github.gonbei774.calisthenicsmemory.ui.screens.train.TrainScreen
+import io.github.gonbei774.calisthenicsmemory.ui.screens.climb.ClimbScreen
 import io.github.gonbei774.calisthenicsmemory.ui.screens.RecordScreen
 import io.github.gonbei774.calisthenicsmemory.ui.screens.CreateScreen
 import io.github.gonbei774.calisthenicsmemory.ui.screens.SettingsScreenNew
@@ -312,6 +312,7 @@ fun CalisthenicsMemoryApp(
     var progressFocus by remember { mutableStateOf<java.time.LocalDate?>(null) }
     // The Progress tab shown, kept while a screen opened from it is on top.
     var progressPage by rememberSaveable { mutableIntStateOf(0) }
+    var progressFocusExercise by remember { mutableStateOf<Long?>(null) }
     val snackbarHostState = remember { SnackbarHostState() }
 
     // After a live workout is saved, its summary opens on top of wherever the workout returned.
@@ -538,22 +539,21 @@ fun CalisthenicsMemoryApp(
                                     onOpenToDo = { currentScreen = Screen.ToDo },
                                     onOpenHistory = { primaryDestination = PrimaryDestination.PROGRESS },
                                     onOpenSettings = { currentScreen = Screen.Settings },
-                                    onOpenTrain = { primaryDestination = PrimaryDestination.TRAIN },
                                     onOpenDay = { day ->
                                         progressFocus = day
                                         primaryDestination = PrimaryDestination.PROGRESS
                                     }
                                 )
-                                PrimaryDestination.TRAIN -> TrainScreen(
+                                PrimaryDestination.CLIMB -> ClimbScreen(
                                     viewModel = viewModel,
-                                    // fromToday returns to the primary destination (here Train) on back.
-                                    onStartProgram = { id -> currentScreen = Screen.ProgramExecution(id, fromToday = true) },
-                                    onEditProgram = { id -> currentScreen = Screen.ProgramEdit(id) },
-                                    onStartInterval = { id -> currentScreen = Screen.IntervalExecution(id, fromToday = true) },
-                                    onStartWorkout = { currentScreen = Screen.Workout() },
-                                    onRecordManually = { currentScreen = Screen.Record() },
-                                    onOpenPrograms = { currentScreen = Screen.ProgramList },
-                                    onOpenIntervals = { currentScreen = Screen.IntervalList }
+                                    onOpenChain = { chainId -> currentScreen = Screen.CatalogueChain(chainId, fromHome = true) },
+                                    onOpenCatalogue = { currentScreen = Screen.Catalogue },
+                                    // A target's exercise opens on the graph.
+                                    onOpenExercise = { id ->
+                                        progressFocusExercise = id
+                                        progressPage = 2
+                                        primaryDestination = PrimaryDestination.PROGRESS
+                                    },
                                 )
                                 PrimaryDestination.PROGRESS -> ViewScreen(
                                     viewModel = viewModel,
@@ -561,8 +561,8 @@ fun CalisthenicsMemoryApp(
                                     onFocusShown = { progressFocus = null },
                                     page = progressPage,
                                     onPageChange = { progressPage = it },
-                                    onOpenChain = { chainId -> currentScreen = Screen.CatalogueChain(chainId, fromHome = true) },
-                                    onOpenCatalogue = { currentScreen = Screen.Catalogue },
+                                    focusExerciseId = progressFocusExercise,
+                                    onFocusExerciseShown = { progressFocusExercise = null },
                                     onOpenBodyMap = { currentScreen = Screen.BodyMap },
                                     onOpenBodyWeight = { currentScreen = Screen.BodyWeight },
                                     onOpenWeeklyReview = { currentScreen = Screen.WeeklyReview },

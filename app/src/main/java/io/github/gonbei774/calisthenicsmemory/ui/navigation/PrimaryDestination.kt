@@ -18,10 +18,10 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import io.github.gonbei774.calisthenicsmemory.R
 
-/** The four primary destinations from ADR 0001, in bottom-bar order; the filled icon marks the selected one. */
+/** The four primary destinations (ADR 0001, changed by ADR 0017), in bottom-bar order; the filled icon marks the selected one. */
 enum class PrimaryDestination(@StringRes val label: Int, @DrawableRes val icon: Int, @DrawableRes val selectedIcon: Int) {
     TODAY(R.string.nav_today, R.drawable.ms_today, R.drawable.ms_today_fill),
-    TRAIN(R.string.nav_train, R.drawable.ms_fitness_center, R.drawable.ms_fitness_center_fill),
+    CLIMB(R.string.nav_climb, R.drawable.ms_stairs, R.drawable.ms_stairs_fill),
     PROGRESS(R.string.nav_progress, R.drawable.ms_insights, R.drawable.ms_insights_fill),
     LIBRARY(R.string.nav_library, R.drawable.ms_book_2, R.drawable.ms_book_2_fill),
 }

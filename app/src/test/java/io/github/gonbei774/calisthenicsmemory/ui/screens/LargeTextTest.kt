@@ -75,7 +75,7 @@ class LargeTextTest {
     @Test fun today() = show(null, MainScreenFixture.PROGRAM)
 
     @Test fun `today at 100 percent`() { RuntimeEnvironment.setFontScale(1f); show(null, MainScreenFixture.PROGRAM) }
-    @Test fun train() = show("Train", MainScreenFixture.PROGRAM)
+    @Test fun climb() = show("Climb", "Your progressions")
     @Test fun progress() = show("Progress", "Progress")
     @Test fun library() = show("Library", "4")
 }
