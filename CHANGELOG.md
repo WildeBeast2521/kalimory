@@ -12,6 +12,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Added
 
+- Each exercise has a page with its best, its sets and its recent days; tapping a target on Climb opens it. ([#340](https://github.com/WildeBeast2521/kalimory/pull/340))
 - The welcome guide can open the exercise catalogue, so you can start from a progression. ([#329](https://github.com/WildeBeast2521/kalimory/pull/329))
 - The workout notification has a Skip rest button during rests. ([#327](https://github.com/WildeBeast2521/kalimory/pull/327))
 - Deleting a To Do task is immediate and can be undone. ([#326](https://github.com/WildeBeast2521/kalimory/pull/326))

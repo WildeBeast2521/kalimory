@@ -206,6 +206,7 @@
     <string name="right_short">Destra</string>
     <string name="left_short">Sinistra</string>
     <string name="best_record">Migliore</string>
+    <string name="exercise_recent_days">Ultimi giorni</string>
     <!-- CSV Import/Export -->
     <string name="csv_export_success">%1$s esportato: %2$s</string>
     <string name="csv_template_exported">Template CSV esportato: %s</string>

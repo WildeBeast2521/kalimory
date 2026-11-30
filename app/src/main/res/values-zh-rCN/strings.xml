@@ -206,6 +206,7 @@
     <string name="right_short">右侧</string>
     <string name="left_short">左侧</string>
     <string name="best_record">最佳</string>
+    <string name="exercise_recent_days">最近几天</string>
     <!-- CSV Import/Export -->
     <string name="csv_export_success">已导出%1$s：%2$s</string>
     <string name="csv_template_exported">已导出CSV模板：%s</string>
