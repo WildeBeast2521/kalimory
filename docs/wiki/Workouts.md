@@ -4,7 +4,7 @@ Every way of training saves the same kind of workout, so your history, graphs an
 
 ## Single exercise
 
-Start one exercise from Train › Quick start. For reps, the app can count out loud with the count sound. For holds, it times each set. Between sets it counts down your rest.
+Start one exercise from Today › Start › Exercise. For reps, the app can count out loud with the count sound. For holds, it times each set. Between sets it counts down your rest.
 
 In auto mode a set ends by itself when it reaches its target, in single exercises and programs alike. To end a set earlier, tap Complete: the set pauses and the app asks for the value to save, as it does in manual mode. Cancel to carry on with the set.
 
@@ -35,7 +35,7 @@ Turning a setting off hides it while you train; marks and ratings already saved 
 
 ## Log a past workout
 
-Train › Log a past workout records sets you already did, with their date and time. Use "Add another exercise" to put several exercises into one workout.
+Today › Start › Log a past workout records sets you already did, with their date and time. Use "Add another exercise" to put several exercises into one workout.
 
 ## Correct a saved workout
 
