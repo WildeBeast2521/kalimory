@@ -69,7 +69,8 @@ import sh.calvin.reorderable.rememberReorderableLazyListState
 @Composable
 fun CreateScreen(
     viewModel: TrainingViewModel,
-    onNavigateBack: () -> Unit
+    onNavigateBack: () -> Unit,
+    onOpenExercise: (Long) -> Unit = {},
 ) {
     val hierarchicalData by viewModel.hierarchicalExercises.collectAsState()
     val expandedGroups by viewModel.expandedGroups.collectAsState()
@@ -208,6 +209,7 @@ fun CreateScreen(
                                         onGroupMenuClick = { },
                                         reorderable = false,
                                         showGroupMenu = false,
+                                        onExerciseOpen = { onOpenExercise(it.id) },
                                         onExerciseEdit = { exercise ->
                                             editingExercise = exercise
                                             showAddDialog = true
@@ -236,6 +238,7 @@ fun CreateScreen(
                                     onGroupMenuClick = {
                                         showGroupMenu = favoriteGroup.groupName
                                     },
+                                    onExerciseOpen = { onOpenExercise(it.id) },
                                     onExerciseEdit = { exercise ->
                                         editingExercise = exercise
                                         showAddDialog = true
@@ -271,6 +274,7 @@ fun CreateScreen(
                                     onGroupMenuClick = {
                                         showGroupMenu = group.groupName
                                     },
+                                    onExerciseOpen = { onOpenExercise(it.id) },
                                     onExerciseEdit = { exercise ->
                                         editingExercise = exercise
                                         showAddDialog = true
@@ -301,6 +305,7 @@ fun CreateScreen(
                                     onGroupMenuClick = {
                                         showGroupMenu = ungroupedGroup.groupName
                                     },
+                                    onExerciseOpen = { onOpenExercise(it.id) },
                                     onExerciseEdit = { exercise ->
                                         editingExercise = exercise
                                         showAddDialog = true
@@ -447,6 +452,7 @@ fun ExpandableGroupCard(
     onMenuDismiss: () -> Unit = {},
     menuContent: @Composable ColumnScope.() -> Unit = {},
     onExerciseEdit: (Exercise) -> Unit,
+    onExerciseOpen: (Exercise) -> Unit = onExerciseEdit,
     onExerciseDelete: (Exercise) -> Unit,
     viewModel: TrainingViewModel,
     isDragging: Boolean = false,
@@ -589,7 +595,7 @@ fun ExpandableGroupCard(
 
                                 // 種目アイテム（カードのタップで編集）
                                 Card(
-                                    onClick = { onExerciseEdit(exercise) },
+                                    onClick = { onExerciseOpen(exercise) },
                                     modifier = Modifier.weight(1f),
                                     colors = CardDefaults.cardColors(
                                         containerColor = if (isDragging) MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.9f) else MaterialTheme.colorScheme.surfaceContainerHigh
