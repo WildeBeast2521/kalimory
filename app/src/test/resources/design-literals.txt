@@ -114,7 +114,7 @@ fontWeight	ui/screens/RecordScreen.kt	13
 fontWeight	ui/screens/SettingsScreenNew.kt	1
 fontWeight	ui/screens/ShareHubScreen.kt	17
 fontWeight	ui/screens/ToDoScreen.kt	26
-fontWeight	ui/screens/WorkoutScreen.kt	15
+fontWeight	ui/screens/WorkoutScreen.kt	10
 fontWeight	ui/screens/WorkoutSetCard.kt	2
 fontWeight	ui/screens/view/CalendarView.kt	7
 fontWeight	ui/screens/view/GraphView.kt	4
@@ -172,7 +172,7 @@ paddingDp	ui/screens/RecordScreen.kt	18
 paddingDp	ui/screens/SettingsScreenNew.kt	1
 paddingDp	ui/screens/ShareHubScreen.kt	13
 paddingDp	ui/screens/ToDoScreen.kt	38
-paddingDp	ui/screens/WorkoutScreen.kt	24
+paddingDp	ui/screens/WorkoutScreen.kt	20
 paddingDp	ui/screens/WorkoutSetCard.kt	2
 paddingDp	ui/screens/today/TodayParts.kt	1
 paddingDp	ui/screens/view/CalendarView.kt	7
