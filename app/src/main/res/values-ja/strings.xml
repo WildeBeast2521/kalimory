@@ -251,6 +251,7 @@
     <string name="right_short">右</string>
     <string name="left_short">左</string>
     <string name="best_record">最高記録</string>
+    <string name="exercise_recent_days">最近の日</string>
     <!-- CSV Import/Export -->
     <string name="csv_export_success">%1$sをエクスポートしました: %2$s</string>
     <string name="csv_template_exported">CSVテンプレートをエクスポートしました: %s</string>

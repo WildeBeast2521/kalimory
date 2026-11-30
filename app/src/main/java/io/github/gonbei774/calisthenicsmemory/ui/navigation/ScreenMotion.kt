@@ -24,6 +24,7 @@ internal fun Screen.depth(): Int = when (this) {
     Screen.Home -> 0
     Screen.ToDo, Screen.Create, Screen.Settings, Screen.ProgramList, Screen.IntervalList, Screen.Catalogue, Screen.WeeklyReview, Screen.BodyMap, Screen.BodyWeight -> 1
     is Screen.CatalogueChain -> if (fromHome && !fromReview) 1 else 2
+    is Screen.ExerciseDetail -> 1
     is Screen.Record -> if (fromToDo) 2 else 1
     is Screen.Workout -> if (fromToDo && !fromToday) 2 else 1
     is Screen.ProgramExecution -> if (fromToday) 1 else 2
