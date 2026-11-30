@@ -42,10 +42,10 @@ class MainScreenAccessibilityTest {
         assertHeadings("Today", "Done today")
     }
 
-    @Test fun train() {
-        open("Train")
-        audit("Train", waitFor = MainScreenFixture.PROGRAM)
-        assertHeadings("Train", "Programs", "Intervals")
+    @Test fun climb() {
+        open("Climb")
+        audit("Climb", waitFor = "Your progressions")
+        assertHeadings("Climb")
     }
 
     @Test fun progress() {

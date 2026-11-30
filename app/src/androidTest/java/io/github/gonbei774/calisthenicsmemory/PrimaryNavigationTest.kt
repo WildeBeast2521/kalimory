@@ -128,10 +128,10 @@ class PrimaryNavigationTest {
 
     @Test
     fun selectedDestinationSurvivesActivityRecreation() {
-        tab(PrimaryDestination.TRAIN).performClick()
+        tab(PrimaryDestination.CLIMB).performClick()
         rule.activityRule.scenario.recreate()
         waitForShell()
-        assertShowing(PrimaryDestination.TRAIN)
+        assertShowing(PrimaryDestination.CLIMB)
     }
 
     private companion object {

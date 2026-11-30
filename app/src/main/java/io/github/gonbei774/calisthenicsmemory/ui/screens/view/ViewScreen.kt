@@ -86,7 +86,6 @@ sealed class RecordItem(val date: String, val time: String) {
     data class Interval(val record: IntervalRecord, val v2SessionId: Long? = null) : RecordItem(record.date, record.time)
 }
 
-private const val PROGRESSIONS_PAGE = 3
 
 /** The saved workout a card belongs to: its v2 session, or the legacy save its first record came from. */
 internal fun SessionInfo.workoutRef(): WorkoutRef? {
@@ -127,8 +126,9 @@ fun ViewScreen(
     onFocusShown: () -> Unit = {},
     page: Int = 0,
     onPageChange: (Int) -> Unit = {},
-    onOpenChain: (String) -> Unit = {},
-    onOpenCatalogue: () -> Unit = {},
+    // An exercise to show on the graph, as when Climb's targets are tapped; cleared once shown.
+    focusExerciseId: Long? = null,
+    onFocusExerciseShown: () -> Unit = {},
     onOpenBodyMap: () -> Unit = {},
     onOpenBodyWeight: () -> Unit = {},
     onOpenWeeklyReview: () -> Unit = {},
@@ -141,7 +141,7 @@ fun ViewScreen(
     val hierarchicalData by viewModel.hierarchicalExercises.collectAsState()
 
     // ViewModeの状態（HorizontalPager用）
-    val pagerState = rememberPagerState(initialPage = page, pageCount = { 4 })
+    val pagerState = rememberPagerState(initialPage = page, pageCount = { 3 })
     LaunchedEffect(pagerState.currentPage) { onPageChange(pagerState.currentPage) }
     LaunchedEffect(focusDate) {
         if (focusDate != null) pagerState.scrollToPage(0)
@@ -150,8 +150,7 @@ fun ViewScreen(
     val currentMode = when (pagerState.currentPage) {
         0 -> ViewMode.Calendar
         1 -> ViewMode.List
-        2 -> ViewMode.Graph
-        else -> ViewMode.Challenge
+        else -> ViewMode.Graph
     }
 
     // フィルター関連の状態
@@ -163,6 +162,14 @@ fun ViewScreen(
         if (!periodChosen && pagerState.currentPage == 2) selectedPeriod = Period.OneMonth
     }
     var showFilterBottomSheet by remember { mutableStateOf(false) }
+    LaunchedEffect(focusExerciseId, exercises) {
+        if (focusExerciseId != null) {
+            exercises.firstOrNull { it.id == focusExerciseId }?.let {
+                selectedExerciseFilter = it
+                onFocusExerciseShown()
+            }
+        }
+    }
 
     // 既存の状態変数
     var showDeleteDialog by remember { mutableStateOf<SessionInfo?>(null) }
@@ -263,7 +270,6 @@ fun ViewScreen(
                 stringResource(R.string.tab_calendar),
                 stringResource(R.string.tab_list),
                 stringResource(R.string.tab_graph),
-                stringResource(R.string.tab_progressions)
             )
             ProgressTabRow(
                 titles = tabTitles,
@@ -272,7 +278,7 @@ fun ViewScreen(
             )
 
             // Exercise and period filters apply to the record tabs, not to Progressions.
-            AnimatedVisibility(visible = pagerState.targetPage != PROGRESSIONS_PAGE) {
+            AnimatedVisibility(visible = true) {
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 color = MaterialTheme.colorScheme.background
@@ -424,26 +430,6 @@ fun ViewScreen(
                                 onOpenBodyWeight = onOpenBodyWeight,
                             )
                         }
-                    }
-                    3 -> {
-                        val unfollowed by viewModel.unfollowedChains.collectAsState()
-                        val progressions = remember(exercises, records, unfollowed) { Progressions.chains(exercises, records, unfollowed) }
-                        val allUnfollowed = progressions.isEmpty() && exercises.any { it.catalogId != null }
-                        ChallengeView(
-                            exercises = exercises,
-                            records = records,
-                            progressions = progressions,
-                            onOpenChain = onOpenChain,
-                            onOpenCatalogue = onOpenCatalogue,
-                            allUnfollowed = allUnfollowed,
-                            // This tab hides the exercise and period chips, so it applies neither:
-                            // targets are judged over all history, as the chain cards are.
-                            selectedExerciseFilter = null,
-                            selectedPeriod = null,
-                            onExerciseClick = { exercise ->
-                                selectedExerciseFilter = exercise
-                            }
-                        )
                     }
                 }
             }
