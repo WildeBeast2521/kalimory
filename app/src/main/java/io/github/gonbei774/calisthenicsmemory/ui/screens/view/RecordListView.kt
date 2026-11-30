@@ -1,5 +1,8 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.view
 
+import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.keyboardInsets
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.AppSheet
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.warmUpLabel
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.effortText
 import io.github.gonbei774.calisthenicsmemory.util.AppClock
@@ -570,16 +573,9 @@ fun IntervalRecordEditDialog(
     val dateFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
     val timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = {
-            Text(
-                stringResource(R.string.edit_session_info),
-                color = MaterialTheme.colorScheme.onSurface
-            )
-        },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    // A form collects input, so it is a sheet (docs/ux.md); the pickers stay dialogs.
+    AppSheet(onDismissRequest = onDismiss, title = stringResource(R.string.edit_session_info)) {
+        Column(Modifier.padding(horizontal = Spacing.l).keyboardInsets(), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
                 OutlinedButton(
                     onClick = { showDatePicker = true },
                     modifier = Modifier.fillMaxWidth()
@@ -610,27 +606,17 @@ fun IntervalRecordEditDialog(
                         cursorColor = MaterialTheme.colorScheme.primary
                     )
                 )
-            }
-        },
-        confirmButton = {
-            Button(onClick = {
-                onConfirm(
-                    record.copy(
-                        date = editDate,
-                        time = editTime,
-                        comment = editComment.ifBlank { null }
-                    )
-                )
-            }) {
-                Text(stringResource(R.string.save))
-            }
-        },
-        dismissButton = {
-            OutlinedButton(onClick = onDismiss) {
-                Text(stringResource(R.string.cancel))
+            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s), modifier = Modifier.fillMaxWidth()) {
+                OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.cancel)) }
+                Button(
+                    modifier = Modifier.weight(1f),
+                    onClick = {
+                        onConfirm(record.copy(date = editDate, time = editTime, comment = editComment.ifBlank { null }))
+                    },
+                ) { Text(stringResource(R.string.save)) }
             }
         }
-    )
+    }
 
     // Date Picker
     if (showDatePicker) {

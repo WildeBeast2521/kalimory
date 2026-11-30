@@ -93,10 +93,7 @@ class DesignRulesGuardTest {
         ratchet(
             "AlertDialog with a form control",
             found,
-            listOf(
-                "ui/screens/WorkoutScreen.kt", "ui/screens/view/RecordListView.kt",
-                "ui/components/program/ProgramEditDialogs.kt",
-            ).associateWith { "A form in a dialog; becomes a sheet in the dialog-to-sheet migration (Phase 3)" },
+            emptyMap(),
         )
     }
 

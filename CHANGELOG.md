@@ -21,6 +21,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Changed
 
+- Adding a set after a workout, editing an interval session, and a program's exercise and loop settings open as sheets that move above the keyboard. ([#342](https://github.com/WildeBeast2521/kalimory/pull/342))
 - Tapping an exercise in Library opens its page; Edit stays in the row's menu. ([#341](https://github.com/WildeBeast2521/kalimory/pull/341))
 - A progression shows one rung per step, and its page marks the step you are on. ([#338](https://github.com/WildeBeast2521/kalimory/pull/338))
 - Today's week marks the days a repeating To Do is planned. ([#339](https://github.com/WildeBeast2521/kalimory/pull/339))

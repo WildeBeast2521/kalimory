@@ -2,6 +2,10 @@
 
 package io.github.gonbei774.calisthenicsmemory.ui.components.program
 
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.keyboardInsets
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.AppSheet
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.DestructiveButton
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.LabelledNumberStepper
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.ExerciseCheckRow
@@ -68,19 +72,9 @@ fun ExerciseSettingsDialog(
     // between, or out of (via "None") a loop
     val showLoopSelection = availableLoops.isNotEmpty()
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = {
-            Text(
-                text = stringResource(R.string.exercise_settings),
-                color = MaterialTheme.colorScheme.onSurface,
-                fontWeight = FontWeight.Bold
-            )
-        },
-        text = {
-            Column(
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
+    // A form collects input, so it is a sheet (docs/ux.md).
+    AppSheet(onDismissRequest = onDismiss, title = stringResource(R.string.exercise_settings)) {
+        Column(Modifier.padding(horizontal = Spacing.l).keyboardInsets().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
                 Text(
                     text = exercise.name,
                     style = MaterialTheme.typography.bodyLarge,
@@ -186,37 +180,32 @@ fun ExerciseSettingsDialog(
                         }
                     }
                 }
-            }
-        },
-        confirmButton = {
+
             val setsValue = sets.toIntOrNull()
             // An empty target is saved as 0, which means no target.
             val targetValueValue = if (targetValue.isEmpty()) 0 else targetValue.toIntOrNull()
-            val isValid = setsValue != null && targetValueValue != null
-            Button(
-                onClick = {
-                    onSave(
-                        programExercise.copy(
-                            sets = setsValue!!,
-                            targetValue = targetValueValue!!,
-                            intervalSeconds = intervalSeconds.toIntOrNull() ?: 0,
-                            loopId = selectedLoopId
+            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s), modifier = Modifier.fillMaxWidth()) {
+                OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.cancel)) }
+                Button(
+                    modifier = Modifier.weight(1f),
+                    onClick = {
+                        onSave(
+                            programExercise.copy(
+                                sets = setsValue!!,
+                                targetValue = targetValueValue!!,
+                                intervalSeconds = intervalSeconds.toIntOrNull() ?: 0,
+                                loopId = selectedLoopId,
+                            )
                         )
-                    )
-                },
-                enabled = isValid
-            ) {
-                Text(stringResource(R.string.save))
-            }
-        },
-        dismissButton = {
-            OutlinedButton(onClick = onDismiss) {
-                Text(stringResource(R.string.cancel))
+                    },
+                    enabled = setsValue != null && targetValueValue != null,
+                ) { Text(stringResource(R.string.save)) }
             }
         }
-    )
+    }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LoopSettingsDialog(
     loop: ProgramLoop?,
@@ -227,19 +216,9 @@ fun LoopSettingsDialog(
     var rounds by remember(loop) { mutableStateOf(loop?.rounds?.toString() ?: "3") }
     var restBetweenRounds by remember(loop) { mutableStateOf(loop?.restBetweenRounds?.toString() ?: "60") }
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = {
-            Text(
-                text = stringResource(R.string.loop_settings),
-                color = MaterialTheme.colorScheme.onSurface,
-                fontWeight = FontWeight.Bold
-            )
-        },
-        text = {
-            Column(
-                verticalArrangement = Arrangement.spacedBy(16.dp)
-            ) {
+    // A form collects input, so it is a sheet (docs/ux.md).
+    AppSheet(onDismissRequest = onDismiss, title = stringResource(R.string.loop_settings)) {
+        Column(Modifier.padding(horizontal = Spacing.l).keyboardInsets(), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
                 LabelledNumberStepper(
                     label = stringResource(R.string.loop_rounds),
                     value = rounds,
@@ -266,27 +245,16 @@ fun LoopSettingsDialog(
                         icon = AppIcons.Delete,
                     )
                 }
-            }
-        },
-        confirmButton = {
+
             val roundsValue = rounds.toIntOrNull()
-            val isValid = roundsValue != null && roundsValue > 0
-            Button(
-                onClick = {
-                    onSave(
-                        roundsValue!!,
-                        restBetweenRounds.toIntOrNull() ?: 0
-                    )
-                },
-                enabled = isValid
-            ) {
-                Text(stringResource(R.string.save))
-            }
-        },
-        dismissButton = {
-            OutlinedButton(onClick = onDismiss) {
-                Text(stringResource(R.string.cancel))
+            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s), modifier = Modifier.fillMaxWidth()) {
+                OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.cancel)) }
+                Button(
+                    modifier = Modifier.weight(1f),
+                    onClick = { onSave(roundsValue!!, restBetweenRounds.toIntOrNull() ?: 0) },
+                    enabled = roundsValue != null && roundsValue > 0,
+                ) { Text(stringResource(R.string.save)) }
             }
         }
-    )
+    }
 }
