@@ -349,7 +349,7 @@ fun CalisthenicsMemoryApp(
         Screen.Home -> null
         Screen.ToDo, Screen.Create, Screen.Settings, Screen.ProgramList, Screen.IntervalList, Screen.Catalogue, Screen.WeeklyReview, Screen.BodyMap, Screen.BodyWeight -> Screen.Home
         is Screen.CatalogueChain -> screen.returnTo
-        is Screen.ExerciseDetail -> Screen.Home
+        is Screen.ExerciseDetail -> if (screen.fromLibrary) Screen.Create else Screen.Home
         Screen.Licenses, Screen.Backup, Screen.CsvDataManagement, Screen.ShareHub -> Screen.Settings
         Screen.CommunityShareExport -> Screen.ShareHub
         is Screen.Record -> if (screen.fromToDo) Screen.ToDo else Screen.Home
@@ -610,6 +610,7 @@ fun CalisthenicsMemoryApp(
                     is Screen.Create -> {
                         CreateScreen(
                             viewModel = viewModel,
+                            onOpenExercise = { id -> currentScreen = Screen.ExerciseDetail(id, fromLibrary = true) },
                             onNavigateBack = {
                                 viewModel.saveGroupOrder()
                                 currentScreen = Screen.Home
@@ -685,7 +686,7 @@ fun CalisthenicsMemoryApp(
                         ExerciseScreen(
                             viewModel = viewModel,
                             exerciseId = screen.exerciseId,
-                            onNavigateBack = { currentScreen = Screen.Home },
+                            onNavigateBack = { currentScreen = if (screen.fromLibrary) Screen.Create else Screen.Home },
                             onStart = { id -> currentScreen = Screen.Workout(exerciseId = id, fromToday = true) },
                             onOpenGraph = { id ->
                                 progressFocusExercise = id
@@ -854,7 +855,7 @@ sealed class Screen {
     object Catalogue : Screen()
     // fromHome: opened from Today or Progressions, so back returns there.
     // fromHome: opened from Today or Progress; fromReview: opened from the weekly review.
-    data class ExerciseDetail(val exerciseId: Long) : Screen()
+    data class ExerciseDetail(val exerciseId: Long, val fromLibrary: Boolean = false) : Screen()
     data class CatalogueChain(val chainId: String, val fromHome: Boolean = false, val fromReview: Boolean = false) : Screen() {
         val returnTo: Screen get() = when {
             fromReview -> WeeklyReview
@@ -940,6 +941,7 @@ private val ScreenSaver = mapSaver(
                 is Screen.ExerciseDetail -> {
                     put("type", "ExerciseDetail")
                     put("exerciseId", screen.exerciseId)
+                    put("fromLibrary", screen.fromLibrary)
                 }
                 is Screen.CatalogueChain -> {
                     put("type", "CatalogueChain")
@@ -996,7 +998,7 @@ private val ScreenSaver = mapSaver(
             "ShareHub" -> Screen.ShareHub
             "WorkoutSummary" -> Screen.WorkoutSummary(map["sessionId"] as Long)
             "Catalogue" -> Screen.Catalogue
-            "ExerciseDetail" -> Screen.ExerciseDetail(map["exerciseId"] as Long)
+            "ExerciseDetail" -> Screen.ExerciseDetail(map["exerciseId"] as Long, map["fromLibrary"] as? Boolean ?: false)
             "CatalogueChain" -> Screen.CatalogueChain(
                 map["chainId"] as String,
                 fromHome = map["fromHome"] as? Boolean ?: false,
