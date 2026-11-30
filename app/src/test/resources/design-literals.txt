@@ -102,10 +102,10 @@ fontWeight	ui/screens/CommunityShareExportScreen.kt	11
 fontWeight	ui/screens/CreateScreen.kt	15
 fontWeight	ui/screens/CsvDataManagementScreen.kt	20
 fontWeight	ui/screens/DatabaseUnavailableScreen.kt	2
-fontWeight	ui/screens/IntervalEditScreen.kt	3
+fontWeight	ui/screens/IntervalEditScreen.kt	2
 fontWeight	ui/screens/IntervalExecutionScreen.kt	16
 fontWeight	ui/screens/IntervalListScreen.kt	2
-fontWeight	ui/screens/ProgramEditScreen.kt	4
+fontWeight	ui/screens/ProgramEditScreen.kt	3
 fontWeight	ui/screens/ProgramListScreen.kt	2
 fontWeight	ui/screens/RecordScreen.kt	12
 fontWeight	ui/screens/SettingsScreenNew.kt	1

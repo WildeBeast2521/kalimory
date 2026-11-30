@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.view
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.DiscardDialog
 import io.github.gonbei774.calisthenicsmemory.util.SearchUtils
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.MetricStepper
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingLinkRow
@@ -224,17 +225,12 @@ fun WorkoutEditorScreen(ref: WorkoutRef, viewModel: TrainingViewModel, onClose: 
             )
         }
         if (confirmDiscard) {
-            AlertDialog(
-                onDismissRequest = { confirmDiscard = false },
-                title = { Text(stringResource(R.string.discard_changes_title)) },
-                text = { Text(stringResource(R.string.discard_changes_message)) },
-                confirmButton = {
-                    Button(onClick = {
-                        confirmDiscard = false
-                        onClose()
-                    }) { Text(stringResource(R.string.discard)) }
+            DiscardDialog(
+                onDiscard = {
+                    confirmDiscard = false
+                    onClose()
                 },
-                dismissButton = { OutlinedButton(onClick = { confirmDiscard = false }) { Text(stringResource(R.string.cancel)) } },
+                onKeepEditing = { confirmDiscard = false },
             )
         }
     }

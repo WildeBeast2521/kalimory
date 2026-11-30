@@ -2,6 +2,7 @@
 
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.DiscardDialog
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.DestructiveButton
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingsGroup
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingsCard
@@ -452,37 +453,13 @@ OutlinedTextField(
         )
     }
 
-    // Discard Changes Confirmation Dialog
     if (showDiscardConfirmDialog) {
-        AlertDialog(
-            onDismissRequest = { showDiscardConfirmDialog = false },
-            title = {
-                Text(
-                    text = stringResource(R.string.discard_changes_title),
-                    color = MaterialTheme.colorScheme.onSurface,
-                    fontWeight = FontWeight.Bold
-                )
+        DiscardDialog(
+            onDiscard = {
+                showDiscardConfirmDialog = false
+                onNavigateBack()
             },
-            text = {
-                Text(
-                    text = stringResource(R.string.discard_changes_message),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        showDiscardConfirmDialog = false
-                        onNavigateBack()
-                    }, colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error, contentColor = MaterialTheme.colorScheme.onError)) {
-                    Text(stringResource(R.string.discard))
-                }
-            },
-            dismissButton = {
-                OutlinedButton(onClick = { showDiscardConfirmDialog = false }) {
-                    Text(stringResource(R.string.cancel))
-                }
-            }
+            onKeepEditing = { showDiscardConfirmDialog = false },
         )
     }
 }
