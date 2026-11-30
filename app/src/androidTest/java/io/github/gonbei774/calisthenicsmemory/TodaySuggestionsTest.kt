@@ -74,7 +74,7 @@ class TodaySuggestionsTest {
 
     private fun launch() {
         scenario = ActivityScenario.launch(MainActivity::class.java)
-        rule.waitUntil(TIMEOUT_MS) { rule.onAllNodesWithText(text(R.string.nav_train)).fetchSemanticsNodes().isNotEmpty() }
+        rule.waitUntil(TIMEOUT_MS) { rule.onAllNodesWithText(text(R.string.nav_climb)).fetchSemanticsNodes().isNotEmpty() }
     }
 
     // Rows appear once the library and history have loaded; Today composes them all, on screen or not.

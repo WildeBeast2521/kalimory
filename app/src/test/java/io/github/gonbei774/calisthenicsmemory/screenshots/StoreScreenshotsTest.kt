@@ -128,9 +128,7 @@ class StoreScreenshotsTest(private val theme: AppTheme) {
     }
 
     private fun openProgressions() {
-        open("Progress")
-        waitFor("Progressions")
-        compose.onAllNodes(hasText("Progressions") and hasClickAction()).onFirst().performClick()
+        open("Climb")
         waitFor("Your progressions")
     }
 

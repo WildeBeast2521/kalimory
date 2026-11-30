@@ -441,8 +441,6 @@
     <string name="sets_label_short">Séries :</string>
     <string name="unit_seconds_short">s</string>
     <string name="new_program">Nouveau programme</string>
-    <string name="single_mode_description">Choisissez un exercice et commencez</string>
-    <string name="start_one_exercise">Un exercice</string>
     <string name="start_countdown">Compte à rebours de départ</string>
     <string name="timer_mode_on_description">Une série se termine quand vous atteignez l’objectif</string>
     <string name="timer_mode_off_description">Terminez chaque série vous-même</string>
@@ -609,7 +607,7 @@
     <string name="program_resume_message">Cet entraînement a été interrompu. Reprendre là où il s\'est arrêté ? La série en cours recommence.</string>
     <!-- Primary navigation -->
     <string name="nav_today">Aujourd\'hui</string>
-    <string name="nav_train">Entraînement</string>
+    <string name="nav_climb">Ascension</string>
     <string name="nav_progress">Progrès</string>
     <string name="nav_library">Bibliothèque</string>
     <!-- Today -->
@@ -647,12 +645,7 @@
     <string name="first_day_of_week">Premier jour de la semaine</string>
     <string name="first_day_of_week_automatic">Automatique (%1$s)</string>
     <string name="first_day_of_week_auto">Auto</string>
-    <string name="train_no_programs">Aucun programme pour l\'instant</string>
-    <string name="train_no_intervals">Aucun intervalle pour l’instant</string>
-    <string name="train_log_title">Consigner une séance passée</string>
-    <string name="train_log_detail">Saisir des séries déjà faites</string>
     <string name="train_see_all">Tout voir</string>
-    <string name="train_quick_label">Démarrage rapide</string>
     <string name="library_exercises">Exercices et groupes</string>
     <string name="workout_count_decrease">Un de moins</string>
     <string name="workout_count_increase">Un de plus</string>
@@ -725,9 +718,9 @@
     <string name="guide_welcome_title">Bienvenue dans Kalimory</string>
     <string name="guide_welcome_body">Un endroit calme pour planifier, réaliser et garder la trace de vos entraînements au poids du corps. Pas de compte, rien en ligne : vos séances restent sur ce téléphone.</string>
     <string name="guide_places_title">Quatre espaces</string>
-    <string name="guide_place_today">Votre semaine en un coup d\'œil, la suite et ce que vous avez fait aujourd\'hui.</string>
-    <string name="guide_place_train">Lancez une séance : un exercice, un programme ou des intervalles. Vous pouvez aussi noter une séance passée.</string>
-    <string name="guide_place_progress">Votre historique en calendrier, en liste et en graphiques, avec vos progressions.</string>
+    <string name="guide_place_today">Votre semaine en un coup d’œil, la suite, et tous les moyens de lancer une séance.</string>
+    <string name="guide_place_climb">Vos progressions, étape par étape, et le catalogue d’exercices.</string>
+    <string name="guide_place_progress">Votre historique en calendrier, liste et graphiques.</string>
     <string name="guide_place_library">Vos exercices, programmes et intervalles, la liste À faire, le catalogue d\'exercices et les paramètres.</string>
     <string name="guide_workout_title">Déroulement d\'une séance</string>
     <string name="guide_workout_sets_title">Série après série</string>
@@ -790,7 +783,6 @@
     <string name="equipment_anchor">Point d\'ancrage pour les chevilles</string>
     <string name="equipment_pole">Poteau vertical</string>
     <string name="equipment_rings">Anneaux de gymnastique</string>
-    <string name="tab_progressions">Progressions</string>
     <string name="progressions_yours">Vos progressions</string>
     <string name="progressions_targets">Objectifs</string>
     <string name="progressions_empty">Ajoutez une étape du catalogue d\'exercices pour suivre sa progression ici.</string>

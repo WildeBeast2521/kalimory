@@ -1,5 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory
 
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.hasClickAction
 import android.content.Context
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasScrollAction
@@ -137,17 +139,18 @@ class UnifiedWorkoutFlowTest {
         rule.onAllNodesWithText(value, substring = substring).fetchSemanticsNodes().isNotEmpty()
     }
 
-    private fun launchAndOpenTrain() {
+    /** Today, then its Start button, which opens the sheet with the four ways to train. */
+    private fun launchAndOpenStartSheet() {
         scenario = ActivityScenario.launch(MainActivity::class.java)
-        val train = text(PrimaryDestination.TRAIN.label)
-        waitForText(train)
-        rule.onNode(hasText(train) and hasAnyAncestor(hasTestTag(PRIMARY_NAVIGATION_BAR_TAG))).performClick()
+        waitForText(text(R.string.today_start))
+        rule.onAllNodes(hasText(text(R.string.today_start)) and hasClickAction()).onFirst().performClick()
+        waitForText(text(R.string.today_start_workout))
     }
 
-    /** Train, then Workout, then the seeded exercise, then Start. Quick start skips any mode choice. */
+    /** Today's Start sheet, then Exercise, then the seeded exercise, then Start. */
     private fun startSingleWorkout() {
-        launchAndOpenTrain()
-        rule.onNodeWithText(text(R.string.start_one_exercise)).performClick()
+        launchAndOpenStartSheet()
+        rule.onNode(hasText(text(R.string.exercise)) and hasClickAction()).performClick()
         waitForText(exerciseName)
         rule.onNodeWithText(exerciseName).performClick()
         // Sets and targets start blank; this fills them from the exercise (2 sets of 3 reps).
@@ -199,7 +202,7 @@ class UnifiedWorkoutFlowTest {
         // The summary follows the save, and Done returns to where the workout started.
         waitForText(text(R.string.workout_summary_title))
         rule.onNodeWithText(text(R.string.summary_done)).performClick()
-        waitForText(text(PrimaryDestination.TRAIN.label))
+        waitForText(text(PrimaryDestination.TODAY.label))
     }
 
     @Test
@@ -289,8 +292,8 @@ class UnifiedWorkoutFlowTest {
 
     @Test
     fun pastWorkoutIsRecordedAsEnteredWithoutTickingSets() = runBlocking {
-        launchAndOpenTrain()
-        rule.onNodeWithText(text(R.string.home_record)).performScrollTo().performClick()
+        launchAndOpenStartSheet()
+        rule.onNode(hasText(text(R.string.home_record)) and hasClickAction()).performClick()
         waitForText(exerciseName)
         rule.onNodeWithText(exerciseName).performClick()
         // Fills 2 sets of 3 reps from the exercise; no set is ticked as done.
@@ -309,8 +312,8 @@ class UnifiedWorkoutFlowTest {
 
     @Test
     fun pastWorkoutWithSeveralExercisesIsOneSession() = runBlocking {
-        launchAndOpenTrain()
-        rule.onNodeWithText(text(R.string.home_record)).performScrollTo().performClick()
+        launchAndOpenStartSheet()
+        rule.onNode(hasText(text(R.string.home_record)) and hasClickAction()).performClick()
         repeat(2) { round ->
             waitForText(exerciseName)
             rule.onNodeWithText(exerciseName).performClick()
