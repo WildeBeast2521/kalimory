@@ -97,14 +97,45 @@ Use these instead of a local version.
 | Line under an exercise name | `ExerciseBadges` |
 | Choose one exercise | `ExercisePickRow` |
 | Tick several exercises | `ExerciseCheckRow` |
-| Nothing here yet | `EmptyState` |
+| Nothing here yet | `EmptyState` (ghost, sentence and a required action) |
 | A list row (title, detail, leading and trailing parts) | `ListRow`; `SettingRow` is built on it |
 | Text and the buttons that act on it | `InfoActionRow` (new rows use `ListRow` with `stackTrailing`) |
 | How far work has come (sets, days, steps) | `Rungs` with `rungStates`, never a bar or a percentage |
 | A statistic | `StatTile`, in `StatTiles` so it wraps at large text |
 | Swipe to delete | `SwipeToDeleteBackground` |
 | Delete or discard something | `DestructiveButton` |
+| A bottom sheet | `AppSheet`, never `ModalBottomSheet` directly |
+| A message that stays on its screen | `Notice` (info, warning or error, each with an icon) |
+| Ask before deleting something that is not cheap to get back | `ConfirmDeleteDialog` |
+| Leave an editor with changes | `DiscardDialog` |
+| Take back a small delete | `showUndo` on a `SnackbarHostState` |
+| The workout menu | `WorkoutPausedSheet` |
 | Group name on a row | `GroupBadge` |
+
+## Dialog, sheet or screen
+
+- A **dialog** asks yes or no and holds no form: at most two actions, no text field, stepper or radio
+  button (`DesignRulesGuardTest` lists the few that still do, each to become a sheet).
+- A **sheet** (`AppSheet`) collects input, offers choices or previews something.
+- A **screen** edits an object, or is a picker with search.
+
+Deleting something small (a to-do, one body weight) does not ask: it leaves the list at once and shows
+"Deleted" with Undo; the delete is final only when the snackbar goes. Something that is not cheap to get
+back (a program, an exercise with history) asks first with `ConfirmDeleteDialog`, which says what goes
+with it.
+
+## Screen anatomy
+
+`CalmTopBar`, an optional one-line intro in `bodyMedium`, then groups of rows (one card per group), then
+room under the last item when there is a floating button (`Sizes.fabClearance`). One main action per
+screen, one hero at most, one loud number. Every list has an empty state with an action, and every
+state that can happen is designed: empty, long text, large text, right to left, dark and AMOLED.
+
+## Voice
+
+Say what happened and what it means, in the person's words: "Save this workout?", not "Overwrite?".
+Never name a button to tap ("Tap +"). A number comes with its unit ("2 of 7 days"). Say which thing:
+"Upper body saved from Tuesday", not "the previous workout". Errors do not apologise and are never vague.
 
 ## Empty screens
 
@@ -139,3 +170,24 @@ what to enter, so the person is never left with a grey button and no reason.
 
 Sentence case. Keep one word for one thing across a flow: a button and the message it leads to use the
 same verb. Strings are resources in every language the app ships; counts use plurals.
+
+## Definition of done
+
+A change to a screen, dialog or sheet is done when:
+
+- it uses the tokens (`Spacing`, `Sizes`, `Numerals`, `TrainingColors`, `Motion`) and shared components, and
+  `DesignRulesGuardTest` and `DesignLiteralsRatchetTest` pass without new exceptions;
+- a new screen is in `ScreenCatalogue`, which audits it at 200 % text in English, German, Russian and
+  Arabic and in the two pseudo-locales;
+- any golden image that changed was looked at before it was re-recorded;
+- new strings are in all ten languages, and any workaround has a comment that names the bug;
+- it was seen on the emulator or a phone in Light, Dark and AMOLED.
+
+## Review checklist
+
+- Is there only one filled button, and is brass used only for "now"?
+- Are there new literals (sizes, weights, alpha, radii)?
+- Do the rows line up with their neighbours?
+- Does every empty state have an action?
+- Does it hold at 200 % text and right to left?
+- Do animations stop when the system's animations are off?
