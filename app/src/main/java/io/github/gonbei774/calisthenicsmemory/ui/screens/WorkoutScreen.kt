@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.keyboardInsets
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.ExercisePickList
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.CalmTopBar
 import androidx.compose.runtime.getValue
@@ -1908,7 +1909,8 @@ fun ConfirmationStep(
     }
 }
 
-// リザルト画面で「もう1セット追加」するダイアログ
+// A sheet on the result screen that adds one more set.
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 fun AddExtraSetDialog(
     session: WorkoutSession,
@@ -1941,14 +1943,13 @@ fun AddExtraSetDialog(
 
     val isValid = targetValueStr.toIntOrNull()?.let { it > 0 } == true
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.add_extra_set_title)) },
-        text = {
-            Column(
-                modifier = Modifier.verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
+    // A form collects input, so it is a sheet (docs/ux.md).
+    AppSheet(onDismissRequest = onDismiss, title = stringResource(R.string.add_extra_set_title)) {
+        Column(
+            modifier = Modifier.padding(horizontal = Spacing.l).keyboardInsets(),
+            verticalArrangement = Arrangement.spacedBy(Spacing.m),
+        ) {
+            run {
                 MetricStepper(
                     label = stringResource(
                                 if (exercise.type == "Dynamic") R.string.target_reps_label
@@ -2017,9 +2018,12 @@ fun AddExtraSetDialog(
                     )
                 }
             }
-        },
-        confirmButton = {
+            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s), modifier = Modifier.fillMaxWidth()) {
+                OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f)) {
+                    Text(stringResource(R.string.cancel))
+                }
             Button(
+                modifier = Modifier.weight(1f),
                 onClick = {
                     val target = targetValueStr.toIntOrNull() ?: return@Button
                     val distanceCm = distanceStr.ifEmpty { null }?.toIntOrNull()
@@ -2063,12 +2067,9 @@ fun AddExtraSetDialog(
             ) {
                 Text(stringResource(R.string.add_extra_set_confirm))
             }
-        },
-        dismissButton = {
-            OutlinedButton(onClick = onDismiss) {
-                Text(stringResource(R.string.cancel))
             }
-        })
+        }
+    }
 }
 
 // Unilateral用セットアイテム（1行表示）

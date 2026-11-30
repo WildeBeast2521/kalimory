@@ -93,7 +93,7 @@ fontWeight	ui/components/common/ExercisePickRow.kt	1
 fontWeight	ui/components/common/FitText.kt	1
 fontWeight	ui/components/common/RecordAdjustDialog.kt	5
 fontWeight	ui/components/program/ProgramConfirmComponents.kt	7
-fontWeight	ui/components/program/ProgramEditDialogs.kt	4
+fontWeight	ui/components/program/ProgramEditDialogs.kt	2
 fontWeight	ui/components/program/ProgramEditLoopComponents.kt	2
 fontWeight	ui/components/program/ProgramNavigationSheet.kt	23
 fontWeight	ui/components/program/ProgramResultComponents.kt	5
