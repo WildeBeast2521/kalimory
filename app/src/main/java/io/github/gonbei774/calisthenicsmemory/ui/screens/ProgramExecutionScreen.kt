@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.CalmTopBar
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.rememberSetDoneHaptic
 import io.github.gonbei774.calisthenicsmemory.workout.WorkoutProgressBus
 import androidx.compose.material3.LoadingIndicator
@@ -443,46 +444,21 @@ fun ProgramExecutionScreen(
 
     Scaffold(
         topBar = {
-            Surface(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(56.dp),
-                color = MaterialTheme.colorScheme.background
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(horizontal = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    IconButton(onClick = {
-                        when (currentStep) {
-                            is ProgramExecutionStep.Confirm -> onNavigateBack()
-                            else -> showExitConfirmDialog = true
-                        }
-                    }) {
-                        Icon(
-                            AppIcons.Back,
-                            contentDescription = stringResource(R.string.back),
-                            tint = MaterialTheme.colorScheme.onSurface
-                        )
+            CalmTopBar(
+                title = program?.name ?: stringResource(R.string.program_list_title),
+                onBack = {
+                    when (currentStep) {
+                        is ProgramExecutionStep.Confirm -> onNavigateBack()
+                        else -> showExitConfirmDialog = true
                     }
-                    Text(
-                        text = program?.name ?: stringResource(R.string.program_list_title),
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.weight(1f)
-                    )
-                    // ナビゲーションボタン（実行中/インターバル時のみ表示）
-                    if (showNavigationButton) {
-                        IconButton(onClick = { showNavigationSheet = true }) {
-                            Icon(
-                                AppIcons.Menu,
-                                contentDescription = stringResource(R.string.nav_program_overview),
-                                tint = MaterialTheme.colorScheme.onSurface
-                            )
-                        }
+                },
+                scrollBehavior = null,
+                compact = true,
+            ) {
+                // The overview shows while a set or a rest is running.
+                if (showNavigationButton) {
+                    IconButton(onClick = { showNavigationSheet = true }) {
+                        Icon(AppIcons.Menu, contentDescription = stringResource(R.string.nav_program_overview))
                     }
                 }
             }

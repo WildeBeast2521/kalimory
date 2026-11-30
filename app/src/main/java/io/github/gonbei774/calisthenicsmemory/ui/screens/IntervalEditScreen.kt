@@ -179,6 +179,7 @@ fun IntervalEditScreen(
                 title = stringResource(if (programId == null) R.string.new_interval_program else R.string.edit_interval_program),
                 onBack = { handleBackPress() },
                 scrollBehavior = topBarScroll,
+                compact = true,
             ) {
                 TopBarAction(stringResource(R.string.save), enabled = isValid && !saving) { saveProgram() }
             }
