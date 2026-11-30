@@ -722,6 +722,13 @@
     <string name="guide_next">Далі</string>
     <string name="guide_add_exercise">Додати першу вправу</string>
     <string name="guide_go_to_today">Перейти до «Сьогодні»</string>
+    <string name="placement_title">На якому ви рівні?</string>
+    <string name="placement_body">Введіть свій найкращий підхід сьогодні або 0, якщо поки не виходить. Kalimory додасть відповідний щабель кожної прогресії, і все можна буде змінити пізніше.</string>
+    <string name="placement_push">Віджимання за підхід</string>
+    <string name="placement_pull">Підтягування за підхід</string>
+    <string name="placement_squat">Присідання за підхід</string>
+    <string name="placement_plank">Планка, утримання</string>
+    <string name="placement_confirm">Додати мої початкові щаблі</string>
     <string name="guide_page_position">Сторінка %1$d з %2$d</string>
     <string name="guide_welcome_title">Ласкаво просимо до Kalimory</string>
     <string name="guide_welcome_body">Спокійне місце, щоб планувати, виконувати й запам’ятовувати тренування з власною вагою. Без облікового запису й без інтернету: ваші тренування залишаються на цьому телефоні.</string>
