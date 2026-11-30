@@ -78,6 +78,8 @@ class StoreScreenshotsTest(private val theme: AppTheme) {
 
     @Test fun today() {
         waitFor(PROGRAM)
+        // The program's size settles after its title; a frame taken before shows the "Program" fallback.
+        waitFor("About 12 min")
         save("today")
     }
 

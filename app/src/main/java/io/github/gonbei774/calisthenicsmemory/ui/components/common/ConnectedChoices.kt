@@ -1,5 +1,8 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.common
 
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.Arrangement
@@ -39,23 +42,48 @@ fun <T> ConnectedChoices(
     allowNone: Boolean = false,
     fill: Boolean = true,
 ) {
-    // At a large font a word can be wider than its share of the row, and shrinking it out of reach
-    // cut "Not worked" to "Not" (body map, 200 %). The options stack and the label wraps instead.
-    if (fill && isLargeFontScale()) {
-        Column(modifier.fillMaxWidth().selectableGroup(), verticalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
-            options.forEach { option ->
-                val checked = option == selected
-                val spoken = description?.invoke(option)
-                ToggleButton(
-                    checked = checked,
-                    onCheckedChange = { onSelect(if (checked && allowNone) null else option) },
-                    modifier = Modifier.fillMaxWidth().semantics {
-                        role = Role.RadioButton
-                        if (spoken != null) contentDescription = spoken
-                    },
-                    colors = ToggleButtonDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest),
-                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
-                ) { Text(label(option), style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center) }
+    // A label wider than its share of the row used to shrink ("Not worked" next to "Sets"), so the
+    // neighbours came out in different sizes, or it was cut to "Not" at 200 %. The options flow into
+    // as many per row as fit at full size: all in one row, then two by two, then one under another.
+    if (fill) {
+        BoxWithConstraints(modifier.fillMaxWidth()) {
+            val measurer = rememberTextMeasurer()
+            val style = MaterialTheme.typography.labelLarge
+            val labels = options.map { label(it) }
+            val density = LocalDensity.current
+            val longest = with(density) { labels.maxOfOrNull { measurer.measure(it, style).size.width }?.toDp() ?: 0.dp }
+            val gap = ButtonGroupDefaults.ConnectedSpaceBetween
+            // The button's own padding is 8 dp on each side.
+            fun fits(perRow: Int) = longest + 16.dp <= (maxWidth - gap * (perRow - 1)) / perRow
+            val widest = (options.size downTo 1).firstOrNull { fits(it) } ?: 1
+            // Four options that do not fit in a row are two by two, not three and an orphan.
+            val perRow = if (options.size % widest == 0) widest else (widest - 1 downTo 2).firstOrNull { options.size % it == 0 } ?: widest
+            Column(Modifier.fillMaxWidth().selectableGroup(), verticalArrangement = Arrangement.spacedBy(gap)) {
+                options.indices.chunked(perRow).forEach { rowIndices ->
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
+                        rowIndices.forEachIndexed { position, index ->
+                            val option = options[index]
+                            val checked = option == selected
+                            val spoken = description?.invoke(option)
+                            ToggleButton(
+                                checked = checked,
+                                onCheckedChange = { onSelect(if (checked && allowNone) null else option) },
+                                modifier = Modifier.weight(1f).semantics {
+                                    role = Role.RadioButton
+                                    if (spoken != null) contentDescription = spoken
+                                },
+                                shapes = when {
+                                    position == 0 && rowIndices.size > 1 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+                                    position == rowIndices.lastIndex && rowIndices.size > 1 -> ButtonGroupDefaults.connectedTrailingButtonShapes()
+                                    else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+                                },
+                                // The unselected state sits on a higher surface than the cards under it, or it vanishes in dark.
+                                colors = ToggleButtonDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest),
+                                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp),
+                            ) { Text(labels[index], style = style, textAlign = TextAlign.Center) }
+                        }
+                    }
+                }
             }
         }
         return

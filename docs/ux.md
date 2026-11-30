@@ -100,7 +100,7 @@ Use these instead of a local version.
 | Nothing here yet | `EmptyState` (ghost, sentence and a required action) |
 | A list row (title, detail, leading and trailing parts) | `ListRow`; `SettingRow` is built on it |
 | Text and the buttons that act on it | `InfoActionRow` (new rows use `ListRow` with `stackTrailing`) |
-| How far work has come (sets, days, steps) | `Rungs` with `rungStates`, never a bar or a percentage |
+| How far work has come (sets, days, steps) | `Rungs` with `rungStates`, never a progress bar or a percentage (a chart of quantities, such as sets by movement, is a chart) |
 | A statistic | `StatTile`, in `StatTiles` so it wraps at large text |
 | Swipe to delete | `SwipeToDeleteBackground` |
 | Delete or discard something | `DestructiveButton` |

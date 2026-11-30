@@ -628,6 +628,7 @@
     <string name="today_start">Inizia</string>
     <string name="today_nothing_planned">Ancora niente in programma</string>
     <string name="today_start_workout">Inizia un allenamento</string>
+    <string name="today_something_else">Altro</string>
     <string name="today_start_workout_detail">Scegli un esercizio, un programma o un intervallo.</string>
     <string name="today_week_summary">Questa settimana: %1$d su %2$d</string>
     <string name="today_week_goal_met">Questa settimana: %1$d su %2$d. Obiettivo raggiunto</string>
