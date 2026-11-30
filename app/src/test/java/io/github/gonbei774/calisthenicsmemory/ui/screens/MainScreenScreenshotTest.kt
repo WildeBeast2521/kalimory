@@ -58,9 +58,9 @@ class MainScreenScreenshotTest(private val theme: AppTheme) {
     fun today() = snap("Today", waitFor = PROGRAM, PROGRAM_ESTIMATE)
 
     @Test
-    fun train() {
-        open("Train")
-        snap("Train", waitFor = PROGRAM, PROGRAM_ESTIMATE)
+    fun climb() {
+        open("Climb")
+        snap("Climb", waitFor = "Your progressions")
     }
 
     @Test

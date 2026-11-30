@@ -83,7 +83,7 @@
     <string name="program_resume_message">Эта тренировка была прервана. Продолжить с того же места? Незавершённый подход начнётся заново.</string>
     <!-- Primary navigation -->
     <string name="nav_today">Сегодня</string>
-    <string name="nav_train">Тренировка</string>
+    <string name="nav_climb">Подъём</string>
     <string name="nav_progress">Прогресс</string>
     <string name="nav_library">Библиотека</string>
     <!-- Today -->
@@ -121,12 +121,7 @@
     <string name="first_day_of_week">Первый день недели</string>
     <string name="first_day_of_week_automatic">Автоматически (%1$s)</string>
     <string name="first_day_of_week_auto">Авто</string>
-    <string name="train_no_programs">Программ пока нет</string>
-    <string name="train_no_intervals">Интервалов пока нет</string>
-    <string name="train_log_title">Записать прошедшую тренировку</string>
-    <string name="train_log_detail">Ввести уже выполненные подходы</string>
     <string name="train_see_all">Показать все</string>
-    <string name="train_quick_label">Быстрый старт</string>
     <string name="library_exercises">Упражнения и группы</string>
     <string name="workout_count_decrease">На один меньше</string>
     <string name="workout_count_increase">На один больше</string>
@@ -207,9 +202,9 @@
     <string name="guide_welcome_title">Добро пожаловать в Kalimory</string>
     <string name="guide_welcome_body">Спокойное место, чтобы планировать, выполнять и запоминать тренировки с собственным весом. Без аккаунта и без интернета: ваши тренировки остаются на этом телефоне.</string>
     <string name="guide_places_title">Четыре раздела</string>
-    <string name="guide_place_today">Ваша неделя одним взглядом, что дальше и что вы сделали сегодня.</string>
-    <string name="guide_place_train">Начните тренировку: одно упражнение, программу или интервалы. Можно также записать прошлую тренировку.</string>
-    <string name="guide_place_progress">Ваша история в календаре, списке и графиках, а также ваши прогрессии.</string>
+    <string name="guide_place_today">Неделя с первого взгляда, что дальше и любой способ начать тренировку.</string>
+    <string name="guide_place_climb">Ваши прогрессии шаг за шагом и каталог упражнений.</string>
+    <string name="guide_place_progress">История в виде календаря, списка и графиков.</string>
     <string name="guide_place_library">Ваши упражнения, программы и интервалы, список дел, каталог упражнений и настройки.</string>
     <string name="guide_workout_title">Как проходит тренировка</string>
     <string name="guide_workout_sets_title">Подход за подходом</string>
@@ -273,7 +268,6 @@
     <string name="equipment_anchor">Фиксация для лодыжек</string>
     <string name="equipment_pole">Вертикальный столб</string>
     <string name="equipment_rings">Гимнастические кольца</string>
-    <string name="tab_progressions">Прогрессии</string>
     <string name="progressions_yours">Ваши прогрессии</string>
     <string name="progressions_targets">Цели</string>
     <string name="progressions_empty">Добавьте шаг из каталога упражнений, чтобы следить здесь за прогрессией.</string>
@@ -650,8 +644,6 @@
         <item quantity="many">%1$d / %2$d повт.</item>
         <item quantity="other">%1$d / %2$d повт.</item>
     </plurals>
-    <string name="single_mode_description">Выберите упражнение и начните</string>
-    <string name="start_one_exercise">Одно упражнение</string>
     <string name="program_list_title">Программы</string>
     <string name="program_empty">Программ пока нет</string>
     <string name="new_program">Новая программа</string>

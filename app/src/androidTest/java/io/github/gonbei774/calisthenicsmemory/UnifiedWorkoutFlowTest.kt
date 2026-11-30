@@ -1,5 +1,8 @@
 package io.github.gonbei774.calisthenicsmemory
 
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.hasClickAction
 import android.content.Context
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasScrollAction
@@ -137,17 +140,39 @@ class UnifiedWorkoutFlowTest {
         rule.onAllNodesWithText(value, substring = substring).fetchSemanticsNodes().isNotEmpty()
     }
 
-    private fun launchAndOpenTrain() {
+    /** Today, loaded; its Start button opens the sheet with the four ways to train (see [clickSheetRow]). */
+    private fun launchAndOpenStartSheet() {
         scenario = ActivityScenario.launch(MainActivity::class.java)
-        val train = text(PrimaryDestination.TRAIN.label)
-        waitForText(train)
-        rule.onNode(hasText(train) and hasAnyAncestor(hasTestTag(PRIMARY_NAVIGATION_BAR_TAG))).performClick()
+        waitForText(text(R.string.today_start))
     }
 
-    /** Train, then Workout, then the seeded exercise, then Start. Quick start skips any mode choice. */
+    /**
+     * Opens the Start sheet from Today's Start button and taps [label]. A click made while Today is still
+     * settling can be lost on a slow machine (the CI emulator), so a sheet that does not open is opened again.
+     */
+    private fun clickSheetRow(label: String) {
+        val row = hasText(label) and hasClickAction()
+        fun present() = rule.onAllNodes(row).fetchSemanticsNodes().isNotEmpty()
+        repeat(3) {
+            if (!present()) // On a short screen the hero's button is under the navigation bar until scrolled into view.
+            rule.onAllNodes(hasText(text(R.string.today_start)) and hasClickAction()).onFirst().performScrollTo().performClick()
+            try {
+                rule.waitUntil(6_000) { present() }
+                rule.onNode(row).performClick()
+                return
+            } catch (_: androidx.compose.ui.test.ComposeTimeoutException) {
+                // Try the click again.
+            }
+        }
+        val onScreen = rule.onAllNodes(androidx.compose.ui.test.SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsProperties.Text), useUnmergedTree = true)
+            .fetchSemanticsNodes().flatMap { it.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.Text).orEmpty().map { t -> t.text } }
+        throw AssertionError("No clickable '$label' after opening the Start sheet. Texts on screen: $onScreen")
+    }
+
+    /** Today's Start sheet, then Exercise, then the seeded exercise, then Start. */
     private fun startSingleWorkout() {
-        launchAndOpenTrain()
-        rule.onNodeWithText(text(R.string.start_one_exercise)).performClick()
+        launchAndOpenStartSheet()
+        clickSheetRow(text(R.string.exercise))
         waitForText(exerciseName)
         rule.onNodeWithText(exerciseName).performClick()
         // Sets and targets start blank; this fills them from the exercise (2 sets of 3 reps).
@@ -199,7 +224,7 @@ class UnifiedWorkoutFlowTest {
         // The summary follows the save, and Done returns to where the workout started.
         waitForText(text(R.string.workout_summary_title))
         rule.onNodeWithText(text(R.string.summary_done)).performClick()
-        waitForText(text(PrimaryDestination.TRAIN.label))
+        waitForText(text(PrimaryDestination.TODAY.label))
     }
 
     @Test
@@ -289,8 +314,8 @@ class UnifiedWorkoutFlowTest {
 
     @Test
     fun pastWorkoutIsRecordedAsEnteredWithoutTickingSets() = runBlocking {
-        launchAndOpenTrain()
-        rule.onNodeWithText(text(R.string.home_record)).performScrollTo().performClick()
+        launchAndOpenStartSheet()
+        clickSheetRow(text(R.string.home_record))
         waitForText(exerciseName)
         rule.onNodeWithText(exerciseName).performClick()
         // Fills 2 sets of 3 reps from the exercise; no set is ticked as done.
@@ -309,8 +334,8 @@ class UnifiedWorkoutFlowTest {
 
     @Test
     fun pastWorkoutWithSeveralExercisesIsOneSession() = runBlocking {
-        launchAndOpenTrain()
-        rule.onNodeWithText(text(R.string.home_record)).performScrollTo().performClick()
+        launchAndOpenStartSheet()
+        clickSheetRow(text(R.string.home_record))
         repeat(2) { round ->
             waitForText(exerciseName)
             rule.onNodeWithText(exerciseName).performClick()

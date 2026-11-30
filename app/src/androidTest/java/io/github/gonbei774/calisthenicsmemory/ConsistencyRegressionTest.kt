@@ -78,12 +78,12 @@ class ConsistencyRegressionTest {
         rule.onNode(hasText(text(R.string.todo_title)) and isHeading()).assertExists()
     }
 
-    /** The exercise and period filters belong to the record tabs; Progressions does not show them. */
+    /** The exercise and period filters belong to Progress's record tabs; Climb does not show them. */
     @Test
-    fun progressionsTabHidesTheRecordFilters() {
+    fun climbHasNoRecordFilters() {
         tab(PrimaryDestination.PROGRESS).performClick()
         rule.onNodeWithText(text(R.string.select_exercise_filter)).assertExists()
-        rule.onNodeWithText(text(R.string.tab_progressions)).performClick()
+        tab(PrimaryDestination.CLIMB).performClick()
         rule.waitUntil(5_000) {
             rule.onAllNodesWithText(text(R.string.select_exercise_filter)).fetchSemanticsNodes().isEmpty()
         }
