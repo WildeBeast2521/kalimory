@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory
 
+import io.github.gonbei774.calisthenicsmemory.ui.screens.exercise.ExerciseScreen
 import androidx.compose.runtime.DisposableEffect
 import io.github.gonbei774.calisthenicsmemory.ui.components.countText
 import androidx.activity.enableEdgeToEdge
@@ -348,6 +349,7 @@ fun CalisthenicsMemoryApp(
         Screen.Home -> null
         Screen.ToDo, Screen.Create, Screen.Settings, Screen.ProgramList, Screen.IntervalList, Screen.Catalogue, Screen.WeeklyReview, Screen.BodyMap, Screen.BodyWeight -> Screen.Home
         is Screen.CatalogueChain -> screen.returnTo
+        is Screen.ExerciseDetail -> Screen.Home
         Screen.Licenses, Screen.Backup, Screen.CsvDataManagement, Screen.ShareHub -> Screen.Settings
         Screen.CommunityShareExport -> Screen.ShareHub
         is Screen.Record -> if (screen.fromToDo) Screen.ToDo else Screen.Home
@@ -548,12 +550,8 @@ fun CalisthenicsMemoryApp(
                                     viewModel = viewModel,
                                     onOpenChain = { chainId -> currentScreen = Screen.CatalogueChain(chainId, fromHome = true) },
                                     onOpenCatalogue = { currentScreen = Screen.Catalogue },
-                                    // A target's exercise opens on the graph.
-                                    onOpenExercise = { id ->
-                                        progressFocusExercise = id
-                                        progressPage = 2
-                                        primaryDestination = PrimaryDestination.PROGRESS
-                                    },
+                                    // A target's exercise opens on its own page.
+                                    onOpenExercise = { id -> currentScreen = Screen.ExerciseDetail(id) },
                                 )
                                 PrimaryDestination.PROGRESS -> ViewScreen(
                                     viewModel = viewModel,
@@ -682,6 +680,20 @@ fun CalisthenicsMemoryApp(
                     }
                     is Screen.BodyWeight -> {
                         BodyWeightScreen(viewModel = viewModel, onNavigateBack = { currentScreen = Screen.Home })
+                    }
+                    is Screen.ExerciseDetail -> {
+                        ExerciseScreen(
+                            viewModel = viewModel,
+                            exerciseId = screen.exerciseId,
+                            onNavigateBack = { currentScreen = Screen.Home },
+                            onStart = { id -> currentScreen = Screen.Workout(exerciseId = id, fromToday = true) },
+                            onOpenGraph = { id ->
+                                progressFocusExercise = id
+                                progressPage = 2
+                                primaryDestination = PrimaryDestination.PROGRESS
+                                currentScreen = Screen.Home
+                            },
+                        )
                     }
                     is Screen.CatalogueChain -> {
                         CatalogueChainScreen(
@@ -842,6 +854,7 @@ sealed class Screen {
     object Catalogue : Screen()
     // fromHome: opened from Today or Progressions, so back returns there.
     // fromHome: opened from Today or Progress; fromReview: opened from the weekly review.
+    data class ExerciseDetail(val exerciseId: Long) : Screen()
     data class CatalogueChain(val chainId: String, val fromHome: Boolean = false, val fromReview: Boolean = false) : Screen() {
         val returnTo: Screen get() = when {
             fromReview -> WeeklyReview
@@ -924,6 +937,10 @@ private val ScreenSaver = mapSaver(
                     put("sessionId", screen.sessionId)
                 }
                 Screen.Catalogue -> put("type", "Catalogue")
+                is Screen.ExerciseDetail -> {
+                    put("type", "ExerciseDetail")
+                    put("exerciseId", screen.exerciseId)
+                }
                 is Screen.CatalogueChain -> {
                     put("type", "CatalogueChain")
                     put("chainId", screen.chainId)
@@ -979,6 +996,7 @@ private val ScreenSaver = mapSaver(
             "ShareHub" -> Screen.ShareHub
             "WorkoutSummary" -> Screen.WorkoutSummary(map["sessionId"] as Long)
             "Catalogue" -> Screen.Catalogue
+            "ExerciseDetail" -> Screen.ExerciseDetail(map["exerciseId"] as Long)
             "CatalogueChain" -> Screen.CatalogueChain(
                 map["chainId"] as String,
                 fromHome = map["fromHome"] as? Boolean ?: false,
