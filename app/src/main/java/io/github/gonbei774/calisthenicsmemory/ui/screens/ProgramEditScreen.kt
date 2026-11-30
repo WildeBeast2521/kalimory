@@ -189,6 +189,7 @@ fun ProgramEditScreen(
                 title = stringResource(if (programId == null) R.string.new_program else R.string.edit_program),
                 onBack = { handleBackPress() },
                 scrollBehavior = topBarScroll,
+                compact = true,
             ) {
                 TopBarAction(stringResource(R.string.save), enabled = isValid && !saving) { saveProgram() }
             }

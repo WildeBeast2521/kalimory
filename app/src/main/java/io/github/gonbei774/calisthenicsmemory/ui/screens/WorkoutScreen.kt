@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.CalmTopBar
 import androidx.compose.runtime.getValue
 import io.github.gonbei774.calisthenicsmemory.service.WorkoutCommands
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutPausedSheet
@@ -384,49 +385,25 @@ fun WorkoutScreen(
 
     Scaffold(
         topBar = {
-            Surface(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(56.dp),
-                color = MaterialTheme.colorScheme.surface
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(horizontal = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    IconButton(onClick = {
-                        when (currentStep) {
-                            is WorkoutStep.ExerciseSelection,
-                            is WorkoutStep.Settings -> onNavigateBack()
-                            else -> showExitConfirmDialog = true
-                        }
-                    }) {
-                        Icon(
-                            AppIcons.Back,
-                            contentDescription = stringResource(R.string.back),
-                            tint = MaterialTheme.colorScheme.onSurface
-                        )
+            CalmTopBar(
+                title = stringResource(R.string.workout_title),
+                onBack = {
+                    when (currentStep) {
+                        is WorkoutStep.ExerciseSelection,
+                        is WorkoutStep.Settings -> onNavigateBack()
+                        else -> showExitConfirmDialog = true
                     }
-                    Text(
-                        text = stringResource(R.string.workout_title),
-                        style = MaterialTheme.typography.titleLarge,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    Spacer(modifier = Modifier.weight(1f))
-                    // ナビゲーションボタン（実行中・準備タイマー中・休憩中に表示）
-                    if (currentStep is WorkoutStep.Executing ||
-                        currentStep is WorkoutStep.StartInterval ||
-                        currentStep is WorkoutStep.Interval
-                    ) {
-                        IconButton(onClick = { showNavigationSheet = true }) {
-                            Icon(
-                                AppIcons.Menu,
-                                contentDescription = stringResource(R.string.menu),
-                                tint = MaterialTheme.colorScheme.onSurface
-                            )
-                        }
+                },
+                scrollBehavior = null,
+                compact = true,
+            ) {
+                // The menu shows while a set, the get-ready timer or a rest is running.
+                if (currentStep is WorkoutStep.Executing ||
+                    currentStep is WorkoutStep.StartInterval ||
+                    currentStep is WorkoutStep.Interval
+                ) {
+                    IconButton(onClick = { showNavigationSheet = true }) {
+                        Icon(AppIcons.Menu, contentDescription = stringResource(R.string.menu))
                     }
                 }
             }
