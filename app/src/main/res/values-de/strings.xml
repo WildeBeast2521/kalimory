@@ -90,6 +90,9 @@
     <string name="no_exercises_in_period">Keine Übungen in %s durchgeführt</string>
     <!-- Settings Screen -->
     <string name="data_management">Deine Daten</string>
+    <string name="data_last_backup">Letzte Sicherung</string>
+    <string name="data_never_backed_up">Noch nie gesichert</string>
+    <string name="data_back_up_now">Jetzt sichern</string>
     <string name="export_data">Daten exportieren</string>
     <string name="import_data">Sicherung wiederherstellen</string>
     <string name="restore_from_backup">Aus Sicherung wiederherstellen</string>

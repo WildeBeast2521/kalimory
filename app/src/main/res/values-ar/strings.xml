@@ -349,6 +349,9 @@
     <string name="no_exercises_available">لا توجد تمارين متاحة</string>
     <string name="no_exercises_in_period">لا تمارين خلال %s</string>
     <string name="data_management">بياناتك</string>
+    <string name="data_last_backup">آخر نسخة احتياطية</string>
+    <string name="data_never_backed_up">لا توجد نسخة بعد</string>
+    <string name="data_back_up_now">انسخ احتياطيًا الآن</string>
     <string name="export_data">تصدير البيانات</string>
     <string name="import_data">استعادة نسخة احتياطية</string>
     <string name="restore_from_backup">الاستعادة من نسخة احتياطية</string>
