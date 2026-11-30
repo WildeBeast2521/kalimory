@@ -265,7 +265,10 @@ fun TodayScreen(
                 )
             }
             Spacer(Modifier.height(Spacing.m))
-            WeekStrip(week, trainedDays, today, locale, weekSummary, onDayClick = onOpenDay)
+            val plannedDays = remember(week, todoTasks) {
+                week.filter { day -> todoTasks.any { it.isRepeating() && day.dayOfWeek.value in it.getRepeatDayNumbers() } }.toSet()
+            }
+            WeekStrip(week, trainedDays, today, locale, weekSummary, onDayClick = onOpenDay, planned = plannedDays)
             Spacer(Modifier.height(Spacing.s))
             val summaryText: @Composable (Modifier) -> Unit = { m ->
                 Text(weekSummary, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = m)

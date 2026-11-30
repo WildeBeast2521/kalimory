@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.today
 
+import io.github.gonbei774.calisthenicsmemory.ui.theme.Sizes
 import androidx.compose.material3.OutlinedButton
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.rungStates
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.Rungs
@@ -83,8 +84,11 @@ internal fun WeekStrip(
     description: String,
     todayFill: Float = 1f,
     onDayClick: ((LocalDate) -> Unit)? = null,
+    // Days on which a repeating To Do is planned; one still to come is marked with a dot in its ring.
+    planned: Set<LocalDate> = emptySet(),
 ) {
     val trainedLabel = stringResource(R.string.today_day_trained)
+    val plannedLabel = stringResource(R.string.today_day_planned)
     Row(
         // Without taps the strip reads as one summary; with them, each day speaks for itself.
         modifier = Modifier.fillMaxWidth().then(
@@ -111,6 +115,10 @@ internal fun WeekStrip(
                         role = Role.Button
                         onClick { onDayClick(day); true }
                     }
+            } else if (day in planned && !done) {
+                // A day still to come has no tap; it still says what is planned.
+                val date = day.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(locale))
+                Modifier.clearAndSetSemantics { contentDescription = String.format(plannedLabel, date) }
             } else Modifier
             // Equal cells, so each day's touch target is as wide as the row allows.
             Column(Modifier.weight(1f).then(tap).padding(vertical = Spacing.xs), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -139,7 +147,13 @@ internal fun WeekStrip(
                                 else -> Modifier.background(MaterialTheme.colorScheme.surfaceContainerHigh)
                             }
                         ),
-                )
+                    contentAlignment = Alignment.Center,
+                ) {
+                    // The plan: a repeating To Do falls on this day and it is not done.
+                    if (day in planned && !done) {
+                        Box(Modifier.size(Sizes.rung + Spacing.xs).clip(CircleShape).background(MaterialTheme.colorScheme.primary))
+                    }
+                }
             }
         }
     }
