@@ -140,25 +140,32 @@ class UnifiedWorkoutFlowTest {
         rule.onAllNodesWithText(value, substring = substring).fetchSemanticsNodes().isNotEmpty()
     }
 
-    /** Today, then its Start button, which opens the sheet with the four ways to train. */
+    /** Today, loaded; its Start button opens the sheet with the four ways to train (see [clickSheetRow]). */
     private fun launchAndOpenStartSheet() {
         scenario = ActivityScenario.launch(MainActivity::class.java)
         waitForText(text(R.string.today_start))
-        rule.onAllNodes(hasText(text(R.string.today_start)) and hasClickAction()).onFirst().performClick()
-        waitForText(text(R.string.today_start_workout))
     }
 
-    /** The sheet's rows appear after its title; a slow emulator must not click before they are there. */
+    /**
+     * Opens the Start sheet from Today's Start button and taps [label]. A click made while Today is still
+     * settling can be lost on a slow machine (the CI emulator), so a sheet that does not open is opened again.
+     */
     private fun clickSheetRow(label: String) {
-        try {
-            rule.waitUntil(TIMEOUT_MS) { rule.onAllNodes(hasText(label) and hasClickAction()).fetchSemanticsNodes().isNotEmpty() }
-        } catch (e: androidx.compose.ui.test.ComposeTimeoutException) {
-            // Say what was on screen, so a failure on a machine we cannot watch can be read.
-            val onScreen = rule.onAllNodes(androidx.compose.ui.test.SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsProperties.Text), useUnmergedTree = true)
-                .fetchSemanticsNodes().flatMap { it.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.Text).orEmpty().map { t -> t.text } }
-            throw AssertionError("No clickable '$label'. Texts on screen: $onScreen", e)
+        val row = hasText(label) and hasClickAction()
+        fun present() = rule.onAllNodes(row).fetchSemanticsNodes().isNotEmpty()
+        repeat(3) {
+            if (!present()) rule.onAllNodes(hasText(text(R.string.today_start)) and hasClickAction()).onFirst().performClick()
+            try {
+                rule.waitUntil(6_000) { present() }
+                rule.onNode(row).performClick()
+                return
+            } catch (_: androidx.compose.ui.test.ComposeTimeoutException) {
+                // Try the click again.
+            }
         }
-        rule.onNode(hasText(label) and hasClickAction()).performClick()
+        val onScreen = rule.onAllNodes(androidx.compose.ui.test.SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsProperties.Text), useUnmergedTree = true)
+            .fetchSemanticsNodes().flatMap { it.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.Text).orEmpty().map { t -> t.text } }
+        throw AssertionError("No clickable '$label' after opening the Start sheet. Texts on screen: $onScreen")
     }
 
     /** Today's Start sheet, then Exercise, then the seeded exercise, then Start. */
