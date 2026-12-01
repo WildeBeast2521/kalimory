@@ -493,6 +493,7 @@
     <string name="left_short">Лев.</string>
     <string name="best_record">Лучший</string>
     <string name="exercise_recent_days">Последние дни</string>
+    <string name="exercise_personal_bests">Личные рекорды</string>
     <string name="csv_export_success">%1$s: экспортировано %2$s</string>
     <string name="csv_template_exported">Шаблон CSV экспортирован: %s</string>
     <string name="csv_empty">CSV-файл пуст</string>
