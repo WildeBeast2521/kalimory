@@ -715,7 +715,7 @@
     <string name="guide_add_exercise">添加第一个动作</string>
     <string name="guide_go_to_today">前往“今天”</string>
     <string name="placement_title">你现在处于什么水平？</string>
-    <string name="placement_body">输入你今天单组的最好成绩，还做不了就填 0。Kalimory 会为每个进阶添加对应的阶段，之后都可以修改。</string>
+    <string name="placement_body">为你想用的项目输入最好成绩。为 0 的行不会添加任何内容，之后都可以修改。</string>
     <string name="placement_push">单组俯卧撑</string>
     <string name="placement_pull">单组引体向上</string>
     <string name="placement_squat">单组深蹲</string>
