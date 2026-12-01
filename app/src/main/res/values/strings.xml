@@ -1030,6 +1030,8 @@
     <!-- Body map (ADR 0011) -->
     <string name="body_map_title">Body map</string>
     <string name="body_map_open">Body map</string>
+    <string name="year_title">Year</string>
+    <string name="year_note">Each square is a day; a stronger colour means more sets. Tap a day to open it in the calendar.</string>
     <string name="body_map_by_muscle">Sets by muscle</string>
     <plurals name="body_map_helping">
         <item quantity="one">Also helped in %d set</item>

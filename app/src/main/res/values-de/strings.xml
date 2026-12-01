@@ -1021,6 +1021,8 @@
     <!-- Body map (ADR 0011) -->
     <string name="body_map_title">Muskelkarte</string>
     <string name="body_map_open">Muskelkarte</string>
+    <string name="year_title">Jahr</string>
+    <string name="year_note">Jedes Quadrat ist ein Tag; eine kräftigere Farbe bedeutet mehr Sätze. Tippe auf einen Tag, um ihn im Kalender zu öffnen.</string>
     <string name="body_map_by_muscle">Sätze nach Muskel</string>
     <plurals name="body_map_helping">
         <item quantity="one">Half in %d Satz mit</item>
