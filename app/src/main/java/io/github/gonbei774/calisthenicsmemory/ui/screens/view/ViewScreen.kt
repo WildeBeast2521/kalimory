@@ -134,6 +134,7 @@ fun ViewScreen(
     onOpenWeeklyReview: () -> Unit = {},
     onOpenYear: () -> Unit = {},
     onOpenLibrary: () -> Unit = {},
+    onOpenExercise: (Long) -> Unit = {},
 ) {
     val firstDay = firstDayOfWeek()
     val exercises by viewModel.exercises.collectAsState()
@@ -420,6 +421,13 @@ fun ViewScreen(
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp)
                                 )
+                            }
+                            // Every personal best of the graphed exercise is on its page.
+                            graphExercise?.let { shown ->
+                                OutlinedButton(
+                                    onClick = { onOpenExercise(shown.id) },
+                                    modifier = Modifier.padding(horizontal = Spacing.l, vertical = Spacing.s),
+                                ) { Text(stringResource(R.string.exercise_personal_bests)) }
                             }
                             val bodyWeights by viewModel.bodyWeights.collectAsState()
                             GraphView(

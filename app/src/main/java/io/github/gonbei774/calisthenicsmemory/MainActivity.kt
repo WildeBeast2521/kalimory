@@ -567,6 +567,7 @@ fun CalisthenicsMemoryApp(
                                     onOpenWeeklyReview = { currentScreen = Screen.WeeklyReview },
                                     onOpenYear = { currentScreen = Screen.Year },
                                     onOpenLibrary = { currentScreen = Screen.Create },
+                                    onOpenExercise = { id -> currentScreen = Screen.ExerciseDetail(id) },
                                 )
                                 PrimaryDestination.LIBRARY -> LibraryScreen(
                                     viewModel = viewModel,
