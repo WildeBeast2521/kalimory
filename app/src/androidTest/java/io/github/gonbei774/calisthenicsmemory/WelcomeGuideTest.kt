@@ -2,6 +2,10 @@ package io.github.gonbei774.calisthenicsmemory
 
 import android.content.Context
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
@@ -90,7 +94,7 @@ class WelcomeGuideTest {
     }
 
     @Test
-    fun placementAddsTheMatchingStepOfEachProgression() {
+    fun placementAddsOnlyTheStepsOfTheRowsFilledIn() {
         val database = AppDatabase.getDatabase(context)
         runBlocking(Dispatchers.IO) { database.clearAllTables() }
         try {
@@ -98,16 +102,19 @@ class WelcomeGuideTest {
             waitForText(text(R.string.guide_welcome_title))
             repeat(4) { rule.onNodeWithText(text(R.string.guide_next)).performClick() }
             waitForText(text(R.string.placement_title))
-            rule.onNodeWithText(text(R.string.placement_confirm)).performClick()
+            // Nothing entered: the button is off and nothing is added.
+            rule.onNodeWithText(text(R.string.placement_confirm)).assertIsNotEnabled()
+            // Push-ups is the first row; one answered row adds only its step.
+            rule.onAllNodes(hasSetTextAction())[0].performTextReplacement("5")
+            rule.onNodeWithText(text(R.string.placement_confirm)).assertIsEnabled().performClick()
             waitForText(text(R.string.nav_climb))
-            // Nothing was entered, so each progression starts on its easiest step of that kind.
+            val step = Placement.steps(mapOf("push" to 5)).single()
             rule.waitUntil(TIMEOUT_MS) {
-                runBlocking(Dispatchers.IO) { database.exerciseDao().getExerciseByCatalogId("push.wall") } != null
+                runBlocking(Dispatchers.IO) { database.exerciseDao().getExerciseByCatalogId(step.id) } != null
             }
-            Placement.questions.forEach { q ->
-                val step = Placement.stepFor(Catalogue.chain(q.chainId)!!, q.kind, 0)!!
-                val added = runBlocking(Dispatchers.IO) { database.exerciseDao().getExerciseByCatalogId(step.id) }
-                assertTrue(step.id, added != null)
+            Placement.questions.filter { it.chainId != "push" }.forEach { q ->
+                val first = Catalogue.chain(q.chainId)!!.steps.first { !it.retired && it.kind == q.kind }
+                assertTrue(first.id, runBlocking(Dispatchers.IO) { database.exerciseDao().getExerciseByCatalogId(first.id) } == null)
             }
         } finally {
             runBlocking(Dispatchers.IO) { database.clearAllTables() }

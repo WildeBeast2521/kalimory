@@ -143,7 +143,7 @@
     <string name="guide_add_exercise">أضف أول تمرين</string>
     <string name="guide_go_to_today">الانتقال إلى «اليوم»</string>
     <string name="placement_title">أين أنت الآن؟</string>
-    <string name="placement_body">أدخل أفضل مجموعة واحدة لك اليوم، أو 0 إن كنت لا تستطيع بعد. يضيف Kalimory الخطوة المناسبة من كل تدرّج، ويمكنك تغيير كل شيء لاحقًا.</string>
+    <string name="placement_body">أدخل أفضل مجموعة لك للتمارين التي تريدها. الصف عند 0 لا يضيف شيئًا، ويمكنك تغيير كل شيء لاحقًا.</string>
     <string name="placement_push">ضغط في مجموعة واحدة</string>
     <string name="placement_pull">عقلة في مجموعة واحدة</string>
     <string name="placement_squat">قرفصاء في مجموعة واحدة</string>
