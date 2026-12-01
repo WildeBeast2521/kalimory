@@ -688,6 +688,7 @@ fun CalisthenicsMemoryApp(
                             exerciseId = screen.exerciseId,
                             onNavigateBack = { currentScreen = if (screen.fromLibrary) Screen.Create else Screen.Home },
                             onStart = { id -> currentScreen = Screen.Workout(exerciseId = id, fromToday = true) },
+                            onOpenChain = { chainId -> currentScreen = Screen.CatalogueChain(chainId, fromHome = true) },
                             onOpenGraph = { id ->
                                 progressFocusExercise = id
                                 progressPage = 2
