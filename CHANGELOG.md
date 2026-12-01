@@ -22,6 +22,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Changed
 
+- A progression's page opens at the step you are on. ([#351](https://github.com/WildeBeast2521/kalimory/pull/351))
 - Settings opens with Your data: when you last backed up, how many sets are kept, and a Back up now button. ([#344](https://github.com/WildeBeast2521/kalimory/pull/344))
 - Adding a set after a workout, editing an interval session, and a program's exercise and loop settings open as sheets that move above the keyboard. ([#342](https://github.com/WildeBeast2521/kalimory/pull/342))
 - Tapping an exercise in Library opens its page; Edit stays in the row's menu. ([#341](https://github.com/WildeBeast2521/kalimory/pull/341))
