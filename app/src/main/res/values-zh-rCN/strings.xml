@@ -997,6 +997,8 @@
     <!-- Body map (ADR 0011) -->
     <string name="body_map_title">身体图</string>
     <string name="body_map_open">身体图</string>
+    <string name="year_title">全年</string>
+    <string name="year_note">每个方块代表一天，颜色越醒目组数越多。点按某一天即可在日历中打开。</string>
     <string name="body_map_by_muscle">按肌肉的组数</string>
     <plurals name="body_map_helping">
         <item quantity="other">另有 %d 组为辅助</item>
