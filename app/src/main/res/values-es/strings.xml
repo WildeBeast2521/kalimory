@@ -1051,6 +1051,8 @@
     <!-- Body map (ADR 0011) -->
     <string name="body_map_title">Mapa corporal</string>
     <string name="body_map_open">Mapa corporal</string>
+    <string name="year_title">Año</string>
+    <string name="year_note">Cada cuadrado es un día; cuanto más intenso el color, más series. Toca un día para abrirlo en el calendario.</string>
     <string name="body_map_by_muscle">Series por músculo</string>
     <plurals name="body_map_helping">
         <item quantity="one">También ayudó en %d serie</item>

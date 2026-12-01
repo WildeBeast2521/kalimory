@@ -71,6 +71,15 @@ class MainScreenScreenshotTest(private val theme: AppTheme) {
     }
 
     @Test
+    fun year() {
+        open("Progress")
+        compose.waitUntil(STARTUP_TIMEOUT_MS) { compose.onAllNodes(hasText("Year")).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNode(hasText("Year")).performClick()
+        // The month the seeded sets are in, once the database has loaded.
+        snap("Year", waitFor = "Each square is a day; a stronger colour means more sets. Tap a day to open it in the calendar.")
+    }
+
+    @Test
     fun library() {
         open("Library")
         // The exercise count, once the database has loaded.

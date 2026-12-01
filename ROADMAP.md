@@ -34,7 +34,7 @@ Behind the scenes:
 
 Answer "am I improving?" from the data the app already has.
 
-8 of 12 done.
+9 of 12 done.
 
 - [x] A weekly review ([#159](https://github.com/WildeBeast2521/kalimory/issues/159), done in [#254](https://github.com/WildeBeast2521/kalimory/pull/254))
 - [x] Warm-up sets and an optional effort rating ([#168](https://github.com/WildeBeast2521/kalimory/issues/168), done in [#262](https://github.com/WildeBeast2521/kalimory/pull/262))
@@ -42,7 +42,7 @@ Answer "am I improving?" from the data the app already has.
 - [x] A climb chart for each chain you follow ([#161](https://github.com/WildeBeast2521/kalimory/issues/161), done in [#269](https://github.com/WildeBeast2521/kalimory/pull/269))
 - [x] Personal-best history ([#162](https://github.com/WildeBeast2521/kalimory/issues/162), done in [#355](https://github.com/WildeBeast2521/kalimory/pull/355))
 - [ ] Exercise notes ([#163](https://github.com/WildeBeast2521/kalimory/issues/163))
-- [ ] A year heatmap ([#164](https://github.com/WildeBeast2521/kalimory/issues/164))
+- [x] A year heatmap ([#164](https://github.com/WildeBeast2521/kalimory/issues/164), done in [#356](https://github.com/WildeBeast2521/kalimory/pull/356))
 - [ ] A "what I own" equipment profile ([#165](https://github.com/WildeBeast2521/kalimory/issues/165))
 - [ ] A larger catalogue, about 500 curated steps, with warm-up, mobility, stretching and conditioning ([#166](https://github.com/WildeBeast2521/kalimory/issues/166))
 - [x] Body weight, counted in the volume of bodyweight exercises ([#276](https://github.com/WildeBeast2521/kalimory/issues/276), done in [#306](https://github.com/WildeBeast2521/kalimory/pull/306))

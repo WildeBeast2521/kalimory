@@ -1004,6 +1004,8 @@
     <!-- Body map (ADR 0011) -->
     <string name="body_map_title">ボディマップ</string>
     <string name="body_map_open">ボディマップ</string>
+    <string name="year_title">1年</string>
+    <string name="year_note">1マスが1日です。色が濃く目立つほどセット数が多い日です。日をタップするとカレンダーで開きます。</string>
     <string name="body_map_by_muscle">筋肉ごとのセット数</string>
     <plurals name="body_map_helping">
         <item quantity="other">補助として%dセット</item>

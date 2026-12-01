@@ -1024,6 +1024,8 @@
     <!-- Body map (ADR 0011) -->
     <string name="body_map_title">Карта тела</string>
     <string name="body_map_open">Карта тела</string>
+    <string name="year_title">Год</string>
+    <string name="year_note">Каждый квадрат — один день; чем ярче цвет, тем больше подходов. Нажмите на день, чтобы открыть его в календаре.</string>
     <string name="body_map_by_muscle">Подходы по мышцам</string>
     <plurals name="body_map_helping">
         <item quantity="one">Помогала ещё в %d подходе</item>
