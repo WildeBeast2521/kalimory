@@ -12,6 +12,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Added
 
+- An exercise that is a catalogue step shows its place on the ladder on its page, with a button that opens the progression. ([#352](https://github.com/WildeBeast2521/kalimory/pull/352))
 - The welcome guide asks for your best set of push-ups, pull-ups, squats and a plank hold, and adds the matching step of each progression. ([#343](https://github.com/WildeBeast2521/kalimory/pull/343))
 - Each exercise has a page with its best, its sets and its recent days; tapping a target on Climb opens it. ([#340](https://github.com/WildeBeast2521/kalimory/pull/340))
 - The welcome guide can open the exercise catalogue, so you can start from a progression. ([#329](https://github.com/WildeBeast2521/kalimory/pull/329))
