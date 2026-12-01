@@ -34,13 +34,13 @@ Behind the scenes:
 
 Answer "am I improving?" from the data the app already has.
 
-7 of 12 done.
+8 of 12 done.
 
 - [x] A weekly review ([#159](https://github.com/WildeBeast2521/kalimory/issues/159), done in [#254](https://github.com/WildeBeast2521/kalimory/pull/254))
 - [x] Warm-up sets and an optional effort rating ([#168](https://github.com/WildeBeast2521/kalimory/issues/168), done in [#262](https://github.com/WildeBeast2521/kalimory/pull/262))
 - [x] A body map of volume, recovery and untrained muscles ([#160](https://github.com/WildeBeast2521/kalimory/issues/160), done in [#267](https://github.com/WildeBeast2521/kalimory/pull/267))
 - [x] A climb chart for each chain you follow ([#161](https://github.com/WildeBeast2521/kalimory/issues/161), done in [#269](https://github.com/WildeBeast2521/kalimory/pull/269))
-- [ ] Personal-best history ([#162](https://github.com/WildeBeast2521/kalimory/issues/162))
+- [x] Personal-best history ([#162](https://github.com/WildeBeast2521/kalimory/issues/162), done in [#355](https://github.com/WildeBeast2521/kalimory/pull/355))
 - [ ] Exercise notes ([#163](https://github.com/WildeBeast2521/kalimory/issues/163))
 - [x] A year heatmap ([#164](https://github.com/WildeBeast2521/kalimory/issues/164), done in [#356](https://github.com/WildeBeast2521/kalimory/pull/356))
 - [ ] A "what I own" equipment profile ([#165](https://github.com/WildeBeast2521/kalimory/issues/165))

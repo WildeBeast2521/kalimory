@@ -1,5 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.exercise
 
+import io.github.gonbei774.calisthenicsmemory.data.progression.BestEntry
+import io.github.gonbei774.calisthenicsmemory.data.progression.PersonalBestHistory
 import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySet
 import io.github.gonbei774.calisthenicsmemory.data.v2.countsAsWork
 
@@ -13,6 +15,8 @@ data class ExerciseStats(
     val totalSets: Int,
     /** Days with sets, newest first. */
     val days: List<ExerciseDay>,
+    /** Every personal best, newest first. */
+    val bests: List<BestEntry> = emptyList(),
 ) {
     companion object {
         fun of(sets: List<HistorySet>): ExerciseStats {
@@ -26,6 +30,7 @@ data class ExerciseStats(
                 best = work.maxOfOrNull { maxOf(it.valueRight, it.valueLeft ?: 0) },
                 totalSets = work.size,
                 days = days,
+                bests = PersonalBestHistory.of(sets).reversed(),
             )
         }
     }
