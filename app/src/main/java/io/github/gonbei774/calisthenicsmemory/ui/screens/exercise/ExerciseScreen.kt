@@ -1,5 +1,8 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.exercise
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.rungStates
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.Rungs
+import io.github.gonbei774.calisthenicsmemory.data.catalogue.Catalogue
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -50,6 +53,7 @@ fun ExerciseScreen(
     onNavigateBack: () -> Unit,
     onStart: (Long) -> Unit,
     onOpenGraph: (Long) -> Unit,
+    onOpenChain: (String) -> Unit = {},
 ) {
     val exercises by viewModel.exercises.collectAsState()
     val history by viewModel.history.collectAsState()
@@ -75,6 +79,22 @@ fun ExerciseScreen(
                     StatTile(stats.best?.toString() ?: "–", stringResource(R.string.best_record), unit = if (stats.best != null) unit else null)
                     StatTile(stats.totalSets.toString(), stringResource(R.string.total_sets))
                     stats.days.firstOrNull()?.let { StatTile(formatStoredDate(it.date, locale), stringResource(R.string.previous_value_label)) }
+                }
+            }
+            // An exercise that is a catalogue step shows where it sits on its ladder and opens it.
+            exercise.catalogId?.let { Catalogue.step(it) }?.let { step ->
+                val chain = Catalogue.chain(step.chainId)
+                if (chain != null) item {
+                    val at = chain.steps.indexOf(step)
+                    Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                        Rungs(
+                            rungStates(chain.steps.size, done = at, now = true),
+                            description = stringResource(R.string.progressions_step_of, at + 1, chain.steps.size),
+                        )
+                        OutlinedButton(onClick = { onOpenChain(chain.id) }, modifier = Modifier.fillMaxWidth()) {
+                            Text(stringResource(chain.name))
+                        }
+                    }
                 }
             }
             item {
