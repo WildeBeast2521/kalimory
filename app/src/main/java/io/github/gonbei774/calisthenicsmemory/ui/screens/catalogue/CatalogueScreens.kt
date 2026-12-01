@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.catalogue
 
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.rungStates
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.Rungs
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.AppSheet
@@ -358,8 +359,12 @@ private fun LevelBadge(level: Int) {
 
 @Composable
 private fun StepRow(number: Int, step: CatalogueStep, inLibrary: Boolean, journey: StepJourney?, here: Boolean = false, onClick: () -> Unit) {
+    // On a long ladder the page opens at the step you are on.
+    val requester = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    if (here) androidx.compose.runtime.LaunchedEffect(Unit) { requester.bringIntoView() }
     Row(
         Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium)
+            .then(if (here) Modifier.bringIntoViewRequester(requester) else Modifier)
             .then(if (here) Modifier.background(MaterialTheme.colorScheme.tertiaryContainer) else Modifier)
             .clickable(onClick = onClick).padding(horizontal = Spacing.l, vertical = Spacing.m),
         verticalAlignment = Alignment.CenterVertically,
