@@ -83,9 +83,8 @@ fun WelcomeGuide(
     val pager = rememberPagerState(pageCount = { pageCount })
     val answers = remember { mutableStateMapOf<String, Int>() }
     // The steps the answers place the user on, with their texts read here where resources are resolved.
-    val placed = Placement.questions.mapNotNull { q ->
-        val chain = Catalogue.chain(q.chainId) ?: return@mapNotNull null
-        val step = Placement.stepFor(chain, q.kind, answers[q.chainId] ?: 0) ?: return@mapNotNull null
+    val placed = Placement.steps(answers).map { step ->
+        val chain = Catalogue.chain(step.chainId)!!
         step to CatalogueStepText(stringResource(step.name), stringResource(step.description), stringResource(chain.name))
     }
     val scope = rememberCoroutineScope()
@@ -127,6 +126,7 @@ fun WelcomeGuide(
                         onPlace(placed)
                         onFinish()
                     },
+                    enabled = placed.isNotEmpty(),
                     modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
                 ) {
                     Text(stringResource(R.string.placement_confirm), style = MaterialTheme.typography.titleMedium)

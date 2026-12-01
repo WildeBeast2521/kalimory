@@ -778,7 +778,7 @@
     <string name="guide_add_exercise">最初の種目を追加</string>
     <string name="guide_go_to_today">「今日」へ</string>
     <string name="placement_title">今のレベルは？</string>
-    <string name="placement_body">今日の1セットの最高回数を入力してください。まだできない場合は0です。Kalimoryが各プログレッションに合ったステップを追加します。あとからすべて変更できます。</string>
+    <string name="placement_body">追加したい種目の最高回数を入力してください。0の行は何も追加されません。あとからすべて変更できます。</string>
     <string name="placement_push">腕立て伏せ（1セット）</string>
     <string name="placement_pull">懸垂（1セット）</string>
     <string name="placement_squat">スクワット（1セット）</string>

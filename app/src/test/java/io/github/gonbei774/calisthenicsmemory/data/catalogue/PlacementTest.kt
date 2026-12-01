@@ -42,4 +42,15 @@ class PlacementTest {
         val first = place(push, 0)
         assertTrue(place(push, first.moveOn.value).id != first.id)
     }
+
+    @Test fun `a question left at 0 or unanswered adds nothing`() {
+        assertEquals(emptyList<String>(), Placement.steps(emptyMap()).map { it.id })
+        assertEquals(emptyList<String>(), Placement.steps(mapOf("push" to 0, "pull" to 0)).map { it.id })
+    }
+
+    @Test fun `only the answered questions place a step`() {
+        val steps = Placement.steps(mapOf("push" to 5, "squat" to 0, "core" to 20))
+        assertEquals(listOf("push", "core"), steps.map { it.chainId })
+        assertEquals(place(Placement.questions.first { it.chainId == "push" }, 5).id, steps.first().id)
+    }
 }
