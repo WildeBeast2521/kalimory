@@ -119,6 +119,22 @@ fun ExerciseScreen(
                     }
                 }
             }
+            if (stats.bests.isNotEmpty()) {
+                item { SectionHeading(stringResource(R.string.exercise_personal_bests), Modifier.semantics { heading() }) }
+                item {
+                    Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainerLow) {
+                        Column(Modifier.padding(vertical = Spacing.s)) {
+                            stats.bests.forEach { best ->
+                                ListRow(
+                                    title = best.value.toString() + " " + unit,
+                                    supporting = formatStoredDate(best.date, locale) + " · " + stringResource(R.string.set_number_format, best.setNumber),
+                                    leadingSize = Spacing.xs,
+                                )
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }
