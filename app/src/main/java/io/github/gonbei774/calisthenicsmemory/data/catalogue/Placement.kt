@@ -19,6 +19,12 @@ object Placement {
         Question("core", ExerciseKind.ISOMETRIC),
     )
 
+    /** The steps to add for the answers given: a question left at 0 (or unanswered) adds nothing. */
+    fun steps(answers: Map<String, Int>): List<CatalogueStep> = questions.mapNotNull { q ->
+        val best = answers[q.chainId] ?: 0
+        if (best <= 0) null else Catalogue.chain(q.chainId)?.let { stepFor(it, q.kind, best) }
+    }
+
     fun stepFor(chain: CatalogueChain, kind: ExerciseKind, best: Int): CatalogueStep? {
         val steps = chain.steps.filter { !it.retired && it.kind == kind }
         return steps.firstOrNull { best < it.moveOn.value } ?: steps.lastOrNull()

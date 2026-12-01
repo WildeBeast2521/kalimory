@@ -775,7 +775,7 @@
     <string name="guide_add_exercise">Añade tu primer ejercicio</string>
     <string name="guide_go_to_today">Ir a Hoy</string>
     <string name="placement_title">¿Dónde estás ahora?</string>
-    <string name="placement_body">Introduce tu mejor serie de hoy, o 0 si aún no puedes hacer una. Kalimory añade el paso correspondiente de cada progresión y podrás cambiarlo todo después.</string>
+    <string name="placement_body">Introduce tu mejor serie en las que quieras. Una fila en 0 no añade nada y podrás cambiarlo todo después.</string>
     <string name="placement_push">Flexiones en una serie</string>
     <string name="placement_pull">Dominadas en una serie</string>
     <string name="placement_squat">Sentadillas en una serie</string>

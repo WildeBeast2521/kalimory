@@ -723,7 +723,7 @@
     <string name="guide_add_exercise">Aggiungi il primo esercizio</string>
     <string name="guide_go_to_today">Vai a Oggi</string>
     <string name="placement_title">A che punto sei?</string>
-    <string name="placement_body">Inserisci la tua migliore serie di oggi, o 0 se non ne fai ancora una. Kalimory aggiunge il passo corrispondente di ogni progressione e potrai cambiare tutto più tardi.</string>
+    <string name="placement_body">Inserisci la tua migliore serie per quelle che vuoi. Una riga a 0 non aggiunge nulla e potrai cambiare tutto più tardi.</string>
     <string name="placement_push">Flessioni in una serie</string>
     <string name="placement_pull">Trazioni in una serie</string>
     <string name="placement_squat">Squat in una serie</string>
