@@ -1081,6 +1081,8 @@
     <!-- Body map (ADR 0011) -->
     <string name="body_map_title">خريطة الجسم</string>
     <string name="body_map_open">خريطة الجسم</string>
+    <string name="year_title">السنة</string>
+    <string name="year_note">كل مربع يوم؛ واللون الأقوى يعني مجموعات أكثر. اضغط على يوم لفتحه في التقويم.</string>
     <string name="body_map_by_muscle">المجموعات حسب العضلة</string>
     <plurals name="body_map_helping">
         <item quantity="zero">ساعدت أيضًا في %d مجموعة</item>

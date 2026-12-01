@@ -132,6 +132,7 @@ fun ViewScreen(
     onOpenBodyMap: () -> Unit = {},
     onOpenBodyWeight: () -> Unit = {},
     onOpenWeeklyReview: () -> Unit = {},
+    onOpenYear: () -> Unit = {},
     onOpenLibrary: () -> Unit = {},
 ) {
     val firstDay = firstDayOfWeek()
@@ -254,6 +255,7 @@ fun ViewScreen(
                     horizontalArrangement = Arrangement.spacedBy(Spacing.s),
                 ) {
                     ShortcutChip(stringResource(R.string.weekly_review_open), AppIcons.Chart, onOpenWeeklyReview)
+                    ShortcutChip(stringResource(R.string.year_title), AppIcons.Today, onOpenYear)
                     ShortcutChip(stringResource(R.string.body_map_open), AppIcons.BodyMap, onOpenBodyMap)
                     ShortcutChip(stringResource(R.string.body_weight_title), AppIcons.BodyWeight, onOpenBodyWeight)
                 }

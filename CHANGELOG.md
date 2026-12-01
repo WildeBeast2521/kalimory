@@ -12,6 +12,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Added
 
+- A year view in Progress shows one square per day, in a stronger colour for more sets; tap a day or a month to open it in the calendar. ([#356](https://github.com/WildeBeast2521/kalimory/pull/356))
 - An exercise that is a catalogue step shows its place on the ladder on its page, with a button that opens the progression. ([#352](https://github.com/WildeBeast2521/kalimory/pull/352))
 - The welcome guide asks for your best set of push-ups, pull-ups, squats and a plank hold, and adds the matching step for each one you fill in; a row left at 0 adds nothing. ([#343](https://github.com/WildeBeast2521/kalimory/pull/343))
 - Each exercise has a page with its best, its sets and its recent days; tapping a target on Climb opens it. ([#340](https://github.com/WildeBeast2521/kalimory/pull/340))
