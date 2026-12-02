@@ -12,6 +12,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Added
 
+- Three new mobility progressions in the catalogue: hip mobility (90/90 positions), ankle mobility and upper back rotation, twelve steps in all, each with its own ladder and suggestions. ([#366](https://github.com/WildeBeast2521/kalimory/pull/366))
 - A group of upper body and spine stretches in the catalogue: cross-body shoulder, doorway chest, two wrist stretches, seated upper back, seated side reach and a lying knee-drop twist, each a hold with a comfort cue. ([#365](https://github.com/WildeBeast2521/kalimory/pull/365))
 - A group of lower body stretches in the catalogue: calf, hamstring, quad, figure-four, butterfly, hip flexor and half split, each a hold with a comfort cue. ([#364](https://github.com/WildeBeast2521/kalimory/pull/364))
 - The catalogue has two groups of mobility prep exercises, upper body and lower body (eight in all), to add and use before training. They are lists, not ladders: no climb, no suggestions. ([#363](https://github.com/WildeBeast2521/kalimory/pull/363))

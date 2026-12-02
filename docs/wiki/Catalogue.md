@@ -2,7 +2,7 @@
 
 <!-- Generated from scripts/catalogue/catalogue_spec.py by scripts/catalogue/generate_catalogue.py. Do not edit by hand. -->
 
-179 steps in 29 chains and 4 groups, written for this project. Each step has a starting standard and a move-on standard; they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.
+191 steps in 32 chains and 4 groups, written for this project. Each step has a starting standard and a move-on standard; they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.
 
 ## Push
 
@@ -359,3 +359,30 @@
 | 5. Seated upper back stretch | 1 | 2 × 30 s | 2 × 60 s | middle back; traps, shoulders | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Upper%20body%20stretching%20%E2%80%BA%20Seated%20upper%20back%20stretch) |
 | 6. Seated side reach | 1 | 2 × 30 s | 2 × 60 s | lats; abdominals, shoulders | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Upper%20body%20stretching%20%E2%80%BA%20Seated%20side%20reach) |
 | 7. Lying knee-drop twist | 1 | 2 × 30 s | 2 × 60 s | lower back; abdominals, glutes | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Upper%20body%20stretching%20%E2%80%BA%20Lying%20knee-drop%20twist) |
+
+### Hip mobility
+
+| Step | Level | Start | Move on | Muscles | Equipment | Builds on | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1. Supported 90/90 sit | 1 | 2 × 20 s | 2 × 45 s | glutes; abductors, adductors | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Hip%20mobility%20%E2%80%BA%20Supported%2090/90%20sit) |
+| 2. 90/90 forward lean | 2 | 2 × 20 s | 2 × 45 s | glutes; abductors, lower back | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Hip%20mobility%20%E2%80%BA%2090/90%20forward%20lean) |
+| 3. 90/90 switch | 2 | 2 × 6 | 2 × 12 | glutes; abductors, adductors | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Hip%20mobility%20%E2%80%BA%2090/90%20switch) |
+| 4. Hands-free 90/90 switch | 3 | 2 × 6 | 2 × 12 | glutes, abductors; adductors, abdominals | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Hip%20mobility%20%E2%80%BA%20Hands-free%2090/90%20switch) |
+| 5. 90/90 back knee lift | 3 | 2 × 5 | 2 × 10 | glutes, abductors; adductors, abdominals | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Hip%20mobility%20%E2%80%BA%2090/90%20back%20knee%20lift) |
+
+### Ankle mobility
+
+| Step | Level | Start | Move on | Muscles | Equipment | Builds on | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1. Bent-knee calf stretch | 1 | 2 × 30 s | 2 × 60 s | calves | wall | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Ankle%20mobility%20%E2%80%BA%20Bent-knee%20calf%20stretch) |
+| 2. Knee-to-wall reach | 1 | 2 × 8 | 2 × 12 | calves | wall | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Ankle%20mobility%20%E2%80%BA%20Knee-to-wall%20reach) |
+| 3. Heels-raised squat hold | 1 | 2 × 20 s | 2 × 45 s | calves; glutes, adductors, quadriceps | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Ankle%20mobility%20%E2%80%BA%20Heels-raised%20squat%20hold) |
+| 4. Squat ankle shift | 2 | 2 × 6 | 2 × 12 | calves; glutes, quadriceps | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Ankle%20mobility%20%E2%80%BA%20Squat%20ankle%20shift) |
+
+### Upper back rotation
+
+| Step | Level | Start | Move on | Muscles | Equipment | Builds on | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1. Seated chair rotation | 1 | 2 × 8 | 2 × 12 | middle back; abdominals | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Upper%20back%20rotation%20%E2%80%BA%20Seated%20chair%20rotation) |
+| 2. Side-lying arm circle | 1 | 2 × 5 | 2 × 10 | middle back; chest, shoulders | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Upper%20back%20rotation%20%E2%80%BA%20Side-lying%20arm%20circle) |
+| 3. All-fours elbow rotation | 2 | 2 × 6 | 2 × 12 | middle back; shoulders, abdominals | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Upper%20back%20rotation%20%E2%80%BA%20All-fours%20elbow%20rotation) |

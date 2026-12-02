@@ -1438,6 +1438,105 @@ object Catalogue {
             ),
             progression = false,
         ),
+        CatalogueChain(
+            "hip_mobility", R.string.cat_chain_hip_mobility, MovementPattern.MOBILITY,
+            listOf(
+                CatalogueStep(
+                    "hip_mobility.supported_sit", "hip_mobility", R.string.cat_hip_mobility_supported_sit, R.string.cat_hip_mobility_supported_sit_desc, R.string.cat_hip_mobility_supported_sit_cues,
+                    ISOMETRIC, UNILATERAL, difficulty = 1,
+                    working = Standard(2, 20), moveOn = Standard(2, 45),
+                    primaryMuscles = setOf(Muscle.GLUTES), secondaryMuscles = setOf(Muscle.ABDUCTORS, Muscle.ADDUCTORS),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "hip_mobility.lean", "hip_mobility", R.string.cat_hip_mobility_lean, R.string.cat_hip_mobility_lean_desc, R.string.cat_hip_mobility_lean_cues,
+                    ISOMETRIC, UNILATERAL, difficulty = 2,
+                    working = Standard(2, 20), moveOn = Standard(2, 45),
+                    primaryMuscles = setOf(Muscle.GLUTES), secondaryMuscles = setOf(Muscle.ABDUCTORS, Muscle.LOWER_BACK),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "hip_mobility.switch", "hip_mobility", R.string.cat_hip_mobility_switch, R.string.cat_hip_mobility_switch_desc, R.string.cat_hip_mobility_switch_cues,
+                    DYNAMIC, BILATERAL, difficulty = 2,
+                    working = Standard(2, 6), moveOn = Standard(2, 12),
+                    primaryMuscles = setOf(Muscle.GLUTES), secondaryMuscles = setOf(Muscle.ABDUCTORS, Muscle.ADDUCTORS),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "hip_mobility.free_switch", "hip_mobility", R.string.cat_hip_mobility_free_switch, R.string.cat_hip_mobility_free_switch_desc, R.string.cat_hip_mobility_free_switch_cues,
+                    DYNAMIC, BILATERAL, difficulty = 3,
+                    working = Standard(2, 6), moveOn = Standard(2, 12),
+                    primaryMuscles = setOf(Muscle.GLUTES, Muscle.ABDUCTORS), secondaryMuscles = setOf(Muscle.ADDUCTORS, Muscle.ABDOMINALS),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "hip_mobility.back_knee_lift", "hip_mobility", R.string.cat_hip_mobility_back_knee_lift, R.string.cat_hip_mobility_back_knee_lift_desc, R.string.cat_hip_mobility_back_knee_lift_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 3,
+                    working = Standard(2, 5), moveOn = Standard(2, 10),
+                    primaryMuscles = setOf(Muscle.GLUTES, Muscle.ABDUCTORS), secondaryMuscles = setOf(Muscle.ADDUCTORS, Muscle.ABDOMINALS),
+                    equipment = emptySet(),
+                ),
+            ),
+        ),
+        CatalogueChain(
+            "ankle_mobility", R.string.cat_chain_ankle_mobility, MovementPattern.MOBILITY,
+            listOf(
+                CatalogueStep(
+                    "ankle_mobility.bent_knee_calf", "ankle_mobility", R.string.cat_ankle_mobility_bent_knee_calf, R.string.cat_ankle_mobility_bent_knee_calf_desc, R.string.cat_ankle_mobility_bent_knee_calf_cues,
+                    ISOMETRIC, UNILATERAL, difficulty = 1,
+                    working = Standard(2, 30), moveOn = Standard(2, 60),
+                    primaryMuscles = setOf(Muscle.CALVES), secondaryMuscles = emptySet(),
+                    equipment = setOf(Equipment.WALL),
+                ),
+                CatalogueStep(
+                    "ankle_mobility.knee_to_wall", "ankle_mobility", R.string.cat_ankle_mobility_knee_to_wall, R.string.cat_ankle_mobility_knee_to_wall_desc, R.string.cat_ankle_mobility_knee_to_wall_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 1,
+                    working = Standard(2, 8), moveOn = Standard(2, 12),
+                    primaryMuscles = setOf(Muscle.CALVES), secondaryMuscles = emptySet(),
+                    equipment = setOf(Equipment.WALL),
+                ),
+                CatalogueStep(
+                    "ankle_mobility.heel_raised_squat", "ankle_mobility", R.string.cat_ankle_mobility_heel_raised_squat, R.string.cat_ankle_mobility_heel_raised_squat_desc, R.string.cat_ankle_mobility_heel_raised_squat_cues,
+                    ISOMETRIC, BILATERAL, difficulty = 1,
+                    working = Standard(2, 20), moveOn = Standard(2, 45),
+                    primaryMuscles = setOf(Muscle.CALVES), secondaryMuscles = setOf(Muscle.GLUTES, Muscle.ADDUCTORS, Muscle.QUADRICEPS),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "ankle_mobility.squat_shift", "ankle_mobility", R.string.cat_ankle_mobility_squat_shift, R.string.cat_ankle_mobility_squat_shift_desc, R.string.cat_ankle_mobility_squat_shift_cues,
+                    DYNAMIC, BILATERAL, difficulty = 2,
+                    working = Standard(2, 6), moveOn = Standard(2, 12),
+                    primaryMuscles = setOf(Muscle.CALVES), secondaryMuscles = setOf(Muscle.GLUTES, Muscle.QUADRICEPS),
+                    equipment = emptySet(),
+                ),
+            ),
+        ),
+        CatalogueChain(
+            "upper_back_rotation", R.string.cat_chain_upper_back_rotation, MovementPattern.MOBILITY,
+            listOf(
+                CatalogueStep(
+                    "upper_back_rotation.chair_rotation", "upper_back_rotation", R.string.cat_upper_back_rotation_chair_rotation, R.string.cat_upper_back_rotation_chair_rotation_desc, R.string.cat_upper_back_rotation_chair_rotation_cues,
+                    DYNAMIC, BILATERAL, difficulty = 1,
+                    working = Standard(2, 8), moveOn = Standard(2, 12),
+                    primaryMuscles = setOf(Muscle.MIDDLE_BACK), secondaryMuscles = setOf(Muscle.ABDOMINALS),
+                    equipment = setOf(Equipment.BENCH),
+                ),
+                CatalogueStep(
+                    "upper_back_rotation.arm_circle", "upper_back_rotation", R.string.cat_upper_back_rotation_arm_circle, R.string.cat_upper_back_rotation_arm_circle_desc, R.string.cat_upper_back_rotation_arm_circle_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 1,
+                    working = Standard(2, 5), moveOn = Standard(2, 10),
+                    primaryMuscles = setOf(Muscle.MIDDLE_BACK), secondaryMuscles = setOf(Muscle.CHEST, Muscle.SHOULDERS),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "upper_back_rotation.elbow_rotation", "upper_back_rotation", R.string.cat_upper_back_rotation_elbow_rotation, R.string.cat_upper_back_rotation_elbow_rotation_desc, R.string.cat_upper_back_rotation_elbow_rotation_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 2,
+                    working = Standard(2, 6), moveOn = Standard(2, 12),
+                    primaryMuscles = setOf(Muscle.MIDDLE_BACK), secondaryMuscles = setOf(Muscle.SHOULDERS, Muscle.ABDOMINALS),
+                    equipment = emptySet(),
+                ),
+            ),
+        ),
     )
 
     private val stepsById: Map<String, CatalogueStep> = chains.flatMap { it.steps }.associateBy { it.id }
