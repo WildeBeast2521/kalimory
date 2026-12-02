@@ -1,5 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.viewmodel
 
+import io.github.gonbei774.calisthenicsmemory.data.catalogue.Equipment
+import io.github.gonbei774.calisthenicsmemory.data.EquipmentPreferences
 import io.github.gonbei774.calisthenicsmemory.util.AppClock
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
@@ -83,6 +85,23 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
     private val intervalRecordDao = database.intervalRecordDao()
     private val backupService = BackupService(database.backupDao())
     private val progressionPrefs = ProgressionPreferences(application)
+    private val equipmentPrefs = EquipmentPreferences(application)
+
+    private val _ownedEquipment = MutableStateFlow(equipmentPrefs.owned())
+    /** The equipment the user chose, or null before they choose. */
+    val ownedEquipment: StateFlow<Set<Equipment>?> = _ownedEquipment.asStateFlow()
+    private val _showEverything = MutableStateFlow(equipmentPrefs.showEverything())
+    val showEverything: StateFlow<Boolean> = _showEverything.asStateFlow()
+
+    fun setOwnedEquipment(owned: Set<Equipment>) {
+        equipmentPrefs.setOwned(owned)
+        _ownedEquipment.value = owned
+    }
+
+    fun setShowEverything(show: Boolean) {
+        equipmentPrefs.setShowEverything(show)
+        _showEverything.value = show
+    }
 
     // Training days a week the user aims for; Today counts the week against it.
     private val _weeklyGoal = MutableStateFlow(progressionPrefs.weeklyGoal())

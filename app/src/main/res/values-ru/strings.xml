@@ -243,6 +243,17 @@
     <string name="catalogue_also">Также</string>
     <string name="catalogue_needs">Нужно</string>
     <string name="catalogue_no_equipment">Без инвентаря</string>
+    <string name="equipment_profile_title">Что у меня есть</string>
+    <string name="equipment_profile_not_set">Не задано: показаны все ступени</string>
+    <string name="equipment_profile_everything_on">Показаны все ступени</string>
+    <string name="equipment_profile_everything">Показывать все ступени</string>
+    <string name="equipment_profile_note">Выберите, что у вас есть. Поиск и подсказки не будут предлагать ступени, которым нужно что-то другое. Включите «Показывать все ступени», чтобы увидеть их снова.</string>
+    <plurals name="equipment_hidden_steps">
+        <item quantity="one">%d ступени нужен инвентарь, который вы не выбрали</item>
+        <item quantity="few">%d ступеням нужен инвентарь, который вы не выбрали</item>
+        <item quantity="many">%d ступеням нужен инвентарь, который вы не выбрали</item>
+        <item quantity="other">%d ступеням нужен инвентарь, который вы не выбрали</item>
+    </plurals>
     <string name="catalogue_how_to">Как выполнять</string>
     <string name="catalogue_builds_on">Опирается на</string>
     <string name="catalogue_follow">Следить за этой прогрессией</string>

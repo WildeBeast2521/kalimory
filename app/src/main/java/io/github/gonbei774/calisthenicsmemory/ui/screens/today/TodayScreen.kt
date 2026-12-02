@@ -318,9 +318,11 @@ fun TodayScreen(
         val showSuggestions by viewModel.showSuggestions.collectAsState()
         val dismissals by viewModel.dismissals.collectAsState()
         val unfollowed by viewModel.unfollowedChains.collectAsState()
-        val suggestions = remember(exercises, history, today, dismissals, showSuggestions, unfollowed) {
+        val ownedEquipment by viewModel.ownedEquipment.collectAsState()
+        val showEverything by viewModel.showEverything.collectAsState()
+        val suggestions = remember(exercises, history, today, dismissals, showSuggestions, unfollowed, ownedEquipment, showEverything) {
             if (!showSuggestions) emptyList()
-            else Suggestions.forDay(today, exercises, history, viewModel.dismissedChains(today), unfollowed)
+            else Suggestions.forDay(today, exercises, history, viewModel.dismissedChains(today), unfollowed, if (showEverything) null else ownedEquipment)
         }
         if (suggestions.isNotEmpty()) Section(stringResource(R.string.today_suggested_title), null) {
             RowGroup {
