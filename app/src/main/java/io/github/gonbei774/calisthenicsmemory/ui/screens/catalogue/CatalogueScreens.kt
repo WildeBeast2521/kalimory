@@ -278,7 +278,7 @@ internal fun CatalogueSearchResults(results: List<CatalogueSearch.Entry>, linked
                 Column(Modifier.weight(1f)) {
                     Text(entry.name, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
                     Text(
-                        entry.chainName + " · " + stringResource(R.string.progressions_step_of, entry.number, entry.chain.steps.size),
+                        if (entry.chain.progression) entry.chainName + " · " + stringResource(R.string.progressions_step_of, entry.number, entry.chain.steps.size) else entry.chainName,
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -309,14 +309,14 @@ fun CatalogueChainScreen(viewModel: TrainingViewModel, chainId: String, onNaviga
     val climb = remember(journeyList, today) { Climb.of(chain, journeyList, today) }
     CatalogueScaffold(chainName, onNavigateBack) {
         // Following only matters once a step is in the library (ADR 0007, decision 4).
-        if (chain.steps.any { it.id in linked }) {
+        if (chain.progression && chain.steps.any { it.id in linked }) {
             item { FollowRow(followed = chain.id !in unfollowed) { viewModel.setChainFollowed(chain.id, it) } }
         }
         // The climb so far (#161), once a step has been trained.
-        climb?.let { item { ClimbChart(it) } }
+        if (chain.progression) climb?.let { item { ClimbChart(it) } }
         // Where you are on the chain: the hardest step you have trained. Steps behind you are spruce, this one
         // is brass, the rest are still ahead. Every step can be started; none of them is a gate.
-        val here = chain.steps.indexOfLast { it.id in journey }
+        val here = if (chain.progression) chain.steps.indexOfLast { it.id in journey } else -1
         if (here >= 0) {
             item {
                 Rungs(
@@ -389,9 +389,10 @@ private fun ChainRow(chain: CatalogueChain, inLibrary: Int, onClick: () -> Unit)
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface,
             )
-            // Where the chain begins and where it leads.
+            // Where the chain begins and where it leads; a group says how many exercises it holds.
             Text(
-                stringResource(chain.steps.first().name) + " → " + stringResource(chain.steps.last().name),
+                if (chain.progression) stringResource(chain.steps.first().name) + " → " + stringResource(chain.steps.last().name)
+                else pluralStringResource(R.plurals.exercise_count, chain.steps.size, chain.steps.size),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

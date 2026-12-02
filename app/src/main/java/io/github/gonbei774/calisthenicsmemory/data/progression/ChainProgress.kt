@@ -50,10 +50,15 @@ data class StepJourney(
  */
 object Progressions {
 
-    fun chains(exercises: List<Exercise>, history: List<HistorySet>, unfollowed: Set<String> = emptySet()): List<ChainProgress> {
+    fun chains(
+        exercises: List<Exercise>,
+        history: List<HistorySet>,
+        unfollowed: Set<String> = emptySet(),
+        catalogue: List<CatalogueChain> = Catalogue.chains,
+    ): List<ChainProgress> {
         val byCatalogId = exercises.filter { it.catalogId != null }.associateBy { it.catalogId!! }
         val historyByExercise = history.groupBy { it.exerciseId }
-        return Catalogue.chains.filter { it.id !in unfollowed }.mapNotNull { chain ->
+        return catalogue.filter { it.progression && it.id !in unfollowed }.mapNotNull { chain ->
             val linked = chain.steps.filter { it.id in byCatalogId }
             if (linked.isEmpty()) return@mapNotNull null
             val sessionsByStep = linked.associateWith { step ->
