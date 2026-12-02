@@ -1558,6 +1558,7 @@ fun StartIntervalStep(
     ) {
         WorkoutHeader(
             exerciseName = session.exercise.name,
+            note = session.exercise.description,
             setLabel = currentSet?.let { setLabel(it.setNumber, session.totalSets, it.side) }.orEmpty(),
             setNumber = currentSet?.setNumber ?: 1,
             totalSets = session.totalSets,

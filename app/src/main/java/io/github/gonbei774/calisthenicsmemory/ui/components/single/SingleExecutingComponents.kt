@@ -100,6 +100,7 @@ fun SingleExecutingStepDynamicManual(
     ) {
         WorkoutHeader(
             exerciseName = session.exercise.name,
+            note = session.exercise.description,
             setLabel = setLabel(currentSet.setNumber, session.totalSets, currentSet.side),
             setNumber = currentSet.setNumber,
             totalSets = session.totalSets,
@@ -226,6 +227,7 @@ fun SingleExecutingStepDynamicAuto(
     ) {
         WorkoutHeader(
             exerciseName = session.exercise.name,
+            note = session.exercise.description,
             setLabel = setLabel(currentSet.setNumber, session.totalSets, currentSet.side),
             setNumber = currentSet.setNumber,
             totalSets = session.totalSets,
@@ -316,6 +318,7 @@ fun SingleExecutingStepDynamicSimple(
     ) {
         WorkoutHeader(
             exerciseName = session.exercise.name,
+            note = session.exercise.description,
             setLabel = setLabel(currentSet.setNumber, session.totalSets, currentSet.side),
             setNumber = currentSet.setNumber,
             totalSets = session.totalSets,
@@ -437,6 +440,7 @@ fun SingleExecutingStepIsometricManual(
     ) {
         WorkoutHeader(
             exerciseName = session.exercise.name,
+            note = session.exercise.description,
             setLabel = setLabel(currentSet.setNumber, session.totalSets, currentSet.side),
             setNumber = currentSet.setNumber,
             totalSets = session.totalSets,
@@ -559,6 +563,7 @@ fun SingleExecutingStepIsometricAuto(
     ) {
         WorkoutHeader(
             exerciseName = session.exercise.name,
+            note = session.exercise.description,
             setLabel = setLabel(currentSet.setNumber, session.totalSets, currentSet.side),
             setNumber = currentSet.setNumber,
             totalSets = session.totalSets,
