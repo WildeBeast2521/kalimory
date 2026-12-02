@@ -527,4 +527,26 @@
     <string name="cat_mobility_prep_lower_lunge_rotation">Випад із поворотом</string>
     <string name="cat_mobility_prep_lower_lunge_rotation_desc">Зробити крок у випад, потім повернути груди до передньої ноги й підняти вгору руку з цього боку, розкриваючи стегна та верх спини.</string>
     <string name="cat_mobility_prep_lower_lunge_rotation_cues">Зробіть довгий крок, щоб переднє коліно було над щиколоткою\nПоверніть груди до передньої ноги\nВідштовхуйте задню п’яту назад</string>
+    <string name="cat_chain_stretch_lower">Розтяжка низу тіла</string>
+    <string name="cat_stretch_lower_calf_wall">Розтяжка литок біля стіни</string>
+    <string name="cat_stretch_lower_calf_wall_desc">Руки на стіні, одна нога відставлена назад, пряма, п’ята на підлозі; нахиліться вперед, щоб розтягнути литковий м’яз.</string>
+    <string name="cat_stretch_lower_calf_wall_cues">Задня п’ята залишається на підлозі, заднє коліно пряме\nПодавайте таз до стіни лише в комфортному діапазоні\nДихайте повільно, потім змініть ногу й тримайте однаковий час з кожного боку</string>
+    <string name="cat_stretch_lower_lying_hamstring">Розтяжка задньої поверхні стегна лежачи</string>
+    <string name="cat_stretch_lower_lying_hamstring_desc">Лежачи на спині, утримувати пряму ногу піднятою руками або рушником, щоб розтягнути задню поверхню стегна.</string>
+    <string name="cat_stretch_lower_lying_hamstring_cues">Тримайтеся за задню частину стегна або обгорніть стопу рушником\nПідтягуйте ногу до себе лише в комфортному діапазоні\nІнша нога залишається витягнутою на підлозі; виконайте на кожен бік</string>
+    <string name="cat_stretch_lower_standing_quad">Розтяжка квадрицепса стоячи</string>
+    <string name="cat_stretch_lower_standing_quad_desc">Стоячи на одній нозі, підтягувати п’яту іншої до сідниці, щоб розтягнути передню поверхню стегна.</string>
+    <string name="cat_stretch_lower_standing_quad_cues">За потреби тримайтеся за стіну або стілець\nКоліна поруч, таз трохи подано вперед\nПідтягуйте п’яту лише в комфортному діапазоні; виконайте на кожен бік</string>
+    <string name="cat_stretch_lower_figure_four">Розтяжка «цифра чотири» лежачи</string>
+    <string name="cat_stretch_lower_figure_four_desc">Лежачи на спині, покласти щиколотку на коліно іншої ноги й підтягнути ноги до себе, щоб розтягнути зовнішню частину стегна.</string>
+    <string name="cat_stretch_lower_figure_four_cues">Тримайте схрещену стопу зігнутою, щоб коліну було комфортно\nПідтягуйте ноги лише в комфортному діапазоні\nПослабте, якщо відчуваєте в коліні; виконайте на кожен бік</string>
+    <string name="cat_stretch_lower_butterfly">Розтяжка «метелик»</string>
+    <string name="cat_stretch_lower_butterfly_desc">Сидячи, з’єднати підошви стоп і дати колінам опуститися в боки, щоб розтягнути внутрішню поверхню стегон.</string>
+    <string name="cat_stretch_lower_butterfly_cues">Сидіть прямо, п’яти на комфортній відстані\nДозвольте колінам опускатися самим, не тисніть на них\nНахиляйтеся вперед від таза лише в комфортному діапазоні</string>
+    <string name="cat_stretch_lower_hip_flexor">Розтяжка згиначів стегна на коліні</string>
+    <string name="cat_stretch_lower_hip_flexor_desc">Стоячи на одному коліні, задня стопа лежить на підлозі, зсувати таз уперед, щоб розтягнути передню частину кульшового суглоба.</string>
+    <string name="cat_stretch_lower_hip_flexor_cues">Підкладіть подушку під заднє коліно\nПідкрутіть таз і напружте сідницю задньої ноги\nЗміщуйтеся вперед лише в комфортному діапазоні; виконайте на кожен бік</string>
+    <string name="cat_stretch_lower_half_split">Півшпагат</string>
+    <string name="cat_stretch_lower_half_split_desc">Стоячи на одному коліні з прямою передньою ногою, відсувати таз назад над заднім коліном, щоб розтягнути задню поверхню стегна.</string>
+    <string name="cat_stretch_lower_half_split_cues">Підкладіть подушку під заднє коліно, руки на підлогу або блоки\nТримайте спину довгою й нахиляйтеся від таза\nВідсувайтеся назад лише в комфортному діапазоні; виконайте на кожен бік</string>
 </resources>

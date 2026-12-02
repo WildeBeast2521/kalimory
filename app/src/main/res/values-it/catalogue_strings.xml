@@ -527,4 +527,26 @@
     <string name="cat_mobility_prep_lower_lunge_rotation">Affondo con rotazione</string>
     <string name="cat_mobility_prep_lower_lunge_rotation_desc">Fare un passo in affondo, poi ruotare il petto verso la gamba anteriore e alzare il braccio di quel lato per aprire anche e parte alta della schiena.</string>
     <string name="cat_mobility_prep_lower_lunge_rotation_cues">Fai un passo lungo, in modo che il ginocchio anteriore resti sopra la caviglia\nRuota il petto verso la gamba anteriore\nSpingi via il tallone posteriore</string>
+    <string name="cat_chain_stretch_lower">Stretching della parte inferiore</string>
+    <string name="cat_stretch_lower_calf_wall">Stretching del polpaccio al muro</string>
+    <string name="cat_stretch_lower_calf_wall_desc">Mani su un muro, un piede indietro con la gamba tesa e il tallone a terra, spingendosi in avanti per allungare il polpaccio.</string>
+    <string name="cat_stretch_lower_calf_wall_cues">Tieni il tallone posteriore a terra e il ginocchio posteriore teso\nAvvicina i fianchi al muro solo fin dove è comodo\nRespira lentamente, poi cambia gamba e mantieni lo stesso tempo su ogni lato</string>
+    <string name="cat_stretch_lower_lying_hamstring">Stretching dei femorali sdraiato</string>
+    <string name="cat_stretch_lower_lying_hamstring_desc">Sdraiato sulla schiena, tenere una gamba tesa verso l’alto con le mani o un asciugamano, per allungare la parte posteriore della coscia.</string>
+    <string name="cat_stretch_lower_lying_hamstring_cues">Afferra dietro la coscia o passa un asciugamano intorno al piede\nAvvicina la gamba solo fin dove è comodo\nTieni l’altra gamba distesa a terra e mantieni su ogni lato</string>
+    <string name="cat_stretch_lower_standing_quad">Stretching del quadricipite in piedi</string>
+    <string name="cat_stretch_lower_standing_quad_desc">In piedi su una gamba, portare il tallone dell’altra verso il gluteo per allungare la parte anteriore della coscia.</string>
+    <string name="cat_stretch_lower_standing_quad_cues">Appoggiati a un muro o a una sedia se serve\nGinocchia affiancate, fianchi leggermente in avanti\nPorta il tallone solo fin dove è comodo e mantieni su ogni lato</string>
+    <string name="cat_stretch_lower_figure_four">Stretching a figura quattro sdraiato</string>
+    <string name="cat_stretch_lower_figure_four_desc">Sdraiato sulla schiena con una caviglia incrociata sull’altro ginocchio, portare le gambe verso di sé per allungare l’esterno dell’anca.</string>
+    <string name="cat_stretch_lower_figure_four_cues">Tieni il piede incrociato flesso così il ginocchio resta comodo\nPorta le gambe verso di te solo fin dove è comodo\nAllenta se lo senti nel ginocchio e mantieni su ogni lato</string>
+    <string name="cat_stretch_lower_butterfly">Stretching a farfalla</string>
+    <string name="cat_stretch_lower_butterfly_desc">Seduto con le piante dei piedi unite e le ginocchia che scendono ai lati, per allungare l’interno delle cosce.</string>
+    <string name="cat_stretch_lower_butterfly_cues">Siediti eretto con i talloni a una distanza comoda\nLascia scendere le ginocchia da sole, senza spingerle\nInclinati in avanti dalle anche solo fin dove è comodo</string>
+    <string name="cat_stretch_lower_hip_flexor">Stretching dei flessori dell’anca in ginocchio</string>
+    <string name="cat_stretch_lower_hip_flexor_desc">Con un ginocchio a terra e il piede posteriore appoggiato, spostare i fianchi in avanti per allungare la parte anteriore dell’anca.</string>
+    <string name="cat_stretch_lower_hip_flexor_cues">Metti un cuscino sotto il ginocchio posteriore\nPorta il bacino in retroversione e contrai il gluteo della gamba dietro\nSpostati in avanti solo fin dove è comodo e mantieni su ogni lato</string>
+    <string name="cat_stretch_lower_half_split">Mezza spaccata</string>
+    <string name="cat_stretch_lower_half_split_desc">Con un ginocchio a terra e la gamba anteriore tesa, spostare i fianchi indietro sopra il ginocchio posteriore per allungare la parte posteriore della coscia.</string>
+    <string name="cat_stretch_lower_half_split_cues">Metti un cuscino sotto il ginocchio posteriore, le mani a terra o su blocchi\nTieni la schiena lunga e piegati dalle anche\nSpostati indietro solo fin dove è comodo e mantieni su ogni lato</string>
 </resources>
