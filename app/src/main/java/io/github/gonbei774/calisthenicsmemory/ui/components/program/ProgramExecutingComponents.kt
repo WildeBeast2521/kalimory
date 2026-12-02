@@ -125,7 +125,7 @@ internal fun ProgramExecutingStepDynamicManual(
             .padding(horizontal = Spacing.l, vertical = Spacing.m),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        ProgramSetHeader(session, exercise.name, currentSetIndex)
+        ProgramSetHeader(session, exercise.name, currentSetIndex, exercise.description)
 
         Spacer(modifier = Modifier.weight(1f))
 
@@ -264,7 +264,7 @@ internal fun ProgramExecutingStepIsometricManual(
             .padding(horizontal = Spacing.l, vertical = Spacing.m),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        ProgramSetHeader(session, exercise.name, currentSetIndex)
+        ProgramSetHeader(session, exercise.name, currentSetIndex, exercise.description)
 
         Spacer(modifier = Modifier.weight(1f))
 
@@ -391,7 +391,7 @@ internal fun ProgramExecutingStepIsometricAuto(
             .padding(horizontal = Spacing.l, vertical = Spacing.m),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        ProgramSetHeader(session, exercise.name, currentSetIndex)
+        ProgramSetHeader(session, exercise.name, currentSetIndex, exercise.description)
 
         Spacer(modifier = Modifier.weight(1f))
 
@@ -511,7 +511,7 @@ internal fun ProgramExecutingStepDynamicAuto(
             .padding(horizontal = Spacing.l, vertical = Spacing.m),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        ProgramSetHeader(session, exercise.name, currentSetIndex)
+        ProgramSetHeader(session, exercise.name, currentSetIndex, exercise.description)
 
         Spacer(modifier = Modifier.weight(1f))
 
@@ -594,7 +594,7 @@ internal fun ProgramExecutingStepDynamicSimple(
             .padding(horizontal = Spacing.l, vertical = Spacing.m),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        ProgramSetHeader(session, exercise.name, currentSetIndex)
+        ProgramSetHeader(session, exercise.name, currentSetIndex, exercise.description)
 
         Spacer(modifier = Modifier.weight(1f))
 
@@ -637,7 +637,7 @@ internal fun ProgramExecutingStepDynamicSimple(
  * (and round, for loops), with one segment per set of the exercise.
  */
 @Composable
-internal fun ProgramSetHeader(session: ProgramExecutionSession, exerciseName: String, currentSetIndex: Int) {
+internal fun ProgramSetHeader(session: ProgramExecutionSession, exerciseName: String, currentSetIndex: Int, note: String? = null) {
     val currentSet = session.sets[currentSetIndex]
     val exerciseSets = session.sets
         .filter { it.exerciseIndex == currentSet.exerciseIndex && it.roundNumber == currentSet.roundNumber }
@@ -649,6 +649,7 @@ internal fun ProgramSetHeader(session: ProgramExecutionSession, exerciseName: St
         setNumber = currentSet.setNumber,
         totalSets = exerciseSets.size,
         accent = WorkoutTone.work,
+        note = note,
         caption = if (currentSet.loopId != null && currentSet.totalRounds > 1) {
             stringResource(R.string.loop_round_current, currentSet.roundNumber, currentSet.totalRounds)
         } else null,
