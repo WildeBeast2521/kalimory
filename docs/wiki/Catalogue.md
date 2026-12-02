@@ -2,7 +2,7 @@
 
 <!-- Generated from scripts/catalogue/catalogue_spec.py by scripts/catalogue/generate_catalogue.py. Do not edit by hand. -->
 
-172 steps in 29 chains and 3 groups, written for this project. Each step has a starting standard and a move-on standard; they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.
+179 steps in 29 chains and 4 groups, written for this project. Each step has a starting standard and a move-on standard; they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.
 
 ## Push
 
@@ -347,3 +347,15 @@
 | 5. Butterfly stretch | 1 | 2 × 30 s | 2 × 60 s | adductors | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Lower%20body%20stretching%20%E2%80%BA%20Butterfly%20stretch) |
 | 6. Kneeling hip flexor stretch | 1 | 2 × 30 s | 2 × 60 s | quadriceps | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Lower%20body%20stretching%20%E2%80%BA%20Kneeling%20hip%20flexor%20stretch) |
 | 7. Half split | 2 | 2 × 20 s | 2 × 45 s | hamstrings; calves | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Lower%20body%20stretching%20%E2%80%BA%20Half%20split) |
+
+### Upper body stretching
+
+| Step | Level | Start | Move on | Muscles | Equipment | Builds on | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1. Cross-body shoulder stretch | 1 | 2 × 30 s | 2 × 60 s | shoulders; middle back | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Upper%20body%20stretching%20%E2%80%BA%20Cross-body%20shoulder%20stretch) |
+| 2. Doorway chest stretch | 1 | 2 × 30 s | 2 × 60 s | chest; shoulders, biceps | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Upper%20body%20stretching%20%E2%80%BA%20Doorway%20chest%20stretch) |
+| 3. Palm-up wrist stretch | 1 | 2 × 20 s | 2 × 45 s | forearms | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Upper%20body%20stretching%20%E2%80%BA%20Palm-up%20wrist%20stretch) |
+| 4. Palm-down wrist stretch | 1 | 2 × 20 s | 2 × 45 s | forearms | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Upper%20body%20stretching%20%E2%80%BA%20Palm-down%20wrist%20stretch) |
+| 5. Seated upper back stretch | 1 | 2 × 30 s | 2 × 60 s | middle back; traps, shoulders | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Upper%20body%20stretching%20%E2%80%BA%20Seated%20upper%20back%20stretch) |
+| 6. Seated side reach | 1 | 2 × 30 s | 2 × 60 s | lats; abdominals, shoulders | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Upper%20body%20stretching%20%E2%80%BA%20Seated%20side%20reach) |
+| 7. Lying knee-drop twist | 1 | 2 × 30 s | 2 × 60 s | lower back; abdominals, glutes | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Upper%20body%20stretching%20%E2%80%BA%20Lying%20knee-drop%20twist) |

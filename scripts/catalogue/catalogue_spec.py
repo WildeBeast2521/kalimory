@@ -10,7 +10,7 @@ B, U = "BILATERAL", "UNILATERAL"
 
 # Chain ids that are groups, not ladders: a warm-up or a stretching routine is a list of exercises to add
 # and use, with no rungs, no climb chart, no follow switch and no suggestions. Everything else is a progression.
-GROUPS = {"mobility_prep_upper", "mobility_prep_lower", "stretch_lower"}
+GROUPS = {"mobility_prep_upper", "mobility_prep_lower", "stretch_lower", "stretch_upper"}
 
 # chain id, name, pattern, steps
 # step: (local id, name, kind, laterality, difficulty, working (sets, value), move-on (sets, value),
@@ -597,5 +597,28 @@ CHAINS = [
         ("half_split", "Half split", I, U, 2, (2, 20), (2, 45), ["hamstrings"], ["calves"], [],
          "Kneeling on one knee with the front leg straight, sitting your hips back over the back knee, to stretch the back of the thigh.",
          ["Put a cushion under the back knee and hands on the floor or blocks", "Keep your back long and hinge from the hips", "Sit back only as far as is comfortable, and hold each side"], []),
+    ]),
+    ("stretch_upper", "Upper body stretching", "MOBILITY", [
+        ("cross_body", "Cross-body shoulder stretch", I, U, 1, (2, 30), (2, 60), ["shoulders"], ["middle back"], [],
+         "Drawing one straight arm across your chest with the other hand, to stretch the back of the shoulder.",
+         ["Hold the arm above or below the elbow, not on the joint", "Keep the shoulder down, away from your ear", "Draw the arm in only as far as is comfortable, and hold each side"], []),
+        ("doorway_chest", "Doorway chest stretch", I, U, 1, (2, 30), (2, 60), ["chest"], ["shoulders", "biceps"], [],
+         "Resting one forearm upright on a door frame at shoulder height and turning gently away, to stretch the chest.",
+         ["Elbow at shoulder height or a little lower, bent to a right angle", "Step through and turn your chest away only as far as is comfortable", "Keep your neck long and ribs down, and hold each side"], []),
+        ("wrist_palm_up", "Palm-up wrist stretch", I, U, 1, (2, 20), (2, 45), ["forearms"], [], [],
+         "Arm held out in the air, palm up, easing the fingers back with the other hand to stretch the inside of the forearm.",
+         ["Arm out at shoulder height, elbow straight but soft", "Ease the fingers back only as far as is comfortable", "Keep your shoulder relaxed, and hold each side"], []),
+        ("wrist_palm_down", "Palm-down wrist stretch", I, U, 1, (2, 20), (2, 45), ["forearms"], [], [],
+         "Arm held out in the air, palm down, curling the hand towards you with the other hand to stretch the back of the forearm.",
+         ["Arm out at shoulder height, elbow straight but soft", "Curl the hand down only as far as is comfortable", "Keep your shoulder relaxed, and hold each side"], []),
+        ("upper_back", "Seated upper back stretch", I, B, 1, (2, 30), (2, 60), ["middle back"], ["traps", "shoulders"], [],
+         "Sitting tall with your hands clasped in front, pushing them away and rounding your upper back between the shoulder blades.",
+         ["Arms at chest height, palms facing out or in", "Round only your upper back, and let your head follow without dropping it", "Reach away only as far as is comfortable"], []),
+        ("side_reach", "Seated side reach", I, U, 1, (2, 30), (2, 60), ["lats"], ["abdominals", "shoulders"], [],
+         "Sitting tall and reaching one arm up and over your head as you lean to the other side, to stretch along your side.",
+         ["Keep both sit bones on the floor or chair", "Lean straight to the side, not forward", "Reach only as far as is comfortable, and hold each side"], []),
+        ("lying_twist", "Lying knee-drop twist", I, U, 1, (2, 30), (2, 60), ["lower back"], ["abdominals", "glutes"], [],
+         "Resting on your back with knees bent and letting both knees sink to one side and stay there, shoulders on the floor.",
+         ["Arms out wide, both shoulders resting on the floor", "Let your knees sink only as far as is comfortable; a cushion under them helps", "Hold, bring your knees back with your stomach, then do the other side"], []),
     ]),
 ]

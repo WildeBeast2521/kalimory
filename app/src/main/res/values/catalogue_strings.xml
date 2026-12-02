@@ -554,4 +554,26 @@
     <string name="cat_stretch_lower_half_split">Half split</string>
     <string name="cat_stretch_lower_half_split_desc">Kneeling on one knee with the front leg straight, sitting your hips back over the back knee, to stretch the back of the thigh.</string>
     <string name="cat_stretch_lower_half_split_cues">Put a cushion under the back knee and hands on the floor or blocks\nKeep your back long and hinge from the hips\nSit back only as far as is comfortable, and hold each side</string>
+    <string name="cat_chain_stretch_upper">Upper body stretching</string>
+    <string name="cat_stretch_upper_cross_body">Cross-body shoulder stretch</string>
+    <string name="cat_stretch_upper_cross_body_desc">Drawing one straight arm across your chest with the other hand, to stretch the back of the shoulder.</string>
+    <string name="cat_stretch_upper_cross_body_cues">Hold the arm above or below the elbow, not on the joint\nKeep the shoulder down, away from your ear\nDraw the arm in only as far as is comfortable, and hold each side</string>
+    <string name="cat_stretch_upper_doorway_chest">Doorway chest stretch</string>
+    <string name="cat_stretch_upper_doorway_chest_desc">Resting one forearm upright on a door frame at shoulder height and turning gently away, to stretch the chest.</string>
+    <string name="cat_stretch_upper_doorway_chest_cues">Elbow at shoulder height or a little lower, bent to a right angle\nStep through and turn your chest away only as far as is comfortable\nKeep your neck long and ribs down, and hold each side</string>
+    <string name="cat_stretch_upper_wrist_palm_up">Palm-up wrist stretch</string>
+    <string name="cat_stretch_upper_wrist_palm_up_desc">Arm held out in the air, palm up, easing the fingers back with the other hand to stretch the inside of the forearm.</string>
+    <string name="cat_stretch_upper_wrist_palm_up_cues">Arm out at shoulder height, elbow straight but soft\nEase the fingers back only as far as is comfortable\nKeep your shoulder relaxed, and hold each side</string>
+    <string name="cat_stretch_upper_wrist_palm_down">Palm-down wrist stretch</string>
+    <string name="cat_stretch_upper_wrist_palm_down_desc">Arm held out in the air, palm down, curling the hand towards you with the other hand to stretch the back of the forearm.</string>
+    <string name="cat_stretch_upper_wrist_palm_down_cues">Arm out at shoulder height, elbow straight but soft\nCurl the hand down only as far as is comfortable\nKeep your shoulder relaxed, and hold each side</string>
+    <string name="cat_stretch_upper_upper_back">Seated upper back stretch</string>
+    <string name="cat_stretch_upper_upper_back_desc">Sitting tall with your hands clasped in front, pushing them away and rounding your upper back between the shoulder blades.</string>
+    <string name="cat_stretch_upper_upper_back_cues">Arms at chest height, palms facing out or in\nRound only your upper back, and let your head follow without dropping it\nReach away only as far as is comfortable</string>
+    <string name="cat_stretch_upper_side_reach">Seated side reach</string>
+    <string name="cat_stretch_upper_side_reach_desc">Sitting tall and reaching one arm up and over your head as you lean to the other side, to stretch along your side.</string>
+    <string name="cat_stretch_upper_side_reach_cues">Keep both sit bones on the floor or chair\nLean straight to the side, not forward\nReach only as far as is comfortable, and hold each side</string>
+    <string name="cat_stretch_upper_lying_twist">Lying knee-drop twist</string>
+    <string name="cat_stretch_upper_lying_twist_desc">Resting on your back with knees bent and letting both knees sink to one side and stay there, shoulders on the floor.</string>
+    <string name="cat_stretch_upper_lying_twist_cues">Arms out wide, both shoulders resting on the floor\nLet your knees sink only as far as is comfortable; a cushion under them helps\nHold, bring your knees back with your stomach, then do the other side</string>
 </resources>

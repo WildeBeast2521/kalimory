@@ -549,4 +549,26 @@
     <string name="cat_stretch_lower_half_split">Mezza spaccata</string>
     <string name="cat_stretch_lower_half_split_desc">Con un ginocchio a terra e la gamba anteriore tesa, spostare i fianchi indietro sopra il ginocchio posteriore per allungare la parte posteriore della coscia.</string>
     <string name="cat_stretch_lower_half_split_cues">Metti un cuscino sotto il ginocchio posteriore, le mani a terra o su blocchi\nTieni la schiena lunga e piegati dalle anche\nSpostati indietro solo fin dove è comodo e mantieni su ogni lato</string>
+    <string name="cat_chain_stretch_upper">Stretching della parte superiore</string>
+    <string name="cat_stretch_upper_cross_body">Stretching della spalla a braccio incrociato</string>
+    <string name="cat_stretch_upper_cross_body_desc">Portare un braccio teso attraverso il petto con l’altra mano, per allungare la parte posteriore della spalla.</string>
+    <string name="cat_stretch_upper_cross_body_cues">Tieni il braccio sopra o sotto il gomito, non sull’articolazione\nTieni la spalla bassa, lontana dall’orecchio\nPorta il braccio solo fin dove è comodo e mantieni su ogni lato</string>
+    <string name="cat_stretch_upper_doorway_chest">Stretching del petto allo stipite</string>
+    <string name="cat_stretch_upper_doorway_chest_desc">Appoggiare un avambraccio in verticale allo stipite di una porta all’altezza della spalla e ruotare dolcemente dal lato opposto, per allungare il petto.</string>
+    <string name="cat_stretch_upper_doorway_chest_cues">Gomito all’altezza della spalla o un po’ più in basso, piegato ad angolo retto\nFai un passo avanti e ruota il petto solo fin dove è comodo\nTieni il collo lungo e le costole in basso, e mantieni su ogni lato</string>
+    <string name="cat_stretch_upper_wrist_palm_up">Stretching del polso, palmo in alto</string>
+    <string name="cat_stretch_upper_wrist_palm_up_desc">Con il braccio teso in aria e il palmo in alto, portare dolcemente le dita indietro con l’altra mano per allungare l’interno dell’avambraccio.</string>
+    <string name="cat_stretch_upper_wrist_palm_up_cues">Braccio all’altezza della spalla, gomito disteso ma morbido\nPorta le dita indietro solo fin dove è comodo\nTieni la spalla rilassata e mantieni su ogni lato</string>
+    <string name="cat_stretch_upper_wrist_palm_down">Stretching del polso, palmo in basso</string>
+    <string name="cat_stretch_upper_wrist_palm_down_desc">Con il braccio teso in aria e il palmo in basso, piegare la mano verso di sé con l’altra mano per allungare l’esterno dell’avambraccio.</string>
+    <string name="cat_stretch_upper_wrist_palm_down_cues">Braccio all’altezza della spalla, gomito disteso ma morbido\nPiega la mano verso il basso solo fin dove è comodo\nTieni la spalla rilassata e mantieni su ogni lato</string>
+    <string name="cat_stretch_upper_upper_back">Stretching dorsale da seduto</string>
+    <string name="cat_stretch_upper_upper_back_desc">Seduto eretto con le mani intrecciate davanti, spingerle in avanti e arrotondare la parte alta della schiena tra le scapole.</string>
+    <string name="cat_stretch_upper_upper_back_cues">Braccia all’altezza del petto, palmi in fuori o in dentro\nArrotonda solo la parte alta della schiena e lascia seguire la testa senza farla cadere\nAllunga le braccia solo fin dove è comodo</string>
+    <string name="cat_stretch_upper_side_reach">Inclinazione laterale da seduto</string>
+    <string name="cat_stretch_upper_side_reach_desc">Seduto eretto, alzare un braccio sopra la testa e inclinarsi dal lato opposto, per allungare il fianco.</string>
+    <string name="cat_stretch_upper_side_reach_cues">Tieni entrambe le ossa ischiatiche sul pavimento o sulla sedia\nInclinati dritto di lato, non in avanti\nAllunga solo fin dove è comodo e mantieni su ogni lato</string>
+    <string name="cat_stretch_upper_lying_twist">Torsione sdraiata con ginocchia di lato</string>
+    <string name="cat_stretch_upper_lying_twist_desc">Sdraiato sulla schiena con le ginocchia piegate, lasciare cadere entrambe le ginocchia da un lato e restare così, con le spalle a terra.</string>
+    <string name="cat_stretch_upper_lying_twist_cues">Braccia aperte, entrambe le spalle appoggiate a terra\nLascia scendere le ginocchia solo fin dove è comodo; un cuscino sotto aiuta\nMantieni, riporta le ginocchia al centro con l’addome e poi fai l’altro lato</string>
 </resources>
