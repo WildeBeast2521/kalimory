@@ -117,7 +117,7 @@ internal fun ProgramStartIntervalStep(
             .padding(horizontal = Spacing.l, vertical = Spacing.m),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        ProgramSetHeader(session, exercise.name, currentSetIndex)
+        ProgramSetHeader(session, exercise.name, currentSetIndex, exercise.description)
 
         Spacer(modifier = Modifier.weight(1f))
 
