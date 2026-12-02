@@ -632,4 +632,26 @@
     <string name="cat_crawl_leopard">Повзання леопарда</string>
     <string name="cat_crawl_leopard_desc">Повзти вперед на руках і стопах із наполовину зігнутими ліктями, таз і груди тримати низько, близько до підлоги.</string>
     <string name="cat_crawl_leopard_cues">Пальці розведені, щоб розвантажити зап’ястки; лікті близько до боків\nТаз не вище плечей, погляд у підлогу трохи попереду\nОпускайтеся лише в комфортному діапазоні; кожен крок рукою рахується за раз</string>
+    <string name="cat_chain_wrist_prep">Підготовка зап’ястків</string>
+    <string name="cat_wrist_prep_circles">Кола зап’ястками</string>
+    <string name="cat_wrist_prep_circles_desc">Сидячи або стоячи, зі зігнутими ліктями та руками перед собою, повільно описувати кола обома кистями, щоб порухати зап’ястки.</string>
+    <string name="cat_wrist_prep_circles_cues">Тримайте передпліччя нерухомо, рухаються лише кисті\nРобіть кола лише такими великими, як зручно\nЗмініть напрямок посередині; кожне повне коло рахується за раз</string>
+    <string name="cat_wrist_prep_hand_openers">Розкриття кистей</string>
+    <string name="cat_wrist_prep_hand_openers_desc">Руки перед собою: стискати обидві кисті в м’які кулаки, потім розкривати їх і широко розводити пальці.</string>
+    <string name="cat_wrist_prep_hand_openers_cues">Стискайте кисті м’яко, сильно стискати не треба\nРозводьте пальці лише в комфортному діапазоні\nКожне стискання й розкриття рахується за раз</string>
+    <string name="cat_wrist_prep_forearm_turns">Повороти передпліч</string>
+    <string name="cat_wrist_prep_forearm_turns_desc">Лікті зігнуті біля боків: повертати обидві долоні до стелі, потім до підлоги, так що передпліччя обертаються.</string>
+    <string name="cat_wrist_prep_forearm_turns_cues">Тримайте лікті притиснутими до боків\nПовертайте лише в комфортному діапазоні в кожен бік\nДолоні вгору й назад униз рахується за раз</string>
+    <string name="cat_wrist_prep_side_tilts">Нахили зап’ястків убік</string>
+    <string name="cat_wrist_prep_side_tilts_desc">Руки перед собою долонями вниз: повільно нахиляти обидві кисті в бік великого пальця, потім у бік мізинця.</string>
+    <string name="cat_wrist_prep_side_tilts_cues">Тримайте кисті рівно, наче вони лежать на столі\nНахиляйте лише в комфортному діапазоні в кожен бік\nОдин нахил у кожен бік рахується за раз</string>
+    <string name="cat_wrist_prep_palms_together">Розтяжка з долонями разом</string>
+    <string name="cat_wrist_prep_palms_together_desc">Долоні разом перед грудьми: повільно опускати кисті до пояса, розтягуючи внутрішню сторону передпліч.</string>
+    <string name="cat_wrist_prep_palms_together_cues">Злегка притискайте долоні одна до одної, лікті в боки\nОпускайте кисті лише в комфортному діапазоні\nДихайте повільно й зупиніться, якщо болить</string>
+    <string name="cat_wrist_prep_floor_press">Натискання пальцями на підлогу</string>
+    <string name="cat_wrist_prep_floor_press_desc">Навкарачки з тазом, відведеним назад до п’ят, тиснути розведеними пальцями в підлогу, потім розслаблювати їх.</string>
+    <string name="cat_wrist_prep_floor_press_cues">Відсуньтеся назад, щоб на руки припадала невелика вага\nНатискайте основою кожного пальця вниз, потім розслабляйте\nКожне натискання рахується за раз; зупиніться, якщо болить</string>
+    <string name="cat_wrist_prep_finger_lifts">Підйом пальців навкарачки</string>
+    <string name="cat_wrist_prep_finger_lifts_desc">Навкарачки з тазом, відведеним назад до п’ят, піднімати всі пальці від підлоги, поки долоні залишаються на ній.</string>
+    <string name="cat_wrist_prep_finger_lifts_cues">Відсуньтеся назад, щоб на руки припадала невелика вага\nОснови долонь залишаються на підлозі\nПіднімайте й опускайте повільно; кожен підйом рахується за раз; зупиніться, якщо болить</string>
 </resources>

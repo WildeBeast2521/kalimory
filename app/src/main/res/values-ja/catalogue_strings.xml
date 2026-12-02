@@ -632,4 +632,26 @@
     <string name="cat_crawl_leopard">レオパードクロール</string>
     <string name="cat_crawl_leopard_desc">肘を半分曲げ、腰と胸を低く床の近くに保って、手と足で前に進みます。</string>
     <string name="cat_crawl_leopard_cues">指を広げて手首の負担を減らし、肘は脇の近くに\n腰は肩より高くしない。目は少し先の床へ\n下げるのは心地よい範囲だけ。手を出すごとに1回と数える</string>
+    <string name="cat_chain_wrist_prep">手首の準備</string>
+    <string name="cat_wrist_prep_circles">手首回し</string>
+    <string name="cat_wrist_prep_circles_desc">座るか立って肘を曲げ、手を体の前に出して、両手でゆっくり円を描き、手首を動かします。</string>
+    <string name="cat_wrist_prep_circles_cues">前腕は動かさず、手だけを動かす\n円は心地よい大きさだけ\n途中で向きを変える。円1周で1回と数える</string>
+    <string name="cat_wrist_prep_hand_openers">手の開閉</string>
+    <string name="cat_wrist_prep_hand_openers_desc">腕を前に出し、両手をやわらかく握ってから開き、指を大きく広げます。</string>
+    <string name="cat_wrist_prep_hand_openers_cues">やさしく握る。強く握る必要はない\n指を広げるのは心地よい範囲だけ\n握って開くごとに1回と数える</string>
+    <string name="cat_wrist_prep_forearm_turns">前腕のひねり</string>
+    <string name="cat_wrist_prep_forearm_turns_desc">肘を曲げて体の横に置き、両方の手のひらを天井に向けてから床に向け、前腕を回します。</string>
+    <string name="cat_wrist_prep_forearm_turns_cues">肘は体の脇につけたまま\nひねるのは各方向とも心地よい範囲だけ\n手のひらを上に向けて下に戻すごとに1回と数える</string>
+    <string name="cat_wrist_prep_side_tilts">手首の横倒し</string>
+    <string name="cat_wrist_prep_side_tilts_desc">腕を前に出して手のひらを下に向け、両手をゆっくり親指側へ、次に小指側へ倒します。</string>
+    <string name="cat_wrist_prep_side_tilts_cues">手は机の上に置くように平らに保つ\n倒すのは各方向とも心地よい範囲だけ\n左右に1回ずつ倒して1回と数える</string>
+    <string name="cat_wrist_prep_palms_together">手のひら合わせストレッチ</string>
+    <string name="cat_wrist_prep_palms_together_desc">胸の前で手のひらを合わせ、手をゆっくり腰の方へ下げて、前腕の内側を伸ばします。</string>
+    <string name="cat_wrist_prep_palms_together_cues">手のひらを軽く合わせ、肘は外へ\n手を下げるのは心地よい範囲だけ\nゆっくり呼吸し、痛みがあれば止める</string>
+    <string name="cat_wrist_prep_floor_press">床での指押し</string>
+    <string name="cat_wrist_prep_floor_press_desc">腰をかかとの方へ引いた四つんばいで、広げた指を床に押しつけ、そのあと力を抜きます。</string>
+    <string name="cat_wrist_prep_floor_press_cues">お尻を引いて、手にかかる体重を少なくする\n指の付け根を床に押し、そのあと力を抜く\n押すごとに1回と数える。痛みがあれば止める</string>
+    <string name="cat_wrist_prep_finger_lifts">四つんばいでの指上げ</string>
+    <string name="cat_wrist_prep_finger_lifts_desc">腰をかかとの方へ引いた四つんばいで、手のひらは床につけたまま、すべての指を床から持ち上げます。</string>
+    <string name="cat_wrist_prep_finger_lifts_cues">お尻を引いて、手にかかる体重を少なくする\n手のひらの付け根は床につけたまま\nゆっくり上げ下げし、上げるごとに1回と数える。痛みがあれば止める</string>
 </resources>

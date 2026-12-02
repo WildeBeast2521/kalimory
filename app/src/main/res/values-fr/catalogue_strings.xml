@@ -632,4 +632,26 @@
     <string name="cat_crawl_leopard">Marche du léopard</string>
     <string name="cat_crawl_leopard_desc">Avancer sur les mains et les pieds, coudes à moitié fléchis, hanches et poitrine basses, près du sol.</string>
     <string name="cat_crawl_leopard_cues">Doigts écartés pour ménager vos poignets ; coudes près du corps\nHanches pas plus hautes que les épaules, regard sur le sol juste devant\nDescendez seulement aussi bas que c’est confortable ; chaque pas de main compte pour un</string>
+    <string name="cat_chain_wrist_prep">Préparation des poignets</string>
+    <string name="cat_wrist_prep_circles">Cercles de poignets</string>
+    <string name="cat_wrist_prep_circles_desc">Assis ou debout, coudes fléchis et mains devant soi, tracer lentement des cercles avec les deux mains pour mobiliser les poignets.</string>
+    <string name="cat_wrist_prep_circles_cues">Gardez les avant-bras immobiles et ne bougez que les mains\nFaites des cercles seulement aussi grands que c’est confortable\nChangez de sens à mi-parcours ; chaque cercle complet compte pour un</string>
+    <string name="cat_wrist_prep_hand_openers">Ouverture des mains</string>
+    <string name="cat_wrist_prep_hand_openers_desc">Bras devant soi, fermer les deux mains en poings souples puis les ouvrir en écartant largement les doigts.</string>
+    <string name="cat_wrist_prep_hand_openers_cues">Fermez les mains doucement, inutile de serrer fort\nÉcartez les doigts seulement aussi loin que c’est confortable\nChaque fermeture et ouverture compte pour une</string>
+    <string name="cat_wrist_prep_forearm_turns">Rotations des avant-bras</string>
+    <string name="cat_wrist_prep_forearm_turns_desc">Coudes fléchis le long du corps, tourner les deux paumes vers le plafond puis vers le sol, de façon que les avant-bras pivotent.</string>
+    <string name="cat_wrist_prep_forearm_turns_cues">Gardez les coudes collés au corps\nTournez seulement aussi loin que c’est confortable dans chaque sens\nPaumes vers le haut puis retour vers le bas compte pour un</string>
+    <string name="cat_wrist_prep_side_tilts">Inclinaisons latérales du poignet</string>
+    <string name="cat_wrist_prep_side_tilts_desc">Bras devant soi, paumes vers le bas, incliner lentement les deux mains vers le côté du pouce puis vers le côté du petit doigt.</string>
+    <string name="cat_wrist_prep_side_tilts_cues">Gardez les mains à plat, comme posées sur une table\nInclinez seulement aussi loin que c’est confortable de chaque côté\nUne inclinaison de chaque côté compte pour une</string>
+    <string name="cat_wrist_prep_palms_together">Étirement paumes jointes</string>
+    <string name="cat_wrist_prep_palms_together_desc">Paumes jointes devant la poitrine, abaisser lentement les mains vers la taille pour étirer l’intérieur des avant-bras.</string>
+    <string name="cat_wrist_prep_palms_together_cues">Gardez les paumes légèrement pressées l’une contre l’autre, coudes écartés\nAbaissez les mains seulement aussi loin que c’est confortable\nRespirez lentement et arrêtez si cela fait mal</string>
+    <string name="cat_wrist_prep_floor_press">Appui des doigts au sol</string>
+    <string name="cat_wrist_prep_floor_press_desc">À quatre pattes, les hanches reculées vers les talons, appuyer les doigts écartés contre le sol puis les relâcher.</string>
+    <string name="cat_wrist_prep_floor_press_cues">Reculez pour que peu de poids repose sur les mains\nAppuyez la base de chaque doigt vers le bas, puis relâchez\nChaque appui compte pour un ; arrêtez si cela fait mal</string>
+    <string name="cat_wrist_prep_finger_lifts">Levées de doigts à quatre pattes</string>
+    <string name="cat_wrist_prep_finger_lifts_desc">À quatre pattes, les hanches reculées vers les talons, soulever tous les doigts du sol tandis que les paumes restent posées.</string>
+    <string name="cat_wrist_prep_finger_lifts_cues">Reculez pour que peu de poids repose sur les mains\nGardez le talon de chaque main au sol\nLevez et abaissez lentement ; chaque levée compte pour une ; arrêtez si cela fait mal</string>
 </resources>

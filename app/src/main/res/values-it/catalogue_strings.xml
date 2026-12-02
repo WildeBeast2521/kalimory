@@ -632,4 +632,26 @@
     <string name="cat_crawl_leopard">Camminata del leopardo</string>
     <string name="cat_crawl_leopard_desc">Avanzare su mani e piedi con i gomiti piegati a metà e i fianchi e il petto bassi, vicino a terra.</string>
     <string name="cat_crawl_leopard_cues">Dita aperte per alleggerire i polsi; gomiti vicini ai fianchi\nFianchi non più alti delle spalle, sguardo a terra poco più avanti\nAbbassati solo fin dove è comodo; ogni passo con la mano conta come uno</string>
+    <string name="cat_chain_wrist_prep">Preparazione dei polsi</string>
+    <string name="cat_wrist_prep_circles">Cerchi con i polsi</string>
+    <string name="cat_wrist_prep_circles_desc">Seduto o in piedi con i gomiti piegati e le mani davanti, tracciare lentamente cerchi con entrambe le mani per muovere i polsi.</string>
+    <string name="cat_wrist_prep_circles_cues">Tieni fermi gli avambracci e muovi solo le mani\nFai cerchi solo grandi quanto è comodo\nCambia direzione a metà; ogni cerchio completo conta come uno</string>
+    <string name="cat_wrist_prep_hand_openers">Apertura delle mani</string>
+    <string name="cat_wrist_prep_hand_openers_desc">Con le braccia davanti, chiudere entrambe le mani in pugni morbidi, poi aprirle allargando bene le dita.</string>
+    <string name="cat_wrist_prep_hand_openers_cues">Chiudi le mani con delicatezza, non serve stringere forte\nApri le dita solo fin dove è comodo\nOgni chiusura e apertura conta come una</string>
+    <string name="cat_wrist_prep_forearm_turns">Rotazioni degli avambracci</string>
+    <string name="cat_wrist_prep_forearm_turns_desc">Con i gomiti piegati lungo i fianchi, girare entrambi i palmi verso il soffitto e poi verso il pavimento, facendo ruotare gli avambracci.</string>
+    <string name="cat_wrist_prep_forearm_turns_cues">Tieni i gomiti vicini ai fianchi\nRuota solo fin dove è comodo in ogni direzione\nPalmi in alto e di nuovo in basso conta come uno</string>
+    <string name="cat_wrist_prep_side_tilts">Inclinazioni laterali del polso</string>
+    <string name="cat_wrist_prep_side_tilts_desc">Con le braccia davanti e i palmi verso il basso, inclinare lentamente le mani verso il lato del pollice e poi verso quello del mignolo.</string>
+    <string name="cat_wrist_prep_side_tilts_cues">Tieni le mani piatte, come appoggiate su un tavolo\nInclina solo fin dove è comodo da ogni lato\nUn’inclinazione per lato conta come una</string>
+    <string name="cat_wrist_prep_palms_together">Stretching a palmi uniti</string>
+    <string name="cat_wrist_prep_palms_together_desc">Con i palmi uniti davanti al petto, abbassare lentamente le mani verso la vita per allungare l’interno degli avambracci.</string>
+    <string name="cat_wrist_prep_palms_together_cues">Tieni i palmi premuti leggermente l’uno contro l’altro, gomiti all’infuori\nAbbassa le mani solo fin dove è comodo\nRespira lentamente e fermati se fa male</string>
+    <string name="cat_wrist_prep_floor_press">Pressione delle dita a terra</string>
+    <string name="cat_wrist_prep_floor_press_desc">A quattro zampe con le anche indietro verso i talloni, premere le dita aperte contro il pavimento e poi rilassarle.</string>
+    <string name="cat_wrist_prep_floor_press_cues">Siediti indietro in modo che sulle mani ci sia poco peso\nPremi verso il basso la base di ogni dito, poi rilassa\nOgni pressione conta come una; fermati se fa male</string>
+    <string name="cat_wrist_prep_finger_lifts">Sollevamento delle dita a quattro zampe</string>
+    <string name="cat_wrist_prep_finger_lifts_desc">A quattro zampe con le anche indietro verso i talloni, sollevare tutte le dita da terra mentre i palmi restano appoggiati.</string>
+    <string name="cat_wrist_prep_finger_lifts_cues">Siediti indietro in modo che sulle mani ci sia poco peso\nTieni a terra la base dei palmi\nSolleva e abbassa lentamente; ogni sollevamento conta come uno; fermati se fa male</string>
 </resources>

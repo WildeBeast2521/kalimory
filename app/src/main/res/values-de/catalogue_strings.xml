@@ -632,4 +632,26 @@
     <string name="cat_crawl_leopard">Leopardengang</string>
     <string name="cat_crawl_leopard_desc">Auf Händen und Füßen nach vorn krabbeln, die Ellbogen halb gebeugt, Hüfte und Brust tief und nah am Boden.</string>
     <string name="cat_crawl_leopard_cues">Finger spreizen, um die Handgelenke zu entlasten; Ellbogen nah am Körper\nHüfte nicht höher als die Schultern, Blick knapp vor dir auf den Boden\nNur so weit absenken, wie es angenehm ist; jeder Handschritt zählt einmal</string>
+    <string name="cat_chain_wrist_prep">Handgelenk-Vorbereitung</string>
+    <string name="cat_wrist_prep_circles">Handgelenkkreisen</string>
+    <string name="cat_wrist_prep_circles_desc">Im Sitzen oder Stehen mit gebeugten Ellbogen und den Händen vor dir mit beiden Händen langsame Kreise zeichnen, um die Handgelenke zu bewegen.</string>
+    <string name="cat_wrist_prep_circles_cues">Die Unterarme ruhig halten, nur die Hände bewegen\nDie Kreise nur so groß machen, wie es angenehm ist\nNach der Hälfte die Richtung wechseln; jeder ganze Kreis zählt einmal</string>
+    <string name="cat_wrist_prep_hand_openers">Hände öffnen und schließen</string>
+    <string name="cat_wrist_prep_hand_openers_desc">Die Arme vor dir, beide Hände zu lockeren Fäusten schließen, dann öffnen und die Finger weit spreizen.</string>
+    <string name="cat_wrist_prep_hand_openers_cues">Die Hände sanft schließen, kräftiges Drücken ist nicht nötig\nDie Finger nur so weit spreizen, wie es angenehm ist\nJedes Schließen und Öffnen zählt einmal</string>
+    <string name="cat_wrist_prep_forearm_turns">Unterarmdrehungen</string>
+    <string name="cat_wrist_prep_forearm_turns_desc">Mit gebeugten Ellbogen seitlich am Körper beide Handflächen zur Decke und dann zum Boden drehen, sodass die Unterarme rotieren.</string>
+    <string name="cat_wrist_prep_forearm_turns_cues">Die Ellbogen seitlich am Körper lassen\nIn jede Richtung nur so weit drehen, wie es angenehm ist\nHandflächen nach oben und wieder nach unten zählt einmal</string>
+    <string name="cat_wrist_prep_side_tilts">Handgelenk seitlich neigen</string>
+    <string name="cat_wrist_prep_side_tilts_desc">Die Arme vor dir, Handflächen nach unten, beide Hände langsam zur Daumenseite und dann zur Kleinfingerseite neigen.</string>
+    <string name="cat_wrist_prep_side_tilts_cues">Die Hände flach halten, als lägen sie auf einem Tisch\nIn jede Richtung nur so weit neigen, wie es angenehm ist\nJe eine Neigung zu jeder Seite zählt einmal</string>
+    <string name="cat_wrist_prep_palms_together">Dehnung mit aneinanderliegenden Handflächen</string>
+    <string name="cat_wrist_prep_palms_together_desc">Handflächen vor der Brust aneinanderlegen und die Hände langsam Richtung Taille senken, um die Innenseite der Unterarme zu dehnen.</string>
+    <string name="cat_wrist_prep_palms_together_cues">Die Handflächen leicht aneinanderdrücken, Ellbogen nach außen\nDie Hände nur so weit senken, wie es angenehm ist\nLangsam atmen und aufhören, wenn es wehtut</string>
+    <string name="cat_wrist_prep_floor_press">Fingerdruck auf dem Boden</string>
+    <string name="cat_wrist_prep_floor_press_desc">Im Vierfüßlerstand mit der Hüfte zurück Richtung Fersen die gespreizten Finger in den Boden drücken und dann entspannen.</string>
+    <string name="cat_wrist_prep_floor_press_cues">Nach hinten setzen, damit nur wenig Gewicht auf den Händen liegt\nDen Ansatz jedes Fingers nach unten drücken, dann entspannen\nJedes Drücken zählt einmal; aufhören, wenn es wehtut</string>
+    <string name="cat_wrist_prep_finger_lifts">Finger vom Boden heben</string>
+    <string name="cat_wrist_prep_finger_lifts_desc">Im Vierfüßlerstand mit der Hüfte zurück Richtung Fersen alle Finger vom Boden abheben, während die Handflächen unten bleiben.</string>
+    <string name="cat_wrist_prep_finger_lifts_cues">Nach hinten setzen, damit nur wenig Gewicht auf den Händen liegt\nDie Handballen bleiben am Boden\nLangsam anheben und senken; jedes Anheben zählt einmal; aufhören, wenn es wehtut</string>
 </resources>
