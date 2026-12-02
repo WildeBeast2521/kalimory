@@ -549,4 +549,26 @@
     <string name="cat_stretch_lower_half_split">نصف الانشقاق</string>
     <string name="cat_stretch_lower_half_split_desc">الركوع على ركبة واحدة مع مدّ الساق الأمامية، وإرجاع الوركين فوق الركبة الخلفية لتمديد الجزء الخلفي من الفخذ.</string>
     <string name="cat_stretch_lower_half_split_cues">ضع وسادة تحت الركبة الخلفية واليدين على الأرض أو على مكعبات\nأبقِ ظهرك ممدودًا وانحنِ من الوركين\nارجع للخلف بقدر ما هو مريح فقط واثبت على كل جانب</string>
+    <string name="cat_chain_stretch_upper">تمدد الجزء العلوي من الجسم</string>
+    <string name="cat_stretch_upper_cross_body">تمدد الكتف بالذراع المتقاطعة</string>
+    <string name="cat_stretch_upper_cross_body_desc">سحب ذراع مستقيمة عبر الصدر باليد الأخرى لتمديد الجزء الخلفي من الكتف.</string>
+    <string name="cat_stretch_upper_cross_body_cues">أمسك الذراع فوق المرفق أو تحته لا على المفصل\nأبقِ الكتف منخفضًا بعيدًا عن الأذن\nاسحب الذراع بقدر ما هو مريح فقط واثبت على كل جانب</string>
+    <string name="cat_stretch_upper_doorway_chest">تمدد الصدر عند إطار الباب</string>
+    <string name="cat_stretch_upper_doorway_chest_desc">وضع الساعد عموديًا على إطار الباب بمستوى الكتف والالتفاف برفق إلى الجهة المقابلة لتمديد الصدر.</string>
+    <string name="cat_stretch_upper_doorway_chest_cues">المرفق بمستوى الكتف أو أخفض قليلًا ومثني بزاوية قائمة\nتقدّم خطوة وأدر صدرك بقدر ما هو مريح فقط\nأبقِ رقبتك طويلة وأضلاعك للأسفل واثبت على كل جانب</string>
+    <string name="cat_stretch_upper_wrist_palm_up">تمدد الرسغ براحة اليد للأعلى</string>
+    <string name="cat_stretch_upper_wrist_palm_up_desc">مدّ الذراع في الهواء وراحة اليد للأعلى، وسحب الأصابع للخلف برفق باليد الأخرى لتمديد الجزء الداخلي من الساعد.</string>
+    <string name="cat_stretch_upper_wrist_palm_up_cues">الذراع بمستوى الكتف والمرفق مستقيم دون قفل\nاسحب الأصابع للخلف بقدر ما هو مريح فقط\nأبقِ الكتف مسترخيًا واثبت على كل جانب</string>
+    <string name="cat_stretch_upper_wrist_palm_down">تمدد الرسغ براحة اليد للأسفل</string>
+    <string name="cat_stretch_upper_wrist_palm_down_desc">مدّ الذراع في الهواء وراحة اليد للأسفل، وثني اليد نحوك برفق باليد الأخرى لتمديد الجزء الخلفي من الساعد.</string>
+    <string name="cat_stretch_upper_wrist_palm_down_cues">الذراع بمستوى الكتف والمرفق مستقيم دون قفل\nاثنِ اليد للأسفل بقدر ما هو مريح فقط\nأبقِ الكتف مسترخيًا واثبت على كل جانب</string>
+    <string name="cat_stretch_upper_upper_back">تمدد أعلى الظهر جالسًا</string>
+    <string name="cat_stretch_upper_upper_back_desc">الجلوس باستقامة مع تشبيك اليدين أمامك، ودفعهما للأمام وتقويس أعلى الظهر بين لوحي الكتف.</string>
+    <string name="cat_stretch_upper_upper_back_cues">الذراعان بمستوى الصدر وراحتا اليدين للخارج أو للداخل\nقوّس أعلى الظهر فقط ودع رأسك يتبعه دون أن تُسقطه\nمدّ ذراعيك بقدر ما هو مريح فقط</string>
+    <string name="cat_stretch_upper_side_reach">الميل الجانبي جالسًا</string>
+    <string name="cat_stretch_upper_side_reach_desc">الجلوس باستقامة ورفع ذراع واحدة فوق الرأس والميل إلى الجهة المقابلة لتمديد الجانب.</string>
+    <string name="cat_stretch_upper_side_reach_cues">أبقِ عظمتي الجلوس على الأرض أو الكرسي\nمِل مباشرة إلى الجانب لا إلى الأمام\nمدّ ذراعك بقدر ما هو مريح فقط واثبت على كل جانب</string>
+    <string name="cat_stretch_upper_lying_twist">اللفة المستلقية بإسقاط الركبتين</string>
+    <string name="cat_stretch_upper_lying_twist_desc">الاستلقاء على الظهر مع ثني الركبتين، وترك الركبتين تهبطان إلى جانب واحد والبقاء هكذا مع بقاء الكتفين على الأرض.</string>
+    <string name="cat_stretch_upper_lying_twist_cues">الذراعان مفتوحتان والكتفان على الأرض\nدع الركبتين تهبطان بقدر ما هو مريح فقط؛ وسادة تحتهما تساعد\nاثبت ثم أعد الركبتين إلى المنتصف بعضلات البطن ثم نفّذ الجانب الآخر</string>
 </resources>

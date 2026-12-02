@@ -549,4 +549,26 @@
     <string name="cat_stretch_lower_half_split">Полушпагат</string>
     <string name="cat_stretch_lower_half_split_desc">Стоя на одном колене с прямой передней ногой, отодвигать таз назад над задним коленом, чтобы растянуть заднюю поверхность бедра.</string>
     <string name="cat_stretch_lower_half_split_cues">Подложите подушку под заднее колено, руки на пол или блоки\nДержите спину длинной и наклоняйтесь от таза\nОтодвигайтесь назад только в комфортном диапазоне; выполните на каждую сторону</string>
+    <string name="cat_chain_stretch_upper">Растяжка верха тела</string>
+    <string name="cat_stretch_upper_cross_body">Растяжка плеча рукой через грудь</string>
+    <string name="cat_stretch_upper_cross_body_desc">Притягивать прямую руку через грудь другой рукой, чтобы растянуть заднюю часть плеча.</string>
+    <string name="cat_stretch_upper_cross_body_cues">Держите руку выше или ниже локтя, не на суставе\nДержите плечо опущенным, подальше от уха\nПритягивайте руку только в комфортном диапазоне; выполните на каждую сторону</string>
+    <string name="cat_stretch_upper_doorway_chest">Растяжка груди в дверном проёме</string>
+    <string name="cat_stretch_upper_doorway_chest_desc">Поставить предплечье вертикально на дверной косяк на уровне плеча и мягко повернуться в противоположную сторону, чтобы растянуть грудь.</string>
+    <string name="cat_stretch_upper_doorway_chest_cues">Локоть на уровне плеча или чуть ниже, согнут под прямым углом\nСделайте шаг вперёд и поворачивайте грудь только в комфортном диапазоне\nШея длинная, рёбра опущены; выполните на каждую сторону</string>
+    <string name="cat_stretch_upper_wrist_palm_up">Растяжка запястья ладонью вверх</string>
+    <string name="cat_stretch_upper_wrist_palm_up_desc">Вытянуть руку вперёд ладонью вверх и другой рукой мягко отводить пальцы назад, чтобы растянуть внутреннюю часть предплечья.</string>
+    <string name="cat_stretch_upper_wrist_palm_up_cues">Рука на уровне плеча, локоть прямой, но не заблокирован\nОтводите пальцы назад только в комфортном диапазоне\nПлечо расслаблено; выполните на каждую сторону</string>
+    <string name="cat_stretch_upper_wrist_palm_down">Растяжка запястья ладонью вниз</string>
+    <string name="cat_stretch_upper_wrist_palm_down_desc">Вытянуть руку вперёд ладонью вниз и другой рукой мягко сгибать кисть к себе, чтобы растянуть наружную часть предплечья.</string>
+    <string name="cat_stretch_upper_wrist_palm_down_cues">Рука на уровне плеча, локоть прямой, но не заблокирован\nСгибайте кисть вниз только в комфортном диапазоне\nПлечо расслаблено; выполните на каждую сторону</string>
+    <string name="cat_stretch_upper_upper_back">Растяжка верха спины сидя</string>
+    <string name="cat_stretch_upper_upper_back_desc">Сидя прямо со сцепленными перед собой руками, вытягивать их вперёд и округлять верх спины между лопатками.</string>
+    <string name="cat_stretch_upper_upper_back_cues">Руки на уровне груди, ладони наружу или внутрь\nОкругляйте только верх спины, голова следует за ним, не роняйте её\nТянитесь вперёд только в комфортном диапазоне</string>
+    <string name="cat_stretch_upper_side_reach">Боковой наклон сидя</string>
+    <string name="cat_stretch_upper_side_reach_desc">Сидя прямо, поднять одну руку над головой и наклониться в противоположную сторону, чтобы растянуть бок.</string>
+    <string name="cat_stretch_upper_side_reach_cues">Обе седалищные кости остаются на полу или стуле\nНаклоняйтесь строго в сторону, не вперёд\nТянитесь только в комфортном диапазоне; выполните на каждую сторону</string>
+    <string name="cat_stretch_upper_lying_twist">Скручивание лёжа, колени в сторону</string>
+    <string name="cat_stretch_upper_lying_twist_desc">Лёжа на спине с согнутыми коленями, опустить оба колена в одну сторону и оставаться так, плечи на полу.</string>
+    <string name="cat_stretch_upper_lying_twist_cues">Руки широко в стороны, оба плеча лежат на полу\nОпускайте колени только в комфортном диапазоне; подушка под ними поможет\nЗадержитесь, верните колени к центру прессом и выполните на другую сторону</string>
 </resources>

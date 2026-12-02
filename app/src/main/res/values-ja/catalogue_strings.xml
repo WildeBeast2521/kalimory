@@ -549,4 +549,26 @@
     <string name="cat_stretch_lower_half_split">ハーフスプリット</string>
     <string name="cat_stretch_lower_half_split_desc">片膝立ちで前の脚を伸ばし、腰を後ろの膝の上へ引いて、太ももの裏側を伸ばします。</string>
     <string name="cat_stretch_lower_half_split_cues">後ろの膝の下にクッション、手は床かブロックに置く\n背中を長く保ち、股関節から曲げる\n後ろに引くのは心地よい範囲だけ。左右それぞれ保つ</string>
+    <string name="cat_chain_stretch_upper">上半身のストレッチ</string>
+    <string name="cat_stretch_upper_cross_body">クロスボディ肩ストレッチ</string>
+    <string name="cat_stretch_upper_cross_body_desc">伸ばした片腕を、もう一方の手で胸の前に引き寄せ、肩の後ろ側を伸ばします。</string>
+    <string name="cat_stretch_upper_cross_body_cues">腕は肘の上か下を持ち、関節そのものは持たない\n肩は下げたまま、耳から遠ざける\n腕を引き寄せるのは心地よい範囲だけ。左右それぞれ保つ</string>
+    <string name="cat_stretch_upper_doorway_chest">ドア枠での胸ストレッチ</string>
+    <string name="cat_stretch_upper_doorway_chest_desc">前腕を肩の高さでドア枠に縦にあて、反対側へゆっくり体をひねって、胸を伸ばします。</string>
+    <string name="cat_stretch_upper_doorway_chest_cues">肘は肩の高さかやや下で、直角に曲げる\n一歩前に出て、胸をひねるのは心地よい範囲だけ\n首を長く、肋骨は下げたまま。左右それぞれ保つ</string>
+    <string name="cat_stretch_upper_wrist_palm_up">手のひらを上にした手首ストレッチ</string>
+    <string name="cat_stretch_upper_wrist_palm_up_desc">腕を前に伸ばして手のひらを上に向け、反対の手で指をそっと後ろに引いて、前腕の内側を伸ばします。</string>
+    <string name="cat_stretch_upper_wrist_palm_up_cues">腕は肩の高さ、肘は伸ばすが固めない\n指を後ろに引くのは心地よい範囲だけ\n肩の力を抜き、左右それぞれ保つ</string>
+    <string name="cat_stretch_upper_wrist_palm_down">手のひらを下にした手首ストレッチ</string>
+    <string name="cat_stretch_upper_wrist_palm_down_desc">腕を前に伸ばして手のひらを下に向け、反対の手で手首をそっと自分の方へ曲げて、前腕の外側を伸ばします。</string>
+    <string name="cat_stretch_upper_wrist_palm_down_cues">腕は肩の高さ、肘は伸ばすが固めない\n手を下に曲げるのは心地よい範囲だけ\n肩の力を抜き、左右それぞれ保つ</string>
+    <string name="cat_stretch_upper_upper_back">座って行う上背部ストレッチ</string>
+    <string name="cat_stretch_upper_upper_back_desc">背筋を伸ばして座り、両手を前で組んで押し出し、肩甲骨の間の上背部を丸めます。</string>
+    <string name="cat_stretch_upper_upper_back_cues">腕は胸の高さ、手のひらは外向きでも内向きでもよい\n丸めるのは上背部だけ。頭は落とさずについてくる\n腕を伸ばすのは心地よい範囲だけ</string>
+    <string name="cat_stretch_upper_side_reach">座って行う体側ストレッチ</string>
+    <string name="cat_stretch_upper_side_reach_desc">背筋を伸ばして座り、片腕を頭の上に伸ばして反対側へ傾け、体の側面を伸ばします。</string>
+    <string name="cat_stretch_upper_side_reach_cues">両方の坐骨を床か椅子につけたまま\n前ではなく、まっすぐ横に傾ける\n伸ばすのは心地よい範囲だけ。左右それぞれ保つ</string>
+    <string name="cat_stretch_upper_lying_twist">仰向けの膝倒しツイスト</string>
+    <string name="cat_stretch_upper_lying_twist_desc">仰向けに寝て膝を曲げ、両膝を片側に倒してそのまま保ちます。肩は床につけたまま。</string>
+    <string name="cat_stretch_upper_lying_twist_cues">腕は横に広げ、両肩を床につける\n膝を倒すのは心地よい範囲だけ。下にクッションを置くと楽\n保ったら、お腹の力で膝を中央に戻し、反対側も行う</string>
 </resources>
