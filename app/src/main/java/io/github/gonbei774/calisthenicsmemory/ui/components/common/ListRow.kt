@@ -21,8 +21,11 @@ import io.github.gonbei774.calisthenicsmemory.ui.theme.Sizes
 import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
 
 /**
- * The app's list row: a [leading] slot that is kept even when empty (so titles line up), a [title]
- * with optional [supporting] text that takes the remaining width, and a [trailing] control. With
+ * The app's list row: an optional [leading] icon or badge, a [title] with optional [supporting] text
+ * that takes the remaining width, and a [trailing] control. A row without a leading part has no empty
+ * slot: its text starts at the row's own inset, like a heading's text starts at the page gutter. Rows
+ * of one group are either all with a leading part or all without; a group that mixes them passes
+ * [leadingSize] so the titles still line up (docs/ux.md, Indentation). With
  * [onClick] the whole row is the button; without it, the controls inside are. A name wraps and is never
  * cut; [titleLines] caps it only where a row must stay short. With [stackTrailing], a trailing control made of buttons moves
  * under the text at a large font, so a name keeps the whole width; small controls such as a switch or
@@ -35,7 +38,7 @@ fun ListRow(
     modifier: Modifier = Modifier,
     supporting: String? = null,
     leading: (@Composable () -> Unit)? = null,
-    leadingSize: Dp = Sizes.icon,
+    leadingSize: Dp? = null,
     onClick: (() -> Unit)? = null,
     enabled: Boolean = true,
     titleLines: Int = Int.MAX_VALUE,
@@ -50,7 +53,8 @@ fun ListRow(
             }
         }
     }
-    val lead: @Composable () -> Unit = { Box(Modifier.size(leadingSize), contentAlignment = Alignment.Center) { leading?.invoke() } }
+    val slot = leadingSize ?: if (leading != null) Sizes.icon else null
+    val lead: @Composable () -> Unit = { if (slot != null) Box(Modifier.size(slot), contentAlignment = Alignment.Center) { leading?.invoke() } }
     val padded = modifier
         .fillMaxWidth()
         .defaultMinSize(minHeight = Sizes.row)

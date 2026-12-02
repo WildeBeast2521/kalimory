@@ -35,8 +35,8 @@ import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
 /*
  * The rows of a settings screen. A screen is a few groups, each a heading above one card whose rows sit
  * inside it, as on the Library tab, and every row is built the same way: a leading icon, a title with an
- * optional description under it, and a control at the end. The icon slot is always kept, so titles line
- * up whether or not a row has an icon.
+ * optional description under it, and a control at the end. A heading sits on the card's left edge, and a
+ * row without an icon has no empty icon slot (docs/ux.md, Indentation).
  */
 
 /** One card that holds related rows, for a screen whose title already names them. */
@@ -55,7 +55,7 @@ fun SettingsGroup(title: String, modifier: Modifier = Modifier, content: @Compos
             text = title,
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = Spacing.s).semantics { heading() },
+            modifier = Modifier.semantics { heading() },
         )
         SettingsCard(content = content)
     }

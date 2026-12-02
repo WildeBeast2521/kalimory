@@ -34,11 +34,28 @@ style, use the style.
 - **Group related rows in one card** (`surfaceContainerLow`, large corners), as the Library tab does.
   One card per section, not one per row. Rows are separated by space, not dividers.
   `SettingsGroup` and `SettingRow` build this for settings screens.
-- **Rows keep one shape:** a leading slot (kept even when empty, so titles line up), a text column
-  that takes the remaining width, and a trailing slot. `InfoActionRow` and `SettingRow` do this.
+- **Rows keep one shape:** an optional leading icon or badge, a text column that takes the remaining
+  width, and a trailing control. `InfoActionRow` and `SettingRow` do this.
 - **Shapes** come from the theme: `MaterialTheme.shapes`. Chips and tags are small, text fields and
   inner rows medium, cards large, and every button is a pill. Do not write `RoundedCornerShape(12.dp)`
   where a theme shape has that radius.
+
+## Indentation
+
+One rule decides where text starts, so no screen has its own.
+
+- **The page gutter is 16 dp.** The screen title, intro text, section headings, search fields, cards and
+  full-width buttons all start on it. Nothing is indented "a little" from it.
+- **A heading sits on the left edge of the card it names**, never inside it (`SectionHeading`,
+  `SettingsGroup`). An empty-state card sits on the gutter too.
+- **Inside a card, text is 16 dp from the card's edge.** That is the only inset a row has.
+- **A row with an icon or badge puts its text after it; a row without one has no empty slot.** The
+  titles of one card are either all after an icon or all at the card inset. A card that mixes them gives
+  every row the icon slot with `leadingSize`, so the titles line up.
+- **A sheet's content starts where its title does.** A note under a heading is as far in as the heading.
+
+`IndentationTest` checks these on the shared parts. A screen that needs another inset says why in a
+comment and is listed in the test, never silently.
 
 ## Colour
 
