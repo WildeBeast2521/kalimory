@@ -1260,6 +1260,74 @@ object Catalogue {
                 ),
             ),
         ),
+        CatalogueChain(
+            "mobility_prep_upper", R.string.cat_chain_mobility_prep_upper, MovementPattern.MOBILITY,
+            listOf(
+                CatalogueStep(
+                    "mobility_prep_upper.arm_circles", "mobility_prep_upper", R.string.cat_mobility_prep_upper_arm_circles, R.string.cat_mobility_prep_upper_arm_circles_desc, R.string.cat_mobility_prep_upper_arm_circles_cues,
+                    DYNAMIC, BILATERAL, difficulty = 1,
+                    working = Standard(2, 10), moveOn = Standard(2, 20),
+                    primaryMuscles = setOf(Muscle.SHOULDERS), secondaryMuscles = setOf(Muscle.TRAPS),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "mobility_prep_upper.open_book", "mobility_prep_upper", R.string.cat_mobility_prep_upper_open_book, R.string.cat_mobility_prep_upper_open_book_desc, R.string.cat_mobility_prep_upper_open_book_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 1,
+                    working = Standard(2, 8), moveOn = Standard(2, 12),
+                    primaryMuscles = setOf(Muscle.MIDDLE_BACK), secondaryMuscles = setOf(Muscle.CHEST, Muscle.SHOULDERS),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "mobility_prep_upper.cat_cow", "mobility_prep_upper", R.string.cat_mobility_prep_upper_cat_cow, R.string.cat_mobility_prep_upper_cat_cow_desc, R.string.cat_mobility_prep_upper_cat_cow_cues,
+                    DYNAMIC, BILATERAL, difficulty = 1,
+                    working = Standard(2, 8), moveOn = Standard(2, 12),
+                    primaryMuscles = setOf(Muscle.LOWER_BACK, Muscle.ABDOMINALS), secondaryMuscles = setOf(Muscle.MIDDLE_BACK),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "mobility_prep_upper.scapular_pushup", "mobility_prep_upper", R.string.cat_mobility_prep_upper_scapular_pushup, R.string.cat_mobility_prep_upper_scapular_pushup_desc, R.string.cat_mobility_prep_upper_scapular_pushup_cues,
+                    DYNAMIC, BILATERAL, difficulty = 2,
+                    working = Standard(2, 8), moveOn = Standard(2, 12),
+                    primaryMuscles = setOf(Muscle.SHOULDERS), secondaryMuscles = setOf(Muscle.CHEST, Muscle.TRAPS),
+                    equipment = emptySet(),
+                ),
+            ),
+            progression = false,
+        ),
+        CatalogueChain(
+            "mobility_prep_lower", R.string.cat_chain_mobility_prep_lower, MovementPattern.MOBILITY,
+            listOf(
+                CatalogueStep(
+                    "mobility_prep_lower.ankle_rocks", "mobility_prep_lower", R.string.cat_mobility_prep_lower_ankle_rocks, R.string.cat_mobility_prep_lower_ankle_rocks_desc, R.string.cat_mobility_prep_lower_ankle_rocks_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 1,
+                    working = Standard(2, 10), moveOn = Standard(2, 20),
+                    primaryMuscles = setOf(Muscle.CALVES), secondaryMuscles = emptySet(),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "mobility_prep_lower.hip_circles", "mobility_prep_lower", R.string.cat_mobility_prep_lower_hip_circles, R.string.cat_mobility_prep_lower_hip_circles_desc, R.string.cat_mobility_prep_lower_hip_circles_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 1,
+                    working = Standard(2, 8), moveOn = Standard(2, 12),
+                    primaryMuscles = setOf(Muscle.GLUTES), secondaryMuscles = setOf(Muscle.ABDUCTORS, Muscle.ADDUCTORS),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "mobility_prep_lower.leg_swings", "mobility_prep_lower", R.string.cat_mobility_prep_lower_leg_swings, R.string.cat_mobility_prep_lower_leg_swings_desc, R.string.cat_mobility_prep_lower_leg_swings_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 1,
+                    working = Standard(2, 10), moveOn = Standard(2, 15),
+                    primaryMuscles = setOf(Muscle.HAMSTRINGS), secondaryMuscles = setOf(Muscle.QUADRICEPS, Muscle.GLUTES),
+                    equipment = setOf(Equipment.WALL),
+                ),
+                CatalogueStep(
+                    "mobility_prep_lower.lunge_rotation", "mobility_prep_lower", R.string.cat_mobility_prep_lower_lunge_rotation, R.string.cat_mobility_prep_lower_lunge_rotation_desc, R.string.cat_mobility_prep_lower_lunge_rotation_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 2,
+                    working = Standard(2, 5), moveOn = Standard(2, 10),
+                    primaryMuscles = setOf(Muscle.GLUTES, Muscle.QUADRICEPS), secondaryMuscles = setOf(Muscle.ABDOMINALS, Muscle.HAMSTRINGS),
+                    equipment = emptySet(),
+                ),
+            ),
+            progression = false,
+        ),
     )
 
     private val stepsById: Map<String, CatalogueStep> = chains.flatMap { it.steps }.associateBy { it.id }
