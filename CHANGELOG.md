@@ -53,6 +53,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Fixed
 
+- In Spanish and French the plank and the full planche have different names, so both can be added to your exercises. ([#361](https://github.com/WildeBeast2521/kalimory/pull/361))
 - Long German and Russian words break at a syllable instead of mid-word, and the Share tab names are no longer cut off at large text. ([#310](https://github.com/WildeBeast2521/kalimory/pull/310))
 - Choice buttons and "Last" values are no longer cut off at large text sizes. ([#309](https://github.com/WildeBeast2521/kalimory/pull/309))
 
