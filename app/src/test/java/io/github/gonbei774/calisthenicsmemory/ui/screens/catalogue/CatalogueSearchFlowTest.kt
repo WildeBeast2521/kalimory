@@ -46,7 +46,9 @@ class CatalogueSearchFlowTest {
 
         val result = hasText("Diamond push-up") and hasClickAction()
         waitFor(result)
-        compose.onNode(hasText("Push-up · Step 5 of 9")).assertExists()
+        val push = io.github.gonbei774.calisthenicsmemory.data.catalogue.Catalogue.chain("push")!!
+        val number = push.steps.indexOfFirst { it.id == "push.diamond" } + 1
+        compose.onNode(hasText("Push-up · Step $number of ${push.steps.size}")).assertExists()
         compose.onNode(result).performClick()
         waitFor(hasText("How to do it"))
         compose.onNode(hasText("Add to my exercises") and hasClickAction()).performScrollTo().performClick()

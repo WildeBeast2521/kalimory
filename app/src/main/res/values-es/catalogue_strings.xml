@@ -144,7 +144,7 @@
     <string name="cat_core_dead_bug">Dead bug</string>
     <string name="cat_core_dead_bug_desc">Tumbado boca arriba con brazos y rodillas en alto, bajar el brazo y la pierna opuestos manteniendo la espalda plana.</string>
     <string name="cat_core_dead_bug_cues">Presiona la zona lumbar contra el suelo\nMuévete despacio, suelta el aire al estirarte\nAlterna los lados</string>
-    <string name="cat_core_plank">Plancha</string>
+    <string name="cat_core_plank">Plancha frontal</string>
     <string name="cat_core_plank_desc">Mantener el cuerpo recto sobre los antebrazos y las puntas de los pies.</string>
     <string name="cat_core_plank_cues">Codos bajo los hombros\nAprieta los glúteos y contrae el abdomen\nNo dejes caer la cadera</string>
     <string name="cat_core_hollow_tuck">Hollow hold encogido</string>
