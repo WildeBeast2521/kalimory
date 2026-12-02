@@ -549,4 +549,26 @@
     <string name="cat_stretch_lower_half_split">Demi-grand écart</string>
     <string name="cat_stretch_lower_half_split_desc">Un genou à terre, jambe avant tendue, reculer les hanches au-dessus du genou arrière pour étirer l’arrière de la cuisse.</string>
     <string name="cat_stretch_lower_half_split_cues">Mettez un coussin sous le genou arrière, les mains au sol ou sur des blocs\nGardez le dos long et pliez depuis les hanches\nReculez seulement aussi loin que c’est confortable et tenez de chaque côté</string>
+    <string name="cat_chain_stretch_upper">Étirements du haut du corps</string>
+    <string name="cat_stretch_upper_cross_body">Étirement d’épaule bras croisé</string>
+    <string name="cat_stretch_upper_cross_body_desc">Ramener un bras tendu en travers de la poitrine avec l’autre main, pour étirer l’arrière de l’épaule.</string>
+    <string name="cat_stretch_upper_cross_body_cues">Tenez le bras au-dessus ou au-dessous du coude, pas sur l’articulation\nGardez l’épaule basse, loin de l’oreille\nRamenez le bras seulement aussi loin que c’est confortable et tenez de chaque côté</string>
+    <string name="cat_stretch_upper_doorway_chest">Étirement de la poitrine au chambranle</string>
+    <string name="cat_stretch_upper_doorway_chest_desc">Poser un avant-bras à la verticale sur un chambranle à hauteur d’épaule et se tourner doucement du côté opposé pour étirer la poitrine.</string>
+    <string name="cat_stretch_upper_doorway_chest_cues">Coude à hauteur d’épaule ou un peu plus bas, plié à angle droit\nAvancez d’un pas et tournez la poitrine seulement aussi loin que c’est confortable\nGardez la nuque longue et les côtes basses, et tenez de chaque côté</string>
+    <string name="cat_stretch_upper_wrist_palm_up">Étirement du poignet, paume vers le haut</string>
+    <string name="cat_stretch_upper_wrist_palm_up_desc">Bras tendu devant soi, paume vers le haut, ramener doucement les doigts en arrière avec l’autre main pour étirer l’intérieur de l’avant-bras.</string>
+    <string name="cat_stretch_upper_wrist_palm_up_cues">Bras à hauteur d’épaule, coude tendu mais souple\nRamenez les doigts en arrière seulement aussi loin que c’est confortable\nGardez l’épaule détendue et tenez de chaque côté</string>
+    <string name="cat_stretch_upper_wrist_palm_down">Étirement du poignet, paume vers le bas</string>
+    <string name="cat_stretch_upper_wrist_palm_down_desc">Bras tendu devant soi, paume vers le bas, replier la main vers soi avec l’autre main pour étirer l’arrière de l’avant-bras.</string>
+    <string name="cat_stretch_upper_wrist_palm_down_cues">Bras à hauteur d’épaule, coude tendu mais souple\nRepliez la main vers le bas seulement aussi loin que c’est confortable\nGardez l’épaule détendue et tenez de chaque côté</string>
+    <string name="cat_stretch_upper_upper_back">Étirement du haut du dos assis</string>
+    <string name="cat_stretch_upper_upper_back_desc">Assis droit, mains jointes devant soi, les pousser vers l’avant et arrondir le haut du dos entre les omoplates.</string>
+    <string name="cat_stretch_upper_upper_back_cues">Bras à hauteur de poitrine, paumes vers l’extérieur ou l’intérieur\nN’arrondissez que le haut du dos et laissez la tête suivre sans la laisser tomber\nAllongez les bras seulement aussi loin que c’est confortable</string>
+    <string name="cat_stretch_upper_side_reach">Étirement latéral assis</string>
+    <string name="cat_stretch_upper_side_reach_desc">Assis droit, lever un bras au-dessus de la tête et s’incliner de l’autre côté pour étirer le long du flanc.</string>
+    <string name="cat_stretch_upper_side_reach_cues">Gardez les deux ischions sur le sol ou la chaise\nInclinez-vous droit sur le côté, pas vers l’avant\nÉtirez-vous seulement aussi loin que c’est confortable et tenez de chaque côté</string>
+    <string name="cat_stretch_upper_lying_twist">Torsion allongée genoux sur le côté</string>
+    <string name="cat_stretch_upper_lying_twist_desc">Allongé sur le dos, genoux fléchis, laisser les deux genoux tomber d’un côté et y rester, épaules au sol.</string>
+    <string name="cat_stretch_upper_lying_twist_cues">Bras écartés, les deux épaules reposent au sol\nLaissez les genoux descendre seulement aussi loin que c’est confortable ; un coussin dessous aide\nTenez, ramenez les genoux au centre avec le ventre, puis faites l’autre côté</string>
 </resources>

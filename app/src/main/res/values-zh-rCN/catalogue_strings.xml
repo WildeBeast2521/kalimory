@@ -549,4 +549,26 @@
     <string name="cat_stretch_lower_half_split">半劈叉</string>
     <string name="cat_stretch_lower_half_split_desc">单膝跪地，前腿伸直，把髋部向后坐到后膝上方，拉伸大腿后侧。</string>
     <string name="cat_stretch_lower_half_split_cues">在后膝下放垫子，双手放在地面或瑜伽砖上\n保持背部伸长，从髋部折叠\n只在舒适范围内向后坐，两侧各保持一次</string>
+    <string name="cat_chain_stretch_upper">上半身拉伸</string>
+    <string name="cat_stretch_upper_cross_body">横过胸前的肩部拉伸</string>
+    <string name="cat_stretch_upper_cross_body_desc">用另一只手把一条伸直的手臂拉过胸前，拉伸肩部后侧。</string>
+    <string name="cat_stretch_upper_cross_body_cues">抓住肘关节上方或下方，不要压在关节上\n肩膀下沉，远离耳朵\n只在舒适范围内把手臂拉近，两侧各保持一次</string>
+    <string name="cat_stretch_upper_doorway_chest">门框胸部拉伸</string>
+    <string name="cat_stretch_upper_doorway_chest_desc">前臂竖直放在与肩同高的门框上，轻轻向另一侧转身，拉伸胸部。</string>
+    <string name="cat_stretch_upper_doorway_chest_cues">肘部与肩同高或略低，弯成直角\n向前迈一步，只在舒适范围内转胸\n颈部放长，肋骨下沉，两侧各保持一次</string>
+    <string name="cat_stretch_upper_wrist_palm_up">掌心向上的手腕拉伸</string>
+    <string name="cat_stretch_upper_wrist_palm_up_desc">手臂向前伸出，掌心向上，用另一只手轻轻把手指往后扳，拉伸前臂内侧。</string>
+    <string name="cat_stretch_upper_wrist_palm_up_cues">手臂与肩同高，肘部伸直但不要锁死\n只在舒适范围内把手指往后扳\n肩膀放松，两侧各保持一次</string>
+    <string name="cat_stretch_upper_wrist_palm_down">掌心向下的手腕拉伸</string>
+    <string name="cat_stretch_upper_wrist_palm_down_desc">手臂向前伸出，掌心向下，用另一只手轻轻把手向自己方向弯，拉伸前臂外侧。</string>
+    <string name="cat_stretch_upper_wrist_palm_down_cues">手臂与肩同高，肘部伸直但不要锁死\n只在舒适范围内把手向下弯\n肩膀放松，两侧各保持一次</string>
+    <string name="cat_stretch_upper_upper_back">坐姿上背部拉伸</string>
+    <string name="cat_stretch_upper_upper_back_desc">坐直，双手在身前十指交扣，向前推并让两侧肩胛骨之间的上背部圆起来。</string>
+    <string name="cat_stretch_upper_upper_back_cues">手臂与胸同高，掌心向外或向内\n只圆起上背部，头自然跟随，不要垂下\n只在舒适范围内向前伸</string>
+    <string name="cat_stretch_upper_side_reach">坐姿侧屈</string>
+    <string name="cat_stretch_upper_side_reach_desc">坐直，一只手臂举过头顶并向另一侧倾斜，拉伸身体侧面。</string>
+    <string name="cat_stretch_upper_side_reach_cues">两侧坐骨都留在地面或椅子上\n笔直向侧面倾，不要向前\n只在舒适范围内伸展，两侧各保持一次</string>
+    <string name="cat_stretch_upper_lying_twist">仰卧屈膝倒膝扭转</string>
+    <string name="cat_stretch_upper_lying_twist_desc">仰卧屈膝，让双膝一起落向一侧并停在那里，肩膀贴地。</string>
+    <string name="cat_stretch_upper_lying_twist_cues">双臂向两侧展开，双肩贴地\n只在舒适范围内让膝盖下落；膝下垫个垫子会更舒服\n保持后用腹部把膝盖带回中间，再做另一侧</string>
 </resources>

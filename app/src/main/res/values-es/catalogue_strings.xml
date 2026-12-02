@@ -549,4 +549,26 @@
     <string name="cat_stretch_lower_half_split">Medio spagat</string>
     <string name="cat_stretch_lower_half_split_desc">Con una rodilla en el suelo y la pierna delantera estirada, llevar las caderas hacia atrás sobre la rodilla trasera para estirar la parte trasera del muslo.</string>
     <string name="cat_stretch_lower_half_split_cues">Pon un cojín bajo la rodilla trasera y las manos en el suelo o en bloques\nMantén la espalda larga y flexiona desde las caderas\nÉchate hacia atrás solo hasta donde resulte cómodo y mantén en cada lado</string>
+    <string name="cat_chain_stretch_upper">Estiramientos del tren superior</string>
+    <string name="cat_stretch_upper_cross_body">Estiramiento de hombro con brazo cruzado</string>
+    <string name="cat_stretch_upper_cross_body_desc">Llevar un brazo estirado a través del pecho con la otra mano, para estirar la parte trasera del hombro.</string>
+    <string name="cat_stretch_upper_cross_body_cues">Sujeta el brazo por encima o por debajo del codo, no en la articulación\nMantén el hombro bajo, lejos de la oreja\nAcerca el brazo solo hasta donde resulte cómodo y mantén en cada lado</string>
+    <string name="cat_stretch_upper_doorway_chest">Estiramiento de pecho en el marco de la puerta</string>
+    <string name="cat_stretch_upper_doorway_chest_desc">Apoyar un antebrazo en vertical en el marco de una puerta a la altura del hombro y girar con suavidad hacia el lado contrario, para estirar el pecho.</string>
+    <string name="cat_stretch_upper_doorway_chest_cues">Codo a la altura del hombro o algo más bajo, doblado en ángulo recto\nDa un paso adelante y gira el pecho solo hasta donde resulte cómodo\nMantén el cuello largo y las costillas abajo, y aguanta en cada lado</string>
+    <string name="cat_stretch_upper_wrist_palm_up">Estiramiento de muñeca con palma hacia arriba</string>
+    <string name="cat_stretch_upper_wrist_palm_up_desc">Con el brazo estirado en el aire y la palma hacia arriba, llevar suavemente los dedos hacia atrás con la otra mano para estirar el interior del antebrazo.</string>
+    <string name="cat_stretch_upper_wrist_palm_up_cues">Brazo a la altura del hombro, codo estirado pero sin bloquear\nLleva los dedos hacia atrás solo hasta donde resulte cómodo\nMantén el hombro relajado y aguanta en cada lado</string>
+    <string name="cat_stretch_upper_wrist_palm_down">Estiramiento de muñeca con palma hacia abajo</string>
+    <string name="cat_stretch_upper_wrist_palm_down_desc">Con el brazo estirado en el aire y la palma hacia abajo, flexionar la mano hacia ti con la otra mano para estirar el dorso del antebrazo.</string>
+    <string name="cat_stretch_upper_wrist_palm_down_cues">Brazo a la altura del hombro, codo estirado pero sin bloquear\nFlexiona la mano hacia abajo solo hasta donde resulte cómodo\nMantén el hombro relajado y aguanta en cada lado</string>
+    <string name="cat_stretch_upper_upper_back">Estiramiento de espalda alta sentado</string>
+    <string name="cat_stretch_upper_upper_back_desc">Sentado erguido con las manos entrelazadas al frente, empujarlas hacia delante y redondear la parte alta de la espalda entre los omóplatos.</string>
+    <string name="cat_stretch_upper_upper_back_cues">Brazos a la altura del pecho, palmas hacia fuera o hacia dentro\nRedondea solo la parte alta de la espalda y deja que la cabeza acompañe sin dejarla caer\nEstira los brazos solo hasta donde resulte cómodo</string>
+    <string name="cat_stretch_upper_side_reach">Inclinación lateral sentado</string>
+    <string name="cat_stretch_upper_side_reach_desc">Sentado erguido, estirar un brazo por encima de la cabeza e inclinarse hacia el lado contrario, para estirar el costado.</string>
+    <string name="cat_stretch_upper_side_reach_cues">Mantén ambos isquiones en el suelo o en la silla\nInclínate recto hacia el lado, no hacia delante\nEstira solo hasta donde resulte cómodo y mantén en cada lado</string>
+    <string name="cat_stretch_upper_lying_twist">Torsión tumbado con rodillas al lado</string>
+    <string name="cat_stretch_upper_lying_twist_desc">Tumbado boca arriba con las rodillas flexionadas, dejar caer ambas rodillas hacia un lado y permanecer así, con los hombros en el suelo.</string>
+    <string name="cat_stretch_upper_lying_twist_cues">Brazos abiertos, ambos hombros apoyados en el suelo\nDeja caer las rodillas solo hasta donde resulte cómodo; un cojín debajo ayuda\nAguanta, vuelve las rodillas al centro con el abdomen y haz el otro lado</string>
 </resources>
