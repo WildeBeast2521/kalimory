@@ -10,7 +10,7 @@ B, U = "BILATERAL", "UNILATERAL"
 
 # Chain ids that are groups, not ladders: a warm-up or a stretching routine is a list of exercises to add
 # and use, with no rungs, no climb chart, no follow switch and no suggestions. Everything else is a progression.
-GROUPS = set()
+GROUPS = {"mobility_prep_upper", "mobility_prep_lower"}
 
 # chain id, name, pattern, steps
 # step: (local id, name, kind, laterality, difficulty, working (sets, value), move-on (sets, value),
@@ -546,5 +546,33 @@ CHAINS = [
         ("puppy", "Puppy pose", I, B, 2, (3, 20), (3, 60), ["lats"], ["shoulders", "chest"], [],
          "On hands and knees, walking your hands forward and sinking your chest towards the floor, hips over knees.",
          ["Hips stay above your knees", "Arms long", "Let your chest sink as you breathe out"], []),
+    ]),
+    ("mobility_prep_upper", "Upper body mobility prep", "MOBILITY", [
+        ("arm_circles", "Arm circles", D, B, 1, (2, 10), (2, 20), ["shoulders"], ["traps"], [],
+         "Drawing slow circles with your arms held out to the sides, to warm up your shoulders.",
+         ["Arms straight, held out to your sides", "Start with small circles and make them bigger", "Do half the circles in each direction"], []),
+        ("open_book", "Open book", D, U, 1, (2, 8), (2, 12), ["middle back"], ["chest", "shoulders"], [],
+         "Lying on your side with your knees bent, opening your top arm like a book across your chest and back.",
+         ["Knees stacked and bent, hips stay still", "Follow your top hand with your eyes", "Return slowly, only as far as is comfortable"], []),
+        ("cat_cow", "Cat-cow", D, B, 1, (2, 8), (2, 12), ["lower back", "abdominals"], ["middle back"], [],
+         "On hands and knees, rounding your back up and then letting it sink down, one slow breath for each movement.",
+         ["Hands under your shoulders, knees under your hips", "Round your back up as you breathe out", "Let your belly sink as you breathe in"], []),
+        ("scapular_pushup", "Scapular push-up", D, B, 2, (2, 8), (2, 12), ["shoulders"], ["chest", "traps"], [],
+         "In a straight-arm plank, letting your chest sink between your shoulder blades and then pushing the floor away.",
+         ["Keep your arms straight", "Move only your shoulder blades", "Push the floor away at the top"], []),
+    ]),
+    ("mobility_prep_lower", "Lower body mobility prep", "MOBILITY", [
+        ("ankle_rocks", "Ankle rocks", D, U, 1, (2, 10), (2, 20), ["calves"], [], [],
+         "From a half-kneeling position, moving your front knee forward over your toes and back while your heel stays down.",
+         ["Keep the front heel on the floor", "Let your knee travel over your second toe", "Rock slowly, only as far as is comfortable"], []),
+        ("hip_circles", "Hip circles", D, U, 1, (2, 8), (2, 12), ["glutes"], ["abductors", "adductors"], [],
+         "Standing on one leg, lifting the other knee and drawing slow circles with it to loosen your hip.",
+         ["Hold a wall or chair if you need to", "Keep your upper body still", "Make the circles as big as is comfortable, in both directions"], []),
+        ("leg_swings", "Leg swings", D, U, 1, (2, 10), (2, 15), ["hamstrings"], ["quadriceps", "glutes"], ["WALL"],
+         "Holding a wall, swinging one leg forward and back in a smooth, controlled arc.",
+         ["Stand tall and keep your hips square", "Start with small swings and let them grow", "Keep it smooth, with no jerks"], []),
+        ("lunge_rotation", "Lunge with rotation", D, U, 2, (2, 5), (2, 10), ["glutes", "quadriceps"], ["abdominals", "hamstrings"], [],
+         "Stepping into a lunge, then turning your chest towards the front leg and reaching that side's arm up, to open your hips and upper back.",
+         ["Take a long step so your front knee stays over your ankle", "Turn your chest towards the front leg", "Press the back heel away"], []),
     ]),
 ]
