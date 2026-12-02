@@ -610,4 +610,26 @@
     <string name="cat_upper_back_rotation_elbow_rotation">Ellbogenrotation im Vierfüßlerstand</string>
     <string name="cat_upper_back_rotation_elbow_rotation_desc">Im Vierfüßlerstand eine Hand hinter den Kopf legen und diesen Ellbogen nach unten zum anderen Handgelenk und dann nach oben zur Decke drehen.</string>
     <string name="cat_upper_back_rotation_elbow_rotation_cues">Die Hüfte bleibt über den Knien und verschiebt sich nicht\nDem Ellbogen mit den Augen folgen\nNur so weit drehen, wie es angenehm ist, dann die Seite wechseln</string>
+    <string name="cat_chain_crawl">Krabbeln</string>
+    <string name="cat_crawl_hands_knees">Krabbeln auf Händen und Knien</string>
+    <string name="cat_crawl_hands_knees_desc">Auf Händen und Knien nach vorn krabbeln, dabei eine Hand und das gegenüberliegende Knie gemeinsam bewegen, mit geradem Rücken und waagerechter Hüfte.</string>
+    <string name="cat_crawl_hands_knees_cues">Hände unter den Schultern, Finger spreizen, um die Handgelenke zu entlasten\nEine Hand und das gegenüberliegende Knie gemeinsam bewegen, Rücken gerade\nKurze Schritte, nur so weit, wie es angenehm ist; jeder Handschritt zählt einmal</string>
+    <string name="cat_crawl_bear_hold">Bärenstand</string>
+    <string name="cat_crawl_bear_hold_desc">Auf Händen und Zehen, die Knie gebeugt und knapp über dem Boden, den Rücken gerade und ruhig halten.</string>
+    <string name="cat_crawl_bear_hold_cues">Hände unter den Schultern, Finger spreizen, um die Handgelenke zu entlasten\nKnie etwa einen Zentimeter anheben, nur so weit, wie es angenehm ist\nArme gestreckt, aber nicht durchgedrückt, Blick zum Boden, Rücken gerade</string>
+    <string name="cat_crawl_bear_lift">Bärenstand diagonal</string>
+    <string name="cat_crawl_bear_lift_desc">Mit knapp über dem Boden schwebenden Knien auf Händen und Zehen eine Hand und den gegenüberliegenden Fuß leicht anheben, während die Hüfte ruhig bleibt.</string>
+    <string name="cat_crawl_bear_lift_cues">Finger spreizen, um die Handgelenke zu entlasten, Arme gestreckt, aber nicht durchgedrückt\nHand und gegenüberliegenden Fuß einen Zentimeter anheben, Hüfte waagerecht\nNur so weit anheben, wie es angenehm ist; jedes Heben zählt einmal</string>
+    <string name="cat_crawl_forward">Bärengang</string>
+    <string name="cat_crawl_forward_desc">Auf Händen und Füßen nach vorn gehen, die Knie knapp über dem Boden, dabei jede Hand mit dem gegenüberliegenden Fuß gemeinsam bewegen.</string>
+    <string name="cat_crawl_forward_cues">Finger spreizen und Ellbogen locker lassen, um Handgelenke und Arme zu entlasten\nKnie tief, Rücken gerade, Blick etwas vor dir auf den Boden\nKurze Schritte, nur so weit, wie es angenehm ist; jeder Handschritt zählt einmal</string>
+    <string name="cat_crawl_backward">Rückwärts-Bärengang</string>
+    <string name="cat_crawl_backward_desc">Auf Händen und Füßen rückwärts krabbeln, die Knie knapp über dem Boden, und nach Gefühl steuern, weil sich die Füße außerhalb deines Blickfelds bewegen.</string>
+    <string name="cat_crawl_backward_cues">Finger spreizen und Ellbogen locker lassen, um Handgelenke und Arme zu entlasten\nDen Boden hinter dir freiräumen, dann Knie tief und Rücken gerade halten\nKurze Schritte, nur so weit, wie es angenehm ist; jeder Handschritt zählt einmal</string>
+    <string name="cat_crawl_lateral">Seitlicher Bärengang</string>
+    <string name="cat_crawl_lateral_desc">Auf Händen und Füßen seitwärts gehen, die Knie knapp über dem Boden, wobei ein Arm bei jedem Schritt kurz mehr Gewicht trägt.</string>
+    <string name="cat_crawl_lateral_cues">Finger spreizen und Ellbogen locker lassen, um Handgelenke und Arme zu entlasten\nFührende Hand und Fuß nach außen setzen, dann die anderen nachziehen\nNur so weit gehen, wie es angenehm ist, dann zurück; jeder Schritt zählt einmal</string>
+    <string name="cat_crawl_leopard">Leopardengang</string>
+    <string name="cat_crawl_leopard_desc">Auf Händen und Füßen nach vorn krabbeln, die Ellbogen halb gebeugt, Hüfte und Brust tief und nah am Boden.</string>
+    <string name="cat_crawl_leopard_cues">Finger spreizen, um die Handgelenke zu entlasten; Ellbogen nah am Körper\nHüfte nicht höher als die Schultern, Blick knapp vor dir auf den Boden\nNur so weit absenken, wie es angenehm ist; jeder Handschritt zählt einmal</string>
 </resources>

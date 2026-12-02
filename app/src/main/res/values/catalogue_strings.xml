@@ -615,4 +615,26 @@
     <string name="cat_upper_back_rotation_elbow_rotation">All-fours elbow rotation</string>
     <string name="cat_upper_back_rotation_elbow_rotation_desc">On hands and knees with one hand behind your head, turning that elbow down towards the other wrist and then up towards the ceiling.</string>
     <string name="cat_upper_back_rotation_elbow_rotation_cues">Hips stay over your knees; do not let them shift\nFollow the elbow with your eyes\nTurn only as far as is comfortable, then change sides</string>
+    <string name="cat_chain_crawl">Crawl</string>
+    <string name="cat_crawl_hands_knees">Hands-and-knees crawl</string>
+    <string name="cat_crawl_hands_knees_desc">On hands and knees, crawling forward by moving one hand and the opposite knee together, with your back flat and hips level.</string>
+    <string name="cat_crawl_hands_knees_cues">Hands under your shoulders, fingers spread to ease your wrists\nMove one hand and the opposite knee together, back flat\nTake short steps, only as far as is comfortable; each hand step counts as one</string>
+    <string name="cat_crawl_bear_hold">Bear hold</string>
+    <string name="cat_crawl_bear_hold_desc">On hands and toes with your knees bent and hovering just off the floor, keeping your back flat and still.</string>
+    <string name="cat_crawl_bear_hold_cues">Hands under your shoulders, fingers spread to ease your wrists\nLift your knees about an inch, only as far as is comfortable\nArms straight but not locked, eyes on the floor, back flat</string>
+    <string name="cat_crawl_bear_lift">Bear opposite-limb lift</string>
+    <string name="cat_crawl_bear_lift_desc">With your knees hovering on hands and toes, lifting one hand and the opposite foot just off the floor while your hips stay still.</string>
+    <string name="cat_crawl_bear_lift_cues">Fingers spread to ease your wrists, arms straight but not locked\nLift the hand and opposite foot an inch, hips level\nLift only as far as is comfortable; each lift counts as one</string>
+    <string name="cat_crawl_forward">Bear crawl</string>
+    <string name="cat_crawl_forward_desc">Travelling forward on hands and feet with your knees hovering low, moving each hand together with the opposite foot.</string>
+    <string name="cat_crawl_forward_cues">Fingers spread and elbows soft to ease your wrists and arms\nKnees low, back flat, eyes on the floor a little ahead\nTake short steps, only as far as is comfortable; each hand step counts as one</string>
+    <string name="cat_crawl_backward">Backward bear crawl</string>
+    <string name="cat_crawl_backward_desc">Crawling backwards on hands and feet with your knees hovering low, steering by feel because your feet move where you cannot see.</string>
+    <string name="cat_crawl_backward_cues">Fingers spread and elbows soft to ease your wrists and arms\nClear the floor behind you, then keep your knees low and back flat\nTake short steps, only as far as is comfortable; each hand step counts as one</string>
+    <string name="cat_crawl_lateral">Lateral bear crawl</string>
+    <string name="cat_crawl_lateral_desc">Travelling sideways on hands and feet with your knees hovering low, one arm briefly taking more weight on each step.</string>
+    <string name="cat_crawl_lateral_cues">Fingers spread and elbows soft to ease your wrists and arms\nStep the leading hand and foot out, then bring the others in\nGo only as far as is comfortable, then come back; each step counts as one</string>
+    <string name="cat_crawl_leopard">Leopard crawl</string>
+    <string name="cat_crawl_leopard_desc">Crawling forward on hands and feet with your elbows half bent and your hips and chest held low, close to the floor.</string>
+    <string name="cat_crawl_leopard_cues">Fingers spread to ease your wrists; elbows close to your sides\nHips no higher than your shoulders, eyes on the floor just ahead\nSink only as far as is comfortable; each hand step counts as one</string>
 </resources>
