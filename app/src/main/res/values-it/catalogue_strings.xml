@@ -610,4 +610,26 @@
     <string name="cat_upper_back_rotation_elbow_rotation">Rotazione del gomito in quadrupedia</string>
     <string name="cat_upper_back_rotation_elbow_rotation_desc">In quadrupedia con una mano dietro la testa, ruotare quel gomito verso il basso in direzione dell’altro polso e poi verso l’alto in direzione del soffitto.</string>
     <string name="cat_upper_back_rotation_elbow_rotation_cues">I fianchi restano sopra le ginocchia; non lasciarli spostare\nSegui il gomito con lo sguardo\nRuota solo fin dove è comodo, poi cambia lato</string>
+    <string name="cat_chain_crawl">Camminate a quattro zampe</string>
+    <string name="cat_crawl_hands_knees">Carponi sulle ginocchia</string>
+    <string name="cat_crawl_hands_knees_desc">A quattro zampe, avanzare muovendo insieme una mano e il ginocchio opposto, con la schiena piatta e i fianchi in piano.</string>
+    <string name="cat_crawl_hands_knees_cues">Mani sotto le spalle, dita aperte per alleggerire i polsi\nMuovi insieme una mano e il ginocchio opposto, schiena piatta\nFai passi corti, solo fin dove è comodo; ogni passo con la mano conta come uno</string>
+    <string name="cat_crawl_bear_hold">Tenuta dell’orso</string>
+    <string name="cat_crawl_bear_hold_desc">Su mani e punte dei piedi con le ginocchia piegate e appena sollevate da terra, mantenere la schiena piatta e ferma.</string>
+    <string name="cat_crawl_bear_hold_cues">Mani sotto le spalle, dita aperte per alleggerire i polsi\nSolleva le ginocchia di circa un centimetro, solo fin dove è comodo\nBraccia tese ma non bloccate, sguardo a terra, schiena piatta</string>
+    <string name="cat_crawl_bear_lift">Orso, sollevamento arto opposto</string>
+    <string name="cat_crawl_bear_lift_desc">Con le ginocchia sollevate su mani e punte dei piedi, alzare di poco una mano e il piede opposto mentre i fianchi restano fermi.</string>
+    <string name="cat_crawl_bear_lift_cues">Dita aperte per alleggerire i polsi, braccia tese ma non bloccate\nSolleva la mano e il piede opposto di un centimetro, fianchi in piano\nSolleva solo fin dove è comodo; ogni sollevamento conta come uno</string>
+    <string name="cat_crawl_forward">Camminata dell’orso</string>
+    <string name="cat_crawl_forward_desc">Avanzare su mani e piedi con le ginocchia sollevate poco da terra, muovendo ogni mano insieme al piede opposto.</string>
+    <string name="cat_crawl_forward_cues">Dita aperte e gomiti morbidi per alleggerire polsi e braccia\nGinocchia basse, schiena piatta, sguardo a terra poco più avanti\nFai passi corti, solo fin dove è comodo; ogni passo con la mano conta come uno</string>
+    <string name="cat_crawl_backward">Camminata dell’orso all’indietro</string>
+    <string name="cat_crawl_backward_desc">Indietreggiare su mani e piedi con le ginocchia sollevate poco da terra, guidandosi a sensazione perché i piedi si muovono dove non vedi.</string>
+    <string name="cat_crawl_backward_cues">Dita aperte e gomiti morbidi per alleggerire polsi e braccia\nLibera il pavimento dietro di te, poi tieni le ginocchia basse e la schiena piatta\nFai passi corti, solo fin dove è comodo; ogni passo con la mano conta come uno</string>
+    <string name="cat_crawl_lateral">Camminata dell’orso laterale</string>
+    <string name="cat_crawl_lateral_desc">Spostarsi di lato su mani e piedi con le ginocchia sollevate poco da terra, con un braccio che a ogni passo regge per un attimo più peso.</string>
+    <string name="cat_crawl_lateral_cues">Dita aperte e gomiti morbidi per alleggerire polsi e braccia\nSposta di lato la mano e il piede guida, poi avvicina gli altri\nVai solo fin dove è comodo, poi torna indietro; ogni passo conta come uno</string>
+    <string name="cat_crawl_leopard">Camminata del leopardo</string>
+    <string name="cat_crawl_leopard_desc">Avanzare su mani e piedi con i gomiti piegati a metà e i fianchi e il petto bassi, vicino a terra.</string>
+    <string name="cat_crawl_leopard_cues">Dita aperte per alleggerire i polsi; gomiti vicini ai fianchi\nFianchi non più alti delle spalle, sguardo a terra poco più avanti\nAbbassati solo fin dove è comodo; ogni passo con la mano conta come uno</string>
 </resources>
