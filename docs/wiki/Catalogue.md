@@ -2,7 +2,7 @@
 
 <!-- Generated from scripts/catalogue/catalogue_spec.py by scripts/catalogue/generate_catalogue.py. Do not edit by hand. -->
 
-198 steps in 33 chains and 4 groups, written for this project. Each step has a starting standard and a move-on standard; they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.
+205 steps in 33 chains and 5 groups, written for this project. Each step has a starting standard and a move-on standard; they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.
 
 ## Push
 
@@ -398,3 +398,15 @@
 | 1. Seated chair rotation | 1 | 2 × 8 | 2 × 12 | middle back; abdominals | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Upper%20back%20rotation%20%E2%80%BA%20Seated%20chair%20rotation) |
 | 2. Side-lying arm circle | 1 | 2 × 5 | 2 × 10 | middle back; chest, shoulders | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Upper%20back%20rotation%20%E2%80%BA%20Side-lying%20arm%20circle) |
 | 3. All-fours elbow rotation | 2 | 2 × 6 | 2 × 12 | middle back; shoulders, abdominals | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Upper%20back%20rotation%20%E2%80%BA%20All-fours%20elbow%20rotation) |
+
+### Wrist prep
+
+| Step | Level | Start | Move on | Muscles | Equipment | Builds on | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1. Wrist circles | 1 | 2 × 8 | 2 × 12 | forearms | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Wrist%20prep%20%E2%80%BA%20Wrist%20circles) |
+| 2. Hand openers | 1 | 2 × 10 | 2 × 15 | forearms | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Wrist%20prep%20%E2%80%BA%20Hand%20openers) |
+| 3. Forearm turns | 1 | 2 × 10 | 2 × 15 | forearms; biceps | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Wrist%20prep%20%E2%80%BA%20Forearm%20turns) |
+| 4. Wrist side tilts | 1 | 2 × 8 | 2 × 12 | forearms | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Wrist%20prep%20%E2%80%BA%20Wrist%20side%20tilts) |
+| 5. Palms-together stretch | 1 | 2 × 20 s | 2 × 45 s | forearms | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Wrist%20prep%20%E2%80%BA%20Palms-together%20stretch) |
+| 6. Floor finger press | 2 | 2 × 8 | 2 × 12 | forearms | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Wrist%20prep%20%E2%80%BA%20Floor%20finger%20press) |
+| 7. Tabletop finger lifts | 2 | 2 × 8 | 2 × 12 | forearms | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Wrist%20prep%20%E2%80%BA%20Tabletop%20finger%20lifts) |

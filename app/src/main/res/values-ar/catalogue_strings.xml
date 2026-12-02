@@ -632,4 +632,26 @@
     <string name="cat_crawl_leopard">زحف الفهد</string>
     <string name="cat_crawl_leopard_desc">الزحف للأمام على اليدين والقدمين مع ثني المرفقين إلى النصف وإبقاء الوركين والصدر في وضع منخفض قرب الأرض.</string>
     <string name="cat_crawl_leopard_cues">الأصابع متباعدة لتخفيف الضغط عن الرسغين؛ المرفقان قريبان من جانبيك\nالوركان ليسا أعلى من الكتفين والنظر إلى الأرض أمامك مباشرة\nانزل بقدر ما هو مريح فقط؛ كل خطوة بيد تُحسب مرة واحدة</string>
+    <string name="cat_chain_wrist_prep">تهيئة الرسغين</string>
+    <string name="cat_wrist_prep_circles">دوائر الرسغين</string>
+    <string name="cat_wrist_prep_circles_desc">الجلوس أو الوقوف مع ثني المرفقين ووضع اليدين أمامك، ورسم دوائر بطيئة باليدين معًا لتحريك الرسغين.</string>
+    <string name="cat_wrist_prep_circles_cues">أبقِ الساعدين ثابتين وحرّك اليدين فقط\nارسم دوائر بالحجم المريح فقط\nبدّل الاتجاه في المنتصف؛ كل دائرة كاملة تُحسب مرة واحدة</string>
+    <string name="cat_wrist_prep_hand_openers">فتح اليدين وإغلاقهما</string>
+    <string name="cat_wrist_prep_hand_openers_desc">الذراعان أمامك، إغلاق اليدين على شكل قبضتين لينتين ثم فتحهما وفرد الأصابع على اتساعها.</string>
+    <string name="cat_wrist_prep_hand_openers_cues">أغلق يديك برفق ولا حاجة للضغط بقوة\nافرد أصابعك بقدر ما هو مريح فقط\nكل إغلاق وفتح يُحسب مرة واحدة</string>
+    <string name="cat_wrist_prep_forearm_turns">تدوير الساعدين</string>
+    <string name="cat_wrist_prep_forearm_turns_desc">المرفقان مثنيان بجانبك، تدوير الكفين معًا نحو السقف ثم نحو الأرض ليدور الساعدان.</string>
+    <string name="cat_wrist_prep_forearm_turns_cues">أبقِ المرفقين ملاصقين لجانبيك\nدوّر بقدر ما هو مريح فقط في كل اتجاه\nتدوير الكفين للأعلى ثم للأسفل يُحسب مرة واحدة</string>
+    <string name="cat_wrist_prep_side_tilts">إمالة الرسغين جانبًا</string>
+    <string name="cat_wrist_prep_side_tilts_desc">الذراعان أمامك والكفان للأسفل، إمالة اليدين ببطء نحو جهة الإبهام ثم نحو جهة الخنصر.</string>
+    <string name="cat_wrist_prep_side_tilts_cues">أبقِ يديك مسطحتين كأنهما على طاولة\nأمِل بقدر ما هو مريح فقط في كل جهة\nميل واحد إلى كل جهة يُحسب مرة واحدة</string>
+    <string name="cat_wrist_prep_palms_together">تمدد الكفين المتلاصقين</string>
+    <string name="cat_wrist_prep_palms_together_desc">الكفان متلاصقان أمام صدرك، وخفض اليدين ببطء نحو الخصر لتمديد الجهة الداخلية من الساعدين.</string>
+    <string name="cat_wrist_prep_palms_together_cues">اضغط الكفين معًا برفق والمرفقان للخارج\nاخفض يديك بقدر ما هو مريح فقط\nتنفّس ببطء وتوقف إن شعرت بألم</string>
+    <string name="cat_wrist_prep_floor_press">ضغط الأصابع على الأرض</string>
+    <string name="cat_wrist_prep_floor_press_desc">على اليدين والركبتين مع إرجاع الوركين نحو الكعبين، ضغط الأصابع المتباعدة على الأرض ثم إرخاؤها.</string>
+    <string name="cat_wrist_prep_floor_press_cues">اجلس للخلف ليكون الوزن على اليدين قليلًا\nاضغط بأصل كل إصبع للأسفل ثم أرخِ\nكل ضغطة تُحسب مرة واحدة؛ توقف إن شعرت بألم</string>
+    <string name="cat_wrist_prep_finger_lifts">رفع الأصابع على اليدين والركبتين</string>
+    <string name="cat_wrist_prep_finger_lifts_desc">على اليدين والركبتين مع إرجاع الوركين نحو الكعبين، رفع كل الأصابع عن الأرض مع بقاء الكفين عليها.</string>
+    <string name="cat_wrist_prep_finger_lifts_cues">اجلس للخلف ليكون الوزن على اليدين قليلًا\nأبقِ أسفل راحتي اليدين على الأرض\nارفع واخفض ببطء؛ كل رفعة تُحسب مرة واحدة؛ توقف إن شعرت بألم</string>
 </resources>

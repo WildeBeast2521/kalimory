@@ -1591,6 +1591,61 @@ object Catalogue {
                 ),
             ),
         ),
+        CatalogueChain(
+            "wrist_prep", R.string.cat_chain_wrist_prep, MovementPattern.MOBILITY,
+            listOf(
+                CatalogueStep(
+                    "wrist_prep.circles", "wrist_prep", R.string.cat_wrist_prep_circles, R.string.cat_wrist_prep_circles_desc, R.string.cat_wrist_prep_circles_cues,
+                    DYNAMIC, BILATERAL, difficulty = 1,
+                    working = Standard(2, 8), moveOn = Standard(2, 12),
+                    primaryMuscles = setOf(Muscle.FOREARMS), secondaryMuscles = emptySet(),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "wrist_prep.hand_openers", "wrist_prep", R.string.cat_wrist_prep_hand_openers, R.string.cat_wrist_prep_hand_openers_desc, R.string.cat_wrist_prep_hand_openers_cues,
+                    DYNAMIC, BILATERAL, difficulty = 1,
+                    working = Standard(2, 10), moveOn = Standard(2, 15),
+                    primaryMuscles = setOf(Muscle.FOREARMS), secondaryMuscles = emptySet(),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "wrist_prep.forearm_turns", "wrist_prep", R.string.cat_wrist_prep_forearm_turns, R.string.cat_wrist_prep_forearm_turns_desc, R.string.cat_wrist_prep_forearm_turns_cues,
+                    DYNAMIC, BILATERAL, difficulty = 1,
+                    working = Standard(2, 10), moveOn = Standard(2, 15),
+                    primaryMuscles = setOf(Muscle.FOREARMS), secondaryMuscles = setOf(Muscle.BICEPS),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "wrist_prep.side_tilts", "wrist_prep", R.string.cat_wrist_prep_side_tilts, R.string.cat_wrist_prep_side_tilts_desc, R.string.cat_wrist_prep_side_tilts_cues,
+                    DYNAMIC, BILATERAL, difficulty = 1,
+                    working = Standard(2, 8), moveOn = Standard(2, 12),
+                    primaryMuscles = setOf(Muscle.FOREARMS), secondaryMuscles = emptySet(),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "wrist_prep.palms_together", "wrist_prep", R.string.cat_wrist_prep_palms_together, R.string.cat_wrist_prep_palms_together_desc, R.string.cat_wrist_prep_palms_together_cues,
+                    ISOMETRIC, BILATERAL, difficulty = 1,
+                    working = Standard(2, 20), moveOn = Standard(2, 45),
+                    primaryMuscles = setOf(Muscle.FOREARMS), secondaryMuscles = emptySet(),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "wrist_prep.floor_press", "wrist_prep", R.string.cat_wrist_prep_floor_press, R.string.cat_wrist_prep_floor_press_desc, R.string.cat_wrist_prep_floor_press_cues,
+                    DYNAMIC, BILATERAL, difficulty = 2,
+                    working = Standard(2, 8), moveOn = Standard(2, 12),
+                    primaryMuscles = setOf(Muscle.FOREARMS), secondaryMuscles = emptySet(),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "wrist_prep.finger_lifts", "wrist_prep", R.string.cat_wrist_prep_finger_lifts, R.string.cat_wrist_prep_finger_lifts_desc, R.string.cat_wrist_prep_finger_lifts_cues,
+                    DYNAMIC, BILATERAL, difficulty = 2,
+                    working = Standard(2, 8), moveOn = Standard(2, 12),
+                    primaryMuscles = setOf(Muscle.FOREARMS), secondaryMuscles = emptySet(),
+                    equipment = emptySet(),
+                ),
+            ),
+            progression = false,
+        ),
     )
 
     private val stepsById: Map<String, CatalogueStep> = chains.flatMap { it.steps }.associateBy { it.id }

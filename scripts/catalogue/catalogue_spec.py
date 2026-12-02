@@ -10,7 +10,7 @@ B, U = "BILATERAL", "UNILATERAL"
 
 # Chain ids that are groups, not ladders: a warm-up or a stretching routine is a list of exercises to add
 # and use, with no rungs, no climb chart, no follow switch and no suggestions. Everything else is a progression.
-GROUPS = {"mobility_prep_upper", "mobility_prep_lower", "stretch_lower", "stretch_upper"}
+GROUPS = {"mobility_prep_upper", "mobility_prep_lower", "stretch_lower", "stretch_upper", "wrist_prep"}
 
 # chain id, name, pattern, steps
 # step: (local id, name, kind, laterality, difficulty, working (sets, value), move-on (sets, value),
@@ -685,5 +685,28 @@ CHAINS = [
         ("leopard", "Leopard crawl", D, B, 4, (3, 8), (3, 16), ["shoulders", "abdominals", "triceps"], ["chest", "quadriceps", "glutes", "forearms"], [],
          "Crawling forward on hands and feet with your elbows half bent and your hips and chest held low, close to the floor.",
          ["Fingers spread to ease your wrists; elbows close to your sides", "Hips no higher than your shoulders, eyes on the floor just ahead", "Sink only as far as is comfortable; each hand step counts as one"], []),
+    ]),
+    ("wrist_prep", "Wrist prep", "MOBILITY", [
+        ("circles", "Wrist circles", D, B, 1, (2, 8), (2, 12), ["forearms"], [], [],
+         "Sitting or standing with your elbows bent and hands in front, drawing slow circles with both hands to move your wrists.",
+         ["Keep your forearms still and let only your hands move", "Make the circles only as big as is comfortable", "Change direction halfway; each full circle counts as one"], []),
+        ("hand_openers", "Hand openers", D, B, 1, (2, 10), (2, 15), ["forearms"], [], [],
+         "Arms in front, closing both hands into soft fists and then opening them and spreading your fingers wide.",
+         ["Close your hands gently; there is no need to squeeze hard", "Spread your fingers only as wide as is comfortable", "Each close and open counts as one"], []),
+        ("forearm_turns", "Forearm turns", D, B, 1, (2, 10), (2, 15), ["forearms"], ["biceps"], [],
+         "Elbows bent at your sides, turning both palms up to the ceiling and then down to the floor, so your forearms rotate.",
+         ["Keep your elbows tucked in at your sides", "Turn only as far as is comfortable each way", "Palms up and back down counts as one"], []),
+        ("side_tilts", "Wrist side tilts", D, B, 1, (2, 8), (2, 12), ["forearms"], [], [],
+         "Arms in front with palms down, tilting both hands slowly towards the thumb side and then towards the little-finger side.",
+         ["Keep your hands flat, as if resting on a table", "Tilt only as far as is comfortable each way", "One tilt to each side counts as one"], []),
+        ("palms_together", "Palms-together stretch", I, B, 1, (2, 20), (2, 45), ["forearms"], [], [],
+         "Palms together in front of your chest, lowering your hands slowly towards your waist to stretch the inside of your forearms.",
+         ["Keep your palms pressed lightly together, elbows out", "Lower your hands only as far as is comfortable", "Breathe slowly, and stop if it hurts"], []),
+        ("floor_press", "Floor finger press", D, B, 2, (2, 8), (2, 12), ["forearms"], [], [],
+         "On hands and knees with your hips back towards your heels, pressing your spread fingers into the floor and then letting them relax.",
+         ["Sit back so only a little weight is on your hands", "Press the base of each finger down, then relax", "Each press counts as one; stop if it hurts"], []),
+        ("finger_lifts", "Tabletop finger lifts", D, B, 2, (2, 8), (2, 12), ["forearms"], [], [],
+         "On hands and knees with your hips back towards your heels, lifting all your fingers off the floor while your palms stay down.",
+         ["Sit back so only a little weight is on your hands", "Keep the heels of your hands on the floor", "Lift and lower slowly; each lift counts as one; stop if it hurts"], []),
     ]),
 ]
