@@ -767,6 +767,16 @@
     <string name="catalogue_also">Anche</string>
     <string name="catalogue_needs">Serve</string>
     <string name="catalogue_no_equipment">Nessuna attrezzatura</string>
+    <string name="equipment_profile_title">Cosa possiedo</string>
+    <string name="equipment_profile_not_set">Non impostato: tutti i passi sono mostrati</string>
+    <string name="equipment_profile_everything_on">Tutti i passi sono mostrati</string>
+    <string name="equipment_profile_everything">Mostra tutti i passi</string>
+    <string name="equipment_profile_note">Scegli ciò che hai. Ricerca e suggerimenti escludono allora i passi che richiedono altro. Attiva «Mostra tutti i passi» per rivederli tutti.</string>
+    <plurals name="equipment_hidden_steps">
+        <item quantity="one">%d passo richiede attrezzi che non hai scelto</item>
+        <item quantity="many">%d passi richiedono attrezzi che non hai scelto</item>
+        <item quantity="other">%d passi richiedono attrezzi che non hai scelto</item>
+    </plurals>
     <string name="catalogue_how_to">Come si fa</string>
     <string name="catalogue_builds_on">Si basa su</string>
     <string name="catalogue_follow">Segui questa progressione</string>

@@ -790,6 +790,15 @@
     <string name="catalogue_also">Außerdem</string>
     <string name="catalogue_needs">Benötigt</string>
     <string name="catalogue_no_equipment">Keine Ausrüstung</string>
+    <string name="equipment_profile_title">Was ich besitze</string>
+    <string name="equipment_profile_not_set">Nicht festgelegt: alle Stufen werden gezeigt</string>
+    <string name="equipment_profile_everything_on">Alle Stufen werden gezeigt</string>
+    <string name="equipment_profile_everything">Alle Stufen zeigen</string>
+    <string name="equipment_profile_note">Wähle, was du hast. Suche und Vorschläge lassen dann Stufen weg, die etwas anderes brauchen. Mit „Alle Stufen zeigen“ siehst du wieder alle.</string>
+    <plurals name="equipment_hidden_steps">
+        <item quantity="one">%d Stufe braucht Geräte, die du nicht gewählt hast</item>
+        <item quantity="other">%d Stufen brauchen Geräte, die du nicht gewählt hast</item>
+    </plurals>
     <string name="catalogue_how_to">So geht es</string>
     <string name="catalogue_builds_on">Baut auf</string>
     <string name="catalogue_follow">Dieser Progression folgen</string>
