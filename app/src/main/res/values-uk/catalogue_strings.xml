@@ -549,4 +549,26 @@
     <string name="cat_stretch_lower_half_split">Півшпагат</string>
     <string name="cat_stretch_lower_half_split_desc">Стоячи на одному коліні з прямою передньою ногою, відсувати таз назад над заднім коліном, щоб розтягнути задню поверхню стегна.</string>
     <string name="cat_stretch_lower_half_split_cues">Підкладіть подушку під заднє коліно, руки на підлогу або блоки\nТримайте спину довгою й нахиляйтеся від таза\nВідсувайтеся назад лише в комфортному діапазоні; виконайте на кожен бік</string>
+    <string name="cat_chain_stretch_upper">Розтяжка верху тіла</string>
+    <string name="cat_stretch_upper_cross_body">Розтяжка плеча рукою через груди</string>
+    <string name="cat_stretch_upper_cross_body_desc">Притягувати пряму руку через груди іншою рукою, щоб розтягнути задню частину плеча.</string>
+    <string name="cat_stretch_upper_cross_body_cues">Тримайте руку вище або нижче ліктя, не на суглобі\nТримайте плече опущеним, подалі від вуха\nПритягуйте руку лише в комфортному діапазоні; виконайте на кожен бік</string>
+    <string name="cat_stretch_upper_doorway_chest">Розтяжка грудей у дверному прорізі</string>
+    <string name="cat_stretch_upper_doorway_chest_desc">Поставити передпліччя вертикально на дверну раму на рівні плеча й м’яко повернутися в протилежний бік, щоб розтягнути груди.</string>
+    <string name="cat_stretch_upper_doorway_chest_cues">Лікоть на рівні плеча або трохи нижче, зігнутий під прямим кутом\nЗробіть крок уперед і повертайте груди лише в комфортному діапазоні\nШия довга, ребра опущені; виконайте на кожен бік</string>
+    <string name="cat_stretch_upper_wrist_palm_up">Розтяжка зап’ястка долонею вгору</string>
+    <string name="cat_stretch_upper_wrist_palm_up_desc">Витягнути руку вперед долонею вгору й іншою рукою м’яко відводити пальці назад, щоб розтягнути внутрішню частину передпліччя.</string>
+    <string name="cat_stretch_upper_wrist_palm_up_cues">Рука на рівні плеча, лікоть прямий, але не заблокований\nВідводьте пальці назад лише в комфортному діапазоні\nПлече розслаблене; виконайте на кожен бік</string>
+    <string name="cat_stretch_upper_wrist_palm_down">Розтяжка зап’ястка долонею вниз</string>
+    <string name="cat_stretch_upper_wrist_palm_down_desc">Витягнути руку вперед долонею вниз і іншою рукою м’яко згинати кисть до себе, щоб розтягнути зовнішню частину передпліччя.</string>
+    <string name="cat_stretch_upper_wrist_palm_down_cues">Рука на рівні плеча, лікоть прямий, але не заблокований\nЗгинайте кисть униз лише в комфортному діапазоні\nПлече розслаблене; виконайте на кожен бік</string>
+    <string name="cat_stretch_upper_upper_back">Розтяжка верху спини сидячи</string>
+    <string name="cat_stretch_upper_upper_back_desc">Сидячи прямо зі зчепленими перед собою руками, витягувати їх уперед і округлювати верх спини між лопатками.</string>
+    <string name="cat_stretch_upper_upper_back_cues">Руки на рівні грудей, долоні назовні або всередину\nОкруглюйте лише верх спини, голова слідує за ним, не звішуйте її\nТягніться вперед лише в комфортному діапазоні</string>
+    <string name="cat_stretch_upper_side_reach">Бічний нахил сидячи</string>
+    <string name="cat_stretch_upper_side_reach_desc">Сидячи прямо, підняти одну руку над головою й нахилитися в протилежний бік, щоб розтягнути бік.</string>
+    <string name="cat_stretch_upper_side_reach_cues">Обидві сідничні кістки лишаються на підлозі або стільці\nНахиляйтеся рівно вбік, не вперед\nТягніться лише в комфортному діапазоні; виконайте на кожен бік</string>
+    <string name="cat_stretch_upper_lying_twist">Скручування лежачи, коліна вбік</string>
+    <string name="cat_stretch_upper_lying_twist_desc">Лежачи на спині зі зігнутими колінами, опустити обидва коліна в один бік і залишатися так, плечі на підлозі.</string>
+    <string name="cat_stretch_upper_lying_twist_cues">Руки широко в боки, обидва плечі лежать на підлозі\nОпускайте коліна лише в комфортному діапазоні; подушка під ними допоможе\nЗатримайтеся, поверніть коліна до центру пресом і виконайте на інший бік</string>
 </resources>

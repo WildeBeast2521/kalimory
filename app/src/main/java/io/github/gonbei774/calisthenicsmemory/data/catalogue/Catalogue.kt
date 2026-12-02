@@ -1383,6 +1383,61 @@ object Catalogue {
             ),
             progression = false,
         ),
+        CatalogueChain(
+            "stretch_upper", R.string.cat_chain_stretch_upper, MovementPattern.MOBILITY,
+            listOf(
+                CatalogueStep(
+                    "stretch_upper.cross_body", "stretch_upper", R.string.cat_stretch_upper_cross_body, R.string.cat_stretch_upper_cross_body_desc, R.string.cat_stretch_upper_cross_body_cues,
+                    ISOMETRIC, UNILATERAL, difficulty = 1,
+                    working = Standard(2, 30), moveOn = Standard(2, 60),
+                    primaryMuscles = setOf(Muscle.SHOULDERS), secondaryMuscles = setOf(Muscle.MIDDLE_BACK),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "stretch_upper.doorway_chest", "stretch_upper", R.string.cat_stretch_upper_doorway_chest, R.string.cat_stretch_upper_doorway_chest_desc, R.string.cat_stretch_upper_doorway_chest_cues,
+                    ISOMETRIC, UNILATERAL, difficulty = 1,
+                    working = Standard(2, 30), moveOn = Standard(2, 60),
+                    primaryMuscles = setOf(Muscle.CHEST), secondaryMuscles = setOf(Muscle.SHOULDERS, Muscle.BICEPS),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "stretch_upper.wrist_palm_up", "stretch_upper", R.string.cat_stretch_upper_wrist_palm_up, R.string.cat_stretch_upper_wrist_palm_up_desc, R.string.cat_stretch_upper_wrist_palm_up_cues,
+                    ISOMETRIC, UNILATERAL, difficulty = 1,
+                    working = Standard(2, 20), moveOn = Standard(2, 45),
+                    primaryMuscles = setOf(Muscle.FOREARMS), secondaryMuscles = emptySet(),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "stretch_upper.wrist_palm_down", "stretch_upper", R.string.cat_stretch_upper_wrist_palm_down, R.string.cat_stretch_upper_wrist_palm_down_desc, R.string.cat_stretch_upper_wrist_palm_down_cues,
+                    ISOMETRIC, UNILATERAL, difficulty = 1,
+                    working = Standard(2, 20), moveOn = Standard(2, 45),
+                    primaryMuscles = setOf(Muscle.FOREARMS), secondaryMuscles = emptySet(),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "stretch_upper.upper_back", "stretch_upper", R.string.cat_stretch_upper_upper_back, R.string.cat_stretch_upper_upper_back_desc, R.string.cat_stretch_upper_upper_back_cues,
+                    ISOMETRIC, BILATERAL, difficulty = 1,
+                    working = Standard(2, 30), moveOn = Standard(2, 60),
+                    primaryMuscles = setOf(Muscle.MIDDLE_BACK), secondaryMuscles = setOf(Muscle.TRAPS, Muscle.SHOULDERS),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "stretch_upper.side_reach", "stretch_upper", R.string.cat_stretch_upper_side_reach, R.string.cat_stretch_upper_side_reach_desc, R.string.cat_stretch_upper_side_reach_cues,
+                    ISOMETRIC, UNILATERAL, difficulty = 1,
+                    working = Standard(2, 30), moveOn = Standard(2, 60),
+                    primaryMuscles = setOf(Muscle.LATS), secondaryMuscles = setOf(Muscle.ABDOMINALS, Muscle.SHOULDERS),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "stretch_upper.lying_twist", "stretch_upper", R.string.cat_stretch_upper_lying_twist, R.string.cat_stretch_upper_lying_twist_desc, R.string.cat_stretch_upper_lying_twist_cues,
+                    ISOMETRIC, UNILATERAL, difficulty = 1,
+                    working = Standard(2, 30), moveOn = Standard(2, 60),
+                    primaryMuscles = setOf(Muscle.LOWER_BACK), secondaryMuscles = setOf(Muscle.ABDOMINALS, Muscle.GLUTES),
+                    equipment = emptySet(),
+                ),
+            ),
+            progression = false,
+        ),
     )
 
     private val stepsById: Map<String, CatalogueStep> = chains.flatMap { it.steps }.associateBy { it.id }

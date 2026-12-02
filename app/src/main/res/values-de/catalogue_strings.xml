@@ -549,4 +549,26 @@
     <string name="cat_stretch_lower_half_split">Halber Spagat</string>
     <string name="cat_stretch_lower_half_split_desc">Im halben Kniestand mit gestrecktem vorderem Bein die Hüfte nach hinten über das hintere Knie schieben, um die Oberschenkelrückseite zu dehnen.</string>
     <string name="cat_stretch_lower_half_split_cues">Ein Kissen unter das hintere Knie legen, die Hände auf Boden oder Blöcke\nDen Rücken lang halten und aus der Hüfte beugen\nDie Hüfte nur so weit zurückschieben, wie es angenehm ist, und jede Seite halten</string>
+    <string name="cat_chain_stretch_upper">Dehnung Oberkörper</string>
+    <string name="cat_stretch_upper_cross_body">Schulterdehnung quer vor der Brust</string>
+    <string name="cat_stretch_upper_cross_body_desc">Einen gestreckten Arm mit der anderen Hand quer vor der Brust heranziehen, um die Schulterrückseite zu dehnen.</string>
+    <string name="cat_stretch_upper_cross_body_cues">Den Arm über oder unter dem Ellbogen halten, nicht am Gelenk\nDie Schulter tief halten, weg vom Ohr\nDen Arm nur so weit heranziehen, wie es angenehm ist, und jede Seite halten</string>
+    <string name="cat_stretch_upper_doorway_chest">Brustdehnung im Türrahmen</string>
+    <string name="cat_stretch_upper_doorway_chest_desc">Einen Unterarm senkrecht auf Schulterhöhe an den Türrahmen legen und sich sanft wegdrehen, um die Brust zu dehnen.</string>
+    <string name="cat_stretch_upper_doorway_chest_cues">Ellbogen auf Schulterhöhe oder etwas tiefer, im rechten Winkel gebeugt\nEinen Schritt durch die Tür und die Brust nur so weit wegdrehen, wie es angenehm ist\nDen Nacken lang und die Rippen unten halten und jede Seite halten</string>
+    <string name="cat_stretch_upper_wrist_palm_up">Handgelenk-Dehnung, Handfläche nach oben</string>
+    <string name="cat_stretch_upper_wrist_palm_up_desc">Den Arm gestreckt in die Luft halten, Handfläche nach oben, und die Finger mit der anderen Hand sanft zurückziehen, um die Unterarminnenseite zu dehnen.</string>
+    <string name="cat_stretch_upper_wrist_palm_up_cues">Arm auf Schulterhöhe, der Ellbogen gestreckt, aber nicht durchgedrückt\nDie Finger nur so weit zurückziehen, wie es angenehm ist\nDie Schulter entspannt lassen und jede Seite halten</string>
+    <string name="cat_stretch_upper_wrist_palm_down">Handgelenk-Dehnung, Handfläche nach unten</string>
+    <string name="cat_stretch_upper_wrist_palm_down_desc">Den Arm gestreckt in die Luft halten, Handfläche nach unten, und die Hand mit der anderen Hand zu dir heranbeugen, um die Unterarmaußenseite zu dehnen.</string>
+    <string name="cat_stretch_upper_wrist_palm_down_cues">Arm auf Schulterhöhe, der Ellbogen gestreckt, aber nicht durchgedrückt\nDie Hand nur so weit nach unten beugen, wie es angenehm ist\nDie Schulter entspannt lassen und jede Seite halten</string>
+    <string name="cat_stretch_upper_upper_back">Oberer Rücken im Sitzen</string>
+    <string name="cat_stretch_upper_upper_back_desc">Aufrecht sitzen, die Hände vor dem Körper verschränken, sie wegschieben und den oberen Rücken zwischen den Schulterblättern runden.</string>
+    <string name="cat_stretch_upper_upper_back_cues">Arme auf Brusthöhe, Handflächen nach außen oder innen\nNur den oberen Rücken runden und den Kopf mitgehen lassen, ohne ihn fallen zu lassen\nNur so weit nach vorn strecken, wie es angenehm ist</string>
+    <string name="cat_stretch_upper_side_reach">Seitliches Strecken im Sitzen</string>
+    <string name="cat_stretch_upper_side_reach_desc">Aufrecht sitzen, einen Arm nach oben und über den Kopf strecken und sich zur anderen Seite neigen, um die Körperseite zu dehnen.</string>
+    <string name="cat_stretch_upper_side_reach_cues">Beide Sitzbeinhöcker bleiben auf Boden oder Stuhl\nGerade zur Seite neigen, nicht nach vorn\nNur so weit strecken, wie es angenehm ist, und jede Seite halten</string>
+    <string name="cat_stretch_upper_lying_twist">Liegende Rumpfdrehung, Knie zur Seite</string>
+    <string name="cat_stretch_upper_lying_twist_desc">Auf dem Rücken liegen, die Knie gebeugt, und beide Knie zu einer Seite sinken und dort ruhen lassen, die Schultern bleiben am Boden.</string>
+    <string name="cat_stretch_upper_lying_twist_cues">Arme weit ausgestreckt, beide Schultern ruhen am Boden\nDie Knie nur so weit sinken lassen, wie es angenehm ist; ein Kissen darunter hilft\nHalten, die Knie mit dem Bauch zurück zur Mitte bringen und die andere Seite machen</string>
 </resources>
