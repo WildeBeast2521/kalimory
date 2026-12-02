@@ -632,4 +632,26 @@
     <string name="cat_crawl_leopard">豹爬</string>
     <string name="cat_crawl_leopard_desc">手和脚撑地向前爬，肘部弯曲一半，髋部和胸部保持低位，贴近地面。</string>
     <string name="cat_crawl_leopard_cues">手指张开以减轻手腕压力；肘部贴近身体两侧\n髋部不要高于肩膀，目视正前方的地面\n只在舒适范围内下沉；每移动一次手算一次</string>
+    <string name="cat_chain_wrist_prep">手腕准备</string>
+    <string name="cat_wrist_prep_circles">手腕绕环</string>
+    <string name="cat_wrist_prep_circles_desc">坐或站，肘部弯曲，双手放在身前，用双手缓慢画圈来活动手腕。</string>
+    <string name="cat_wrist_prep_circles_cues">前臂保持不动，只动双手\n圆圈只画到舒适的大小\n画到一半换方向；每画完一整圈算一次</string>
+    <string name="cat_wrist_prep_hand_openers">张合双手</string>
+    <string name="cat_wrist_prep_hand_openers_desc">双臂放在身前，把双手轻轻握成拳，再张开并把手指尽量分开。</string>
+    <string name="cat_wrist_prep_hand_openers_cues">轻轻握拳，不需要用力握紧\n手指只在舒适范围内张开\n每握一次再张开算一次</string>
+    <string name="cat_wrist_prep_forearm_turns">前臂转动</string>
+    <string name="cat_wrist_prep_forearm_turns_desc">肘部弯曲贴在身侧，把双手手掌转向天花板，再转向地面，使前臂旋转。</string>
+    <string name="cat_wrist_prep_forearm_turns_cues">肘部贴紧身体两侧\n每个方向只在舒适范围内转动\n掌心向上再回到向下算一次</string>
+    <string name="cat_wrist_prep_side_tilts">手腕侧倾</string>
+    <string name="cat_wrist_prep_side_tilts_desc">双臂放在身前，掌心向下，缓慢把双手倾向拇指一侧，再倾向小指一侧。</string>
+    <string name="cat_wrist_prep_side_tilts_cues">双手放平，像放在桌面上\n每个方向只在舒适范围内倾斜\n向两侧各倾斜一次算一次</string>
+    <string name="cat_wrist_prep_palms_together">掌心相合拉伸</string>
+    <string name="cat_wrist_prep_palms_together_desc">双手掌心在胸前合拢，缓慢把双手向腰部降低，拉伸前臂内侧。</string>
+    <string name="cat_wrist_prep_palms_together_cues">掌心轻轻相贴，肘部向外\n只在舒适范围内降低双手\n缓慢呼吸，感到疼痛就停止</string>
+    <string name="cat_wrist_prep_floor_press">手指下压地面</string>
+    <string name="cat_wrist_prep_floor_press_desc">四点跪姿，髋部向脚跟方向后移，把分开的手指压向地面，然后放松。</string>
+    <string name="cat_wrist_prep_floor_press_cues">向后坐，让手上承受的重量很少\n用每根手指的根部向下压，然后放松\n每压一次算一次；感到疼痛就停止</string>
+    <string name="cat_wrist_prep_finger_lifts">四点跪姿抬手指</string>
+    <string name="cat_wrist_prep_finger_lifts_desc">四点跪姿，髋部向脚跟方向后移，把所有手指抬离地面，手掌保持贴地。</string>
+    <string name="cat_wrist_prep_finger_lifts_cues">向后坐，让手上承受的重量很少\n手掌根部保持贴地\n缓慢抬起放下；每抬一次算一次；感到疼痛就停止</string>
 </resources>

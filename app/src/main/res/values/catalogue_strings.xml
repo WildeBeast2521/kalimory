@@ -637,4 +637,26 @@
     <string name="cat_crawl_leopard">Leopard crawl</string>
     <string name="cat_crawl_leopard_desc">Crawling forward on hands and feet with your elbows half bent and your hips and chest held low, close to the floor.</string>
     <string name="cat_crawl_leopard_cues">Fingers spread to ease your wrists; elbows close to your sides\nHips no higher than your shoulders, eyes on the floor just ahead\nSink only as far as is comfortable; each hand step counts as one</string>
+    <string name="cat_chain_wrist_prep">Wrist prep</string>
+    <string name="cat_wrist_prep_circles">Wrist circles</string>
+    <string name="cat_wrist_prep_circles_desc">Sitting or standing with your elbows bent and hands in front, drawing slow circles with both hands to move your wrists.</string>
+    <string name="cat_wrist_prep_circles_cues">Keep your forearms still and let only your hands move\nMake the circles only as big as is comfortable\nChange direction halfway; each full circle counts as one</string>
+    <string name="cat_wrist_prep_hand_openers">Hand openers</string>
+    <string name="cat_wrist_prep_hand_openers_desc">Arms in front, closing both hands into soft fists and then opening them and spreading your fingers wide.</string>
+    <string name="cat_wrist_prep_hand_openers_cues">Close your hands gently; there is no need to squeeze hard\nSpread your fingers only as wide as is comfortable\nEach close and open counts as one</string>
+    <string name="cat_wrist_prep_forearm_turns">Forearm turns</string>
+    <string name="cat_wrist_prep_forearm_turns_desc">Elbows bent at your sides, turning both palms up to the ceiling and then down to the floor, so your forearms rotate.</string>
+    <string name="cat_wrist_prep_forearm_turns_cues">Keep your elbows tucked in at your sides\nTurn only as far as is comfortable each way\nPalms up and back down counts as one</string>
+    <string name="cat_wrist_prep_side_tilts">Wrist side tilts</string>
+    <string name="cat_wrist_prep_side_tilts_desc">Arms in front with palms down, tilting both hands slowly towards the thumb side and then towards the little-finger side.</string>
+    <string name="cat_wrist_prep_side_tilts_cues">Keep your hands flat, as if resting on a table\nTilt only as far as is comfortable each way\nOne tilt to each side counts as one</string>
+    <string name="cat_wrist_prep_palms_together">Palms-together stretch</string>
+    <string name="cat_wrist_prep_palms_together_desc">Palms together in front of your chest, lowering your hands slowly towards your waist to stretch the inside of your forearms.</string>
+    <string name="cat_wrist_prep_palms_together_cues">Keep your palms pressed lightly together, elbows out\nLower your hands only as far as is comfortable\nBreathe slowly, and stop if it hurts</string>
+    <string name="cat_wrist_prep_floor_press">Floor finger press</string>
+    <string name="cat_wrist_prep_floor_press_desc">On hands and knees with your hips back towards your heels, pressing your spread fingers into the floor and then letting them relax.</string>
+    <string name="cat_wrist_prep_floor_press_cues">Sit back so only a little weight is on your hands\nPress the base of each finger down, then relax\nEach press counts as one; stop if it hurts</string>
+    <string name="cat_wrist_prep_finger_lifts">Tabletop finger lifts</string>
+    <string name="cat_wrist_prep_finger_lifts_desc">On hands and knees with your hips back towards your heels, lifting all your fingers off the floor while your palms stay down.</string>
+    <string name="cat_wrist_prep_finger_lifts_cues">Sit back so only a little weight is on your hands\nKeep the heels of your hands on the floor\nLift and lower slowly; each lift counts as one; stop if it hurts</string>
 </resources>

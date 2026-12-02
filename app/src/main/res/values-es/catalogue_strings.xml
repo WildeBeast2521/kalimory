@@ -632,4 +632,26 @@
     <string name="cat_crawl_leopard">Gateo del leopardo</string>
     <string name="cat_crawl_leopard_desc">Avanzar sobre manos y pies con los codos medio flexionados y las caderas y el pecho bajos, cerca del suelo.</string>
     <string name="cat_crawl_leopard_cues">Dedos separados para aliviar las muñecas; codos cerca de los costados\nCaderas no más altas que los hombros, mirada al suelo justo delante\nBaja solo hasta donde resulte cómodo; cada paso de mano cuenta como uno</string>
+    <string name="cat_chain_wrist_prep">Preparación de muñecas</string>
+    <string name="cat_wrist_prep_circles">Círculos de muñeca</string>
+    <string name="cat_wrist_prep_circles_desc">Sentado o de pie con los codos doblados y las manos delante, dibujar círculos lentos con ambas manos para mover las muñecas.</string>
+    <string name="cat_wrist_prep_circles_cues">Mantén quietos los antebrazos y mueve solo las manos\nHaz los círculos solo tan grandes como resulte cómodo\nCambia de sentido a la mitad; cada círculo completo cuenta como una</string>
+    <string name="cat_wrist_prep_hand_openers">Abrir y cerrar las manos</string>
+    <string name="cat_wrist_prep_hand_openers_desc">Con los brazos al frente, cerrar ambas manos en puños suaves y luego abrirlas separando bien los dedos.</string>
+    <string name="cat_wrist_prep_hand_openers_cues">Cierra las manos con suavidad, no hace falta apretar fuerte\nSepara los dedos solo hasta donde resulte cómodo\nCada cierre y apertura cuenta como una</string>
+    <string name="cat_wrist_prep_forearm_turns">Giros de antebrazo</string>
+    <string name="cat_wrist_prep_forearm_turns_desc">Con los codos doblados junto al cuerpo, girar ambas palmas hacia el techo y luego hacia el suelo, de modo que giren los antebrazos.</string>
+    <string name="cat_wrist_prep_forearm_turns_cues">Mantén los codos pegados a los costados\nGira solo hasta donde resulte cómodo en cada sentido\nPalmas arriba y de nuevo abajo cuenta como una</string>
+    <string name="cat_wrist_prep_side_tilts">Inclinaciones laterales de muñeca</string>
+    <string name="cat_wrist_prep_side_tilts_desc">Con los brazos al frente y las palmas hacia abajo, inclinar lentamente ambas manos hacia el lado del pulgar y luego hacia el del meñique.</string>
+    <string name="cat_wrist_prep_side_tilts_cues">Mantén las manos planas, como apoyadas en una mesa\nInclina solo hasta donde resulte cómodo a cada lado\nUna inclinación a cada lado cuenta como una</string>
+    <string name="cat_wrist_prep_palms_together">Estiramiento con palmas juntas</string>
+    <string name="cat_wrist_prep_palms_together_desc">Con las palmas juntas ante el pecho, bajar lentamente las manos hacia la cintura para estirar el interior de los antebrazos.</string>
+    <string name="cat_wrist_prep_palms_together_cues">Mantén las palmas juntas con una ligera presión, con los codos hacia fuera\nBaja las manos solo hasta donde resulte cómodo\nRespira despacio y para si duele</string>
+    <string name="cat_wrist_prep_floor_press">Presión de dedos en el suelo</string>
+    <string name="cat_wrist_prep_floor_press_desc">A cuatro patas con las caderas atrás hacia los talones, presionar los dedos separados contra el suelo y luego relajarlos.</string>
+    <string name="cat_wrist_prep_floor_press_cues">Siéntate hacia atrás para que haya poco peso sobre las manos\nPresiona hacia abajo la base de cada dedo y luego relaja\nCada presión cuenta como una; para si duele</string>
+    <string name="cat_wrist_prep_finger_lifts">Elevación de dedos a cuatro patas</string>
+    <string name="cat_wrist_prep_finger_lifts_desc">A cuatro patas con las caderas atrás hacia los talones, levantar todos los dedos del suelo mientras las palmas siguen apoyadas.</string>
+    <string name="cat_wrist_prep_finger_lifts_cues">Siéntate hacia atrás para que haya poco peso sobre las manos\nMantén en el suelo la base de las manos\nSube y baja despacio; cada elevación cuenta como una; para si duele</string>
 </resources>
