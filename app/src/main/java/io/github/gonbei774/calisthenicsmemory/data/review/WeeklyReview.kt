@@ -129,7 +129,7 @@ object WeeklyReview {
      */
     fun stepsMet(weekStart: LocalDate, history: List<HistorySet>, exercises: List<Exercise>): List<WeekStep> {
         val end = weekStart.plusDays(6)
-        return Catalogue.chains.flatMap { chain ->
+        return Catalogue.chains.filter { it.progression }.flatMap { chain ->
             Progressions.journey(chain, exercises, history).mapNotNull { journey ->
                 journey.metOn?.let(::parse)?.takeIf { it in weekStart..end }?.let { WeekStep(chain.id, journey.step, it) }
             }

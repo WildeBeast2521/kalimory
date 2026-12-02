@@ -87,7 +87,8 @@ fun ExerciseScreen(
                 if (chain != null) item {
                     val at = chain.steps.indexOf(step)
                     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                        Rungs(
+                        // A group (a warm-up, a stretching routine) is a list, not a ladder.
+                        if (chain.progression) Rungs(
                             rungStates(chain.steps.size, done = at, now = true),
                             description = stringResource(R.string.progressions_step_of, at + 1, chain.steps.size),
                         )
