@@ -822,6 +822,14 @@
     <string name="catalogue_also">補助</string>
     <string name="catalogue_needs">必要なもの</string>
     <string name="catalogue_no_equipment">器具なし</string>
+    <string name="equipment_profile_title">持っている器具</string>
+    <string name="equipment_profile_not_set">未設定：すべてのステップを表示しています</string>
+    <string name="equipment_profile_everything_on">すべてのステップを表示中</string>
+    <string name="equipment_profile_everything">すべてのステップを表示</string>
+    <string name="equipment_profile_note">持っているものを選ぶと、検索と提案から、それ以外が必要なステップが外れます。「すべてのステップを表示」をオンにすると、またすべて表示されます。</string>
+    <plurals name="equipment_hidden_steps">
+        <item quantity="other">選んでいない器具が必要なステップが%d件あります</item>
+    </plurals>
     <string name="catalogue_how_to">やり方</string>
     <string name="catalogue_builds_on">土台になる種目</string>
     <string name="catalogue_follow">このプログレッションをフォロー</string>

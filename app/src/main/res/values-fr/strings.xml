@@ -764,6 +764,16 @@
     <string name="catalogue_also">Aussi</string>
     <string name="catalogue_needs">Matériel</string>
     <string name="catalogue_no_equipment">Sans matériel</string>
+    <string name="equipment_profile_title">Ce que je possède</string>
+    <string name="equipment_profile_not_set">Non défini : toutes les étapes sont affichées</string>
+    <string name="equipment_profile_everything_on">Toutes les étapes sont affichées</string>
+    <string name="equipment_profile_everything">Afficher toutes les étapes</string>
+    <string name="equipment_profile_note">Choisissez ce que vous avez. La recherche et les suggestions laissent alors de côté les étapes qui demandent autre chose. Activez « Afficher toutes les étapes » pour tout revoir.</string>
+    <plurals name="equipment_hidden_steps">
+        <item quantity="one">%d étape demande du matériel que vous n’avez pas choisi</item>
+        <item quantity="many">%d d’étapes demandent du matériel que vous n’avez pas choisi</item>
+        <item quantity="other">%d étapes demandent du matériel que vous n’avez pas choisi</item>
+    </plurals>
     <string name="catalogue_how_to">Comment le faire</string>
     <string name="catalogue_builds_on">S\'appuie sur</string>
     <string name="catalogue_follow">Suivre cette progression</string>
