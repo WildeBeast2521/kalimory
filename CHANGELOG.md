@@ -26,6 +26,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Changed
 
+- Text lines up on one left edge on every screen: section headings sit on the edge of their card, and a row without an icon no longer leaves an empty gap before its text. ([#358](https://github.com/WildeBeast2521/kalimory/pull/358))
 - A progression's page opens at the step you are on. ([#351](https://github.com/WildeBeast2521/kalimory/pull/351))
 - Settings opens with Your data: when you last backed up, how many sets are kept, and a Back up now button. ([#344](https://github.com/WildeBeast2521/kalimory/pull/344))
 - Adding a set after a workout, editing an interval session, and a program's exercise and loop settings open as sheets that move above the keyboard. ([#342](https://github.com/WildeBeast2521/kalimory/pull/342))
