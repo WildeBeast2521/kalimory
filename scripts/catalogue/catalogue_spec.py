@@ -8,6 +8,10 @@ muscle groups are facts; free-exercise-db was used only as a checklist.
 D, I = "DYNAMIC", "ISOMETRIC"
 B, U = "BILATERAL", "UNILATERAL"
 
+# Chain ids that are groups, not ladders: a warm-up or a stretching routine is a list of exercises to add
+# and use, with no rungs, no climb chart, no follow switch and no suggestions. Everything else is a progression.
+GROUPS = set()
+
 # chain id, name, pattern, steps
 # step: (local id, name, kind, laterality, difficulty, working (sets, value), move-on (sets, value),
 #        primary muscles, secondary muscles, equipment, description, cues, prerequisites)

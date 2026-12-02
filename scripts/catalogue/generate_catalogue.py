@@ -11,7 +11,7 @@ this, so the generated files are never edited by hand or left stale):
 """
 import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
-from catalogue_spec import CHAINS
+from catalogue_spec import CHAINS, GROUPS
 
 root = sys.argv[1]
 check = "--check" in sys.argv[2:]
@@ -75,7 +75,7 @@ for chain_id, chain_name, pattern, steps in CHAINS:
             f'                ),',
         ]
         out.extend(lines)
-    out.append('            ),\n        ),')
+    out.append('            ),' + ('\n            progression = false,' if chain_id in GROUPS else '') + '\n        ),')
 out.append('''    )
 
     private val stepsById: Map<String, CatalogueStep> = chains.flatMap { it.steps }.associateBy { it.id }
@@ -124,7 +124,8 @@ def link(chain_name, step_name):
 
 page = ["# Exercise catalogue", "",
         "<!-- Generated from scripts/catalogue/catalogue_spec.py by scripts/catalogue/generate_catalogue.py. Do not edit by hand. -->", "",
-        f"{sum(len(c[3]) for c in CHAINS)} steps in {len(CHAINS)} chains, written for this project. Each step has a starting standard and a move-on standard; "
+        f"{sum(len(c[3]) for c in CHAINS)} steps in {sum(1 for c in CHAINS if c[0] not in GROUPS)} chains"
+        + (f" and {len(GROUPS)} groups" if GROUPS else "") + ", written for this project. Each step has a starting standard and a move-on standard; "
         "they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. "
         "Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.", ""]
 for family, patterns in FAMILIES:
