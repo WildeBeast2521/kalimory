@@ -112,7 +112,6 @@ fun ExerciseScreen(
                                 ListRow(
                                     title = formatStoredDate(day.date, locale),
                                     supporting = day.values.joinToString(" · ") + " " + unit,
-                                    leadingSize = Spacing.xs,
                                 )
                             }
                         }
@@ -128,7 +127,6 @@ fun ExerciseScreen(
                                 ListRow(
                                     title = best.value.toString() + " " + unit,
                                     supporting = formatStoredDate(best.date, locale) + " · " + stringResource(R.string.set_number_format, best.setNumber),
-                                    leadingSize = Spacing.xs,
                                 )
                             }
                         }

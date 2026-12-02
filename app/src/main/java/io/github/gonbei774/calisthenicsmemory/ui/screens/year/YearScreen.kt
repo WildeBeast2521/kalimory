@@ -83,7 +83,6 @@ fun YearScreen(viewModel: TrainingViewModel, onNavigateBack: () -> Unit, onOpenD
                             ListRow(
                                 title = m.month.month.getDisplayName(TextStyle.FULL_STANDALONE, locale) + " " + m.month.year,
                                 supporting = pluralStringResource(R.plurals.weekly_review_days, m.days, m.days) + " · " + pluralStringResource(R.plurals.set_count, m.sets, m.sets),
-                                leadingSize = Spacing.xs,
                                 onClick = { onOpenDay(m.first) },
                             )
                         }

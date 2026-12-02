@@ -153,7 +153,10 @@ class SharedComponentScreenshotTest(private val theme: ScreenshotTheme) {
                 title = "Upper body", supporting = "3 exercises, about 12 min",
                 leading = { androidx.compose.material3.Icon(io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons.Forward, null) }, onClick = {},
             )
-            io.github.gonbei774.calisthenicsmemory.ui.components.common.ListRow(title = "Legs", supporting = "4 exercises, about 20 min", onClick = {})
+            // A card that mixes rows with and without an icon passes leadingSize, so the titles line up (docs/ux.md, Indentation).
+            io.github.gonbei774.calisthenicsmemory.ui.components.common.ListRow(
+                title = "Legs", supporting = "4 exercises, about 20 min", leadingSize = io.github.gonbei774.calisthenicsmemory.ui.theme.Sizes.icon, onClick = {},
+            )
         }
     }
 
