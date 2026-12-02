@@ -527,4 +527,26 @@
     <string name="cat_mobility_prep_lower_lunge_rotation">ひねり付きランジ</string>
     <string name="cat_mobility_prep_lower_lunge_rotation_desc">ランジで踏み込み、胸を前脚の方へひねり、同じ側の腕を上に伸ばして、股関節と背中の上部を開きます。</string>
     <string name="cat_mobility_prep_lower_lunge_rotation_cues">前の膝が足首の上に来る大きな一歩\n胸を前脚の方へ向ける\n後ろのかかとを押し出す</string>
+    <string name="cat_chain_stretch_lower">下半身のストレッチ</string>
+    <string name="cat_stretch_lower_calf_wall">壁でのふくらはぎストレッチ</string>
+    <string name="cat_stretch_lower_calf_wall_desc">壁に手をつき、片脚を後ろに伸ばしてかかとを床につけ、前に体を傾けてふくらはぎを伸ばします。</string>
+    <string name="cat_stretch_lower_calf_wall_cues">後ろのかかとは床につけ、後ろの膝は伸ばす\n腰を壁に近づけるのは心地よい範囲だけ\nゆっくり呼吸し、脚を替えて左右同じ時間保つ</string>
+    <string name="cat_stretch_lower_lying_hamstring">仰向けのハムストリングストレッチ</string>
+    <string name="cat_stretch_lower_lying_hamstring_desc">仰向けに寝て、伸ばした片脚を手またはタオルで持ち上げ、太ももの裏側を伸ばします。</string>
+    <string name="cat_stretch_lower_lying_hamstring_cues">太ももの裏を持つか、足にタオルを掛ける\n脚を引き寄せるのは心地よい範囲だけ\n反対の脚は床に伸ばしたまま、左右それぞれ保つ</string>
+    <string name="cat_stretch_lower_standing_quad">立って行う大腿四頭筋ストレッチ</string>
+    <string name="cat_stretch_lower_standing_quad_desc">片脚で立ち、もう一方のかかとをお尻に引き寄せて、太ももの前側を伸ばします。</string>
+    <string name="cat_stretch_lower_standing_quad_cues">必要なら壁や椅子につかまる\n膝は並べ、腰を少し前に出す\nかかとを引き寄せるのは心地よい範囲だけ。左右それぞれ保つ</string>
+    <string name="cat_stretch_lower_figure_four">仰向けの4の字ストレッチ</string>
+    <string name="cat_stretch_lower_figure_four_desc">仰向けに寝て、片方の足首をもう一方の膝にのせ、脚を引き寄せて股関節の外側を伸ばします。</string>
+    <string name="cat_stretch_lower_figure_four_cues">交差させた足は足首を曲げておくと膝が楽\n脚を引き寄せるのは心地よい範囲だけ\n膝に違和感があれば緩め、左右それぞれ保つ</string>
+    <string name="cat_stretch_lower_butterfly">バタフライストレッチ</string>
+    <string name="cat_stretch_lower_butterfly_desc">足の裏を合わせて座り、膝を左右に落として、太ももの内側を伸ばします。</string>
+    <string name="cat_stretch_lower_butterfly_cues">背筋を伸ばして座り、かかとは楽な距離に置く\n膝は自然に落とし、押し下げない\n股関節から前に傾けるのは心地よい範囲だけ</string>
+    <string name="cat_stretch_lower_hip_flexor">膝立ちの股関節前側ストレッチ</string>
+    <string name="cat_stretch_lower_hip_flexor_desc">片膝立ちで後ろの足を床にのせ、腰を前に移して、股関節の前側を伸ばします。</string>
+    <string name="cat_stretch_lower_hip_flexor_cues">後ろの膝の下にクッションを置く\n骨盤を後傾させ、後ろ脚のお尻を締める\n前に移すのは心地よい範囲だけ。左右それぞれ保つ</string>
+    <string name="cat_stretch_lower_half_split">ハーフスプリット</string>
+    <string name="cat_stretch_lower_half_split_desc">片膝立ちで前の脚を伸ばし、腰を後ろの膝の上へ引いて、太ももの裏側を伸ばします。</string>
+    <string name="cat_stretch_lower_half_split_cues">後ろの膝の下にクッション、手は床かブロックに置く\n背中を長く保ち、股関節から曲げる\n後ろに引くのは心地よい範囲だけ。左右それぞれ保つ</string>
 </resources>

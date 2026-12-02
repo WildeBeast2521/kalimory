@@ -527,4 +527,26 @@
     <string name="cat_mobility_prep_lower_lunge_rotation">弓步转体</string>
     <string name="cat_mobility_prep_lower_lunge_rotation_desc">迈步成弓步，再把胸转向前腿，并向上伸出同侧手臂，打开髋部和上背部。</string>
     <string name="cat_mobility_prep_lower_lunge_rotation_cues">迈大步，使前膝保持在脚踝上方\n把胸转向前腿\n后脚脚跟向后蹬</string>
+    <string name="cat_chain_stretch_lower">下半身拉伸</string>
+    <string name="cat_stretch_lower_calf_wall">靠墙小腿拉伸</string>
+    <string name="cat_stretch_lower_calf_wall_desc">双手扶墙，一脚在后，腿伸直、脚跟着地，身体前倾以拉伸小腿。</string>
+    <string name="cat_stretch_lower_calf_wall_cues">后脚脚跟踩地，后膝保持伸直\n只在舒适范围内把髋部靠向墙\n缓慢呼吸，然后换腿，两侧保持相同时间</string>
+    <string name="cat_stretch_lower_lying_hamstring">仰卧腿后侧拉伸</string>
+    <string name="cat_stretch_lower_lying_hamstring_desc">仰卧，用手或毛巾托住一条伸直的腿向上举，拉伸大腿后侧。</string>
+    <string name="cat_stretch_lower_lying_hamstring_cues">抱住大腿后侧，或用毛巾套住脚\n只在舒适范围内把腿拉向自己\n另一条腿贴地伸直，两侧各保持一次</string>
+    <string name="cat_stretch_lower_standing_quad">站姿股四头肌拉伸</string>
+    <string name="cat_stretch_lower_standing_quad_desc">单腿站立，把另一只脚的脚跟拉向臀部，拉伸大腿前侧。</string>
+    <string name="cat_stretch_lower_standing_quad_cues">需要时扶墙或椅子\n双膝并拢，髋部略微前推\n只在舒适范围内把脚跟拉近，两侧各保持一次</string>
+    <string name="cat_stretch_lower_figure_four">仰卧4字拉伸</string>
+    <string name="cat_stretch_lower_figure_four_desc">仰卧，一只脚踝搭在另一侧膝盖上，把双腿拉近，拉伸髋部外侧。</string>
+    <string name="cat_stretch_lower_figure_four_cues">交叉的那只脚保持勾脚，让膝盖更舒适\n只在舒适范围内把双腿拉近\n膝盖有感觉时放松一些，两侧各保持一次</string>
+    <string name="cat_stretch_lower_butterfly">蝴蝶式拉伸</string>
+    <string name="cat_stretch_lower_butterfly_desc">坐姿，双脚脚掌相对，让双膝向两侧自然下落，拉伸大腿内侧。</string>
+    <string name="cat_stretch_lower_butterfly_cues">坐直，脚跟放在舒适的距离\n让膝盖自然下沉，不要往下压\n只在舒适范围内从髋部向前倾</string>
+    <string name="cat_stretch_lower_hip_flexor">跪姿髋屈肌拉伸</string>
+    <string name="cat_stretch_lower_hip_flexor_desc">单膝跪地，后脚放在地面上，把髋部向前移，拉伸髋部前侧。</string>
+    <string name="cat_stretch_lower_hip_flexor_cues">在后膝下放一个垫子\n收骨盆并夹紧后侧臀部\n只在舒适范围内向前移，两侧各保持一次</string>
+    <string name="cat_stretch_lower_half_split">半劈叉</string>
+    <string name="cat_stretch_lower_half_split_desc">单膝跪地，前腿伸直，把髋部向后坐到后膝上方，拉伸大腿后侧。</string>
+    <string name="cat_stretch_lower_half_split_cues">在后膝下放垫子，双手放在地面或瑜伽砖上\n保持背部伸长，从髋部折叠\n只在舒适范围内向后坐，两侧各保持一次</string>
 </resources>

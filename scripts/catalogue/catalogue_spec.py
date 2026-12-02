@@ -10,7 +10,7 @@ B, U = "BILATERAL", "UNILATERAL"
 
 # Chain ids that are groups, not ladders: a warm-up or a stretching routine is a list of exercises to add
 # and use, with no rungs, no climb chart, no follow switch and no suggestions. Everything else is a progression.
-GROUPS = {"mobility_prep_upper", "mobility_prep_lower"}
+GROUPS = {"mobility_prep_upper", "mobility_prep_lower", "stretch_lower"}
 
 # chain id, name, pattern, steps
 # step: (local id, name, kind, laterality, difficulty, working (sets, value), move-on (sets, value),
@@ -574,5 +574,28 @@ CHAINS = [
         ("lunge_rotation", "Lunge with rotation", D, U, 2, (2, 5), (2, 10), ["glutes", "quadriceps"], ["abdominals", "hamstrings"], [],
          "Stepping into a lunge, then turning your chest towards the front leg and reaching that side's arm up, to open your hips and upper back.",
          ["Take a long step so your front knee stays over your ankle", "Turn your chest towards the front leg", "Press the back heel away"], []),
+    ]),
+    ("stretch_lower", "Lower body stretching", "MOBILITY", [
+        ("calf_wall", "Wall calf stretch", I, U, 1, (2, 30), (2, 60), ["calves"], [], ["WALL"],
+         "Hands on a wall, one foot back with the leg straight and the heel down, leaning in to stretch the calf.",
+         ["Keep the back heel on the floor and the back knee straight", "Lean your hips towards the wall only as far as is comfortable", "Breathe slowly, then change legs and hold the same time on each side"], []),
+        ("lying_hamstring", "Lying hamstring stretch", I, U, 1, (2, 30), (2, 60), ["hamstrings"], ["calves"], [],
+         "Lying on your back and holding one straight leg up with your hands or a towel, to stretch the back of the thigh.",
+         ["Hold behind your thigh or loop a towel round your foot", "Draw the leg towards you only as far as is comfortable", "Keep the other leg long on the floor, and hold each side"], []),
+        ("standing_quad", "Standing quad stretch", I, U, 1, (2, 30), (2, 60), ["quadriceps"], [], [],
+         "Standing on one leg and drawing the other heel towards your seat, to stretch the front of the thigh.",
+         ["Hold a wall or chair if you need to", "Knees side by side, hips pressed slightly forward", "Pull the heel in only as far as is comfortable, and hold each side"], []),
+        ("figure_four", "Lying figure-four stretch", I, U, 1, (2, 30), (2, 60), ["glutes"], ["abductors"], [],
+         "Lying on your back with one ankle crossed over the other knee, drawing your legs in to stretch the outer hip.",
+         ["Keep the crossed foot flexed so the knee stays comfortable", "Pull your legs in only as far as is comfortable", "Ease off if you feel it in the knee, and hold each side"], []),
+        ("butterfly", "Butterfly stretch", I, B, 1, (2, 30), (2, 60), ["adductors"], [], [],
+         "Sitting with the soles of your feet together and your knees falling out to the sides, to stretch your inner thighs.",
+         ["Sit tall with your heels a comfortable distance from you", "Let your knees sink on their own; do not push them down", "Lean forward from your hips only as far as is comfortable"], []),
+        ("hip_flexor", "Kneeling hip flexor stretch", I, U, 1, (2, 30), (2, 60), ["quadriceps"], [], [],
+         "Kneeling on one knee with the back foot resting on the floor and shifting your hips forward, to stretch the front of the hip.",
+         ["Put a cushion under the back knee", "Tuck your hips under and squeeze the back glute", "Shift forward only as far as is comfortable, and hold each side"], []),
+        ("half_split", "Half split", I, U, 2, (2, 20), (2, 45), ["hamstrings"], ["calves"], [],
+         "Kneeling on one knee with the front leg straight, sitting your hips back over the back knee, to stretch the back of the thigh.",
+         ["Put a cushion under the back knee and hands on the floor or blocks", "Keep your back long and hinge from the hips", "Sit back only as far as is comfortable, and hold each side"], []),
     ]),
 ]

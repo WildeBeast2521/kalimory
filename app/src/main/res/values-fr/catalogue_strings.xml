@@ -527,4 +527,26 @@
     <string name="cat_mobility_prep_lower_lunge_rotation">Fente avec rotation</string>
     <string name="cat_mobility_prep_lower_lunge_rotation_desc">Faire un pas en fente, puis tourner la poitrine vers la jambe avant et lever le bras de ce côté pour ouvrir les hanches et le haut du dos.</string>
     <string name="cat_mobility_prep_lower_lunge_rotation_cues">Faites un grand pas pour que le genou avant reste au-dessus de la cheville\nTournez la poitrine vers la jambe avant\nPoussez le talon arrière vers l’arrière</string>
+    <string name="cat_chain_stretch_lower">Étirements du bas du corps</string>
+    <string name="cat_stretch_lower_calf_wall">Étirement du mollet au mur</string>
+    <string name="cat_stretch_lower_calf_wall_desc">Mains contre un mur, un pied en arrière, jambe tendue et talon au sol, se pencher pour étirer le mollet.</string>
+    <string name="cat_stretch_lower_calf_wall_cues">Gardez le talon arrière au sol et le genou arrière tendu\nRapprochez les hanches du mur seulement aussi loin que c’est confortable\nRespirez lentement, puis changez de jambe et tenez le même temps de chaque côté</string>
+    <string name="cat_stretch_lower_lying_hamstring">Étirement des ischio-jambiers allongé</string>
+    <string name="cat_stretch_lower_lying_hamstring_desc">Allongé sur le dos, tenir une jambe tendue vers le haut avec les mains ou une serviette, pour étirer l’arrière de la cuisse.</string>
+    <string name="cat_stretch_lower_lying_hamstring_cues">Tenez derrière la cuisse ou passez une serviette autour du pied\nRapprochez la jambe seulement aussi loin que c’est confortable\nGardez l’autre jambe allongée au sol et tenez de chaque côté</string>
+    <string name="cat_stretch_lower_standing_quad">Étirement du quadriceps debout</string>
+    <string name="cat_stretch_lower_standing_quad_desc">Debout sur une jambe, ramener l’autre talon vers les fesses pour étirer l’avant de la cuisse.</string>
+    <string name="cat_stretch_lower_standing_quad_cues">Tenez-vous à un mur ou à une chaise si besoin\nGenoux côte à côte, hanches légèrement poussées vers l’avant\nRamenez le talon seulement aussi loin que c’est confortable et tenez de chaque côté</string>
+    <string name="cat_stretch_lower_figure_four">Étirement en figure de quatre</string>
+    <string name="cat_stretch_lower_figure_four_desc">Allongé sur le dos, une cheville croisée sur l’autre genou, ramener les jambes vers soi pour étirer l’extérieur de la hanche.</string>
+    <string name="cat_stretch_lower_figure_four_cues">Gardez le pied croisé fléchi pour ménager le genou\nRamenez les jambes seulement aussi loin que c’est confortable\nRelâchez si vous le sentez dans le genou et tenez de chaque côté</string>
+    <string name="cat_stretch_lower_butterfly">Étirement du papillon</string>
+    <string name="cat_stretch_lower_butterfly_desc">Assis, plantes des pieds jointes et genoux qui tombent sur les côtés, pour étirer l’intérieur des cuisses.</string>
+    <string name="cat_stretch_lower_butterfly_cues">Asseyez-vous droit, talons à une distance confortable\nLaissez les genoux descendre d’eux-mêmes, sans les pousser\nPenchez-vous depuis les hanches seulement aussi loin que c’est confortable</string>
+    <string name="cat_stretch_lower_hip_flexor">Étirement des fléchisseurs de hanche à genoux</string>
+    <string name="cat_stretch_lower_hip_flexor_desc">Un genou à terre, le pied arrière posé au sol, avancer les hanches pour étirer l’avant de la hanche.</string>
+    <string name="cat_stretch_lower_hip_flexor_cues">Mettez un coussin sous le genou arrière\nBasculez le bassin vers l’arrière et serrez le fessier de la jambe arrière\nAvancez seulement aussi loin que c’est confortable et tenez de chaque côté</string>
+    <string name="cat_stretch_lower_half_split">Demi-grand écart</string>
+    <string name="cat_stretch_lower_half_split_desc">Un genou à terre, jambe avant tendue, reculer les hanches au-dessus du genou arrière pour étirer l’arrière de la cuisse.</string>
+    <string name="cat_stretch_lower_half_split_cues">Mettez un coussin sous le genou arrière, les mains au sol ou sur des blocs\nGardez le dos long et pliez depuis les hanches\nReculez seulement aussi loin que c’est confortable et tenez de chaque côté</string>
 </resources>

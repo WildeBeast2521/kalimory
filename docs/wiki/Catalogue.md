@@ -2,7 +2,7 @@
 
 <!-- Generated from scripts/catalogue/catalogue_spec.py by scripts/catalogue/generate_catalogue.py. Do not edit by hand. -->
 
-165 steps in 29 chains and 2 groups, written for this project. Each step has a starting standard and a move-on standard; they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.
+172 steps in 29 chains and 3 groups, written for this project. Each step has a starting standard and a move-on standard; they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.
 
 ## Push
 
@@ -335,3 +335,15 @@
 | 2. Hip circles | 1 | 2 × 8 | 2 × 12 | glutes; abductors, adductors | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Lower%20body%20mobility%20prep%20%E2%80%BA%20Hip%20circles) |
 | 3. Leg swings | 1 | 2 × 10 | 2 × 15 | hamstrings; quadriceps, glutes | wall | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Lower%20body%20mobility%20prep%20%E2%80%BA%20Leg%20swings) |
 | 4. Lunge with rotation | 2 | 2 × 5 | 2 × 10 | glutes, quadriceps; abdominals, hamstrings | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Lower%20body%20mobility%20prep%20%E2%80%BA%20Lunge%20with%20rotation) |
+
+### Lower body stretching
+
+| Step | Level | Start | Move on | Muscles | Equipment | Builds on | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1. Wall calf stretch | 1 | 2 × 30 s | 2 × 60 s | calves | wall | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Lower%20body%20stretching%20%E2%80%BA%20Wall%20calf%20stretch) |
+| 2. Lying hamstring stretch | 1 | 2 × 30 s | 2 × 60 s | hamstrings; calves | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Lower%20body%20stretching%20%E2%80%BA%20Lying%20hamstring%20stretch) |
+| 3. Standing quad stretch | 1 | 2 × 30 s | 2 × 60 s | quadriceps | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Lower%20body%20stretching%20%E2%80%BA%20Standing%20quad%20stretch) |
+| 4. Lying figure-four stretch | 1 | 2 × 30 s | 2 × 60 s | glutes; abductors | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Lower%20body%20stretching%20%E2%80%BA%20Lying%20figure-four%20stretch) |
+| 5. Butterfly stretch | 1 | 2 × 30 s | 2 × 60 s | adductors | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Lower%20body%20stretching%20%E2%80%BA%20Butterfly%20stretch) |
+| 6. Kneeling hip flexor stretch | 1 | 2 × 30 s | 2 × 60 s | quadriceps | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Lower%20body%20stretching%20%E2%80%BA%20Kneeling%20hip%20flexor%20stretch) |
+| 7. Half split | 2 | 2 × 20 s | 2 × 45 s | hamstrings; calves | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Lower%20body%20stretching%20%E2%80%BA%20Half%20split) |

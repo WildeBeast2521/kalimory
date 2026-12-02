@@ -527,4 +527,26 @@
     <string name="cat_mobility_prep_lower_lunge_rotation">Ausfallschritt mit Rotation</string>
     <string name="cat_mobility_prep_lower_lunge_rotation_desc">In den Ausfallschritt steigen, dann die Brust zum vorderen Bein drehen und den Arm dieser Seite nach oben strecken, um Hüfte und oberen Rücken zu öffnen.</string>
     <string name="cat_mobility_prep_lower_lunge_rotation_cues">Ein langer Schritt, damit das vordere Knie über dem Knöchel bleibt\nDie Brust zum vorderen Bein drehen\nDie hintere Ferse wegdrücken</string>
+    <string name="cat_chain_stretch_lower">Dehnung Unterkörper</string>
+    <string name="cat_stretch_lower_calf_wall">Wadendehnung an der Wand</string>
+    <string name="cat_stretch_lower_calf_wall_desc">Hände an der Wand, ein Fuß hinten mit gestrecktem Bein und Ferse am Boden, nach vorn lehnen, um die Wade zu dehnen.</string>
+    <string name="cat_stretch_lower_calf_wall_cues">Hintere Ferse bleibt am Boden, das hintere Knie gestreckt\nDie Hüfte nur so weit zur Wand schieben, wie es angenehm ist\nLangsam atmen, dann das Bein wechseln und auf jeder Seite gleich lang halten</string>
+    <string name="cat_stretch_lower_lying_hamstring">Liegende Beinrückseiten-Dehnung</string>
+    <string name="cat_stretch_lower_lying_hamstring_desc">Auf dem Rücken liegen und ein gestrecktes Bein mit den Händen oder einem Handtuch nach oben halten, um die Oberschenkelrückseite zu dehnen.</string>
+    <string name="cat_stretch_lower_lying_hamstring_cues">Hinter dem Oberschenkel greifen oder ein Handtuch um den Fuß legen\nDas Bein nur so weit heranziehen, wie es angenehm ist\nDas andere Bein lang am Boden lassen und jede Seite halten</string>
+    <string name="cat_stretch_lower_standing_quad">Quadrizeps-Dehnung im Stand</string>
+    <string name="cat_stretch_lower_standing_quad_desc">Auf einem Bein stehen und die andere Ferse zum Gesäß ziehen, um die Oberschenkelvorderseite zu dehnen.</string>
+    <string name="cat_stretch_lower_standing_quad_cues">Bei Bedarf an einer Wand oder einem Stuhl festhalten\nKnie nebeneinander, die Hüfte leicht nach vorn schieben\nDie Ferse nur so weit heranziehen, wie es angenehm ist, und jede Seite halten</string>
+    <string name="cat_stretch_lower_figure_four">Figur-4-Dehnung im Liegen</string>
+    <string name="cat_stretch_lower_figure_four_desc">Auf dem Rücken liegen, einen Knöchel über das andere Knie legen und die Beine heranziehen, um die äußere Hüfte zu dehnen.</string>
+    <string name="cat_stretch_lower_figure_four_cues">Den gekreuzten Fuß anziehen, damit das Knie angenehm bleibt\nDie Beine nur so weit heranziehen, wie es angenehm ist\nNachlassen, wenn du es im Knie spürst, und jede Seite halten</string>
+    <string name="cat_stretch_lower_butterfly">Schmetterlings-Dehnung</string>
+    <string name="cat_stretch_lower_butterfly_desc">Sitzen, die Fußsohlen zusammen und die Knie zur Seite sinken lassen, um die Oberschenkelinnenseiten zu dehnen.</string>
+    <string name="cat_stretch_lower_butterfly_cues">Aufrecht sitzen, die Fersen in angenehmem Abstand\nDie Knie von selbst sinken lassen, nicht nach unten drücken\nNur so weit aus der Hüfte nach vorn lehnen, wie es angenehm ist</string>
+    <string name="cat_stretch_lower_hip_flexor">Hüftbeuger-Dehnung im Knien</string>
+    <string name="cat_stretch_lower_hip_flexor_desc">Im halben Kniestand, der hintere Fuß liegt auf dem Boden, die Hüfte nach vorn schieben, um die Hüftvorderseite zu dehnen.</string>
+    <string name="cat_stretch_lower_hip_flexor_cues">Ein Kissen unter das hintere Knie legen\nDas Becken aufrichten und das Gesäß des hinteren Beins anspannen\nNur so weit nach vorn schieben, wie es angenehm ist, und jede Seite halten</string>
+    <string name="cat_stretch_lower_half_split">Halber Spagat</string>
+    <string name="cat_stretch_lower_half_split_desc">Im halben Kniestand mit gestrecktem vorderem Bein die Hüfte nach hinten über das hintere Knie schieben, um die Oberschenkelrückseite zu dehnen.</string>
+    <string name="cat_stretch_lower_half_split_cues">Ein Kissen unter das hintere Knie legen, die Hände auf Boden oder Blöcke\nDen Rücken lang halten und aus der Hüfte beugen\nDie Hüfte nur so weit zurückschieben, wie es angenehm ist, und jede Seite halten</string>
 </resources>

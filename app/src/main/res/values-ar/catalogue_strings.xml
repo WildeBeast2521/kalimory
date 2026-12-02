@@ -527,4 +527,26 @@
     <string name="cat_mobility_prep_lower_lunge_rotation">الطعن مع الدوران</string>
     <string name="cat_mobility_prep_lower_lunge_rotation_desc">الخطو إلى وضع الطعن ثم إدارة الصدر نحو الساق الأمامية ورفع ذراع ذلك الجانب لأعلى لفتح الوركين وأعلى الظهر.</string>
     <string name="cat_mobility_prep_lower_lunge_rotation_cues">اتخذ خطوة طويلة لتبقى الركبة الأمامية فوق الكاحل\nأدر صدرك نحو الساق الأمامية\nادفع الكعب الخلفي بعيدًا</string>
+    <string name="cat_chain_stretch_lower">تمدد الجزء السفلي من الجسم</string>
+    <string name="cat_stretch_lower_calf_wall">تمدد السمانة على الجدار</string>
+    <string name="cat_stretch_lower_calf_wall_desc">اليدان على الجدار وقدم واحدة إلى الخلف بساق مستقيمة وكعب على الأرض، مع الميل للأمام لتمديد السمانة.</string>
+    <string name="cat_stretch_lower_calf_wall_cues">أبقِ الكعب الخلفي على الأرض والركبة الخلفية مستقيمة\nقرّب وركيك من الجدار بقدر ما هو مريح فقط\nتنفّس ببطء ثم بدّل الساق واثبت المدة نفسها على كل جانب</string>
+    <string name="cat_stretch_lower_lying_hamstring">تمدد أوتار الركبة مستلقيًا</string>
+    <string name="cat_stretch_lower_lying_hamstring_desc">الاستلقاء على الظهر وإمساك ساق مستقيمة لأعلى بيديك أو بمنشفة لتمديد الجزء الخلفي من الفخذ.</string>
+    <string name="cat_stretch_lower_lying_hamstring_cues">أمسك خلف الفخذ أو لفّ منشفة حول القدم\nاسحب الساق نحوك بقدر ما هو مريح فقط\nأبقِ الساق الأخرى ممدودة على الأرض واثبت على كل جانب</string>
+    <string name="cat_stretch_lower_standing_quad">تمدد الفخذ الأمامي واقفًا</string>
+    <string name="cat_stretch_lower_standing_quad_desc">الوقوف على ساق واحدة وسحب كعب الساق الأخرى نحو المقعدة لتمديد مقدمة الفخذ.</string>
+    <string name="cat_stretch_lower_standing_quad_cues">أمسك بجدار أو كرسي عند الحاجة\nالركبتان متجاورتان والوركان مدفوعان قليلًا للأمام\nاسحب الكعب بقدر ما هو مريح فقط واثبت على كل جانب</string>
+    <string name="cat_stretch_lower_figure_four">تمدد الرقم أربعة مستلقيًا</string>
+    <string name="cat_stretch_lower_figure_four_desc">الاستلقاء على الظهر مع وضع كاحل واحد فوق الركبة الأخرى، وسحب الساقين نحوك لتمديد الجزء الخارجي من الورك.</string>
+    <string name="cat_stretch_lower_figure_four_cues">أبقِ القدم المتقاطعة مثنية لتبقى الركبة مرتاحة\nاسحب ساقيك بقدر ما هو مريح فقط\nخفّف إن شعرت بها في الركبة واثبت على كل جانب</string>
+    <string name="cat_stretch_lower_butterfly">تمدد الفراشة</string>
+    <string name="cat_stretch_lower_butterfly_desc">الجلوس مع ضم باطن القدمين وترك الركبتين تهبطان إلى الجانبين لتمديد الجزء الداخلي من الفخذين.</string>
+    <string name="cat_stretch_lower_butterfly_cues">اجلس باستقامة مع إبقاء كعبيك على مسافة مريحة\nدع ركبتيك تهبطان من تلقاء نفسيهما ولا تدفعهما للأسفل\nمِل للأمام من الوركين بقدر ما هو مريح فقط</string>
+    <string name="cat_stretch_lower_hip_flexor">تمدد مثنيات الورك راكعًا</string>
+    <string name="cat_stretch_lower_hip_flexor_desc">الركوع على ركبة واحدة والقدم الخلفية مستندة إلى الأرض، وتحريك الوركين للأمام لتمديد مقدمة الورك.</string>
+    <string name="cat_stretch_lower_hip_flexor_cues">ضع وسادة تحت الركبة الخلفية\nأدخل الحوض للأسفل وشدّ مؤخرة الساق الخلفية\nتحرّك للأمام بقدر ما هو مريح فقط واثبت على كل جانب</string>
+    <string name="cat_stretch_lower_half_split">نصف الانشقاق</string>
+    <string name="cat_stretch_lower_half_split_desc">الركوع على ركبة واحدة مع مدّ الساق الأمامية، وإرجاع الوركين فوق الركبة الخلفية لتمديد الجزء الخلفي من الفخذ.</string>
+    <string name="cat_stretch_lower_half_split_cues">ضع وسادة تحت الركبة الخلفية واليدين على الأرض أو على مكعبات\nأبقِ ظهرك ممدودًا وانحنِ من الوركين\nارجع للخلف بقدر ما هو مريح فقط واثبت على كل جانب</string>
 </resources>
