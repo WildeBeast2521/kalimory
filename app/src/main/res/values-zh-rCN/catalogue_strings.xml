@@ -610,4 +610,26 @@
     <string name="cat_upper_back_rotation_elbow_rotation">四点跪姿肘部旋转</string>
     <string name="cat_upper_back_rotation_elbow_rotation_desc">四点跪姿，一只手放在脑后，把那侧肘部向下转向另一只手腕，再向上转向天花板。</string>
     <string name="cat_upper_back_rotation_elbow_rotation_cues">髋部保持在膝盖上方，不要移位\n眼睛跟着肘部\n只在舒适范围内转动，然后换边</string>
+    <string name="cat_chain_crawl">爬行</string>
+    <string name="cat_crawl_hands_knees">手膝爬行</string>
+    <string name="cat_crawl_hands_knees_desc">四点跪姿，同时移动一只手和对侧膝盖向前爬，背部保持平直，髋部保持水平。</string>
+    <string name="cat_crawl_hands_knees_cues">双手在肩膀正下方，手指张开以减轻手腕压力\n同时移动一只手和对侧膝盖，背部平直\n步子要小，只在舒适范围内；每移动一次手算一次</string>
+    <string name="cat_crawl_bear_hold">熊式保持</string>
+    <string name="cat_crawl_bear_hold_desc">手和脚尖撑地，双膝弯曲并悬离地面一点，背部保持平直且不动。</string>
+    <string name="cat_crawl_bear_hold_cues">双手在肩膀正下方，手指张开以减轻手腕压力\n膝盖抬起约一厘米，只在舒适范围内\n手臂伸直但不锁死，目视地面，背部平直</string>
+    <string name="cat_crawl_bear_lift">熊式对侧抬起</string>
+    <string name="cat_crawl_bear_lift_desc">双膝悬空，手和脚尖撑地，把一只手和对侧的脚稍微抬离地面，同时髋部保持不动。</string>
+    <string name="cat_crawl_bear_lift_cues">手指张开以减轻手腕压力，手臂伸直但不锁死\n把手和对侧的脚抬起一厘米，髋部保持水平\n只在舒适范围内抬起；每次抬起算一次</string>
+    <string name="cat_crawl_forward">熊爬</string>
+    <string name="cat_crawl_forward_desc">手和脚撑地向前移动，双膝低低悬空，每只手与对侧的脚一起移动。</string>
+    <string name="cat_crawl_forward_cues">手指张开、肘部放松，以减轻手腕和手臂压力\n膝盖放低，背部平直，目视前方稍远的地面\n步子要小，只在舒适范围内；每移动一次手算一次</string>
+    <string name="cat_crawl_backward">向后熊爬</string>
+    <string name="cat_crawl_backward_desc">手和脚撑地向后爬，双膝低低悬空，凭感觉控制方向，因为脚移动的方向你看不到。</string>
+    <string name="cat_crawl_backward_cues">手指张开、肘部放松，以减轻手腕和手臂压力\n先清出身后的地面，再保持膝盖放低、背部平直\n步子要小，只在舒适范围内；每移动一次手算一次</string>
+    <string name="cat_crawl_lateral">侧向熊爬</string>
+    <string name="cat_crawl_lateral_desc">手和脚撑地向侧面移动，双膝低低悬空，每一步都有一只手臂短暂承受更多重量。</string>
+    <string name="cat_crawl_lateral_cues">手指张开、肘部放松，以减轻手腕和手臂压力\n先把领头的手和脚向外迈出，再收回另一侧\n只在舒适范围内移动，然后返回；每一步算一次</string>
+    <string name="cat_crawl_leopard">豹爬</string>
+    <string name="cat_crawl_leopard_desc">手和脚撑地向前爬，肘部弯曲一半，髋部和胸部保持低位，贴近地面。</string>
+    <string name="cat_crawl_leopard_cues">手指张开以减轻手腕压力；肘部贴近身体两侧\n髋部不要高于肩膀，目视正前方的地面\n只在舒适范围内下沉；每移动一次手算一次</string>
 </resources>

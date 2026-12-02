@@ -610,4 +610,26 @@
     <string name="cat_upper_back_rotation_elbow_rotation">Rotación de codo a cuatro patas</string>
     <string name="cat_upper_back_rotation_elbow_rotation_desc">A cuatro patas con una mano detrás de la cabeza, girar ese codo hacia abajo en dirección a la otra muñeca y luego hacia arriba en dirección al techo.</string>
     <string name="cat_upper_back_rotation_elbow_rotation_cues">Las caderas se quedan sobre las rodillas; no dejes que se desplacen\nSigue el codo con la mirada\nGira solo hasta donde resulte cómodo y cambia de lado</string>
+    <string name="cat_chain_crawl">Gateo</string>
+    <string name="cat_crawl_hands_knees">Gateo sobre manos y rodillas</string>
+    <string name="cat_crawl_hands_knees_desc">A cuatro patas, avanzar moviendo a la vez una mano y la rodilla contraria, con la espalda plana y las caderas niveladas.</string>
+    <string name="cat_crawl_hands_knees_cues">Manos bajo los hombros, dedos separados para aliviar las muñecas\nMueve a la vez una mano y la rodilla contraria, espalda plana\nDa pasos cortos, solo hasta donde resulte cómodo; cada paso de mano cuenta como uno</string>
+    <string name="cat_crawl_bear_hold">Oso estático</string>
+    <string name="cat_crawl_bear_hold_desc">Sobre manos y puntas de los pies, con las rodillas dobladas y apenas separadas del suelo, mantener la espalda plana y quieta.</string>
+    <string name="cat_crawl_bear_hold_cues">Manos bajo los hombros, dedos separados para aliviar las muñecas\nLevanta las rodillas un centímetro, solo hasta donde resulte cómodo\nBrazos estirados pero sin bloquear, mirada al suelo, espalda plana</string>
+    <string name="cat_crawl_bear_lift">Oso con elevación opuesta</string>
+    <string name="cat_crawl_bear_lift_desc">Con las rodillas flotando sobre manos y puntas de los pies, levantar un poco una mano y el pie contrario mientras las caderas se quedan quietas.</string>
+    <string name="cat_crawl_bear_lift_cues">Dedos separados para aliviar las muñecas, brazos estirados pero sin bloquear\nLevanta la mano y el pie contrario un centímetro, caderas niveladas\nLevanta solo hasta donde resulte cómodo; cada elevación cuenta como una</string>
+    <string name="cat_crawl_forward">Gateo del oso</string>
+    <string name="cat_crawl_forward_desc">Avanzar sobre manos y pies con las rodillas flotando bajas, moviendo cada mano a la vez que el pie contrario.</string>
+    <string name="cat_crawl_forward_cues">Dedos separados y codos relajados para aliviar muñecas y brazos\nRodillas bajas, espalda plana, mirada al suelo un poco más adelante\nDa pasos cortos, solo hasta donde resulte cómodo; cada paso de mano cuenta como uno</string>
+    <string name="cat_crawl_backward">Gateo del oso hacia atrás</string>
+    <string name="cat_crawl_backward_desc">Retroceder sobre manos y pies con las rodillas flotando bajas, guiándote por sensación porque los pies se mueven donde no ves.</string>
+    <string name="cat_crawl_backward_cues">Dedos separados y codos relajados para aliviar muñecas y brazos\nDespeja el suelo detrás de ti y mantén las rodillas bajas y la espalda plana\nDa pasos cortos, solo hasta donde resulte cómodo; cada paso de mano cuenta como uno</string>
+    <string name="cat_crawl_lateral">Gateo del oso lateral</string>
+    <string name="cat_crawl_lateral_desc">Desplazarte de lado sobre manos y pies con las rodillas flotando bajas, con un brazo que en cada paso soporta un momento más peso.</string>
+    <string name="cat_crawl_lateral_cues">Dedos separados y codos relajados para aliviar muñecas y brazos\nMueve hacia fuera la mano y el pie guía y acerca después los otros\nVe solo hasta donde resulte cómodo y vuelve; cada paso cuenta como uno</string>
+    <string name="cat_crawl_leopard">Gateo del leopardo</string>
+    <string name="cat_crawl_leopard_desc">Avanzar sobre manos y pies con los codos medio flexionados y las caderas y el pecho bajos, cerca del suelo.</string>
+    <string name="cat_crawl_leopard_cues">Dedos separados para aliviar las muñecas; codos cerca de los costados\nCaderas no más altas que los hombros, mirada al suelo justo delante\nBaja solo hasta donde resulte cómodo; cada paso de mano cuenta como uno</string>
 </resources>

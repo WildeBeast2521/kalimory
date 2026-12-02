@@ -610,4 +610,26 @@
     <string name="cat_upper_back_rotation_elbow_rotation">四つんばいでの肘の回旋</string>
     <string name="cat_upper_back_rotation_elbow_rotation_desc">四つんばいで片手を頭の後ろに置き、その肘を反対の手首の方へ下げ、次に天井の方へ上げます。</string>
     <string name="cat_upper_back_rotation_elbow_rotation_cues">腰は膝の上に保ち、ずらさない\n目で肘を追う\nひねるのは心地よい範囲だけ。次に左右を替える</string>
+    <string name="cat_chain_crawl">這い歩き</string>
+    <string name="cat_crawl_hands_knees">四つんばいクロール</string>
+    <string name="cat_crawl_hands_knees_desc">四つんばいで、片手と反対の膝を一緒に動かして前に進みます。背中は平らに、腰は水平に保ちます。</string>
+    <string name="cat_crawl_hands_knees_cues">手は肩の真下、指を広げて手首の負担を減らす\n片手と反対の膝を一緒に動かし、背中は平らに\n歩幅は小さく、心地よい範囲だけ。手を出すごとに1回と数える</string>
+    <string name="cat_crawl_bear_hold">ベアホールド</string>
+    <string name="cat_crawl_bear_hold_desc">手とつま先で支え、膝を曲げて床のすぐ上に浮かせ、背中を平らに保って動かさないようにします。</string>
+    <string name="cat_crawl_bear_hold_cues">手は肩の真下、指を広げて手首の負担を減らす\n膝を1センチほど浮かせる。心地よい範囲だけ\n腕はまっすぐだがロックせず、目は床に、背中は平らに</string>
+    <string name="cat_crawl_bear_lift">ベアの対角リフト</string>
+    <string name="cat_crawl_bear_lift_desc">膝を浮かせた手とつま先の姿勢から、片手と反対の足を少し床から上げます。腰は動かしません。</string>
+    <string name="cat_crawl_bear_lift_cues">指を広げて手首の負担を減らし、腕はまっすぐだがロックしない\n手と反対の足を1センチ上げ、腰は水平に\n上げるのは心地よい範囲だけ。上げるごとに1回と数える</string>
+    <string name="cat_crawl_forward">ベアクロール</string>
+    <string name="cat_crawl_forward_desc">膝を床の近くに浮かせたまま、手と足で前に進みます。それぞれの手を反対の足と一緒に動かします。</string>
+    <string name="cat_crawl_forward_cues">指を広げ、肘をゆるめて手首と腕の負担を減らす\n膝は低く、背中は平らに、目は少し先の床へ\n歩幅は小さく、心地よい範囲だけ。手を出すごとに1回と数える</string>
+    <string name="cat_crawl_backward">後ろ向きベアクロール</string>
+    <string name="cat_crawl_backward_desc">膝を床の近くに浮かせたまま、手と足で後ろに進みます。足が見えない方向に動くので、感覚で進みます。</string>
+    <string name="cat_crawl_backward_cues">指を広げ、肘をゆるめて手首と腕の負担を減らす\n後ろの床を空けてから、膝を低く背中を平らに保つ\n歩幅は小さく、心地よい範囲だけ。手を出すごとに1回と数える</string>
+    <string name="cat_crawl_lateral">横向きベアクロール</string>
+    <string name="cat_crawl_lateral_desc">膝を床の近くに浮かせたまま、手と足で横に進みます。一歩ごとに片腕が一瞬多くの体重を受けます。</string>
+    <string name="cat_crawl_lateral_cues">指を広げ、肘をゆるめて手首と腕の負担を減らす\n進む側の手と足を外へ出し、次に他方を寄せる\n進むのは心地よい範囲だけ。戻る。一歩ごとに1回と数える</string>
+    <string name="cat_crawl_leopard">レオパードクロール</string>
+    <string name="cat_crawl_leopard_desc">肘を半分曲げ、腰と胸を低く床の近くに保って、手と足で前に進みます。</string>
+    <string name="cat_crawl_leopard_cues">指を広げて手首の負担を減らし、肘は脇の近くに\n腰は肩より高くしない。目は少し先の床へ\n下げるのは心地よい範囲だけ。手を出すごとに1回と数える</string>
 </resources>

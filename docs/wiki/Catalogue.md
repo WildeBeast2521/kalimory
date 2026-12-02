@@ -2,7 +2,7 @@
 
 <!-- Generated from scripts/catalogue/catalogue_spec.py by scripts/catalogue/generate_catalogue.py. Do not edit by hand. -->
 
-191 steps in 32 chains and 4 groups, written for this project. Each step has a starting standard and a move-on standard; they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.
+198 steps in 33 chains and 4 groups, written for this project. Each step has a starting standard and a move-on standard; they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.
 
 ## Push
 
@@ -294,6 +294,18 @@
 | 3. Clap push-up | 5 | 3 × 3 | 3 × 8 | chest; triceps, shoulders | none | Push-up | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Explosive%20%E2%80%BA%20Clap%20push-up) |
 | 4. Explosive pull-up | 6 | 3 × 3 | 3 × 6 | lats; biceps, middle back | pull-up bar | Pull-up | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Explosive%20%E2%80%BA%20Explosive%20pull-up) |
 | 5. Superman push-up | 8 | 3 × 2 | 3 × 5 | chest; triceps, shoulders, abdominals | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Explosive%20%E2%80%BA%20Superman%20push-up) |
+
+### Crawl
+
+| Step | Level | Start | Move on | Muscles | Equipment | Builds on | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1. Hands-and-knees crawl | 1 | 3 × 10 | 3 × 20 | shoulders, abdominals; quadriceps, glutes, forearms | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Crawl%20%E2%80%BA%20Hands-and-knees%20crawl) |
+| 2. Bear hold | 2 | 3 × 20 s | 3 × 45 s | abdominals, shoulders; quadriceps, glutes, forearms | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Crawl%20%E2%80%BA%20Bear%20hold) |
+| 3. Bear opposite-limb lift | 2 | 3 × 8 | 3 × 16 | abdominals, shoulders; quadriceps, glutes, forearms | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Crawl%20%E2%80%BA%20Bear%20opposite-limb%20lift) |
+| 4. Bear crawl | 3 | 3 × 10 | 3 × 20 | shoulders, abdominals; quadriceps, glutes, triceps, forearms | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Crawl%20%E2%80%BA%20Bear%20crawl) |
+| 5. Backward bear crawl | 3 | 3 × 10 | 3 × 20 | shoulders, abdominals; quadriceps, glutes, triceps, forearms | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Crawl%20%E2%80%BA%20Backward%20bear%20crawl) |
+| 6. Lateral bear crawl | 3 | 3 × 8 | 3 × 16 | shoulders, abdominals; quadriceps, glutes, triceps, abductors, forearms | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Crawl%20%E2%80%BA%20Lateral%20bear%20crawl) |
+| 7. Leopard crawl | 4 | 3 × 8 | 3 × 16 | shoulders, abdominals, triceps; chest, quadriceps, glutes, forearms | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Crawl%20%E2%80%BA%20Leopard%20crawl) |
 
 ## Mobility
 

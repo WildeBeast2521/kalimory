@@ -1537,6 +1537,60 @@ object Catalogue {
                 ),
             ),
         ),
+        CatalogueChain(
+            "crawl", R.string.cat_chain_crawl, MovementPattern.CONDITIONING,
+            listOf(
+                CatalogueStep(
+                    "crawl.hands_knees", "crawl", R.string.cat_crawl_hands_knees, R.string.cat_crawl_hands_knees_desc, R.string.cat_crawl_hands_knees_cues,
+                    DYNAMIC, BILATERAL, difficulty = 1,
+                    working = Standard(3, 10), moveOn = Standard(3, 20),
+                    primaryMuscles = setOf(Muscle.SHOULDERS, Muscle.ABDOMINALS), secondaryMuscles = setOf(Muscle.QUADRICEPS, Muscle.GLUTES, Muscle.FOREARMS),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "crawl.bear_hold", "crawl", R.string.cat_crawl_bear_hold, R.string.cat_crawl_bear_hold_desc, R.string.cat_crawl_bear_hold_cues,
+                    ISOMETRIC, BILATERAL, difficulty = 2,
+                    working = Standard(3, 20), moveOn = Standard(3, 45),
+                    primaryMuscles = setOf(Muscle.ABDOMINALS, Muscle.SHOULDERS), secondaryMuscles = setOf(Muscle.QUADRICEPS, Muscle.GLUTES, Muscle.FOREARMS),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "crawl.bear_lift", "crawl", R.string.cat_crawl_bear_lift, R.string.cat_crawl_bear_lift_desc, R.string.cat_crawl_bear_lift_cues,
+                    DYNAMIC, BILATERAL, difficulty = 2,
+                    working = Standard(3, 8), moveOn = Standard(3, 16),
+                    primaryMuscles = setOf(Muscle.ABDOMINALS, Muscle.SHOULDERS), secondaryMuscles = setOf(Muscle.QUADRICEPS, Muscle.GLUTES, Muscle.FOREARMS),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "crawl.forward", "crawl", R.string.cat_crawl_forward, R.string.cat_crawl_forward_desc, R.string.cat_crawl_forward_cues,
+                    DYNAMIC, BILATERAL, difficulty = 3,
+                    working = Standard(3, 10), moveOn = Standard(3, 20),
+                    primaryMuscles = setOf(Muscle.SHOULDERS, Muscle.ABDOMINALS), secondaryMuscles = setOf(Muscle.QUADRICEPS, Muscle.GLUTES, Muscle.TRICEPS, Muscle.FOREARMS),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "crawl.backward", "crawl", R.string.cat_crawl_backward, R.string.cat_crawl_backward_desc, R.string.cat_crawl_backward_cues,
+                    DYNAMIC, BILATERAL, difficulty = 3,
+                    working = Standard(3, 10), moveOn = Standard(3, 20),
+                    primaryMuscles = setOf(Muscle.SHOULDERS, Muscle.ABDOMINALS), secondaryMuscles = setOf(Muscle.QUADRICEPS, Muscle.GLUTES, Muscle.TRICEPS, Muscle.FOREARMS),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "crawl.lateral", "crawl", R.string.cat_crawl_lateral, R.string.cat_crawl_lateral_desc, R.string.cat_crawl_lateral_cues,
+                    DYNAMIC, BILATERAL, difficulty = 3,
+                    working = Standard(3, 8), moveOn = Standard(3, 16),
+                    primaryMuscles = setOf(Muscle.SHOULDERS, Muscle.ABDOMINALS), secondaryMuscles = setOf(Muscle.QUADRICEPS, Muscle.GLUTES, Muscle.TRICEPS, Muscle.ABDUCTORS, Muscle.FOREARMS),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "crawl.leopard", "crawl", R.string.cat_crawl_leopard, R.string.cat_crawl_leopard_desc, R.string.cat_crawl_leopard_cues,
+                    DYNAMIC, BILATERAL, difficulty = 4,
+                    working = Standard(3, 8), moveOn = Standard(3, 16),
+                    primaryMuscles = setOf(Muscle.SHOULDERS, Muscle.ABDOMINALS, Muscle.TRICEPS), secondaryMuscles = setOf(Muscle.CHEST, Muscle.QUADRICEPS, Muscle.GLUTES, Muscle.FOREARMS),
+                    equipment = emptySet(),
+                ),
+            ),
+        ),
     )
 
     private val stepsById: Map<String, CatalogueStep> = chains.flatMap { it.steps }.associateBy { it.id }
