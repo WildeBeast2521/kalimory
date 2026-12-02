@@ -527,4 +527,26 @@
     <string name="cat_mobility_prep_lower_lunge_rotation">Zancada con rotación</string>
     <string name="cat_mobility_prep_lower_lunge_rotation_desc">Dar un paso en zancada, girar el pecho hacia la pierna delantera y estirar hacia arriba el brazo de ese lado para abrir caderas y parte alta de la espalda.</string>
     <string name="cat_mobility_prep_lower_lunge_rotation_cues">Da un paso largo para que la rodilla delantera quede sobre el tobillo\nGira el pecho hacia la pierna delantera\nEmpuja el talón trasero hacia atrás</string>
+    <string name="cat_chain_stretch_lower">Estiramientos del tren inferior</string>
+    <string name="cat_stretch_lower_calf_wall">Estiramiento de pantorrilla en la pared</string>
+    <string name="cat_stretch_lower_calf_wall_desc">Con las manos en una pared, un pie atrás con la pierna estirada y el talón en el suelo, inclinándote para estirar la pantorrilla.</string>
+    <string name="cat_stretch_lower_calf_wall_cues">Mantén el talón trasero en el suelo y la rodilla trasera estirada\nAcerca las caderas a la pared solo hasta donde resulte cómodo\nRespira despacio, luego cambia de pierna y mantén el mismo tiempo en cada lado</string>
+    <string name="cat_stretch_lower_lying_hamstring">Estiramiento de isquiotibiales tumbado</string>
+    <string name="cat_stretch_lower_lying_hamstring_desc">Tumbado boca arriba, sostener una pierna estirada hacia arriba con las manos o una toalla, para estirar la parte trasera del muslo.</string>
+    <string name="cat_stretch_lower_lying_hamstring_cues">Sujeta detrás del muslo o pasa una toalla alrededor del pie\nAcerca la pierna solo hasta donde resulte cómodo\nMantén la otra pierna estirada en el suelo y mantén en cada lado</string>
+    <string name="cat_stretch_lower_standing_quad">Estiramiento de cuádriceps de pie</string>
+    <string name="cat_stretch_lower_standing_quad_desc">De pie sobre una pierna, llevar el talón de la otra hacia el glúteo para estirar la parte delantera del muslo.</string>
+    <string name="cat_stretch_lower_standing_quad_cues">Apóyate en una pared o una silla si lo necesitas\nRodillas juntas, caderas ligeramente hacia delante\nAcerca el talón solo hasta donde resulte cómodo y mantén en cada lado</string>
+    <string name="cat_stretch_lower_figure_four">Estiramiento en figura de cuatro tumbado</string>
+    <string name="cat_stretch_lower_figure_four_desc">Tumbado boca arriba con un tobillo cruzado sobre la otra rodilla, acercar las piernas para estirar la parte externa de la cadera.</string>
+    <string name="cat_stretch_lower_figure_four_cues">Mantén el pie cruzado flexionado para que la rodilla esté cómoda\nAcerca las piernas solo hasta donde resulte cómodo\nAfloja si lo notas en la rodilla y mantén en cada lado</string>
+    <string name="cat_stretch_lower_butterfly">Estiramiento de mariposa</string>
+    <string name="cat_stretch_lower_butterfly_desc">Sentado con las plantas de los pies juntas y las rodillas cayendo hacia los lados, para estirar la parte interna de los muslos.</string>
+    <string name="cat_stretch_lower_butterfly_cues">Siéntate erguido con los talones a una distancia cómoda\nDeja que las rodillas bajen solas, sin empujarlas\nInclínate hacia delante desde las caderas solo hasta donde resulte cómodo</string>
+    <string name="cat_stretch_lower_hip_flexor">Estiramiento de flexores de cadera de rodillas</string>
+    <string name="cat_stretch_lower_hip_flexor_desc">Con una rodilla en el suelo y el pie trasero apoyado, desplazar las caderas hacia delante para estirar la parte delantera de la cadera.</string>
+    <string name="cat_stretch_lower_hip_flexor_cues">Pon un cojín bajo la rodilla trasera\nMete la pelvis hacia dentro y aprieta el glúteo de la pierna de atrás\nDesplázate hacia delante solo hasta donde resulte cómodo y mantén en cada lado</string>
+    <string name="cat_stretch_lower_half_split">Medio spagat</string>
+    <string name="cat_stretch_lower_half_split_desc">Con una rodilla en el suelo y la pierna delantera estirada, llevar las caderas hacia atrás sobre la rodilla trasera para estirar la parte trasera del muslo.</string>
+    <string name="cat_stretch_lower_half_split_cues">Pon un cojín bajo la rodilla trasera y las manos en el suelo o en bloques\nMantén la espalda larga y flexiona desde las caderas\nÉchate hacia atrás solo hasta donde resulte cómodo y mantén en cada lado</string>
 </resources>

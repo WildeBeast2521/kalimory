@@ -532,4 +532,26 @@
     <string name="cat_mobility_prep_lower_lunge_rotation">Lunge with rotation</string>
     <string name="cat_mobility_prep_lower_lunge_rotation_desc">Stepping into a lunge, then turning your chest towards the front leg and reaching that side\'s arm up, to open your hips and upper back.</string>
     <string name="cat_mobility_prep_lower_lunge_rotation_cues">Take a long step so your front knee stays over your ankle\nTurn your chest towards the front leg\nPress the back heel away</string>
+    <string name="cat_chain_stretch_lower">Lower body stretching</string>
+    <string name="cat_stretch_lower_calf_wall">Wall calf stretch</string>
+    <string name="cat_stretch_lower_calf_wall_desc">Hands on a wall, one foot back with the leg straight and the heel down, leaning in to stretch the calf.</string>
+    <string name="cat_stretch_lower_calf_wall_cues">Keep the back heel on the floor and the back knee straight\nLean your hips towards the wall only as far as is comfortable\nBreathe slowly, then change legs and hold the same time on each side</string>
+    <string name="cat_stretch_lower_lying_hamstring">Lying hamstring stretch</string>
+    <string name="cat_stretch_lower_lying_hamstring_desc">Lying on your back and holding one straight leg up with your hands or a towel, to stretch the back of the thigh.</string>
+    <string name="cat_stretch_lower_lying_hamstring_cues">Hold behind your thigh or loop a towel round your foot\nDraw the leg towards you only as far as is comfortable\nKeep the other leg long on the floor, and hold each side</string>
+    <string name="cat_stretch_lower_standing_quad">Standing quad stretch</string>
+    <string name="cat_stretch_lower_standing_quad_desc">Standing on one leg and drawing the other heel towards your seat, to stretch the front of the thigh.</string>
+    <string name="cat_stretch_lower_standing_quad_cues">Hold a wall or chair if you need to\nKnees side by side, hips pressed slightly forward\nPull the heel in only as far as is comfortable, and hold each side</string>
+    <string name="cat_stretch_lower_figure_four">Lying figure-four stretch</string>
+    <string name="cat_stretch_lower_figure_four_desc">Lying on your back with one ankle crossed over the other knee, drawing your legs in to stretch the outer hip.</string>
+    <string name="cat_stretch_lower_figure_four_cues">Keep the crossed foot flexed so the knee stays comfortable\nPull your legs in only as far as is comfortable\nEase off if you feel it in the knee, and hold each side</string>
+    <string name="cat_stretch_lower_butterfly">Butterfly stretch</string>
+    <string name="cat_stretch_lower_butterfly_desc">Sitting with the soles of your feet together and your knees falling out to the sides, to stretch your inner thighs.</string>
+    <string name="cat_stretch_lower_butterfly_cues">Sit tall with your heels a comfortable distance from you\nLet your knees sink on their own; do not push them down\nLean forward from your hips only as far as is comfortable</string>
+    <string name="cat_stretch_lower_hip_flexor">Kneeling hip flexor stretch</string>
+    <string name="cat_stretch_lower_hip_flexor_desc">Kneeling on one knee with the back foot resting on the floor and shifting your hips forward, to stretch the front of the hip.</string>
+    <string name="cat_stretch_lower_hip_flexor_cues">Put a cushion under the back knee\nTuck your hips under and squeeze the back glute\nShift forward only as far as is comfortable, and hold each side</string>
+    <string name="cat_stretch_lower_half_split">Half split</string>
+    <string name="cat_stretch_lower_half_split_desc">Kneeling on one knee with the front leg straight, sitting your hips back over the back knee, to stretch the back of the thigh.</string>
+    <string name="cat_stretch_lower_half_split_cues">Put a cushion under the back knee and hands on the floor or blocks\nKeep your back long and hinge from the hips\nSit back only as far as is comfortable, and hold each side</string>
 </resources>
