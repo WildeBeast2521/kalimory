@@ -610,4 +610,26 @@
     <string name="cat_upper_back_rotation_elbow_rotation">Rotation du coude à quatre pattes</string>
     <string name="cat_upper_back_rotation_elbow_rotation_desc">À quatre pattes, une main derrière la tête, tourner ce coude vers le bas en direction de l’autre poignet puis vers le haut en direction du plafond.</string>
     <string name="cat_upper_back_rotation_elbow_rotation_cues">Les hanches restent au-dessus des genoux ; ne les laissez pas se déplacer\nSuivez le coude des yeux\nTournez seulement aussi loin que c’est confortable, puis changez de côté</string>
+    <string name="cat_chain_crawl">Déplacements à quatre pattes</string>
+    <string name="cat_crawl_hands_knees">Quatre pattes, genoux au sol</string>
+    <string name="cat_crawl_hands_knees_desc">À quatre pattes, avancer en déplaçant ensemble une main et le genou opposé, le dos plat et les hanches de niveau.</string>
+    <string name="cat_crawl_hands_knees_cues">Mains sous les épaules, doigts écartés pour ménager vos poignets\nDéplacez ensemble une main et le genou opposé, dos plat\nFaites de petits pas, seulement aussi loin que c’est confortable ; chaque pas de main compte pour un</string>
+    <string name="cat_crawl_bear_hold">Maintien de l’ours</string>
+    <string name="cat_crawl_bear_hold_desc">Sur les mains et la pointe des pieds, genoux fléchis et à peine décollés du sol, garder le dos plat et immobile.</string>
+    <string name="cat_crawl_bear_hold_cues">Mains sous les épaules, doigts écartés pour ménager vos poignets\nDécollez les genoux d’environ un centimètre, seulement aussi loin que c’est confortable\nBras tendus mais non verrouillés, regard vers le sol, dos plat</string>
+    <string name="cat_crawl_bear_lift">Ours, levée bras et jambe opposés</string>
+    <string name="cat_crawl_bear_lift_desc">Genoux décollés du sol, sur les mains et la pointe des pieds, lever légèrement une main et le pied opposé pendant que les hanches restent immobiles.</string>
+    <string name="cat_crawl_bear_lift_cues">Doigts écartés pour ménager vos poignets, bras tendus mais non verrouillés\nLevez la main et le pied opposé d’un centimètre, hanches de niveau\nLevez seulement aussi loin que c’est confortable ; chaque levée compte pour une</string>
+    <string name="cat_crawl_forward">Marche de l’ours</string>
+    <string name="cat_crawl_forward_desc">Avancer sur les mains et les pieds, genoux décollés du sol à faible hauteur, en déplaçant chaque main avec le pied opposé.</string>
+    <string name="cat_crawl_forward_cues">Doigts écartés et coudes souples pour ménager poignets et bras\nGenoux bas, dos plat, regard sur le sol un peu devant vous\nFaites de petits pas, seulement aussi loin que c’est confortable ; chaque pas de main compte pour un</string>
+    <string name="cat_crawl_backward">Marche de l’ours en arrière</string>
+    <string name="cat_crawl_backward_desc">Reculer sur les mains et les pieds, genoux décollés à faible hauteur, en se guidant au ressenti puisque les pieds bougent hors de votre vue.</string>
+    <string name="cat_crawl_backward_cues">Doigts écartés et coudes souples pour ménager poignets et bras\nDégagez le sol derrière vous, puis gardez les genoux bas et le dos plat\nFaites de petits pas, seulement aussi loin que c’est confortable ; chaque pas de main compte pour un</string>
+    <string name="cat_crawl_lateral">Marche de l’ours latérale</string>
+    <string name="cat_crawl_lateral_desc">Se déplacer latéralement sur les mains et les pieds, genoux décollés à faible hauteur, un bras portant brièvement plus de poids à chaque pas.</string>
+    <string name="cat_crawl_lateral_cues">Doigts écartés et coudes souples pour ménager poignets et bras\nÉcartez la main et le pied côté direction, puis ramenez les autres\nN’allez que jusqu’où c’est confortable, puis revenez ; chaque pas compte pour un</string>
+    <string name="cat_crawl_leopard">Marche du léopard</string>
+    <string name="cat_crawl_leopard_desc">Avancer sur les mains et les pieds, coudes à moitié fléchis, hanches et poitrine basses, près du sol.</string>
+    <string name="cat_crawl_leopard_cues">Doigts écartés pour ménager vos poignets ; coudes près du corps\nHanches pas plus hautes que les épaules, regard sur le sol juste devant\nDescendez seulement aussi bas que c’est confortable ; chaque pas de main compte pour un</string>
 </resources>
