@@ -12,6 +12,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Added
 
+- A group of lower body stretches in the catalogue: calf, hamstring, quad, figure-four, butterfly, hip flexor and half split, each a hold with a comfort cue. ([#364](https://github.com/WildeBeast2521/kalimory/pull/364))
 - The catalogue has two groups of mobility prep exercises, upper body and lower body (eight in all), to add and use before training. They are lists, not ladders: no climb, no suggestions. ([#363](https://github.com/WildeBeast2521/kalimory/pull/363))
 - An exercise's description shows under the set label at every set of a single workout or program, so a note such as "slower negatives" is in front of you each time. ([#359](https://github.com/WildeBeast2521/kalimory/pull/359))
 - "What I own" in the catalogue: choose your equipment and search and new-step suggestions leave out steps that need anything else; Show every step brings them all back. ([#357](https://github.com/WildeBeast2521/kalimory/pull/357))

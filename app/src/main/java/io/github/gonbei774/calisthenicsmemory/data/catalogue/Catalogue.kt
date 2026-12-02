@@ -1328,6 +1328,61 @@ object Catalogue {
             ),
             progression = false,
         ),
+        CatalogueChain(
+            "stretch_lower", R.string.cat_chain_stretch_lower, MovementPattern.MOBILITY,
+            listOf(
+                CatalogueStep(
+                    "stretch_lower.calf_wall", "stretch_lower", R.string.cat_stretch_lower_calf_wall, R.string.cat_stretch_lower_calf_wall_desc, R.string.cat_stretch_lower_calf_wall_cues,
+                    ISOMETRIC, UNILATERAL, difficulty = 1,
+                    working = Standard(2, 30), moveOn = Standard(2, 60),
+                    primaryMuscles = setOf(Muscle.CALVES), secondaryMuscles = emptySet(),
+                    equipment = setOf(Equipment.WALL),
+                ),
+                CatalogueStep(
+                    "stretch_lower.lying_hamstring", "stretch_lower", R.string.cat_stretch_lower_lying_hamstring, R.string.cat_stretch_lower_lying_hamstring_desc, R.string.cat_stretch_lower_lying_hamstring_cues,
+                    ISOMETRIC, UNILATERAL, difficulty = 1,
+                    working = Standard(2, 30), moveOn = Standard(2, 60),
+                    primaryMuscles = setOf(Muscle.HAMSTRINGS), secondaryMuscles = setOf(Muscle.CALVES),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "stretch_lower.standing_quad", "stretch_lower", R.string.cat_stretch_lower_standing_quad, R.string.cat_stretch_lower_standing_quad_desc, R.string.cat_stretch_lower_standing_quad_cues,
+                    ISOMETRIC, UNILATERAL, difficulty = 1,
+                    working = Standard(2, 30), moveOn = Standard(2, 60),
+                    primaryMuscles = setOf(Muscle.QUADRICEPS), secondaryMuscles = emptySet(),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "stretch_lower.figure_four", "stretch_lower", R.string.cat_stretch_lower_figure_four, R.string.cat_stretch_lower_figure_four_desc, R.string.cat_stretch_lower_figure_four_cues,
+                    ISOMETRIC, UNILATERAL, difficulty = 1,
+                    working = Standard(2, 30), moveOn = Standard(2, 60),
+                    primaryMuscles = setOf(Muscle.GLUTES), secondaryMuscles = setOf(Muscle.ABDUCTORS),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "stretch_lower.butterfly", "stretch_lower", R.string.cat_stretch_lower_butterfly, R.string.cat_stretch_lower_butterfly_desc, R.string.cat_stretch_lower_butterfly_cues,
+                    ISOMETRIC, BILATERAL, difficulty = 1,
+                    working = Standard(2, 30), moveOn = Standard(2, 60),
+                    primaryMuscles = setOf(Muscle.ADDUCTORS), secondaryMuscles = emptySet(),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "stretch_lower.hip_flexor", "stretch_lower", R.string.cat_stretch_lower_hip_flexor, R.string.cat_stretch_lower_hip_flexor_desc, R.string.cat_stretch_lower_hip_flexor_cues,
+                    ISOMETRIC, UNILATERAL, difficulty = 1,
+                    working = Standard(2, 30), moveOn = Standard(2, 60),
+                    primaryMuscles = setOf(Muscle.QUADRICEPS), secondaryMuscles = emptySet(),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "stretch_lower.half_split", "stretch_lower", R.string.cat_stretch_lower_half_split, R.string.cat_stretch_lower_half_split_desc, R.string.cat_stretch_lower_half_split_cues,
+                    ISOMETRIC, UNILATERAL, difficulty = 2,
+                    working = Standard(2, 20), moveOn = Standard(2, 45),
+                    primaryMuscles = setOf(Muscle.HAMSTRINGS), secondaryMuscles = setOf(Muscle.CALVES),
+                    equipment = emptySet(),
+                ),
+            ),
+            progression = false,
+        ),
     )
 
     private val stepsById: Map<String, CatalogueStep> = chains.flatMap { it.steps }.associateBy { it.id }

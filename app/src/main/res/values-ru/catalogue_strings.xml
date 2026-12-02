@@ -527,4 +527,26 @@
     <string name="cat_mobility_prep_lower_lunge_rotation">Выпад с поворотом</string>
     <string name="cat_mobility_prep_lower_lunge_rotation_desc">Сделать шаг в выпад, затем повернуть грудь к передней ноге и поднять руку с этой стороны вверх, раскрывая бёдра и верх спины.</string>
     <string name="cat_mobility_prep_lower_lunge_rotation_cues">Сделайте длинный шаг, чтобы переднее колено оставалось над лодыжкой\nПоверните грудь к передней ноге\nОтталкивайте заднюю пятку назад</string>
+    <string name="cat_chain_stretch_lower">Растяжка низа тела</string>
+    <string name="cat_stretch_lower_calf_wall">Растяжка икр у стены</string>
+    <string name="cat_stretch_lower_calf_wall_desc">Руки на стене, одна нога отставлена назад, прямая, пятка на полу; наклонитесь вперёд, чтобы растянуть икроножную мышцу.</string>
+    <string name="cat_stretch_lower_calf_wall_cues">Задняя пятка остаётся на полу, заднее колено прямое\nПодавайте таз к стене только в комфортном диапазоне\nДышите медленно, затем смените ногу и держите одинаковое время с каждой стороны</string>
+    <string name="cat_stretch_lower_lying_hamstring">Растяжка задней поверхности бедра лёжа</string>
+    <string name="cat_stretch_lower_lying_hamstring_desc">Лёжа на спине, удерживать прямую ногу поднятой руками или полотенцем, чтобы растянуть заднюю поверхность бедра.</string>
+    <string name="cat_stretch_lower_lying_hamstring_cues">Держитесь за заднюю часть бедра или оберните полотенце вокруг стопы\nПодтягивайте ногу к себе только в комфортном диапазоне\nДругая нога остаётся вытянутой на полу; выполните на каждую сторону</string>
+    <string name="cat_stretch_lower_standing_quad">Растяжка квадрицепса стоя</string>
+    <string name="cat_stretch_lower_standing_quad_desc">Стоя на одной ноге, подтягивать пятку другой к ягодице, чтобы растянуть переднюю поверхность бедра.</string>
+    <string name="cat_stretch_lower_standing_quad_cues">При необходимости держитесь за стену или стул\nКолени рядом, таз слегка подан вперёд\nПодтягивайте пятку только в комфортном диапазоне; выполните на каждую сторону</string>
+    <string name="cat_stretch_lower_figure_four">Растяжка «цифра четыре» лёжа</string>
+    <string name="cat_stretch_lower_figure_four_desc">Лёжа на спине, положить лодыжку на колено другой ноги и подтянуть ноги к себе, чтобы растянуть внешнюю часть бедра.</string>
+    <string name="cat_stretch_lower_figure_four_cues">Держите скрещённую стопу согнутой, чтобы колену было комфортно\nПодтягивайте ноги только в комфортном диапазоне\nОслабьте, если чувствуете в колене; выполните на каждую сторону</string>
+    <string name="cat_stretch_lower_butterfly">Растяжка «бабочка»</string>
+    <string name="cat_stretch_lower_butterfly_desc">Сидя, соединить подошвы стоп и дать коленям опуститься в стороны, чтобы растянуть внутреннюю поверхность бёдер.</string>
+    <string name="cat_stretch_lower_butterfly_cues">Сидите прямо, пятки на комфортном расстоянии\nПозвольте коленям опускаться самим, не давите на них\nНаклоняйтесь вперёд от таза только в комфортном диапазоне</string>
+    <string name="cat_stretch_lower_hip_flexor">Растяжка сгибателей бедра на колене</string>
+    <string name="cat_stretch_lower_hip_flexor_desc">Стоя на одном колене, задняя стопа лежит на полу, сдвигать таз вперёд, чтобы растянуть переднюю часть тазобедренного сустава.</string>
+    <string name="cat_stretch_lower_hip_flexor_cues">Подложите подушку под заднее колено\nПодкрутите таз и напрягите ягодицу задней ноги\nСмещайтесь вперёд только в комфортном диапазоне; выполните на каждую сторону</string>
+    <string name="cat_stretch_lower_half_split">Полушпагат</string>
+    <string name="cat_stretch_lower_half_split_desc">Стоя на одном колене с прямой передней ногой, отодвигать таз назад над задним коленом, чтобы растянуть заднюю поверхность бедра.</string>
+    <string name="cat_stretch_lower_half_split_cues">Подложите подушку под заднее колено, руки на пол или блоки\nДержите спину длинной и наклоняйтесь от таза\nОтодвигайтесь назад только в комфортном диапазоне; выполните на каждую сторону</string>
 </resources>
