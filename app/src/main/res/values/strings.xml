@@ -823,6 +823,15 @@
     <string name="catalogue_also">Also</string>
     <string name="catalogue_needs">Needs</string>
     <string name="catalogue_no_equipment">No equipment</string>
+    <string name="equipment_profile_title">What I own</string>
+    <string name="equipment_profile_not_set">Not set: every step is shown</string>
+    <string name="equipment_profile_everything_on">Showing every step</string>
+    <string name="equipment_profile_everything">Show every step</string>
+    <string name="equipment_profile_note">Pick what you have. Search and suggestions then leave out steps that need anything else. Switch on Show every step to see them all again.</string>
+    <plurals name="equipment_hidden_steps">
+        <item quantity="one">%d step needs equipment you did not choose</item>
+        <item quantity="other">%d steps need equipment you did not choose</item>
+    </plurals>
     <string name="catalogue_how_to">How to do it</string>
     <string name="catalogue_builds_on">Builds on</string>
     <string name="catalogue_follow">Follow this progression</string>

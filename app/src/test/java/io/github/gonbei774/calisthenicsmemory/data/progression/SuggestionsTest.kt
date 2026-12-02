@@ -2,6 +2,7 @@ package io.github.gonbei774.calisthenicsmemory.data.progression
 
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Catalogue
+import io.github.gonbei774.calisthenicsmemory.data.catalogue.Equipment
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Standard
 import io.github.gonbei774.calisthenicsmemory.data.v2.ExerciseKind
 import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySet
@@ -48,6 +49,21 @@ class SuggestionsTest {
 
     @Test fun `missing sets are completed before the reps go up`() {
         assertEquals(Standard(3, 5), Suggestions.nextTarget(StepSession("d", "t", listOf(6, 5)), Standard(3, 8), ExerciseKind.DYNAMIC))
+    }
+
+    @Test fun `a next step that needs equipment the user does not own is not offered, one already in the library always is`() {
+        val mastered = session(1, "2026-09-28", 8, 8, 8)
+        val notAdded = listOf(exercise(1, "pull.chin", 3, 8))
+        assertEquals(SuggestionReason.NEXT_STEP_NOT_ADDED, Suggestions.forDay(today, notAdded, mastered).single().reason)
+        assertEquals(
+            SuggestionReason.NEXT_STEP_NOT_ADDED,
+            Suggestions.forDay(today, notAdded, mastered, ownedEquipment = setOf(Equipment.PULL_UP_BAR)).single().reason,
+        )
+        assertEquals(emptyList<Suggestion>(), Suggestions.forDay(today, notAdded, mastered, ownedEquipment = emptySet()))
+
+        // The user's own exercise is shown whatever the profile says.
+        val inLibrary = listOf(exercise(1, "pull.chin", 3, 8), exercise(2, "pull.full"))
+        assertEquals(SuggestionReason.NEXT_STEP, Suggestions.forDay(today, inLibrary, mastered, ownedEquipment = emptySet()).single().reason)
     }
 
     @Test fun `a met standard suggests the next step at its working standard`() {

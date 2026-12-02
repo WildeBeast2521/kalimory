@@ -12,6 +12,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Added
 
+- "What I own" in the catalogue: choose your equipment and search and new-step suggestions leave out steps that need anything else; Show every step brings them all back. ([#357](https://github.com/WildeBeast2521/kalimory/pull/357))
 - A year view in Progress shows one square per day, in a stronger colour for more sets; tap a day or a month to open it in the calendar. ([#356](https://github.com/WildeBeast2521/kalimory/pull/356))
 - An exercise's page lists every personal best with its date and set, and Progress's graph links to it. ([#355](https://github.com/WildeBeast2521/kalimory/pull/355))
 - An exercise that is a catalogue step shows its place on the ladder on its page, with a button that opens the progression. ([#352](https://github.com/WildeBeast2521/kalimory/pull/352))

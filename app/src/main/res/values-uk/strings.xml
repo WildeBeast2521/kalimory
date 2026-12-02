@@ -770,6 +770,17 @@
     <string name="catalogue_also">Також</string>
     <string name="catalogue_needs">Потрібно</string>
     <string name="catalogue_no_equipment">Без інвентарю</string>
+    <string name="equipment_profile_title">Що в мене є</string>
+    <string name="equipment_profile_not_set">Не задано: показано всі щаблі</string>
+    <string name="equipment_profile_everything_on">Показано всі щаблі</string>
+    <string name="equipment_profile_everything">Показувати всі щаблі</string>
+    <string name="equipment_profile_note">Виберіть, що у вас є. Пошук і підказки не пропонуватимуть щаблі, яким потрібне щось інше. Увімкніть «Показувати всі щаблі», щоб побачити їх знову.</string>
+    <plurals name="equipment_hidden_steps">
+        <item quantity="one">%d щаблю потрібне обладнання, якого ви не вибрали</item>
+        <item quantity="few">%d щаблям потрібне обладнання, якого ви не вибрали</item>
+        <item quantity="many">%d щаблям потрібне обладнання, якого ви не вибрали</item>
+        <item quantity="other">%d щаблям потрібне обладнання, якого ви не вибрали</item>
+    </plurals>
     <string name="catalogue_how_to">Як виконувати</string>
     <string name="catalogue_builds_on">Спирається на</string>
     <string name="catalogue_follow">Стежити за цією прогресією</string>
