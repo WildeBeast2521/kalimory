@@ -119,4 +119,10 @@ data class CatalogueChain(
     val pattern: MovementPattern,
     /** Easiest first. */
     val steps: List<CatalogueStep>,
+    /**
+     * False for a group, such as a warm-up or a stretching routine: a list of exercises to add and use,
+     * with no ladder to climb. It gets no rungs, no "you are here", no climb chart, no follow switch and no
+     * suggestions; the user can still add and train any of its steps (nothing is ever locked).
+     */
+    val progression: Boolean = true,
 )
