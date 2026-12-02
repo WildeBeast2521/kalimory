@@ -2,7 +2,7 @@
 
 <!-- Generated from scripts/catalogue/catalogue_spec.py by scripts/catalogue/generate_catalogue.py. Do not edit by hand. -->
 
-157 steps in 29 chains, written for this project. Each step has a starting standard and a move-on standard; they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.
+165 steps in 29 chains and 2 groups, written for this project. Each step has a starting standard and a move-on standard; they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.
 
 ## Push
 
@@ -317,3 +317,21 @@
 | 2. Shoulder dislocate | 1 | 3 × 8 | 3 × 15 | shoulders; chest | resistance band | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Shoulder%20and%20wrist%20mobility%20%E2%80%BA%20Shoulder%20dislocate) |
 | 3. Wall slide | 1 | 3 × 8 | 3 × 15 | shoulders; middle back, traps | wall | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Shoulder%20and%20wrist%20mobility%20%E2%80%BA%20Wall%20slide) |
 | 4. Puppy pose | 2 | 3 × 20 s | 3 × 60 s | lats; shoulders, chest | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Shoulder%20and%20wrist%20mobility%20%E2%80%BA%20Puppy%20pose) |
+
+### Upper body mobility prep
+
+| Step | Level | Start | Move on | Muscles | Equipment | Builds on | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1. Arm circles | 1 | 2 × 10 | 2 × 20 | shoulders; traps | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Upper%20body%20mobility%20prep%20%E2%80%BA%20Arm%20circles) |
+| 2. Open book | 1 | 2 × 8 | 2 × 12 | middle back; chest, shoulders | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Upper%20body%20mobility%20prep%20%E2%80%BA%20Open%20book) |
+| 3. Cat-cow | 1 | 2 × 8 | 2 × 12 | lower back, abdominals; middle back | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Upper%20body%20mobility%20prep%20%E2%80%BA%20Cat-cow) |
+| 4. Scapular push-up | 2 | 2 × 8 | 2 × 12 | shoulders; chest, traps | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Upper%20body%20mobility%20prep%20%E2%80%BA%20Scapular%20push-up) |
+
+### Lower body mobility prep
+
+| Step | Level | Start | Move on | Muscles | Equipment | Builds on | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1. Ankle rocks | 1 | 2 × 10 | 2 × 20 | calves | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Lower%20body%20mobility%20prep%20%E2%80%BA%20Ankle%20rocks) |
+| 2. Hip circles | 1 | 2 × 8 | 2 × 12 | glutes; abductors, adductors | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Lower%20body%20mobility%20prep%20%E2%80%BA%20Hip%20circles) |
+| 3. Leg swings | 1 | 2 × 10 | 2 × 15 | hamstrings; quadriceps, glutes | wall | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Lower%20body%20mobility%20prep%20%E2%80%BA%20Leg%20swings) |
+| 4. Lunge with rotation | 2 | 2 × 5 | 2 × 10 | glutes, quadriceps; abdominals, hamstrings | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Lower%20body%20mobility%20prep%20%E2%80%BA%20Lunge%20with%20rotation) |
