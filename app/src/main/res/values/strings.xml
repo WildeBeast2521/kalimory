@@ -1004,6 +1004,7 @@
     <string name="weekly_review_core">Core</string>
     <string name="weekly_review_conditioning">Conditioning</string>
     <string name="weekly_review_mobility">Mobility</string>
+    <string name="weekly_review_balance">Balance</string>
     <string name="weekly_review_other">Other exercises</string>
     <string name="weekly_review_other_detail">Not linked to the catalogue</string>
     <string name="body_map_other_detail">No muscles chosen</string>

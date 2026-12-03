@@ -1001,4 +1001,23 @@
     <string name="cat_band_pull_face_pull">Фейс-пулл с лентой</string>
     <string name="cat_band_pull_face_pull_desc">Стоя лицом к ленте, закреплённой в закрытой двери на уровне головы, подтягивать концы к лицу, держа локти широко.</string>
     <string name="cat_band_pull_face_pull_cues">Перед тягой убедитесь, что якорь держится и дверь открывается от вас\nЛокти высоко и широко, кисти по бокам от лица\nСведите лопатки, затем медленно вернитесь</string>
+    <string name="cat_chain_balance">Равновесие</string>
+    <string name="cat_balance_tandem_stance">Стойка «тандем»</string>
+    <string name="cat_balance_tandem_stance_desc">Стоя с одной стопой прямо перед другой, пятка к носку, оставаться прямым и устойчивым.</string>
+    <string name="cat_balance_tandem_stance_cues">Встаньте рядом со стеной, чтобы коснуться её при потере равновесия\nСмотрите на неподвижную точку перед собой\nМеняйте переднюю стопу после каждого подхода</string>
+    <string name="cat_balance_wall_stance">Стойка на одной ноге с опорой</string>
+    <string name="cat_balance_wall_stance_desc">Стоя на одной ноге, другая слегка приподнята, кончики пальцев касаются стены.</string>
+    <string name="cat_balance_wall_stance_cues">Кончики пальцев на стене, не сильнее, чем нужно\nОпорное колено мягкое, таз ровно\nМеняйте ногу после каждого подхода</string>
+    <string name="cat_balance_single_stance">Стойка на одной ноге</string>
+    <string name="cat_balance_single_stance_desc">Стоя на одной ноге, другая слегка приподнята, без опоры, оставаться прямым и устойчивым.</string>
+    <string name="cat_balance_single_stance_cues">Стойте на расстоянии вытянутой руки от стены\nСмотрите на неподвижную точку перед собой, таз ровно\nМеняйте ногу после каждого подхода</string>
+    <string name="cat_balance_clock_reach">Касания на одной ноге</string>
+    <string name="cat_balance_clock_reach_desc">Стоя на одной ноге, легко касаться носком другой впереди, сбоку и сзади, затем снова встать ровно.</string>
+    <string name="cat_balance_clock_reach_cues">Стойте на расстоянии вытянутой руки от стены\nКасайтесь легко, вес остаётся на опорной стопе\nВперёд, в сторону и назад считается за одно повторение; меняйте ногу после каждого подхода</string>
+    <string name="cat_balance_soft_surface">Стойка на одной ноге на полотенце</string>
+    <string name="cat_balance_soft_surface_desc">Стоя на одной ноге на сложенном полотенце или тонком коврике, другая нога слегка приподнята, оставаться устойчивым.</string>
+    <string name="cat_balance_soft_surface_cues">Берите полотенце или коврик, которые лежат ровно и не скользят\nСтойте на расстоянии вытянутой руки от стены\nМеняйте ногу после каждого подхода</string>
+    <string name="cat_balance_head_turn">Стойка на одной ноге с поворотами головы</string>
+    <string name="cat_balance_head_turn_desc">Стоя на одной ноге, медленно поворачивать голову в одну сторону, затем в другую, остальное тело остаётся неподвижным.</string>
+    <string name="cat_balance_head_turn_cues">Стойте на расстоянии вытянутой руки от стены\nПоворачивайте только в комфортном диапазоне, взгляд следует за поворотом\nМеняйте ногу после каждого подхода</string>
 </resources>

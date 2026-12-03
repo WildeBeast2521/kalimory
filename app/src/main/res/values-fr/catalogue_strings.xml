@@ -1001,4 +1001,23 @@
     <string name="cat_band_pull_face_pull">Face pull avec bande</string>
     <string name="cat_band_pull_face_pull_desc">Debout face à une bande fixée dans une porte fermée à hauteur de tête, tirer les extrémités vers le visage, coudes écartés.</string>
     <string name="cat_band_pull_face_pull_cues">Vérifiez que l’ancrage tient avant de tirer et que la porte s’ouvre du côté opposé à vous\nCoudes hauts et écartés, mains de chaque côté du visage\nRamenez les omoplates en arrière, puis revenez lentement</string>
+    <string name="cat_chain_balance">Équilibre</string>
+    <string name="cat_balance_tandem_stance">Position en tandem</string>
+    <string name="cat_balance_tandem_stance_desc">Debout avec un pied juste devant l’autre, talon contre orteils, en restant droit et stable.</string>
+    <string name="cat_balance_tandem_stance_cues">Tenez-vous près d’un mur pour pouvoir le toucher si vous vacillez\nFixez un point devant vous\nChangez le pied avant à chaque série</string>
+    <string name="cat_balance_wall_stance">Équilibre sur une jambe avec appui</string>
+    <string name="cat_balance_wall_stance_desc">Debout sur un pied, l’autre légèrement levé, le bout des doigts posé sur un mur.</string>
+    <string name="cat_balance_wall_stance_cues">Bout des doigts sur le mur, pas plus que nécessaire\nGenou d’appui souple, hanches de niveau\nChangez de jambe à chaque série</string>
+    <string name="cat_balance_single_stance">Équilibre sur une jambe</string>
+    <string name="cat_balance_single_stance_desc">Debout sur un pied, l’autre légèrement levé, sans se tenir, en restant droit et stable.</string>
+    <string name="cat_balance_single_stance_cues">Tenez-vous à portée d’un mur\nFixez un point devant vous, hanches de niveau\nChangez de jambe à chaque série</string>
+    <string name="cat_balance_clock_reach">Touchers sur une jambe</string>
+    <string name="cat_balance_clock_reach_desc">Debout sur un pied, toucher légèrement le sol avec la pointe de l’autre pied vers l’avant, sur le côté et derrière, puis revenir au centre.</string>
+    <string name="cat_balance_clock_reach_cues">Tenez-vous à portée d’un mur\nTouchez légèrement, le poids reste sur le pied d’appui\nAvant, côté et arrière comptent pour une répétition ; changez de jambe à chaque série</string>
+    <string name="cat_balance_soft_surface">Équilibre sur une jambe sur une serviette</string>
+    <string name="cat_balance_soft_surface_desc">Debout sur un pied sur une serviette pliée ou un tapis fin, l’autre pied légèrement levé, en restant stable.</string>
+    <string name="cat_balance_soft_surface_cues">Utilisez une serviette ou un tapis bien plat qui ne glisse pas\nTenez-vous à portée d’un mur\nChangez de jambe à chaque série</string>
+    <string name="cat_balance_head_turn">Équilibre sur une jambe, rotations de tête</string>
+    <string name="cat_balance_head_turn_desc">Debout sur un pied, tourner lentement la tête d’un côté puis de l’autre, le reste du corps restant immobile.</string>
+    <string name="cat_balance_head_turn_cues">Tenez-vous à portée d’un mur\nTournez seulement autant que c’est confortable, les yeux suivent\nChangez de jambe à chaque série</string>
 </resources>

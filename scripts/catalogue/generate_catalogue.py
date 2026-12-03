@@ -102,7 +102,7 @@ generated[xml] = ('''<?xml version="1.0" encoding="utf-8"?>
 FAMILIES = [
     ("Push", ("HORIZONTAL_PUSH", "VERTICAL_PUSH")), ("Pull", ("HORIZONTAL_PULL", "VERTICAL_PULL")),
     ("Legs", ("SQUAT", "HINGE")), ("Core", ("CORE_ANTI_EXTENSION", "CORE_FLEXION", "CORE_LATERAL")),
-    ("Conditioning", ("CONDITIONING",)), ("Mobility", ("MOBILITY",)),
+    ("Conditioning", ("CONDITIONING",)), ("Mobility", ("MOBILITY",)), ("Balance", ("BALANCE",)),
 ]
 EQUIPMENT_LABEL = {
     "PULL_UP_BAR": "pull-up bar", "PARALLEL_BARS": "parallel bars", "BENCH": "bench or chair", "WALL": "wall",

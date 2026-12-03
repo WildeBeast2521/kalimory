@@ -1025,6 +1025,7 @@
     <string name="weekly_review_core">Gainage</string>
     <string name="weekly_review_conditioning">Condition physique</string>
     <string name="weekly_review_mobility">Mobilité</string>
+    <string name="weekly_review_balance">Équilibre</string>
     <string name="weekly_review_other">Autres exercices</string>
     <string name="weekly_review_other_detail">Non liés au catalogue</string>
     <string name="body_map_other_detail">Aucun muscle choisi</string>

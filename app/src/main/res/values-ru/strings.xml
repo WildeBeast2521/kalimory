@@ -998,6 +998,7 @@
     <string name="weekly_review_core">Кор</string>
     <string name="weekly_review_conditioning">Выносливость</string>
     <string name="weekly_review_mobility">Подвижность</string>
+    <string name="weekly_review_balance">Равновесие</string>
     <string name="weekly_review_other">Другие упражнения</string>
     <string name="weekly_review_other_detail">Не связаны с каталогом</string>
     <string name="body_map_other_detail">Мышцы не выбраны</string>

@@ -1001,4 +1001,23 @@
     <string name="cat_band_pull_face_pull">Фейс-пулл зі стрічкою</string>
     <string name="cat_band_pull_face_pull_desc">Стоячи обличчям до стрічки, закріпленої в зачинених дверях на рівні голови, підтягувати кінці до обличчя, тримаючи лікті широко.</string>
     <string name="cat_band_pull_face_pull_cues">Перед тягою переконайтеся, що якір тримається і двері відчиняються від вас\nЛікті високо й широко, кисті по боках від обличчя\nЗведіть лопатки, потім повільно поверніться</string>
+    <string name="cat_chain_balance">Рівновага</string>
+    <string name="cat_balance_tandem_stance">Стійка «тандем»</string>
+    <string name="cat_balance_tandem_stance_desc">Стоячи з однією стопою прямо перед іншою, п’ята до носка, лишатися прямим і стійким.</string>
+    <string name="cat_balance_tandem_stance_cues">Станьте поруч зі стіною, щоб торкнутися її, якщо захитаєтеся\nДивіться на нерухому точку перед собою\nЗмінюйте передню стопу після кожного підходу</string>
+    <string name="cat_balance_wall_stance">Стійка на одній нозі з опорою</string>
+    <string name="cat_balance_wall_stance_desc">Стоячи на одній нозі, друга злегка піднята, кінчики пальців торкаються стіни.</string>
+    <string name="cat_balance_wall_stance_cues">Кінчики пальців на стіні, не сильніше, ніж потрібно\nОпорне коліно м’яке, таз рівно\nЗмінюйте ногу після кожного підходу</string>
+    <string name="cat_balance_single_stance">Стійка на одній нозі</string>
+    <string name="cat_balance_single_stance_desc">Стоячи на одній нозі, друга злегка піднята, без опори, лишатися прямим і стійким.</string>
+    <string name="cat_balance_single_stance_cues">Стійте на відстані витягнутої руки від стіни\nДивіться на нерухому точку перед собою, таз рівно\nЗмінюйте ногу після кожного підходу</string>
+    <string name="cat_balance_clock_reach">Дотики на одній нозі</string>
+    <string name="cat_balance_clock_reach_desc">Стоячи на одній нозі, легко торкатися носком іншої попереду, збоку й ззаду, потім знову стати рівно.</string>
+    <string name="cat_balance_clock_reach_cues">Стійте на відстані витягнутої руки від стіни\nТоркайтеся легко, вага лишається на опорній стопі\nУперед, убік і назад вважається одним повторенням; змінюйте ногу після кожного підходу</string>
+    <string name="cat_balance_soft_surface">Стійка на одній нозі на рушнику</string>
+    <string name="cat_balance_soft_surface_desc">Стоячи на одній нозі на складеному рушнику чи тонкому килимку, друга нога злегка піднята, лишатися стійким.</string>
+    <string name="cat_balance_soft_surface_cues">Беріть рушник чи килимок, що лежать рівно й не ковзають\nСтійте на відстані витягнутої руки від стіни\nЗмінюйте ногу після кожного підходу</string>
+    <string name="cat_balance_head_turn">Стійка на одній нозі з поворотами голови</string>
+    <string name="cat_balance_head_turn_desc">Стоячи на одній нозі, повільно повертати голову в один бік, потім в інший, решта тіла лишається нерухомою.</string>
+    <string name="cat_balance_head_turn_cues">Стійте на відстані витягнутої руки від стіни\nПовертайте лише в комфортному діапазоні, погляд стежить за поворотом\nЗмінюйте ногу після кожного підходу</string>
 </resources>

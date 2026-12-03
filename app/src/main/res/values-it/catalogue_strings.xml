@@ -1001,4 +1001,23 @@
     <string name="cat_band_pull_face_pull">Face pull con elastico</string>
     <string name="cat_band_pull_face_pull_desc">In piedi di fronte a un elastico fissato in una porta chiusa all’altezza della testa, tirare i capi verso il viso con i gomiti larghi.</string>
     <string name="cat_band_pull_face_pull_cues">Verifica che l’ancoraggio regga prima di tirare, con la porta che si apre allontanandosi da te\nGomiti alti e larghi, mani ai lati del viso\nPorta le scapole indietro, poi torna lentamente</string>
+    <string name="cat_chain_balance">Equilibrio</string>
+    <string name="cat_balance_tandem_stance">Posizione in tandem</string>
+    <string name="cat_balance_tandem_stance_desc">In piedi con un piede subito davanti all’altro, tallone contro punta, restando eretti e stabili.</string>
+    <string name="cat_balance_tandem_stance_cues">Mettiti accanto a un muro per poterlo toccare se vacilli\nGuarda un punto fisso davanti a te\nCambia il piede davanti a ogni serie</string>
+    <string name="cat_balance_wall_stance">Equilibrio su una gamba con appoggio</string>
+    <string name="cat_balance_wall_stance_desc">In piedi su un piede con l’altro leggermente sollevato e le punte delle dita appoggiate a un muro.</string>
+    <string name="cat_balance_wall_stance_cues">Punte delle dita sul muro, non più del necessario\nGinocchio d’appoggio morbido, fianchi in piano\nCambia gamba a ogni serie</string>
+    <string name="cat_balance_single_stance">Equilibrio su una gamba</string>
+    <string name="cat_balance_single_stance_desc">In piedi su un piede con l’altro leggermente sollevato, senza tenersi, restando eretti e stabili.</string>
+    <string name="cat_balance_single_stance_cues">Stai a portata di un muro\nGuarda un punto fisso davanti a te, fianchi in piano\nCambia gamba a ogni serie</string>
+    <string name="cat_balance_clock_reach">Tocchi su una gamba</string>
+    <string name="cat_balance_clock_reach_desc">In piedi su un piede, toccare leggermente con la punta dell’altro davanti, di lato e dietro, poi tornare al centro.</string>
+    <string name="cat_balance_clock_reach_cues">Stai a portata di un muro\nTocca leggermente, il peso resta sul piede d’appoggio\nAvanti, di lato e dietro contano come una ripetizione; cambia gamba a ogni serie</string>
+    <string name="cat_balance_soft_surface">Equilibrio su una gamba su un asciugamano</string>
+    <string name="cat_balance_soft_surface_desc">In piedi su un piede su un asciugamano piegato o un tappetino sottile, con l’altro piede leggermente sollevato, restando stabili.</string>
+    <string name="cat_balance_soft_surface_cues">Usa un asciugamano o un tappetino ben piatto che non scivoli\nStai a portata di un muro\nCambia gamba a ogni serie</string>
+    <string name="cat_balance_head_turn">Equilibrio su una gamba con rotazioni della testa</string>
+    <string name="cat_balance_head_turn_desc">In piedi su un piede, girare lentamente la testa da un lato e poi dall’altro, mentre il resto del corpo resta fermo.</string>
+    <string name="cat_balance_head_turn_cues">Stai a portata di un muro\nRuota solo fin dove è comodo, gli occhi seguono\nCambia gamba a ogni serie</string>
 </resources>
