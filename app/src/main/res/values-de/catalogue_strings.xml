@@ -937,4 +937,26 @@
     <string name="cat_ham_curl_single_negative">Negativer einbeiniger Beincurl mit Gleiten</string>
     <string name="cat_ham_curl_single_negative_desc">Aus der Bridge mit beiden Fersen herangezogen auf Gleitpads einen Fuß heben und den anderen langsam allein hinausgleiten lassen.</string>
     <string name="cat_ham_curl_single_negative_cues">Das freie Bein heben, sobald die Hüfte oben ist\nDrei Sekunden zum Hinausgleiten, Hüfte waagerecht\nAuf beiden Füßen neu ansetzen; nach jedem Satz das Bein wechseln</string>
+    <string name="cat_vpush_pike_hold">Pike-Halten</string>
+    <string name="cat_vpush_pike_hold_desc">Das obere Ende eines Pike-Liegestützes mit gestreckten Armen und hoher Hüfte halten, damit sich die Schultern an Gewicht über Kopf gewöhnen.</string>
+    <string name="cat_vpush_pike_hold_cues">Hände schulterbreit, Finger gespreizt, um die Handgelenke zu entlasten\nDie Füße heranlaufen, bis die Hüfte hoch und der Rücken lang ist\nDen Boden wegdrücken; nur so weit über die Hände lehnen, wie es angenehm ist</string>
+    <string name="cat_vpush_bench_pike">Pike-Liegestütz mit erhöhten Händen</string>
+    <string name="cat_vpush_bench_pike_desc">Ein Pike-Liegestütz mit den Händen auf einer stabilen Bank oder Stufe, was einen Teil des Gewichts von den Schultern nimmt.</string>
+    <string name="cat_vpush_bench_pike_cues">Hände an der Kante, Füße herangelaufen, bis die Hüfte hoch ist\nDen Scheitel zur Kante senken, Ellbogen schräg nach hinten\nDurch die Schultern wieder hochdrücken; eine höhere Auflage ist leichter</string>
+    <string name="cat_back_ext_long_lever">Rückenheben mit langem Hebel</string>
+    <string name="cat_back_ext_long_lever_desc">In Bauchlage mit den Armen über den Kopf gestreckt Arme und Brust ein Stück vom Boden heben und langsam wieder senken.</string>
+    <string name="cat_back_ext_long_lever_cues">Zu Beginn die Stirn auf ein gefaltetes Handtuch, Nacken lang, Blick zum Boden\nDie Beine bleiben unten; beim Heben das Gesäß anspannen\nNur so weit heben, wie es angenehm ist, kurz halten, dann langsam senken</string>
+    <string name="cat_one_arm_push_negative">Negativer einarmiger Liegestütz</string>
+    <string name="cat_one_arm_push_negative_desc">Aus der oberen Position auf einer Hand mit weit gestellten Füßen sich langsam zum Boden absenken und dann auf beiden Händen neu ansetzen.</string>
+    <string name="cat_one_arm_push_negative_cues">Füße weit, die arbeitende Hand unter der Brust, die freie Hand auf dem Rücken\nDrei bis fünf Sekunden zum Absenken nehmen, Schultern waagerecht\nUnten beide Hände aufsetzen und mit beiden hochdrücken; nach jedem Satz die Seite wechseln</string>
+    <string name="cat_chain_shrug">Schulterheben</string>
+    <string name="cat_shrug_inverted">Umgekehrtes Schulterheben</string>
+    <string name="cat_shrug_inverted_desc">Unter einer hüfthohen Stange mit gestreckten Armen und Fersen am Boden hängen und die Schulterblätter zusammenziehen, um die Brust ein Stück zu heben.</string>
+    <string name="cat_shrug_inverted_cues">Die Arme bleiben die ganze Zeit gestreckt\nSchulterblätter nach hinten und unten ziehen, dann wieder weiten\nNur so weit bewegen, wie es angenehm ist; aufrechter stehen macht es leichter</string>
+    <string name="cat_shrug_support">Schulterheben im Stütz</string>
+    <string name="cat_shrug_support_desc">Im Stütz mit gestreckten Armen am Barren den Körper zwischen den Schultern ein Stück absinken lassen und wieder hochdrücken.</string>
+    <string name="cat_shrug_support_cues">Arme gestreckt; nur die Schultern bewegen sich\nLangsam absinken, nur so weit, wie es angenehm ist\nDie Barren nach unten drücken, um wieder groß zu werden</string>
+    <string name="cat_shrug_hanging">Schulterheben im Hang</string>
+    <string name="cat_shrug_hanging_desc">Aus dem ruhigen Hang die Schulterblätter nach unten und zusammenziehen, zwei Sekunden halten und langsam zurück in den Hang senken.</string>
+    <string name="cat_shrug_hanging_cues">Arme gestreckt; der Körper hebt sich nur ein Stück\nSchulterblätter zusammenziehen und zwei Sekunden halten\nLangsam zurück in den entspannten Hang senken</string>
 </resources>
