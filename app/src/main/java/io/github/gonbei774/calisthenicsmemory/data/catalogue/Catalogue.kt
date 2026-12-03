@@ -1996,6 +1996,126 @@ object Catalogue {
                 ),
             ),
         ),
+        CatalogueChain(
+            "lower_leg", R.string.cat_chain_lower_leg, MovementPattern.SQUAT,
+            listOf(
+                CatalogueStep(
+                    "lower_leg.bent_knee", "lower_leg", R.string.cat_lower_leg_bent_knee, R.string.cat_lower_leg_bent_knee_desc, R.string.cat_lower_leg_bent_knee_cues,
+                    DYNAMIC, BILATERAL, difficulty = 1,
+                    working = Standard(3, 15), moveOn = Standard(3, 30),
+                    primaryMuscles = setOf(Muscle.CALVES), secondaryMuscles = setOf(Muscle.QUADRICEPS),
+                    equipment = setOf(Equipment.WALL),
+                ),
+                CatalogueStep(
+                    "lower_leg.tiptoe_hold", "lower_leg", R.string.cat_lower_leg_tiptoe_hold, R.string.cat_lower_leg_tiptoe_hold_desc, R.string.cat_lower_leg_tiptoe_hold_cues,
+                    ISOMETRIC, BILATERAL, difficulty = 2,
+                    working = Standard(3, 20), moveOn = Standard(3, 45),
+                    primaryMuscles = setOf(Muscle.CALVES), secondaryMuscles = emptySet(),
+                    equipment = setOf(Equipment.WALL),
+                ),
+                CatalogueStep(
+                    "lower_leg.two_up_one_down", "lower_leg", R.string.cat_lower_leg_two_up_one_down, R.string.cat_lower_leg_two_up_one_down_desc, R.string.cat_lower_leg_two_up_one_down_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 3,
+                    working = Standard(3, 8), moveOn = Standard(3, 15),
+                    primaryMuscles = setOf(Muscle.CALVES), secondaryMuscles = emptySet(),
+                    equipment = setOf(Equipment.WALL),
+                ),
+                CatalogueStep(
+                    "lower_leg.wall_sit_raise", "lower_leg", R.string.cat_lower_leg_wall_sit_raise, R.string.cat_lower_leg_wall_sit_raise_desc, R.string.cat_lower_leg_wall_sit_raise_cues,
+                    DYNAMIC, BILATERAL, difficulty = 4,
+                    working = Standard(3, 8), moveOn = Standard(3, 15),
+                    primaryMuscles = setOf(Muscle.CALVES), secondaryMuscles = setOf(Muscle.QUADRICEPS, Muscle.GLUTES),
+                    equipment = setOf(Equipment.WALL),
+                ),
+                CatalogueStep(
+                    "lower_leg.single_bent_knee", "lower_leg", R.string.cat_lower_leg_single_bent_knee, R.string.cat_lower_leg_single_bent_knee_desc, R.string.cat_lower_leg_single_bent_knee_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 5,
+                    working = Standard(3, 6), moveOn = Standard(3, 12),
+                    primaryMuscles = setOf(Muscle.CALVES), secondaryMuscles = emptySet(),
+                    equipment = setOf(Equipment.WALL),
+                ),
+            ),
+        ),
+        CatalogueChain(
+            "triceps", R.string.cat_chain_triceps, MovementPattern.HORIZONTAL_PUSH,
+            listOf(
+                CatalogueStep(
+                    "triceps.wall_extension", "triceps", R.string.cat_triceps_wall_extension, R.string.cat_triceps_wall_extension_desc, R.string.cat_triceps_wall_extension_cues,
+                    DYNAMIC, BILATERAL, difficulty = 1,
+                    working = Standard(3, 10), moveOn = Standard(3, 20),
+                    primaryMuscles = setOf(Muscle.TRICEPS), secondaryMuscles = setOf(Muscle.SHOULDERS),
+                    equipment = setOf(Equipment.WALL),
+                ),
+                CatalogueStep(
+                    "triceps.incline_extension", "triceps", R.string.cat_triceps_incline_extension, R.string.cat_triceps_incline_extension_desc, R.string.cat_triceps_incline_extension_cues,
+                    DYNAMIC, BILATERAL, difficulty = 2,
+                    working = Standard(3, 8), moveOn = Standard(3, 15),
+                    primaryMuscles = setOf(Muscle.TRICEPS), secondaryMuscles = setOf(Muscle.SHOULDERS, Muscle.ABDOMINALS),
+                    equipment = setOf(Equipment.BENCH),
+                ),
+                CatalogueStep(
+                    "triceps.close_knee", "triceps", R.string.cat_triceps_close_knee, R.string.cat_triceps_close_knee_desc, R.string.cat_triceps_close_knee_cues,
+                    DYNAMIC, BILATERAL, difficulty = 3,
+                    working = Standard(3, 8), moveOn = Standard(3, 15),
+                    primaryMuscles = setOf(Muscle.TRICEPS), secondaryMuscles = setOf(Muscle.CHEST, Muscle.SHOULDERS),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "triceps.kneeling_sphinx", "triceps", R.string.cat_triceps_kneeling_sphinx, R.string.cat_triceps_kneeling_sphinx_desc, R.string.cat_triceps_kneeling_sphinx_cues,
+                    DYNAMIC, BILATERAL, difficulty = 4,
+                    working = Standard(3, 6), moveOn = Standard(3, 12),
+                    primaryMuscles = setOf(Muscle.TRICEPS), secondaryMuscles = setOf(Muscle.SHOULDERS, Muscle.ABDOMINALS),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "triceps.sphinx", "triceps", R.string.cat_triceps_sphinx, R.string.cat_triceps_sphinx_desc, R.string.cat_triceps_sphinx_cues,
+                    DYNAMIC, BILATERAL, difficulty = 5,
+                    working = Standard(3, 4), moveOn = Standard(3, 10),
+                    primaryMuscles = setOf(Muscle.TRICEPS), secondaryMuscles = setOf(Muscle.SHOULDERS, Muscle.ABDOMINALS, Muscle.CHEST),
+                    equipment = emptySet(),
+                ),
+            ),
+        ),
+        CatalogueChain(
+            "glute_kickback", R.string.cat_chain_glute_kickback, MovementPattern.HINGE,
+            listOf(
+                CatalogueStep(
+                    "glute_kickback.prone_lift", "glute_kickback", R.string.cat_glute_kickback_prone_lift, R.string.cat_glute_kickback_prone_lift_desc, R.string.cat_glute_kickback_prone_lift_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 1,
+                    working = Standard(3, 10), moveOn = Standard(3, 20),
+                    primaryMuscles = setOf(Muscle.GLUTES), secondaryMuscles = setOf(Muscle.HAMSTRINGS),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "glute_kickback.kneeling", "glute_kickback", R.string.cat_glute_kickback_kneeling, R.string.cat_glute_kickback_kneeling_desc, R.string.cat_glute_kickback_kneeling_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 2,
+                    working = Standard(3, 10), moveOn = Standard(3, 20),
+                    primaryMuscles = setOf(Muscle.GLUTES), secondaryMuscles = setOf(Muscle.HAMSTRINGS, Muscle.ABDOMINALS),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "glute_kickback.straight_leg", "glute_kickback", R.string.cat_glute_kickback_straight_leg, R.string.cat_glute_kickback_straight_leg_desc, R.string.cat_glute_kickback_straight_leg_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 3,
+                    working = Standard(3, 10), moveOn = Standard(3, 20),
+                    primaryMuscles = setOf(Muscle.GLUTES), secondaryMuscles = setOf(Muscle.HAMSTRINGS, Muscle.ABDOMINALS),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "glute_kickback.plank_lift", "glute_kickback", R.string.cat_glute_kickback_plank_lift, R.string.cat_glute_kickback_plank_lift_desc, R.string.cat_glute_kickback_plank_lift_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 4,
+                    working = Standard(3, 6), moveOn = Standard(3, 12),
+                    primaryMuscles = setOf(Muscle.GLUTES), secondaryMuscles = setOf(Muscle.ABDOMINALS, Muscle.SHOULDERS, Muscle.HAMSTRINGS),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "glute_kickback.raised_plank_lift", "glute_kickback", R.string.cat_glute_kickback_raised_plank_lift, R.string.cat_glute_kickback_raised_plank_lift_desc, R.string.cat_glute_kickback_raised_plank_lift_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 5,
+                    working = Standard(3, 5), moveOn = Standard(3, 10),
+                    primaryMuscles = setOf(Muscle.GLUTES), secondaryMuscles = setOf(Muscle.ABDOMINALS, Muscle.SHOULDERS, Muscle.HAMSTRINGS),
+                    equipment = setOf(Equipment.BENCH),
+                ),
+            ),
+        ),
     )
 
     private val stepsById: Map<String, CatalogueStep> = chains.flatMap { it.steps }.associateBy { it.id }
