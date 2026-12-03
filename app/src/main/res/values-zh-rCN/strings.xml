@@ -454,8 +454,8 @@
     <!-- Sound Settings (Program Confirm) -->
     <string name="dynamic_count_sound_label">次数计时</string>
     <string name="dynamic_count_sound_description">按你的节奏计数，每次一声。关闭：用 − 和 + 计数</string>
-    <string name="isometric_interval_sound_label">静力保持时的提示音</string>
-    <string name="isometric_interval_sound_description">保持期间每隔几秒响一声短音</string>
+    <string name="isometric_interval_sound_label">计时组期间的提示音</string>
+    <string name="isometric_interval_sound_description">计时组期间每隔几秒响一声短音</string>
     <!-- Auto Mode -->
     <string name="auto_mode">自动结束每组</string>
     <string name="auto_mode_disabled_hint">需要开启次数计时</string>
@@ -506,7 +506,7 @@
     <string name="theme_dark">深色</string>
 
     <!-- Interval Mode -->
-    <string name="interval_no_record_note">此模式不记录次数或保持时间</string>
+    <string name="interval_no_record_note">此模式不记录次数或时间</string>
     <string name="interval_list_title">间歇训练</string>
     <string name="interval_kind">间歇</string>
     <string name="interval_empty">还没有间歇训练</string>
