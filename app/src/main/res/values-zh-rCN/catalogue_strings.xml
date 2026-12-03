@@ -937,4 +937,26 @@
     <string name="cat_ham_curl_single_negative">单腿滑动腿弯举离心</string>
     <string name="cat_ham_curl_single_negative_desc">做臀桥，双脚跟拉近放在滑盘上，抬起一只脚，用另一条腿独自缓慢向外滑。</string>
     <string name="cat_ham_curl_single_negative_cues">髋部抬起后再抬起空闲的腿\n用三秒向外滑，髋部水平\n双脚重新开始；每组换腿</string>
+    <string name="cat_vpush_pike_hold">屈体保持</string>
+    <string name="cat_vpush_pike_hold_desc">保持屈体俯卧撑的顶端姿势，手臂伸直、髋部抬高，让肩膀适应在头顶上方承重。</string>
+    <string name="cat_vpush_pike_hold_cues">双手与肩同宽，手指张开以减轻手腕压力\n把脚走近，直到髋部抬高、背部拉长\n向下推地；只在舒适的范围内向手的上方前倾</string>
+    <string name="cat_vpush_bench_pike">手抬高屈体俯卧撑</string>
+    <string name="cat_vpush_bench_pike_desc">双手撑在结实的长凳或台阶上做屈体俯卧撑，可以减轻肩膀承受的一部分重量。</string>
+    <string name="cat_vpush_bench_pike_cues">双手放在边缘，脚走近，直到髋部抬高\n让头顶向边缘下降，肘部向后\n通过肩膀推起；支撑越高越容易</string>
+    <string name="cat_back_ext_long_lever">长杠杆背部抬起</string>
+    <string name="cat_back_ext_long_lever_desc">俯卧，手臂向头前方伸直，把手臂和胸部稍微抬离地面，然后缓慢放下。</string>
+    <string name="cat_back_ext_long_lever_cues">开始时额头放在折叠的毛巾上，颈部拉长，目视地面\n双腿保持在地上；抬起时收紧臀部\n只抬到舒适的位置，停一下，然后缓慢放下</string>
+    <string name="cat_one_arm_push_negative">单臂俯卧撑离心</string>
+    <string name="cat_one_arm_push_negative_desc">从顶端姿势开始，单手撑地、双脚分开，缓慢向地面下降，然后换回双手重新开始。</string>
+    <string name="cat_one_arm_push_negative_cues">双脚分开，工作手在胸下，空闲手放在背后\n用三到五秒下降，双肩水平\n在底部双手撑地，用双手推起；每组之后换边</string>
+    <string name="cat_chain_shrug">耸肩</string>
+    <string name="cat_shrug_inverted">反向耸肩</string>
+    <string name="cat_shrug_inverted_desc">在齐腰高的杆下悬挂，手臂伸直、脚跟着地，夹紧肩胛骨，把胸部稍微抬起。</string>
+    <string name="cat_shrug_inverted_cues">手臂全程保持伸直\n把肩胛骨向后向下拉，然后放开\n只在舒适的范围内移动；站得更直会更容易</string>
+    <string name="cat_shrug_support">支撑耸肩</string>
+    <string name="cat_shrug_support_desc">在双杠上做直臂支撑，让身体在两肩之间稍微下沉，然后再推起。</string>
+    <string name="cat_shrug_support_cues">手臂伸直；只有肩膀在动\n缓慢下沉，只到舒适的位置\n向下推杠，让身体重新升高</string>
+    <string name="cat_shrug_hanging">悬垂耸肩</string>
+    <string name="cat_shrug_hanging_desc">从静止悬垂开始，把肩胛骨向下并拢，保持两秒，然后缓慢回到悬垂。</string>
+    <string name="cat_shrug_hanging_cues">手臂伸直；身体只升起一点\n夹紧肩胛骨并保持两秒\n缓慢回到放松的悬垂</string>
 </resources>

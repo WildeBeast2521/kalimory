@@ -937,4 +937,26 @@
     <string name="cat_ham_curl_single_negative">Negativa de curl femoral deslizante a una pierna</string>
     <string name="cat_ham_curl_single_negative_desc">Desde un puente con ambos talones recogidos sobre deslizadores, levantar un pie y deslizar despacio el otro solo.</string>
     <string name="cat_ham_curl_single_negative_cues">Levanta la pierna libre cuando las caderas estén arriba\nTarda tres segundos en deslizar, caderas niveladas\nVuelve a colocar los dos pies; cambia de pierna cada serie</string>
+    <string name="cat_vpush_pike_hold">Pike isométrico</string>
+    <string name="cat_vpush_pike_hold_desc">Mantener la posición alta de una flexión pike con los brazos estirados y las caderas altas, para que los hombros se acostumbren a soportar peso sobre la cabeza.</string>
+    <string name="cat_vpush_pike_hold_cues">Manos al ancho de los hombros, dedos abiertos para aliviar las muñecas\nAcerca los pies hasta tener las caderas altas y la espalda larga\nEmpuja el suelo; inclínate sobre las manos solo hasta donde resulte cómodo</string>
+    <string name="cat_vpush_bench_pike">Flexión pike con manos elevadas</string>
+    <string name="cat_vpush_bench_pike_desc">Una flexión pike con las manos sobre un banco o escalón firme, que quita parte del peso de los hombros.</string>
+    <string name="cat_vpush_bench_pike_cues">Manos en el borde, pies acercados hasta tener las caderas altas\nBaja la parte superior de la cabeza hacia el borde, codos hacia atrás\nVuelve a subir empujando con los hombros; un apoyo más alto es más fácil</string>
+    <string name="cat_back_ext_long_lever">Elevación de espalda de palanca larga</string>
+    <string name="cat_back_ext_long_lever_desc">Tumbado boca abajo con los brazos estirados por encima de la cabeza, levantar un poco los brazos y el pecho del suelo y bajar despacio.</string>
+    <string name="cat_back_ext_long_lever_cues">Al principio, frente sobre una toalla doblada, cuello largo, mirada al suelo\nLas piernas se quedan abajo; aprieta los glúteos al subir\nSube solo hasta donde resulte cómodo, haz una pausa y baja despacio</string>
+    <string name="cat_one_arm_push_negative">Negativa de flexión a una mano</string>
+    <string name="cat_one_arm_push_negative_desc">Desde la posición alta sobre una mano con los pies separados, bajar despacio hacia el suelo y volver a colocarse sobre las dos manos.</string>
+    <string name="cat_one_arm_push_negative_cues">Pies separados, mano de trabajo bajo el pecho, mano libre en la espalda\nTarda de tres a cinco segundos en bajar, hombros nivelados\nAbajo apoya las dos manos y empuja con las dos; cambia de lado cada serie</string>
+    <string name="cat_chain_shrug">Encogimientos de hombros</string>
+    <string name="cat_shrug_inverted">Encogimiento invertido</string>
+    <string name="cat_shrug_inverted_desc">Colgado bajo una barra a la altura de la cintura con los brazos estirados y los talones en el suelo, juntar las escápulas para elevar un poco el pecho.</string>
+    <string name="cat_shrug_inverted_cues">Los brazos se mantienen estirados todo el tiempo\nLleva las escápulas atrás y abajo, y luego déjalas separarse\nMuévete solo hasta donde resulte cómodo; ponerte más vertical lo hace más fácil</string>
+    <string name="cat_shrug_support">Encogimiento en paralelas</string>
+    <string name="cat_shrug_support_desc">En apoyo con los brazos estirados sobre paralelas, dejar que el cuerpo se hunda un poco entre los hombros y volver a empujarlo hacia arriba.</string>
+    <string name="cat_shrug_support_cues">Brazos estirados; solo se mueven los hombros\nHunde el cuerpo despacio, solo hasta donde resulte cómodo\nEmpuja las barras hacia abajo para volver a subir</string>
+    <string name="cat_shrug_hanging">Encogimiento colgado</string>
+    <string name="cat_shrug_hanging_desc">Colgado y quieto, bajar y juntar las escápulas, mantener dos segundos y volver a bajar despacio hasta quedar colgado.</string>
+    <string name="cat_shrug_hanging_cues">Brazos estirados; el cuerpo sube solo un poco\nJunta las escápulas y mantén dos segundos\nBaja despacio hasta quedar colgado y relajado</string>
 </resources>

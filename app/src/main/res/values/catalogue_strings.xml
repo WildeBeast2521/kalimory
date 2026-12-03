@@ -35,6 +35,12 @@
     <string name="cat_push_one_arm_desc">A push-up on one hand with feet wide for balance. A long-term goal of the push chain.</string>
     <string name="cat_push_one_arm_cues">Feet wide, free hand behind your back\nWorking hand under your chest, slightly inward\nKeep your shoulders square to the floor</string>
     <string name="cat_chain_vpush">Handstand push-up</string>
+    <string name="cat_vpush_pike_hold">Pike hold</string>
+    <string name="cat_vpush_pike_hold_desc">Holding the top of a pike push-up on straight arms with your hips high, so your shoulders get used to taking weight overhead.</string>
+    <string name="cat_vpush_pike_hold_cues">Hands shoulder width, fingers spread to ease your wrists\nWalk your feet in until your hips are high and your back is long\nPush the floor away; lean over your hands only as far as is comfortable</string>
+    <string name="cat_vpush_bench_pike">Incline pike push-up</string>
+    <string name="cat_vpush_bench_pike_desc">A pike push-up with your hands on a sturdy bench or step, which takes some of your weight off your shoulders.</string>
+    <string name="cat_vpush_bench_pike_cues">Hands on the edge, feet walked in until your hips are high\nLower the top of your head towards the edge, elbows angled back\nPress back up through your shoulders; a higher support is easier</string>
     <string name="cat_vpush_pike">Pike push-up</string>
     <string name="cat_vpush_pike_desc">A push-up with your hips high, so your body makes an upside-down V and your shoulders do the pressing.</string>
     <string name="cat_vpush_pike_cues">Walk your feet in until your hips are high\nLower the top of your head between your hands\nPress back up through your shoulders</string>
@@ -436,6 +442,9 @@
     <string name="cat_back_ext_snow_angel">Reverse snow angel</string>
     <string name="cat_back_ext_snow_angel_desc">Lying face down with your chest lifted, sweeping your arms from your sides to overhead and back.</string>
     <string name="cat_back_ext_snow_angel_cues">Chest slightly lifted the whole time\nThumbs up, arms off the floor\nSlow sweeps</string>
+    <string name="cat_back_ext_long_lever">Long-lever back raise</string>
+    <string name="cat_back_ext_long_lever_desc">Lying face down with your arms reaching past your head, lifting your arms and chest a little off the floor, then lowering slowly.</string>
+    <string name="cat_back_ext_long_lever_cues">Forehead on a folded towel to start, neck long, eyes on the floor\nLegs stay down; squeeze your glutes as you lift\nLift only as far as is comfortable, pause, then lower slowly</string>
     <string name="cat_back_ext_bench_extension">Bench back extension</string>
     <string name="cat_back_ext_bench_extension_desc">Lying face down with your hips at the end of a bench and your ankles held, lowering your upper body and lifting it level.</string>
     <string name="cat_back_ext_bench_extension_cues">Hips at the edge of the bench\nLift until your body is straight, no higher\nLower slowly</string>
@@ -865,6 +874,9 @@
     <string name="cat_one_arm_push_incline_one_arm">Incline one-arm push-up</string>
     <string name="cat_one_arm_push_incline_one_arm_desc">Pressing away from a sturdy table or bench with one hand and your feet wide. Use a higher support to make it easier.</string>
     <string name="cat_one_arm_push_incline_one_arm_cues">Set your feet wide and rest your free hand on your back\nPlace the working hand in line with your chest\nKeep both shoulders level as you lower</string>
+    <string name="cat_one_arm_push_negative">One-arm push-up negative</string>
+    <string name="cat_one_arm_push_negative_desc">From the top on one hand with your feet wide, lowering yourself slowly towards the floor, then resetting on both hands.</string>
+    <string name="cat_one_arm_push_negative_cues">Feet wide, working hand under your chest, free hand on your back\nTake three to five seconds to lower, shoulders level\nAt the bottom put both hands down and push up on two; change sides each set</string>
     <string name="cat_chain_front_core">Front core strength</string>
     <string name="cat_front_core_straight_leg_bug">Straight-leg dead bug</string>
     <string name="cat_front_core_straight_leg_bug_desc">Lying on your back with arms and legs pointing up, lowering one straight leg and the opposite arm while your back stays flat.</string>
@@ -942,4 +954,14 @@
     <string name="cat_ham_curl_single_negative">One-leg slider curl negative</string>
     <string name="cat_ham_curl_single_negative_desc">From a bridge with both heels pulled in on sliders, lifting one foot and sliding the other out slowly on its own.</string>
     <string name="cat_ham_curl_single_negative_cues">Lift the free leg once your hips are up\nTake three seconds to slide out, hips level\nReset on both feet; change legs each set</string>
+    <string name="cat_chain_shrug">Shrug</string>
+    <string name="cat_shrug_inverted">Inverted shrug</string>
+    <string name="cat_shrug_inverted_desc">Hanging under a waist-high bar with straight arms and heels down, squeezing your shoulder blades together to lift your chest a little.</string>
+    <string name="cat_shrug_inverted_cues">Arms stay straight the whole time\nPull your shoulder blades back and down, then let them spread\nMove only as far as is comfortable; stand more upright to make it easier</string>
+    <string name="cat_shrug_support">Support shrug</string>
+    <string name="cat_shrug_support_desc">In a straight-arm support on parallel bars, letting your body sink a little between your shoulders, then pushing it back up.</string>
+    <string name="cat_shrug_support_cues">Arms straight; only your shoulders move\nSink slowly, only as far as is comfortable\nPush the bars down to rise tall again</string>
+    <string name="cat_shrug_hanging">Hanging shrug</string>
+    <string name="cat_shrug_hanging_desc">From a still hang, drawing your shoulder blades down and together, holding for two seconds, then lowering slowly to the hang.</string>
+    <string name="cat_shrug_hanging_cues">Arms straight; your body rises only a little\nSqueeze your shoulder blades together and hold for two seconds\nLower slowly back to a relaxed hang</string>
 </resources>

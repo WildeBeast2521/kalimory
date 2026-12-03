@@ -937,4 +937,26 @@
     <string name="cat_ham_curl_single_negative">片脚スライディングカールのネガティブ</string>
     <string name="cat_ham_curl_single_negative_desc">かかとをスライダーにのせて引き寄せたブリッジから、片足を上げ、もう一方の脚だけでゆっくり滑らせます。</string>
     <string name="cat_ham_curl_single_negative_cues">腰が上がってから浮かせる脚を上げる\n3秒かけて滑らせ、腰は水平に\n両足でやり直す。セットごとに脚を替える</string>
+    <string name="cat_vpush_pike_hold">パイクホールド</string>
+    <string name="cat_vpush_pike_hold_desc">腕をまっすぐにして腰を高く保つパイク腕立て伏せの上の姿勢を保ち、肩が頭上で体重を受けることに慣れるようにします。</string>
+    <string name="cat_vpush_pike_hold_cues">手は肩幅、指を広げて手首を楽にする\n腰が高く背中が長くなるまで足を近づける\n床を押し離す。手の上に傾くのは心地よい範囲まで</string>
+    <string name="cat_vpush_bench_pike">手を高くしたパイク腕立て伏せ</string>
+    <string name="cat_vpush_bench_pike_desc">頑丈なベンチか段に手を置いて行うパイク腕立て伏せです。肩にかかる体重が少し軽くなります。</string>
+    <string name="cat_vpush_bench_pike_cues">手は縁に、腰が高くなるまで足を近づける\n頭頂部を縁に向けて下ろし、肘は後ろ向き\n肩で押し上げる。支えが高いほど楽になる</string>
+    <string name="cat_back_ext_long_lever">ロングレバーのバックレイズ</string>
+    <string name="cat_back_ext_long_lever_desc">うつ伏せで腕を頭の先へ伸ばし、腕と胸を少し床から持ち上げて、ゆっくり下ろします。</string>
+    <string name="cat_back_ext_long_lever_cues">最初は額を折ったタオルにのせ、首は長く、目は床へ\n脚は床につけたまま、上げるときにお尻を締める\n心地よい範囲まで上げて止め、ゆっくり下ろす</string>
+    <string name="cat_one_arm_push_negative">片手腕立て伏せのネガティブ</string>
+    <string name="cat_one_arm_push_negative_desc">足を広げて片手で上の姿勢から、ゆっくり床へ向かって下り、両手に戻して仕切り直します。</string>
+    <string name="cat_one_arm_push_negative_cues">足は広く、働く手は胸の下、空いた手は背中に\n3〜5秒かけて下り、両肩は水平に\n下で両手をつき、両手で押し上げる。セットごとに左右を替える</string>
+    <string name="cat_chain_shrug">シュラッグ</string>
+    <string name="cat_shrug_inverted">インバーテッドシュラッグ</string>
+    <string name="cat_shrug_inverted_desc">腰の高さのバーの下で腕を伸ばしてぶら下がり、かかとは床に。肩甲骨を寄せて胸を少し持ち上げます。</string>
+    <string name="cat_shrug_inverted_cues">腕はずっと伸ばしたまま\n肩甲骨を後ろと下へ引き、また広げる\n心地よい範囲だけ動く。体を起こすほど楽になる</string>
+    <string name="cat_shrug_support">サポートシュラッグ</string>
+    <string name="cat_shrug_support_desc">パラレルバーで腕を伸ばしたサポートの姿勢から、体を肩の間に少し沈め、また押し上げます。</string>
+    <string name="cat_shrug_support_cues">腕は伸ばしたまま、動くのは肩だけ\nゆっくり沈み、心地よい範囲まで\nバーを押し下げてまた体を高く伸ばす</string>
+    <string name="cat_shrug_hanging">ハンギングシュラッグ</string>
+    <string name="cat_shrug_hanging_desc">静止したぶら下がりから、肩甲骨を下げて寄せ、2秒保ち、ゆっくりぶら下がりに戻ります。</string>
+    <string name="cat_shrug_hanging_cues">腕は伸ばしたまま、体が少し上がるだけ\n肩甲骨を寄せて2秒保つ\nゆっくりと力を抜いたぶら下がりに戻る</string>
 </resources>
