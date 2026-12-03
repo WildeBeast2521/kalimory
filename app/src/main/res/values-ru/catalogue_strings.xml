@@ -654,4 +654,26 @@
     <string name="cat_wrist_prep_finger_lifts">Подъём пальцев на четвереньках</string>
     <string name="cat_wrist_prep_finger_lifts_desc">На четвереньках с тазом, отведённым назад к пяткам, поднимать все пальцы от пола, пока ладони остаются на нём.</string>
     <string name="cat_wrist_prep_finger_lifts_cues">Отодвиньтесь назад, чтобы на руки приходился небольшой вес\nОснования ладоней остаются на полу\nПоднимайте и опускайте медленно; каждый подъём считается за раз; остановитесь, если больно</string>
+    <string name="cat_chain_standing_hinge">Наклон от таза стоя</string>
+    <string name="cat_standing_hinge_wall_touch">Наклон от таза у стены</string>
+    <string name="cat_standing_hinge_wall_touch_desc">Стоя спиной к стене на расстоянии длины стопы, отвести таз назад до касания стены, затем выпрямиться.</string>
+    <string name="cat_standing_hinge_wall_touch_cues">Колени слегка согнуты, голени почти вертикально\nДержите спину длинной, пока таз уходит назад\nВстаньте ближе к стене, чтобы идти только в комфортном диапазоне</string>
+    <string name="cat_standing_hinge_good_morning">Наклон от таза со скрещёнными руками</string>
+    <string name="cat_standing_hinge_good_morning_desc">С руками, скрещёнными на груди, наклонять корпус вперёд от таза с длинной спиной, затем вывести таз вперёд, чтобы встать.</string>
+    <string name="cat_standing_hinge_good_morning_cues">Стопы на ширине таза, колени слегка согнуты\nТаз уходит назад, спина остаётся длинной\nОпускайтесь только в комфортном диапазоне, не ниже горизонтальной спины</string>
+    <string name="cat_standing_hinge_staggered">Наклон от таза, одна стопа позади</string>
+    <string name="cat_standing_hinge_staggered_desc">Наклоняться вперёд от таза, поставив одну стопу на полшага назад на носок для опоры, так что передняя нога несёт основной вес.</string>
+    <string name="cat_standing_hinge_staggered_cues">Носок задней ноги касается пола только для равновесия\nДавите через переднюю пятку, таз смотрит вперёд\nОпускайтесь только в комфортном диапазоне, затем смените ногу</string>
+    <string name="cat_standing_hinge_supported_single">Наклон от таза на одной ноге с опорой</string>
+    <string name="cat_standing_hinge_supported_single_desc">Стоя на одной ноге с рукой на стене рядом, наклоняться вперёд от таза, пока свободная нога тянется прямо назад.</string>
+    <string name="cat_standing_hinge_supported_single_cues">Кончики пальцев на стене, только для равновесия\nКорпус и свободная нога образуют одну прямую линию\nНаклоняйтесь только в комфортном диапазоне, затем смените ногу</string>
+    <string name="cat_standing_hinge_single">Наклон от таза на одной ноге</string>
+    <string name="cat_standing_hinge_single_desc">Балансируя на одной ноге без опоры, наклоняться вперёд от таза, пока другая нога тянется назад, затем выпрямиться.</string>
+    <string name="cat_standing_hinge_single_cues">Опорное колено слегка согнуто, стопа цепляется за пол\nТаз ровно; носок задней ноги смотрит в пол\nНаклоняйтесь только в комфортном диапазоне, затем смените ногу</string>
+    <string name="cat_standing_hinge_t_hold">Удержание Т на одной ноге</string>
+    <string name="cat_standing_hinge_t_hold_desc">Балансируя на одной ноге, удерживать корпус и свободную ногу параллельно полу, руки в стороны, как буква Т.</string>
+    <string name="cat_standing_hinge_t_hold_cues">Опорное колено слегка согнуто, таз смотрит в пол\nТяните заднюю пятку и голову друг от друга\nОпускайтесь только в комфортном диапазоне; цель — горизонталь, затем смените ногу</string>
+    <string name="cat_standing_hinge_long_lever">Наклон на одной ноге с длинным рычагом</string>
+    <string name="cat_standing_hinge_long_lever_desc">Наклоняться вперёд на одной ноге с обеими руками, вытянутыми вперёд над головой: рычаг удлиняется, и задняя поверхность бедра работает сильнее.</string>
+    <string name="cat_standing_hinge_long_lever_cues">Руки у ушей, корпус и задняя нога на одной линии\nДвигайтесь медленно, около трёх секунд в каждую сторону\nОпускайтесь только в комфортном диапазоне, затем смените ногу</string>
 </resources>

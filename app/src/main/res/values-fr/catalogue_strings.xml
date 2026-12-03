@@ -654,4 +654,26 @@
     <string name="cat_wrist_prep_finger_lifts">Levées de doigts à quatre pattes</string>
     <string name="cat_wrist_prep_finger_lifts_desc">À quatre pattes, les hanches reculées vers les talons, soulever tous les doigts du sol tandis que les paumes restent posées.</string>
     <string name="cat_wrist_prep_finger_lifts_cues">Reculez pour que peu de poids repose sur les mains\nGardez le talon de chaque main au sol\nLevez et abaissez lentement ; chaque levée compte pour une ; arrêtez si cela fait mal</string>
+    <string name="cat_chain_standing_hinge">Charnière debout</string>
+    <string name="cat_standing_hinge_wall_touch">Charnière au mur</string>
+    <string name="cat_standing_hinge_wall_touch_desc">Debout dos à un mur, à une longueur de pied, pousser les hanches en arrière jusqu’à le toucher, puis se redresser.</string>
+    <string name="cat_standing_hinge_wall_touch_cues">Genoux légèrement fléchis, tibias presque verticaux\nGardez le dos long quand les hanches reculent\nPlacez-vous plus près du mur pour n’aller que jusqu’où c’est confortable</string>
+    <string name="cat_standing_hinge_good_morning">Good morning au poids du corps</string>
+    <string name="cat_standing_hinge_good_morning_desc">Mains croisées sur la poitrine, basculer le buste vers l’avant depuis les hanches, le dos long, puis pousser les hanches vers l’avant pour se redresser.</string>
+    <string name="cat_standing_hinge_good_morning_cues">Pieds à la largeur des hanches, genoux légèrement fléchis\nLes hanches reculent ; le dos reste long\nDescendez seulement aussi bas que c’est confortable, au plus jusqu’à un dos horizontal</string>
+    <string name="cat_standing_hinge_staggered">Charnière pieds décalés</string>
+    <string name="cat_standing_hinge_staggered_desc">Basculer vers l’avant depuis les hanches, un pied un demi-pas en arrière sur la pointe comme béquille, de sorte que la jambe avant porte l’essentiel du poids.</string>
+    <string name="cat_standing_hinge_staggered_cues">Les orteils arrière ne touchent le sol que pour l’équilibre\nPoussez dans le talon avant, hanches face à l’avant\nDescendez seulement aussi bas que c’est confortable, puis changez de jambe</string>
+    <string name="cat_standing_hinge_supported_single">Charnière sur une jambe avec appui</string>
+    <string name="cat_standing_hinge_supported_single_desc">Debout sur une jambe, une main sur un mur à côté de soi, basculer vers l’avant depuis la hanche tandis que la jambe libre part droit en arrière.</string>
+    <string name="cat_standing_hinge_supported_single_cues">Bout des doigts sur le mur, juste pour l’équilibre\nVotre corps et la jambe libre forment une seule ligne droite\nBasculez seulement aussi loin que c’est confortable, puis changez de jambe</string>
+    <string name="cat_standing_hinge_single">Charnière sur une jambe</string>
+    <string name="cat_standing_hinge_single_desc">En équilibre sur une jambe sans appui, basculer vers l’avant depuis la hanche tandis que l’autre jambe part en arrière, puis se redresser.</string>
+    <string name="cat_standing_hinge_single_cues">Genou d’appui légèrement fléchi, pied agrippant le sol\nHanches à l’horizontale ; orteils arrière vers le sol\nBasculez seulement aussi loin que c’est confortable, puis changez de jambe</string>
+    <string name="cat_standing_hinge_t_hold">Maintien en T sur une jambe</string>
+    <string name="cat_standing_hinge_t_hold_desc">En équilibre sur une jambe, le corps et la jambe libre à l’horizontale, bras écartés sur les côtés comme un T.</string>
+    <string name="cat_standing_hinge_t_hold_cues">Genou d’appui légèrement fléchi, hanches face au sol\nÉloignez le talon arrière et la tête l’un de l’autre\nDescendez seulement aussi bas que c’est confortable ; l’horizontale est le but, puis changez de jambe</string>
+    <string name="cat_standing_hinge_long_lever">Charnière sur une jambe, levier long</string>
+    <string name="cat_standing_hinge_long_lever_desc">Basculer vers l’avant sur une jambe, les deux bras tendus devant au-dessus de la tête, ce qui allonge le levier et fait travailler davantage l’arrière de la hanche.</string>
+    <string name="cat_standing_hinge_long_lever_cues">Bras près des oreilles, corps et jambe arrière alignés\nBougez lentement, environ trois secondes dans chaque sens\nDescendez seulement aussi bas que c’est confortable, puis changez de jambe</string>
 </resources>

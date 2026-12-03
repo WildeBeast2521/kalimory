@@ -654,4 +654,26 @@
     <string name="cat_wrist_prep_finger_lifts">四つんばいでの指上げ</string>
     <string name="cat_wrist_prep_finger_lifts_desc">腰をかかとの方へ引いた四つんばいで、手のひらは床につけたまま、すべての指を床から持ち上げます。</string>
     <string name="cat_wrist_prep_finger_lifts_cues">お尻を引いて、手にかかる体重を少なくする\n手のひらの付け根は床につけたまま\nゆっくり上げ下げし、上げるごとに1回と数える。痛みがあれば止める</string>
+    <string name="cat_chain_standing_hinge">立位ヒップヒンジ</string>
+    <string name="cat_standing_hinge_wall_touch">壁を使ったヒップヒンジ</string>
+    <string name="cat_standing_hinge_wall_touch_desc">足の長さ分だけ壁から離れて背を向けて立ち、お尻を後ろに引いて壁に触れ、また立ち上がります。</string>
+    <string name="cat_standing_hinge_wall_touch_cues">膝を少し曲げ、すねはほぼ垂直に\nお尻を引く間、背中を長く保つ\n壁に近づいて、心地よい範囲だけ届くようにする</string>
+    <string name="cat_standing_hinge_good_morning">自重グッドモーニング</string>
+    <string name="cat_standing_hinge_good_morning_desc">胸の前で手を組み、背中を長く保ったまま股関節から上体を前に倒し、お尻を前に押し出して立ち上がります。</string>
+    <string name="cat_standing_hinge_good_morning_cues">足は腰幅、膝を少し曲げる\nお尻を後ろに引き、背中は長いまま\n倒すのは心地よい範囲だけ。背中が水平になるまでが上限</string>
+    <string name="cat_standing_hinge_staggered">足をずらしたヒンジ</string>
+    <string name="cat_standing_hinge_staggered_desc">股関節から前に倒し、片足を半歩後ろにつま先で置いて補助にし、前の脚で体重の大半を支えます。</string>
+    <string name="cat_standing_hinge_staggered_cues">後ろ足のつま先はバランスのためだけに床につける\n前足のかかとで押し、腰は正面に向ける\n倒すのは心地よい範囲だけ。次に脚を替える</string>
+    <string name="cat_standing_hinge_supported_single">支えありの片脚ヒンジ</string>
+    <string name="cat_standing_hinge_supported_single_desc">片脚で立ち、横の壁に手をそえて、浮かせた脚をまっすぐ後ろに伸ばしながら股関節から前に倒します。</string>
+    <string name="cat_standing_hinge_supported_single_cues">指先を壁に添え、バランスのためだけに使う\n体と浮かせた脚を一直線にする\n前に倒すのは心地よい範囲だけ。次に脚を替える</string>
+    <string name="cat_standing_hinge_single">片脚ヒンジ</string>
+    <string name="cat_standing_hinge_single_desc">支えなしで片脚で立ち、もう一方の脚を後ろに伸ばしながら股関節から前に倒し、また立ち上がります。</string>
+    <string name="cat_standing_hinge_single_cues">軸脚の膝を少し曲げ、足で床をつかむ\n腰は水平に。後ろ足のつま先は床に向ける\n倒すのは心地よい範囲だけ。次に脚を替える</string>
+    <string name="cat_standing_hinge_t_hold">片脚T字キープ</string>
+    <string name="cat_standing_hinge_t_hold_desc">片脚でバランスをとり、体と浮かせた脚を床と平行に保ち、腕を横に広げてT字になります。</string>
+    <string name="cat_standing_hinge_t_hold_cues">軸脚の膝を少し曲げ、腰は床に向ける\n後ろのかかとと頭を互いに遠ざける\n倒すのは心地よい範囲だけ。水平が目標。次に脚を替える</string>
+    <string name="cat_standing_hinge_long_lever">腕を伸ばした片脚ヒンジ</string>
+    <string name="cat_standing_hinge_long_lever_desc">片脚で前に倒し、両腕を頭の先へ伸ばします。てこが長くなり、お尻の後ろ側がより働きます。</string>
+    <string name="cat_standing_hinge_long_lever_cues">腕は耳の横、体と後ろの脚を一直線に\nゆっくり動く。各方向に約3秒\n倒すのは心地よい範囲だけ。次に脚を替える</string>
 </resources>

@@ -654,4 +654,26 @@
     <string name="cat_wrist_prep_finger_lifts">Finger vom Boden heben</string>
     <string name="cat_wrist_prep_finger_lifts_desc">Im Vierfüßlerstand mit der Hüfte zurück Richtung Fersen alle Finger vom Boden abheben, während die Handflächen unten bleiben.</string>
     <string name="cat_wrist_prep_finger_lifts_cues">Nach hinten setzen, damit nur wenig Gewicht auf den Händen liegt\nDie Handballen bleiben am Boden\nLangsam anheben und senken; jedes Anheben zählt einmal; aufhören, wenn es wehtut</string>
+    <string name="cat_chain_standing_hinge">Hüftbeuge im Stehen</string>
+    <string name="cat_standing_hinge_wall_touch">Hüftbeuge an der Wand</string>
+    <string name="cat_standing_hinge_wall_touch_desc">Mit dem Rücken eine Fußlänge von einer Wand entfernt stehen, die Hüfte nach hinten schieben, bis sie die Wand berührt, und wieder aufrichten.</string>
+    <string name="cat_standing_hinge_wall_touch_cues">Knie leicht gebeugt, Schienbeine fast senkrecht\nDen Rücken lang halten, während die Hüfte nach hinten geht\nNäher an die Wand stellen, damit du nur so weit kommst, wie es angenehm ist</string>
+    <string name="cat_standing_hinge_good_morning">Rumpfbeuge aus der Hüfte</string>
+    <string name="cat_standing_hinge_good_morning_desc">Die Hände vor der Brust gekreuzt, den Oberkörper mit langem Rücken aus der Hüfte nach vorn kippen und dann die Hüfte nach vorn schieben, um aufzustehen.</string>
+    <string name="cat_standing_hinge_good_morning_cues">Füße hüftbreit, Knie leicht gebeugt\nDie Hüfte geht nach hinten, der Rücken bleibt lang\nNur so weit absenken, wie es angenehm ist, höchstens bis der Rücken waagerecht ist</string>
+    <string name="cat_standing_hinge_staggered">Hüftbeuge mit versetzten Füßen</string>
+    <string name="cat_standing_hinge_staggered_desc">Aus der Hüfte nach vorn kippen, einen Fuß einen halben Schritt zurück auf den Zehen als Stütze, sodass das vordere Bein das meiste Gewicht trägt.</string>
+    <string name="cat_standing_hinge_staggered_cues">Die hinteren Zehen berühren den Boden nur zum Balancieren\nÜber die vordere Ferse drücken, Hüfte nach vorn ausgerichtet\nNur so weit absenken, wie es angenehm ist, dann das Bein wechseln</string>
+    <string name="cat_standing_hinge_supported_single">Einbeinige Hüftbeuge mit Stütze</string>
+    <string name="cat_standing_hinge_supported_single_desc">Auf einem Bein stehen, eine Hand an einer Wand neben dir, und aus der Hüfte nach vorn kippen, während das freie Bein gerade nach hinten reicht.</string>
+    <string name="cat_standing_hinge_supported_single_cues">Fingerspitzen an der Wand, nur zum Balancieren\nKörper und freies Bein bilden eine gerade Linie\nNur so weit nach vorn kippen, wie es angenehm ist, dann das Bein wechseln</string>
+    <string name="cat_standing_hinge_single">Einbeinige Hüftbeuge</string>
+    <string name="cat_standing_hinge_single_desc">Ohne Stütze auf einem Bein balancieren, aus der Hüfte nach vorn kippen, während das andere Bein nach hinten reicht, dann wieder aufrichten.</string>
+    <string name="cat_standing_hinge_single_cues">Standbein-Knie leicht gebeugt, Fuß greift in den Boden\nHüfte waagerecht; die hinteren Zehen zeigen zum Boden\nNur so weit kippen, wie es angenehm ist, dann das Bein wechseln</string>
+    <string name="cat_standing_hinge_t_hold">Einbeiniges T-Halten</string>
+    <string name="cat_standing_hinge_t_hold_desc">Auf einem Bein balancieren, Körper und freies Bein waagerecht zum Boden, die Arme seitlich ausgestreckt wie ein T.</string>
+    <string name="cat_standing_hinge_t_hold_cues">Standbein-Knie leicht gebeugt, Hüfte parallel zum Boden\nHinteren Fuß und Kopf voneinander wegstrecken\nNur so weit absenken, wie es angenehm ist; waagerecht ist das Ziel, dann das Bein wechseln</string>
+    <string name="cat_standing_hinge_long_lever">Einbeinige Hüftbeuge mit langem Hebel</string>
+    <string name="cat_standing_hinge_long_lever_desc">Auf einem Bein nach vorn kippen, beide Arme nach vorn über den Kopf gestreckt, was den Hebel verlängert und die Hüftrückseite stärker arbeiten lässt.</string>
+    <string name="cat_standing_hinge_long_lever_cues">Arme neben den Ohren, Körper und hinteres Bein in einer Linie\nLangsam bewegen, etwa drei Sekunden pro Richtung\nNur so weit absenken, wie es angenehm ist, dann das Bein wechseln</string>
 </resources>
