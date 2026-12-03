@@ -991,4 +991,14 @@
     <string name="cat_explosive_broad_jump">Saut en longueur</string>
     <string name="cat_explosive_broad_jump_desc">Sauter vers l’avant à pieds joints, seulement aussi loin que la réception reste maîtrisée, se réceptionner en douceur, puis revenir au départ en marchant.</string>
     <string name="cat_explosive_broad_jump_cues">Espace dégagé devant vous, sur un sol qui ne glisse pas\nBalancez les bras et poussez sur les deux pieds\nRéceptionnez-vous en douceur genoux fléchis et stabilisez-vous, puis reculez</string>
+    <string name="cat_chain_band_pull">Rowing avec bande</string>
+    <string name="cat_band_pull_door_row">Rowing avec bande sur ancrage de porte</string>
+    <string name="cat_band_pull_door_row_desc">Debout face à une bande fixée dans une porte fermée à hauteur de poitrine, tirer les mains vers les côtes puis tendre de nouveau les bras.</string>
+    <string name="cat_band_pull_door_row_cues">Fermez la porte sur l’ancrage de façon qu’elle s’ouvre du côté opposé à vous, puis tirez sur la bande pour vérifier que l’ancrage tient\nCoudes près du corps, épaules basses\nReculez pour augmenter la tension, avancez pour la réduire</string>
+    <string name="cat_band_pull_single_arm_row">Rowing à un bras avec bande</string>
+    <string name="cat_band_pull_single_arm_row_desc">Debout de profil par rapport à une bande fixée dans une porte fermée, tirer une main vers les côtes pendant que les hanches et les épaules restent de face.</string>
+    <string name="cat_band_pull_single_arm_row_cues">Vérifiez que l’ancrage tient avant de tirer et que la porte s’ouvre du côté opposé à vous\nGardez le corps immobile ; seul le bras bouge\nChangez de côté à chaque série</string>
+    <string name="cat_band_pull_face_pull">Face pull avec bande</string>
+    <string name="cat_band_pull_face_pull_desc">Debout face à une bande fixée dans une porte fermée à hauteur de tête, tirer les extrémités vers le visage, coudes écartés.</string>
+    <string name="cat_band_pull_face_pull_cues">Vérifiez que l’ancrage tient avant de tirer et que la porte s’ouvre du côté opposé à vous\nCoudes hauts et écartés, mains de chaque côté du visage\nRamenez les omoplates en arrière, puis revenez lentement</string>
 </resources>

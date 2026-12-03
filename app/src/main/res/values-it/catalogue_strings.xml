@@ -991,4 +991,14 @@
     <string name="cat_explosive_broad_jump">Salto in lungo</string>
     <string name="cat_explosive_broad_jump_desc">Saltare in avanti da fermo a piedi uniti, solo fin dove l’atterraggio resta controllato, atterrare con dolcezza e poi tornare al punto di partenza camminando.</string>
     <string name="cat_explosive_broad_jump_cues">Spazio libero davanti, su un pavimento che non scivola\nSlancia le braccia e spingi con entrambi i piedi\nAtterra con dolcezza a ginocchia piegate e stabilizzati, poi fai un passo indietro</string>
+    <string name="cat_chain_band_pull">Rematore con elastico</string>
+    <string name="cat_band_pull_door_row">Rematore con elastico su ancoraggio per porta</string>
+    <string name="cat_band_pull_door_row_desc">In piedi di fronte a un elastico fissato in una porta chiusa all’altezza del petto, tirare le mani verso le costole e stendere di nuovo le braccia.</string>
+    <string name="cat_band_pull_door_row_cues">Chiudi la porta sull’ancoraggio in modo che si apra allontanandosi da te, poi tira per verificare che regga\nGomiti vicini ai fianchi, spalle basse\nFai un passo indietro per aumentare la tensione, avanti per ridurla</string>
+    <string name="cat_band_pull_single_arm_row">Rematore a un braccio con elastico</string>
+    <string name="cat_band_pull_single_arm_row_desc">In piedi di lato a un elastico fissato in una porta chiusa, tirare una mano verso le costole mentre anche e spalle restano frontali.</string>
+    <string name="cat_band_pull_single_arm_row_cues">Verifica che l’ancoraggio regga prima di tirare, con la porta che si apre allontanandosi da te\nTieni fermo il corpo; si muove solo il braccio\nCambia lato a ogni serie</string>
+    <string name="cat_band_pull_face_pull">Face pull con elastico</string>
+    <string name="cat_band_pull_face_pull_desc">In piedi di fronte a un elastico fissato in una porta chiusa all’altezza della testa, tirare i capi verso il viso con i gomiti larghi.</string>
+    <string name="cat_band_pull_face_pull_cues">Verifica che l’ancoraggio regga prima di tirare, con la porta che si apre allontanandosi da te\nGomiti alti e larghi, mani ai lati del viso\nPorta le scapole indietro, poi torna lentamente</string>
 </resources>

@@ -2484,6 +2484,32 @@ object Catalogue {
                 ),
             ),
         ),
+        CatalogueChain(
+            "band_pull", R.string.cat_chain_band_pull, MovementPattern.HORIZONTAL_PULL,
+            listOf(
+                CatalogueStep(
+                    "band_pull.door_row", "band_pull", R.string.cat_band_pull_door_row, R.string.cat_band_pull_door_row_desc, R.string.cat_band_pull_door_row_cues,
+                    DYNAMIC, BILATERAL, difficulty = 1,
+                    working = Standard(3, 10), moveOn = Standard(3, 20),
+                    primaryMuscles = setOf(Muscle.MIDDLE_BACK, Muscle.LATS), secondaryMuscles = setOf(Muscle.BICEPS, Muscle.FOREARMS),
+                    equipment = setOf(Equipment.RESISTANCE_BAND, Equipment.DOOR_ANCHOR),
+                ),
+                CatalogueStep(
+                    "band_pull.single_arm_row", "band_pull", R.string.cat_band_pull_single_arm_row, R.string.cat_band_pull_single_arm_row_desc, R.string.cat_band_pull_single_arm_row_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 2,
+                    working = Standard(3, 8), moveOn = Standard(3, 15),
+                    primaryMuscles = setOf(Muscle.LATS, Muscle.MIDDLE_BACK), secondaryMuscles = setOf(Muscle.BICEPS, Muscle.FOREARMS, Muscle.ABDOMINALS),
+                    equipment = setOf(Equipment.RESISTANCE_BAND, Equipment.DOOR_ANCHOR),
+                ),
+                CatalogueStep(
+                    "band_pull.face_pull", "band_pull", R.string.cat_band_pull_face_pull, R.string.cat_band_pull_face_pull_desc, R.string.cat_band_pull_face_pull_cues,
+                    DYNAMIC, BILATERAL, difficulty = 2,
+                    working = Standard(3, 8), moveOn = Standard(3, 15),
+                    primaryMuscles = setOf(Muscle.MIDDLE_BACK, Muscle.SHOULDERS), secondaryMuscles = setOf(Muscle.LATS, Muscle.BICEPS),
+                    equipment = setOf(Equipment.RESISTANCE_BAND, Equipment.DOOR_ANCHOR),
+                ),
+            ),
+        ),
     )
 
     private val stepsById: Map<String, CatalogueStep> = chains.flatMap { it.steps }.associateBy { it.id }

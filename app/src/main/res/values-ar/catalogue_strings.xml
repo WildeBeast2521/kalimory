@@ -991,4 +991,14 @@
     <string name="cat_explosive_broad_jump">القفز الطويل</string>
     <string name="cat_explosive_broad_jump_desc">القفز للأمام بالقدمين معًا بقدر ما تستطيع الهبوط بتحكم، والهبوط بنعومة ثم العودة مشيًا إلى نقطة البداية.</string>
     <string name="cat_explosive_broad_jump_cues">مساحة خالية أمامك على أرض غير زلقة\nأرجح ذراعيك وادفع بالقدمين معًا\nاهبط بنعومة بركبتين مثنيتين وثبّت نفسك ثم تراجع خطوة</string>
+    <string name="cat_chain_band_pull">التجديف بالشريط</string>
+    <string name="cat_band_pull_door_row">التجديف بالشريط على مثبّت الباب</string>
+    <string name="cat_band_pull_door_row_desc">الوقوف مواجهًا لشريط مثبت في باب مغلق بمستوى الصدر، وسحب اليدين نحو الأضلاع ثم مد الذراعين من جديد.</string>
+    <string name="cat_band_pull_door_row_cues">أغلق الباب على المثبّت بحيث ينفتح بعيدًا عنك، ثم اسحب الشريط للتأكد من ثباته\nالمرفقان قريبان من الجانبين والكتفان للأسفل\nخطوة للخلف تزيد الشد وخطوة للأمام تخففه</string>
+    <string name="cat_band_pull_single_arm_row">التجديف بالشريط بذراع واحدة</string>
+    <string name="cat_band_pull_single_arm_row_desc">الوقوف بجانب شريط مثبت في باب مغلق، وسحب يد واحدة نحو الأضلاع بينما يبقى الوركان والكتفان مواجهين للأمام.</string>
+    <string name="cat_band_pull_single_arm_row_cues">تأكد من ثبات المثبّت قبل السحب وأن الباب ينفتح بعيدًا عنك\nأبقِ الجسم ثابتًا؛ الذراع وحدها تتحرك\nبدّل الجانب بعد كل مجموعة</string>
+    <string name="cat_band_pull_face_pull">السحب نحو الوجه بالشريط</string>
+    <string name="cat_band_pull_face_pull_desc">الوقوف مواجهًا لشريط مثبت في باب مغلق بمستوى الرأس، وسحب الطرفين نحو الوجه والمرفقان متباعدان.</string>
+    <string name="cat_band_pull_face_pull_cues">تأكد من ثبات المثبّت قبل السحب وأن الباب ينفتح بعيدًا عنك\nالمرفقان عاليان ومتباعدان واليدان على جانبي الوجه\nاسحب لوحي الكتف للخلف ثم عد ببطء</string>
 </resources>

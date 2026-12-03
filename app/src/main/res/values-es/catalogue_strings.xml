@@ -991,4 +991,14 @@
     <string name="cat_explosive_broad_jump">Salto de longitud</string>
     <string name="cat_explosive_broad_jump_desc">Saltar hacia delante con los dos pies, solo hasta donde puedas aterrizar con control, aterrizar con suavidad y volver caminando al inicio.</string>
     <string name="cat_explosive_broad_jump_cues">Espacio libre delante, en un suelo que no resbale\nBalancea los brazos y empuja con los dos pies\nAterriza con suavidad con las rodillas flexionadas y estabilízate, luego da un paso atrás</string>
+    <string name="cat_chain_band_pull">Remo con banda</string>
+    <string name="cat_band_pull_door_row">Remo con banda en anclaje de puerta</string>
+    <string name="cat_band_pull_door_row_desc">De pie frente a una banda sujeta en una puerta cerrada a la altura del pecho, llevar las manos hacia las costillas y volver a estirar los brazos.</string>
+    <string name="cat_band_pull_door_row_cues">Cierra la puerta sobre el anclaje de modo que se abra hacia el lado contrario a ti y tira para comprobar que aguanta\nCodos cerca de los costados, hombros bajos\nDa un paso atrás para más tensión o adelante para menos</string>
+    <string name="cat_band_pull_single_arm_row">Remo a un brazo con banda</string>
+    <string name="cat_band_pull_single_arm_row_desc">De pie de lado a una banda sujeta en una puerta cerrada, llevar una mano hacia las costillas mientras las caderas y los hombros siguen de frente.</string>
+    <string name="cat_band_pull_single_arm_row_cues">Comprueba que el anclaje aguanta antes de tirar y que la puerta se abre hacia el lado contrario a ti\nMantén el cuerpo quieto; solo se mueve el brazo\nCambia de lado en cada serie</string>
+    <string name="cat_band_pull_face_pull">Face pull con banda</string>
+    <string name="cat_band_pull_face_pull_desc">De pie frente a una banda sujeta en una puerta cerrada a la altura de la cabeza, llevar los extremos hacia la cara con los codos abiertos.</string>
+    <string name="cat_band_pull_face_pull_cues">Comprueba que el anclaje aguanta antes de tirar y que la puerta se abre hacia el lado contrario a ti\nCodos altos y abiertos, manos a cada lado de la cara\nLleva las escápulas atrás y vuelve despacio</string>
 </resources>
