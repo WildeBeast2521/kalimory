@@ -1,5 +1,9 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.catalogue
 
+import androidx.compose.ui.res.pluralStringResource
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.ListRow
+import io.github.gonbei774.calisthenicsmemory.data.catalogue.EquipmentFit
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.rungStates
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.Rungs
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.AppSheet
@@ -100,14 +104,22 @@ fun CatalogueScreen(viewModel: TrainingViewModel, onNavigateBack: () -> Unit, on
     var muscles by remember { mutableStateOf(emptySet<Muscle>()) }
     val filtering = families.isNotEmpty() || muscles.isNotEmpty()
     // A query ranks the steps; the chips narrow them. Either one alone shows steps, not the chain list.
-    val results = remember(entries, query, families, muscles) {
+    val owned by viewModel.ownedEquipment.collectAsState()
+    val showEverything by viewModel.showEverything.collectAsState()
+    var choosing by remember { mutableStateOf(false) }
+    // The profile only narrows what is offered here; with it off, or not chosen, every step shows.
+    val profile = if (showEverything) null else owned
+    val matching = remember(entries, query, families, muscles) {
         val base = if (query.isBlank()) entries else CatalogueSearch.search(entries, query)
         CatalogueSearch.filter(base, muscles, families)
     }
+    val results = remember(matching, profile) { matching.filter { EquipmentFit.fits(it.step, profile) } }
+    val hidden = matching.size - results.size
     CatalogueScaffold(stringResource(R.string.library_catalogue), onNavigateBack) {
         item {
             CalmSearchField(query = query, onQueryChange = { query = it }, placeholder = stringResource(R.string.search_exercise))
         }
+        item { EquipmentProfileRow(owned, showEverything) { choosing = true } }
         item {
             FilterChips(
                 families = families,
@@ -126,11 +138,73 @@ fun CatalogueScreen(viewModel: TrainingViewModel, onNavigateBack: () -> Unit, on
             }
         } else {
             item { CatalogueSearchResults(results, linked) { open = it } }
+            if (hidden > 0) item {
+                Text(
+                    pluralStringResource(R.plurals.equipment_hidden_steps, hidden, hidden),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
     }
 
+    if (choosing) EquipmentSheet(owned, showEverything, viewModel::setOwnedEquipment, viewModel::setShowEverything) { choosing = false }
+
     open?.let { entry ->
         StepSheet(viewModel, entry.step, entry.number, entry.chainName, inLibrary = entry.step.id in linked) { open = null }
+    }
+}
+
+/** What the user owns, in one line; it opens the chooser. */
+@Composable
+private fun EquipmentProfileRow(owned: Set<Equipment>?, showEverything: Boolean, onClick: () -> Unit) {
+    val labels = Equipment.entries.associateWith { equipmentLabel(it) }
+    val summary = when {
+        showEverything || owned == null -> stringResource(if (showEverything) R.string.equipment_profile_everything_on else R.string.equipment_profile_not_set)
+        owned.isEmpty() -> stringResource(R.string.catalogue_no_equipment)
+        else -> Equipment.entries.filter { it in owned }.joinToString(", ") { labels.getValue(it) }
+    }
+    RowGroup {
+        ListRow(
+            title = stringResource(R.string.equipment_profile_title),
+            supporting = summary,
+            leading = { Icon(AppIcons.Exercise, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
+            onClick = onClick,
+        )
+    }
+}
+
+/** Choose the equipment the user has, or switch the profile off. Nothing is locked: Show every step undoes it. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun EquipmentSheet(
+    owned: Set<Equipment>?,
+    showEverything: Boolean,
+    onOwned: (Set<Equipment>) -> Unit,
+    onShowEverything: (Boolean) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AppSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        title = stringResource(R.string.equipment_profile_title),
+    ) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = Spacing.l, vertical = Spacing.s)) {
+            Text(
+                stringResource(R.string.equipment_profile_note),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(bottom = Spacing.s),
+            )
+            Equipment.entries.forEach { item ->
+                SettingSwitchRow(
+                    title = equipmentLabel(item),
+                    checked = owned?.contains(item) == true,
+                    onCheckedChange = { on -> onOwned((owned ?: emptySet()).let { if (on) it + item else it - item }) },
+                )
+            }
+            SettingSwitchRow(title = stringResource(R.string.equipment_profile_everything), checked = showEverything, onCheckedChange = onShowEverything)
+        }
     }
 }
 
@@ -204,7 +278,7 @@ internal fun CatalogueSearchResults(results: List<CatalogueSearch.Entry>, linked
                 Column(Modifier.weight(1f)) {
                     Text(entry.name, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
                     Text(
-                        entry.chainName + " · " + stringResource(R.string.progressions_step_of, entry.number, entry.chain.steps.size),
+                        if (entry.chain.progression) entry.chainName + " · " + stringResource(R.string.progressions_step_of, entry.number, entry.chain.steps.size) else entry.chainName,
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -235,14 +309,14 @@ fun CatalogueChainScreen(viewModel: TrainingViewModel, chainId: String, onNaviga
     val climb = remember(journeyList, today) { Climb.of(chain, journeyList, today) }
     CatalogueScaffold(chainName, onNavigateBack) {
         // Following only matters once a step is in the library (ADR 0007, decision 4).
-        if (chain.steps.any { it.id in linked }) {
+        if (chain.progression && chain.steps.any { it.id in linked }) {
             item { FollowRow(followed = chain.id !in unfollowed) { viewModel.setChainFollowed(chain.id, it) } }
         }
         // The climb so far (#161), once a step has been trained.
-        climb?.let { item { ClimbChart(it) } }
+        if (chain.progression) climb?.let { item { ClimbChart(it) } }
         // Where you are on the chain: the hardest step you have trained. Steps behind you are spruce, this one
         // is brass, the rest are still ahead. Every step can be started; none of them is a gate.
-        val here = chain.steps.indexOfLast { it.id in journey }
+        val here = if (chain.progression) chain.steps.indexOfLast { it.id in journey } else -1
         if (here >= 0) {
             item {
                 Rungs(
@@ -315,9 +389,10 @@ private fun ChainRow(chain: CatalogueChain, inLibrary: Int, onClick: () -> Unit)
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface,
             )
-            // Where the chain begins and where it leads.
+            // Where the chain begins and where it leads; a group says how many exercises it holds.
             Text(
-                stringResource(chain.steps.first().name) + " → " + stringResource(chain.steps.last().name),
+                if (chain.progression) stringResource(chain.steps.first().name) + " → " + stringResource(chain.steps.last().name)
+                else pluralStringResource(R.plurals.exercise_count, chain.steps.size, chain.steps.size),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -358,8 +433,12 @@ private fun LevelBadge(level: Int) {
 
 @Composable
 private fun StepRow(number: Int, step: CatalogueStep, inLibrary: Boolean, journey: StepJourney?, here: Boolean = false, onClick: () -> Unit) {
+    // On a long ladder the page opens at the step you are on.
+    val requester = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    if (here) androidx.compose.runtime.LaunchedEffect(Unit) { requester.bringIntoView() }
     Row(
         Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium)
+            .then(if (here) Modifier.bringIntoViewRequester(requester) else Modifier)
             .then(if (here) Modifier.background(MaterialTheme.colorScheme.tertiaryContainer) else Modifier)
             .clickable(onClick = onClick).padding(horizontal = Spacing.l, vertical = Spacing.m),
         verticalAlignment = Alignment.CenterVertically,
@@ -517,6 +596,7 @@ internal fun equipmentLabel(equipment: Equipment): String = stringResource(
         Equipment.SLIDER -> R.string.equipment_slider
         Equipment.ANCHOR -> R.string.equipment_anchor
         Equipment.POLE -> R.string.equipment_pole
+        Equipment.DOOR_ANCHOR -> R.string.equipment_door_anchor
         Equipment.RINGS -> R.string.equipment_rings
     }
 )

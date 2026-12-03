@@ -126,6 +126,8 @@ fun WorkoutHeader(
     accent: Color,
     modifier: Modifier = Modifier,
     caption: String? = null,
+    /** The exercise's own note (its description), shown at every set; it wraps and is never cut. */
+    note: String? = null,
 ) {
     Column(
         modifier = modifier.fillMaxWidth().padding(top = Spacing.s),
@@ -150,6 +152,15 @@ fun WorkoutHeader(
                 caption,
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.secondary,
+                modifier = Modifier.padding(top = Spacing.xs),
+            )
+        }
+        if (!note.isNullOrBlank()) {
+            Text(
+                note,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
                 modifier = Modifier.padding(top = Spacing.xs),
             )
         }

@@ -12,7 +12,29 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Added
 
-- The welcome guide asks for your best set of push-ups, pull-ups, squats and a plank hold, and adds the matching step of each progression. ([#343](https://github.com/WildeBeast2521/kalimory/pull/343))
+- A timed cardio progression in the catalogue: march in place, step jacks, jumping jacks, high knees and mountain climbers, each set by time. ([#380](https://github.com/WildeBeast2521/kalimory/pull/380))
+- A balance progression in the catalogue, from a tandem stance to one-leg stance with head turns. Balance work counts as its own group in the weekly review, can be suggested again the next day, and suggests a 45 second rest between sets. ([#378](https://github.com/WildeBeast2521/kalimory/pull/378))
+- A "Door anchor" item in your equipment, and a band rows progression that uses it (a door-anchored row, a single-arm row and a face pull). Steps that need a door anchor stay hidden from search and suggestions until you tick it. ([#377](https://github.com/WildeBeast2521/kalimory/pull/377))
+- A "Neck prep" list in the catalogue (chin tuck, side tilt, turn, look up and down), a band anti-rotation progression from a half-kneeling hold to a split-stance press-out, and a snap-down and a broad jump in Explosive. ([#376](https://github.com/WildeBeast2521/kalimory/pull/376))
+- On-ramps in the catalogue: a pike hold and an incline pike push-up below the pike push-up, a long-lever back raise and a one-arm push-up negative at the end of the one-arm push-up path, plus a new shrug progression (inverted, support and hanging). The plank walkout now builds on the high plank. ([#375](https://github.com/WildeBeast2521/kalimory/pull/375))
+- Three new progressions in the catalogue: biceps curls under a low bar, a one-leg squat path from a bench and a hamstring curl ladder with sliders or a towel, fifteen steps in all. ([#374](https://github.com/WildeBeast2521/kalimory/pull/374))
+- Three new progressions in the catalogue: a path to the one-arm push-up, front core strength and twist resistance, fourteen steps in all. ([#373](https://github.com/WildeBeast2521/kalimory/pull/373))
+- Three new progressions in the catalogue: lower leg strength (bent-knee and single-leg calf raises), triceps (wall extensions to sphinx push-ups) and glute kickbacks (prone lift to feet-raised plank leg lift), fifteen steps in all. ([#372](https://github.com/WildeBeast2521/kalimory/pull/372))
+- Three new progressions in the catalogue: inner thigh (lying squeeze to the Copenhagen raise), outer hip (standing and side-lying raises to side plank leg lifts) and floor pulls (prone W, T and Y raises to towel pulls), eighteen steps in all. ([#371](https://github.com/WildeBeast2521/kalimory/pull/371))
+- Three new progressions in the catalogue: crunches (thigh-slide crunch to slow roll-up), plank foundations (wall plank to plank up-down) and step-ups and step-downs, twenty steps in all. ([#370](https://github.com/WildeBeast2521/kalimory/pull/370))
+- A new standing hinge progression in the catalogue, from a wall hip hinge through single-leg hinges to a single-leg T hold, seven steps in all. ([#369](https://github.com/WildeBeast2521/kalimory/pull/369))
+- A new "Wrist prep" list in the catalogue with seven gentle exercises for the wrists, hands and forearms, such as wrist circles, hand openers and forearm turns. ([#368](https://github.com/WildeBeast2521/kalimory/pull/368))
+- A new crawling progression in the catalogue, from hands-and-knees crawling through the bear crawl and its backward and sideways forms to the leopard crawl. ([#367](https://github.com/WildeBeast2521/kalimory/pull/367))
+- Three new mobility progressions in the catalogue: hip mobility (90/90 positions), ankle mobility and upper back rotation, twelve steps in all, each with its own ladder and suggestions. ([#366](https://github.com/WildeBeast2521/kalimory/pull/366))
+- A group of upper body and spine stretches in the catalogue: cross-body shoulder, doorway chest, two wrist stretches, seated upper back, seated side reach and a lying knee-drop twist, each a hold with a comfort cue. ([#365](https://github.com/WildeBeast2521/kalimory/pull/365))
+- A group of lower body stretches in the catalogue: calf, hamstring, quad, figure-four, butterfly, hip flexor and half split, each a hold with a comfort cue. ([#364](https://github.com/WildeBeast2521/kalimory/pull/364))
+- The catalogue has two groups of mobility prep exercises, upper body and lower body (eight in all), to add and use before training. They are lists, not ladders: no climb, no suggestions. ([#363](https://github.com/WildeBeast2521/kalimory/pull/363))
+- An exercise's description shows under the set label at every set of a single workout or program, so a note such as "slower negatives" is in front of you each time. ([#359](https://github.com/WildeBeast2521/kalimory/pull/359))
+- "What I own" in the catalogue: choose your equipment and search and new-step suggestions leave out steps that need anything else; Show every step brings them all back. ([#357](https://github.com/WildeBeast2521/kalimory/pull/357))
+- A year view in Progress shows one square per day, in a stronger colour for more sets; tap a day or a month to open it in the calendar. ([#356](https://github.com/WildeBeast2521/kalimory/pull/356))
+- An exercise's page lists every personal best with its date and set, and Progress's graph links to it. ([#355](https://github.com/WildeBeast2521/kalimory/pull/355))
+- An exercise that is a catalogue step shows its place on the ladder on its page, with a button that opens the progression. ([#352](https://github.com/WildeBeast2521/kalimory/pull/352))
+- The welcome guide asks for your best set of push-ups, pull-ups, squats and a plank hold, and adds the matching step for each one you fill in; a row left at 0 adds nothing. ([#343](https://github.com/WildeBeast2521/kalimory/pull/343))
 - Each exercise has a page with its best, its sets and its recent days; tapping a target on Climb opens it. ([#340](https://github.com/WildeBeast2521/kalimory/pull/340))
 - The welcome guide can open the exercise catalogue, so you can start from a progression. ([#329](https://github.com/WildeBeast2521/kalimory/pull/329))
 - The workout notification has a Skip rest button during rests. ([#327](https://github.com/WildeBeast2521/kalimory/pull/327))
@@ -22,6 +44,10 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Changed
 
+- Seven alternating exercises (dead bug, straight-leg dead bug, bird dog, lying, hanging and hanging knee windshield wipers, and the arm-and-leg reach) now say that each side counts as one rep, in all ten languages. ([#381](https://github.com/WildeBeast2521/kalimory/pull/381))
+- The timed exercise type is now labelled "Timed" instead of "Hold", and the workout summary calls its total "Time", so work done for a set time, such as jumping jacks, reads naturally. Nothing stored changes. ([#379](https://github.com/WildeBeast2521/kalimory/pull/379))
+- Text lines up on one left edge on every screen: section headings sit on the edge of their card, and a row without an icon no longer leaves an empty gap before its text. ([#358](https://github.com/WildeBeast2521/kalimory/pull/358))
+- A progression's page opens at the step you are on. ([#351](https://github.com/WildeBeast2521/kalimory/pull/351))
 - Settings opens with Your data: when you last backed up, how many sets are kept, and a Back up now button. ([#344](https://github.com/WildeBeast2521/kalimory/pull/344))
 - Adding a set after a workout, editing an interval session, and a program's exercise and loop settings open as sheets that move above the keyboard. ([#342](https://github.com/WildeBeast2521/kalimory/pull/342))
 - Tapping an exercise in Library opens its page; Edit stays in the row's menu. ([#341](https://github.com/WildeBeast2521/kalimory/pull/341))
@@ -46,6 +72,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Fixed
 
+- In Spanish and French the plank and the full planche have different names, so both can be added to your exercises. ([#361](https://github.com/WildeBeast2521/kalimory/pull/361))
 - Long German and Russian words break at a syllable instead of mid-word, and the Share tab names are no longer cut off at large text. ([#310](https://github.com/WildeBeast2521/kalimory/pull/310))
 - Choice buttons and "Last" values are no longer cut off at large text sizes. ([#309](https://github.com/WildeBeast2521/kalimory/pull/309))
 

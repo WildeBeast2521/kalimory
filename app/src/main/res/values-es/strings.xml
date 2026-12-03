@@ -62,7 +62,7 @@
     <string name="dynamic_type">Repeticiones</string>
     <string name="isometric_type">Tiempo</string>
     <string name="exercise_type_dynamic">Repeticiones</string>
-    <string name="exercise_type_isometric">Mantener</string>
+    <string name="exercise_type_isometric">Por tiempo</string>
     <!-- View Screen -->
     <string name="no_records_yet">No hay registros aún</string>
     <string name="unknown_exercise">Ejercicio Desconocido</string>
@@ -210,6 +210,7 @@
     <string name="left_short">Izquierdo</string>
     <string name="best_record">Mejor</string>
     <string name="exercise_recent_days">Últimos días</string>
+    <string name="exercise_personal_bests">Marcas personales</string>
     <!-- CSV Import/Export -->
     <string name="csv_export_success">%1$s exportado: %2$s</string>
     <string name="csv_template_exported">Plantilla CSV exportada: %s</string>
@@ -476,8 +477,8 @@
     <string name="nav_discard">Descartar</string>
     <string name="nav_resume">Reanudar</string>
     <string name="nav_skipped">Omitido</string>
-    <string name="nav_type_dynamic_short">Din</string>
-    <string name="nav_type_isometric_short">Iso</string>
+    <string name="nav_type_dynamic_short">Rep.</string>
+    <string name="nav_type_isometric_short">Tiempo</string>
     <!-- Loop Feature -->
     <string name="loop_round_rest">Descanso de ronda</string>
     <string name="loop_round_current">Ronda %1$d/%2$d</string>
@@ -590,7 +591,7 @@
     <string name="share_import_added_skipped">%1$s, %2$s</string>
     <string name="share_import_errors">Errores (%1$d)</string>
     <string name="exercise_type_dynamic_description">Por ejemplo: flexiones, dominadas. Registradas por repeticiones.</string>
-    <string name="exercise_type_isometric_description">Por ejemplo, plancha, sentadilla en L. Registrado por tiempo de mantenimiento.</string>
+    <string name="exercise_type_isometric_description">Por ejemplo, plancha, L-sit, saltos de tijera. Registrado por tiempo.</string>
     <string name="add_extra_set_button">Añadir otra serie</string>
     <string name="add_extra_set_title">Añadir conjunto</string>
     <string name="add_extra_set_confirm">Añadir</string>
@@ -729,7 +730,7 @@
     <string name="workout_summary_title">Entrenamiento completado</string>
     <string name="summary_sets">Series</string>
     <string name="summary_reps">Repeticiones</string>
-    <string name="summary_hold">Mantenido</string>
+    <string name="summary_hold">Tiempo</string>
     <string name="summary_time">Tiempo</string>
     <string name="summary_last_time">La última vez: %1$s</string>
     <string name="summary_new_best">Nuevo récord: %1$s, %2$s</string>
@@ -775,7 +776,7 @@
     <string name="guide_add_exercise">Añade tu primer ejercicio</string>
     <string name="guide_go_to_today">Ir a Hoy</string>
     <string name="placement_title">¿Dónde estás ahora?</string>
-    <string name="placement_body">Introduce tu mejor serie de hoy, o 0 si aún no puedes hacer una. Kalimory añade el paso correspondiente de cada progresión y podrás cambiarlo todo después.</string>
+    <string name="placement_body">Introduce tu mejor serie en las que quieras. Una fila en 0 no añade nada y podrás cambiarlo todo después.</string>
     <string name="placement_push">Flexiones en una serie</string>
     <string name="placement_pull">Dominadas en una serie</string>
     <string name="placement_squat">Sentadillas en una serie</string>
@@ -818,6 +819,16 @@
     <string name="catalogue_also">También</string>
     <string name="catalogue_needs">Necesita</string>
     <string name="catalogue_no_equipment">Sin equipo</string>
+    <string name="equipment_profile_title">Lo que tengo</string>
+    <string name="equipment_profile_not_set">Sin definir: se muestran todos los pasos</string>
+    <string name="equipment_profile_everything_on">Se muestran todos los pasos</string>
+    <string name="equipment_profile_everything">Mostrar todos los pasos</string>
+    <string name="equipment_profile_note">Elige lo que tienes. La búsqueda y las sugerencias omiten entonces los pasos que necesitan otra cosa. Activa «Mostrar todos los pasos» para verlos de nuevo.</string>
+    <plurals name="equipment_hidden_steps">
+        <item quantity="one">%d paso necesita equipo que no elegiste</item>
+        <item quantity="many">%d de pasos necesitan equipo que no elegiste</item>
+        <item quantity="other">%d pasos necesitan equipo que no elegiste</item>
+    </plurals>
     <string name="catalogue_how_to">Cómo hacerlo</string>
     <string name="catalogue_builds_on">Se apoya en</string>
     <string name="catalogue_follow">Seguir esta progresión</string>
@@ -850,6 +861,7 @@
     <string name="equipment_slider">Toalla o deslizadores</string>
     <string name="equipment_anchor">Sujeción para los tobillos</string>
     <string name="equipment_pole">Poste vertical</string>
+    <string name="equipment_door_anchor">Anclaje de puerta</string>
     <string name="equipment_rings">Anillas</string>
     <string name="progressions_yours">Tus progresiones</string>
     <string name="progressions_targets">Objetivos</string>
@@ -1013,6 +1025,7 @@
     <string name="weekly_review_core">Core</string>
     <string name="weekly_review_conditioning">Acondicionamiento</string>
     <string name="weekly_review_mobility">Movilidad</string>
+    <string name="weekly_review_balance">Equilibrio</string>
     <string name="weekly_review_other">Otros ejercicios</string>
     <string name="weekly_review_other_detail">Sin vínculo con el catálogo</string>
     <string name="body_map_other_detail">Sin músculos elegidos</string>
@@ -1050,6 +1063,8 @@
     <!-- Body map (ADR 0011) -->
     <string name="body_map_title">Mapa corporal</string>
     <string name="body_map_open">Mapa corporal</string>
+    <string name="year_title">Año</string>
+    <string name="year_note">Cada cuadrado es un día; cuanto más intenso el color, más series. Toca un día para abrirlo en el calendario.</string>
     <string name="body_map_by_muscle">Series por músculo</string>
     <plurals name="body_map_helping">
         <item quantity="one">También ayudó en %d serie</item>

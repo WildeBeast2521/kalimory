@@ -90,7 +90,7 @@
     <string name="workout_summary_title">اكتمل التمرين</string>
     <string name="summary_sets">المجموعات</string>
     <string name="summary_reps">التكرارات</string>
-    <string name="summary_hold">الثبات</string>
+    <string name="summary_hold">الوقت</string>
     <string name="summary_time">الوقت</string>
     <string name="summary_last_time">المرة الماضية: %1$s</string>
     <string name="summary_new_best">رقم قياسي جديد: %1$s، %2$s</string>
@@ -143,7 +143,7 @@
     <string name="guide_add_exercise">أضف أول تمرين</string>
     <string name="guide_go_to_today">الانتقال إلى «اليوم»</string>
     <string name="placement_title">أين أنت الآن؟</string>
-    <string name="placement_body">أدخل أفضل مجموعة واحدة لك اليوم، أو 0 إن كنت لا تستطيع بعد. يضيف Kalimory الخطوة المناسبة من كل تدرّج، ويمكنك تغيير كل شيء لاحقًا.</string>
+    <string name="placement_body">أدخل أفضل مجموعة لك للتمارين التي تريدها. الصف عند 0 لا يضيف شيئًا، ويمكنك تغيير كل شيء لاحقًا.</string>
     <string name="placement_push">ضغط في مجموعة واحدة</string>
     <string name="placement_pull">عقلة في مجموعة واحدة</string>
     <string name="placement_squat">قرفصاء في مجموعة واحدة</string>
@@ -186,6 +186,19 @@
     <string name="catalogue_also">أيضًا</string>
     <string name="catalogue_needs">يحتاج إلى</string>
     <string name="catalogue_no_equipment">بدون معدات</string>
+    <string name="equipment_profile_title">ما أملكه</string>
+    <string name="equipment_profile_not_set">غير محدد: تُعرض كل الخطوات</string>
+    <string name="equipment_profile_everything_on">تُعرض كل الخطوات</string>
+    <string name="equipment_profile_everything">عرض كل الخطوات</string>
+    <string name="equipment_profile_note">اختر ما لديك. يستبعد البحث والاقتراحات الخطوات التي تحتاج إلى شيء آخر. فعّل «عرض كل الخطوات» لرؤيتها كلها مجددًا.</string>
+    <plurals name="equipment_hidden_steps">
+        <item quantity="zero">%d خطوة تحتاج إلى معدات لم تخترها</item>
+        <item quantity="one">خطوة واحدة تحتاج إلى معدات لم تخترها</item>
+        <item quantity="two">خطوتان تحتاجان إلى معدات لم تخترها</item>
+        <item quantity="few">%d خطوات تحتاج إلى معدات لم تخترها</item>
+        <item quantity="many">%d خطوة تحتاج إلى معدات لم تخترها</item>
+        <item quantity="other">%d خطوة تحتاج إلى معدات لم تخترها</item>
+    </plurals>
     <string name="catalogue_how_to">طريقة الأداء</string>
     <string name="catalogue_builds_on">يُبنى على</string>
     <string name="catalogue_follow">متابعة هذا التدرّج</string>
@@ -218,6 +231,7 @@
     <string name="equipment_slider">منشفة أو منزلقات</string>
     <string name="equipment_anchor">مثبت للكاحلين</string>
     <string name="equipment_pole">عمود عمودي</string>
+    <string name="equipment_door_anchor">مثبّت الباب</string>
     <string name="equipment_rings">حلقات الجمباز</string>
     <string name="progressions_yours">تدرّجاتك</string>
     <string name="progressions_targets">الأهداف</string>
@@ -315,11 +329,11 @@
     <string name="reps_label">التكرارات</string>
     <string name="time_label">الوقت</string>
     <string name="dynamic_type">تكرارات</string>
-    <string name="isometric_type">ثبات</string>
+    <string name="isometric_type">وقت</string>
     <string name="exercise_type_dynamic">تكرارات</string>
-    <string name="exercise_type_isometric">ثبات</string>
+    <string name="exercise_type_isometric">بالوقت</string>
     <string name="exercise_type_dynamic_description">مثل الضغط والعقلة. يُسجَّل بعدد التكرارات.</string>
-    <string name="exercise_type_isometric_description">مثل البلانك وL-sit. يُسجَّل بزمن الثبات.</string>
+    <string name="exercise_type_isometric_description">مثل البلانك وL-sit وقفزات النجمة. يُسجَّل بالزمن.</string>
     <string name="no_records_yet">لا توجد سجلات بعد</string>
     <string name="unknown_exercise">تمرين غير معروف</string>
     <string name="edit_session_info">تعديل معلومات الجلسة</string>
@@ -503,6 +517,7 @@
     <string name="left_short">يسار</string>
     <string name="best_record">الأفضل</string>
     <string name="exercise_recent_days">آخر الأيام</string>
+    <string name="exercise_personal_bests">الأرقام القياسية الشخصية</string>
     <string name="csv_export_success">صُدِّر %1$s: %2$s</string>
     <string name="csv_template_exported">صُدِّر قالب CSV: %s</string>
     <string name="csv_empty">ملف CSV فارغ</string>
@@ -737,7 +752,7 @@
     <string name="nav_resume">متابعة</string>
     <string name="nav_skipped">تم تخطيها</string>
     <string name="nav_type_dynamic_short">تكرار</string>
-    <string name="nav_type_isometric_short">ثبات</string>
+    <string name="nav_type_isometric_short">وقت</string>
     <string name="nav_step_decrement">إنقاص</string>
     <string name="nav_step_increment">زيادة</string>
     <string name="nav_check_set">تعليم المجموعة كمكتملة</string>
@@ -1041,6 +1056,7 @@
     <string name="weekly_review_core">الجذع</string>
     <string name="weekly_review_conditioning">اللياقة</string>
     <string name="weekly_review_mobility">المرونة</string>
+    <string name="weekly_review_balance">التوازن</string>
     <string name="weekly_review_other">تمارين أخرى</string>
     <string name="weekly_review_other_detail">غير مرتبطة بكتالوج التمارين</string>
     <string name="body_map_other_detail">لم تُختر عضلات</string>
@@ -1081,6 +1097,8 @@
     <!-- Body map (ADR 0011) -->
     <string name="body_map_title">خريطة الجسم</string>
     <string name="body_map_open">خريطة الجسم</string>
+    <string name="year_title">السنة</string>
+    <string name="year_note">كل مربع يوم؛ واللون الأقوى يعني مجموعات أكثر. اضغط على يوم لفتحه في التقويم.</string>
     <string name="body_map_by_muscle">المجموعات حسب العضلة</string>
     <plurals name="body_map_helping">
         <item quantity="zero">ساعدت أيضًا في %d مجموعة</item>

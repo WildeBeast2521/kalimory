@@ -1,5 +1,8 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.exercise
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.rungStates
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.Rungs
+import io.github.gonbei774.calisthenicsmemory.data.catalogue.Catalogue
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -50,6 +53,7 @@ fun ExerciseScreen(
     onNavigateBack: () -> Unit,
     onStart: (Long) -> Unit,
     onOpenGraph: (Long) -> Unit,
+    onOpenChain: (String) -> Unit = {},
 ) {
     val exercises by viewModel.exercises.collectAsState()
     val history by viewModel.history.collectAsState()
@@ -77,6 +81,23 @@ fun ExerciseScreen(
                     stats.days.firstOrNull()?.let { StatTile(formatStoredDate(it.date, locale), stringResource(R.string.previous_value_label)) }
                 }
             }
+            // An exercise that is a catalogue step shows where it sits on its ladder and opens it.
+            exercise.catalogId?.let { Catalogue.step(it) }?.let { step ->
+                val chain = Catalogue.chain(step.chainId)
+                if (chain != null) item {
+                    val at = chain.steps.indexOf(step)
+                    Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                        // A group (a warm-up, a stretching routine) is a list, not a ladder.
+                        if (chain.progression) Rungs(
+                            rungStates(chain.steps.size, done = at, now = true),
+                            description = stringResource(R.string.progressions_step_of, at + 1, chain.steps.size),
+                        )
+                        OutlinedButton(onClick = { onOpenChain(chain.id) }, modifier = Modifier.fillMaxWidth()) {
+                            Text(stringResource(chain.name))
+                        }
+                    }
+                }
+            }
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
                     Button(onClick = { onStart(exerciseId) }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.start_workout)) }
@@ -92,7 +113,21 @@ fun ExerciseScreen(
                                 ListRow(
                                     title = formatStoredDate(day.date, locale),
                                     supporting = day.values.joinToString(" · ") + " " + unit,
-                                    leadingSize = Spacing.xs,
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+            if (stats.bests.isNotEmpty()) {
+                item { SectionHeading(stringResource(R.string.exercise_personal_bests), Modifier.semantics { heading() }) }
+                item {
+                    Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainerLow) {
+                        Column(Modifier.padding(vertical = Spacing.s)) {
+                            stats.bests.forEach { best ->
+                                ListRow(
+                                    title = best.value.toString() + " " + unit,
+                                    supporting = formatStoredDate(best.date, locale) + " · " + stringResource(R.string.set_number_format, best.setNumber),
                                 )
                             }
                         }

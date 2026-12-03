@@ -327,6 +327,7 @@ internal fun MovementFamily.label(): Int = when (this) {
     MovementFamily.CORE -> R.string.weekly_review_core
     MovementFamily.CONDITIONING -> R.string.weekly_review_conditioning
     MovementFamily.MOBILITY -> R.string.weekly_review_mobility
+    MovementFamily.BALANCE -> R.string.weekly_review_balance
 }
 
 // Twice the reference, so the mark sits halfway until a group passes 20 sets.

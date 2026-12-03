@@ -62,7 +62,7 @@
     <string name="dynamic_type">Répétitions</string>
     <string name="isometric_type">Temps</string>
     <string name="exercise_type_dynamic">Répétitions</string>
-    <string name="exercise_type_isometric">Maintien</string>
+    <string name="exercise_type_isometric">Chronométré</string>
     <!-- View Screen -->
     <string name="no_records_yet">Aucun enregistrement pour le moment</string>
     <string name="unknown_exercise">Exercice Inconnu</string>
@@ -210,6 +210,7 @@
     <string name="left_short">Gauche</string>
     <string name="best_record">Meilleur</string>
     <string name="exercise_recent_days">Derniers jours</string>
+    <string name="exercise_personal_bests">Records personnels</string>
     <!-- CSV Import/Export -->
     <string name="csv_export_success">%1$s exporté : %2$s</string>
     <string name="csv_template_exported">Modèle CSV exporté : %s</string>
@@ -476,8 +477,8 @@
     <string name="nav_discard">Abandonner</string>
     <string name="nav_resume">Reprendre</string>
     <string name="nav_skipped">Sauté</string>
-    <string name="nav_type_dynamic_short">Dyn</string>
-    <string name="nav_type_isometric_short">Iso</string>
+    <string name="nav_type_dynamic_short">Rép.</string>
+    <string name="nav_type_isometric_short">Temps</string>
     <!-- Loop Feature -->
     <string name="loop_round_rest">Repos de tour</string>
     <string name="loop_round_current">Tour %1$d/%2$d</string>
@@ -590,7 +591,7 @@
     <string name="share_import_added_skipped">%1$s, %2$s</string>
     <string name="share_import_errors">Erreurs (%1$d)</string>
     <string name="exercise_type_dynamic_description">Par exemple : pompes, tractions… Comptées en répétitions.</string>
-    <string name="exercise_type_isometric_description">Par exemple : planche, équerre… Comptées en temps.</string>
+    <string name="exercise_type_isometric_description">Par exemple : planche, équerre, jumping jacks. Comptées en temps.</string>
     <string name="import_anomalies_notice">Éléments ne correspondant pas au format de l\'application : %1$d. Ils seront importés tels quels.</string>
     <string name="db_unavailable_title">Impossible d\'ouvrir tes données d\'entraînement</string>
     <string name="db_unavailable_unsupported">Cette base de données (version %1$d) a été créée par une version de l\'application que cette version ne peut pas mettre à jour. Rien n\'a été modifié ni supprimé.</string>
@@ -674,7 +675,7 @@
     <string name="workout_summary_title">Entraînement terminé</string>
     <string name="summary_sets">Séries</string>
     <string name="summary_reps">Répétitions</string>
-    <string name="summary_hold">Maintien</string>
+    <string name="summary_hold">Temps</string>
     <string name="summary_time">Durée</string>
     <string name="summary_last_time">La dernière fois : %1$s</string>
     <string name="summary_new_best">Nouveau record : %1$s, %2$s</string>
@@ -720,7 +721,7 @@
     <string name="guide_add_exercise">Ajouter votre premier exercice</string>
     <string name="guide_go_to_today">Aller à Aujourd\'hui</string>
     <string name="placement_title">Où en êtes-vous ?</string>
-    <string name="placement_body">Indiquez votre meilleure série d\'aujourd\'hui, ou 0 si vous n\'en faites pas encore. Kalimory ajoute l\'étape correspondante de chaque progression, et vous pourrez tout modifier plus tard.</string>
+    <string name="placement_body">Indiquez votre meilleure série pour celles que vous voulez. Une ligne à 0 n\'ajoute rien, et vous pourrez tout modifier plus tard.</string>
     <string name="placement_push">Pompes en une série</string>
     <string name="placement_pull">Tractions en une série</string>
     <string name="placement_squat">Squats en une série</string>
@@ -763,6 +764,16 @@
     <string name="catalogue_also">Aussi</string>
     <string name="catalogue_needs">Matériel</string>
     <string name="catalogue_no_equipment">Sans matériel</string>
+    <string name="equipment_profile_title">Ce que je possède</string>
+    <string name="equipment_profile_not_set">Non défini : toutes les étapes sont affichées</string>
+    <string name="equipment_profile_everything_on">Toutes les étapes sont affichées</string>
+    <string name="equipment_profile_everything">Afficher toutes les étapes</string>
+    <string name="equipment_profile_note">Choisissez ce que vous avez. La recherche et les suggestions laissent alors de côté les étapes qui demandent autre chose. Activez « Afficher toutes les étapes » pour tout revoir.</string>
+    <plurals name="equipment_hidden_steps">
+        <item quantity="one">%d étape demande du matériel que vous n’avez pas choisi</item>
+        <item quantity="many">%d d’étapes demandent du matériel que vous n’avez pas choisi</item>
+        <item quantity="other">%d étapes demandent du matériel que vous n’avez pas choisi</item>
+    </plurals>
     <string name="catalogue_how_to">Comment le faire</string>
     <string name="catalogue_builds_on">S\'appuie sur</string>
     <string name="catalogue_follow">Suivre cette progression</string>
@@ -795,6 +806,7 @@
     <string name="equipment_slider">Serviette ou glisseurs</string>
     <string name="equipment_anchor">Point d\'ancrage pour les chevilles</string>
     <string name="equipment_pole">Poteau vertical</string>
+    <string name="equipment_door_anchor">Ancrage de porte</string>
     <string name="equipment_rings">Anneaux de gymnastique</string>
     <string name="progressions_yours">Vos progressions</string>
     <string name="progressions_targets">Objectifs</string>
@@ -1013,6 +1025,7 @@
     <string name="weekly_review_core">Gainage</string>
     <string name="weekly_review_conditioning">Condition physique</string>
     <string name="weekly_review_mobility">Mobilité</string>
+    <string name="weekly_review_balance">Équilibre</string>
     <string name="weekly_review_other">Autres exercices</string>
     <string name="weekly_review_other_detail">Non liés au catalogue</string>
     <string name="body_map_other_detail">Aucun muscle choisi</string>
@@ -1050,6 +1063,8 @@
     <!-- Body map (ADR 0011) -->
     <string name="body_map_title">Carte du corps</string>
     <string name="body_map_open">Carte du corps</string>
+    <string name="year_title">Année</string>
+    <string name="year_note">Chaque carré est un jour ; plus la couleur est marquée, plus il y a de séries. Touchez un jour pour l’ouvrir dans le calendrier.</string>
     <string name="body_map_by_muscle">Séries par muscle</string>
     <plurals name="body_map_helping">
         <item quantity="one">A aussi aidé dans %d série</item>

@@ -16,7 +16,7 @@ import java.time.LocalDate
  * groups show the mark at [WeeklyReview.REFERENCE_SETS] sets a week.
  */
 enum class MovementFamily(val hasReference: Boolean) {
-    PUSH(true), PULL(true), LEGS(true), CORE(false), CONDITIONING(false), MOBILITY(false),
+    PUSH(true), PULL(true), LEGS(true), CORE(false), CONDITIONING(false), MOBILITY(false), BALANCE(false),
 }
 
 /** The review's group for a catalogue pattern. Exhaustive: a new pattern must be placed here. */
@@ -27,6 +27,7 @@ fun MovementPattern.family(): MovementFamily = when (this) {
     MovementPattern.CORE_ANTI_EXTENSION, MovementPattern.CORE_FLEXION, MovementPattern.CORE_LATERAL -> MovementFamily.CORE
     MovementPattern.CONDITIONING -> MovementFamily.CONDITIONING
     MovementPattern.MOBILITY -> MovementFamily.MOBILITY
+    MovementPattern.BALANCE -> MovementFamily.BALANCE
 }
 
 data class FamilySets(val family: MovementFamily, val sets: Int)
@@ -129,7 +130,7 @@ object WeeklyReview {
      */
     fun stepsMet(weekStart: LocalDate, history: List<HistorySet>, exercises: List<Exercise>): List<WeekStep> {
         val end = weekStart.plusDays(6)
-        return Catalogue.chains.flatMap { chain ->
+        return Catalogue.chains.filter { it.progression }.flatMap { chain ->
             Progressions.journey(chain, exercises, history).mapNotNull { journey ->
                 journey.metOn?.let(::parse)?.takeIf { it in weekStart..end }?.let { WeekStep(chain.id, journey.step, it) }
             }

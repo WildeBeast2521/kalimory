@@ -4,7 +4,7 @@ Every way of training saves the same kind of workout, so your history, graphs an
 
 ## Single exercise
 
-Start one exercise from Today › Start › Exercise. For reps, the app can count out loud with the count sound. For holds, it times each set. Between sets it counts down your rest.
+Start one exercise from Today › Start › Exercise. An exercise's description (Library › Exercises and groups › the exercise) shows under the set label at every set, so use it for a cue such as "slower negatives". For reps, the app can count out loud with the count sound. For holds, it times each set. Between sets it counts down your rest.
 
 In auto mode a set ends by itself when it reaches its target, in single exercises and programs alike. To end a set earlier, tap Complete: the set pauses and the app asks for the value to save, as it does in manual mode. Cancel to carry on with the set.
 

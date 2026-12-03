@@ -64,6 +64,8 @@ enum class Equipment {
     ANCHOR,
     /** A vertical pole, a post or wall bars to grip. */
     POLE,
+    /** A band door anchor, a strap or loop that sits in a closed door to hold a band at a fixed height. */
+    DOOR_ANCHOR,
     /** A pair of gymnastic rings on straps. */
     RINGS,
 }
@@ -83,6 +85,8 @@ enum class MovementPattern {
     CONDITIONING,
     /** Flexibility and joint preparation. It needs no rest day, so it is suggested again the next day. */
     MOBILITY,
+    /** Single-leg and narrow-stance balance work. Light, so like mobility it needs no rest day and is suggested again the next day. */
+    BALANCE,
 }
 
 /** Sets of reps, or of seconds for a hold. */
@@ -119,4 +123,10 @@ data class CatalogueChain(
     val pattern: MovementPattern,
     /** Easiest first. */
     val steps: List<CatalogueStep>,
+    /**
+     * False for a group, such as a warm-up or a stretching routine: a list of exercises to add and use,
+     * with no ladder to climb. It gets no rungs, no "you are here", no climb chart, no follow switch and no
+     * suggestions; the user can still add and train any of its steps (nothing is ever locked).
+     */
+    val progression: Boolean = true,
 )

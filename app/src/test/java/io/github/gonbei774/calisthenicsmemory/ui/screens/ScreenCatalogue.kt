@@ -32,6 +32,7 @@ internal object ScreenCatalogue {
         "ShareHub" to { ShareHubScreen(it, {}, {}) },
         "WorkoutSummary" to { WorkoutSummaryScreen(viewModel = it, sessionId = 1L, onDone = {}) },
         "Catalogue" to { io.github.gonbei774.calisthenicsmemory.ui.screens.catalogue.CatalogueScreen(it, {}, {}) },
+        "Year" to { io.github.gonbei774.calisthenicsmemory.ui.screens.year.YearScreen(it, {}, {}) },
         "ExerciseDetail" to { io.github.gonbei774.calisthenicsmemory.ui.screens.exercise.ExerciseScreen(it, 1L, {}, {}, {}) },
         "CatalogueChain" to { io.github.gonbei774.calisthenicsmemory.ui.screens.catalogue.CatalogueChainScreen(it, "push", {}) },
     )

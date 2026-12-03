@@ -351,6 +351,7 @@
     <string name="unilateral_with_parenthesis">По одній стороні</string>
     <string name="best_record">Рекорд</string>
     <string name="exercise_recent_days">Останні дні</string>
+    <string name="exercise_personal_bests">Особисті рекорди</string>
     <string name="program_start">Почати</string>
     <string name="start_workout">Почати</string>
     <string name="record_weight_for_graph">Записувати вагу для цієї вправи</string>
@@ -433,7 +434,7 @@
     <string name="timer_mode_on_description">Підхід завершується, коли ви досягаєте цілі</string>
     <string name="previous_value_format">Попереднє: %s</string>
     <string name="last_record_short">Останній: %s</string>
-    <string name="exercise_type_isometric">Утримання</string>
+    <string name="exercise_type_isometric">За часом</string>
     <string name="exercise_type_dynamic">Повторення</string>
     <string name="assistance_display_format">-%.1f кг</string>
     <string name="legend_assistance">Допомога</string>
@@ -441,8 +442,8 @@
     <string name="track_assistance">Відстежувати допомогу</string>
     <string name="track_assistance_description">Записувати допомогу еспандера/тренажера (кг) для кожного заняття</string>
     <string name="assistance_input_label">Допомога (кг)</string>
-    <string name="nav_type_dynamic_short">Дин.</string>
-    <string name="nav_type_isometric_short">Ізом.</string>
+    <string name="nav_type_dynamic_short">Повт.</string>
+    <string name="nav_type_isometric_short">Час</string>
     <string name="theme_setting">Тема</string>
     <string name="current_theme">Поточна: %s</string>
     <string name="theme_light">Світла</string>
@@ -538,7 +539,7 @@
     <string name="share_import_added_skipped">%1$s, %2$s</string>
     <string name="share_import_errors">Помилки (%1$d)</string>
     <string name="exercise_type_dynamic_description">Напр., віджимання, підтягування. Записується за кількістю повторень.</string>
-    <string name="exercise_type_isometric_description">Напр., планка, куточок. Записується за часом утримання.</string>
+    <string name="exercise_type_isometric_description">Напр., планка, куточок, стрибки «зірочка». Записується за часом.</string>
     <string name="add_extra_set_confirm">Додати</string>
     <string name="add_extra_set_title">Додати підхід</string>
     <string name="add_extra_set_button">Додати ще один підхід</string>
@@ -678,7 +679,7 @@
     <string name="workout_summary_title">Тренування завершено</string>
     <string name="summary_sets">Підходи</string>
     <string name="summary_reps">Повтори</string>
-    <string name="summary_hold">Утримання</string>
+    <string name="summary_hold">Час</string>
     <string name="summary_time">Час</string>
     <string name="summary_last_time">Минулого разу: %1$s</string>
     <string name="summary_new_best">Новий рекорд: %1$s, %2$s</string>
@@ -726,7 +727,7 @@
     <string name="guide_add_exercise">Додати першу вправу</string>
     <string name="guide_go_to_today">Перейти до «Сьогодні»</string>
     <string name="placement_title">На якому ви рівні?</string>
-    <string name="placement_body">Введіть свій найкращий підхід сьогодні або 0, якщо поки не виходить. Kalimory додасть відповідний щабель кожної прогресії, і все можна буде змінити пізніше.</string>
+    <string name="placement_body">Введіть свій найкращий підхід для тих вправ, які хочете. Рядок із 0 нічого не додає, і все можна буде змінити пізніше.</string>
     <string name="placement_push">Віджимання за підхід</string>
     <string name="placement_pull">Підтягування за підхід</string>
     <string name="placement_squat">Присідання за підхід</string>
@@ -769,6 +770,17 @@
     <string name="catalogue_also">Також</string>
     <string name="catalogue_needs">Потрібно</string>
     <string name="catalogue_no_equipment">Без інвентарю</string>
+    <string name="equipment_profile_title">Що в мене є</string>
+    <string name="equipment_profile_not_set">Не задано: показано всі щаблі</string>
+    <string name="equipment_profile_everything_on">Показано всі щаблі</string>
+    <string name="equipment_profile_everything">Показувати всі щаблі</string>
+    <string name="equipment_profile_note">Виберіть, що у вас є. Пошук і підказки не пропонуватимуть щаблі, яким потрібне щось інше. Увімкніть «Показувати всі щаблі», щоб побачити їх знову.</string>
+    <plurals name="equipment_hidden_steps">
+        <item quantity="one">%d щаблю потрібне обладнання, якого ви не вибрали</item>
+        <item quantity="few">%d щаблям потрібне обладнання, якого ви не вибрали</item>
+        <item quantity="many">%d щаблям потрібне обладнання, якого ви не вибрали</item>
+        <item quantity="other">%d щаблям потрібне обладнання, якого ви не вибрали</item>
+    </plurals>
     <string name="catalogue_how_to">Як виконувати</string>
     <string name="catalogue_builds_on">Спирається на</string>
     <string name="catalogue_follow">Стежити за цією прогресією</string>
@@ -801,6 +813,7 @@
     <string name="equipment_slider">Рушник або слайдери</string>
     <string name="equipment_anchor">Фіксація для щиколоток</string>
     <string name="equipment_pole">Вертикальний стовп</string>
+    <string name="equipment_door_anchor">Дверний якір</string>
     <string name="equipment_rings">Гімнастичні кільця</string>
     <string name="progressions_yours">Ваші прогресії</string>
     <string name="progressions_targets">Цілі</string>
@@ -988,6 +1001,7 @@
     <string name="weekly_review_core">Кор</string>
     <string name="weekly_review_conditioning">Витривалість</string>
     <string name="weekly_review_mobility">Рухливість</string>
+    <string name="weekly_review_balance">Рівновага</string>
     <string name="weekly_review_other">Інші вправи</string>
     <string name="weekly_review_other_detail">Не пов\'язані з каталогом</string>
     <string name="body_map_other_detail">М\'язи не вибрані</string>
@@ -1026,6 +1040,8 @@
     <!-- Body map (ADR 0011) -->
     <string name="body_map_title">Карта тіла</string>
     <string name="body_map_open">Карта тіла</string>
+    <string name="year_title">Рік</string>
+    <string name="year_note">Кожен квадрат — один день; чим яскравіший колір, тим більше підходів. Торкніться дня, щоб відкрити його в календарі.</string>
     <string name="body_map_by_muscle">Підходи за м\'язами</string>
     <plurals name="body_map_helping">
         <item quantity="one">Допомагав ще в %d підході</item>

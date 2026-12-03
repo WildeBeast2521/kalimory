@@ -62,7 +62,7 @@
     <string name="dynamic_type">次数</string>
     <string name="isometric_type">时间</string>
     <string name="exercise_type_dynamic">次数</string>
-    <string name="exercise_type_isometric">静力保持</string>
+    <string name="exercise_type_isometric">计时</string>
     <!-- View Screen -->
     <string name="no_records_yet">还没有记录</string>
     <string name="unknown_exercise">未知动作</string>
@@ -210,6 +210,7 @@
     <string name="left_short">左侧</string>
     <string name="best_record">最佳</string>
     <string name="exercise_recent_days">最近几天</string>
+    <string name="exercise_personal_bests">个人最佳</string>
     <!-- CSV Import/Export -->
     <string name="csv_export_success">已导出%1$s：%2$s</string>
     <string name="csv_template_exported">已导出CSV模板：%s</string>
@@ -475,7 +476,7 @@
     <string name="nav_resume">继续</string>
     <string name="nav_skipped">已跳过</string>
     <string name="nav_type_dynamic_short">次数</string>
-    <string name="nav_type_isometric_short">静态</string>
+    <string name="nav_type_isometric_short">计时</string>
     <!-- Loop Feature -->
     <string name="loop_round_rest">回合休息</string>
     <string name="loop_round_current">回合 %1$d/%2$d</string>
@@ -673,7 +674,7 @@
     <string name="workout_summary_title">训练完成</string>
     <string name="summary_sets">组数</string>
     <string name="summary_reps">次数</string>
-    <string name="summary_hold">保持</string>
+    <string name="summary_hold">时间</string>
     <string name="summary_time">时长</string>
     <string name="summary_last_time">上次：%1$s</string>
     <string name="summary_new_best">新纪录：%1$s，%2$s</string>
@@ -715,7 +716,7 @@
     <string name="guide_add_exercise">添加第一个动作</string>
     <string name="guide_go_to_today">前往“今天”</string>
     <string name="placement_title">你现在处于什么水平？</string>
-    <string name="placement_body">输入你今天单组的最好成绩，还做不了就填 0。Kalimory 会为每个进阶添加对应的阶段，之后都可以修改。</string>
+    <string name="placement_body">为你想用的项目输入最好成绩。为 0 的行不会添加任何内容，之后都可以修改。</string>
     <string name="placement_push">单组俯卧撑</string>
     <string name="placement_pull">单组引体向上</string>
     <string name="placement_squat">单组深蹲</string>
@@ -758,6 +759,14 @@
     <string name="catalogue_also">辅助</string>
     <string name="catalogue_needs">需要</string>
     <string name="catalogue_no_equipment">无需器械</string>
+    <string name="equipment_profile_title">我拥有的器材</string>
+    <string name="equipment_profile_not_set">未设置：显示所有阶段</string>
+    <string name="equipment_profile_everything_on">正在显示所有阶段</string>
+    <string name="equipment_profile_everything">显示所有阶段</string>
+    <string name="equipment_profile_note">选择你拥有的器材后，搜索和建议会排除需要其他器材的阶段。打开“显示所有阶段”即可再次看到全部。</string>
+    <plurals name="equipment_hidden_steps">
+        <item quantity="other">有 %d 个阶段需要你没有选择的器材</item>
+    </plurals>
     <string name="catalogue_how_to">动作要领</string>
     <string name="catalogue_builds_on">基础动作</string>
     <string name="catalogue_follow">关注这条进阶</string>
@@ -790,6 +799,7 @@
     <string name="equipment_slider">毛巾或滑盘</string>
     <string name="equipment_anchor">脚踝固定物</string>
     <string name="equipment_pole">竖杆</string>
+    <string name="equipment_door_anchor">门锚</string>
     <string name="equipment_rings">吊环</string>
     <string name="progressions_yours">你的进阶</string>
     <string name="progressions_targets">目标</string>
@@ -822,7 +832,7 @@
     <string name="delete_exercise_used_in_intervals">• 间歇训练：%s</string>
     <string name="delete_exercise_used_in_programs">• 训练计划：%s</string>
     <string name="exercise_type_dynamic_description">如俯卧撑、引体向上。按次数记录。</string>
-    <string name="exercise_type_isometric_description">如平板支撑、L 型支撑。按保持时间记录。</string>
+    <string name="exercise_type_isometric_description">如平板支撑、L 型支撑、开合跳。按时间记录。</string>
     <string name="legend_weight">负重</string>
     <string name="nav_check_set">将该组标记为完成</string>
     <string name="nav_step_decrement">减少</string>
@@ -962,6 +972,7 @@
     <string name="weekly_review_core">核心</string>
     <string name="weekly_review_conditioning">体能</string>
     <string name="weekly_review_mobility">灵活性</string>
+    <string name="weekly_review_balance">平衡</string>
     <string name="weekly_review_other">其他动作</string>
     <string name="weekly_review_other_detail">未关联动作目录</string>
     <string name="body_map_other_detail">未选择肌肉</string>
@@ -997,6 +1008,8 @@
     <!-- Body map (ADR 0011) -->
     <string name="body_map_title">身体图</string>
     <string name="body_map_open">身体图</string>
+    <string name="year_title">全年</string>
+    <string name="year_note">每个方块代表一天，颜色越醒目组数越多。点按某一天即可在日历中打开。</string>
     <string name="body_map_by_muscle">按肌肉的组数</string>
     <plurals name="body_map_helping">
         <item quantity="other">另有 %d 组为辅助</item>
