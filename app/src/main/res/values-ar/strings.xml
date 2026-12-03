@@ -90,7 +90,7 @@
     <string name="workout_summary_title">اكتمل التمرين</string>
     <string name="summary_sets">المجموعات</string>
     <string name="summary_reps">التكرارات</string>
-    <string name="summary_hold">الثبات</string>
+    <string name="summary_hold">الوقت</string>
     <string name="summary_time">الوقت</string>
     <string name="summary_last_time">المرة الماضية: %1$s</string>
     <string name="summary_new_best">رقم قياسي جديد: %1$s، %2$s</string>
@@ -329,11 +329,11 @@
     <string name="reps_label">التكرارات</string>
     <string name="time_label">الوقت</string>
     <string name="dynamic_type">تكرارات</string>
-    <string name="isometric_type">ثبات</string>
+    <string name="isometric_type">وقت</string>
     <string name="exercise_type_dynamic">تكرارات</string>
-    <string name="exercise_type_isometric">ثبات</string>
+    <string name="exercise_type_isometric">بالوقت</string>
     <string name="exercise_type_dynamic_description">مثل الضغط والعقلة. يُسجَّل بعدد التكرارات.</string>
-    <string name="exercise_type_isometric_description">مثل البلانك وL-sit. يُسجَّل بزمن الثبات.</string>
+    <string name="exercise_type_isometric_description">مثل البلانك وL-sit وقفزات النجمة. يُسجَّل بالزمن.</string>
     <string name="no_records_yet">لا توجد سجلات بعد</string>
     <string name="unknown_exercise">تمرين غير معروف</string>
     <string name="edit_session_info">تعديل معلومات الجلسة</string>
@@ -752,7 +752,7 @@
     <string name="nav_resume">متابعة</string>
     <string name="nav_skipped">تم تخطيها</string>
     <string name="nav_type_dynamic_short">تكرار</string>
-    <string name="nav_type_isometric_short">ثبات</string>
+    <string name="nav_type_isometric_short">وقت</string>
     <string name="nav_step_decrement">إنقاص</string>
     <string name="nav_step_increment">زيادة</string>
     <string name="nav_check_set">تعليم المجموعة كمكتملة</string>

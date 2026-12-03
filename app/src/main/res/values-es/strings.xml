@@ -62,7 +62,7 @@
     <string name="dynamic_type">Repeticiones</string>
     <string name="isometric_type">Tiempo</string>
     <string name="exercise_type_dynamic">Repeticiones</string>
-    <string name="exercise_type_isometric">Mantener</string>
+    <string name="exercise_type_isometric">Por tiempo</string>
     <!-- View Screen -->
     <string name="no_records_yet">No hay registros aún</string>
     <string name="unknown_exercise">Ejercicio Desconocido</string>
@@ -477,8 +477,8 @@
     <string name="nav_discard">Descartar</string>
     <string name="nav_resume">Reanudar</string>
     <string name="nav_skipped">Omitido</string>
-    <string name="nav_type_dynamic_short">Din</string>
-    <string name="nav_type_isometric_short">Iso</string>
+    <string name="nav_type_dynamic_short">Rep.</string>
+    <string name="nav_type_isometric_short">Tiempo</string>
     <!-- Loop Feature -->
     <string name="loop_round_rest">Descanso de ronda</string>
     <string name="loop_round_current">Ronda %1$d/%2$d</string>
@@ -591,7 +591,7 @@
     <string name="share_import_added_skipped">%1$s, %2$s</string>
     <string name="share_import_errors">Errores (%1$d)</string>
     <string name="exercise_type_dynamic_description">Por ejemplo: flexiones, dominadas. Registradas por repeticiones.</string>
-    <string name="exercise_type_isometric_description">Por ejemplo, plancha, sentadilla en L. Registrado por tiempo de mantenimiento.</string>
+    <string name="exercise_type_isometric_description">Por ejemplo, plancha, L-sit, saltos de tijera. Registrado por tiempo.</string>
     <string name="add_extra_set_button">Añadir otra serie</string>
     <string name="add_extra_set_title">Añadir conjunto</string>
     <string name="add_extra_set_confirm">Añadir</string>
@@ -730,7 +730,7 @@
     <string name="workout_summary_title">Entrenamiento completado</string>
     <string name="summary_sets">Series</string>
     <string name="summary_reps">Repeticiones</string>
-    <string name="summary_hold">Mantenido</string>
+    <string name="summary_hold">Tiempo</string>
     <string name="summary_time">Tiempo</string>
     <string name="summary_last_time">La última vez: %1$s</string>
     <string name="summary_new_best">Nuevo récord: %1$s, %2$s</string>

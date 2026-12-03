@@ -472,8 +472,8 @@
     <string name="nav_discard">Verwerfen</string>
     <string name="nav_resume">Fortsetzen</string>
     <string name="nav_skipped">Übersprungen</string>
-    <string name="nav_type_dynamic_short">Dyn</string>
-    <string name="nav_type_isometric_short">Iso</string>
+    <string name="nav_type_dynamic_short">Wdh.</string>
+    <string name="nav_type_isometric_short">Zeit</string>
     <string name="no_results">Keine Ergebnisse gefunden</string>
     <string name="search_includes">Enthält %1$s</string>
     <!-- Loop Feature -->
@@ -492,7 +492,7 @@
     <string name="move_to_loop">In Schleife verschieben</string>
     <string name="loop_number_format">Schleife %d</string>
     <string name="exercise_type_dynamic">Wiederholungen</string>
-    <string name="exercise_type_isometric">Halten</string>
+    <string name="exercise_type_isometric">Zeitbasiert</string>
     <string name="section_theme">Darstellung</string>
     <string name="section_week">Woche und Vorschläge</string>
     <string name="theme_setting">Design</string>
@@ -589,7 +589,7 @@
     <string name="share_import_added_skipped">%1$s, %2$s</string>
     <string name="share_import_errors">Fehler (%1$d)</string>
     <string name="exercise_type_dynamic_description">z. B. Liegestütze, Klimmzüge. Aufgezeichnet nach Wiederholungen.</string>
-    <string name="exercise_type_isometric_description">z. B. Plank, L-Sit. Aufzeichnung nach Haltezeit.</string>
+    <string name="exercise_type_isometric_description">z. B. Plank, L-Sit, Hampelmänner. Aufzeichnung nach Zeit.</string>
     <string name="add_extra_set_confirm">Hinzufügen</string>
     <string name="add_exercise_to_group">Neue Übung zu Gruppe hinzufügen</string>
     <string name="previous_value_label">Vorher</string>
@@ -703,7 +703,7 @@
     <string name="workout_summary_title">Training abgeschlossen</string>
     <string name="summary_sets">Sätze</string>
     <string name="summary_reps">Wdh.</string>
-    <string name="summary_hold">Gehalten</string>
+    <string name="summary_hold">Zeit</string>
     <string name="summary_time">Zeit</string>
     <string name="summary_last_time">Letztes Mal: %1$s</string>
     <string name="summary_new_best">Neue Bestleistung: %1$s, %2$s</string>

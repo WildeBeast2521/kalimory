@@ -56,9 +56,9 @@
     <string name="dynamic_type">Повторения</string>
     <string name="isometric_type">Время</string>
     <string name="exercise_type_dynamic">Повторения</string>
-    <string name="exercise_type_isometric">Удержание</string>
+    <string name="exercise_type_isometric">По времени</string>
     <string name="exercise_type_dynamic_description">Например, отжимания, подтягивания. Учёт по повторениям.</string>
-    <string name="exercise_type_isometric_description">Например, планка, уголок. Учёт по времени удержания.</string>
+    <string name="exercise_type_isometric_description">Например, планка, уголок, прыжки «звёздочка». Учёт по времени.</string>
     <string name="no_records_yet">Нет записей</string>
     <string name="unknown_exercise">Неизвестное упражнение</string>
     <string name="edit_session_info">Редактировать тренировку</string>
@@ -151,7 +151,7 @@
     <string name="workout_summary_title">Тренировка завершена</string>
     <string name="summary_sets">Подходы</string>
     <string name="summary_reps">Повторы</string>
-    <string name="summary_hold">Удержание</string>
+    <string name="summary_hold">Время</string>
     <string name="summary_time">Время</string>
     <string name="summary_last_time">В прошлый раз: %1$s</string>
     <string name="summary_new_best">Новый рекорд: %1$s, %2$s</string>
@@ -738,7 +738,7 @@
     <string name="nav_resume">Продолжить</string>
     <string name="nav_skipped">Пропущено</string>
     <string name="nav_type_dynamic_short">Повт.</string>
-    <string name="nav_type_isometric_short">Удерж.</string>
+    <string name="nav_type_isometric_short">Время</string>
     <string name="nav_step_decrement">Уменьшить</string>
     <string name="nav_step_increment">Увеличить</string>
     <string name="nav_check_set">Отметить подход выполненным</string>
