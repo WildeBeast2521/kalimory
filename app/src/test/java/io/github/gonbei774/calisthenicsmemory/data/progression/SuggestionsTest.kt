@@ -9,6 +9,7 @@ import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySet
 import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySource
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
@@ -135,6 +136,14 @@ class SuggestionsTest {
 
         // Lower body mobility was trained yesterday and is suggested again; shoulder mobility was trained today.
         assertEquals(listOf("flex_lower"), Suggestions.forDay(today, exercises, history).map { it.chain.id })
+    }
+
+    @Test fun `balance work needs no rest day either, but is not repeated the same day`() {
+        val chains = { date: String ->
+            Suggestions.forDay(today, listOf(exercise(1, "balance.single_stance")), session(1, date, 30)).map { it.chain.id }
+        }
+        assertTrue("balance yesterday is suggested again", "balance" in chains("2026-09-30"))
+        assertFalse("balance today is left out", "balance" in chains("2026-10-01"))
     }
 
     @Test fun `a warm-up rests nothing and does not change the target`() {

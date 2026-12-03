@@ -995,6 +995,7 @@
     <string name="weekly_review_core">Rumpf</string>
     <string name="weekly_review_conditioning">Kondition</string>
     <string name="weekly_review_mobility">Mobilität</string>
+    <string name="weekly_review_balance">Gleichgewicht</string>
     <string name="weekly_review_other">Andere Übungen</string>
     <string name="weekly_review_other_detail">Nicht mit dem Katalog verknüpft</string>
     <string name="body_map_other_detail">Keine Muskeln gewählt</string>

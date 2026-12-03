@@ -972,6 +972,7 @@
     <string name="weekly_review_core">核心</string>
     <string name="weekly_review_conditioning">体能</string>
     <string name="weekly_review_mobility">灵活性</string>
+    <string name="weekly_review_balance">平衡</string>
     <string name="weekly_review_other">其他动作</string>
     <string name="weekly_review_other_detail">未关联动作目录</string>
     <string name="body_map_other_detail">未选择肌肉</string>

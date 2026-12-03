@@ -978,6 +978,7 @@
     <string name="weekly_review_core">体幹</string>
     <string name="weekly_review_conditioning">コンディショニング</string>
     <string name="weekly_review_mobility">モビリティ</string>
+    <string name="weekly_review_balance">バランス</string>
     <string name="weekly_review_other">その他の種目</string>
     <string name="weekly_review_other_detail">カタログと未連携</string>
     <string name="body_map_other_detail">筋肉が未選択</string>

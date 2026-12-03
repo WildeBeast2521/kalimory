@@ -2,7 +2,7 @@
 
 <!-- Generated from scripts/catalogue/catalogue_spec.py by scripts/catalogue/generate_catalogue.py. Do not edit by hand. -->
 
-314 steps in 52 chains and 6 groups, written for this project. Each step has a starting standard and a move-on standard; they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.
+320 steps in 53 chains and 6 groups, written for this project. Each step has a starting standard and a move-on standard; they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.
 
 ## Push
 
@@ -619,3 +619,16 @@
 | 2. Neck side tilt | 1 | 2 × 5 | 2 × 10 | neck; traps | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Neck%20prep%20%E2%80%BA%20Neck%20side%20tilt) |
 | 3. Neck turn | 1 | 2 × 5 | 2 × 10 | neck | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Neck%20prep%20%E2%80%BA%20Neck%20turn) |
 | 4. Look up and down | 1 | 2 × 5 | 2 × 10 | neck | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Neck%20prep%20%E2%80%BA%20Look%20up%20and%20down) |
+
+## Balance
+
+### Balance
+
+| Step | Level | Start | Move on | Muscles | Equipment | Builds on | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1. Tandem stance | 1 | 3 × 20 s | 3 × 45 s | calves; glutes, abdominals | wall | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Balance%20%E2%80%BA%20Tandem%20stance) |
+| 2. Supported one-leg stance | 1 | 3 × 10 s | 3 × 30 s | glutes, calves; abductors, abdominals | wall | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Balance%20%E2%80%BA%20Supported%20one-leg%20stance) |
+| 3. One-leg stance | 2 | 3 × 15 s | 3 × 40 s | glutes, calves; abductors, abdominals | wall | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Balance%20%E2%80%BA%20One-leg%20stance) |
+| 4. One-leg reach | 3 | 3 × 5 | 3 × 10 | glutes, abductors; calves, quadriceps | wall | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Balance%20%E2%80%BA%20One-leg%20reach) |
+| 5. One-leg stance on a towel | 3 | 3 × 15 s | 3 × 40 s | calves, glutes; abductors, abdominals | wall | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Balance%20%E2%80%BA%20One-leg%20stance%20on%20a%20towel) |
+| 6. One-leg stance with head turns | 4 | 3 × 10 s | 3 × 30 s | glutes, calves; abductors, abdominals | wall | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Balance%20%E2%80%BA%20One-leg%20stance%20with%20head%20turns) |

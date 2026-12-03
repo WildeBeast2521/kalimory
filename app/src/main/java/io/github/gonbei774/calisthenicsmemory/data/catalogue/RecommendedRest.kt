@@ -9,6 +9,7 @@ import io.github.gonbei774.calisthenicsmemory.data.Exercise
  */
 fun CatalogueStep.recommendedRestSeconds(): Int = when (Catalogue.chain(chainId)?.pattern) {
     MovementPattern.MOBILITY -> 30
+    MovementPattern.BALANCE -> 45
     MovementPattern.CONDITIONING -> 60
     else -> when (difficulty) {
         in 1..2 -> 60

@@ -85,6 +85,8 @@ enum class MovementPattern {
     CONDITIONING,
     /** Flexibility and joint preparation. It needs no rest day, so it is suggested again the next day. */
     MOBILITY,
+    /** Single-leg and narrow-stance balance work. Light, so like mobility it needs no rest day and is suggested again the next day. */
+    BALANCE,
 }
 
 /** Sets of reps, or of seconds for a hold. */
