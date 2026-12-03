@@ -2229,6 +2229,126 @@ object Catalogue {
                 ),
             ),
         ),
+        CatalogueChain(
+            "curl", R.string.cat_chain_curl, MovementPattern.HORIZONTAL_PULL,
+            listOf(
+                CatalogueStep(
+                    "curl.underhand_incline", "curl", R.string.cat_curl_underhand_incline, R.string.cat_curl_underhand_incline_desc, R.string.cat_curl_underhand_incline_cues,
+                    DYNAMIC, BILATERAL, difficulty = 2,
+                    working = Standard(3, 8), moveOn = Standard(3, 15),
+                    primaryMuscles = setOf(Muscle.BICEPS, Muscle.MIDDLE_BACK), secondaryMuscles = setOf(Muscle.LATS, Muscle.FOREARMS),
+                    equipment = setOf(Equipment.LOW_BAR),
+                ),
+                CatalogueStep(
+                    "curl.incline_curl", "curl", R.string.cat_curl_incline_curl, R.string.cat_curl_incline_curl_desc, R.string.cat_curl_incline_curl_cues,
+                    DYNAMIC, BILATERAL, difficulty = 3,
+                    working = Standard(3, 8), moveOn = Standard(3, 15),
+                    primaryMuscles = setOf(Muscle.BICEPS), secondaryMuscles = setOf(Muscle.FOREARMS, Muscle.ABDOMINALS),
+                    equipment = setOf(Equipment.LOW_BAR),
+                ),
+                CatalogueStep(
+                    "curl.hold", "curl", R.string.cat_curl_hold, R.string.cat_curl_hold_desc, R.string.cat_curl_hold_cues,
+                    ISOMETRIC, BILATERAL, difficulty = 4,
+                    working = Standard(3, 10), moveOn = Standard(3, 30),
+                    primaryMuscles = setOf(Muscle.BICEPS), secondaryMuscles = setOf(Muscle.FOREARMS, Muscle.ABDOMINALS),
+                    equipment = setOf(Equipment.LOW_BAR),
+                ),
+                CatalogueStep(
+                    "curl.full", "curl", R.string.cat_curl_full, R.string.cat_curl_full_desc, R.string.cat_curl_full_cues,
+                    DYNAMIC, BILATERAL, difficulty = 5,
+                    working = Standard(3, 5), moveOn = Standard(3, 10),
+                    primaryMuscles = setOf(Muscle.BICEPS), secondaryMuscles = setOf(Muscle.FOREARMS, Muscle.ABDOMINALS),
+                    equipment = setOf(Equipment.LOW_BAR),
+                ),
+                CatalogueStep(
+                    "curl.feet_raised", "curl", R.string.cat_curl_feet_raised, R.string.cat_curl_feet_raised_desc, R.string.cat_curl_feet_raised_cues,
+                    DYNAMIC, BILATERAL, difficulty = 6,
+                    working = Standard(3, 4), moveOn = Standard(3, 8),
+                    primaryMuscles = setOf(Muscle.BICEPS), secondaryMuscles = setOf(Muscle.FOREARMS, Muscle.ABDOMINALS),
+                    equipment = setOf(Equipment.LOW_BAR, Equipment.BENCH),
+                ),
+            ),
+        ),
+        CatalogueChain(
+            "bench_squat", R.string.cat_chain_bench_squat, MovementPattern.SQUAT,
+            listOf(
+                CatalogueStep(
+                    "bench_squat.sit_stand", "bench_squat", R.string.cat_bench_squat_sit_stand, R.string.cat_bench_squat_sit_stand_desc, R.string.cat_bench_squat_sit_stand_cues,
+                    DYNAMIC, BILATERAL, difficulty = 1,
+                    working = Standard(3, 8), moveOn = Standard(3, 15),
+                    primaryMuscles = setOf(Muscle.QUADRICEPS, Muscle.GLUTES), secondaryMuscles = setOf(Muscle.HAMSTRINGS),
+                    equipment = setOf(Equipment.BENCH),
+                ),
+                CatalogueStep(
+                    "bench_squat.staggered", "bench_squat", R.string.cat_bench_squat_staggered, R.string.cat_bench_squat_staggered_desc, R.string.cat_bench_squat_staggered_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 2,
+                    working = Standard(3, 8), moveOn = Standard(3, 15),
+                    primaryMuscles = setOf(Muscle.QUADRICEPS, Muscle.GLUTES), secondaryMuscles = setOf(Muscle.HAMSTRINGS),
+                    equipment = setOf(Equipment.BENCH),
+                ),
+                CatalogueStep(
+                    "bench_squat.kickstand", "bench_squat", R.string.cat_bench_squat_kickstand, R.string.cat_bench_squat_kickstand_desc, R.string.cat_bench_squat_kickstand_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 3,
+                    working = Standard(3, 6), moveOn = Standard(3, 12),
+                    primaryMuscles = setOf(Muscle.QUADRICEPS, Muscle.GLUTES), secondaryMuscles = setOf(Muscle.HAMSTRINGS),
+                    equipment = setOf(Equipment.BENCH),
+                ),
+                CatalogueStep(
+                    "bench_squat.supported", "bench_squat", R.string.cat_bench_squat_supported, R.string.cat_bench_squat_supported_desc, R.string.cat_bench_squat_supported_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 4,
+                    working = Standard(3, 5), moveOn = Standard(3, 10),
+                    primaryMuscles = setOf(Muscle.QUADRICEPS, Muscle.GLUTES), secondaryMuscles = setOf(Muscle.HAMSTRINGS, Muscle.ABDOMINALS),
+                    equipment = setOf(Equipment.BENCH),
+                ),
+                CatalogueStep(
+                    "bench_squat.full", "bench_squat", R.string.cat_bench_squat_full, R.string.cat_bench_squat_full_desc, R.string.cat_bench_squat_full_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 5,
+                    working = Standard(3, 4), moveOn = Standard(3, 8),
+                    primaryMuscles = setOf(Muscle.QUADRICEPS, Muscle.GLUTES), secondaryMuscles = setOf(Muscle.HAMSTRINGS, Muscle.ABDOMINALS),
+                    equipment = setOf(Equipment.BENCH),
+                ),
+            ),
+        ),
+        CatalogueChain(
+            "ham_curl", R.string.cat_chain_ham_curl, MovementPattern.HINGE,
+            listOf(
+                CatalogueStep(
+                    "ham_curl.heel_bridge", "ham_curl", R.string.cat_ham_curl_heel_bridge, R.string.cat_ham_curl_heel_bridge_desc, R.string.cat_ham_curl_heel_bridge_cues,
+                    ISOMETRIC, BILATERAL, difficulty = 1,
+                    working = Standard(3, 15), moveOn = Standard(3, 40),
+                    primaryMuscles = setOf(Muscle.HAMSTRINGS), secondaryMuscles = setOf(Muscle.GLUTES, Muscle.LOWER_BACK),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "ham_curl.walkout", "ham_curl", R.string.cat_ham_curl_walkout, R.string.cat_ham_curl_walkout_desc, R.string.cat_ham_curl_walkout_cues,
+                    DYNAMIC, BILATERAL, difficulty = 2,
+                    working = Standard(3, 5), moveOn = Standard(3, 10),
+                    primaryMuscles = setOf(Muscle.HAMSTRINGS), secondaryMuscles = setOf(Muscle.GLUTES, Muscle.LOWER_BACK),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "ham_curl.negative", "ham_curl", R.string.cat_ham_curl_negative, R.string.cat_ham_curl_negative_desc, R.string.cat_ham_curl_negative_cues,
+                    DYNAMIC, BILATERAL, difficulty = 3,
+                    working = Standard(3, 5), moveOn = Standard(3, 10),
+                    primaryMuscles = setOf(Muscle.HAMSTRINGS), secondaryMuscles = setOf(Muscle.GLUTES),
+                    equipment = setOf(Equipment.SLIDER),
+                ),
+                CatalogueStep(
+                    "ham_curl.alternating", "ham_curl", R.string.cat_ham_curl_alternating, R.string.cat_ham_curl_alternating_desc, R.string.cat_ham_curl_alternating_cues,
+                    DYNAMIC, BILATERAL, difficulty = 5,
+                    working = Standard(3, 6), moveOn = Standard(3, 12),
+                    primaryMuscles = setOf(Muscle.HAMSTRINGS), secondaryMuscles = setOf(Muscle.GLUTES, Muscle.ABDOMINALS),
+                    equipment = setOf(Equipment.SLIDER), prerequisites = setOf("hinge.slider_curl"),
+                ),
+                CatalogueStep(
+                    "ham_curl.single_negative", "ham_curl", R.string.cat_ham_curl_single_negative, R.string.cat_ham_curl_single_negative_desc, R.string.cat_ham_curl_single_negative_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 5,
+                    working = Standard(3, 3), moveOn = Standard(3, 6),
+                    primaryMuscles = setOf(Muscle.HAMSTRINGS), secondaryMuscles = setOf(Muscle.GLUTES, Muscle.ABDOMINALS),
+                    equipment = setOf(Equipment.SLIDER),
+                ),
+            ),
+        ),
     )
 
     private val stepsById: Map<String, CatalogueStep> = chains.flatMap { it.steps }.associateBy { it.id }

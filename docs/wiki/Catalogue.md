@@ -2,7 +2,7 @@
 
 <!-- Generated from scripts/catalogue/catalogue_spec.py by scripts/catalogue/generate_catalogue.py. Do not edit by hand. -->
 
-279 steps in 46 chains and 5 groups, written for this project. Each step has a starting standard and a move-on standard; they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.
+294 steps in 49 chains and 5 groups, written for this project. Each step has a starting standard and a move-on standard; they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.
 
 ## Push
 
@@ -169,6 +169,16 @@
 | 5. Towel forearm pull | 2 | 3 × 5 | 3 × 10 | lats; biceps, middle back, shoulders | towel or sliders | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Floor%20pulls%20%E2%80%BA%20Towel%20forearm%20pull) |
 | 6. Straight-arm towel pull | 3 | 3 × 5 | 3 × 10 | lats; triceps, middle back, shoulders | towel or sliders | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Floor%20pulls%20%E2%80%BA%20Straight-arm%20towel%20pull) |
 
+### Biceps curls
+
+| Step | Level | Start | Move on | Muscles | Equipment | Builds on | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1. Underhand incline row | 2 | 3 × 8 | 3 × 15 | biceps, middle back; lats, forearms | low bar or table | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Biceps%20curls%20%E2%80%BA%20Underhand%20incline%20row) |
+| 2. Incline bar curl | 3 | 3 × 8 | 3 × 15 | biceps; forearms, abdominals | low bar or table | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Biceps%20curls%20%E2%80%BA%20Incline%20bar%20curl) |
+| 3. Bar curl hold | 4 | 3 × 10 s | 3 × 30 s | biceps; forearms, abdominals | low bar or table | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Biceps%20curls%20%E2%80%BA%20Bar%20curl%20hold) |
+| 4. Bodyweight bar curl | 5 | 3 × 5 | 3 × 10 | biceps; forearms, abdominals | low bar or table | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Biceps%20curls%20%E2%80%BA%20Bodyweight%20bar%20curl) |
+| 5. Feet-raised bar curl | 6 | 3 × 4 | 3 × 8 | biceps; forearms, abdominals | low bar or table, bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Biceps%20curls%20%E2%80%BA%20Feet-raised%20bar%20curl) |
+
 ## Legs
 
 ### Squat
@@ -299,6 +309,26 @@
 | 3. Straight-leg kickback | 3 | 3 × 10 | 3 × 20 | glutes; hamstrings, abdominals | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Glute%20kickback%20%E2%80%BA%20Straight-leg%20kickback) |
 | 4. Plank leg lift | 4 | 3 × 6 | 3 × 12 | glutes; abdominals, shoulders, hamstrings | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Glute%20kickback%20%E2%80%BA%20Plank%20leg%20lift) |
 | 5. Feet-raised plank leg lift | 5 | 3 × 5 | 3 × 10 | glutes; abdominals, shoulders, hamstrings | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Glute%20kickback%20%E2%80%BA%20Feet-raised%20plank%20leg%20lift) |
+
+### One-leg squat path
+
+| Step | Level | Start | Move on | Muscles | Equipment | Builds on | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1. Bench sit-to-stand | 1 | 3 × 8 | 3 × 15 | quadriceps, glutes; hamstrings | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=One-leg%20squat%20path%20%E2%80%BA%20Bench%20sit-to-stand) |
+| 2. Staggered bench squat | 2 | 3 × 8 | 3 × 15 | quadriceps, glutes; hamstrings | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=One-leg%20squat%20path%20%E2%80%BA%20Staggered%20bench%20squat) |
+| 3. Kickstand bench squat | 3 | 3 × 6 | 3 × 12 | quadriceps, glutes; hamstrings | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=One-leg%20squat%20path%20%E2%80%BA%20Kickstand%20bench%20squat) |
+| 4. Supported one-leg bench squat | 4 | 3 × 5 | 3 × 10 | quadriceps, glutes; hamstrings, abdominals | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=One-leg%20squat%20path%20%E2%80%BA%20Supported%20one-leg%20bench%20squat) |
+| 5. One-leg bench squat | 5 | 3 × 4 | 3 × 8 | quadriceps, glutes; hamstrings, abdominals | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=One-leg%20squat%20path%20%E2%80%BA%20One-leg%20bench%20squat) |
+
+### Hamstring curl
+
+| Step | Level | Start | Move on | Muscles | Equipment | Builds on | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1. Heel-press bridge hold | 1 | 3 × 15 s | 3 × 40 s | hamstrings; glutes, lower back | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Hamstring%20curl%20%E2%80%BA%20Heel-press%20bridge%20hold) |
+| 2. Bridge heel walkout | 2 | 3 × 5 | 3 × 10 | hamstrings; glutes, lower back | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Hamstring%20curl%20%E2%80%BA%20Bridge%20heel%20walkout) |
+| 3. Slider curl negative | 3 | 3 × 5 | 3 × 10 | hamstrings; glutes | towel or sliders | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Hamstring%20curl%20%E2%80%BA%20Slider%20curl%20negative) |
+| 4. Alternating slider curl | 5 | 3 × 6 | 3 × 12 | hamstrings; glutes, abdominals | towel or sliders | Sliding leg curl | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Hamstring%20curl%20%E2%80%BA%20Alternating%20slider%20curl) |
+| 5. One-leg slider curl negative | 5 | 3 × 3 | 3 × 6 | hamstrings; glutes, abdominals | towel or sliders | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Hamstring%20curl%20%E2%80%BA%20One-leg%20slider%20curl%20negative) |
 
 ## Core
 
