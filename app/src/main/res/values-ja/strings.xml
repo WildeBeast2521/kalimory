@@ -511,8 +511,8 @@
     <!-- Sound Settings (Program Confirm) -->
     <string name="dynamic_count_sound_label">回数タイマー</string>
     <string name="dynamic_count_sound_description">設定したペースで回数を数え、毎回音を鳴らします。オフ：−と+で数えます</string>
-    <string name="isometric_interval_sound_label">ホールド中の音</string>
-    <string name="isometric_interval_sound_description">ホールド中、数秒ごとに短い音が鳴ります</string>
+    <string name="isometric_interval_sound_label">時間制セット中の音</string>
+    <string name="isometric_interval_sound_description">時間制のセット中、数秒ごとに短い音が鳴ります</string>
     <!-- Auto Mode -->
     <string name="auto_mode">セットを自動で終える</string>
     <string name="auto_mode_disabled_hint">回数タイマーが必要です</string>
@@ -580,7 +580,7 @@
     <string name="interval_exercises">種目リスト</string>
     <string name="interval_add_exercise">種目を追加</string>
     <string name="interval_exercises_required">種目を1つ以上追加してください</string>
-    <string name="interval_no_record_note">※ このモードではレップ数・保持時間は記録されません</string>
+    <string name="interval_no_record_note">※ このモードではレップ数・時間は記録されません</string>
     <string name="interval_delete_program">インターバルを削除</string>
     <string name="interval_delete_program_warning">「%s」を削除しますか？</string>
     <string name="interval_duplicate">複製</string>
@@ -995,9 +995,9 @@
     <string name="set_warm_up">ウォームアップ</string>
     <!-- Effort per set (ADR 0012) -->
     <string name="settings_effort">セットごとの余力</string>
-    <string name="settings_effort_description">セット後に、あと何回できたか、またはあとどれくらい保てたかを記録します。</string>
+    <string name="settings_effort_description">セット後に、あと何回できたか、またはあとどれくらい続けられたかを記録します。</string>
     <string name="effort_question_reps">あと何回できましたか？</string>
-    <string name="effort_question_hold">あとどれくらい保てましたか？</string>
+    <string name="effort_question_hold">あとどれくらい続けられましたか？</string>
     <string name="effort_reps_none">なし</string>
     <string name="effort_reps_four_or_more">4回以上</string>
     <string name="effort_no_reps_left">余力なし</string>

@@ -44,6 +44,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Changed
 
+- The sound setting, the interval no-record note and the "how much longer could you have held" question now say timed sets and time instead of holds, so they fit moving work such as jumping jacks, and the Arabic Climb tab no longer shares its name with Progress. ([#384](https://github.com/WildeBeast2521/kalimory/pull/384))
 - Seven alternating exercises (dead bug, straight-leg dead bug, bird dog, lying, hanging and hanging knee windshield wipers, and the arm-and-leg reach) now say that each side counts as one rep, in all ten languages. ([#381](https://github.com/WildeBeast2521/kalimory/pull/381))
 - The timed exercise type is now labelled "Timed" instead of "Hold", and the workout summary calls its total "Time", so work done for a set time, such as jumping jacks, reads naturally. Nothing stored changes. ([#379](https://github.com/WildeBeast2521/kalimory/pull/379))
 - Text lines up on one left edge on every screen: section headings sit on the edge of their card, and a row without an icon no longer leaves an empty gap before its text. ([#358](https://github.com/WildeBeast2521/kalimory/pull/358))
