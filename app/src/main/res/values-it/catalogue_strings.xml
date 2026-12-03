@@ -654,4 +654,26 @@
     <string name="cat_wrist_prep_finger_lifts">Sollevamento delle dita a quattro zampe</string>
     <string name="cat_wrist_prep_finger_lifts_desc">A quattro zampe con le anche indietro verso i talloni, sollevare tutte le dita da terra mentre i palmi restano appoggiati.</string>
     <string name="cat_wrist_prep_finger_lifts_cues">Siediti indietro in modo che sulle mani ci sia poco peso\nTieni a terra la base dei palmi\nSolleva e abbassa lentamente; ogni sollevamento conta come uno; fermati se fa male</string>
+    <string name="cat_chain_standing_hinge">Cerniera dell’anca in piedi</string>
+    <string name="cat_standing_hinge_wall_touch">Cerniera al muro</string>
+    <string name="cat_standing_hinge_wall_touch_desc">In piedi con la schiena a un muro, a un piede di distanza, spingere le anche indietro fino a toccarlo, poi tornare in piedi.</string>
+    <string name="cat_standing_hinge_wall_touch_cues">Ginocchia leggermente piegate, stinchi quasi verticali\nTieni la schiena lunga mentre le anche vanno indietro\nAvvicinati al muro per arrivare solo fin dove è comodo</string>
+    <string name="cat_standing_hinge_good_morning">Good morning a corpo libero</string>
+    <string name="cat_standing_hinge_good_morning_desc">Con le mani incrociate sul petto, inclinare il busto in avanti dalle anche con la schiena lunga, poi spingere le anche in avanti per rialzarsi.</string>
+    <string name="cat_standing_hinge_good_morning_cues">Piedi alla larghezza delle anche, ginocchia leggermente piegate\nLe anche vanno indietro; la schiena resta lunga\nAbbassati solo fin dove è comodo, al massimo fino a schiena orizzontale</string>
+    <string name="cat_standing_hinge_staggered">Cerniera a piedi sfalsati</string>
+    <string name="cat_standing_hinge_staggered_desc">Inclinarsi in avanti dalle anche con un piede mezzo passo indietro sulle punte come puntello, così la gamba anteriore regge la maggior parte del peso.</string>
+    <string name="cat_standing_hinge_staggered_cues">Le punte posteriori toccano terra solo per l’equilibrio\nSpingi sul tallone anteriore, anche rivolte in avanti\nAbbassati solo fin dove è comodo, poi cambia gamba</string>
+    <string name="cat_standing_hinge_supported_single">Cerniera su una gamba con appoggio</string>
+    <string name="cat_standing_hinge_supported_single_desc">In piedi su una gamba con una mano su un muro accanto a sé, inclinarsi in avanti dall’anca mentre la gamba libera va dritta indietro.</string>
+    <string name="cat_standing_hinge_supported_single_cues">Punta delle dita sul muro, solo per l’equilibrio\nIl corpo e la gamba libera formano un’unica linea retta\nInclinati solo fin dove è comodo, poi cambia gamba</string>
+    <string name="cat_standing_hinge_single">Cerniera su una gamba</string>
+    <string name="cat_standing_hinge_single_desc">In equilibrio su una gamba senza appoggio, inclinarsi in avanti dall’anca mentre l’altra gamba va indietro, poi rialzarsi.</string>
+    <string name="cat_standing_hinge_single_cues">Ginocchio d’appoggio leggermente piegato, piede ben ancorato a terra\nAnche in piano; le punte posteriori verso il pavimento\nInclinati solo fin dove è comodo, poi cambia gamba</string>
+    <string name="cat_standing_hinge_t_hold">Tenuta a T su una gamba</string>
+    <string name="cat_standing_hinge_t_hold_desc">In equilibrio su una gamba con il corpo e la gamba libera paralleli al pavimento e le braccia aperte ai lati come una T.</string>
+    <string name="cat_standing_hinge_t_hold_cues">Ginocchio d’appoggio leggermente piegato, anche rivolte verso il pavimento\nAllunga il tallone posteriore e la testa in direzioni opposte\nAbbassati solo fin dove è comodo; l’obiettivo è l’orizzontale, poi cambia gamba</string>
+    <string name="cat_standing_hinge_long_lever">Cerniera su una gamba a leva lunga</string>
+    <string name="cat_standing_hinge_long_lever_desc">Inclinarsi in avanti su una gamba con entrambe le braccia tese avanti oltre la testa, il che allunga la leva e fa lavorare di più la parte posteriore dell’anca.</string>
+    <string name="cat_standing_hinge_long_lever_cues">Braccia accanto alle orecchie, corpo e gamba posteriore in linea\nMuoviti lentamente, circa tre secondi per direzione\nAbbassati solo fin dove è comodo, poi cambia gamba</string>
 </resources>

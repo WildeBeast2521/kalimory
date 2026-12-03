@@ -659,4 +659,26 @@
     <string name="cat_wrist_prep_finger_lifts">Tabletop finger lifts</string>
     <string name="cat_wrist_prep_finger_lifts_desc">On hands and knees with your hips back towards your heels, lifting all your fingers off the floor while your palms stay down.</string>
     <string name="cat_wrist_prep_finger_lifts_cues">Sit back so only a little weight is on your hands\nKeep the heels of your hands on the floor\nLift and lower slowly; each lift counts as one; stop if it hurts</string>
+    <string name="cat_chain_standing_hinge">Standing hinge</string>
+    <string name="cat_standing_hinge_wall_touch">Wall hip hinge</string>
+    <string name="cat_standing_hinge_wall_touch_desc">Standing with your back to a wall, a foot\'s length away, pushing your hips back to touch it and then standing tall again.</string>
+    <string name="cat_standing_hinge_wall_touch_cues">Knees slightly bent, shins nearly upright\nKeep your back long as your hips move back\nStand closer to the wall so you reach only as far as is comfortable</string>
+    <string name="cat_standing_hinge_good_morning">Bodyweight good morning</string>
+    <string name="cat_standing_hinge_good_morning_desc">Hands crossed on your chest, tipping your upper body forward from the hips with a long back, then driving your hips forward to stand.</string>
+    <string name="cat_standing_hinge_good_morning_cues">Feet hip width, knees slightly bent\nYour hips move back; your back stays long\nLower only as far as is comfortable, at most until your back is level</string>
+    <string name="cat_standing_hinge_staggered">Staggered-stance hinge</string>
+    <string name="cat_standing_hinge_staggered_desc">Tipping forward from the hips with one foot a half step back on its toes as a kickstand, so the front leg takes most of your weight.</string>
+    <string name="cat_standing_hinge_staggered_cues">Back toes touch down only for balance\nPress through the front heel, hips square to the front\nLower only as far as is comfortable, then change legs</string>
+    <string name="cat_standing_hinge_supported_single">Supported single-leg hinge</string>
+    <string name="cat_standing_hinge_supported_single_desc">Standing on one leg with a hand on a wall beside you, tipping forward from the hip as the free leg reaches straight back.</string>
+    <string name="cat_standing_hinge_supported_single_cues">Fingertips on the wall, just for balance\nYour body and free leg move as one straight line\nTip forward only as far as is comfortable, then change legs</string>
+    <string name="cat_standing_hinge_single">Single-leg hinge</string>
+    <string name="cat_standing_hinge_single_desc">Balancing on one leg with no support, tipping forward from the hip as the other leg reaches back, then standing tall.</string>
+    <string name="cat_standing_hinge_single_cues">Standing knee slightly bent, foot gripping the floor\nHips level; point your back toes at the floor\nTip only as far as is comfortable, then change legs</string>
+    <string name="cat_standing_hinge_t_hold">Single-leg T hold</string>
+    <string name="cat_standing_hinge_t_hold_desc">Balancing on one leg with your body and free leg held level with the floor, arms out to the sides like a T.</string>
+    <string name="cat_standing_hinge_t_hold_cues">Standing knee slightly bent, hips square to the floor\nReach your back heel and your head away from each other\nLower only as far as is comfortable; level is the aim, then change legs</string>
+    <string name="cat_standing_hinge_long_lever">Long-lever single-leg hinge</string>
+    <string name="cat_standing_hinge_long_lever_desc">Tipping forward on one leg with both arms reaching forward past your head, which lengthens the lever and makes the back of the hip work harder.</string>
+    <string name="cat_standing_hinge_long_lever_cues">Arms by your ears, body and back leg in one line\nMove slowly, about three seconds each way\nLower only as far as is comfortable, then change legs</string>
 </resources>
