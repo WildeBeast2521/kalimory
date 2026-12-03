@@ -1,6 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.data.catalogue
 
 import io.github.gonbei774.calisthenicsmemory.data.v2.ExerciseKind
+import io.github.gonbei774.calisthenicsmemory.data.v2.Laterality
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -104,6 +105,17 @@ class CatalogueValidatorTest {
         // Whole phrases only: "never bounce" is a safe cue and must stay allowed.
         val banned = listOf("until it hurts", "lock your knees", "force the", "bounce into", "jerk the")
         english.values.forEach { text -> banned.forEach { assertTrue("'$it' in: $text", !text.lowercase().contains(it)) } }
+    }
+
+    @Test fun `a rep-counted move that alternates sides says what counts as one rep`() {
+        val alternates = Regex("alternat|switch(ing)? (sides|legs|arms)|side to side|one side and then the other|opposite", RegexOption.IGNORE_CASE)
+        val problems = steps.filter { (chain, step) -> step.kind == ExerciseKind.DYNAMIC && chain.pattern != MovementPattern.MOBILITY }
+            .filter { (_, step) -> step.laterality == Laterality.BILATERAL }
+            .filter { (_, step) ->
+                val text = english.getValue(resName(step.description)) + "\n" + english.getValue(resName(step.cues))
+                alternates.containsMatchIn(text) && !Regex("one rep|counts as (one|a)", RegexOption.IGNORE_CASE).containsMatchIn(text)
+            }.map { it.second.id }
+        assertEquals("alternating steps that never say what one rep is (say e.g. \"Both sides count as one rep\")", emptyList<String>(), problems)
     }
 
     @Test fun `every id that has shipped still resolves`() {

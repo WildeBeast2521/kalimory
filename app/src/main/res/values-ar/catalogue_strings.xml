@@ -143,7 +143,7 @@
     <string name="cat_chain_core">الجذع</string>
     <string name="cat_core_dead_bug">الحشرة الميتة</string>
     <string name="cat_core_dead_bug_desc">مستلقيًا على ظهرك والذراعان والركبتان مرفوعة، أنزل الذراع والساق المتقابلتين مع إبقاء الظهر مستويًا.</string>
-    <string name="cat_core_dead_bug_cues">اضغط أسفل ظهرك على الأرض\nتحرّك ببطء وازفر أثناء المدّ\nبدّل بين الجانبين</string>
+    <string name="cat_core_dead_bug_cues">اضغط أسفل ظهرك على الأرض\nتحرّك ببطء وازفر أثناء المدّ\nبدّل بين الجانبين؛ كل جانب يُحسب تكرارًا واحدًا</string>
     <string name="cat_core_plank">البلانك</string>
     <string name="cat_core_plank_desc">الثبات بجسم مستقيم على الساعدين وأطراف القدمين.</string>
     <string name="cat_core_plank_cues">المرفقان تحت الكتفين\nشدّ المؤخرة والبطن\nلا تدع الوركين يتدلّيان</string>
@@ -396,13 +396,13 @@
     <string name="cat_rotation_russian_twist_cues">مِل للخلف بظهر مستقيم\nلُفّ كتفيك لا ذراعيك فقط\nكل جانب يُحسب مرة</string>
     <string name="cat_rotation_lying_wiper">الماسحة مستلقيًا</string>
     <string name="cat_rotation_lying_wiper_desc">مستلقيًا على ظهرك وساقاك ممدودتان للأعلى، أنزلهما إلى جانب ثم إلى الآخر.</string>
-    <string name="cat_rotation_lying_wiper_cues">الذراعان ممدودتان والكتفان على الأرض\nالساقان معًا\nانزل فقط بقدر ما تتحكم</string>
+    <string name="cat_rotation_lying_wiper_cues">الذراعان ممدودتان والكتفان على الأرض\nالساقان معًا؛ كل جانب يُحسب تكرارًا واحدًا\nانزل فقط بقدر ما تتحكم</string>
     <string name="cat_rotation_hanging_knee_wiper">الماسحة معلّقًا بالركبتين</string>
     <string name="cat_rotation_hanging_knee_wiper_desc">معلّقًا والركبتان إلى الصدر، حرّكهما من جانب لآخر.</string>
-    <string name="cat_rotation_hanging_knee_wiper_cues">الركبتان مرتفعتان طوال الوقت\nلُفّ من الخصر\nلا تؤرجح جسمك</string>
+    <string name="cat_rotation_hanging_knee_wiper_cues">الركبتان مرتفعتان طوال الوقت\nلُفّ من الخصر؛ كل جانب يُحسب تكرارًا واحدًا\nلا تؤرجح جسمك</string>
     <string name="cat_rotation_hanging_wiper">الماسحة معلّقًا</string>
     <string name="cat_rotation_hanging_wiper_desc">معلّقًا والقدمان مرفوعتان إلى العارضة، حرّك ساقيك المستقيمتين من جانب لآخر.</string>
-    <string name="cat_rotation_hanging_wiper_cues">القدمان قرب العارضة\nالساقان مستقيمتان ومتلاصقتان\nببطء وتحكم</string>
+    <string name="cat_rotation_hanging_wiper_cues">القدمان قرب العارضة\nالساقان مستقيمتان ومتلاصقتان\nببطء وتحكم؛ كل جانب يُحسب تكرارًا واحدًا</string>
     <string name="cat_chain_back_ext">تمديد الظهر</string>
     <string name="cat_chain_grip">قوة القبضة</string>
     <string name="cat_push_pseudo_planche">ضغط شبه البلانش</string>
@@ -425,7 +425,7 @@
     <string name="cat_handstand_one_arm_cues">انقل وزنك كله فوق يد واحدة أولًا\nافتح ساقيك لتساعد التوازن\nاضبط بأصابعك</string>
     <string name="cat_back_ext_bird_dog">الطائر والكلب</string>
     <string name="cat_back_ext_bird_dog_desc">على اليدين والركبتين، مدّ ذراعًا للأمام والساق المقابلة للخلف، ثم بدّل.</string>
-    <string name="cat_back_ext_bird_dog_cues">الظهر مستوٍ والوركان متوازيان\nامتد بعيدًا لا عاليًا\nتوقف ثم بدّل الجانب</string>
+    <string name="cat_back_ext_bird_dog_cues">الظهر مستوٍ والوركان متوازيان\nامتد بعيدًا لا عاليًا\nتوقف ثم بدّل الجانب؛ كل جانب يُحسب تكرارًا واحدًا</string>
     <string name="cat_back_ext_superman">ثبات سوبرمان</string>
     <string name="cat_back_ext_superman_desc">مستلقيًا على بطنك، ارفع الذراعين والصدر والساقين عن الأرض معًا.</string>
     <string name="cat_back_ext_superman_cues">انظر إلى الأرض والرقبة ممدودة\nشدّ عضلات المؤخرة\nارفع كل شيء دفعة واحدة</string>
@@ -863,7 +863,7 @@
     <string name="cat_chain_front_core">قوة الجذع الأمامي</string>
     <string name="cat_front_core_straight_leg_bug">الحشرة الميتة بساق مستقيمة</string>
     <string name="cat_front_core_straight_leg_bug_desc">الاستلقاء على الظهر والذراعان والساقان للأعلى، وخفض ساق مستقيمة والذراع المقابلة بينما يبقى الظهر مسطحًا.</string>
-    <string name="cat_front_core_straight_leg_bug_cues">ألصق أسفل ظهرك بالأرض\nانزل بقدر ما يبقى ظهرك على الأرض\nبدّل الجانبين وازفر عند المدّ</string>
+    <string name="cat_front_core_straight_leg_bug_cues">ألصق أسفل ظهرك بالأرض\nانزل بقدر ما يبقى ظهرك على الأرض\nبدّل الجانبين وازفر عند المدّ؛ كل جانب يُحسب تكرارًا واحدًا</string>
     <string name="cat_front_core_long_lever">بلانك بذراع رافعة طويلة</string>
     <string name="cat_front_core_long_lever_desc">على الساعدين وأصابع القدمين والمرفقان أمام الكتفين بطول كف، والمحافظة على استقامة الجسم.</string>
     <string name="cat_front_core_long_lever_cues">ابدأ بالمرفقين متقدمين قليلًا وقدّمهما أكثر على مدى أسابيع\nشدّ الأرداف وأنزل الأضلاع\nأنهِ المجموعة إذا بدأ أسفل ظهرك بالتقوس</string>
@@ -882,7 +882,7 @@
     <string name="cat_twist_control_knee_tuck_cues">المرفق تحت الكتف\nأبقِ الوركين مرفوعين أثناء حركة الركبة\nتحرك ببطء ثم بدّل الجانب</string>
     <string name="cat_twist_control_arm_leg_reach">البلانك مع مد الذراع والساق</string>
     <string name="cat_twist_control_arm_leg_reach_desc">على اليدين وأصابع القدمين والقدمان متباعدتان، رفع ذراع والساق المقابلة قليلًا والتوقف بينما يبقى الوركان مستويين.</string>
-    <string name="cat_twist_control_arm_leg_reach_cues">ابدأ بقدمين متباعدتين وقرّبهما على مدى أسابيع\nارفع كل طرف بمقدار كف فقط\nتوقف ثم اخفض ثم بدّل الجانب</string>
+    <string name="cat_twist_control_arm_leg_reach_cues">ابدأ بقدمين متباعدتين وقرّبهما على مدى أسابيع\nارفع كل طرف بمقدار كف فقط\nتوقف ثم اخفض ثم بدّل الجانب؛ كل جانب يُحسب تكرارًا واحدًا</string>
     <string name="cat_twist_control_feet_raised">اللوح الجانبي بقدمين مرفوعتين</string>
     <string name="cat_twist_control_feet_raised_desc">الاتكاء على ساعد واحد والقدمان متراصتان على مقعد منخفض والجسم مستقيم، مع إبقاء الوركين مرفوعين.</string>
     <string name="cat_twist_control_feet_raised_cues">المرفق تحت الكتف والقدمان متراصتان على المقعد\nالجسم في خط واحد من الرأس إلى القدمين\nانزل عندما يبدأ الوركان بالهبوط</string>

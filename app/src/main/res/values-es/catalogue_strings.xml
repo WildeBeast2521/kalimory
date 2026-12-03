@@ -143,7 +143,7 @@
     <string name="cat_chain_core">Core</string>
     <string name="cat_core_dead_bug">Dead bug</string>
     <string name="cat_core_dead_bug_desc">Tumbado boca arriba con brazos y rodillas en alto, bajar el brazo y la pierna opuestos manteniendo la espalda plana.</string>
-    <string name="cat_core_dead_bug_cues">Presiona la zona lumbar contra el suelo\nMuévete despacio, suelta el aire al estirarte\nAlterna los lados</string>
+    <string name="cat_core_dead_bug_cues">Presiona la zona lumbar contra el suelo\nMuévete despacio, suelta el aire al estirarte\nAlterna los lados; cada lado cuenta como una repetición</string>
     <string name="cat_core_plank">Plancha frontal</string>
     <string name="cat_core_plank_desc">Mantener el cuerpo recto sobre los antebrazos y las puntas de los pies.</string>
     <string name="cat_core_plank_cues">Codos bajo los hombros\nAprieta los glúteos y contrae el abdomen\nNo dejes caer la cadera</string>
@@ -396,13 +396,13 @@
     <string name="cat_rotation_russian_twist_cues">Inclínate atrás con la espalda recta\nGira los hombros, no solo los brazos\nCada lado cuenta como una</string>
     <string name="cat_rotation_lying_wiper">Limpiaparabrisas tumbado</string>
     <string name="cat_rotation_lying_wiper_desc">Tumbado boca arriba con las piernas hacia arriba, bájalas hacia un lado y luego hacia el otro.</string>
-    <string name="cat_rotation_lying_wiper_cues">Brazos abiertos, hombros abajo\nPiernas juntas\nBaja solo lo que controles</string>
+    <string name="cat_rotation_lying_wiper_cues">Brazos abiertos, hombros abajo\nPiernas juntas; cada lado cuenta como una repetición\nBaja solo lo que controles</string>
     <string name="cat_rotation_hanging_knee_wiper">Limpiaparabrisas colgado con rodillas</string>
     <string name="cat_rotation_hanging_knee_wiper_desc">Colgado con las rodillas al pecho, llévalas de lado a lado.</string>
-    <string name="cat_rotation_hanging_knee_wiper_cues">Rodillas altas todo el tiempo\nGira desde la cintura\nSin balancear el cuerpo</string>
+    <string name="cat_rotation_hanging_knee_wiper_cues">Rodillas altas todo el tiempo\nGira desde la cintura; cada lado cuenta como una repetición\nSin balancear el cuerpo</string>
     <string name="cat_rotation_hanging_wiper">Limpiaparabrisas colgado</string>
     <string name="cat_rotation_hanging_wiper_desc">Colgado con los pies a la altura de la barra, lleva las piernas rectas de lado a lado.</string>
-    <string name="cat_rotation_hanging_wiper_cues">Pies arriba, cerca de la barra\nPiernas rectas y juntas\nLento y controlado</string>
+    <string name="cat_rotation_hanging_wiper_cues">Pies arriba, cerca de la barra\nPiernas rectas y juntas\nLento y controlado; cada lado cuenta como una repetición</string>
     <string name="cat_chain_back_ext">Extensión de espalda</string>
     <string name="cat_chain_grip">Agarre</string>
     <string name="cat_push_pseudo_planche">Flexión pseudoplancha</string>
@@ -425,7 +425,7 @@
     <string name="cat_handstand_one_arm_cues">Pasa primero todo el peso sobre una mano\nAbre las piernas para ayudarte a equilibrar\nCorrige con los dedos</string>
     <string name="cat_back_ext_bird_dog">Bird dog</string>
     <string name="cat_back_ext_bird_dog_desc">A cuatro patas, estira un brazo hacia delante y la pierna contraria hacia atrás, luego cambia.</string>
-    <string name="cat_back_ext_bird_dog_cues">Espalda plana, cadera nivelada\nEstira lejos, no alto\nPausa y cambia de lado</string>
+    <string name="cat_back_ext_bird_dog_cues">Espalda plana, cadera nivelada\nEstira lejos, no alto\nPausa y cambia de lado; cada lado cuenta como una repetición</string>
     <string name="cat_back_ext_superman">Superman isométrico</string>
     <string name="cat_back_ext_superman_desc">Boca abajo, levanta a la vez los brazos, el pecho y las piernas del suelo.</string>
     <string name="cat_back_ext_superman_cues">Mira al suelo, cuello largo\nAprieta los glúteos\nSube todo en una pieza</string>
@@ -863,7 +863,7 @@
     <string name="cat_chain_front_core">Fuerza del core anterior</string>
     <string name="cat_front_core_straight_leg_bug">Dead bug con pierna recta</string>
     <string name="cat_front_core_straight_leg_bug_desc">Tumbado boca arriba con brazos y piernas hacia arriba, bajar una pierna recta y el brazo contrario mientras la espalda sigue plana.</string>
-    <string name="cat_front_core_straight_leg_bug_cues">Mantén la zona lumbar pegada al suelo\nBaja solo hasta donde la espalda siga en el suelo\nAlterna los lados, soltando el aire al estirar</string>
+    <string name="cat_front_core_straight_leg_bug_cues">Mantén la zona lumbar pegada al suelo\nBaja solo hasta donde la espalda siga en el suelo\nAlterna los lados, soltando el aire al estirar; cada lado cuenta como una repetición</string>
     <string name="cat_front_core_long_lever">Plancha de palanca larga</string>
     <string name="cat_front_core_long_lever_desc">Sobre antebrazos y puntas de los pies con los codos a un palmo por delante de los hombros, mantener el cuerpo recto.</string>
     <string name="cat_front_core_long_lever_cues">Empieza con los codos algo adelantados y aléjalos con las semanas\nAprieta los glúteos y baja las costillas\nTermina la serie si la zona lumbar empieza a hundirse</string>
@@ -882,7 +882,7 @@
     <string name="cat_twist_control_knee_tuck_cues">Codo bajo el hombro\nMantén las caderas arriba mientras se mueve la rodilla\nMuévete despacio y luego cambia de lado</string>
     <string name="cat_twist_control_arm_leg_reach">Plancha con extensión de brazo y pierna</string>
     <string name="cat_twist_control_arm_leg_reach_desc">Sobre manos y puntas de los pies con los pies separados, levantar un poco un brazo y la pierna contraria y hacer una pausa, con las caderas niveladas.</string>
-    <string name="cat_twist_control_arm_leg_reach_cues">Empieza con los pies separados y júntalos con las semanas\nLevanta cada extremidad solo a la altura de una mano\nPausa, baja y luego cambia de lado</string>
+    <string name="cat_twist_control_arm_leg_reach_cues">Empieza con los pies separados y júntalos con las semanas\nLevanta cada extremidad solo a la altura de una mano\nPausa, baja y luego cambia de lado; cada lado cuenta como una repetición</string>
     <string name="cat_twist_control_feet_raised">Plancha lateral con pies elevados</string>
     <string name="cat_twist_control_feet_raised_desc">Apoyado en un antebrazo, con los pies apilados sobre un banco bajo y el cuerpo recto, mantener las caderas arriba.</string>
     <string name="cat_twist_control_feet_raised_cues">Codo bajo el hombro, pies apilados sobre el banco\nCuerpo en una línea de la cabeza a los pies\nBaja cuando las caderas empiecen a caer</string>

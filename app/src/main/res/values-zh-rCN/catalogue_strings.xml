@@ -143,7 +143,7 @@
     <string name="cat_chain_core">核心</string>
     <string name="cat_core_dead_bug">死虫</string>
     <string name="cat_core_dead_bug_desc">仰卧，手臂和膝盖抬起，保持背部平贴，同时放下对侧的手臂和腿。</string>
-    <string name="cat_core_dead_bug_cues">下背部压向地面\n动作缓慢，伸展时呼气\n两侧交替</string>
+    <string name="cat_core_dead_bug_cues">下背部压向地面\n动作缓慢，伸展时呼气\n两侧交替；每一侧算一次</string>
     <string name="cat_core_plank">平板支撑</string>
     <string name="cat_core_plank_desc">用前臂和脚尖支撑，保持身体笔直。</string>
     <string name="cat_core_plank_cues">肘部在肩膀正下方\n收紧臀部，绷紧腹部\n不要让髋部下塌</string>
@@ -396,13 +396,13 @@
     <string name="cat_rotation_russian_twist_cues">背部挺直向后倾\n转动肩膀，而不只是手臂\n每侧各算一次</string>
     <string name="cat_rotation_lying_wiper">仰卧雨刷</string>
     <string name="cat_rotation_lying_wiper_desc">仰卧，双腿伸直向上，先倒向一侧再倒向另一侧。</string>
-    <string name="cat_rotation_lying_wiper_cues">双臂张开，肩膀贴地\n双腿并拢\n只下放到能控制的位置</string>
+    <string name="cat_rotation_lying_wiper_cues">双臂张开，肩膀贴地\n双腿并拢；每一侧算一次\n只下放到能控制的位置</string>
     <string name="cat_rotation_hanging_knee_wiper">悬垂屈膝雨刷</string>
     <string name="cat_rotation_hanging_knee_wiper_desc">悬垂并把膝盖抬到胸前，左右摆动。</string>
-    <string name="cat_rotation_hanging_knee_wiper_cues">膝盖始终保持在高位\n从腰部转动\n身体不要晃动</string>
+    <string name="cat_rotation_hanging_knee_wiper_cues">膝盖始终保持在高位\n从腰部转动；每一侧算一次\n身体不要晃动</string>
     <string name="cat_rotation_hanging_wiper">悬垂雨刷</string>
     <string name="cat_rotation_hanging_wiper_desc">悬垂并把双脚抬到杆附近，伸直的双腿左右摆动。</string>
-    <string name="cat_rotation_hanging_wiper_cues">双脚靠近杆\n双腿伸直并拢\n缓慢而有控制</string>
+    <string name="cat_rotation_hanging_wiper_cues">双脚靠近杆\n双腿伸直并拢\n缓慢而有控制；每一侧算一次</string>
     <string name="cat_chain_back_ext">背部伸展</string>
     <string name="cat_chain_grip">握力</string>
     <string name="cat_push_pseudo_planche">伪俄挺俯卧撑</string>
@@ -425,7 +425,7 @@
     <string name="cat_handstand_one_arm_cues">先把重心完全移到一只手上\n分开双腿有助于平衡\n用手指微调</string>
     <string name="cat_back_ext_bird_dog">鸟狗式</string>
     <string name="cat_back_ext_bird_dog_desc">四点跪姿，一只手臂向前、对侧腿向后伸展，然后交换。</string>
-    <string name="cat_back_ext_bird_dog_cues">背部平直，髋部水平\n向远处伸，不是向高处\n停顿后换边</string>
+    <string name="cat_back_ext_bird_dog_cues">背部平直，髋部水平\n向远处伸，不是向高处\n停顿后换边；每一侧算一次</string>
     <string name="cat_back_ext_superman">超人式保持</string>
     <string name="cat_back_ext_superman_desc">俯卧，同时把手臂、胸部和双腿抬离地面。</string>
     <string name="cat_back_ext_superman_cues">目视地面，颈部拉长\n收紧臀部\n整体一起抬起</string>
@@ -863,7 +863,7 @@
     <string name="cat_chain_front_core">前侧核心力量</string>
     <string name="cat_front_core_straight_leg_bug">直腿死虫</string>
     <string name="cat_front_core_straight_leg_bug_desc">仰卧，手臂和双腿朝上，放下一条伸直的腿和对侧手臂，同时背部保持平直。</string>
-    <string name="cat_front_core_straight_leg_bug_cues">让下背紧贴地面\n只下放到背部仍贴地的位置\n左右交替，伸展时呼气</string>
+    <string name="cat_front_core_straight_leg_bug_cues">让下背紧贴地面\n只下放到背部仍贴地的位置\n左右交替，伸展时呼气；每一侧算一次</string>
     <string name="cat_front_core_long_lever">长杠杆平板支撑</string>
     <string name="cat_front_core_long_lever_desc">前臂和脚尖撑地，肘部放在肩前一掌远处，保持身体笔直。</string>
     <string name="cat_front_core_long_lever_cues">肘部先稍微靠前，再用几周时间逐步前移\n收紧臀部，肋骨向下收\n下背开始塌陷时结束这一组</string>
@@ -882,7 +882,7 @@
     <string name="cat_twist_control_knee_tuck_cues">肘部在肩膀正下方\n膝盖移动时保持髋部抬起\n慢慢移动，然后换边</string>
     <string name="cat_twist_control_arm_leg_reach">平板支撑伸臂伸腿</string>
     <string name="cat_twist_control_arm_leg_reach_desc">手和脚尖撑地、双脚分开，把一只手臂和对侧的腿稍微抬起并停住，同时髋部保持水平。</string>
-    <string name="cat_twist_control_arm_leg_reach_cues">一开始双脚分开，几周内逐渐靠拢\n每个肢体只抬起一掌高\n停住，放下，然后换边</string>
+    <string name="cat_twist_control_arm_leg_reach_cues">一开始双脚分开，几周内逐渐靠拢\n每个肢体只抬起一掌高\n停住，放下，然后换边；每一侧算一次</string>
     <string name="cat_twist_control_feet_raised">抬高脚位侧平板</string>
     <string name="cat_twist_control_feet_raised_desc">一侧前臂支撑，双脚叠放在低长凳上，身体笔直，保持髋部抬起。</string>
     <string name="cat_twist_control_feet_raised_cues">肘部在肩膀正下方，双脚叠放在长凳上\n身体从头到脚成一条线\n髋部开始下沉时就下来</string>

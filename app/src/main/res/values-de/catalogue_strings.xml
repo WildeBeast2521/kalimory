@@ -143,7 +143,7 @@
     <string name="cat_chain_core">Rumpf</string>
     <string name="cat_core_dead_bug">Dead Bug</string>
     <string name="cat_core_dead_bug_desc">In Rückenlage mit Armen und Knien oben den gegenüberliegenden Arm und das Bein senken, der Rücken bleibt flach.</string>
-    <string name="cat_core_dead_bug_cues">Den unteren Rücken in den Boden drücken\nLangsam bewegen, beim Strecken ausatmen\nDie Seiten abwechseln</string>
+    <string name="cat_core_dead_bug_cues">Den unteren Rücken in den Boden drücken\nLangsam bewegen, beim Strecken ausatmen\nDie Seiten abwechseln; jede Seite zählt als eine Wiederholung</string>
     <string name="cat_core_plank">Unterarmstütz</string>
     <string name="cat_core_plank_desc">Den Körper gerade auf Unterarmen und Zehen halten.</string>
     <string name="cat_core_plank_cues">Ellbogen unter den Schultern\nGesäß anspannen und den Bauch festhalten\nDie Hüfte nicht durchhängen lassen</string>
@@ -396,13 +396,13 @@
     <string name="cat_rotation_russian_twist_cues">Mit geradem Rücken zurücklehnen\nDie Schultern drehen, nicht nur die Arme\nJede Seite zählt einmal</string>
     <string name="cat_rotation_lying_wiper">Liegender Scheibenwischer</string>
     <string name="cat_rotation_lying_wiper_desc">Auf dem Rücken, die Beine senkrecht nach oben, die Beine zu einer Seite und dann zur anderen senken.</string>
-    <string name="cat_rotation_lying_wiper_cues">Arme weit ausgebreitet, Schultern unten\nBeine zusammen\nNur so tief, wie du kontrollierst</string>
+    <string name="cat_rotation_lying_wiper_cues">Arme weit ausgebreitet, Schultern unten\nBeine zusammen; jede Seite zählt als eine Wiederholung\nNur so tief, wie du kontrollierst</string>
     <string name="cat_rotation_hanging_knee_wiper">Hängender Knie-Scheibenwischer</string>
     <string name="cat_rotation_hanging_knee_wiper_desc">Hängend, die Knie zur Brust gezogen, die Knie von Seite zu Seite schwenken.</string>
-    <string name="cat_rotation_hanging_knee_wiper_cues">Knie die ganze Zeit hoch\nAus der Taille drehen\nDen Körper nicht schwingen</string>
+    <string name="cat_rotation_hanging_knee_wiper_cues">Knie die ganze Zeit hoch\nAus der Taille drehen; jede Seite zählt als eine Wiederholung\nDen Körper nicht schwingen</string>
     <string name="cat_rotation_hanging_wiper">Hängender Scheibenwischer</string>
     <string name="cat_rotation_hanging_wiper_desc">Hängend, die Füße an die Stange gehoben, die gestreckten Beine von Seite zu Seite führen.</string>
-    <string name="cat_rotation_hanging_wiper_cues">Füße oben nahe der Stange\nBeine gestreckt und zusammen\nLangsam und kontrolliert</string>
+    <string name="cat_rotation_hanging_wiper_cues">Füße oben nahe der Stange\nBeine gestreckt und zusammen\nLangsam und kontrolliert; jede Seite zählt als eine Wiederholung</string>
     <string name="cat_chain_back_ext">Rückenstrecker</string>
     <string name="cat_chain_grip">Griffkraft</string>
     <string name="cat_push_pseudo_planche">Pseudo-Planche-Liegestütz</string>
@@ -425,7 +425,7 @@
     <string name="cat_handstand_one_arm_cues">Zuerst das Gewicht ganz über eine Hand verlagern\nBeine grätschen hilft beim Gleichgewicht\nMit den Fingern steuern</string>
     <string name="cat_back_ext_bird_dog">Vierfüßlerstand diagonal</string>
     <string name="cat_back_ext_bird_dog_desc">Im Vierfüßlerstand einen Arm nach vorn und das gegenüberliegende Bein nach hinten strecken, dann wechseln.</string>
-    <string name="cat_back_ext_bird_dog_cues">Rücken flach, Hüfte gerade\nWeit strecken, nicht hoch\nKurz halten, dann Seite wechseln</string>
+    <string name="cat_back_ext_bird_dog_cues">Rücken flach, Hüfte gerade\nWeit strecken, nicht hoch\nKurz halten, dann Seite wechseln; jede Seite zählt als eine Wiederholung</string>
     <string name="cat_back_ext_superman">Superman-Halten</string>
     <string name="cat_back_ext_superman_desc">Bäuchlings liegen und Arme, Brust und Beine gemeinsam vom Boden heben.</string>
     <string name="cat_back_ext_superman_cues">Blick zum Boden, Nacken lang\nGesäß anspannen\nAlles gleichzeitig heben</string>
@@ -863,7 +863,7 @@
     <string name="cat_chain_front_core">Kraft der vorderen Rumpfmuskeln</string>
     <string name="cat_front_core_straight_leg_bug">Dead Bug mit gestrecktem Bein</string>
     <string name="cat_front_core_straight_leg_bug_desc">In Rückenlage mit Armen und Beinen nach oben ein gestrecktes Bein und den gegenüberliegenden Arm senken, während der Rücken flach bleibt.</string>
-    <string name="cat_front_core_straight_leg_bug_cues">Den unteren Rücken auf den Boden drücken\nNur so weit senken, wie der Rücken unten bleibt\nSeiten abwechseln, beim Strecken ausatmen</string>
+    <string name="cat_front_core_straight_leg_bug_cues">Den unteren Rücken auf den Boden drücken\nNur so weit senken, wie der Rücken unten bleibt\nSeiten abwechseln, beim Strecken ausatmen; jede Seite zählt als eine Wiederholung</string>
     <string name="cat_front_core_long_lever">Unterarmstütz mit langem Hebel</string>
     <string name="cat_front_core_long_lever_desc">Auf Unterarmen und Zehen mit den Ellbogen eine Handlänge vor den Schultern den Körper gerade halten.</string>
     <string name="cat_front_core_long_lever_cues">Ellbogen zuerst etwas vorn, über Wochen weiter nach vorn setzen\nGesäß anspannen und die Rippen nach unten ziehen\nDen Satz beenden, wenn der untere Rücken durchzuhängen beginnt</string>
@@ -882,7 +882,7 @@
     <string name="cat_twist_control_knee_tuck_cues">Ellbogen unter der Schulter\nDie Hüfte oben halten, während das Knie sich bewegt\nLangsam bewegen, dann die Seite wechseln</string>
     <string name="cat_twist_control_arm_leg_reach">Stütz mit Arm-Bein-Strecken</string>
     <string name="cat_twist_control_arm_leg_reach_desc">Auf Händen und Zehen mit weit gestellten Füßen einen Arm und das gegenüberliegende Bein etwas heben und halten, während die Hüfte waagerecht bleibt.</string>
-    <string name="cat_twist_control_arm_leg_reach_cues">Zu Beginn die Füße weit stellen, über Wochen näher zusammen\nJede Extremität nur eine Handbreit heben\nHalten, senken, dann die Seite wechseln</string>
+    <string name="cat_twist_control_arm_leg_reach_cues">Zu Beginn die Füße weit stellen, über Wochen näher zusammen\nJede Extremität nur eine Handbreit heben\nHalten, senken, dann die Seite wechseln; jede Seite zählt als eine Wiederholung</string>
     <string name="cat_twist_control_feet_raised">Seitstütz mit erhöhten Füßen</string>
     <string name="cat_twist_control_feet_raised_desc">Auf einen Unterarm gestützt, die Füße übereinander auf einer niedrigen Bank und den Körper gerade, die Hüfte oben halten.</string>
     <string name="cat_twist_control_feet_raised_cues">Ellbogen unter der Schulter, Füße übereinander auf der Bank\nKörper von Kopf bis Fuß in einer Linie\nAbsetzen, wenn die Hüfte zu sinken beginnt</string>

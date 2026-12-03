@@ -143,7 +143,7 @@
     <string name="cat_chain_core">Gainage</string>
     <string name="cat_core_dead_bug">Dead bug</string>
     <string name="cat_core_dead_bug_desc">Allongé sur le dos, bras et genoux levés, descendez le bras et la jambe opposés en gardant le dos plat.</string>
-    <string name="cat_core_dead_bug_cues">Plaquez le bas du dos au sol\nBougez lentement, expirez en tendant\nAlternez les côtés</string>
+    <string name="cat_core_dead_bug_cues">Plaquez le bas du dos au sol\nBougez lentement, expirez en tendant\nAlternez les côtés ; chaque côté compte pour une répétition</string>
     <string name="cat_core_plank">Planche abdominale</string>
     <string name="cat_core_plank_desc">Tenir le corps droit sur les avant-bras et les pointes de pieds.</string>
     <string name="cat_core_plank_cues">Coudes sous les épaules\nSerrez les fessiers et gainez le ventre\nNe laissez pas les hanches s\'affaisser</string>
@@ -396,13 +396,13 @@
     <string name="cat_rotation_russian_twist_cues">Penchez-vous en arrière, dos droit\nTournez les épaules, pas seulement les bras\nChaque côté compte pour un</string>
     <string name="cat_rotation_lying_wiper">Essuie-glace au sol</string>
     <string name="cat_rotation_lying_wiper_desc">Sur le dos, jambes tendues vers le haut, descendez-les d\'un côté puis de l\'autre.</string>
-    <string name="cat_rotation_lying_wiper_cues">Bras écartés, épaules au sol\nJambes serrées\nDescendez seulement autant que vous contrôlez</string>
+    <string name="cat_rotation_lying_wiper_cues">Bras écartés, épaules au sol\nJambes serrées ; chaque côté compte pour une répétition\nDescendez seulement autant que vous contrôlez</string>
     <string name="cat_rotation_hanging_knee_wiper">Essuie-glace suspendu genoux</string>
     <string name="cat_rotation_hanging_knee_wiper_desc">Suspendu, genoux à la poitrine, balancez-les d\'un côté à l\'autre.</string>
-    <string name="cat_rotation_hanging_knee_wiper_cues">Genoux hauts tout le temps\nTournez depuis la taille\nSans balancer le corps</string>
+    <string name="cat_rotation_hanging_knee_wiper_cues">Genoux hauts tout le temps\nTournez depuis la taille ; chaque côté compte pour une répétition\nSans balancer le corps</string>
     <string name="cat_rotation_hanging_wiper">Essuie-glace suspendu</string>
     <string name="cat_rotation_hanging_wiper_desc">Suspendu, pieds remontés à la barre, balayez les jambes tendues d\'un côté à l\'autre.</string>
-    <string name="cat_rotation_hanging_wiper_cues">Pieds en haut près de la barre\nJambes tendues et serrées\nLent et contrôlé</string>
+    <string name="cat_rotation_hanging_wiper_cues">Pieds en haut près de la barre\nJambes tendues et serrées\nLent et contrôlé ; chaque côté compte pour une répétition</string>
     <string name="cat_chain_back_ext">Extension du dos</string>
     <string name="cat_chain_grip">Préhension</string>
     <string name="cat_push_pseudo_planche">Pompe pseudo-planche</string>
@@ -425,7 +425,7 @@
     <string name="cat_handstand_one_arm_cues">Transférez d\'abord tout le poids sur une main\nÉcartez les jambes pour aider l\'équilibre\nCorrigez avec les doigts</string>
     <string name="cat_back_ext_bird_dog">Bird dog</string>
     <string name="cat_back_ext_bird_dog_desc">À quatre pattes, tendez un bras devant et la jambe opposée derrière, puis changez.</string>
-    <string name="cat_back_ext_bird_dog_cues">Dos plat, hanches à niveau\nAllongez loin, pas haut\nMarquez une pause puis changez de côté</string>
+    <string name="cat_back_ext_bird_dog_cues">Dos plat, hanches à niveau\nAllongez loin, pas haut\nMarquez une pause puis changez de côté ; chaque côté compte pour une répétition</string>
     <string name="cat_back_ext_superman">Superman tenu</string>
     <string name="cat_back_ext_superman_desc">Allongé sur le ventre, décollez ensemble les bras, la poitrine et les jambes.</string>
     <string name="cat_back_ext_superman_cues">Regard vers le sol, nuque longue\nSerrez les fessiers\nMontez d\'un seul bloc</string>
@@ -863,7 +863,7 @@
     <string name="cat_chain_front_core">Gainage frontal</string>
     <string name="cat_front_core_straight_leg_bug">Dead bug jambe tendue</string>
     <string name="cat_front_core_straight_leg_bug_desc">Allongé sur le dos, bras et jambes vers le haut, baisser une jambe tendue et le bras opposé en gardant le dos à plat.</string>
-    <string name="cat_front_core_straight_leg_bug_cues">Gardez le bas du dos plaqué au sol\nDescendez seulement tant que le dos reste au sol\nAlternez les côtés en expirant pendant l’extension</string>
+    <string name="cat_front_core_straight_leg_bug_cues">Gardez le bas du dos plaqué au sol\nDescendez seulement tant que le dos reste au sol\nAlternez les côtés en expirant pendant l’extension ; chaque côté compte pour une répétition</string>
     <string name="cat_front_core_long_lever">Planche à long levier</string>
     <string name="cat_front_core_long_lever_desc">Sur les avant-bras et les orteils, coudes à une longueur de main devant les épaules, garder le corps droit.</string>
     <string name="cat_front_core_long_lever_cues">Commencez coudes un peu en avant et avancez-les au fil des semaines\nSerrez les fessiers et abaissez les côtes\nArrêtez la série si le bas du dos commence à s’affaisser</string>
@@ -882,7 +882,7 @@
     <string name="cat_twist_control_knee_tuck_cues">Coude sous l’épaule\nGardez les hanches hautes pendant que le genou bouge\nBougez lentement, puis changez de côté</string>
     <string name="cat_twist_control_arm_leg_reach">Planche avec extension bras-jambe</string>
     <string name="cat_twist_control_arm_leg_reach_desc">Sur les mains et les orteils, pieds écartés, lever un peu un bras et la jambe opposée et marquer une pause, hanches de niveau.</string>
-    <string name="cat_twist_control_arm_leg_reach_cues">Pieds écartés au début, rapprochez-les au fil des semaines\nLevez chaque membre d’une hauteur de main seulement\nMarquez une pause, redescendez, puis changez de côté</string>
+    <string name="cat_twist_control_arm_leg_reach_cues">Pieds écartés au début, rapprochez-les au fil des semaines\nLevez chaque membre d’une hauteur de main seulement\nMarquez une pause, redescendez, puis changez de côté ; chaque côté compte pour une répétition</string>
     <string name="cat_twist_control_feet_raised">Planche latérale pieds surélevés</string>
     <string name="cat_twist_control_feet_raised_desc">Appuyé sur un avant-bras, pieds empilés sur un banc bas et corps droit, maintenir les hanches hautes.</string>
     <string name="cat_twist_control_feet_raised_cues">Coude sous l’épaule, pieds empilés sur le banc\nCorps en une ligne de la tête aux pieds\nRedescendez quand les hanches commencent à tomber</string>
