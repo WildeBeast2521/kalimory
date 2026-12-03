@@ -2,7 +2,7 @@
 
 <!-- Generated from scripts/catalogue/catalogue_spec.py by scripts/catalogue/generate_catalogue.py. Do not edit by hand. -->
 
-311 steps in 51 chains and 6 groups, written for this project. Each step has a starting standard and a move-on standard; they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.
+314 steps in 52 chains and 6 groups, written for this project. Each step has a starting standard and a move-on standard; they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.
 
 ## Push
 
@@ -189,6 +189,14 @@
 | 1. Inverted shrug | 2 | 3 × 8 | 3 × 15 | traps; middle back, shoulders | low bar or table | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Shrug%20%E2%80%BA%20Inverted%20shrug) |
 | 2. Support shrug | 3 | 3 × 6 | 3 × 12 | traps; shoulders, triceps, chest | parallel bars | Support hold | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Shrug%20%E2%80%BA%20Support%20shrug) |
 | 3. Hanging shrug | 3 | 3 × 6 | 3 × 12 | traps; lats, middle back, forearms | pull-up bar | Dead hang | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Shrug%20%E2%80%BA%20Hanging%20shrug) |
+
+### Band rows
+
+| Step | Level | Start | Move on | Muscles | Equipment | Builds on | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1. Door-anchored band row | 1 | 3 × 10 | 3 × 20 | middle back, lats; biceps, forearms | resistance band, door anchor | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Band%20rows%20%E2%80%BA%20Door-anchored%20band%20row) |
+| 2. Single-arm band row | 2 | 3 × 8 | 3 × 15 | lats, middle back; biceps, forearms, abdominals | resistance band, door anchor | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Band%20rows%20%E2%80%BA%20Single-arm%20band%20row) |
+| 3. Band face pull | 2 | 3 × 8 | 3 × 15 | middle back, shoulders; lats, biceps | resistance band, door anchor | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Band%20rows%20%E2%80%BA%20Band%20face%20pull) |
 
 ## Legs
 

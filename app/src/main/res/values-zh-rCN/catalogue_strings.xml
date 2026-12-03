@@ -991,4 +991,14 @@
     <string name="cat_explosive_broad_jump">立定跳远</string>
     <string name="cat_explosive_broad_jump_desc">双脚起跳向前，只跳到你能稳稳落地的距离，轻柔落地，然后走回起点。</string>
     <string name="cat_explosive_broad_jump_cues">前方留出空地，地面不打滑\n摆臂并用双脚蹬地\n屈膝轻柔落地并站稳，然后退回一步</string>
+    <string name="cat_chain_band_pull">弹力带划船</string>
+    <string name="cat_band_pull_door_row">门锚弹力带划船</string>
+    <string name="cat_band_pull_door_row_desc">面对在胸高处固定在关闭门上的弹力带站立，把双手拉向肋骨，再伸直手臂。</string>
+    <string name="cat_band_pull_door_row_cues">把门关在门锚上，让门朝远离你的方向开，然后拉一下确认它牢固\n肘部贴近身体两侧，肩膀下沉\n后退一步增加张力，前进一步减小张力</string>
+    <string name="cat_band_pull_single_arm_row">单臂弹力带划船</string>
+    <string name="cat_band_pull_single_arm_row_desc">侧身站在固定于关闭门上的弹力带旁，把一只手拉向肋骨，同时髋部和肩膀保持正对前方。</string>
+    <string name="cat_band_pull_single_arm_row_cues">拉之前确认门锚牢固，且门朝远离你的方向开\n身体保持不动；只有手臂在动\n每组之后换边</string>
+    <string name="cat_band_pull_face_pull">弹力带面拉</string>
+    <string name="cat_band_pull_face_pull_desc">面对在头高处固定在关闭门上的弹力带站立，肘部外展，把弹力带两端拉向脸部。</string>
+    <string name="cat_band_pull_face_pull_cues">拉之前确认门锚牢固，且门朝远离你的方向开\n肘部抬高外展，双手在脸的两侧\n肩胛骨向后收，然后缓慢还原</string>
 </resources>

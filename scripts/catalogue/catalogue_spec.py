@@ -1065,4 +1065,15 @@ CHAINS = [
          "Standing side-on to a band in a short split stance, pressing out from your chest and back while your hips stay square.",
          ["Check the band is tied firmly; if it slips, stop and tie it again", "Short split stance, weight even on both feet", "Each press out and back counts as one; then swap your front foot and side"], []),
     ]),
+    ("band_pull", "Band rows", "HORIZONTAL_PULL", [
+        ("door_row", "Door-anchored band row", D, B, 1, (3, 10), (3, 20), ["middle back", "lats"], ["biceps", "forearms"], ["RESISTANCE_BAND", "DOOR_ANCHOR"],
+         "Standing facing a band held in a closed door at chest height, pulling your hands to your ribs and straightening your arms again.",
+         ["Close the door on the anchor so it opens away from you, then tug it to check it holds", "Elbows close to your sides, shoulders down", "Step back to add tension, or forward to ease it"], []),
+        ("single_arm_row", "Single-arm band row", D, U, 2, (3, 8), (3, 15), ["lats", "middle back"], ["biceps", "forearms", "abdominals"], ["RESISTANCE_BAND", "DOOR_ANCHOR"],
+         "Standing side-on to a band held in a closed door, pulling one hand to your ribs while your hips and shoulders stay square.",
+         ["Check the anchor holds before you pull, with the door opening away from you", "Keep your body still; only your arm moves", "Change sides each set"], []),
+        ("face_pull", "Band face pull", D, B, 2, (3, 8), (3, 15), ["middle back", "shoulders"], ["lats", "biceps"], ["RESISTANCE_BAND", "DOOR_ANCHOR"],
+         "Standing facing a band held in a closed door at head height, pulling the ends towards your face with your elbows wide.",
+         ["Check the anchor holds before you pull, with the door opening away from you", "Elbows high and wide, hands to either side of your face", "Pull your shoulder blades back, then return slowly"], []),
+    ]),
 ]

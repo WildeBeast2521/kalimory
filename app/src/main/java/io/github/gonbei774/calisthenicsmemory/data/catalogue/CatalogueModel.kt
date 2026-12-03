@@ -64,6 +64,8 @@ enum class Equipment {
     ANCHOR,
     /** A vertical pole, a post or wall bars to grip. */
     POLE,
+    /** A band door anchor, a strap or loop that sits in a closed door to hold a band at a fixed height. */
+    DOOR_ANCHOR,
     /** A pair of gymnastic rings on straps. */
     RINGS,
 }

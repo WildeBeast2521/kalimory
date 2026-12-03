@@ -991,4 +991,14 @@
     <string name="cat_explosive_broad_jump">立ち幅跳び</string>
     <string name="cat_explosive_broad_jump_desc">両足で前へ跳びます。コントロールして着地できる距離だけにし、やわらかく着地して、歩いてスタートに戻ります。</string>
     <string name="cat_explosive_broad_jump_cues">前方に空間を確保し、滑らない床で行う\n腕を振って両足で押す\n膝を曲げてやわらかく着地して安定し、それから戻る</string>
+    <string name="cat_chain_band_pull">バンドロウ</string>
+    <string name="cat_band_pull_door_row">ドアアンカーのバンドロウ</string>
+    <string name="cat_band_pull_door_row_desc">胸の高さで閉じたドアに固定したバンドの方を向いて立ち、両手を肋骨へ引き、また腕を伸ばします。</string>
+    <string name="cat_band_pull_door_row_cues">ドアが自分から離れる向きに開くようアンカーを挟んで閉め、引いてしっかり固定されているか確かめる\n肘は脇に近づけ、肩は下げる\n後ろに下がると張力が増し、前に出ると軽くなる</string>
+    <string name="cat_band_pull_single_arm_row">片手バンドロウ</string>
+    <string name="cat_band_pull_single_arm_row_desc">閉じたドアに固定したバンドに横向きに立ち、片手を肋骨へ引きます。腰と肩は正面を向けたままです。</string>
+    <string name="cat_band_pull_single_arm_row_cues">引く前にアンカーが固定されていて、ドアが自分から離れる向きに開くか確かめる\n体は動かさず、動くのは腕だけ\nセットごとに左右を替える</string>
+    <string name="cat_band_pull_face_pull">バンドフェイスプル</string>
+    <string name="cat_band_pull_face_pull_desc">頭の高さで閉じたドアに固定したバンドの方を向いて立ち、肘を広げたままバンドの端を顔へ引きます。</string>
+    <string name="cat_band_pull_face_pull_cues">引く前にアンカーが固定されていて、ドアが自分から離れる向きに開くか確かめる\n肘は高く広く、手は顔の両側に\n肩甲骨を後ろに寄せ、ゆっくり戻す</string>
 </resources>

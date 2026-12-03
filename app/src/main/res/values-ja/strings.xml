@@ -862,6 +862,7 @@
     <string name="equipment_slider">タオルやスライダー</string>
     <string name="equipment_anchor">足首を固定するもの</string>
     <string name="equipment_pole">縦のポール</string>
+    <string name="equipment_door_anchor">ドアアンカー</string>
     <string name="equipment_rings">体操リング</string>
     <string name="progressions_yours">あなたのプログレッション</string>
     <string name="progressions_targets">目標</string>

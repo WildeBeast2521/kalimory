@@ -996,4 +996,14 @@
     <string name="cat_anti_rotation_split_press">Split-stance press-out</string>
     <string name="cat_anti_rotation_split_press_desc">Standing side-on to a band in a short split stance, pressing out from your chest and back while your hips stay square.</string>
     <string name="cat_anti_rotation_split_press_cues">Check the band is tied firmly; if it slips, stop and tie it again\nShort split stance, weight even on both feet\nEach press out and back counts as one; then swap your front foot and side</string>
+    <string name="cat_chain_band_pull">Band rows</string>
+    <string name="cat_band_pull_door_row">Door-anchored band row</string>
+    <string name="cat_band_pull_door_row_desc">Standing facing a band held in a closed door at chest height, pulling your hands to your ribs and straightening your arms again.</string>
+    <string name="cat_band_pull_door_row_cues">Close the door on the anchor so it opens away from you, then tug it to check it holds\nElbows close to your sides, shoulders down\nStep back to add tension, or forward to ease it</string>
+    <string name="cat_band_pull_single_arm_row">Single-arm band row</string>
+    <string name="cat_band_pull_single_arm_row_desc">Standing side-on to a band held in a closed door, pulling one hand to your ribs while your hips and shoulders stay square.</string>
+    <string name="cat_band_pull_single_arm_row_cues">Check the anchor holds before you pull, with the door opening away from you\nKeep your body still; only your arm moves\nChange sides each set</string>
+    <string name="cat_band_pull_face_pull">Band face pull</string>
+    <string name="cat_band_pull_face_pull_desc">Standing facing a band held in a closed door at head height, pulling the ends towards your face with your elbows wide.</string>
+    <string name="cat_band_pull_face_pull_cues">Check the anchor holds before you pull, with the door opening away from you\nElbows high and wide, hands to either side of your face\nPull your shoulder blades back, then return slowly</string>
 </resources>

@@ -991,4 +991,14 @@
     <string name="cat_explosive_broad_jump">Weitsprung</string>
     <string name="cat_explosive_broad_jump_desc">Aus dem Stand beidbeinig nach vorn springen, nur so weit, wie sich die Landung kontrollieren lässt, weich landen und dann zum Start zurückgehen.</string>
     <string name="cat_explosive_broad_jump_cues">Freier Platz vor dir, auf einem rutschfesten Boden\nDie Arme schwingen und mit beiden Füßen kräftig abdrücken\nWeich mit gebeugten Knien landen und stabilisieren, dann zurücktreten</string>
+    <string name="cat_chain_band_pull">Rudern mit Band</string>
+    <string name="cat_band_pull_door_row">Rudern mit Band an der Tür</string>
+    <string name="cat_band_pull_door_row_desc">Dem in einer geschlossenen Tür befestigten Band in Brusthöhe zugewandt stehen, die Hände zu den Rippen ziehen und die Arme wieder strecken.</string>
+    <string name="cat_band_pull_door_row_cues">Die Tür über dem Anker schließen, sodass sie von dir weg aufgeht, dann am Band ziehen, um den Halt zu prüfen\nEllbogen nah am Körper, Schultern unten\nEin Schritt zurück erhöht die Spannung, ein Schritt nach vorn verringert sie</string>
+    <string name="cat_band_pull_single_arm_row">Einarmiges Rudern mit Band</string>
+    <string name="cat_band_pull_single_arm_row_desc">Seitlich zu einem in einer geschlossenen Tür befestigten Band stehen und eine Hand zu den Rippen ziehen, während Hüfte und Schultern nach vorn gerichtet bleiben.</string>
+    <string name="cat_band_pull_single_arm_row_cues">Vor dem Ziehen prüfen, dass der Anker hält und die Tür von dir weg aufgeht\nDen Körper ruhig halten; nur der Arm bewegt sich\nNach jedem Satz die Seite wechseln</string>
+    <string name="cat_band_pull_face_pull">Face Pull mit Band</string>
+    <string name="cat_band_pull_face_pull_desc">Dem in einer geschlossenen Tür in Kopfhöhe befestigten Band zugewandt stehen und die Enden mit weit abgespreizten Ellbogen zum Gesicht ziehen.</string>
+    <string name="cat_band_pull_face_pull_cues">Vor dem Ziehen prüfen, dass der Anker hält und die Tür von dir weg aufgeht\nEllbogen hoch und weit, Hände neben dem Gesicht\nDie Schulterblätter nach hinten ziehen, dann langsam zurückführen</string>
 </resources>
