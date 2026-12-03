@@ -73,9 +73,9 @@
     <string name="dynamic_type">Reps</string>
     <string name="isometric_type">Time</string>
     <string name="exercise_type_dynamic">Reps</string>
-    <string name="exercise_type_isometric">Hold</string>
+    <string name="exercise_type_isometric">Timed</string>
     <string name="exercise_type_dynamic_description">e.g., push-ups, pull-ups. Recorded by reps.</string>
-    <string name="exercise_type_isometric_description">e.g., plank, L-sit. Recorded by hold time.</string>
+    <string name="exercise_type_isometric_description">e.g., plank, L-sit, jumping jacks. Recorded by time.</string>
     <!-- View Screen -->
     <string name="no_records_yet">No records yet</string>
     <string name="unknown_exercise">Unknown exercise</string>
@@ -543,7 +543,7 @@
     <string name="nav_resume">Resume</string>
     <string name="nav_skipped">Skipped</string>
     <string name="nav_type_dynamic_short">Reps</string>
-    <string name="nav_type_isometric_short">Hold</string>
+    <string name="nav_type_isometric_short">Timed</string>
     <string name="nav_step_decrement">Decrease</string>
     <string name="nav_step_increment">Increase</string>
     <string name="nav_check_set">Mark set as complete</string>
@@ -736,7 +736,7 @@
     <string name="workout_summary_title">Workout complete</string>
     <string name="summary_sets">Sets</string>
     <string name="summary_reps">Reps</string>
-    <string name="summary_hold">Held</string>
+    <string name="summary_hold">Time</string>
     <string name="summary_time">Time</string>
     <string name="summary_last_time">Last time: %1$s</string>
     <string name="summary_new_best">New best: %1$s, %2$s</string>

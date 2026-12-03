@@ -62,7 +62,7 @@
     <string name="dynamic_type">Ripetizioni</string>
     <string name="isometric_type">Tempo</string>
     <string name="exercise_type_dynamic">Ripetizioni</string>
-    <string name="exercise_type_isometric">Tenuta</string>
+    <string name="exercise_type_isometric">A tempo</string>
     <!-- View Screen -->
     <string name="no_records_yet">Nessuna registrazione ancora</string>
     <string name="unknown_exercise">Esercizio Sconosciuto</string>
@@ -477,8 +477,8 @@
     <string name="nav_discard">Abbandona</string>
     <string name="nav_resume">Riprendi</string>
     <string name="nav_skipped">Saltato</string>
-    <string name="nav_type_dynamic_short">Din</string>
-    <string name="nav_type_isometric_short">Iso</string>
+    <string name="nav_type_dynamic_short">Rip.</string>
+    <string name="nav_type_isometric_short">Tempo</string>
     <!-- Loop Feature -->
     <string name="loop_round_rest">Riposo del round</string>
     <string name="loop_round_current">Round %1$d/%2$d</string>
@@ -678,7 +678,7 @@
     <string name="workout_summary_title">Allenamento completato</string>
     <string name="summary_sets">Serie</string>
     <string name="summary_reps">Ripetizioni</string>
-    <string name="summary_hold">Tenuta</string>
+    <string name="summary_hold">Tempo</string>
     <string name="summary_time">Tempo</string>
     <string name="summary_last_time">L\'ultima volta: %1$s</string>
     <string name="summary_new_best">Nuovo record: %1$s, %2$s</string>
@@ -846,7 +846,7 @@
     <string name="delete_exercise_used_in_intervals">• Intervalli: %s</string>
     <string name="delete_exercise_used_in_programs">• Programmi: %s</string>
     <string name="exercise_type_dynamic_description">es. piegamenti, trazioni. Registrato in ripetizioni.</string>
-    <string name="exercise_type_isometric_description">es. plank, L-sit. Registrato in secondi di tenuta.</string>
+    <string name="exercise_type_isometric_description">es. plank, L-sit, jumping jack. Registrato in secondi.</string>
     <string name="legend_weight">Peso</string>
     <string name="nav_check_set">Segna la serie come completata</string>
     <string name="nav_step_decrement">Diminuisci</string>

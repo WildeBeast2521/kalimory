@@ -434,7 +434,7 @@
     <string name="timer_mode_on_description">Підхід завершується, коли ви досягаєте цілі</string>
     <string name="previous_value_format">Попереднє: %s</string>
     <string name="last_record_short">Останній: %s</string>
-    <string name="exercise_type_isometric">Утримання</string>
+    <string name="exercise_type_isometric">За часом</string>
     <string name="exercise_type_dynamic">Повторення</string>
     <string name="assistance_display_format">-%.1f кг</string>
     <string name="legend_assistance">Допомога</string>
@@ -442,8 +442,8 @@
     <string name="track_assistance">Відстежувати допомогу</string>
     <string name="track_assistance_description">Записувати допомогу еспандера/тренажера (кг) для кожного заняття</string>
     <string name="assistance_input_label">Допомога (кг)</string>
-    <string name="nav_type_dynamic_short">Дин.</string>
-    <string name="nav_type_isometric_short">Ізом.</string>
+    <string name="nav_type_dynamic_short">Повт.</string>
+    <string name="nav_type_isometric_short">Час</string>
     <string name="theme_setting">Тема</string>
     <string name="current_theme">Поточна: %s</string>
     <string name="theme_light">Світла</string>
@@ -539,7 +539,7 @@
     <string name="share_import_added_skipped">%1$s, %2$s</string>
     <string name="share_import_errors">Помилки (%1$d)</string>
     <string name="exercise_type_dynamic_description">Напр., віджимання, підтягування. Записується за кількістю повторень.</string>
-    <string name="exercise_type_isometric_description">Напр., планка, куточок. Записується за часом утримання.</string>
+    <string name="exercise_type_isometric_description">Напр., планка, куточок, стрибки «зірочка». Записується за часом.</string>
     <string name="add_extra_set_confirm">Додати</string>
     <string name="add_extra_set_title">Додати підхід</string>
     <string name="add_extra_set_button">Додати ще один підхід</string>
@@ -679,7 +679,7 @@
     <string name="workout_summary_title">Тренування завершено</string>
     <string name="summary_sets">Підходи</string>
     <string name="summary_reps">Повтори</string>
-    <string name="summary_hold">Утримання</string>
+    <string name="summary_hold">Час</string>
     <string name="summary_time">Час</string>
     <string name="summary_last_time">Минулого разу: %1$s</string>
     <string name="summary_new_best">Новий рекорд: %1$s, %2$s</string>
