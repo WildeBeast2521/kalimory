@@ -25,8 +25,8 @@
     <string name="set_challenge">Définir un Objectif</string>
     <string name="sets_count">Séries</string>
     <!-- Will be replaced with "Reps" or "Seconds" -->
-    <string name="target_format">%1$s × %2$s</string>
-    <string name="target_format_unilateral">%1$s × %2$s (par côté)</string>
+    <string name="target_format">%1$s × %2$s</string>
+    <string name="target_format_unilateral">%1$s × %2$s (par côté)</string>
     <string name="laterality">Côtés</string>
     <string name="one_sided">Un côté</string>
     <string name="group_optional">Groupe (Facultatif)</string>
@@ -778,8 +778,8 @@
     <string name="catalogue_builds_on">S\'appuie sur</string>
     <string name="catalogue_follow">Suivre cette progression</string>
     <string name="catalogue_follow_description">L\'afficher dans Progressions et dans les suggestions d\'Aujourd\'hui</string>
-    <string name="standard_reps">%1$d × %2$d</string>
-    <string name="standard_seconds">%1$d × %2$d s</string>
+    <string name="standard_reps">%1$d × %2$d</string>
+    <string name="standard_seconds">%1$d × %2$d s</string>
     <string name="muscle_abdominals">Abdos</string>
     <string name="muscle_abductors">Hanches (extérieur)</string>
     <string name="muscle_adductors">Adducteurs</string>

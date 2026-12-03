@@ -25,8 +25,8 @@
     <string name="set_challenge">设定目标</string>
     <string name="sets_count">组数</string>
     <!-- Will be replaced with "Reps" or "Seconds" -->
-    <string name="target_format">%1$s × %2$s</string>
-    <string name="target_format_unilateral">%1$s × %2$s（每侧）</string>
+    <string name="target_format">%1$s × %2$s</string>
+    <string name="target_format_unilateral">%1$s × %2$s（每侧）</string>
     <string name="laterality">左右侧</string>
     <string name="one_sided">单侧</string>
     <string name="group_optional">分组（可选）</string>
@@ -771,8 +771,8 @@
     <string name="catalogue_builds_on">基础动作</string>
     <string name="catalogue_follow">关注这条进阶</string>
     <string name="catalogue_follow_description">在“进阶”和“今天”的建议中显示</string>
-    <string name="standard_reps">%1$d × %2$d</string>
-    <string name="standard_seconds">%1$d × %2$d 秒</string>
+    <string name="standard_reps">%1$d × %2$d</string>
+    <string name="standard_seconds">%1$d × %2$d 秒</string>
     <string name="muscle_abdominals">腹肌</string>
     <string name="muscle_abductors">臀外侧</string>
     <string name="muscle_adductors">大腿内侧</string>

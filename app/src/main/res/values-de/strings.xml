@@ -25,8 +25,8 @@
     <string name="set_challenge">Ziel festlegen</string>
     <string name="sets_count">Sätze</string>
     <!-- Will be replaced with "Reps" or "Seconds" -->
-    <string name="target_format">%1$s × %2$s</string>
-    <string name="target_format_unilateral">%1$s × %2$s (pro Seite)</string>
+    <string name="target_format">%1$s × %2$s</string>
+    <string name="target_format_unilateral">%1$s × %2$s (pro Seite)</string>
     <string name="laterality">Seiten</string>
     <string name="one_sided">Einseitig</string>
     <string name="group_optional">Gruppe (optional)</string>
@@ -803,8 +803,8 @@
     <string name="catalogue_builds_on">Baut auf</string>
     <string name="catalogue_follow">Dieser Progression folgen</string>
     <string name="catalogue_follow_description">In „Progressionen“ und in den Vorschlägen auf „Heute“ zeigen</string>
-    <string name="standard_reps">%1$d × %2$d</string>
-    <string name="standard_seconds">%1$d × %2$d s</string>
+    <string name="standard_reps">%1$d × %2$d</string>
+    <string name="standard_seconds">%1$d × %2$d s</string>
     <string name="muscle_abdominals">Bauch</string>
     <string name="muscle_abductors">Äußere Hüfte</string>
     <string name="muscle_adductors">Innere Oberschenkel</string>

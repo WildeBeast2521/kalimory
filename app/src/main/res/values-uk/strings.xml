@@ -247,8 +247,8 @@
     <string name="difficulty_hint">Від 1 (найлегше) до 10 (найважче) або не задано</string>
     <string name="difficulty_not_set">Не задано</string>
     <string name="delete_record_warning">Видалити запис «%1$s»?\n%2$s %3$s\n%4$s</string>
-    <string name="target_format_unilateral">%1$s × %2$s (на сторону)</string>
-    <string name="target_format">%1$s × %2$s</string>
+    <string name="target_format_unilateral">%1$s × %2$s (на сторону)</string>
+    <string name="target_format">%1$s × %2$s</string>
     <string name="target_display">Мета: %1$s × %2$s</string>
     <string name="target_display_unilateral">Мета: %1$s × %2$s (на сторону)</string>
     <string name="per_side_parenthesis">(на сторону)</string>
@@ -785,8 +785,8 @@
     <string name="catalogue_builds_on">Спирається на</string>
     <string name="catalogue_follow">Стежити за цією прогресією</string>
     <string name="catalogue_follow_description">Показувати її в «Прогресіях» і в пропозиціях на екрані «Сьогодні»</string>
-    <string name="standard_reps">%1$d × %2$d</string>
-    <string name="standard_seconds">%1$d × %2$d с</string>
+    <string name="standard_reps">%1$d × %2$d</string>
+    <string name="standard_seconds">%1$d × %2$d с</string>
     <string name="muscle_abdominals">Прес</string>
     <string name="muscle_abductors">Зовнішня частина стегна</string>
     <string name="muscle_adductors">Внутрішня частина стегна</string>
