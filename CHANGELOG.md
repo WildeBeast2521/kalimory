@@ -12,6 +12,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Added
 
+- Three new progressions in the catalogue: lower leg strength (bent-knee and single-leg calf raises), triceps (wall extensions to sphinx push-ups) and glute kickbacks (prone lift to feet-raised plank leg lift), fifteen steps in all. ([#372](https://github.com/WildeBeast2521/kalimory/pull/372))
 - Three new progressions in the catalogue: inner thigh (lying squeeze to the Copenhagen raise), outer hip (standing and side-lying raises to side plank leg lifts) and floor pulls (prone W, T and Y raises to towel pulls), eighteen steps in all. ([#371](https://github.com/WildeBeast2521/kalimory/pull/371))
 - Three new progressions in the catalogue: crunches (thigh-slide crunch to slow roll-up), plank foundations (wall plank to plank up-down) and step-ups and step-downs, twenty steps in all. ([#370](https://github.com/WildeBeast2521/kalimory/pull/370))
 - A new standing hinge progression in the catalogue, from a wall hip hinge through single-leg hinges to a single-leg T hold, seven steps in all. ([#369](https://github.com/WildeBeast2521/kalimory/pull/369))
