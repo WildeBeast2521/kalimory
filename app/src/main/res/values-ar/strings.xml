@@ -1056,6 +1056,7 @@
     <string name="weekly_review_core">الجذع</string>
     <string name="weekly_review_conditioning">اللياقة</string>
     <string name="weekly_review_mobility">المرونة</string>
+    <string name="weekly_review_balance">التوازن</string>
     <string name="weekly_review_other">تمارين أخرى</string>
     <string name="weekly_review_other_detail">غير مرتبطة بكتالوج التمارين</string>
     <string name="body_map_other_detail">لم تُختر عضلات</string>

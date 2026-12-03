@@ -1001,4 +1001,23 @@
     <string name="cat_band_pull_face_pull">السحب نحو الوجه بالشريط</string>
     <string name="cat_band_pull_face_pull_desc">الوقوف مواجهًا لشريط مثبت في باب مغلق بمستوى الرأس، وسحب الطرفين نحو الوجه والمرفقان متباعدان.</string>
     <string name="cat_band_pull_face_pull_cues">تأكد من ثبات المثبّت قبل السحب وأن الباب ينفتح بعيدًا عنك\nالمرفقان عاليان ومتباعدان واليدان على جانبي الوجه\nاسحب لوحي الكتف للخلف ثم عد ببطء</string>
+    <string name="cat_chain_balance">التوازن</string>
+    <string name="cat_balance_tandem_stance">الوقوف قدمًا أمام قدم</string>
+    <string name="cat_balance_tandem_stance_desc">الوقوف وإحدى القدمين أمام الأخرى مباشرة، العقب إلى أصابع القدم، مع البقاء منتصبًا وثابتًا.</string>
+    <string name="cat_balance_tandem_stance_cues">قف بجانب جدار لتلمسه إن فقدت توازنك\nانظر إلى نقطة ثابتة أمامك\nبدّل القدم الأمامية بعد كل مجموعة</string>
+    <string name="cat_balance_wall_stance">الوقوف على ساق واحدة مع دعم</string>
+    <string name="cat_balance_wall_stance_desc">الوقوف على قدم واحدة والقدم الأخرى مرفوعة قليلًا وأطراف الأصابع على الجدار.</string>
+    <string name="cat_balance_wall_stance_cues">أطراف الأصابع على الجدار وبقدر الحاجة فقط\nركبة الارتكاز لينة والوركان مستويان\nبدّل الساق بعد كل مجموعة</string>
+    <string name="cat_balance_single_stance">الوقوف على ساق واحدة</string>
+    <string name="cat_balance_single_stance_desc">الوقوف على قدم واحدة والقدم الأخرى مرفوعة قليلًا دون الإمساك بشيء، مع البقاء منتصبًا وثابتًا.</string>
+    <string name="cat_balance_single_stance_cues">قف في متناول جدار\nانظر إلى نقطة ثابتة أمامك والوركان مستويان\nبدّل الساق بعد كل مجموعة</string>
+    <string name="cat_balance_clock_reach">اللمس على ساق واحدة</string>
+    <string name="cat_balance_clock_reach_desc">الوقوف على قدم واحدة ولمس الأرض بخفة بأصابع القدم الأخرى للأمام وللجانب وللخلف، ثم العودة إلى الوقوف.</string>
+    <string name="cat_balance_clock_reach_cues">قف في متناول جدار\nالمس بخفة وليبقَ الوزن على قدم الارتكاز\nالأمام والجانب والخلف تُحسب تكرارًا واحدًا؛ بدّل الساق بعد كل مجموعة</string>
+    <string name="cat_balance_soft_surface">الوقوف على ساق واحدة فوق منشفة</string>
+    <string name="cat_balance_soft_surface_desc">الوقوف على قدم واحدة فوق منشفة مطوية أو حصيرة رقيقة والقدم الأخرى مرفوعة قليلًا، مع البقاء ثابتًا.</string>
+    <string name="cat_balance_soft_surface_cues">استخدم منشفة أو حصيرة مسطحة لا تنزلق\nقف في متناول جدار\nبدّل الساق بعد كل مجموعة</string>
+    <string name="cat_balance_head_turn">الوقوف على ساق واحدة مع تدوير الرأس</string>
+    <string name="cat_balance_head_turn_desc">الوقوف على قدم واحدة وتدوير الرأس ببطء إلى جانب ثم إلى الآخر بينما يبقى بقية الجسم ثابتًا.</string>
+    <string name="cat_balance_head_turn_cues">قف في متناول جدار\nدوّر بقدر ما هو مريح فقط وتتبع العينان\nبدّل الساق بعد كل مجموعة</string>
 </resources>

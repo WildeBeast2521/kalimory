@@ -1006,4 +1006,23 @@
     <string name="cat_band_pull_face_pull">Band face pull</string>
     <string name="cat_band_pull_face_pull_desc">Standing facing a band held in a closed door at head height, pulling the ends towards your face with your elbows wide.</string>
     <string name="cat_band_pull_face_pull_cues">Check the anchor holds before you pull, with the door opening away from you\nElbows high and wide, hands to either side of your face\nPull your shoulder blades back, then return slowly</string>
+    <string name="cat_chain_balance">Balance</string>
+    <string name="cat_balance_tandem_stance">Tandem stance</string>
+    <string name="cat_balance_tandem_stance_desc">Standing with one foot directly in front of the other, heel to toes, and staying tall and steady.</string>
+    <string name="cat_balance_tandem_stance_cues">Stand next to a wall so you can touch it if you wobble\nLook at a fixed point ahead\nSwap which foot is in front each set</string>
+    <string name="cat_balance_wall_stance">Supported one-leg stance</string>
+    <string name="cat_balance_wall_stance_desc">Standing on one foot with the other lifted a little and your fingertips resting on a wall.</string>
+    <string name="cat_balance_wall_stance_cues">Fingertips on the wall, no more than needed\nStanding knee soft, hips level\nChange legs each set</string>
+    <string name="cat_balance_single_stance">One-leg stance</string>
+    <string name="cat_balance_single_stance_desc">Standing on one foot with the other lifted a little, without holding on, and staying tall and steady.</string>
+    <string name="cat_balance_single_stance_cues">Stand within reach of a wall\nLook at a fixed point ahead, hips level\nChange legs each set</string>
+    <string name="cat_balance_clock_reach">One-leg reach</string>
+    <string name="cat_balance_clock_reach_desc">Standing on one foot, tapping the other toe lightly forward, to the side and behind you, then returning to stand.</string>
+    <string name="cat_balance_clock_reach_cues">Stand within reach of a wall\nTap lightly, keeping your weight on the standing foot\nForward, side and back counts as one; change legs each set</string>
+    <string name="cat_balance_soft_surface">One-leg stance on a towel</string>
+    <string name="cat_balance_soft_surface_desc">Standing on one foot on a folded towel or thin mat, with the other foot lifted a little, and staying steady.</string>
+    <string name="cat_balance_soft_surface_cues">Use a towel or mat that lies flat and cannot slide\nStand within reach of a wall\nChange legs each set</string>
+    <string name="cat_balance_head_turn">One-leg stance with head turns</string>
+    <string name="cat_balance_head_turn_desc">Standing on one foot while slowly turning your head to look to one side, then the other, keeping the rest of you still.</string>
+    <string name="cat_balance_head_turn_cues">Stand within reach of a wall\nTurn only as far as is comfortable, eyes following\nChange legs each set</string>
 </resources>

@@ -1001,4 +1001,23 @@
     <string name="cat_band_pull_face_pull">弹力带面拉</string>
     <string name="cat_band_pull_face_pull_desc">面对在头高处固定在关闭门上的弹力带站立，肘部外展，把弹力带两端拉向脸部。</string>
     <string name="cat_band_pull_face_pull_cues">拉之前确认门锚牢固，且门朝远离你的方向开\n肘部抬高外展，双手在脸的两侧\n肩胛骨向后收，然后缓慢还原</string>
+    <string name="cat_chain_balance">平衡</string>
+    <string name="cat_balance_tandem_stance">前后脚站立</string>
+    <string name="cat_balance_tandem_stance_desc">一只脚直接放在另一只脚正前方，脚跟抵着脚尖，保持挺直和稳定。</string>
+    <string name="cat_balance_tandem_stance_cues">站在墙边，晃动时可以碰到墙\n看着前方一个固定点\n每组之后换前脚</string>
+    <string name="cat_balance_wall_stance">扶墙单腿站立</string>
+    <string name="cat_balance_wall_stance_desc">单脚站立，另一只脚稍微抬起，指尖轻扶墙面。</string>
+    <string name="cat_balance_wall_stance_cues">指尖轻扶墙面，不要多用力\n支撑腿膝盖放松，髋部水平\n每组之后换腿</string>
+    <string name="cat_balance_single_stance">单腿站立</string>
+    <string name="cat_balance_single_stance_desc">单脚站立，另一只脚稍微抬起，不扶任何东西，保持挺直和稳定。</string>
+    <string name="cat_balance_single_stance_cues">站在伸手能碰到墙的位置\n看着前方一个固定点，髋部水平\n每组之后换腿</string>
+    <string name="cat_balance_clock_reach">单腿点地</string>
+    <string name="cat_balance_clock_reach_desc">单脚站立，用另一只脚尖轻触前方、侧方和后方的地面，然后回到站立。</string>
+    <string name="cat_balance_clock_reach_cues">站在伸手能碰到墙的位置\n轻轻点地，重心留在支撑脚上\n前、侧、后各点一次算一次；每组之后换腿</string>
+    <string name="cat_balance_soft_surface">毛巾上单腿站立</string>
+    <string name="cat_balance_soft_surface_desc">单脚站在折叠的毛巾或薄垫上，另一只脚稍微抬起，保持稳定。</string>
+    <string name="cat_balance_soft_surface_cues">使用平放且不会滑动的毛巾或垫子\n站在伸手能碰到墙的位置\n每组之后换腿</string>
+    <string name="cat_balance_head_turn">单腿站立转头</string>
+    <string name="cat_balance_head_turn_desc">单脚站立，身体其余部分保持不动，慢慢把头转向一侧，再转向另一侧。</string>
+    <string name="cat_balance_head_turn_cues">站在伸手能碰到墙的位置\n只在舒适的范围内转头，眼睛跟随\n每组之后换腿</string>
 </resources>
