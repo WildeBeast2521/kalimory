@@ -2,7 +2,7 @@
 
 <!-- Generated from scripts/catalogue/catalogue_spec.py by scripts/catalogue/generate_catalogue.py. Do not edit by hand. -->
 
-320 steps in 53 chains and 6 groups, written for this project. Each step has a starting standard and a move-on standard; they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.
+325 steps in 54 chains and 6 groups, written for this project. Each step has a starting standard and a move-on standard; they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.
 
 ## Push
 
@@ -506,6 +506,16 @@
 | 5. Backward bear crawl | 3 | 3 × 10 | 3 × 20 | shoulders, abdominals; quadriceps, glutes, triceps, forearms | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Crawl%20%E2%80%BA%20Backward%20bear%20crawl) |
 | 6. Lateral bear crawl | 3 | 3 × 8 | 3 × 16 | shoulders, abdominals; quadriceps, glutes, triceps, abductors, forearms | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Crawl%20%E2%80%BA%20Lateral%20bear%20crawl) |
 | 7. Leopard crawl | 4 | 3 × 8 | 3 × 16 | shoulders, abdominals, triceps; chest, quadriceps, glutes, forearms | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Crawl%20%E2%80%BA%20Leopard%20crawl) |
+
+### Timed cardio
+
+| Step | Level | Start | Move on | Muscles | Equipment | Builds on | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1. March in place | 1 | 3 × 30 s | 3 × 90 s | quadriceps, calves; glutes, abdominals | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Timed%20cardio%20%E2%80%BA%20March%20in%20place) |
+| 2. Step jack | 1 | 3 × 20 s | 3 × 60 s | quadriceps, shoulders; calves, glutes | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Timed%20cardio%20%E2%80%BA%20Step%20jack) |
+| 3. Jumping jacks | 2 | 3 × 20 s | 3 × 60 s | quadriceps, calves; shoulders, glutes | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Timed%20cardio%20%E2%80%BA%20Jumping%20jacks) |
+| 4. High knees | 3 | 3 × 20 s | 3 × 45 s | quadriceps, calves; abdominals, glutes | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Timed%20cardio%20%E2%80%BA%20High%20knees) |
+| 5. Mountain climbers | 3 | 3 × 20 s | 3 × 45 s | abdominals, quadriceps; shoulders, chest, glutes | none | High plank | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Timed%20cardio%20%E2%80%BA%20Mountain%20climbers) |
 
 ## Mobility
 

@@ -1020,4 +1020,20 @@
     <string name="cat_balance_head_turn">Стійка на одній нозі з поворотами голови</string>
     <string name="cat_balance_head_turn_desc">Стоячи на одній нозі, повільно повертати голову в один бік, потім в інший, решта тіла лишається нерухомою.</string>
     <string name="cat_balance_head_turn_cues">Стійте на відстані витягнутої руки від стіни\nПовертайте лише в комфортному діапазоні, погляд стежить за поворотом\nЗмінюйте ногу після кожного підходу</string>
+    <string name="cat_chain_cardio_timed">Кардіо за часом</string>
+    <string name="cat_cardio_timed_march">Ходьба на місці</string>
+    <string name="cat_cardio_timed_march_desc">Йти на місці в легкому темпі, піднімаючи коліна й змахуючи руками, протягом заданого часу.</string>
+    <string name="cat_cardio_timed_march_cues">Стійте прямо й дихайте рівно\nПіднімайте коліна настільки, наскільки зручно\nТримайте темп, за якого можна говорити</string>
+    <string name="cat_cardio_timed_step_jack">«Зірочка» без стрибка</string>
+    <string name="cat_cardio_timed_step_jack_desc">Ставити ногу вбік, поки руки піднімаються над головою, потім повертатися й змінювати бік, протягом заданого часу.</string>
+    <string name="cat_cardio_timed_step_jack_cues">Ступайте, а не стрибайте\nРуки піднімаються, поки нога йде вбік\nТримайте рівний темп і дихайте</string>
+    <string name="cat_cardio_timed_jumping_jacks">Стрибки «зірочка»</string>
+    <string name="cat_cardio_timed_jumping_jacks_desc">Стрибком розводити ноги, поки руки піднімаються над головою, потім зводити їх, протягом заданого часу.</string>
+    <string name="cat_cardio_timed_jumping_jacks_cues">Приземляйтеся м’яко на передню частину стопи\nЯкщо приземлятися боляче, перейдіть на «зірочку» без стрибка\nТримайте рівний темп</string>
+    <string name="cat_cardio_timed_high_knees">Біг із високим підніманням колін</string>
+    <string name="cat_cardio_timed_high_knees_desc">Бігти на місці, піднімаючи кожне коліно приблизно до рівня таза, протягом заданого часу.</string>
+    <string name="cat_cardio_timed_high_knees_cues">Тримайтеся прямо й приземляйтеся м’яко\nПіднімайте коліна, руки працюють\nПерейдіть на ходьбу, якщо дихання збилося</string>
+    <string name="cat_cardio_timed_mountain_climber">Альпініст</string>
+    <string name="cat_cardio_timed_mountain_climber_desc">З високої планки по черзі підтягувати коліна до грудей протягом заданого часу.</string>
+    <string name="cat_cardio_timed_mountain_climber_cues">Долоні під плечима, тіло в одну лінію\nТримайте таз рівно\nСповільніться, якщо таз починає підстрибувати</string>
 </resources>

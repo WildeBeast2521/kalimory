@@ -1020,4 +1020,20 @@
     <string name="cat_balance_head_turn">单腿站立转头</string>
     <string name="cat_balance_head_turn_desc">单脚站立，身体其余部分保持不动，慢慢把头转向一侧，再转向另一侧。</string>
     <string name="cat_balance_head_turn_cues">站在伸手能碰到墙的位置\n只在舒适的范围内转头，眼睛跟随\n每组之后换腿</string>
+    <string name="cat_chain_cardio_timed">计时有氧</string>
+    <string name="cat_cardio_timed_march">原地踏步</string>
+    <string name="cat_cardio_timed_march_desc">原地以轻松的节奏踏步，抬起膝盖并摆动手臂，持续规定的时间。</string>
+    <string name="cat_cardio_timed_march_cues">站直，均匀呼吸\n膝盖抬到舒适的高度即可\n保持能说话的节奏</string>
+    <string name="cat_cardio_timed_step_jack">开合步</string>
+    <string name="cat_cardio_timed_step_jack_desc">一只脚向侧面迈出，同时双臂举过头顶，然后收回并换边，持续规定的时间。</string>
+    <string name="cat_cardio_timed_step_jack_cues">迈步，不要跳\n脚向侧面迈出时手臂举起\n保持稳定节奏并呼吸</string>
+    <string name="cat_cardio_timed_jumping_jacks">开合跳</string>
+    <string name="cat_cardio_timed_jumping_jacks_desc">双脚跳开，同时双臂举过头顶，然后跳回并拢，持续规定的时间。</string>
+    <string name="cat_cardio_timed_jumping_jacks_cues">用前脚掌轻轻落地\n落地疼痛时改做开合步\n保持稳定节奏</string>
+    <string name="cat_cardio_timed_high_knees">高抬腿</string>
+    <string name="cat_cardio_timed_high_knees_desc">原地跑，把每个膝盖抬向髋部高度，持续规定的时间。</string>
+    <string name="cat_cardio_timed_high_knees_cues">保持挺直，轻轻落地\n抬高膝盖，手臂同时摆动\n呼吸紊乱时改为踏步</string>
+    <string name="cat_cardio_timed_mountain_climber">登山跑</string>
+    <string name="cat_cardio_timed_mountain_climber_desc">从高位平板支撑开始，双膝轮流拉向胸口，持续规定的时间。</string>
+    <string name="cat_cardio_timed_mountain_climber_cues">双手在肩下，身体成一条直线\n髋部保持水平\n髋部开始上下弹动时放慢速度</string>
 </resources>
