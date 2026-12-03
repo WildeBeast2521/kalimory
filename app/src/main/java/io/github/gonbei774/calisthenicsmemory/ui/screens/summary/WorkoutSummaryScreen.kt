@@ -204,7 +204,7 @@ private fun BestChip(best: PersonalBest, progress: Float) {
 }
 
 @Composable
-private fun ExerciseRow(exercise: ExerciseResult, interval: Boolean, delayMillis: Int) {
+internal fun ExerciseRow(exercise: ExerciseResult, interval: Boolean, delayMillis: Int) {
     val done = if (exercise.plannedSets > 0) exercise.sets.size.toFloat() / exercise.plannedSets else 1f
     val ring = remember { Animatable(0f) }
     LaunchedEffect(Unit) { ring.animateTo(done, tween(520, delayMillis = delayMillis, easing = Decelerate)) }
@@ -213,6 +213,7 @@ private fun ExerciseRow(exercise: ExerciseResult, interval: Boolean, delayMillis
     // A warm-up is listed with its label, in words (ADR 0012); the totals above leave it out.
     val warmUp = warmUpLabel()
     val setsLine = when {
+        exercise.sets.isEmpty() -> stringResource(R.string.skipped_label)
         interval -> pluralStringResource(R.plurals.set_count, exercise.sets.size, exercise.sets.size)
         exercise.sets.size > 1 && exercise.sets.none { it.warmUp } && exercise.sets.all { it == exercise.sets.first() && it.left == null } ->
             "${exercise.sets.size} × ${stringResource(R.string.value_with_unit, exercise.sets.first().right, unit)}"
