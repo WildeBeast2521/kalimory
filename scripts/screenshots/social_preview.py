@@ -15,7 +15,7 @@ from build_readme_assets import DARK, LIGHT, climb_icon, text_path  # noqa: E402
 
 W, H = 2560, 1280
 PHONE_W, PHONE_H, BEZEL = 520, 924, 16  # A 540 x 960 screenshot, shown at 96 %.
-CHIPS = ["No internet", "29 progressions", "10 languages"]
+CHIPS = ["No internet", "54 progressions", "10 languages"]
 
 
 def image(path):
