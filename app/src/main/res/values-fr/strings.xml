@@ -62,7 +62,7 @@
     <string name="dynamic_type">Répétitions</string>
     <string name="isometric_type">Temps</string>
     <string name="exercise_type_dynamic">Répétitions</string>
-    <string name="exercise_type_isometric">Maintien</string>
+    <string name="exercise_type_isometric">Chronométré</string>
     <!-- View Screen -->
     <string name="no_records_yet">Aucun enregistrement pour le moment</string>
     <string name="unknown_exercise">Exercice Inconnu</string>
@@ -477,8 +477,8 @@
     <string name="nav_discard">Abandonner</string>
     <string name="nav_resume">Reprendre</string>
     <string name="nav_skipped">Sauté</string>
-    <string name="nav_type_dynamic_short">Dyn</string>
-    <string name="nav_type_isometric_short">Iso</string>
+    <string name="nav_type_dynamic_short">Rép.</string>
+    <string name="nav_type_isometric_short">Temps</string>
     <!-- Loop Feature -->
     <string name="loop_round_rest">Repos de tour</string>
     <string name="loop_round_current">Tour %1$d/%2$d</string>
@@ -591,7 +591,7 @@
     <string name="share_import_added_skipped">%1$s, %2$s</string>
     <string name="share_import_errors">Erreurs (%1$d)</string>
     <string name="exercise_type_dynamic_description">Par exemple : pompes, tractions… Comptées en répétitions.</string>
-    <string name="exercise_type_isometric_description">Par exemple : planche, équerre… Comptées en temps.</string>
+    <string name="exercise_type_isometric_description">Par exemple : planche, équerre, jumping jacks. Comptées en temps.</string>
     <string name="import_anomalies_notice">Éléments ne correspondant pas au format de l\'application : %1$d. Ils seront importés tels quels.</string>
     <string name="db_unavailable_title">Impossible d\'ouvrir tes données d\'entraînement</string>
     <string name="db_unavailable_unsupported">Cette base de données (version %1$d) a été créée par une version de l\'application que cette version ne peut pas mettre à jour. Rien n\'a été modifié ni supprimé.</string>
@@ -675,7 +675,7 @@
     <string name="workout_summary_title">Entraînement terminé</string>
     <string name="summary_sets">Séries</string>
     <string name="summary_reps">Répétitions</string>
-    <string name="summary_hold">Maintien</string>
+    <string name="summary_hold">Temps</string>
     <string name="summary_time">Durée</string>
     <string name="summary_last_time">La dernière fois : %1$s</string>
     <string name="summary_new_best">Nouveau record : %1$s, %2$s</string>

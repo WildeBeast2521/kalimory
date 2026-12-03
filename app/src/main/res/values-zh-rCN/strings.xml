@@ -62,7 +62,7 @@
     <string name="dynamic_type">次数</string>
     <string name="isometric_type">时间</string>
     <string name="exercise_type_dynamic">次数</string>
-    <string name="exercise_type_isometric">静力保持</string>
+    <string name="exercise_type_isometric">计时</string>
     <!-- View Screen -->
     <string name="no_records_yet">还没有记录</string>
     <string name="unknown_exercise">未知动作</string>
@@ -476,7 +476,7 @@
     <string name="nav_resume">继续</string>
     <string name="nav_skipped">已跳过</string>
     <string name="nav_type_dynamic_short">次数</string>
-    <string name="nav_type_isometric_short">静态</string>
+    <string name="nav_type_isometric_short">计时</string>
     <!-- Loop Feature -->
     <string name="loop_round_rest">回合休息</string>
     <string name="loop_round_current">回合 %1$d/%2$d</string>
@@ -674,7 +674,7 @@
     <string name="workout_summary_title">训练完成</string>
     <string name="summary_sets">组数</string>
     <string name="summary_reps">次数</string>
-    <string name="summary_hold">保持</string>
+    <string name="summary_hold">时间</string>
     <string name="summary_time">时长</string>
     <string name="summary_last_time">上次：%1$s</string>
     <string name="summary_new_best">新纪录：%1$s，%2$s</string>
@@ -832,7 +832,7 @@
     <string name="delete_exercise_used_in_intervals">• 间歇训练：%s</string>
     <string name="delete_exercise_used_in_programs">• 训练计划：%s</string>
     <string name="exercise_type_dynamic_description">如俯卧撑、引体向上。按次数记录。</string>
-    <string name="exercise_type_isometric_description">如平板支撑、L 型支撑。按保持时间记录。</string>
+    <string name="exercise_type_isometric_description">如平板支撑、L 型支撑、开合跳。按时间记录。</string>
     <string name="legend_weight">负重</string>
     <string name="nav_check_set">将该组标记为完成</string>
     <string name="nav_step_decrement">减少</string>
