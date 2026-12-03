@@ -654,4 +654,26 @@
     <string name="cat_wrist_prep_finger_lifts">Elevación de dedos a cuatro patas</string>
     <string name="cat_wrist_prep_finger_lifts_desc">A cuatro patas con las caderas atrás hacia los talones, levantar todos los dedos del suelo mientras las palmas siguen apoyadas.</string>
     <string name="cat_wrist_prep_finger_lifts_cues">Siéntate hacia atrás para que haya poco peso sobre las manos\nMantén en el suelo la base de las manos\nSube y baja despacio; cada elevación cuenta como una; para si duele</string>
+    <string name="cat_chain_standing_hinge">Bisagra de cadera de pie</string>
+    <string name="cat_standing_hinge_wall_touch">Bisagra en la pared</string>
+    <string name="cat_standing_hinge_wall_touch_desc">De pie de espaldas a una pared, a un pie de distancia, empujar las caderas hacia atrás hasta tocarla y volver a erguirse.</string>
+    <string name="cat_standing_hinge_wall_touch_cues">Rodillas ligeramente flexionadas, espinillas casi verticales\nMantén la espalda larga mientras las caderas van hacia atrás\nAcércate a la pared para llegar solo hasta donde resulte cómodo</string>
+    <string name="cat_standing_hinge_good_morning">Good morning con peso corporal</string>
+    <string name="cat_standing_hinge_good_morning_desc">Con las manos cruzadas sobre el pecho, inclinar el tronco hacia delante desde las caderas con la espalda larga y luego empujar las caderas hacia delante para subir.</string>
+    <string name="cat_standing_hinge_good_morning_cues">Pies a la anchura de las caderas, rodillas ligeramente flexionadas\nLas caderas van hacia atrás; la espalda se mantiene larga\nBaja solo hasta donde resulte cómodo, como mucho hasta tener la espalda horizontal</string>
+    <string name="cat_standing_hinge_staggered">Bisagra con pies escalonados</string>
+    <string name="cat_standing_hinge_staggered_desc">Inclinarse hacia delante desde las caderas con un pie medio paso atrás sobre las puntas como apoyo, de modo que la pierna delantera soporte casi todo el peso.</string>
+    <string name="cat_standing_hinge_staggered_cues">Los dedos del pie trasero tocan el suelo solo para el equilibrio\nEmpuja con el talón delantero, caderas de frente\nBaja solo hasta donde resulte cómodo y luego cambia de pierna</string>
+    <string name="cat_standing_hinge_supported_single">Bisagra a una pierna con apoyo</string>
+    <string name="cat_standing_hinge_supported_single_desc">De pie sobre una pierna con una mano en una pared a tu lado, inclinarse hacia delante desde la cadera mientras la pierna libre se estira recta hacia atrás.</string>
+    <string name="cat_standing_hinge_supported_single_cues">Yemas de los dedos en la pared, solo para el equilibrio\nTu cuerpo y la pierna libre forman una sola línea recta\nInclínate solo hasta donde resulte cómodo y luego cambia de pierna</string>
+    <string name="cat_standing_hinge_single">Bisagra a una pierna</string>
+    <string name="cat_standing_hinge_single_desc">En equilibrio sobre una pierna sin apoyo, inclinarse hacia delante desde la cadera mientras la otra pierna se estira hacia atrás y luego volver a erguirse.</string>
+    <string name="cat_standing_hinge_single_cues">Rodilla de apoyo ligeramente flexionada, pie agarrado al suelo\nCaderas niveladas; las puntas del pie trasero hacia el suelo\nInclínate solo hasta donde resulte cómodo y luego cambia de pierna</string>
+    <string name="cat_standing_hinge_t_hold">T isométrica a una pierna</string>
+    <string name="cat_standing_hinge_t_hold_desc">En equilibrio sobre una pierna con el cuerpo y la pierna libre paralelos al suelo y los brazos abiertos a los lados como una T.</string>
+    <string name="cat_standing_hinge_t_hold_cues">Rodilla de apoyo ligeramente flexionada, caderas paralelas al suelo\nAleja el talón trasero y la cabeza entre sí\nBaja solo hasta donde resulte cómodo; el objetivo es quedar horizontal, y luego cambia de pierna</string>
+    <string name="cat_standing_hinge_long_lever">Bisagra a una pierna con palanca larga</string>
+    <string name="cat_standing_hinge_long_lever_desc">Inclinarse hacia delante sobre una pierna con ambos brazos estirados al frente por encima de la cabeza, lo que alarga la palanca y exige más a la parte posterior de la cadera.</string>
+    <string name="cat_standing_hinge_long_lever_cues">Brazos junto a las orejas, cuerpo y pierna trasera en línea\nMuévete despacio, unos tres segundos en cada sentido\nBaja solo hasta donde resulte cómodo y luego cambia de pierna</string>
 </resources>

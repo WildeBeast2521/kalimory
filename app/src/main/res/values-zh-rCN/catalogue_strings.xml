@@ -654,4 +654,26 @@
     <string name="cat_wrist_prep_finger_lifts">四点跪姿抬手指</string>
     <string name="cat_wrist_prep_finger_lifts_desc">四点跪姿，髋部向脚跟方向后移，把所有手指抬离地面，手掌保持贴地。</string>
     <string name="cat_wrist_prep_finger_lifts_cues">向后坐，让手上承受的重量很少\n手掌根部保持贴地\n缓慢抬起放下；每抬一次算一次；感到疼痛就停止</string>
+    <string name="cat_chain_standing_hinge">站姿髋铰链</string>
+    <string name="cat_standing_hinge_wall_touch">靠墙髋铰链</string>
+    <string name="cat_standing_hinge_wall_touch_desc">背对墙站立，离墙一脚长，向后推髋直到碰到墙，然后重新站直。</string>
+    <string name="cat_standing_hinge_wall_touch_cues">膝盖微屈，小腿几乎垂直\n髋部后移时背部保持伸长\n站得离墙近一点，只伸到舒适的范围</string>
+    <string name="cat_standing_hinge_good_morning">徒手早安式</string>
+    <string name="cat_standing_hinge_good_morning_desc">双手交叉放在胸前，背部保持伸长，从髋部向前倾上身，然后向前推髋站起。</string>
+    <string name="cat_standing_hinge_good_morning_cues">双脚与髋同宽，膝盖微屈\n髋部向后，背部保持伸长\n只在舒适范围内下降，最多到背部水平</string>
+    <string name="cat_standing_hinge_staggered">错步髋铰链</string>
+    <string name="cat_standing_hinge_staggered_desc">从髋部向前倾，一只脚向后半步，脚尖点地作支撑，让前腿承担大部分体重。</string>
+    <string name="cat_standing_hinge_staggered_cues">后脚脚尖只为保持平衡才点地\n用前脚脚跟发力，髋部朝前\n只在舒适范围内下降，然后换腿</string>
+    <string name="cat_standing_hinge_supported_single">扶墙单腿髋铰链</string>
+    <string name="cat_standing_hinge_supported_single_desc">单腿站立，一只手扶在身旁的墙上，从髋部向前倾，同时另一条腿笔直向后伸。</string>
+    <string name="cat_standing_hinge_supported_single_cues">指尖扶墙，只为保持平衡\n身体和另一条腿成一条直线\n只在舒适范围内前倾，然后换腿</string>
+    <string name="cat_standing_hinge_single">单腿髋铰链</string>
+    <string name="cat_standing_hinge_single_desc">不借助支撑单腿保持平衡，从髋部向前倾，同时另一条腿向后伸，然后站直。</string>
+    <string name="cat_standing_hinge_single_cues">支撑腿膝盖微屈，脚抓紧地面\n髋部保持水平；后脚脚尖指向地面\n只在舒适范围内前倾，然后换腿</string>
+    <string name="cat_standing_hinge_t_hold">单腿T字保持</string>
+    <string name="cat_standing_hinge_t_hold_desc">单腿保持平衡，身体和另一条腿与地面平行，双臂向两侧伸展成T字。</string>
+    <string name="cat_standing_hinge_t_hold_cues">支撑腿膝盖微屈，髋部正对地面\n让后脚脚跟和头部彼此远离\n只在舒适范围内下降；以水平为目标，然后换腿</string>
+    <string name="cat_standing_hinge_long_lever">长杠杆单腿髋铰链</string>
+    <string name="cat_standing_hinge_long_lever_desc">单腿向前倾，双臂向前伸过头顶，这会拉长杠杆，让髋部后侧更用力。</string>
+    <string name="cat_standing_hinge_long_lever_cues">手臂贴近耳朵，身体和后腿成一条直线\n缓慢移动，每个方向约三秒\n只在舒适范围内下降，然后换腿</string>
 </resources>
