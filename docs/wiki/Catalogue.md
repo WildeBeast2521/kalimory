@@ -2,7 +2,7 @@
 
 <!-- Generated from scripts/catalogue/catalogue_spec.py by scripts/catalogue/generate_catalogue.py. Do not edit by hand. -->
 
-265 steps in 43 chains and 5 groups, written for this project. Each step has a starting standard and a move-on standard; they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.
+279 steps in 46 chains and 5 groups, written for this project. Each step has a starting standard and a move-on standard; they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.
 
 ## Push
 
@@ -80,6 +80,16 @@
 | 3. Close-hand knee push-up | 3 | 3 × 8 | 3 × 15 | triceps; chest, shoulders | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Triceps%20%E2%80%BA%20Close-hand%20knee%20push-up) |
 | 4. Kneeling sphinx push-up | 4 | 3 × 6 | 3 × 12 | triceps; shoulders, abdominals | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Triceps%20%E2%80%BA%20Kneeling%20sphinx%20push-up) |
 | 5. Sphinx push-up | 5 | 3 × 4 | 3 × 10 | triceps; shoulders, abdominals, chest | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Triceps%20%E2%80%BA%20Sphinx%20push-up) |
+
+### One-arm push-up path
+
+| Step | Level | Start | Move on | Muscles | Equipment | Builds on | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1. Staggered knee push-up | 3 | 3 × 6 | 3 × 12 | chest; triceps, shoulders | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=One-arm%20push-up%20path%20%E2%80%BA%20Staggered%20knee%20push-up) |
+| 2. Staggered push-up | 4 | 3 × 5 | 3 × 10 | chest; triceps, shoulders, abdominals | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=One-arm%20push-up%20path%20%E2%80%BA%20Staggered%20push-up) |
+| 3. Incline archer push-up | 4 | 3 × 5 | 3 × 10 | chest; triceps, shoulders | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=One-arm%20push-up%20path%20%E2%80%BA%20Incline%20archer%20push-up) |
+| 4. Uneven push-up | 5 | 3 × 4 | 3 × 8 | chest; triceps, shoulders, abdominals | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=One-arm%20push-up%20path%20%E2%80%BA%20Uneven%20push-up) |
+| 5. Incline one-arm push-up | 6 | 3 × 3 | 3 × 8 | chest, triceps; shoulders, abdominals | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=One-arm%20push-up%20path%20%E2%80%BA%20Incline%20one-arm%20push-up) |
 
 ## Pull
 
@@ -382,6 +392,25 @@
 | 5. High plank | 2 | 3 × 20 s | 3 × 45 s | abdominals; shoulders, glutes, triceps | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Plank%20foundations%20%E2%80%BA%20High%20plank) |
 | 6. Plank shoulder tap | 3 | 3 × 8 | 3 × 16 | abdominals; shoulders, glutes, triceps | none | Plank | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Plank%20foundations%20%E2%80%BA%20Plank%20shoulder%20tap) |
 | 7. Plank up-down | 3 | 3 × 6 | 3 × 12 | abdominals, triceps; shoulders, chest, glutes | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Plank%20foundations%20%E2%80%BA%20Plank%20up-down) |
+
+### Front core strength
+
+| Step | Level | Start | Move on | Muscles | Equipment | Builds on | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1. Straight-leg dead bug | 3 | 3 × 6 | 3 × 12 | abdominals | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Front%20core%20strength%20%E2%80%BA%20Straight-leg%20dead%20bug) |
+| 2. Long-lever plank | 4 | 3 × 15 s | 3 × 40 s | abdominals; shoulders, glutes | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Front%20core%20strength%20%E2%80%BA%20Long-lever%20plank) |
+| 3. Plank walkout | 4 | 3 × 5 | 3 × 10 | abdominals; shoulders, triceps | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Front%20core%20strength%20%E2%80%BA%20Plank%20walkout) |
+| 4. Body saw | 6 | 3 × 5 | 3 × 12 | abdominals; shoulders, lats | towel or sliders | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Front%20core%20strength%20%E2%80%BA%20Body%20saw) |
+
+### Twist resistance
+
+| Step | Level | Start | Move on | Muscles | Equipment | Builds on | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1. Plank arm reach | 3 | 3 × 6 | 3 × 12 | abdominals; shoulders, glutes | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Twist%20resistance%20%E2%80%BA%20Plank%20arm%20reach) |
+| 2. Side plank knee tuck | 4 | 3 × 6 | 3 × 12 | abdominals; shoulders, glutes, abductors | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Twist%20resistance%20%E2%80%BA%20Side%20plank%20knee%20tuck) |
+| 3. Plank arm-and-leg reach | 5 | 3 × 4 | 3 × 10 | abdominals; shoulders, glutes, lower back | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Twist%20resistance%20%E2%80%BA%20Plank%20arm-and-leg%20reach) |
+| 4. Feet-raised side plank | 5 | 3 × 10 s | 3 × 30 s | abdominals; shoulders, glutes, abductors | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Twist%20resistance%20%E2%80%BA%20Feet-raised%20side%20plank) |
+| 5. Feet-raised side hip lift | 6 | 3 × 5 | 3 × 12 | abdominals; shoulders, glutes, abductors | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Twist%20resistance%20%E2%80%BA%20Feet-raised%20side%20hip%20lift) |
 
 ## Conditioning
 
