@@ -1020,4 +1020,20 @@
     <string name="cat_balance_head_turn">الوقوف على ساق واحدة مع تدوير الرأس</string>
     <string name="cat_balance_head_turn_desc">الوقوف على قدم واحدة وتدوير الرأس ببطء إلى جانب ثم إلى الآخر بينما يبقى بقية الجسم ثابتًا.</string>
     <string name="cat_balance_head_turn_cues">قف في متناول جدار\nدوّر بقدر ما هو مريح فقط وتتبع العينان\nبدّل الساق بعد كل مجموعة</string>
+    <string name="cat_chain_cardio_timed">كارديو بالوقت</string>
+    <string name="cat_cardio_timed_march">المشي في المكان</string>
+    <string name="cat_cardio_timed_march_desc">المشي في المكان بإيقاع سهل مع رفع الركبتين وتحريك الذراعين، لمدة محددة.</string>
+    <string name="cat_cardio_timed_march_cues">قف منتصبًا وتنفس بانتظام\nارفع الركبتين بقدر ما هو مريح\nاختر إيقاعًا يتيح لك الكلام</string>
+    <string name="cat_cardio_timed_step_jack">النجمة دون قفز</string>
+    <string name="cat_cardio_timed_step_jack_desc">وضع قدم إلى الجانب بينما ترتفع الذراعان فوق الرأس، ثم العودة وتبديل الجانب، لمدة محددة.</string>
+    <string name="cat_cardio_timed_step_jack_cues">خطوة لا قفزة\nترتفع الذراعان بينما تخرج القدم للجانب\nحافظ على إيقاع ثابت وتنفس</string>
+    <string name="cat_cardio_timed_jumping_jacks">قفزات النجمة</string>
+    <string name="cat_cardio_timed_jumping_jacks_desc">القفز بفتح القدمين بينما ترتفع الذراعان فوق الرأس، ثم ضمهما، لمدة محددة.</string>
+    <string name="cat_cardio_timed_jumping_jacks_cues">اهبط برفق على مقدمة القدمين\nانتقل إلى النجمة دون قفز إن آلمك الهبوط\nحافظ على إيقاع ثابت</string>
+    <string name="cat_cardio_timed_high_knees">رفع الركبتين عاليًا</string>
+    <string name="cat_cardio_timed_high_knees_desc">الركض في المكان مع رفع كل ركبة نحو مستوى الورك، لمدة محددة.</string>
+    <string name="cat_cardio_timed_high_knees_cues">ابقَ منتصبًا واهبط برفق\nارفع ركبتيك مع حركة الذراعين\nانتقل إلى المشي في المكان إن اضطرب تنفسك</string>
+    <string name="cat_cardio_timed_mountain_climber">متسلق الجبال</string>
+    <string name="cat_cardio_timed_mountain_climber_desc">من وضع البلانك العالي، سحب الركبتين نحو الصدر بالتناوب، لمدة محددة.</string>
+    <string name="cat_cardio_timed_mountain_climber_cues">اليدان تحت الكتفين والجسم في خط واحد\nأبقِ الوركين مستويين\nأبطئ إن بدأ الوركان بالارتداد</string>
 </resources>

@@ -1020,4 +1020,20 @@
     <string name="cat_balance_head_turn">Équilibre sur une jambe, rotations de tête</string>
     <string name="cat_balance_head_turn_desc">Debout sur un pied, tourner lentement la tête d’un côté puis de l’autre, le reste du corps restant immobile.</string>
     <string name="cat_balance_head_turn_cues">Tenez-vous à portée d’un mur\nTournez seulement autant que c’est confortable, les yeux suivent\nChangez de jambe à chaque série</string>
+    <string name="cat_chain_cardio_timed">Cardio chronométré</string>
+    <string name="cat_cardio_timed_march">Marche sur place</string>
+    <string name="cat_cardio_timed_march_desc">Marcher sur place à allure tranquille, genoux levés et bras balancés, pendant une durée donnée.</string>
+    <string name="cat_cardio_timed_march_cues">Tenez-vous droit et respirez régulièrement\nMontez les genoux aussi haut que c’est confortable\nGardez une allure qui permet de parler</string>
+    <string name="cat_cardio_timed_step_jack">Step jack</string>
+    <string name="cat_cardio_timed_step_jack_desc">Poser un pied sur le côté pendant que les bras montent au-dessus de la tête, puis revenir et changer de côté, pendant une durée donnée.</string>
+    <string name="cat_cardio_timed_step_jack_cues">Faites un pas, ne sautez pas\nLes bras montent quand le pied part sur le côté\nGardez un rythme régulier et respirez</string>
+    <string name="cat_cardio_timed_jumping_jacks">Jumping jacks</string>
+    <string name="cat_cardio_timed_jumping_jacks_desc">Sauter pieds écartés pendant que les bras montent au-dessus de la tête, puis pieds joints, pendant une durée donnée.</string>
+    <string name="cat_cardio_timed_jumping_jacks_cues">Réceptionnez-vous en douceur sur l’avant des pieds\nPassez aux step jacks si la réception fait mal\nGardez un rythme régulier</string>
+    <string name="cat_cardio_timed_high_knees">Montées de genoux</string>
+    <string name="cat_cardio_timed_high_knees_desc">Courir sur place en montant chaque genou vers la hauteur des hanches, pendant une durée donnée.</string>
+    <string name="cat_cardio_timed_high_knees_cues">Restez droit et réceptionnez-vous en douceur\nMontez les genoux, bras en mouvement\nPassez à la marche si votre respiration devient saccadée</string>
+    <string name="cat_cardio_timed_mountain_climber">Mountain climbers</string>
+    <string name="cat_cardio_timed_mountain_climber_desc">En planche haute, ramener les genoux tour à tour vers la poitrine, pendant une durée donnée.</string>
+    <string name="cat_cardio_timed_mountain_climber_cues">Mains sous les épaules, corps en ligne\nGardez les hanches à niveau\nRalentissez si les hanches se mettent à rebondir</string>
 </resources>
