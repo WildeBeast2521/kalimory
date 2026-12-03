@@ -143,7 +143,7 @@
     <string name="cat_chain_core">Кор</string>
     <string name="cat_core_dead_bug">Мертвий жук</string>
     <string name="cat_core_dead_bug_desc">Лежачи на спині з піднятими руками й колінами, опускайте протилежні руку й ногу, тримаючи спину рівною.</string>
-    <string name="cat_core_dead_bug_cues">Притисніть поперек до підлоги\nРухайтеся повільно, видихайте під час витягування\nЧергуйте боки</string>
+    <string name="cat_core_dead_bug_cues">Притисніть поперек до підлоги\nРухайтеся повільно, видихайте під час витягування\nЧергуйте боки; кожен бік вважається одним повторенням</string>
     <string name="cat_core_plank">Планка</string>
     <string name="cat_core_plank_desc">Утримання рівного тіла на передпліччях і носках.</string>
     <string name="cat_core_plank_cues">Лікті під плечима\nНапружте сідниці й живіт\nНе давайте тазу провисати</string>
@@ -396,13 +396,13 @@
     <string name="cat_rotation_russian_twist_cues">Відхиляйтеся назад із прямою спиною\nПовертайте плечі, а не лише руки\nКожен бік рахується за раз</string>
     <string name="cat_rotation_lying_wiper">Двірники лежачи</string>
     <string name="cat_rotation_lying_wiper_desc">Лежачи на спині з піднятими прямими ногами, опускайте їх в один бік, потім в інший.</string>
-    <string name="cat_rotation_lying_wiper_cues">Руки широко, плечі на підлозі\nНоги разом\nОпускайте лише наскільки контролюєте</string>
+    <string name="cat_rotation_lying_wiper_cues">Руки широко, плечі на підлозі\nНоги разом; кожен бік вважається одним повторенням\nОпускайте лише наскільки контролюєте</string>
     <string name="cat_rotation_hanging_knee_wiper">Двірники у висі з колінами</string>
     <string name="cat_rotation_hanging_knee_wiper_desc">У висі з колінами біля грудей переводьте їх з боку на бік.</string>
-    <string name="cat_rotation_hanging_knee_wiper_cues">Коліна весь час високо\nПовертайтеся від талії\nНе розгойдуйте тіло</string>
+    <string name="cat_rotation_hanging_knee_wiper_cues">Коліна весь час високо\nПовертайтеся від талії; кожен бік вважається одним повторенням\nНе розгойдуйте тіло</string>
     <string name="cat_rotation_hanging_wiper">Двірники у висі</string>
     <string name="cat_rotation_hanging_wiper_desc">У висі з ногами біля поперечини переводьте прямі ноги з боку на бік.</string>
-    <string name="cat_rotation_hanging_wiper_cues">Стопи біля поперечини\nНоги прямі й разом\nПовільно й підконтрольно</string>
+    <string name="cat_rotation_hanging_wiper_cues">Стопи біля поперечини\nНоги прямі й разом\nПовільно й підконтрольно; кожен бік вважається одним повторенням</string>
     <string name="cat_chain_back_ext">Розгинання спини</string>
     <string name="cat_chain_grip">Хват</string>
     <string name="cat_push_pseudo_planche">Віджимання псевдопланш</string>
@@ -425,7 +425,7 @@
     <string name="cat_handstand_one_arm_cues">Спершу повністю перенесіть вагу на одну руку\nРозведіть ноги, щоб тримати баланс\nКоригуйте пальцями</string>
     <string name="cat_back_ext_bird_dog">Птах-собака</string>
     <string name="cat_back_ext_bird_dog_desc">Навкарачки витягніть одну руку вперед і протилежну ногу назад, потім змініть.</string>
-    <string name="cat_back_ext_bird_dog_cues">Спина рівна, таз рівно\nТягніться далеко, а не високо\nПауза, потім змініть бік</string>
+    <string name="cat_back_ext_bird_dog_cues">Спина рівна, таз рівно\nТягніться далеко, а не високо\nПауза, потім змініть бік; кожен бік вважається одним повторенням</string>
     <string name="cat_back_ext_superman">Утримання «супермен»</string>
     <string name="cat_back_ext_superman_desc">Лежачи на животі, одночасно підніміть руки, груди й ноги від підлоги.</string>
     <string name="cat_back_ext_superman_cues">Погляд у підлогу, шия довга\nСтисніть сідниці\nПіднімайтеся як одне ціле</string>
@@ -863,7 +863,7 @@
     <string name="cat_chain_front_core">Сила передніх м\'язів кора</string>
     <string name="cat_front_core_straight_leg_bug">Мертвий жук із прямою ногою</string>
     <string name="cat_front_core_straight_leg_bug_desc">Лежачи на спині з піднятими руками й ногами, опускати пряму ногу й протилежну руку, зберігаючи спину пласкою.</string>
-    <string name="cat_front_core_straight_leg_bug_cues">Притискайте поперек до підлоги\nОпускайте лише доки спина лишається на підлозі\nЧергуйте боки, видихаючи під час витягування</string>
+    <string name="cat_front_core_straight_leg_bug_cues">Притискайте поперек до підлоги\nОпускайте лише доки спина лишається на підлозі\nЧергуйте боки, видихаючи під час витягування; кожен бік вважається одним повторенням</string>
     <string name="cat_front_core_long_lever">Планка з довгим важелем</string>
     <string name="cat_front_core_long_lever_desc">На передпліччях і носках з ліктями на довжину долоні попереду плечей утримувати тіло прямим.</string>
     <string name="cat_front_core_long_lever_cues">Починайте з ліктями трохи попереду й за тижні виносьте їх далі вперед\nНапружте сідниці й опустіть ребра вниз\nЗакінчіть підхід, якщо поперек починає прогинатися</string>
@@ -882,7 +882,7 @@
     <string name="cat_twist_control_knee_tuck_cues">Лікоть під плечем\nТримайте таз піднятим, поки рухається коліно\nРухайтеся повільно, потім змініть бік</string>
     <string name="cat_twist_control_arm_leg_reach">Планка з витягуванням руки й ноги</string>
     <string name="cat_twist_control_arm_leg_reach_desc">На руках і носках із широко розставленими стопами злегка піднімати руку й протилежну ногу та затримуватися, поки таз лишається рівним.</string>
-    <string name="cat_twist_control_arm_leg_reach_cues">Спочатку стопи широко, за тижні зближуйте їх\nПіднімайте кожну кінцівку лише на долоню\nЗатримайтеся, опустіть, потім змініть бік</string>
+    <string name="cat_twist_control_arm_leg_reach_cues">Спочатку стопи широко, за тижні зближуйте їх\nПіднімайте кожну кінцівку лише на долоню\nЗатримайтеся, опустіть, потім змініть бік; кожен бік вважається одним повторенням</string>
     <string name="cat_twist_control_feet_raised">Бічна планка зі стопами на підвищенні</string>
     <string name="cat_twist_control_feet_raised_desc">Спираючись на передпліччя, зі стопами одна на одній на низькій лаві та прямим тілом, утримувати таз піднятим.</string>
     <string name="cat_twist_control_feet_raised_cues">Лікоть під плечем, стопи одна на одній на лаві\nТіло в одну лінію від голови до стоп\nОпустіться, коли таз почне провисати</string>

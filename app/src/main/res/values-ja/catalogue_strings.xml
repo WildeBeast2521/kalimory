@@ -143,7 +143,7 @@
     <string name="cat_chain_core">体幹</string>
     <string name="cat_core_dead_bug">デッドバグ</string>
     <string name="cat_core_dead_bug_desc">仰向けで腕と膝を上げ、背中を平らに保ったまま対角の腕と脚を下ろします。</string>
-    <string name="cat_core_dead_bug_cues">腰を床に押しつける\nゆっくり動き、伸ばすときに息を吐く\n左右交互に</string>
+    <string name="cat_core_dead_bug_cues">腰を床に押しつける\nゆっくり動き、伸ばすときに息を吐く\n左右交互に。片側ごとに1回と数える</string>
     <string name="cat_core_plank">プランク</string>
     <string name="cat_core_plank_desc">前腕とつま先で体をまっすぐに保ちます。</string>
     <string name="cat_core_plank_cues">肘は肩の真下\nお尻を締め、お腹を固める\n腰を落とさない</string>
@@ -396,13 +396,13 @@
     <string name="cat_rotation_russian_twist_cues">背中をまっすぐにして後ろへ傾く\n腕だけでなく肩をひねる\n片側ごとに1回と数える</string>
     <string name="cat_rotation_lying_wiper">ライイング・ワイパー</string>
     <string name="cat_rotation_lying_wiper_desc">仰向けで脚をまっすぐ上げ、片側へ、次に反対側へ下ろします。</string>
-    <string name="cat_rotation_lying_wiper_cues">腕を大きく広げ、肩は床に\n脚はそろえる\nコントロールできる深さまで</string>
+    <string name="cat_rotation_lying_wiper_cues">腕を大きく広げ、肩は床に\n脚はそろえる。片側ごとに1回と数える\nコントロールできる深さまで</string>
     <string name="cat_rotation_hanging_knee_wiper">ハンギング・ニーワイパー</string>
     <string name="cat_rotation_hanging_knee_wiper_desc">ぶら下がって膝を胸まで上げ、左右に振ります。</string>
-    <string name="cat_rotation_hanging_knee_wiper_cues">ずっと膝を高く保つ\n腰からひねる\n体を揺らさない</string>
+    <string name="cat_rotation_hanging_knee_wiper_cues">ずっと膝を高く保つ\n腰からひねる。片側ごとに1回と数える\n体を揺らさない</string>
     <string name="cat_rotation_hanging_wiper">ハンギング・ワイパー</string>
     <string name="cat_rotation_hanging_wiper_desc">ぶら下がって足をバーまで上げ、伸ばした脚を左右に振ります。</string>
-    <string name="cat_rotation_hanging_wiper_cues">足はバーの近くに\n脚は伸ばしてそろえる\nゆっくりコントロールして</string>
+    <string name="cat_rotation_hanging_wiper_cues">足はバーの近くに\n脚は伸ばしてそろえる\nゆっくりコントロールして。片側ごとに1回と数える</string>
     <string name="cat_chain_back_ext">バックエクステンション</string>
     <string name="cat_chain_grip">握力</string>
     <string name="cat_push_pseudo_planche">プセウドプランシェ・プッシュアップ</string>
@@ -425,7 +425,7 @@
     <string name="cat_handstand_one_arm_cues">先に体重を片手に完全に移す\n脚を開くとバランスが取りやすい\n指で微調整する</string>
     <string name="cat_back_ext_bird_dog">バードドッグ</string>
     <string name="cat_back_ext_bird_dog_desc">四つんばいで片腕を前、反対の脚を後ろへ伸ばし、入れ替えます。</string>
-    <string name="cat_back_ext_bird_dog_cues">背中は平ら、腰は水平\n高くではなく遠くへ伸ばす\n止めてから左右を替える</string>
+    <string name="cat_back_ext_bird_dog_cues">背中は平ら、腰は水平\n高くではなく遠くへ伸ばす\n止めてから左右を替える。片側ごとに1回と数える</string>
     <string name="cat_back_ext_superman">スーパーマンホールド</string>
     <string name="cat_back_ext_superman_desc">うつ伏せで腕、胸、脚を同時に床から持ち上げます。</string>
     <string name="cat_back_ext_superman_cues">視線は床、首は長く\nお尻を締める\nひとかたまりで持ち上げる</string>
@@ -863,7 +863,7 @@
     <string name="cat_chain_front_core">体幹（前面）の強化</string>
     <string name="cat_front_core_straight_leg_bug">脚を伸ばしたデッドバグ</string>
     <string name="cat_front_core_straight_leg_bug_desc">仰向けで腕と脚を上に向け、まっすぐな脚と反対の腕を下ろします。背中は平らなままです。</string>
-    <string name="cat_front_core_straight_leg_bug_cues">腰を床に押しつけたままにする\n背中が床につく範囲まで下ろす\n左右交互に、伸ばすとき息を吐く</string>
+    <string name="cat_front_core_straight_leg_bug_cues">腰を床に押しつけたままにする\n背中が床につく範囲まで下ろす\n左右交互に、伸ばすとき息を吐く。片側ごとに1回と数える</string>
     <string name="cat_front_core_long_lever">ロングレバープランク</string>
     <string name="cat_front_core_long_lever_desc">前腕とつま先で、肘を肩より手の長さ分前に置き、体をまっすぐに保ちます。</string>
     <string name="cat_front_core_long_lever_cues">肘は少し前から始め、数週間かけて前へ出す\nお尻を締めて肋骨を下げる\n腰が落ち始めたらセットを終える</string>
@@ -882,7 +882,7 @@
     <string name="cat_twist_control_knee_tuck_cues">肘は肩の真下\n膝が動く間、腰は上げたまま\nゆっくり動き、左右を替える</string>
     <string name="cat_twist_control_arm_leg_reach">プランクの腕脚リーチ</string>
     <string name="cat_twist_control_arm_leg_reach_desc">手とつま先で足を広げ、片腕と反対の脚を少し持ち上げて止めます。腰は水平のままです。</string>
-    <string name="cat_twist_control_arm_leg_reach_cues">最初は足を広く、数週間かけて近づける\n各手足は手のひら1つ分だけ上げる\n止めて、下ろして、左右を替える</string>
+    <string name="cat_twist_control_arm_leg_reach_cues">最初は足を広く、数週間かけて近づける\n各手足は手のひら1つ分だけ上げる\n止めて、下ろして、左右を替える。片側ごとに1回と数える</string>
     <string name="cat_twist_control_feet_raised">足を高くしたサイドプランク</string>
     <string name="cat_twist_control_feet_raised_desc">前腕で体を支え、足を重ねて低いベンチにのせ、体をまっすぐにして腰を上げ続けます。</string>
     <string name="cat_twist_control_feet_raised_cues">肘は肩の真下、足はベンチの上で重ねる\n頭から足まで一直線に\n腰が落ち始めたら下りる</string>
