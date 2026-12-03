@@ -2,7 +2,7 @@
 
 <!-- Generated from scripts/catalogue/catalogue_spec.py by scripts/catalogue/generate_catalogue.py. Do not edit by hand. -->
 
-212 steps in 34 chains and 5 groups, written for this project. Each step has a starting standard and a move-on standard; they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.
+232 steps in 37 chains and 5 groups, written for this project. Each step has a starting standard and a move-on standard; they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.
 
 ## Push
 
@@ -216,6 +216,17 @@
 | 6. Single-leg T hold | 4 | 3 × 10 s | 3 × 30 s | hamstrings, glutes; lower back, abductors, abdominals | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Standing%20hinge%20%E2%80%BA%20Single-leg%20T%20hold) |
 | 7. Long-lever single-leg hinge | 4 | 3 × 5 | 3 × 10 | hamstrings, glutes; lower back, abductors, abdominals, shoulders | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Standing%20hinge%20%E2%80%BA%20Long-lever%20single-leg%20hinge) |
 
+### Step-ups and step-downs
+
+| Step | Level | Start | Move on | Muscles | Equipment | Builds on | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1. Supported step-up | 1 | 3 × 8 | 3 × 15 | quadriceps, glutes; hamstrings, calves | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Step-ups%20and%20step-downs%20%E2%80%BA%20Supported%20step-up) |
+| 2. Step-up | 2 | 3 × 8 | 3 × 15 | quadriceps, glutes; hamstrings, calves | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Step-ups%20and%20step-downs%20%E2%80%BA%20Step-up) |
+| 3. Lateral step-up | 2 | 3 × 8 | 3 × 15 | quadriceps, glutes; abductors, hamstrings | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Step-ups%20and%20step-downs%20%E2%80%BA%20Lateral%20step-up) |
+| 4. Supported step-down | 2 | 3 × 6 | 3 × 12 | quadriceps, glutes; hamstrings, calves | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Step-ups%20and%20step-downs%20%E2%80%BA%20Supported%20step-down) |
+| 5. Slow step-down | 3 | 3 × 6 | 3 × 12 | quadriceps, glutes; hamstrings, calves | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Step-ups%20and%20step-downs%20%E2%80%BA%20Slow%20step-down) |
+| 6. Lateral step-down | 4 | 3 × 6 | 3 × 12 | quadriceps, glutes; abductors, hamstrings | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Step-ups%20and%20step-downs%20%E2%80%BA%20Lateral%20step-down) |
+
 ## Core
 
 ### Core
@@ -284,6 +295,30 @@
 | 2. Lying windshield wiper | 4 | 3 × 6 | 3 × 12 | abdominals; lower back | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Rotation%20%E2%80%BA%20Lying%20windshield%20wiper) |
 | 3. Hanging knee wiper | 6 | 3 × 5 | 3 × 10 | abdominals; forearms, lats | pull-up bar | Hanging knee raise | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Rotation%20%E2%80%BA%20Hanging%20knee%20wiper) |
 | 4. Hanging windshield wiper | 8 | 3 × 3 | 3 × 8 | abdominals; forearms, lats | pull-up bar | Toes to bar | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Rotation%20%E2%80%BA%20Hanging%20windshield%20wiper) |
+
+### Crunch
+
+| Step | Level | Start | Move on | Muscles | Equipment | Builds on | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1. Thigh-slide crunch | 1 | 3 × 8 | 3 × 15 | abdominals | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Crunch%20%E2%80%BA%20Thigh-slide%20crunch) |
+| 2. Reverse crunch | 2 | 3 × 8 | 3 × 15 | abdominals | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Crunch%20%E2%80%BA%20Reverse%20crunch) |
+| 3. Arms-crossed crunch | 2 | 3 × 10 | 3 × 20 | abdominals | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Crunch%20%E2%80%BA%20Arms-crossed%20crunch) |
+| 4. Double crunch | 3 | 3 × 8 | 3 × 15 | abdominals | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Crunch%20%E2%80%BA%20Double%20crunch) |
+| 5. Long-lever slow crunch | 3 | 3 × 6 | 3 × 12 | abdominals | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Crunch%20%E2%80%BA%20Long-lever%20slow%20crunch) |
+| 6. Straight-leg hip lift | 3 | 3 × 6 | 3 × 12 | abdominals | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Crunch%20%E2%80%BA%20Straight-leg%20hip%20lift) |
+| 7. Slow roll-up | 4 | 3 × 4 | 3 × 10 | abdominals | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Crunch%20%E2%80%BA%20Slow%20roll-up) |
+
+### Plank foundations
+
+| Step | Level | Start | Move on | Muscles | Equipment | Builds on | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1. Wall plank | 1 | 3 × 20 s | 3 × 60 s | abdominals; shoulders, glutes | wall | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Plank%20foundations%20%E2%80%BA%20Wall%20plank) |
+| 2. Incline plank | 1 | 3 × 15 s | 3 × 45 s | abdominals; shoulders, glutes, triceps | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Plank%20foundations%20%E2%80%BA%20Incline%20plank) |
+| 3. High plank on knees | 1 | 3 × 15 s | 3 × 45 s | abdominals; shoulders, triceps | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Plank%20foundations%20%E2%80%BA%20High%20plank%20on%20knees) |
+| 4. Forearm plank on knees | 1 | 3 × 15 s | 3 × 45 s | abdominals; shoulders, glutes | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Plank%20foundations%20%E2%80%BA%20Forearm%20plank%20on%20knees) |
+| 5. High plank | 2 | 3 × 20 s | 3 × 45 s | abdominals; shoulders, glutes, triceps | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Plank%20foundations%20%E2%80%BA%20High%20plank) |
+| 6. Plank shoulder tap | 3 | 3 × 8 | 3 × 16 | abdominals; shoulders, glutes, triceps | none | Plank | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Plank%20foundations%20%E2%80%BA%20Plank%20shoulder%20tap) |
+| 7. Plank up-down | 3 | 3 × 6 | 3 × 12 | abdominals, triceps; shoulders, chest, glutes | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Plank%20foundations%20%E2%80%BA%20Plank%20up-down) |
 
 ## Conditioning
 
