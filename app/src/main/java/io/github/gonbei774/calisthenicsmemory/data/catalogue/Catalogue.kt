@@ -88,6 +88,20 @@ object Catalogue {
             "vpush", R.string.cat_chain_vpush, MovementPattern.VERTICAL_PUSH,
             listOf(
                 CatalogueStep(
+                    "vpush.pike_hold", "vpush", R.string.cat_vpush_pike_hold, R.string.cat_vpush_pike_hold_desc, R.string.cat_vpush_pike_hold_cues,
+                    ISOMETRIC, BILATERAL, difficulty = 2,
+                    working = Standard(3, 15), moveOn = Standard(3, 40),
+                    primaryMuscles = setOf(Muscle.SHOULDERS), secondaryMuscles = setOf(Muscle.TRICEPS, Muscle.ABDOMINALS),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "vpush.bench_pike", "vpush", R.string.cat_vpush_bench_pike, R.string.cat_vpush_bench_pike_desc, R.string.cat_vpush_bench_pike_cues,
+                    DYNAMIC, BILATERAL, difficulty = 2,
+                    working = Standard(3, 6), moveOn = Standard(3, 12),
+                    primaryMuscles = setOf(Muscle.SHOULDERS), secondaryMuscles = setOf(Muscle.TRICEPS, Muscle.CHEST),
+                    equipment = setOf(Equipment.BENCH),
+                ),
+                CatalogueStep(
                     "vpush.pike", "vpush", R.string.cat_vpush_pike, R.string.cat_vpush_pike_desc, R.string.cat_vpush_pike_cues,
                     DYNAMIC, BILATERAL, difficulty = 3,
                     working = Standard(3, 5), moveOn = Standard(3, 10),
@@ -1082,6 +1096,13 @@ object Catalogue {
                     DYNAMIC, BILATERAL, difficulty = 2,
                     working = Standard(3, 8), moveOn = Standard(3, 15),
                     primaryMuscles = setOf(Muscle.MIDDLE_BACK), secondaryMuscles = setOf(Muscle.SHOULDERS, Muscle.LOWER_BACK),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "back_ext.long_lever", "back_ext", R.string.cat_back_ext_long_lever, R.string.cat_back_ext_long_lever_desc, R.string.cat_back_ext_long_lever_cues,
+                    DYNAMIC, BILATERAL, difficulty = 3,
+                    working = Standard(3, 6), moveOn = Standard(3, 12),
+                    primaryMuscles = setOf(Muscle.LOWER_BACK), secondaryMuscles = setOf(Muscle.GLUTES, Muscle.MIDDLE_BACK, Muscle.SHOULDERS),
                     equipment = emptySet(),
                 ),
                 CatalogueStep(
@@ -2154,6 +2175,13 @@ object Catalogue {
                     primaryMuscles = setOf(Muscle.CHEST, Muscle.TRICEPS), secondaryMuscles = setOf(Muscle.SHOULDERS, Muscle.ABDOMINALS),
                     equipment = setOf(Equipment.BENCH),
                 ),
+                CatalogueStep(
+                    "one_arm_push.negative", "one_arm_push", R.string.cat_one_arm_push_negative, R.string.cat_one_arm_push_negative_desc, R.string.cat_one_arm_push_negative_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 7,
+                    working = Standard(3, 2), moveOn = Standard(3, 4),
+                    primaryMuscles = setOf(Muscle.CHEST, Muscle.TRICEPS), secondaryMuscles = setOf(Muscle.SHOULDERS, Muscle.ABDOMINALS),
+                    equipment = emptySet(), prerequisites = setOf("push.archer"),
+                ),
             ),
         ),
         CatalogueChain(
@@ -2178,7 +2206,7 @@ object Catalogue {
                     DYNAMIC, BILATERAL, difficulty = 4,
                     working = Standard(3, 5), moveOn = Standard(3, 10),
                     primaryMuscles = setOf(Muscle.ABDOMINALS), secondaryMuscles = setOf(Muscle.SHOULDERS, Muscle.TRICEPS),
-                    equipment = emptySet(),
+                    equipment = emptySet(), prerequisites = setOf("plank_ramp.high"),
                 ),
                 CatalogueStep(
                     "front_core.body_saw", "front_core", R.string.cat_front_core_body_saw, R.string.cat_front_core_body_saw_desc, R.string.cat_front_core_body_saw_cues,
@@ -2346,6 +2374,32 @@ object Catalogue {
                     working = Standard(3, 3), moveOn = Standard(3, 6),
                     primaryMuscles = setOf(Muscle.HAMSTRINGS), secondaryMuscles = setOf(Muscle.GLUTES, Muscle.ABDOMINALS),
                     equipment = setOf(Equipment.SLIDER),
+                ),
+            ),
+        ),
+        CatalogueChain(
+            "shrug", R.string.cat_chain_shrug, MovementPattern.VERTICAL_PULL,
+            listOf(
+                CatalogueStep(
+                    "shrug.inverted", "shrug", R.string.cat_shrug_inverted, R.string.cat_shrug_inverted_desc, R.string.cat_shrug_inverted_cues,
+                    DYNAMIC, BILATERAL, difficulty = 2,
+                    working = Standard(3, 8), moveOn = Standard(3, 15),
+                    primaryMuscles = setOf(Muscle.TRAPS), secondaryMuscles = setOf(Muscle.MIDDLE_BACK, Muscle.SHOULDERS),
+                    equipment = setOf(Equipment.LOW_BAR),
+                ),
+                CatalogueStep(
+                    "shrug.support", "shrug", R.string.cat_shrug_support, R.string.cat_shrug_support_desc, R.string.cat_shrug_support_cues,
+                    DYNAMIC, BILATERAL, difficulty = 3,
+                    working = Standard(3, 6), moveOn = Standard(3, 12),
+                    primaryMuscles = setOf(Muscle.TRAPS), secondaryMuscles = setOf(Muscle.SHOULDERS, Muscle.TRICEPS, Muscle.CHEST),
+                    equipment = setOf(Equipment.PARALLEL_BARS), prerequisites = setOf("dip.support"),
+                ),
+                CatalogueStep(
+                    "shrug.hanging", "shrug", R.string.cat_shrug_hanging, R.string.cat_shrug_hanging_desc, R.string.cat_shrug_hanging_cues,
+                    DYNAMIC, BILATERAL, difficulty = 3,
+                    working = Standard(3, 6), moveOn = Standard(3, 12),
+                    primaryMuscles = setOf(Muscle.TRAPS), secondaryMuscles = setOf(Muscle.LATS, Muscle.MIDDLE_BACK, Muscle.FOREARMS),
+                    equipment = setOf(Equipment.PULL_UP_BAR), prerequisites = setOf("pull.dead_hang"),
                 ),
             ),
         ),

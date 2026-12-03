@@ -937,4 +937,26 @@
     <string name="cat_ham_curl_single_negative">Leg curl scivolato negativo a una gamba</string>
     <string name="cat_ham_curl_single_negative_desc">Da un ponte con entrambi i talloni vicini su dischi scorrevoli, sollevare un piede e far scivolare l’altro lentamente da solo.</string>
     <string name="cat_ham_curl_single_negative_cues">Solleva la gamba libera quando le anche sono su\nImpiega tre secondi a scivolare, anche in piano\nRiparti su entrambi i piedi; cambia gamba a ogni serie</string>
+    <string name="cat_vpush_pike_hold">Tenuta pike</string>
+    <string name="cat_vpush_pike_hold_desc">Mantenere la posizione alta di un piegamento pike a braccia tese con le anche alte, così le spalle si abituano a reggere peso sopra la testa.</string>
+    <string name="cat_vpush_pike_hold_cues">Mani larghe quanto le spalle, dita aperte per alleggerire i polsi\nAvvicina i piedi finché le anche sono alte e la schiena lunga\nSpingi via il pavimento; inclinati sulle mani solo fin dove è comodo</string>
+    <string name="cat_vpush_bench_pike">Piegamento pike a mani rialzate</string>
+    <string name="cat_vpush_bench_pike_desc">Un piegamento pike con le mani su una panca o uno scalino stabile, che toglie parte del peso dalle spalle.</string>
+    <string name="cat_vpush_bench_pike_cues">Mani sul bordo, piedi avvicinati finché le anche sono alte\nAbbassa la sommità della testa verso il bordo, gomiti indietro\nRisali spingendo con le spalle; un appoggio più alto è più facile</string>
+    <string name="cat_back_ext_long_lever">Sollevamento della schiena a leva lunga</string>
+    <string name="cat_back_ext_long_lever_desc">A pancia in giù con le braccia tese oltre la testa, sollevare di poco braccia e petto dal pavimento, poi abbassarli lentamente.</string>
+    <string name="cat_back_ext_long_lever_cues">All’inizio fronte su un asciugamano piegato, collo lungo, sguardo a terra\nLe gambe restano a terra; contrai i glutei mentre sali\nSali solo fin dove è comodo, fermati, poi scendi lentamente</string>
+    <string name="cat_one_arm_push_negative">Piegamento negativo a un braccio</string>
+    <string name="cat_one_arm_push_negative_desc">Dalla posizione alta su una mano con i piedi larghi, abbassarsi lentamente verso il pavimento, poi riposizionarsi su entrambe le mani.</string>
+    <string name="cat_one_arm_push_negative_cues">Piedi larghi, mano che lavora sotto il petto, mano libera sulla schiena\nImpiega da tre a cinque secondi a scendere, spalle in piano\nIn basso appoggia entrambe le mani e spingi su con tutte e due; cambia lato a ogni serie</string>
+    <string name="cat_chain_shrug">Scrollate di spalle</string>
+    <string name="cat_shrug_inverted">Scrollata inversa</string>
+    <string name="cat_shrug_inverted_desc">Sospesi sotto una sbarra all’altezza della vita con braccia tese e talloni a terra, avvicinare le scapole per sollevare un poco il petto.</string>
+    <string name="cat_shrug_inverted_cues">Le braccia restano tese per tutto il tempo\nPorta le scapole indietro e in basso, poi lasciale allargare\nMuoviti solo fin dove è comodo; stare più eretto rende l’esercizio più facile</string>
+    <string name="cat_shrug_support">Scrollata in appoggio</string>
+    <string name="cat_shrug_support_desc">In appoggio a braccia tese sulle parallele, lasciare affondare un poco il corpo tra le spalle, poi spingerlo di nuovo su.</string>
+    <string name="cat_shrug_support_cues">Braccia tese; si muovono solo le spalle\nAffonda lentamente, solo fin dove è comodo\nSpingi sulle parallele per risalire in alto</string>
+    <string name="cat_shrug_hanging">Scrollata in sospensione</string>
+    <string name="cat_shrug_hanging_desc">Da una sospensione ferma, abbassare e avvicinare le scapole, tenere due secondi, poi tornare lentamente alla sospensione.</string>
+    <string name="cat_shrug_hanging_cues">Braccia tese; il corpo sale solo di poco\nAvvicina le scapole e tieni due secondi\nTorna lentamente a una sospensione rilassata</string>
 </resources>
