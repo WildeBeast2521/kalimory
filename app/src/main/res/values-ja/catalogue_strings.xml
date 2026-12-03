@@ -1020,4 +1020,20 @@
     <string name="cat_balance_head_turn">頭を回す片脚立ち</string>
     <string name="cat_balance_head_turn_desc">片足で立ち、体の他の部分は動かさず、頭をゆっくり片側へ、次に反対側へ向けます。</string>
     <string name="cat_balance_head_turn_cues">壁に手が届く所に立つ\n心地よい範囲だけ回し、目も追う\nセットごとに脚を替える</string>
+    <string name="cat_chain_cardio_timed">時間制の有酸素</string>
+    <string name="cat_cardio_timed_march">その場行進</string>
+    <string name="cat_cardio_timed_march_desc">その場で楽なペースで行進し、膝を上げて腕を振ります。決めた時間続けます。</string>
+    <string name="cat_cardio_timed_march_cues">背すじを伸ばし、一定に呼吸する\n膝は楽に上がる高さまで上げる\n会話できる程度のペースにする</string>
+    <string name="cat_cardio_timed_step_jack">ステップジャック</string>
+    <string name="cat_cardio_timed_step_jack_desc">腕を頭上に上げながら片足を横に出し、戻して左右を替えます。決めた時間続けます。</string>
+    <string name="cat_cardio_timed_step_jack_cues">跳ばずに足を踏み出す\n足が横に出るのに合わせて腕を上げる\n一定のペースで呼吸する</string>
+    <string name="cat_cardio_timed_jumping_jacks">ジャンピングジャック</string>
+    <string name="cat_cardio_timed_jumping_jacks_desc">腕を頭上に上げながら足を開いて跳び、また閉じます。決めた時間続けます。</string>
+    <string name="cat_cardio_timed_jumping_jacks_cues">足の前側でやわらかく着地する\n着地が痛むときはステップジャックに替える\n一定のペースを保つ</string>
+    <string name="cat_cardio_timed_high_knees">もも上げ</string>
+    <string name="cat_cardio_timed_high_knees_desc">その場で走り、膝を腰の高さへ向けて引き上げます。決めた時間続けます。</string>
+    <string name="cat_cardio_timed_high_knees_cues">背すじを伸ばし、やわらかく着地する\n膝を引き上げ、腕も振る\n呼吸が乱れたら行進に切り替える</string>
+    <string name="cat_cardio_timed_mountain_climber">マウンテンクライマー</string>
+    <string name="cat_cardio_timed_mountain_climber_desc">ハイプランクの姿勢から、膝を交互に胸へ引き寄せます。決めた時間続けます。</string>
+    <string name="cat_cardio_timed_mountain_climber_cues">手は肩の真下、体は一直線\n腰は水平に保つ\n腰が弾み始めたらペースを落とす</string>
 </resources>

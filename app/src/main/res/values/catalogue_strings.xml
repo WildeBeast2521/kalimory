@@ -1025,4 +1025,20 @@
     <string name="cat_balance_head_turn">One-leg stance with head turns</string>
     <string name="cat_balance_head_turn_desc">Standing on one foot while slowly turning your head to look to one side, then the other, keeping the rest of you still.</string>
     <string name="cat_balance_head_turn_cues">Stand within reach of a wall\nTurn only as far as is comfortable, eyes following\nChange legs each set</string>
+    <string name="cat_chain_cardio_timed">Timed cardio</string>
+    <string name="cat_cardio_timed_march">March in place</string>
+    <string name="cat_cardio_timed_march_desc">Marching on the spot at an easy pace, lifting your knees and swinging your arms, for a set time.</string>
+    <string name="cat_cardio_timed_march_cues">Stand tall and breathe steadily\nLift your knees as high as is comfortable\nKeep the pace easy enough to talk</string>
+    <string name="cat_cardio_timed_step_jack">Step jack</string>
+    <string name="cat_cardio_timed_step_jack_desc">Stepping one foot out to the side while your arms rise overhead, then back in, switching sides, for a set time.</string>
+    <string name="cat_cardio_timed_step_jack_cues">Step, do not jump\nArms rise as the foot goes out\nKeep the pace steady and breathe</string>
+    <string name="cat_cardio_timed_jumping_jacks">Jumping jacks</string>
+    <string name="cat_cardio_timed_jumping_jacks_desc">Jumping your feet apart while your arms rise overhead, then back together, for a set time.</string>
+    <string name="cat_cardio_timed_jumping_jacks_cues">Land softly on the balls of your feet\nStop and switch to step jacks if your landing hurts\nKeep your pace steady</string>
+    <string name="cat_cardio_timed_high_knees">High knees</string>
+    <string name="cat_cardio_timed_high_knees_desc">Running on the spot, driving each knee up towards hip height, for a set time.</string>
+    <string name="cat_cardio_timed_high_knees_cues">Stay tall and land softly\nDrive your knees up, arms swinging\nSlow to a march if your breathing gets ragged</string>
+    <string name="cat_cardio_timed_mountain_climber">Mountain climbers</string>
+    <string name="cat_cardio_timed_mountain_climber_desc">From a high plank, driving your knees one after the other towards your chest, for a set time.</string>
+    <string name="cat_cardio_timed_mountain_climber_cues">Hands under your shoulders, body in one line\nKeep your hips level\nSlow down if your hips start to bounce</string>
 </resources>

@@ -12,6 +12,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Added
 
+- A timed cardio progression in the catalogue: march in place, step jacks, jumping jacks, high knees and mountain climbers, each set by time. ([#380](https://github.com/WildeBeast2521/kalimory/pull/380))
 - A balance progression in the catalogue, from a tandem stance to one-leg stance with head turns. Balance work counts as its own group in the weekly review, can be suggested again the next day, and suggests a 45 second rest between sets. ([#378](https://github.com/WildeBeast2521/kalimory/pull/378))
 - A "Door anchor" item in your equipment, and a band rows progression that uses it (a door-anchored row, a single-arm row and a face pull). Steps that need a door anchor stay hidden from search and suggestions until you tick it. ([#377](https://github.com/WildeBeast2521/kalimory/pull/377))
 - A "Neck prep" list in the catalogue (chin tuck, side tilt, turn, look up and down), a band anti-rotation progression from a half-kneeling hold to a split-stance press-out, and a snap-down and a broad jump in Explosive. ([#376](https://github.com/WildeBeast2521/kalimory/pull/376))

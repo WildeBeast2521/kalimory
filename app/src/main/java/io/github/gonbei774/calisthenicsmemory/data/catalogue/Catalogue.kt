@@ -2557,6 +2557,46 @@ object Catalogue {
                 ),
             ),
         ),
+        CatalogueChain(
+            "cardio_timed", R.string.cat_chain_cardio_timed, MovementPattern.CONDITIONING,
+            listOf(
+                CatalogueStep(
+                    "cardio_timed.march", "cardio_timed", R.string.cat_cardio_timed_march, R.string.cat_cardio_timed_march_desc, R.string.cat_cardio_timed_march_cues,
+                    ISOMETRIC, BILATERAL, difficulty = 1,
+                    working = Standard(3, 30), moveOn = Standard(3, 90),
+                    primaryMuscles = setOf(Muscle.QUADRICEPS, Muscle.CALVES), secondaryMuscles = setOf(Muscle.GLUTES, Muscle.ABDOMINALS),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "cardio_timed.step_jack", "cardio_timed", R.string.cat_cardio_timed_step_jack, R.string.cat_cardio_timed_step_jack_desc, R.string.cat_cardio_timed_step_jack_cues,
+                    ISOMETRIC, BILATERAL, difficulty = 1,
+                    working = Standard(3, 20), moveOn = Standard(3, 60),
+                    primaryMuscles = setOf(Muscle.QUADRICEPS, Muscle.SHOULDERS), secondaryMuscles = setOf(Muscle.CALVES, Muscle.GLUTES),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "cardio_timed.jumping_jacks", "cardio_timed", R.string.cat_cardio_timed_jumping_jacks, R.string.cat_cardio_timed_jumping_jacks_desc, R.string.cat_cardio_timed_jumping_jacks_cues,
+                    ISOMETRIC, BILATERAL, difficulty = 2,
+                    working = Standard(3, 20), moveOn = Standard(3, 60),
+                    primaryMuscles = setOf(Muscle.QUADRICEPS, Muscle.CALVES), secondaryMuscles = setOf(Muscle.SHOULDERS, Muscle.GLUTES),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "cardio_timed.high_knees", "cardio_timed", R.string.cat_cardio_timed_high_knees, R.string.cat_cardio_timed_high_knees_desc, R.string.cat_cardio_timed_high_knees_cues,
+                    ISOMETRIC, BILATERAL, difficulty = 3,
+                    working = Standard(3, 20), moveOn = Standard(3, 45),
+                    primaryMuscles = setOf(Muscle.QUADRICEPS, Muscle.CALVES), secondaryMuscles = setOf(Muscle.ABDOMINALS, Muscle.GLUTES),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "cardio_timed.mountain_climber", "cardio_timed", R.string.cat_cardio_timed_mountain_climber, R.string.cat_cardio_timed_mountain_climber_desc, R.string.cat_cardio_timed_mountain_climber_cues,
+                    ISOMETRIC, BILATERAL, difficulty = 3,
+                    working = Standard(3, 20), moveOn = Standard(3, 45),
+                    primaryMuscles = setOf(Muscle.ABDOMINALS, Muscle.QUADRICEPS), secondaryMuscles = setOf(Muscle.SHOULDERS, Muscle.CHEST, Muscle.GLUTES),
+                    equipment = emptySet(), prerequisites = setOf("plank_ramp.high"),
+                ),
+            ),
+        ),
     )
 
     private val stepsById: Map<String, CatalogueStep> = chains.flatMap { it.steps }.associateBy { it.id }
