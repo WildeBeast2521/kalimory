@@ -22,4 +22,11 @@ class EquipmentFitTest {
         assertTrue(EquipmentFit.fits(floorOnly, emptySet()))
         assertFalse(EquipmentFit.fits(pullUp, emptySet()))
     }
+
+    @Test fun `a step needing a band and a door anchor fits only when both are owned`() {
+        val doorRow = Catalogue.step("band_pull.door_row")!!
+        assertTrue(EquipmentFit.fits(doorRow, setOf(Equipment.RESISTANCE_BAND, Equipment.DOOR_ANCHOR)))
+        assertFalse(EquipmentFit.fits(doorRow, setOf(Equipment.RESISTANCE_BAND)))
+        assertFalse(EquipmentFit.fits(doorRow, setOf(Equipment.DOOR_ANCHOR)))
+    }
 }

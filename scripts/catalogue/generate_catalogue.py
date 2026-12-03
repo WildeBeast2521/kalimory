@@ -107,7 +107,7 @@ FAMILIES = [
 EQUIPMENT_LABEL = {
     "PULL_UP_BAR": "pull-up bar", "PARALLEL_BARS": "parallel bars", "BENCH": "bench or chair", "WALL": "wall",
     "LOW_BAR": "low bar or table", "RESISTANCE_BAND": "resistance band", "SLIDER": "towel or sliders",
-    "ANCHOR": "ankle anchor", "POLE": "vertical pole", "RINGS": "gymnastic rings",
+    "ANCHOR": "ankle anchor", "POLE": "vertical pole", "DOOR_ANCHOR": "door anchor", "RINGS": "gymnastic rings",
 }
 ISSUE = "https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where="
 names = {f"{c[0]}.{st[0]}": (c[1], st[1]) for c in CHAINS for st in c[3]}
