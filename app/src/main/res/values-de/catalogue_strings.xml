@@ -1020,4 +1020,20 @@
     <string name="cat_balance_head_turn">Einbeinstand mit Kopfdrehungen</string>
     <string name="cat_balance_head_turn_desc">Auf einem Fuß stehen und den Kopf langsam zur einen, dann zur anderen Seite drehen, der Rest des Körpers bleibt ruhig.</string>
     <string name="cat_balance_head_turn_cues">In Reichweite einer Wand stehen\nNur so weit drehen, wie es angenehm ist, die Augen folgen\nNach jedem Satz das Bein wechseln</string>
+    <string name="cat_chain_cardio_timed">Ausdauer nach Zeit</string>
+    <string name="cat_cardio_timed_march">Marschieren auf der Stelle</string>
+    <string name="cat_cardio_timed_march_desc">Auf der Stelle in leichtem Tempo marschieren, Knie heben und Arme schwingen, für eine festgelegte Zeit.</string>
+    <string name="cat_cardio_timed_march_cues">Aufrecht stehen und gleichmäßig atmen\nDie Knie so hoch heben, wie es angenehm ist\nDas Tempo so wählen, dass du dich unterhalten kannst</string>
+    <string name="cat_cardio_timed_step_jack">Step-Jack</string>
+    <string name="cat_cardio_timed_step_jack_desc">Einen Fuß zur Seite setzen, während die Arme über den Kopf steigen, dann zurück und die Seite wechseln, für eine festgelegte Zeit.</string>
+    <string name="cat_cardio_timed_step_jack_cues">Schritt statt Sprung\nDie Arme steigen, während der Fuß nach außen geht\nGleichmäßiges Tempo und ruhig atmen</string>
+    <string name="cat_cardio_timed_jumping_jacks">Hampelmänner</string>
+    <string name="cat_cardio_timed_jumping_jacks_desc">In die Grätsche springen, während die Arme über den Kopf steigen, dann wieder zusammen, für eine festgelegte Zeit.</string>
+    <string name="cat_cardio_timed_jumping_jacks_cues">Weich auf den Fußballen landen\nBei schmerzhafter Landung zu Step-Jacks wechseln\nDas Tempo gleichmäßig halten</string>
+    <string name="cat_cardio_timed_high_knees">Kniehebelauf</string>
+    <string name="cat_cardio_timed_high_knees_desc">Auf der Stelle laufen und jedes Knie bis etwa auf Hüfthöhe heben, für eine festgelegte Zeit.</string>
+    <string name="cat_cardio_timed_high_knees_cues">Aufrecht bleiben und weich landen\nDie Knie hochziehen, die Arme schwingen mit\nZum Marschieren wechseln, wenn der Atem unruhig wird</string>
+    <string name="cat_cardio_timed_mountain_climber">Bergsteiger</string>
+    <string name="cat_cardio_timed_mountain_climber_desc">Aus dem hohen Liegestütz die Knie abwechselnd zur Brust ziehen, für eine festgelegte Zeit.</string>
+    <string name="cat_cardio_timed_mountain_climber_cues">Hände unter den Schultern, Körper in einer Linie\nDie Hüfte waagerecht halten\nLangsamer werden, wenn die Hüfte zu wippen beginnt</string>
 </resources>

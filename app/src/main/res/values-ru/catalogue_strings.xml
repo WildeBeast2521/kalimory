@@ -1020,4 +1020,20 @@
     <string name="cat_balance_head_turn">Стойка на одной ноге с поворотами головы</string>
     <string name="cat_balance_head_turn_desc">Стоя на одной ноге, медленно поворачивать голову в одну сторону, затем в другую, остальное тело остаётся неподвижным.</string>
     <string name="cat_balance_head_turn_cues">Стойте на расстоянии вытянутой руки от стены\nПоворачивайте только в комфортном диапазоне, взгляд следует за поворотом\nМеняйте ногу после каждого подхода</string>
+    <string name="cat_chain_cardio_timed">Кардио по времени</string>
+    <string name="cat_cardio_timed_march">Ходьба на месте</string>
+    <string name="cat_cardio_timed_march_desc">Идти на месте в лёгком темпе, поднимая колени и взмахивая руками, в течение заданного времени.</string>
+    <string name="cat_cardio_timed_march_cues">Стойте прямо и дышите ровно\nПоднимайте колени настолько, насколько удобно\nДержите темп, при котором можно говорить</string>
+    <string name="cat_cardio_timed_step_jack">«Звёздочка» без прыжка</string>
+    <string name="cat_cardio_timed_step_jack_desc">Ставить ногу в сторону, пока руки поднимаются над головой, затем возвращаться и менять сторону, в течение заданного времени.</string>
+    <string name="cat_cardio_timed_step_jack_cues">Шагайте, а не прыгайте\nРуки поднимаются, пока нога уходит в сторону\nДержите ровный темп и дышите</string>
+    <string name="cat_cardio_timed_jumping_jacks">Прыжки «звёздочка»</string>
+    <string name="cat_cardio_timed_jumping_jacks_desc">Прыжком разводить ноги, пока руки поднимаются над головой, затем сводить их, в течение заданного времени.</string>
+    <string name="cat_cardio_timed_jumping_jacks_cues">Приземляйтесь мягко на переднюю часть стопы\nЕсли приземляться больно, перейдите на «звёздочку» без прыжка\nДержите ровный темп</string>
+    <string name="cat_cardio_timed_high_knees">Бег с высоким подниманием колен</string>
+    <string name="cat_cardio_timed_high_knees_desc">Бежать на месте, поднимая каждое колено примерно до уровня таза, в течение заданного времени.</string>
+    <string name="cat_cardio_timed_high_knees_cues">Держитесь прямо и приземляйтесь мягко\nПоднимайте колени, руки работают\nПерейдите на ходьбу, если дыхание сбилось</string>
+    <string name="cat_cardio_timed_mountain_climber">Скалолаз</string>
+    <string name="cat_cardio_timed_mountain_climber_desc">Из высокой планки поочерёдно подтягивать колени к груди в течение заданного времени.</string>
+    <string name="cat_cardio_timed_mountain_climber_cues">Ладони под плечами, тело в одну линию\nДержите таз ровно\nЗамедлитесь, если таз начинает подпрыгивать</string>
 </resources>

@@ -1020,4 +1020,20 @@
     <string name="cat_balance_head_turn">Equilibrio a una pierna con giros de cabeza</string>
     <string name="cat_balance_head_turn_desc">De pie sobre un pie, girar despacio la cabeza hacia un lado y luego hacia el otro, mientras el resto del cuerpo se mantiene quieto.</string>
     <string name="cat_balance_head_turn_cues">Mantente al alcance de una pared\nGira solo hasta donde resulte cómodo, los ojos acompañan\nCambia de pierna en cada serie</string>
+    <string name="cat_chain_cardio_timed">Cardio por tiempo</string>
+    <string name="cat_cardio_timed_march">Marcha en el sitio</string>
+    <string name="cat_cardio_timed_march_desc">Marchar en el sitio a un ritmo fácil, subiendo las rodillas y moviendo los brazos, durante un tiempo determinado.</string>
+    <string name="cat_cardio_timed_march_cues">Mantente erguido y respira con regularidad\nSube las rodillas hasta donde te resulte cómodo\nMantén un ritmo con el que puedas hablar</string>
+    <string name="cat_cardio_timed_step_jack">Step jack</string>
+    <string name="cat_cardio_timed_step_jack_desc">Llevar un pie hacia el lado mientras los brazos suben sobre la cabeza, volver y cambiar de lado, durante un tiempo determinado.</string>
+    <string name="cat_cardio_timed_step_jack_cues">Da un paso, no saltes\nLos brazos suben mientras el pie sale hacia el lado\nMantén un ritmo constante y respira</string>
+    <string name="cat_cardio_timed_jumping_jacks">Jumping jacks</string>
+    <string name="cat_cardio_timed_jumping_jacks_desc">Saltar separando los pies mientras los brazos suben sobre la cabeza y volver a juntarlos, durante un tiempo determinado.</string>
+    <string name="cat_cardio_timed_jumping_jacks_cues">Aterriza suave sobre la parte delantera de los pies\nPasa a step jacks si el aterrizaje te duele\nMantén un ritmo constante</string>
+    <string name="cat_cardio_timed_high_knees">Rodillas altas</string>
+    <string name="cat_cardio_timed_high_knees_desc">Correr en el sitio llevando cada rodilla hacia la altura de la cadera, durante un tiempo determinado.</string>
+    <string name="cat_cardio_timed_high_knees_cues">Mantente erguido y aterriza suave\nSube las rodillas, con los brazos en movimiento\nPasa a marchar si la respiración se descontrola</string>
+    <string name="cat_cardio_timed_mountain_climber">Escaladores</string>
+    <string name="cat_cardio_timed_mountain_climber_desc">Desde la plancha alta, llevar las rodillas hacia el pecho una tras otra, durante un tiempo determinado.</string>
+    <string name="cat_cardio_timed_mountain_climber_cues">Manos bajo los hombros, cuerpo en línea\nMantén las caderas niveladas\nVe más despacio si las caderas empiezan a rebotar</string>
 </resources>

@@ -1020,4 +1020,20 @@
     <string name="cat_balance_head_turn">Equilibrio su una gamba con rotazioni della testa</string>
     <string name="cat_balance_head_turn_desc">In piedi su un piede, girare lentamente la testa da un lato e poi dall’altro, mentre il resto del corpo resta fermo.</string>
     <string name="cat_balance_head_turn_cues">Stai a portata di un muro\nRuota solo fin dove è comodo, gli occhi seguono\nCambia gamba a ogni serie</string>
+    <string name="cat_chain_cardio_timed">Cardio a tempo</string>
+    <string name="cat_cardio_timed_march">Marcia sul posto</string>
+    <string name="cat_cardio_timed_march_desc">Marciare sul posto a un ritmo facile, alzando le ginocchia e muovendo le braccia, per un tempo stabilito.</string>
+    <string name="cat_cardio_timed_march_cues">Stai eretto e respira con regolarità\nAlza le ginocchia fin dove è comodo\nTieni un ritmo che ti permetta di parlare</string>
+    <string name="cat_cardio_timed_step_jack">Step jack</string>
+    <string name="cat_cardio_timed_step_jack_desc">Portare un piede di lato mentre le braccia salgono sopra la testa, poi tornare e cambiare lato, per un tempo stabilito.</string>
+    <string name="cat_cardio_timed_step_jack_cues">Fai un passo, non saltare\nLe braccia salgono mentre il piede va di lato\nMantieni un ritmo costante e respira</string>
+    <string name="cat_cardio_timed_jumping_jacks">Jumping jack</string>
+    <string name="cat_cardio_timed_jumping_jacks_desc">Saltare con i piedi aperti mentre le braccia salgono sopra la testa, poi riunirli, per un tempo stabilito.</string>
+    <string name="cat_cardio_timed_jumping_jacks_cues">Atterra morbido sugli avampiedi\nPassa agli step jack se l’atterraggio fa male\nMantieni un ritmo costante</string>
+    <string name="cat_cardio_timed_high_knees">Ginocchia alte</string>
+    <string name="cat_cardio_timed_high_knees_desc">Correre sul posto portando ogni ginocchio verso l’altezza dei fianchi, per un tempo stabilito.</string>
+    <string name="cat_cardio_timed_high_knees_cues">Resta eretto e atterra morbido\nPorta su le ginocchia, braccia in movimento\nPassa alla marcia se il respiro diventa affannoso</string>
+    <string name="cat_cardio_timed_mountain_climber">Mountain climber</string>
+    <string name="cat_cardio_timed_mountain_climber_desc">Dalla plank alta, portare le ginocchia al petto una dopo l’altra, per un tempo stabilito.</string>
+    <string name="cat_cardio_timed_mountain_climber_cues">Mani sotto le spalle, corpo in linea\nTieni i fianchi in piano\nRallenta se i fianchi iniziano a rimbalzare</string>
 </resources>
