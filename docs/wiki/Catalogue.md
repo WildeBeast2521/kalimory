@@ -2,7 +2,7 @@
 
 <!-- Generated from scripts/catalogue/catalogue_spec.py by scripts/catalogue/generate_catalogue.py. Do not edit by hand. -->
 
-301 steps in 50 chains and 5 groups, written for this project. Each step has a starting standard and a move-on standard; they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.
+311 steps in 51 chains and 6 groups, written for this project. Each step has a starting standard and a move-on standard; they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.
 
 ## Push
 
@@ -454,6 +454,15 @@
 | 4. Feet-raised side plank | 5 | 3 × 10 s | 3 × 30 s | abdominals; shoulders, glutes, abductors | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Twist%20resistance%20%E2%80%BA%20Feet-raised%20side%20plank) |
 | 5. Feet-raised side hip lift | 6 | 3 × 5 | 3 × 12 | abdominals; shoulders, glutes, abductors | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Twist%20resistance%20%E2%80%BA%20Feet-raised%20side%20hip%20lift) |
 
+### Band anti-rotation
+
+| Step | Level | Start | Move on | Muscles | Equipment | Builds on | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1. Half-kneeling band hold | 2 | 3 × 15 s | 3 × 30 s | abdominals; glutes, shoulders | resistance band, vertical pole | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Band%20anti-rotation%20%E2%80%BA%20Half-kneeling%20band%20hold) |
+| 2. Half-kneeling press-out | 2 | 3 × 8 | 3 × 12 | abdominals; glutes, shoulders | resistance band, vertical pole | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Band%20anti-rotation%20%E2%80%BA%20Half-kneeling%20press-out) |
+| 3. Standing press-out | 3 | 3 × 8 | 3 × 12 | abdominals; glutes, shoulders, abductors | resistance band, vertical pole | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Band%20anti-rotation%20%E2%80%BA%20Standing%20press-out) |
+| 4. Split-stance press-out | 4 | 3 × 8 | 3 × 12 | abdominals; glutes, shoulders, abductors | resistance band, vertical pole | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Band%20anti-rotation%20%E2%80%BA%20Split-stance%20press-out) |
+
 ## Conditioning
 
 ### Burpee
@@ -470,11 +479,13 @@
 
 | Step | Level | Start | Move on | Muscles | Equipment | Builds on | |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1. Jump squat | 3 | 3 × 6 | 3 × 12 | quadriceps; glutes, calves | none | Bodyweight squat | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Explosive%20%E2%80%BA%20Jump%20squat) |
-| 2. Box jump | 4 | 3 × 5 | 3 × 10 | quadriceps; glutes, calves, hamstrings | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Explosive%20%E2%80%BA%20Box%20jump) |
-| 3. Clap push-up | 5 | 3 × 3 | 3 × 8 | chest; triceps, shoulders | none | Push-up | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Explosive%20%E2%80%BA%20Clap%20push-up) |
-| 4. Explosive pull-up | 6 | 3 × 3 | 3 × 6 | lats; biceps, middle back | pull-up bar | Pull-up | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Explosive%20%E2%80%BA%20Explosive%20pull-up) |
-| 5. Superman push-up | 8 | 3 × 2 | 3 × 5 | chest; triceps, shoulders, abdominals | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Explosive%20%E2%80%BA%20Superman%20push-up) |
+| 1. Snap-down | 2 | 3 × 5 | 3 × 10 | quadriceps; glutes, calves, hamstrings | none | Bodyweight squat | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Explosive%20%E2%80%BA%20Snap-down) |
+| 2. Jump squat | 3 | 3 × 6 | 3 × 12 | quadriceps; glutes, calves | none | Bodyweight squat | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Explosive%20%E2%80%BA%20Jump%20squat) |
+| 3. Box jump | 4 | 3 × 5 | 3 × 10 | quadriceps; glutes, calves, hamstrings | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Explosive%20%E2%80%BA%20Box%20jump) |
+| 4. Broad jump | 4 | 3 × 4 | 3 × 8 | quadriceps, glutes; hamstrings, calves | none | Bodyweight squat | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Explosive%20%E2%80%BA%20Broad%20jump) |
+| 5. Clap push-up | 5 | 3 × 3 | 3 × 8 | chest; triceps, shoulders | none | Push-up | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Explosive%20%E2%80%BA%20Clap%20push-up) |
+| 6. Explosive pull-up | 6 | 3 × 3 | 3 × 6 | lats; biceps, middle back | pull-up bar | Pull-up | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Explosive%20%E2%80%BA%20Explosive%20pull-up) |
+| 7. Superman push-up | 8 | 3 × 2 | 3 × 5 | chest; triceps, shoulders, abdominals | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Explosive%20%E2%80%BA%20Superman%20push-up) |
 
 ### Crawl
 
@@ -591,3 +602,12 @@
 | 5. Palms-together stretch | 1 | 2 × 20 s | 2 × 45 s | forearms | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Wrist%20prep%20%E2%80%BA%20Palms-together%20stretch) |
 | 6. Floor finger press | 2 | 2 × 8 | 2 × 12 | forearms | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Wrist%20prep%20%E2%80%BA%20Floor%20finger%20press) |
 | 7. Tabletop finger lifts | 2 | 2 × 8 | 2 × 12 | forearms | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Wrist%20prep%20%E2%80%BA%20Tabletop%20finger%20lifts) |
+
+### Neck prep
+
+| Step | Level | Start | Move on | Muscles | Equipment | Builds on | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1. Chin tuck | 1 | 2 × 5 | 2 × 10 | neck | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Neck%20prep%20%E2%80%BA%20Chin%20tuck) |
+| 2. Neck side tilt | 1 | 2 × 5 | 2 × 10 | neck; traps | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Neck%20prep%20%E2%80%BA%20Neck%20side%20tilt) |
+| 3. Neck turn | 1 | 2 × 5 | 2 × 10 | neck | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Neck%20prep%20%E2%80%BA%20Neck%20turn) |
+| 4. Look up and down | 1 | 2 × 5 | 2 × 10 | neck | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Neck%20prep%20%E2%80%BA%20Look%20up%20and%20down) |
