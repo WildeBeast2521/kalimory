@@ -2,7 +2,7 @@
 
 <!-- Generated from scripts/catalogue/catalogue_spec.py by scripts/catalogue/generate_catalogue.py. Do not edit by hand. -->
 
-250 steps in 40 chains and 5 groups, written for this project. Each step has a starting standard and a move-on standard; they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.
+265 steps in 43 chains and 5 groups, written for this project. Each step has a starting standard and a move-on standard; they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.
 
 ## Push
 
@@ -70,6 +70,16 @@
 | 3. False-grip hang | 5 | 3 × 10 s | 3 × 30 s | forearms; lats, biceps | gymnastic rings | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Rings%20%E2%80%BA%20False-grip%20hang) |
 | 4. Ring dip | 6 | 3 × 3 | 3 × 8 | triceps; chest, shoulders | gymnastic rings | Dip | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Rings%20%E2%80%BA%20Ring%20dip) |
 | 5. Ring muscle-up | 9 | 3 × 1 | 3 × 5 | lats; chest, triceps, biceps, forearms | gymnastic rings | Muscle-up | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Rings%20%E2%80%BA%20Ring%20muscle-up) |
+
+### Triceps
+
+| Step | Level | Start | Move on | Muscles | Equipment | Builds on | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1. Wall triceps extension | 1 | 3 × 10 | 3 × 20 | triceps; shoulders | wall | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Triceps%20%E2%80%BA%20Wall%20triceps%20extension) |
+| 2. Incline triceps extension | 2 | 3 × 8 | 3 × 15 | triceps; shoulders, abdominals | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Triceps%20%E2%80%BA%20Incline%20triceps%20extension) |
+| 3. Close-hand knee push-up | 3 | 3 × 8 | 3 × 15 | triceps; chest, shoulders | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Triceps%20%E2%80%BA%20Close-hand%20knee%20push-up) |
+| 4. Kneeling sphinx push-up | 4 | 3 × 6 | 3 × 12 | triceps; shoulders, abdominals | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Triceps%20%E2%80%BA%20Kneeling%20sphinx%20push-up) |
+| 5. Sphinx push-up | 5 | 3 × 4 | 3 × 10 | triceps; shoulders, abdominals, chest | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Triceps%20%E2%80%BA%20Sphinx%20push-up) |
 
 ## Pull
 
@@ -259,6 +269,26 @@
 | 5. Wall-press side hold | 3 | 3 × 10 s | 3 × 30 s | abductors; glutes, abdominals | wall | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Outer%20hip%20%E2%80%BA%20Wall-press%20side%20hold) |
 | 6. Knee side plank leg lift | 3 | 3 × 6 | 3 × 12 | abductors; glutes, abdominals, shoulders | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Outer%20hip%20%E2%80%BA%20Knee%20side%20plank%20leg%20lift) |
 | 7. Side plank leg lift | 4 | 3 × 5 | 3 × 10 | abductors, abdominals; glutes, shoulders | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Outer%20hip%20%E2%80%BA%20Side%20plank%20leg%20lift) |
+
+### Lower leg strength
+
+| Step | Level | Start | Move on | Muscles | Equipment | Builds on | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1. Bent-knee calf raise | 1 | 3 × 15 | 3 × 30 | calves; quadriceps | wall | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Lower%20leg%20strength%20%E2%80%BA%20Bent-knee%20calf%20raise) |
+| 2. Tiptoe hold | 2 | 3 × 20 s | 3 × 45 s | calves | wall | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Lower%20leg%20strength%20%E2%80%BA%20Tiptoe%20hold) |
+| 3. Two-up, one-down calf raise | 3 | 3 × 8 | 3 × 15 | calves | wall | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Lower%20leg%20strength%20%E2%80%BA%20Two-up%2C%20one-down%20calf%20raise) |
+| 4. Wall-sit calf raise | 4 | 3 × 8 | 3 × 15 | calves; quadriceps, glutes | wall | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Lower%20leg%20strength%20%E2%80%BA%20Wall-sit%20calf%20raise) |
+| 5. Single-leg bent-knee calf raise | 5 | 3 × 6 | 3 × 12 | calves | wall | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Lower%20leg%20strength%20%E2%80%BA%20Single-leg%20bent-knee%20calf%20raise) |
+
+### Glute kickback
+
+| Step | Level | Start | Move on | Muscles | Equipment | Builds on | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1. Prone bent-knee leg lift | 1 | 3 × 10 | 3 × 20 | glutes; hamstrings | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Glute%20kickback%20%E2%80%BA%20Prone%20bent-knee%20leg%20lift) |
+| 2. Kneeling kickback | 2 | 3 × 10 | 3 × 20 | glutes; hamstrings, abdominals | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Glute%20kickback%20%E2%80%BA%20Kneeling%20kickback) |
+| 3. Straight-leg kickback | 3 | 3 × 10 | 3 × 20 | glutes; hamstrings, abdominals | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Glute%20kickback%20%E2%80%BA%20Straight-leg%20kickback) |
+| 4. Plank leg lift | 4 | 3 × 6 | 3 × 12 | glutes; abdominals, shoulders, hamstrings | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Glute%20kickback%20%E2%80%BA%20Plank%20leg%20lift) |
+| 5. Feet-raised plank leg lift | 5 | 3 × 5 | 3 × 10 | glutes; abdominals, shoulders, hamstrings | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Glute%20kickback%20%E2%80%BA%20Feet-raised%20plank%20leg%20lift) |
 
 ## Core
 
