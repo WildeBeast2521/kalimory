@@ -709,118 +709,118 @@ private fun IntervalConfirmContent(
     Scaffold(
         topBar = { CalmTopBar(title = program.name, onBack = onBack, scrollBehavior = null) }
     ) { paddingValues ->
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            // Program name
-            // Settings summary
-            item {
-                Card(
-                    colors = CardDefaults.cardColors(containerColor = cs.surfaceContainerLow),
-                    shape = MaterialTheme.shapes.large
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+        // The plan scrolls; Start stays pinned at the bottom, within thumb reach (as in a program).
+        Column(Modifier.fillMaxSize().padding(paddingValues)) {
+            LazyColumn(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .padding(horizontal = Spacing.l),
+                contentPadding = PaddingValues(vertical = Spacing.l),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                // Program name
+                // Settings summary
+                item {
+                    Card(
+                        colors = CardDefaults.cardColors(containerColor = cs.surfaceContainerLow),
+                        shape = MaterialTheme.shapes.large
                     ) {
-                        ConfirmSettingRow(
-                            label = stringResource(R.string.interval_work_seconds),
-                            value = stringResource(R.string.value_with_unit, program.workSeconds, stringResource(R.string.interval_seconds_suffix))
-                        )
-                        // Rest between exercises only exists with two or more, as in the editor.
-                        if (exerciseCount > 1) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
                             ConfirmSettingRow(
-                                label = stringResource(R.string.interval_rest_seconds),
-                                value = stringResource(R.string.value_with_unit, program.restSeconds, stringResource(R.string.interval_seconds_suffix))
+                                label = stringResource(R.string.interval_work_seconds),
+                                value = stringResource(R.string.value_with_unit, program.workSeconds, stringResource(R.string.interval_seconds_suffix))
+                            )
+                            // Rest between exercises only exists with two or more, as in the editor.
+                            if (exerciseCount > 1) {
+                                ConfirmSettingRow(
+                                    label = stringResource(R.string.interval_rest_seconds),
+                                    value = stringResource(R.string.value_with_unit, program.restSeconds, stringResource(R.string.interval_seconds_suffix))
+                                )
+                            }
+                            ConfirmSettingRow(
+                                label = stringResource(R.string.interval_rounds),
+                                value = stringResource(R.string.value_with_unit, program.rounds, stringResource(R.string.interval_rounds_suffix))
+                            )
+                            if (program.roundRestSeconds > 0) {
+                                ConfirmSettingRow(
+                                    label = stringResource(R.string.interval_round_rest_seconds),
+                                    value = stringResource(R.string.value_with_unit, program.roundRestSeconds, stringResource(R.string.interval_seconds_suffix))
+                                )
+                            }
+                            HorizontalDivider(
+                                color = cs.onSurfaceVariant.copy(alpha = 0.3f),
+                                modifier = Modifier.padding(vertical = 4.dp)
+                            )
+                            ConfirmSettingRow(
+                                label = stringResource(R.string.interval_total_time),
+                                value = stringResource(R.string.program_estimated_time, estimatedMinutes),
+                                isBold = true
                             )
                         }
-                        ConfirmSettingRow(
-                            label = stringResource(R.string.interval_rounds),
-                            value = stringResource(R.string.value_with_unit, program.rounds, stringResource(R.string.interval_rounds_suffix))
-                        )
-                        if (program.roundRestSeconds > 0) {
-                            ConfirmSettingRow(
-                                label = stringResource(R.string.interval_round_rest_seconds),
-                                value = stringResource(R.string.value_with_unit, program.roundRestSeconds, stringResource(R.string.interval_seconds_suffix))
-                            )
-                        }
-                        HorizontalDivider(
-                            color = cs.onSurfaceVariant.copy(alpha = 0.3f),
-                            modifier = Modifier.padding(vertical = 4.dp)
-                        )
-                        ConfirmSettingRow(
-                            label = stringResource(R.string.interval_total_time),
-                            value = stringResource(R.string.program_estimated_time, estimatedMinutes),
-                            isBold = true
-                        )
                     }
                 }
-            }
 
-            // Exercise list
-            item {
-                Text(
-                    text = stringResource(R.string.interval_exercises),
-                    style = MaterialTheme.typography.bodyLarge,
-                    fontWeight = FontWeight.Bold,
-                    color = cs.onSurface,
-                    modifier = Modifier.padding(top = 4.dp)
-                )
-            }
+                // Exercise list
+                item {
+                    Text(
+                        text = stringResource(R.string.interval_exercises),
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = cs.onSurface,
+                        modifier = Modifier.padding(top = 4.dp)
+                    )
+                }
 
-            itemsIndexed(exercises) { index, exercise ->
-                Card(
-                    colors = CardDefaults.cardColors(containerColor = cs.surfaceContainerLow),
-                    shape = MaterialTheme.shapes.large
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(12.dp),
-                        verticalAlignment = Alignment.CenterVertically
+                itemsIndexed(exercises) { index, exercise ->
+                    Card(
+                        colors = CardDefaults.cardColors(containerColor = cs.surfaceContainerLow),
+                        shape = MaterialTheme.shapes.large
                     ) {
-                        Text(
-                            text = "${index + 1}",
-                            style = MaterialTheme.typography.bodyLarge,
-                            fontWeight = FontWeight.Bold,
-                            color = cs.tertiary,
-                            modifier = Modifier.width(28.dp),
-                            textAlign = TextAlign.Center
-                        )
-                        Column(modifier = Modifier.weight(1f)) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(12.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
                             Text(
-                                text = exercise.name,
-                                fontSize = 15.sp,
-                                color = cs.onSurface
+                                text = "${index + 1}",
+                                style = MaterialTheme.typography.bodyLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = cs.tertiary,
+                                modifier = Modifier.width(28.dp),
+                                textAlign = TextAlign.Center
                             )
-                            if (!exercise.description.isNullOrBlank()) {
+                            Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = exercise.description,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = cs.onSurfaceVariant,
-                                    modifier = Modifier.padding(top = 2.dp)
+                                    text = exercise.name,
+                                    fontSize = 15.sp,
+                                    color = cs.onSurface
                                 )
+                                if (!exercise.description.isNullOrBlank()) {
+                                    Text(
+                                        text = exercise.description,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = cs.onSurfaceVariant,
+                                        modifier = Modifier.padding(top = 2.dp)
+                                    )
+                                }
                             }
                         }
                     }
                 }
             }
-
-            // Start button
-            item {
-                Spacer(modifier = Modifier.height(8.dp))
-                WorkoutPrimaryButton(
-                    text = stringResource(R.string.start_workout),
-                    onClick = onStart,
-                    icon = AppIcons.Play,
-                )
-            }
+            WorkoutPrimaryButton(
+                text = stringResource(R.string.start_workout),
+                onClick = onStart,
+                icon = AppIcons.Play,
+                modifier = Modifier.padding(horizontal = Spacing.l, vertical = Spacing.m),
+            )
         }
     }
 }

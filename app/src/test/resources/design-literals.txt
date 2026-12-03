@@ -31,7 +31,7 @@ fixedHeight	ui/components/program/ProgramResultComponents.kt	8
 fixedHeight	ui/screens/CommunityShareExportScreen.kt	2
 fixedHeight	ui/screens/CreateScreen.kt	4
 fixedHeight	ui/screens/IntervalEditScreen.kt	1
-fixedHeight	ui/screens/IntervalExecutionScreen.kt	6
+fixedHeight	ui/screens/IntervalExecutionScreen.kt	5
 fixedHeight	ui/screens/ProgramEditScreen.kt	1
 fixedHeight	ui/screens/RecordScreen.kt	1
 fixedHeight	ui/screens/ToDoScreen.kt	1
@@ -133,7 +133,6 @@ localComposable	ui/screens/WorkoutScreen.kt	3
 localComposable	ui/screens/catalogue/CatalogueScreens.kt	4
 localComposable	ui/screens/library/LibraryScreen.kt	1
 localComposable	ui/screens/review/WeeklyReviewScreen.kt	2
-localComposable	ui/screens/summary/WorkoutSummaryScreen.kt	1
 localComposable	ui/screens/today/TodayScreen.kt	2
 localComposable	ui/screens/view/BodyWeightScreen.kt	1
 localComposable	ui/screens/view/CalendarView.kt	4
@@ -160,7 +159,7 @@ paddingDp	ui/screens/CreateScreen.kt	26
 paddingDp	ui/screens/CsvDataManagementScreen.kt	15
 paddingDp	ui/screens/DatabaseUnavailableScreen.kt	1
 paddingDp	ui/screens/IntervalEditScreen.kt	10
-paddingDp	ui/screens/IntervalExecutionScreen.kt	22
+paddingDp	ui/screens/IntervalExecutionScreen.kt	21
 paddingDp	ui/screens/IntervalListScreen.kt	4
 paddingDp	ui/screens/ProgramEditScreen.kt	5
 paddingDp	ui/screens/ProgramListScreen.kt	3
