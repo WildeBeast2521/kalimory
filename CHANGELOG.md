@@ -12,6 +12,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Added
 
+- A new standing hinge progression in the catalogue, from a wall hip hinge through single-leg hinges to a single-leg T hold, seven steps in all. ([#369](https://github.com/WildeBeast2521/kalimory/pull/369))
 - A new "Wrist prep" list in the catalogue with seven gentle exercises for the wrists, hands and forearms, such as wrist circles, hand openers and forearm turns. ([#368](https://github.com/WildeBeast2521/kalimory/pull/368))
 - A new crawling progression in the catalogue, from hands-and-knees crawling through the bear crawl and its backward and sideways forms to the leopard crawl. ([#367](https://github.com/WildeBeast2521/kalimory/pull/367))
 - Three new mobility progressions in the catalogue: hip mobility (90/90 positions), ankle mobility and upper back rotation, twelve steps in all, each with its own ladder and suggestions. ([#366](https://github.com/WildeBeast2521/kalimory/pull/366))

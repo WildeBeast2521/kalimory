@@ -2,7 +2,7 @@
 
 <!-- Generated from scripts/catalogue/catalogue_spec.py by scripts/catalogue/generate_catalogue.py. Do not edit by hand. -->
 
-205 steps in 33 chains and 5 groups, written for this project. Each step has a starting standard and a move-on standard; they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.
+212 steps in 34 chains and 5 groups, written for this project. Each step has a starting standard and a move-on standard; they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.
 
 ## Push
 
@@ -203,6 +203,18 @@
 | 3. Reverse snow angel | 2 | 3 × 8 | 3 × 15 | middle back; shoulders, lower back | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Back%20extension%20%E2%80%BA%20Reverse%20snow%20angel) |
 | 4. Bench back extension | 4 | 3 × 8 | 3 × 15 | lower back; glutes, hamstrings | bench or chair, ankle anchor | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Back%20extension%20%E2%80%BA%20Bench%20back%20extension) |
 | 5. Reverse hyperextension | 5 | 3 × 8 | 3 × 15 | lower back; glutes, hamstrings | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Back%20extension%20%E2%80%BA%20Reverse%20hyperextension) |
+
+### Standing hinge
+
+| Step | Level | Start | Move on | Muscles | Equipment | Builds on | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1. Wall hip hinge | 1 | 3 × 8 | 3 × 15 | hamstrings, glutes; lower back | wall | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Standing%20hinge%20%E2%80%BA%20Wall%20hip%20hinge) |
+| 2. Bodyweight good morning | 2 | 3 × 10 | 3 × 20 | hamstrings, glutes; lower back | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Standing%20hinge%20%E2%80%BA%20Bodyweight%20good%20morning) |
+| 3. Staggered-stance hinge | 2 | 3 × 8 | 3 × 15 | hamstrings, glutes; lower back, abductors | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Standing%20hinge%20%E2%80%BA%20Staggered-stance%20hinge) |
+| 4. Supported single-leg hinge | 3 | 3 × 6 | 3 × 12 | hamstrings, glutes; lower back, abductors | wall | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Standing%20hinge%20%E2%80%BA%20Supported%20single-leg%20hinge) |
+| 5. Single-leg hinge | 3 | 3 × 6 | 3 × 12 | hamstrings, glutes; lower back, abductors, abdominals | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Standing%20hinge%20%E2%80%BA%20Single-leg%20hinge) |
+| 6. Single-leg T hold | 4 | 3 × 10 s | 3 × 30 s | hamstrings, glutes; lower back, abductors, abdominals | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Standing%20hinge%20%E2%80%BA%20Single-leg%20T%20hold) |
+| 7. Long-lever single-leg hinge | 4 | 3 × 5 | 3 × 10 | hamstrings, glutes; lower back, abductors, abdominals, shoulders | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Standing%20hinge%20%E2%80%BA%20Long-lever%20single-leg%20hinge) |
 
 ## Core
 

@@ -1646,6 +1646,60 @@ object Catalogue {
             ),
             progression = false,
         ),
+        CatalogueChain(
+            "standing_hinge", R.string.cat_chain_standing_hinge, MovementPattern.HINGE,
+            listOf(
+                CatalogueStep(
+                    "standing_hinge.wall_touch", "standing_hinge", R.string.cat_standing_hinge_wall_touch, R.string.cat_standing_hinge_wall_touch_desc, R.string.cat_standing_hinge_wall_touch_cues,
+                    DYNAMIC, BILATERAL, difficulty = 1,
+                    working = Standard(3, 8), moveOn = Standard(3, 15),
+                    primaryMuscles = setOf(Muscle.HAMSTRINGS, Muscle.GLUTES), secondaryMuscles = setOf(Muscle.LOWER_BACK),
+                    equipment = setOf(Equipment.WALL),
+                ),
+                CatalogueStep(
+                    "standing_hinge.good_morning", "standing_hinge", R.string.cat_standing_hinge_good_morning, R.string.cat_standing_hinge_good_morning_desc, R.string.cat_standing_hinge_good_morning_cues,
+                    DYNAMIC, BILATERAL, difficulty = 2,
+                    working = Standard(3, 10), moveOn = Standard(3, 20),
+                    primaryMuscles = setOf(Muscle.HAMSTRINGS, Muscle.GLUTES), secondaryMuscles = setOf(Muscle.LOWER_BACK),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "standing_hinge.staggered", "standing_hinge", R.string.cat_standing_hinge_staggered, R.string.cat_standing_hinge_staggered_desc, R.string.cat_standing_hinge_staggered_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 2,
+                    working = Standard(3, 8), moveOn = Standard(3, 15),
+                    primaryMuscles = setOf(Muscle.HAMSTRINGS, Muscle.GLUTES), secondaryMuscles = setOf(Muscle.LOWER_BACK, Muscle.ABDUCTORS),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "standing_hinge.supported_single", "standing_hinge", R.string.cat_standing_hinge_supported_single, R.string.cat_standing_hinge_supported_single_desc, R.string.cat_standing_hinge_supported_single_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 3,
+                    working = Standard(3, 6), moveOn = Standard(3, 12),
+                    primaryMuscles = setOf(Muscle.HAMSTRINGS, Muscle.GLUTES), secondaryMuscles = setOf(Muscle.LOWER_BACK, Muscle.ABDUCTORS),
+                    equipment = setOf(Equipment.WALL),
+                ),
+                CatalogueStep(
+                    "standing_hinge.single", "standing_hinge", R.string.cat_standing_hinge_single, R.string.cat_standing_hinge_single_desc, R.string.cat_standing_hinge_single_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 3,
+                    working = Standard(3, 6), moveOn = Standard(3, 12),
+                    primaryMuscles = setOf(Muscle.HAMSTRINGS, Muscle.GLUTES), secondaryMuscles = setOf(Muscle.LOWER_BACK, Muscle.ABDUCTORS, Muscle.ABDOMINALS),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "standing_hinge.t_hold", "standing_hinge", R.string.cat_standing_hinge_t_hold, R.string.cat_standing_hinge_t_hold_desc, R.string.cat_standing_hinge_t_hold_cues,
+                    ISOMETRIC, UNILATERAL, difficulty = 4,
+                    working = Standard(3, 10), moveOn = Standard(3, 30),
+                    primaryMuscles = setOf(Muscle.HAMSTRINGS, Muscle.GLUTES), secondaryMuscles = setOf(Muscle.LOWER_BACK, Muscle.ABDUCTORS, Muscle.ABDOMINALS),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "standing_hinge.long_lever", "standing_hinge", R.string.cat_standing_hinge_long_lever, R.string.cat_standing_hinge_long_lever_desc, R.string.cat_standing_hinge_long_lever_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 4,
+                    working = Standard(3, 5), moveOn = Standard(3, 10),
+                    primaryMuscles = setOf(Muscle.HAMSTRINGS, Muscle.GLUTES), secondaryMuscles = setOf(Muscle.LOWER_BACK, Muscle.ABDUCTORS, Muscle.ABDOMINALS, Muscle.SHOULDERS),
+                    equipment = emptySet(),
+                ),
+            ),
+        ),
     )
 
     private val stepsById: Map<String, CatalogueStep> = chains.flatMap { it.steps }.associateBy { it.id }

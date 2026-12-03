@@ -654,4 +654,26 @@
     <string name="cat_wrist_prep_finger_lifts">رفع الأصابع على اليدين والركبتين</string>
     <string name="cat_wrist_prep_finger_lifts_desc">على اليدين والركبتين مع إرجاع الوركين نحو الكعبين، رفع كل الأصابع عن الأرض مع بقاء الكفين عليها.</string>
     <string name="cat_wrist_prep_finger_lifts_cues">اجلس للخلف ليكون الوزن على اليدين قليلًا\nأبقِ أسفل راحتي اليدين على الأرض\nارفع واخفض ببطء؛ كل رفعة تُحسب مرة واحدة؛ توقف إن شعرت بألم</string>
+    <string name="cat_chain_standing_hinge">مفصلة الورك واقفًا</string>
+    <string name="cat_standing_hinge_wall_touch">مفصلة الورك عند الجدار</string>
+    <string name="cat_standing_hinge_wall_touch_desc">الوقوف وظهرك إلى الجدار على بُعد طول قدم، ودفع الوركين للخلف حتى يلمسا الجدار ثم الوقوف باستقامة.</string>
+    <string name="cat_standing_hinge_wall_touch_cues">الركبتان مثنيتان قليلًا والساقان شبه عموديتين\nأبقِ ظهرك ممدودًا بينما يتحرك الوركان للخلف\nاقترب من الجدار لتصل بقدر ما هو مريح فقط</string>
+    <string name="cat_standing_hinge_good_morning">ثني الجذع من الورك</string>
+    <string name="cat_standing_hinge_good_morning_desc">اليدان متقاطعتان على الصدر، إمالة الجذع للأمام من الوركين بظهر ممدود ثم دفع الوركين للأمام للوقوف.</string>
+    <string name="cat_standing_hinge_good_morning_cues">القدمان بعرض الوركين والركبتان مثنيتان قليلًا\nيتحرك الوركان للخلف ويبقى الظهر ممدودًا\nانزل بقدر ما هو مريح فقط، وعلى الأكثر حتى يصبح ظهرك أفقيًا</string>
+    <string name="cat_standing_hinge_staggered">مفصلة الورك بقدم للأمام وأخرى للخلف</string>
+    <string name="cat_standing_hinge_staggered_desc">الإمالة للأمام من الوركين مع قدم خلفية بنصف خطوة على أصابعها كدعامة، فتتحمل الساق الأمامية معظم الوزن.</string>
+    <string name="cat_standing_hinge_staggered_cues">تلمس أصابع القدم الخلفية الأرض للتوازن فقط\nاضغط عبر الكعب الأمامي والوركان مواجهان للأمام\nانزل بقدر ما هو مريح فقط ثم بدّل الساق</string>
+    <string name="cat_standing_hinge_supported_single">مفصلة الورك على ساق واحدة بدعم</string>
+    <string name="cat_standing_hinge_supported_single_desc">الوقوف على ساق واحدة ويد على جدار بجانبك، والإمالة للأمام من الورك بينما تمتد الساق الحرة مستقيمة للخلف.</string>
+    <string name="cat_standing_hinge_supported_single_cues">أطراف الأصابع على الجدار للتوازن فقط\nيشكل جسمك والساق الحرة خطًا مستقيمًا واحدًا\nأمِل للأمام بقدر ما هو مريح فقط ثم بدّل الساق</string>
+    <string name="cat_standing_hinge_single">مفصلة الورك على ساق واحدة</string>
+    <string name="cat_standing_hinge_single_desc">التوازن على ساق واحدة دون دعم، والإمالة للأمام من الورك بينما تمتد الساق الأخرى للخلف ثم الوقوف باستقامة.</string>
+    <string name="cat_standing_hinge_single_cues">ركبة ساق الارتكاز مثنية قليلًا والقدم متشبثة بالأرض\nالوركان مستويان وأصابع القدم الخلفية نحو الأرض\nأمِل بقدر ما هو مريح فقط ثم بدّل الساق</string>
+    <string name="cat_standing_hinge_t_hold">ثبات حرف T على ساق واحدة</string>
+    <string name="cat_standing_hinge_t_hold_desc">التوازن على ساق واحدة مع إبقاء الجسم والساق الحرة موازيين للأرض والذراعين مفتوحتين للجانبين كحرف T.</string>
+    <string name="cat_standing_hinge_t_hold_cues">ركبة ساق الارتكاز مثنية قليلًا والوركان مواجهان للأرض\nمدّ الكعب الخلفي والرأس بعيدًا عن بعضهما\nانزل بقدر ما هو مريح فقط؛ الهدف الوصول للوضع الأفقي ثم بدّل الساق</string>
+    <string name="cat_standing_hinge_long_lever">مفصلة الورك على ساق واحدة برافعة طويلة</string>
+    <string name="cat_standing_hinge_long_lever_desc">الإمالة للأمام على ساق واحدة مع مد الذراعين للأمام فوق الرأس، مما يطيل الرافعة ويجعل خلفية الورك تعمل أكثر.</string>
+    <string name="cat_standing_hinge_long_lever_cues">الذراعان بجانب الأذنين والجسم والساق الخلفية في خط واحد\nتحرّك ببطء، نحو ثلاث ثوانٍ في كل اتجاه\nانزل بقدر ما هو مريح فقط ثم بدّل الساق</string>
 </resources>
