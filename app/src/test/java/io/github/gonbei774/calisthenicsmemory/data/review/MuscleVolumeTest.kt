@@ -146,10 +146,10 @@ class MuscleVolumeTest {
 
     // Not worked
 
-    @Test fun `the not worked view lists the 13 muscles training steps aim at`() {
-        assertEquals(13, MuscleVolume.trainable.size)
+    @Test fun `the not worked view lists the 16 muscles training steps aim at`() {
+        assertEquals(16, MuscleVolume.trainable.size)
         // Never named, or only ever as helping: never listed as not worked.
-        listOf(Muscle.NECK, Muscle.TRAPS, Muscle.ABDUCTORS, Muscle.ADDUCTORS).forEach { assertTrue(it.name, it !in MuscleVolume.trainable) }
+        listOf(Muscle.NECK).forEach { assertTrue(it.name, it !in MuscleVolume.trainable) }
     }
 
     @Test fun `a muscle that only helped this period counts as worked`() {
