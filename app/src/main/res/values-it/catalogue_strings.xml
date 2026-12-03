@@ -143,7 +143,7 @@
     <string name="cat_chain_core">Core</string>
     <string name="cat_core_dead_bug">Dead bug</string>
     <string name="cat_core_dead_bug_desc">Sdraiato sulla schiena con braccia e ginocchia in alto, abbassa braccio e gamba opposti tenendo la schiena piatta.</string>
-    <string name="cat_core_dead_bug_cues">Premi la zona lombare a terra\nMuoviti lentamente, espira mentre allunghi\nAlterna i lati</string>
+    <string name="cat_core_dead_bug_cues">Premi la zona lombare a terra\nMuoviti lentamente, espira mentre allunghi\nAlterna i lati; ogni lato conta come una ripetizione</string>
     <string name="cat_core_plank">Plank</string>
     <string name="cat_core_plank_desc">Tenere il corpo dritto su avambracci e punte dei piedi.</string>
     <string name="cat_core_plank_cues">Gomiti sotto le spalle\nStringi i glutei e contrai l\'addome\nNon lasciar cedere i fianchi</string>
@@ -396,13 +396,13 @@
     <string name="cat_rotation_russian_twist_cues">Inclinati indietro con la schiena dritta\nRuota le spalle, non solo le braccia\nOgni lato conta uno</string>
     <string name="cat_rotation_lying_wiper">Tergicristallo a terra</string>
     <string name="cat_rotation_lying_wiper_desc">Sdraiato sulla schiena con le gambe in alto, abbassale da un lato e poi dall\'altro.</string>
-    <string name="cat_rotation_lying_wiper_cues">Braccia larghe, spalle giù\nGambe unite\nScendi solo quanto controlli</string>
+    <string name="cat_rotation_lying_wiper_cues">Braccia larghe, spalle giù\nGambe unite; ogni lato conta come una ripetizione\nScendi solo quanto controlli</string>
     <string name="cat_rotation_hanging_knee_wiper">Tergicristallo appeso a ginocchia</string>
     <string name="cat_rotation_hanging_knee_wiper_desc">Appeso con le ginocchia al petto, portale da un lato all\'altro.</string>
-    <string name="cat_rotation_hanging_knee_wiper_cues">Ginocchia alte per tutto il tempo\nRuota dalla vita\nSenza far oscillare il corpo</string>
+    <string name="cat_rotation_hanging_knee_wiper_cues">Ginocchia alte per tutto il tempo\nRuota dalla vita; ogni lato conta come una ripetizione\nSenza far oscillare il corpo</string>
     <string name="cat_rotation_hanging_wiper">Tergicristallo appeso</string>
     <string name="cat_rotation_hanging_wiper_desc">Appeso con i piedi alla sbarra, porta le gambe tese da un lato all\'altro.</string>
-    <string name="cat_rotation_hanging_wiper_cues">Piedi in alto vicino alla sbarra\nGambe tese e unite\nLento e controllato</string>
+    <string name="cat_rotation_hanging_wiper_cues">Piedi in alto vicino alla sbarra\nGambe tese e unite\nLento e controllato; ogni lato conta come una ripetizione</string>
     <string name="cat_chain_back_ext">Estensione della schiena</string>
     <string name="cat_chain_grip">Presa</string>
     <string name="cat_push_pseudo_planche">Piegamento pseudo planche</string>
@@ -425,7 +425,7 @@
     <string name="cat_handstand_one_arm_cues">Sposta prima tutto il peso su una mano\nDivarica le gambe per aiutare l\'equilibrio\nCorreggi con le dita</string>
     <string name="cat_back_ext_bird_dog">Bird dog</string>
     <string name="cat_back_ext_bird_dog_desc">A quattro zampe, allunga un braccio avanti e la gamba opposta indietro, poi cambia.</string>
-    <string name="cat_back_ext_bird_dog_cues">Schiena piatta, fianchi in piano\nAllunga lontano, non in alto\nPausa, poi cambia lato</string>
+    <string name="cat_back_ext_bird_dog_cues">Schiena piatta, fianchi in piano\nAllunga lontano, non in alto\nPausa, poi cambia lato; ogni lato conta come una ripetizione</string>
     <string name="cat_back_ext_superman">Superman in tenuta</string>
     <string name="cat_back_ext_superman_desc">A pancia in giù, solleva insieme braccia, petto e gambe da terra.</string>
     <string name="cat_back_ext_superman_cues">Sguardo a terra, collo lungo\nStringi i glutei\nSali tutto insieme</string>
@@ -863,7 +863,7 @@
     <string name="cat_chain_front_core">Forza del core anteriore</string>
     <string name="cat_front_core_straight_leg_bug">Dead bug a gamba tesa</string>
     <string name="cat_front_core_straight_leg_bug_desc">Sdraiato sulla schiena con braccia e gambe verso l’alto, abbassare una gamba tesa e il braccio opposto mantenendo la schiena piatta.</string>
-    <string name="cat_front_core_straight_leg_bug_cues">Tieni la zona lombare premuta a terra\nScendi solo finché la schiena resta a terra\nAlterna i lati, espirando mentre allunghi</string>
+    <string name="cat_front_core_straight_leg_bug_cues">Tieni la zona lombare premuta a terra\nScendi solo finché la schiena resta a terra\nAlterna i lati, espirando mentre allunghi; ogni lato conta come una ripetizione</string>
     <string name="cat_front_core_long_lever">Plank a leva lunga</string>
     <string name="cat_front_core_long_lever_desc">Su avambracci e punte dei piedi con i gomiti a un palmo davanti alle spalle, mantenere il corpo dritto.</string>
     <string name="cat_front_core_long_lever_cues">Parti con i gomiti un po’ avanti e spostali più avanti nelle settimane\nContrai i glutei e abbassa le costole\nInterrompi la serie se la zona lombare comincia a cedere</string>
@@ -882,7 +882,7 @@
     <string name="cat_twist_control_knee_tuck_cues">Gomito sotto la spalla\nTieni le anche alte mentre il ginocchio si muove\nMuoviti lentamente, poi cambia lato</string>
     <string name="cat_twist_control_arm_leg_reach">Plank con allungo braccio e gamba</string>
     <string name="cat_twist_control_arm_leg_reach_desc">Su mani e punte dei piedi con i piedi larghi, sollevare un po’ un braccio e la gamba opposta e fermarsi, con le anche in piano.</string>
-    <string name="cat_twist_control_arm_leg_reach_cues">Parti con i piedi larghi, avvicinali nelle settimane\nSolleva ogni arto solo di un palmo\nFermati, abbassa, poi cambia lato</string>
+    <string name="cat_twist_control_arm_leg_reach_cues">Parti con i piedi larghi, avvicinali nelle settimane\nSolleva ogni arto solo di un palmo\nFermati, abbassa, poi cambia lato; ogni lato conta come una ripetizione</string>
     <string name="cat_twist_control_feet_raised">Plank laterale a piedi rialzati</string>
     <string name="cat_twist_control_feet_raised_desc">Appoggiato su un avambraccio, con i piedi sovrapposti su una panca bassa e il corpo dritto, tenere le anche in alto.</string>
     <string name="cat_twist_control_feet_raised_cues">Gomito sotto la spalla, piedi sovrapposti sulla panca\nCorpo in linea dalla testa ai piedi\nScendi quando le anche iniziano a cedere</string>
