@@ -2,7 +2,7 @@
 
 <!-- Generated from scripts/catalogue/catalogue_spec.py by scripts/catalogue/generate_catalogue.py. Do not edit by hand. -->
 
-232 steps in 37 chains and 5 groups, written for this project. Each step has a starting standard and a move-on standard; they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.
+250 steps in 40 chains and 5 groups, written for this project. Each step has a starting standard and a move-on standard; they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.
 
 ## Push
 
@@ -138,6 +138,17 @@
 | 3. One-arm dead hang | 6 | 3 × 10 s | 3 × 30 s | forearms; lats, biceps | pull-up bar | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Grip%20%E2%80%BA%20One-arm%20dead%20hang) |
 | 4. Towel pull-up | 7 | 3 × 3 | 3 × 8 | forearms; lats, biceps, middle back | pull-up bar | Pull-up | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Grip%20%E2%80%BA%20Towel%20pull-up) |
 
+### Floor pulls
+
+| Step | Level | Start | Move on | Muscles | Equipment | Builds on | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1. Prone W pull | 1 | 3 × 8 | 3 × 15 | middle back; traps, shoulders | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Floor%20pulls%20%E2%80%BA%20Prone%20W%20pull) |
+| 2. Prone T raise | 1 | 3 × 8 | 3 × 15 | middle back; traps, shoulders | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Floor%20pulls%20%E2%80%BA%20Prone%20T%20raise) |
+| 3. Prone Y raise | 2 | 3 × 8 | 3 × 15 | traps; middle back, shoulders | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Floor%20pulls%20%E2%80%BA%20Prone%20Y%20raise) |
+| 4. Prone lat pull | 2 | 3 × 8 | 3 × 15 | lats; middle back, traps, biceps | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Floor%20pulls%20%E2%80%BA%20Prone%20lat%20pull) |
+| 5. Towel forearm pull | 2 | 3 × 5 | 3 × 10 | lats; biceps, middle back, shoulders | towel or sliders | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Floor%20pulls%20%E2%80%BA%20Towel%20forearm%20pull) |
+| 6. Straight-arm towel pull | 3 | 3 × 5 | 3 × 10 | lats; triceps, middle back, shoulders | towel or sliders | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Floor%20pulls%20%E2%80%BA%20Straight-arm%20towel%20pull) |
+
 ## Legs
 
 ### Squat
@@ -226,6 +237,28 @@
 | 4. Supported step-down | 2 | 3 × 6 | 3 × 12 | quadriceps, glutes; hamstrings, calves | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Step-ups%20and%20step-downs%20%E2%80%BA%20Supported%20step-down) |
 | 5. Slow step-down | 3 | 3 × 6 | 3 × 12 | quadriceps, glutes; hamstrings, calves | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Step-ups%20and%20step-downs%20%E2%80%BA%20Slow%20step-down) |
 | 6. Lateral step-down | 4 | 3 × 6 | 3 × 12 | quadriceps, glutes; abductors, hamstrings | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Step-ups%20and%20step-downs%20%E2%80%BA%20Lateral%20step-down) |
+
+### Inner thigh
+
+| Step | Level | Start | Move on | Muscles | Equipment | Builds on | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1. Lying knee squeeze | 1 | 3 × 10 s | 3 × 30 s | adductors | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Inner%20thigh%20%E2%80%BA%20Lying%20knee%20squeeze) |
+| 2. Side-lying inner thigh lift | 1 | 3 × 10 | 3 × 20 | adductors; abdominals | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Inner%20thigh%20%E2%80%BA%20Side-lying%20inner%20thigh%20lift) |
+| 3. Assisted Copenhagen hold | 2 | 3 × 10 s | 3 × 30 s | adductors; abdominals, shoulders | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Inner%20thigh%20%E2%80%BA%20Assisted%20Copenhagen%20hold) |
+| 4. Short-lever Copenhagen hold | 3 | 3 × 10 s | 3 × 30 s | adductors; abdominals, shoulders | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Inner%20thigh%20%E2%80%BA%20Short-lever%20Copenhagen%20hold) |
+| 5. Short-lever Copenhagen raise | 4 | 3 × 6 | 3 × 12 | adductors; abdominals, shoulders | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Inner%20thigh%20%E2%80%BA%20Short-lever%20Copenhagen%20raise) |
+
+### Outer hip
+
+| Step | Level | Start | Move on | Muscles | Equipment | Builds on | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1. Standing side leg raise | 1 | 3 × 10 | 3 × 20 | abductors; glutes | wall | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Outer%20hip%20%E2%80%BA%20Standing%20side%20leg%20raise) |
+| 2. Clamshell | 1 | 3 × 10 | 3 × 20 | abductors; glutes | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Outer%20hip%20%E2%80%BA%20Clamshell) |
+| 3. Side-lying leg raise | 2 | 3 × 10 | 3 × 20 | abductors; glutes | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Outer%20hip%20%E2%80%BA%20Side-lying%20leg%20raise) |
+| 4. Step hip hike | 2 | 3 × 8 | 3 × 15 | abductors; glutes | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Outer%20hip%20%E2%80%BA%20Step%20hip%20hike) |
+| 5. Wall-press side hold | 3 | 3 × 10 s | 3 × 30 s | abductors; glutes, abdominals | wall | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Outer%20hip%20%E2%80%BA%20Wall-press%20side%20hold) |
+| 6. Knee side plank leg lift | 3 | 3 × 6 | 3 × 12 | abductors; glutes, abdominals, shoulders | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Outer%20hip%20%E2%80%BA%20Knee%20side%20plank%20leg%20lift) |
+| 7. Side plank leg lift | 4 | 3 × 5 | 3 × 10 | abductors, abdominals; glutes, shoulders | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Outer%20hip%20%E2%80%BA%20Side%20plank%20leg%20lift) |
 
 ## Core
 
