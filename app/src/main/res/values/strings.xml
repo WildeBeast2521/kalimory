@@ -26,8 +26,8 @@
     <string name="set_challenge">Set a target</string>
     <string name="sets_count">Sets</string>
     <!-- The set count (set_count) and the value (target_reps, or seconds with value_with_unit) -->
-    <string name="target_format">%1$s × %2$s</string>
-    <string name="target_format_unilateral">%1$s × %2$s (per side)</string>
+    <string name="target_format">%1$s × %2$s</string>
+    <string name="target_format_unilateral">%1$s × %2$s (per side)</string>
     <string name="laterality">Sides</string>
     <string name="one_sided">One-sided</string>
     <string name="group_optional">Group (optional)</string>
@@ -836,8 +836,8 @@
     <string name="catalogue_builds_on">Builds on</string>
     <string name="catalogue_follow">Follow this progression</string>
     <string name="catalogue_follow_description">Show it in Progressions and in Today\'s suggestions</string>
-    <string name="standard_reps">%1$d × %2$d</string>
-    <string name="standard_seconds">%1$d × %2$d s</string>
+    <string name="standard_reps">%1$d × %2$d</string>
+    <string name="standard_seconds">%1$d × %2$d s</string>
     <string name="muscle_abdominals">Abs</string>
     <string name="muscle_abductors">Outer hips</string>
     <string name="muscle_adductors">Inner thighs</string>

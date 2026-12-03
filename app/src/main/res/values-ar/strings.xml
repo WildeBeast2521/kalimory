@@ -203,8 +203,8 @@
     <string name="catalogue_builds_on">يُبنى على</string>
     <string name="catalogue_follow">متابعة هذا التدرّج</string>
     <string name="catalogue_follow_description">عرضه في «التدرّجات» وفي اقتراحات «اليوم»</string>
-    <string name="standard_reps">%1$d × %2$d</string>
-    <string name="standard_seconds">%1$d × %2$d ث</string>
+    <string name="standard_reps">%1$d × %2$d</string>
+    <string name="standard_seconds">%1$d × %2$d ث</string>
     <string name="muscle_abdominals">عضلات البطن</string>
     <string name="muscle_abductors">الورك الخارجي</string>
     <string name="muscle_adductors">الفخذ الداخلي</string>
@@ -286,8 +286,8 @@
     <string name="exercise_name">اسم التمرين</string>
     <string name="set_challenge">تحديد هدف</string>
     <string name="sets_count">المجموعات</string>
-    <string name="target_format">%1$s × %2$s</string>
-    <string name="target_format_unilateral">%1$s × %2$s (لكل جانب)</string>
+    <string name="target_format">%1$s × %2$s</string>
+    <string name="target_format_unilateral">%1$s × %2$s (لكل جانب)</string>
     <string name="laterality">الجانبان</string>
     <string name="one_sided">جانب واحد</string>
     <string name="group_optional">المجموعة (اختيارية)</string>

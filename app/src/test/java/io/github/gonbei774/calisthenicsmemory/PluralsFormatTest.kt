@@ -67,11 +67,11 @@ class PluralsFormatTest {
                 resources.getQuantityString(R.plurals.target_reps, reps, reps),
             )
         }
-        assertEquals("3 sets × 1 rep", target("en", 3, 1))
-        assertEquals("1 set × 12 reps", target("en", 1, 12))
-        assertEquals("3 підходи × 1 раз", target("uk", 3, 1))
-        assertEquals("5 підходів × 3 рази", target("uk", 5, 3))
-        assertEquals("3セット × 10回", target("ja", 3, 10))
+        assertEquals("3 sets\u00a0×\u00a01 rep", target("en", 3, 1))
+        assertEquals("1 set\u00a0×\u00a012 reps", target("en", 1, 12))
+        assertEquals("3 підходи\u00a0×\u00a01 раз", target("uk", 3, 1))
+        assertEquals("5 підходів\u00a0×\u00a03 рази", target("uk", 5, 3))
+        assertEquals("3セット\u00a0×\u00a010回", target("ja", 3, 10))
     }
 
     @Test fun `escaped special spaces and Chinese quotes reach the app`() {
