@@ -456,8 +456,8 @@
     <!-- Sound Settings (Program Confirm) -->
     <string name="dynamic_count_sound_label">Temporizador de reps</string>
     <string name="dynamic_count_sound_description">Cuenta las reps a tu ritmo, con un sonido en cada una. Desactivado: cuenta con − y +</string>
-    <string name="isometric_interval_sound_label">Sonido durante el mantenimiento</string>
-    <string name="isometric_interval_sound_description">Un pitido breve cada pocos segundos mientras mantienes</string>
+    <string name="isometric_interval_sound_label">Sonido durante series por tiempo</string>
+    <string name="isometric_interval_sound_description">Un pitido breve cada pocos segundos durante una serie por tiempo</string>
     <!-- Auto Mode -->
     <string name="auto_mode">Terminar series automáticamente</string>
     <string name="auto_mode_disabled_hint">Requiere el temporizador de reps</string>
@@ -505,7 +505,7 @@
     <string name="theme_light">Claro</string>
     <string name="theme_dark">Oscuro</string>
     <!-- Interval Mode -->
-    <string name="interval_no_record_note">Este modo no registra repeticiones ni tiempo de mantenimiento</string>
+    <string name="interval_no_record_note">Este modo no registra repeticiones ni tiempo</string>
     <string name="interval_list_title">Intervalos</string>
     <string name="interval_kind">Intervalo</string>
     <string name="interval_empty">Aún no hay intervalos</string>
@@ -1042,9 +1042,9 @@
     <string name="set_warm_up">Calentamiento</string>
     <!-- Effort per set (ADR 0012) -->
     <string name="settings_effort">Esfuerzo por serie</string>
-    <string name="settings_effort_description">Tras una serie, anota cuánto te quedaba: las repeticiones que aún podías hacer o cuánto más podías aguantar.</string>
+    <string name="settings_effort_description">Tras una serie, anota cuánto te quedaba: las repeticiones que aún podías hacer o cuánto tiempo más podías seguir.</string>
     <string name="effort_question_reps">¿Cuántas repeticiones más podrías haber hecho?</string>
-    <string name="effort_question_hold">¿Cuánto más podrías haber aguantado?</string>
+    <string name="effort_question_hold">¿Cuánto tiempo más podrías haber seguido?</string>
     <string name="effort_reps_none">Ninguna</string>
     <string name="effort_reps_four_or_more">4 o más</string>
     <string name="effort_no_reps_left">Sin repeticiones en reserva</string>
