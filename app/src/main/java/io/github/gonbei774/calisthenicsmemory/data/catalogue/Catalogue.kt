@@ -965,6 +965,13 @@ object Catalogue {
             "explosive", R.string.cat_chain_explosive, MovementPattern.CONDITIONING,
             listOf(
                 CatalogueStep(
+                    "explosive.snap_down", "explosive", R.string.cat_explosive_snap_down, R.string.cat_explosive_snap_down_desc, R.string.cat_explosive_snap_down_cues,
+                    DYNAMIC, BILATERAL, difficulty = 2,
+                    working = Standard(3, 5), moveOn = Standard(3, 10),
+                    primaryMuscles = setOf(Muscle.QUADRICEPS), secondaryMuscles = setOf(Muscle.GLUTES, Muscle.CALVES, Muscle.HAMSTRINGS),
+                    equipment = emptySet(), prerequisites = setOf("squat.full"),
+                ),
+                CatalogueStep(
                     "explosive.jump_squat", "explosive", R.string.cat_explosive_jump_squat, R.string.cat_explosive_jump_squat_desc, R.string.cat_explosive_jump_squat_cues,
                     DYNAMIC, BILATERAL, difficulty = 3,
                     working = Standard(3, 6), moveOn = Standard(3, 12),
@@ -977,6 +984,13 @@ object Catalogue {
                     working = Standard(3, 5), moveOn = Standard(3, 10),
                     primaryMuscles = setOf(Muscle.QUADRICEPS), secondaryMuscles = setOf(Muscle.GLUTES, Muscle.CALVES, Muscle.HAMSTRINGS),
                     equipment = setOf(Equipment.BENCH),
+                ),
+                CatalogueStep(
+                    "explosive.broad_jump", "explosive", R.string.cat_explosive_broad_jump, R.string.cat_explosive_broad_jump_desc, R.string.cat_explosive_broad_jump_cues,
+                    DYNAMIC, BILATERAL, difficulty = 4,
+                    working = Standard(3, 4), moveOn = Standard(3, 8),
+                    primaryMuscles = setOf(Muscle.QUADRICEPS, Muscle.GLUTES), secondaryMuscles = setOf(Muscle.HAMSTRINGS, Muscle.CALVES),
+                    equipment = emptySet(), prerequisites = setOf("squat.full"),
                 ),
                 CatalogueStep(
                     "explosive.clap_push", "explosive", R.string.cat_explosive_clap_push, R.string.cat_explosive_clap_push_desc, R.string.cat_explosive_clap_push_cues,
@@ -2400,6 +2414,73 @@ object Catalogue {
                     working = Standard(3, 6), moveOn = Standard(3, 12),
                     primaryMuscles = setOf(Muscle.TRAPS), secondaryMuscles = setOf(Muscle.LATS, Muscle.MIDDLE_BACK, Muscle.FOREARMS),
                     equipment = setOf(Equipment.PULL_UP_BAR), prerequisites = setOf("pull.dead_hang"),
+                ),
+            ),
+        ),
+        CatalogueChain(
+            "neck_prep", R.string.cat_chain_neck_prep, MovementPattern.MOBILITY,
+            listOf(
+                CatalogueStep(
+                    "neck_prep.chin_tuck", "neck_prep", R.string.cat_neck_prep_chin_tuck, R.string.cat_neck_prep_chin_tuck_desc, R.string.cat_neck_prep_chin_tuck_cues,
+                    DYNAMIC, BILATERAL, difficulty = 1,
+                    working = Standard(2, 5), moveOn = Standard(2, 10),
+                    primaryMuscles = setOf(Muscle.NECK), secondaryMuscles = emptySet(),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "neck_prep.side_tilt", "neck_prep", R.string.cat_neck_prep_side_tilt, R.string.cat_neck_prep_side_tilt_desc, R.string.cat_neck_prep_side_tilt_cues,
+                    DYNAMIC, BILATERAL, difficulty = 1,
+                    working = Standard(2, 5), moveOn = Standard(2, 10),
+                    primaryMuscles = setOf(Muscle.NECK), secondaryMuscles = setOf(Muscle.TRAPS),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "neck_prep.turn", "neck_prep", R.string.cat_neck_prep_turn, R.string.cat_neck_prep_turn_desc, R.string.cat_neck_prep_turn_cues,
+                    DYNAMIC, BILATERAL, difficulty = 1,
+                    working = Standard(2, 5), moveOn = Standard(2, 10),
+                    primaryMuscles = setOf(Muscle.NECK), secondaryMuscles = emptySet(),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "neck_prep.look_up_down", "neck_prep", R.string.cat_neck_prep_look_up_down, R.string.cat_neck_prep_look_up_down_desc, R.string.cat_neck_prep_look_up_down_cues,
+                    DYNAMIC, BILATERAL, difficulty = 1,
+                    working = Standard(2, 5), moveOn = Standard(2, 10),
+                    primaryMuscles = setOf(Muscle.NECK), secondaryMuscles = emptySet(),
+                    equipment = emptySet(),
+                ),
+            ),
+            progression = false,
+        ),
+        CatalogueChain(
+            "anti_rotation", R.string.cat_chain_anti_rotation, MovementPattern.CORE_LATERAL,
+            listOf(
+                CatalogueStep(
+                    "anti_rotation.half_kneeling_hold", "anti_rotation", R.string.cat_anti_rotation_half_kneeling_hold, R.string.cat_anti_rotation_half_kneeling_hold_desc, R.string.cat_anti_rotation_half_kneeling_hold_cues,
+                    ISOMETRIC, UNILATERAL, difficulty = 2,
+                    working = Standard(3, 15), moveOn = Standard(3, 30),
+                    primaryMuscles = setOf(Muscle.ABDOMINALS), secondaryMuscles = setOf(Muscle.GLUTES, Muscle.SHOULDERS),
+                    equipment = setOf(Equipment.RESISTANCE_BAND, Equipment.POLE),
+                ),
+                CatalogueStep(
+                    "anti_rotation.half_kneeling_press", "anti_rotation", R.string.cat_anti_rotation_half_kneeling_press, R.string.cat_anti_rotation_half_kneeling_press_desc, R.string.cat_anti_rotation_half_kneeling_press_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 2,
+                    working = Standard(3, 8), moveOn = Standard(3, 12),
+                    primaryMuscles = setOf(Muscle.ABDOMINALS), secondaryMuscles = setOf(Muscle.GLUTES, Muscle.SHOULDERS),
+                    equipment = setOf(Equipment.RESISTANCE_BAND, Equipment.POLE),
+                ),
+                CatalogueStep(
+                    "anti_rotation.standing_press", "anti_rotation", R.string.cat_anti_rotation_standing_press, R.string.cat_anti_rotation_standing_press_desc, R.string.cat_anti_rotation_standing_press_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 3,
+                    working = Standard(3, 8), moveOn = Standard(3, 12),
+                    primaryMuscles = setOf(Muscle.ABDOMINALS), secondaryMuscles = setOf(Muscle.GLUTES, Muscle.SHOULDERS, Muscle.ABDUCTORS),
+                    equipment = setOf(Equipment.RESISTANCE_BAND, Equipment.POLE),
+                ),
+                CatalogueStep(
+                    "anti_rotation.split_press", "anti_rotation", R.string.cat_anti_rotation_split_press, R.string.cat_anti_rotation_split_press_desc, R.string.cat_anti_rotation_split_press_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 4,
+                    working = Standard(3, 8), moveOn = Standard(3, 12),
+                    primaryMuscles = setOf(Muscle.ABDOMINALS), secondaryMuscles = setOf(Muscle.GLUTES, Muscle.SHOULDERS, Muscle.ABDUCTORS),
+                    equipment = setOf(Equipment.RESISTANCE_BAND, Equipment.POLE),
                 ),
             ),
         ),
