@@ -1001,4 +1001,23 @@
     <string name="cat_band_pull_face_pull">Face Pull mit Band</string>
     <string name="cat_band_pull_face_pull_desc">Dem in einer geschlossenen Tür in Kopfhöhe befestigten Band zugewandt stehen und die Enden mit weit abgespreizten Ellbogen zum Gesicht ziehen.</string>
     <string name="cat_band_pull_face_pull_cues">Vor dem Ziehen prüfen, dass der Anker hält und die Tür von dir weg aufgeht\nEllbogen hoch und weit, Hände neben dem Gesicht\nDie Schulterblätter nach hinten ziehen, dann langsam zurückführen</string>
+    <string name="cat_chain_balance">Gleichgewicht</string>
+    <string name="cat_balance_tandem_stance">Tandemstand</string>
+    <string name="cat_balance_tandem_stance_desc">Mit einem Fuß direkt vor dem anderen stehen, Ferse an Zehen, aufrecht und ruhig bleiben.</string>
+    <string name="cat_balance_tandem_stance_cues">Neben einer Wand stehen, um sie beim Wackeln berühren zu können\nAuf einen festen Punkt vor dir schauen\nNach jedem Satz den vorderen Fuß wechseln</string>
+    <string name="cat_balance_wall_stance">Einbeinstand mit Stütze</string>
+    <string name="cat_balance_wall_stance_desc">Auf einem Fuß stehen, der andere Fuß leicht angehoben, die Fingerspitzen an einer Wand.</string>
+    <string name="cat_balance_wall_stance_cues">Fingerspitzen an der Wand, nicht mehr als nötig\nStandknie weich, Hüfte waagerecht\nNach jedem Satz das Bein wechseln</string>
+    <string name="cat_balance_single_stance">Einbeinstand</string>
+    <string name="cat_balance_single_stance_desc">Auf einem Fuß stehen, der andere Fuß leicht angehoben, ohne sich festzuhalten, aufrecht und ruhig bleiben.</string>
+    <string name="cat_balance_single_stance_cues">In Reichweite einer Wand stehen\nAuf einen festen Punkt vor dir schauen, Hüfte waagerecht\nNach jedem Satz das Bein wechseln</string>
+    <string name="cat_balance_clock_reach">Einbeiniges Antippen</string>
+    <string name="cat_balance_clock_reach_desc">Auf einem Fuß stehen und mit der anderen Fußspitze leicht nach vorn, zur Seite und nach hinten tippen, dann wieder ruhig stehen.</string>
+    <string name="cat_balance_clock_reach_cues">In Reichweite einer Wand stehen\nLeicht tippen, das Gewicht bleibt auf dem Standfuß\nVorn, seitlich und hinten zählt als eine Wiederholung; nach jedem Satz das Bein wechseln</string>
+    <string name="cat_balance_soft_surface">Einbeinstand auf einem Handtuch</string>
+    <string name="cat_balance_soft_surface_desc">Auf einem Fuß auf einem gefalteten Handtuch oder einer dünnen Matte stehen, der andere Fuß leicht angehoben, und ruhig bleiben.</string>
+    <string name="cat_balance_soft_surface_cues">Ein Handtuch oder eine Matte verwenden, die flach liegt und nicht rutscht\nIn Reichweite einer Wand stehen\nNach jedem Satz das Bein wechseln</string>
+    <string name="cat_balance_head_turn">Einbeinstand mit Kopfdrehungen</string>
+    <string name="cat_balance_head_turn_desc">Auf einem Fuß stehen und den Kopf langsam zur einen, dann zur anderen Seite drehen, der Rest des Körpers bleibt ruhig.</string>
+    <string name="cat_balance_head_turn_cues">In Reichweite einer Wand stehen\nNur so weit drehen, wie es angenehm ist, die Augen folgen\nNach jedem Satz das Bein wechseln</string>
 </resources>

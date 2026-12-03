@@ -1001,6 +1001,7 @@
     <string name="weekly_review_core">Кор</string>
     <string name="weekly_review_conditioning">Витривалість</string>
     <string name="weekly_review_mobility">Рухливість</string>
+    <string name="weekly_review_balance">Рівновага</string>
     <string name="weekly_review_other">Інші вправи</string>
     <string name="weekly_review_other_detail">Не пов\'язані з каталогом</string>
     <string name="body_map_other_detail">М\'язи не вибрані</string>

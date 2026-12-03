@@ -1001,4 +1001,23 @@
     <string name="cat_band_pull_face_pull">バンドフェイスプル</string>
     <string name="cat_band_pull_face_pull_desc">頭の高さで閉じたドアに固定したバンドの方を向いて立ち、肘を広げたままバンドの端を顔へ引きます。</string>
     <string name="cat_band_pull_face_pull_cues">引く前にアンカーが固定されていて、ドアが自分から離れる向きに開くか確かめる\n肘は高く広く、手は顔の両側に\n肩甲骨を後ろに寄せ、ゆっくり戻す</string>
+    <string name="cat_chain_balance">バランス</string>
+    <string name="cat_balance_tandem_stance">タンデムスタンス</string>
+    <string name="cat_balance_tandem_stance_desc">片足をもう一方の真正面に置き、かかとをつま先につけて立ち、背すじを伸ばして安定させます。</string>
+    <string name="cat_balance_tandem_stance_cues">ぐらついたら触れられるよう壁のそばに立つ\n前方の一点を見る\nセットごとに前の足を替える</string>
+    <string name="cat_balance_wall_stance">支えつき片脚立ち</string>
+    <string name="cat_balance_wall_stance_desc">片足で立ち、もう一方の足を少し浮かせて、指先を壁に添えます。</string>
+    <string name="cat_balance_wall_stance_cues">指先は壁に、必要な分だけ\n立っている膝はやわらかく、腰は水平に\nセットごとに脚を替える</string>
+    <string name="cat_balance_single_stance">片脚立ち</string>
+    <string name="cat_balance_single_stance_desc">片足で立ち、もう一方の足を少し浮かせ、何もつかまらずに背すじを伸ばして安定させます。</string>
+    <string name="cat_balance_single_stance_cues">壁に手が届く所に立つ\n前方の一点を見て、腰は水平に\nセットごとに脚を替える</string>
+    <string name="cat_balance_clock_reach">片脚タッチ</string>
+    <string name="cat_balance_clock_reach_desc">片足で立ち、もう一方のつま先で前、横、後ろを軽くタッチして、また立ち姿勢に戻ります。</string>
+    <string name="cat_balance_clock_reach_cues">壁に手が届く所に立つ\n軽くタッチし、体重は立っている足に\n前・横・後ろで1回と数える。セットごとに脚を替える</string>
+    <string name="cat_balance_soft_surface">タオルの上の片脚立ち</string>
+    <string name="cat_balance_soft_surface_desc">折ったタオルか薄いマットの上で片足で立ち、もう一方の足を少し浮かせて安定させます。</string>
+    <string name="cat_balance_soft_surface_cues">平らで滑らないタオルかマットを使う\n壁に手が届く所に立つ\nセットごとに脚を替える</string>
+    <string name="cat_balance_head_turn">頭を回す片脚立ち</string>
+    <string name="cat_balance_head_turn_desc">片足で立ち、体の他の部分は動かさず、頭をゆっくり片側へ、次に反対側へ向けます。</string>
+    <string name="cat_balance_head_turn_cues">壁に手が届く所に立つ\n心地よい範囲だけ回し、目も追う\nセットごとに脚を替える</string>
 </resources>

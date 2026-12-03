@@ -1030,6 +1030,7 @@
     <string name="weekly_review_core">Core</string>
     <string name="weekly_review_conditioning">Condizionamento</string>
     <string name="weekly_review_mobility">Mobilità</string>
+    <string name="weekly_review_balance">Equilibrio</string>
     <string name="weekly_review_other">Altri esercizi</string>
     <string name="weekly_review_other_detail">Non collegati al catalogo</string>
     <string name="body_map_other_detail">Nessun muscolo scelto</string>

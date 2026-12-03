@@ -1025,6 +1025,7 @@
     <string name="weekly_review_core">Core</string>
     <string name="weekly_review_conditioning">Acondicionamiento</string>
     <string name="weekly_review_mobility">Movilidad</string>
+    <string name="weekly_review_balance">Equilibrio</string>
     <string name="weekly_review_other">Otros ejercicios</string>
     <string name="weekly_review_other_detail">Sin vínculo con el catálogo</string>
     <string name="body_map_other_detail">Sin músculos elegidos</string>

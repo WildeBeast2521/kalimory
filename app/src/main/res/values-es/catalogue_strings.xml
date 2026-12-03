@@ -1001,4 +1001,23 @@
     <string name="cat_band_pull_face_pull">Face pull con banda</string>
     <string name="cat_band_pull_face_pull_desc">De pie frente a una banda sujeta en una puerta cerrada a la altura de la cabeza, llevar los extremos hacia la cara con los codos abiertos.</string>
     <string name="cat_band_pull_face_pull_cues">Comprueba que el anclaje aguanta antes de tirar y que la puerta se abre hacia el lado contrario a ti\nCodos altos y abiertos, manos a cada lado de la cara\nLleva las escápulas atrás y vuelve despacio</string>
+    <string name="cat_chain_balance">Equilibrio</string>
+    <string name="cat_balance_tandem_stance">Posición en tándem</string>
+    <string name="cat_balance_tandem_stance_desc">De pie con un pie justo delante del otro, talón contra puntera, manteniéndote erguido y estable.</string>
+    <string name="cat_balance_tandem_stance_cues">Colócate junto a una pared para poder tocarla si te tambaleas\nMira un punto fijo delante de ti\nCambia el pie adelantado en cada serie</string>
+    <string name="cat_balance_wall_stance">Equilibrio a una pierna con apoyo</string>
+    <string name="cat_balance_wall_stance_desc">De pie sobre un pie con el otro ligeramente levantado y las yemas de los dedos apoyadas en una pared.</string>
+    <string name="cat_balance_wall_stance_cues">Yemas de los dedos en la pared, solo lo necesario\nRodilla de apoyo suave, caderas niveladas\nCambia de pierna en cada serie</string>
+    <string name="cat_balance_single_stance">Equilibrio a una pierna</string>
+    <string name="cat_balance_single_stance_desc">De pie sobre un pie con el otro ligeramente levantado, sin agarrarte, manteniéndote erguido y estable.</string>
+    <string name="cat_balance_single_stance_cues">Mantente al alcance de una pared\nMira un punto fijo delante de ti, caderas niveladas\nCambia de pierna en cada serie</string>
+    <string name="cat_balance_clock_reach">Toques a una pierna</string>
+    <string name="cat_balance_clock_reach_desc">De pie sobre un pie, tocar suavemente con la punta del otro hacia delante, hacia el lado y hacia atrás, y volver a la posición inicial.</string>
+    <string name="cat_balance_clock_reach_cues">Mantente al alcance de una pared\nToca con suavidad, el peso sigue sobre el pie de apoyo\nDelante, lado y atrás cuentan como una repetición; cambia de pierna en cada serie</string>
+    <string name="cat_balance_soft_surface">Equilibrio a una pierna sobre una toalla</string>
+    <string name="cat_balance_soft_surface_desc">De pie sobre un pie encima de una toalla doblada o una esterilla fina, con el otro pie ligeramente levantado, manteniéndote estable.</string>
+    <string name="cat_balance_soft_surface_cues">Usa una toalla o esterilla que quede plana y no se deslice\nMantente al alcance de una pared\nCambia de pierna en cada serie</string>
+    <string name="cat_balance_head_turn">Equilibrio a una pierna con giros de cabeza</string>
+    <string name="cat_balance_head_turn_desc">De pie sobre un pie, girar despacio la cabeza hacia un lado y luego hacia el otro, mientras el resto del cuerpo se mantiene quieto.</string>
+    <string name="cat_balance_head_turn_cues">Mantente al alcance de una pared\nGira solo hasta donde resulte cómodo, los ojos acompañan\nCambia de pierna en cada serie</string>
 </resources>

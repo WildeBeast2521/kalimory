@@ -2510,6 +2510,53 @@ object Catalogue {
                 ),
             ),
         ),
+        CatalogueChain(
+            "balance", R.string.cat_chain_balance, MovementPattern.BALANCE,
+            listOf(
+                CatalogueStep(
+                    "balance.tandem_stance", "balance", R.string.cat_balance_tandem_stance, R.string.cat_balance_tandem_stance_desc, R.string.cat_balance_tandem_stance_cues,
+                    ISOMETRIC, BILATERAL, difficulty = 1,
+                    working = Standard(3, 20), moveOn = Standard(3, 45),
+                    primaryMuscles = setOf(Muscle.CALVES), secondaryMuscles = setOf(Muscle.GLUTES, Muscle.ABDOMINALS),
+                    equipment = setOf(Equipment.WALL),
+                ),
+                CatalogueStep(
+                    "balance.wall_stance", "balance", R.string.cat_balance_wall_stance, R.string.cat_balance_wall_stance_desc, R.string.cat_balance_wall_stance_cues,
+                    ISOMETRIC, UNILATERAL, difficulty = 1,
+                    working = Standard(3, 10), moveOn = Standard(3, 30),
+                    primaryMuscles = setOf(Muscle.GLUTES, Muscle.CALVES), secondaryMuscles = setOf(Muscle.ABDUCTORS, Muscle.ABDOMINALS),
+                    equipment = setOf(Equipment.WALL),
+                ),
+                CatalogueStep(
+                    "balance.single_stance", "balance", R.string.cat_balance_single_stance, R.string.cat_balance_single_stance_desc, R.string.cat_balance_single_stance_cues,
+                    ISOMETRIC, UNILATERAL, difficulty = 2,
+                    working = Standard(3, 15), moveOn = Standard(3, 40),
+                    primaryMuscles = setOf(Muscle.GLUTES, Muscle.CALVES), secondaryMuscles = setOf(Muscle.ABDUCTORS, Muscle.ABDOMINALS),
+                    equipment = setOf(Equipment.WALL),
+                ),
+                CatalogueStep(
+                    "balance.clock_reach", "balance", R.string.cat_balance_clock_reach, R.string.cat_balance_clock_reach_desc, R.string.cat_balance_clock_reach_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 3,
+                    working = Standard(3, 5), moveOn = Standard(3, 10),
+                    primaryMuscles = setOf(Muscle.GLUTES, Muscle.ABDUCTORS), secondaryMuscles = setOf(Muscle.CALVES, Muscle.QUADRICEPS),
+                    equipment = setOf(Equipment.WALL),
+                ),
+                CatalogueStep(
+                    "balance.soft_surface", "balance", R.string.cat_balance_soft_surface, R.string.cat_balance_soft_surface_desc, R.string.cat_balance_soft_surface_cues,
+                    ISOMETRIC, UNILATERAL, difficulty = 3,
+                    working = Standard(3, 15), moveOn = Standard(3, 40),
+                    primaryMuscles = setOf(Muscle.CALVES, Muscle.GLUTES), secondaryMuscles = setOf(Muscle.ABDUCTORS, Muscle.ABDOMINALS),
+                    equipment = setOf(Equipment.WALL),
+                ),
+                CatalogueStep(
+                    "balance.head_turn", "balance", R.string.cat_balance_head_turn, R.string.cat_balance_head_turn_desc, R.string.cat_balance_head_turn_cues,
+                    ISOMETRIC, UNILATERAL, difficulty = 4,
+                    working = Standard(3, 10), moveOn = Standard(3, 30),
+                    primaryMuscles = setOf(Muscle.GLUTES, Muscle.CALVES), secondaryMuscles = setOf(Muscle.ABDUCTORS, Muscle.ABDOMINALS),
+                    equipment = setOf(Equipment.WALL),
+                ),
+            ),
+        ),
     )
 
     private val stepsById: Map<String, CatalogueStep> = chains.flatMap { it.steps }.associateBy { it.id }
