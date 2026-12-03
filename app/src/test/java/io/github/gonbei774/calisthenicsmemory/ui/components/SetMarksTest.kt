@@ -75,7 +75,7 @@ class SetMarksTest {
 
     @Test fun `a hold is rated on the owner's five words`() {
         compose.setContent { CalisthenicsMemoryTheme { SetMarks(false, onWarmUp = {}, showWarmUp = false, dynamic = false, onEffort = {}) } }
-        compose.onNodeWithText("How much longer could you have held?").assertExists()
+        compose.onNodeWithText("How much longer could you have kept going?").assertExists()
         listOf("Limit reached", "Little", "Some", "Fair", "Plenty").forEach { compose.onNodeWithText(it).assertExists() }
     }
 

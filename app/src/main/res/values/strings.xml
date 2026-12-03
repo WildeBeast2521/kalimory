@@ -527,8 +527,8 @@
     <!-- Sound Settings (Program Confirm) -->
     <string name="dynamic_count_sound_label">Rep timer</string>
     <string name="dynamic_count_sound_description">Counts reps at your pace, with a sound for each. Off: count with − and +</string>
-    <string name="isometric_interval_sound_label">Sound during holds</string>
-    <string name="isometric_interval_sound_description">A short beep every few seconds while you hold</string>
+    <string name="isometric_interval_sound_label">Sound during timed sets</string>
+    <string name="isometric_interval_sound_description">A short beep every few seconds during a timed set</string>
     <!-- Navigation Sheet (Program Execution) -->
     <string name="nav_program_overview">Program overview</string>
     <string name="nav_overall_progress">Overall progress</string>
@@ -580,7 +580,7 @@
     <string name="interval_exercises">Exercises</string>
     <string name="interval_add_exercise">Add exercise</string>
     <string name="interval_exercises_required">Add at least one exercise</string>
-    <string name="interval_no_record_note">This mode does not record reps or hold time</string>
+    <string name="interval_no_record_note">This mode does not record reps or time</string>
     <string name="interval_delete_program">Delete interval</string>
     <string name="interval_delete_program_warning">Delete \"%s\"?</string>
     <string name="interval_duplicate">Duplicate</string>
@@ -1021,9 +1021,9 @@
     <string name="set_warm_up">Warm-up</string>
     <!-- Effort per set (ADR 0012) -->
     <string name="settings_effort">Effort per set</string>
-    <string name="settings_effort_description">After a set, note how much you had left: reps you could still have done, or how much longer you could have held.</string>
+    <string name="settings_effort_description">After a set, note how much you had left: reps you could still have done, or how much longer you could have kept going.</string>
     <string name="effort_question_reps">How many more reps could you have done?</string>
-    <string name="effort_question_hold">How much longer could you have held?</string>
+    <string name="effort_question_hold">How much longer could you have kept going?</string>
     <string name="effort_reps_none">None</string>
     <string name="effort_reps_four_or_more">4 or more</string>
     <string name="effort_no_reps_left">No reps left</string>

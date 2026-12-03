@@ -20,7 +20,7 @@
     <string name="program_resume_message">تمت مقاطعة هذا التمرين. هل تريد المتابعة من حيث توقف؟ ستبدأ المجموعة التي كانت جارية من جديد.</string>
     <!-- Primary navigation -->
     <string name="nav_today">اليوم</string>
-    <string name="nav_climb">التقدّم</string>
+    <string name="nav_climb">الصعود</string>
     <string name="nav_progress">التقدم</string>
     <string name="nav_library">المكتبة</string>
     <!-- Today -->
@@ -737,8 +737,8 @@
     <string name="keep_training">متابعة التمرين</string>
     <string name="dynamic_count_sound_label">مؤقت التكرارات</string>
     <string name="dynamic_count_sound_description">يعدّ التكرارات بسرعتك مع صوت لكل تكرار. عند الإيقاف: العدّ بـ − و +</string>
-    <string name="isometric_interval_sound_label">صوت أثناء الثبات</string>
-    <string name="isometric_interval_sound_description">صفير قصير كل بضع ثوانٍ أثناء الثبات</string>
+    <string name="isometric_interval_sound_label">صوت أثناء المجموعات المحسوبة بالوقت</string>
+    <string name="isometric_interval_sound_description">صفير قصير كل بضع ثوانٍ أثناء المجموعة المحسوبة بالوقت</string>
     <string name="nav_program_overview">نظرة على البرنامج</string>
     <string name="nav_overall_progress">التقدم الكلي</string>
     <string name="nav_current">الحالية</string>
@@ -782,7 +782,7 @@
     <string name="interval_exercises">التمارين</string>
     <string name="interval_add_exercise">إضافة تمرين</string>
     <string name="interval_exercises_required">أضف تمرينًا واحدًا على الأقل</string>
-    <string name="interval_no_record_note">لا يسجّل هذا الوضع التكرارات ولا زمن الثبات</string>
+    <string name="interval_no_record_note">لا يسجّل هذا الوضع التكرارات ولا الوقت</string>
     <string name="interval_delete_program_warning">حذف «%s»؟</string>
     <string name="interval_duplicate">تكرار</string>
     <string name="interval_seconds_suffix">ث</string>
@@ -1073,9 +1073,9 @@
     <string name="set_warm_up">إحماء</string>
     <!-- Effort per set (ADR 0012) -->
     <string name="settings_effort">الجهد في كل مجموعة</string>
-    <string name="settings_effort_description">بعد المجموعة، سجّل ما تبقّى لديك: كم تكرارًا كان بإمكانك أداؤه أو كم كان بإمكانك الثبات أكثر.</string>
+    <string name="settings_effort_description">بعد المجموعة، سجّل ما تبقّى لديك: كم تكرارًا كان بإمكانك أداؤه أو كم من الوقت كان بإمكانك الاستمرار أكثر.</string>
     <string name="effort_question_reps">كم تكرارًا إضافيًا كان بإمكانك أداؤه؟</string>
-    <string name="effort_question_hold">كم من الوقت كان بإمكانك الثبات أكثر؟</string>
+    <string name="effort_question_hold">كم من الوقت كان بإمكانك الاستمرار أكثر؟</string>
     <string name="effort_reps_none">لا شيء</string>
     <string name="effort_reps_four_or_more">4 أو أكثر</string>
     <string name="effort_no_reps_left">لم يبقَ أي تكرار</string>

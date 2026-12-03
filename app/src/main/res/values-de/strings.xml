@@ -451,8 +451,8 @@
     <!-- Sound Settings (Program Confirm) -->
     <string name="dynamic_count_sound_label">Wiederholungs-Timer</string>
     <string name="dynamic_count_sound_description">Zählt Wdh. in deinem Tempo, mit einem Ton für jede. Aus: mit − und + zählen</string>
-    <string name="isometric_interval_sound_label">Ton während des Haltens</string>
-    <string name="isometric_interval_sound_description">Ein kurzer Ton alle paar Sekunden, während du hältst</string>
+    <string name="isometric_interval_sound_label">Ton während zeitbasierter Sätze</string>
+    <string name="isometric_interval_sound_description">Ein kurzer Ton alle paar Sekunden während eines zeitbasierten Satzes</string>
     <!-- Auto Mode -->
     <string name="auto_mode">Sätze automatisch beenden</string>
     <string name="auto_mode_disabled_hint">Benötigt den Wiederholungs-Timer</string>
@@ -503,7 +503,7 @@
     <!-- Exercise Description -->
     <string name="description_optional">Beschreibung (optional)</string>
     <!-- Interval Mode -->
-    <string name="interval_no_record_note">In diesem Modus werden Wiederholungen und Haltezeiten nicht aufgezeichnet</string>
+    <string name="interval_no_record_note">In diesem Modus werden Wiederholungen und Zeiten nicht aufgezeichnet</string>
     <string name="interval_list_title">Intervalle</string>
     <string name="interval_kind">Intervall</string>
     <string name="interval_empty">Noch keine Intervalle</string>
@@ -1012,9 +1012,9 @@
     <string name="set_warm_up">Aufwärmen</string>
     <!-- Effort per set (ADR 0012) -->
     <string name="settings_effort">Anstrengung pro Satz</string>
-    <string name="settings_effort_description">Halte nach einem Satz fest, wie viel noch ging: wie viele Wiederholungen mehr oder wie viel länger du hättest halten können.</string>
+    <string name="settings_effort_description">Halte nach einem Satz fest, wie viel noch ging: wie viele Wiederholungen mehr oder wie viel länger du hättest weitermachen können.</string>
     <string name="effort_question_reps">Wie viele Wiederholungen hättest du noch geschafft?</string>
-    <string name="effort_question_hold">Wie viel länger hättest du halten können?</string>
+    <string name="effort_question_hold">Wie viel länger hättest du weitermachen können?</string>
     <string name="effort_reps_none">Keine</string>
     <string name="effort_reps_four_or_more">4 oder mehr</string>
     <string name="effort_no_reps_left">Keine Wiederholung übrig</string>
