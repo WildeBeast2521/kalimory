@@ -11,12 +11,13 @@ this, so the generated files are never edited by hand or left stale):
 """
 import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
-from catalogue_spec import CHAINS
+from catalogue_spec import CHAINS, GROUPS
 
 root = sys.argv[1]
 check = "--check" in sys.argv[2:]
 kt = os.path.join(root, "app/src/main/java/io/github/gonbei774/calisthenicsmemory/data/catalogue/Catalogue.kt")
 xml = os.path.join(root, "app/src/main/res/values/catalogue_strings.xml")
+wiki = os.path.join(root, "docs/wiki/Catalogue.md")
 
 
 def key(step_id):
@@ -74,7 +75,7 @@ for chain_id, chain_name, pattern, steps in CHAINS:
             f'                ),',
         ]
         out.extend(lines)
-    out.append('            ),\n        ),')
+    out.append('            ),' + ('\n            progression = false,' if chain_id in GROUPS else '') + '\n        ),')
 out.append('''    )
 
     private val stepsById: Map<String, CatalogueStep> = chains.flatMap { it.steps }.associateBy { it.id }
@@ -97,6 +98,50 @@ generated[xml] = ('''<?xml version="1.0" encoding="utf-8"?>
 -->
 <resources>
 ''' + "\n".join(strings) + "\n</resources>\n")
+
+FAMILIES = [
+    ("Push", ("HORIZONTAL_PUSH", "VERTICAL_PUSH")), ("Pull", ("HORIZONTAL_PULL", "VERTICAL_PULL")),
+    ("Legs", ("SQUAT", "HINGE")), ("Core", ("CORE_ANTI_EXTENSION", "CORE_FLEXION", "CORE_LATERAL")),
+    ("Conditioning", ("CONDITIONING",)), ("Mobility", ("MOBILITY",)), ("Balance", ("BALANCE",)),
+]
+EQUIPMENT_LABEL = {
+    "PULL_UP_BAR": "pull-up bar", "PARALLEL_BARS": "parallel bars", "BENCH": "bench or chair", "WALL": "wall",
+    "LOW_BAR": "low bar or table", "RESISTANCE_BAND": "resistance band", "SLIDER": "towel or sliders",
+    "ANCHOR": "ankle anchor", "POLE": "vertical pole", "DOOR_ANCHOR": "door anchor", "RINGS": "gymnastic rings",
+}
+ISSUE = "https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where="
+names = {f"{c[0]}.{st[0]}": (c[1], st[1]) for c in CHAINS for st in c[3]}
+
+
+def standard(kind, sets_value):
+    return f"{sets_value[0]} × {sets_value[1]}" + (" s" if kind == "ISOMETRIC" else "")
+
+
+def link(chain_name, step_name):
+    from urllib.parse import quote
+    return f"[suggest a change]({ISSUE}{quote(chain_name + ' › ' + step_name)})"
+
+
+page = ["# Exercise catalogue", "",
+        "<!-- Generated from scripts/catalogue/catalogue_spec.py by scripts/catalogue/generate_catalogue.py. Do not edit by hand. -->", "",
+        f"{sum(len(c[3]) for c in CHAINS)} steps in {sum(1 for c in CHAINS if c[0] not in GROUPS)} chains"
+        + (f" and {len(GROUPS)} groups" if GROUPS else "") + ", written for this project. Each step has a starting standard and a move-on standard; "
+        "they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. "
+        "Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.", ""]
+for family, patterns in FAMILIES:
+    chains = [c for c in CHAINS if c[2] in patterns]
+    if not chains:
+        continue
+    page += [f"## {family}", ""]
+    for chain_id, chain_name, pattern, steps in chains:
+        page += [f"### {chain_name}", "", "| Step | Level | Start | Move on | Muscles | Equipment | Builds on | |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+        for n, (local, name, kind, lat, diff, working, move_on, prim, sec, eq, desc, cues, prereq) in enumerate(steps, 1):
+            muscles_text = ", ".join(prim) + ("; " + ", ".join(sec) if sec else "")
+            equipment_text = ", ".join(EQUIPMENT_LABEL[e] for e in eq) if eq else "none"
+            builds = ", ".join(names[p][1] for p in prereq) if prereq else "-"
+            page.append(f"| {n}. {name} | {diff} | {standard(kind, working)} | {standard(kind, move_on)} | {muscles_text} | {equipment_text} | {builds} | {link(chain_name, name)} |")
+        page.append("")
+generated[wiki] = "\n".join(page).rstrip() + "\n"
 
 if check:
     stale = [os.path.relpath(path, root) for path, text in generated.items()

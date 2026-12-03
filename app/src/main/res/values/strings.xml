@@ -73,9 +73,9 @@
     <string name="dynamic_type">Reps</string>
     <string name="isometric_type">Time</string>
     <string name="exercise_type_dynamic">Reps</string>
-    <string name="exercise_type_isometric">Hold</string>
+    <string name="exercise_type_isometric">Timed</string>
     <string name="exercise_type_dynamic_description">e.g., push-ups, pull-ups. Recorded by reps.</string>
-    <string name="exercise_type_isometric_description">e.g., plank, L-sit. Recorded by hold time.</string>
+    <string name="exercise_type_isometric_description">e.g., plank, L-sit, jumping jacks. Recorded by time.</string>
     <!-- View Screen -->
     <string name="no_records_yet">No records yet</string>
     <string name="unknown_exercise">Unknown exercise</string>
@@ -277,6 +277,7 @@
     <string name="left_short">Left</string>
     <string name="best_record">Best</string>
     <string name="exercise_recent_days">Recent days</string>
+    <string name="exercise_personal_bests">Personal bests</string>
     <!-- CSV Import/Export -->
     <string name="csv_export_success">%1$s exported: %2$s</string>
     <string name="csv_template_exported">CSV template exported: %s</string>
@@ -542,7 +543,7 @@
     <string name="nav_resume">Resume</string>
     <string name="nav_skipped">Skipped</string>
     <string name="nav_type_dynamic_short">Reps</string>
-    <string name="nav_type_isometric_short">Hold</string>
+    <string name="nav_type_isometric_short">Timed</string>
     <string name="nav_step_decrement">Decrease</string>
     <string name="nav_step_increment">Increase</string>
     <string name="nav_check_set">Mark set as complete</string>
@@ -735,7 +736,7 @@
     <string name="workout_summary_title">Workout complete</string>
     <string name="summary_sets">Sets</string>
     <string name="summary_reps">Reps</string>
-    <string name="summary_hold">Held</string>
+    <string name="summary_hold">Time</string>
     <string name="summary_time">Time</string>
     <string name="summary_last_time">Last time: %1$s</string>
     <string name="summary_new_best">New best: %1$s, %2$s</string>
@@ -779,7 +780,7 @@
     <string name="guide_add_exercise">Add your first exercise</string>
     <string name="guide_go_to_today">Go to Today</string>
     <string name="placement_title">Where are you now?</string>
-    <string name="placement_body">Enter your best single set today, and 0 if you cannot do one yet. Kalimory adds the matching step of each progression, and you can change any of it later.</string>
+    <string name="placement_body">Enter your best set for the ones you want. A row at 0 adds nothing, and you can change anything later.</string>
     <string name="placement_push">Push-ups in one set</string>
     <string name="placement_pull">Pull-ups in one set</string>
     <string name="placement_squat">Squats in one set</string>
@@ -822,6 +823,15 @@
     <string name="catalogue_also">Also</string>
     <string name="catalogue_needs">Needs</string>
     <string name="catalogue_no_equipment">No equipment</string>
+    <string name="equipment_profile_title">What I own</string>
+    <string name="equipment_profile_not_set">Not set: every step is shown</string>
+    <string name="equipment_profile_everything_on">Showing every step</string>
+    <string name="equipment_profile_everything">Show every step</string>
+    <string name="equipment_profile_note">Pick what you have. Search and suggestions then leave out steps that need anything else. Switch on Show every step to see them all again.</string>
+    <plurals name="equipment_hidden_steps">
+        <item quantity="one">%d step needs equipment you did not choose</item>
+        <item quantity="other">%d steps need equipment you did not choose</item>
+    </plurals>
     <string name="catalogue_how_to">How to do it</string>
     <string name="catalogue_builds_on">Builds on</string>
     <string name="catalogue_follow">Follow this progression</string>
@@ -854,6 +864,7 @@
     <string name="equipment_slider">Towel or sliders</string>
     <string name="equipment_anchor">Ankle anchor</string>
     <string name="equipment_pole">Vertical pole</string>
+    <string name="equipment_door_anchor">Door anchor</string>
     <string name="equipment_rings">Gymnastic rings</string>
     <string name="progressions_yours">Your progressions</string>
     <string name="progressions_targets">Targets</string>
@@ -993,6 +1004,7 @@
     <string name="weekly_review_core">Core</string>
     <string name="weekly_review_conditioning">Conditioning</string>
     <string name="weekly_review_mobility">Mobility</string>
+    <string name="weekly_review_balance">Balance</string>
     <string name="weekly_review_other">Other exercises</string>
     <string name="weekly_review_other_detail">Not linked to the catalogue</string>
     <string name="body_map_other_detail">No muscles chosen</string>
@@ -1029,6 +1041,8 @@
     <!-- Body map (ADR 0011) -->
     <string name="body_map_title">Body map</string>
     <string name="body_map_open">Body map</string>
+    <string name="year_title">Year</string>
+    <string name="year_note">Each square is a day; a stronger colour means more sets. Tap a day to open it in the calendar.</string>
     <string name="body_map_by_muscle">Sets by muscle</string>
     <plurals name="body_map_helping">
         <item quantity="one">Also helped in %d set</item>

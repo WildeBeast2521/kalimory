@@ -206,6 +206,7 @@
     <string name="left_short">Links</string>
     <string name="best_record">Beste</string>
     <string name="exercise_recent_days">Letzte Tage</string>
+    <string name="exercise_personal_bests">Persönliche Bestleistungen</string>
     <!-- CSV Import/Export -->
     <string name="csv_export_success">%1$s exportiert: %2$s</string>
     <string name="csv_template_exported">CSV-Vorlage exportiert: %s</string>
@@ -471,8 +472,8 @@
     <string name="nav_discard">Verwerfen</string>
     <string name="nav_resume">Fortsetzen</string>
     <string name="nav_skipped">Übersprungen</string>
-    <string name="nav_type_dynamic_short">Dyn</string>
-    <string name="nav_type_isometric_short">Iso</string>
+    <string name="nav_type_dynamic_short">Wdh.</string>
+    <string name="nav_type_isometric_short">Zeit</string>
     <string name="no_results">Keine Ergebnisse gefunden</string>
     <string name="search_includes">Enthält %1$s</string>
     <!-- Loop Feature -->
@@ -491,7 +492,7 @@
     <string name="move_to_loop">In Schleife verschieben</string>
     <string name="loop_number_format">Schleife %d</string>
     <string name="exercise_type_dynamic">Wiederholungen</string>
-    <string name="exercise_type_isometric">Halten</string>
+    <string name="exercise_type_isometric">Zeitbasiert</string>
     <string name="section_theme">Darstellung</string>
     <string name="section_week">Woche und Vorschläge</string>
     <string name="theme_setting">Design</string>
@@ -588,7 +589,7 @@
     <string name="share_import_added_skipped">%1$s, %2$s</string>
     <string name="share_import_errors">Fehler (%1$d)</string>
     <string name="exercise_type_dynamic_description">z. B. Liegestütze, Klimmzüge. Aufgezeichnet nach Wiederholungen.</string>
-    <string name="exercise_type_isometric_description">z. B. Plank, L-Sit. Aufzeichnung nach Haltezeit.</string>
+    <string name="exercise_type_isometric_description">z. B. Plank, L-Sit, Hampelmänner. Aufzeichnung nach Zeit.</string>
     <string name="add_extra_set_confirm">Hinzufügen</string>
     <string name="add_exercise_to_group">Neue Übung zu Gruppe hinzufügen</string>
     <string name="previous_value_label">Vorher</string>
@@ -702,7 +703,7 @@
     <string name="workout_summary_title">Training abgeschlossen</string>
     <string name="summary_sets">Sätze</string>
     <string name="summary_reps">Wdh.</string>
-    <string name="summary_hold">Gehalten</string>
+    <string name="summary_hold">Zeit</string>
     <string name="summary_time">Zeit</string>
     <string name="summary_last_time">Letztes Mal: %1$s</string>
     <string name="summary_new_best">Neue Bestleistung: %1$s, %2$s</string>
@@ -746,7 +747,7 @@
     <string name="guide_add_exercise">Erste Übung hinzufügen</string>
     <string name="guide_go_to_today">Zu „Heute“</string>
     <string name="placement_title">Wo stehst du gerade?</string>
-    <string name="placement_body">Gib deinen besten einzelnen Satz von heute ein, oder 0, wenn du noch keinen schaffst. Kalimory fügt die passende Stufe jeder Progression hinzu, und du kannst später alles ändern.</string>
+    <string name="placement_body">Gib deinen besten Satz für die Übungen ein, die du möchtest. Eine Zeile mit 0 fügt nichts hinzu, und du kannst später alles ändern.</string>
     <string name="placement_push">Liegestütze in einem Satz</string>
     <string name="placement_pull">Klimmzüge in einem Satz</string>
     <string name="placement_squat">Kniebeugen in einem Satz</string>
@@ -789,6 +790,15 @@
     <string name="catalogue_also">Außerdem</string>
     <string name="catalogue_needs">Benötigt</string>
     <string name="catalogue_no_equipment">Keine Ausrüstung</string>
+    <string name="equipment_profile_title">Was ich besitze</string>
+    <string name="equipment_profile_not_set">Nicht festgelegt: alle Stufen werden gezeigt</string>
+    <string name="equipment_profile_everything_on">Alle Stufen werden gezeigt</string>
+    <string name="equipment_profile_everything">Alle Stufen zeigen</string>
+    <string name="equipment_profile_note">Wähle, was du hast. Suche und Vorschläge lassen dann Stufen weg, die etwas anderes brauchen. Mit „Alle Stufen zeigen“ siehst du wieder alle.</string>
+    <plurals name="equipment_hidden_steps">
+        <item quantity="one">%d Stufe braucht Geräte, die du nicht gewählt hast</item>
+        <item quantity="other">%d Stufen brauchen Geräte, die du nicht gewählt hast</item>
+    </plurals>
     <string name="catalogue_how_to">So geht es</string>
     <string name="catalogue_builds_on">Baut auf</string>
     <string name="catalogue_follow">Dieser Progression folgen</string>
@@ -821,6 +831,7 @@
     <string name="equipment_slider">Handtuch oder Gleitpads</string>
     <string name="equipment_anchor">Fußfixierung</string>
     <string name="equipment_pole">Senkrechte Stange</string>
+    <string name="equipment_door_anchor">Türanker</string>
     <string name="equipment_rings">Turnringe</string>
     <string name="progressions_yours">Deine Progressionen</string>
     <string name="progressions_targets">Ziele</string>
@@ -984,6 +995,7 @@
     <string name="weekly_review_core">Rumpf</string>
     <string name="weekly_review_conditioning">Kondition</string>
     <string name="weekly_review_mobility">Mobilität</string>
+    <string name="weekly_review_balance">Gleichgewicht</string>
     <string name="weekly_review_other">Andere Übungen</string>
     <string name="weekly_review_other_detail">Nicht mit dem Katalog verknüpft</string>
     <string name="body_map_other_detail">Keine Muskeln gewählt</string>
@@ -1020,6 +1032,8 @@
     <!-- Body map (ADR 0011) -->
     <string name="body_map_title">Muskelkarte</string>
     <string name="body_map_open">Muskelkarte</string>
+    <string name="year_title">Jahr</string>
+    <string name="year_note">Jedes Quadrat ist ein Tag; eine kräftigere Farbe bedeutet mehr Sätze. Tippe auf einen Tag, um ihn im Kalender zu öffnen.</string>
     <string name="body_map_by_muscle">Sätze nach Muskel</string>
     <plurals name="body_map_helping">
         <item quantity="one">Half in %d Satz mit</item>

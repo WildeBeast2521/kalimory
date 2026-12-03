@@ -4,6 +4,8 @@ import io.github.gonbei774.calisthenicsmemory.data.catalogue.MovementPattern
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.CatalogueChain
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.CatalogueStep
+import io.github.gonbei774.calisthenicsmemory.data.catalogue.Equipment
+import io.github.gonbei774.calisthenicsmemory.data.catalogue.EquipmentFit
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Standard
 import io.github.gonbei774.calisthenicsmemory.data.v2.ExerciseKind
 import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySet
@@ -50,6 +52,7 @@ object Suggestions {
         history: List<HistorySet>,
         dismissedChains: Set<String> = emptySet(),
         unfollowedChains: Set<String> = emptySet(),
+        ownedEquipment: Set<Equipment>? = null,
     ): List<Suggestion> {
         // Warm-ups neither rest a movement nor count toward a target (ADR 0012).
         val work = history.filter { it.countsAsWork }
@@ -64,9 +67,9 @@ object Suggestions {
                 .mapNotNull { runCatching { LocalDate.parse(it.date) }.getOrNull() }
             progress.chain.id to dates.maxOrNull()
         }
-        // Mobility needs no rest day; a mobility chain is only left out on the day it was trained.
+        // Mobility and balance need no rest day; such a chain is only left out on the day it was trained.
         val restingPatterns = progressions
-            .filter { it.chain.pattern != MovementPattern.MOBILITY }
+            .filter { !it.chain.pattern.needsNoRestDay() }
             .filter { lastTrained[it.chain.id]?.let { date -> !date.isBefore(today.minusDays(1)) } == true }
             .map { it.chain.pattern }
             .toSet()
@@ -75,9 +78,11 @@ object Suggestions {
         return progressions
             // Training in a chain no longer followed still rests its movement pattern.
             .filter { it.chain.id !in dismissedChains && it.chain.id !in unfollowedChains && it.chain.pattern !in restingPatterns }
-            .filter { it.chain.pattern != MovementPattern.MOBILITY || !trainedToday(it) }
+            .filter { !it.chain.pattern.needsNoRestDay() || !trainedToday(it) }
             .sortedWith(compareBy(nullsFirst()) { lastTrained[it.chain.id] })
             .map { suggest(it, byCatalogId, historyByExercise) }
+            // A step to add that needs equipment the user does not have is not offered; steps already in the library always are.
+            .filter { it.exercise != null || EquipmentFit.fits(it.step, ownedEquipment) }
     }
 
     private fun suggest(
@@ -132,3 +137,5 @@ object Suggestions {
         return Standard(moveOn.sets, value.coerceIn(1, moveOn.value))
     }
 }
+
+private fun MovementPattern.needsNoRestDay() = this == MovementPattern.MOBILITY || this == MovementPattern.BALANCE

@@ -108,6 +108,7 @@ import io.github.gonbei774.calisthenicsmemory.ui.screens.CreateScreen
 import io.github.gonbei774.calisthenicsmemory.ui.screens.SettingsScreenNew
 import io.github.gonbei774.calisthenicsmemory.ui.screens.LicensesScreen
 import io.github.gonbei774.calisthenicsmemory.ui.screens.review.WeeklyReviewScreen
+import io.github.gonbei774.calisthenicsmemory.ui.screens.year.YearScreen
 import io.github.gonbei774.calisthenicsmemory.ui.screens.review.BodyMapScreen
 import io.github.gonbei774.calisthenicsmemory.ui.screens.view.BodyWeightScreen
 import io.github.gonbei774.calisthenicsmemory.ui.screens.WorkoutScreen
@@ -347,7 +348,7 @@ fun CalisthenicsMemoryApp(
     // registered later and still take precedence.
     val backTarget: Screen? = when (val screen = currentScreen) {
         Screen.Home -> null
-        Screen.ToDo, Screen.Create, Screen.Settings, Screen.ProgramList, Screen.IntervalList, Screen.Catalogue, Screen.WeeklyReview, Screen.BodyMap, Screen.BodyWeight -> Screen.Home
+        Screen.ToDo, Screen.Create, Screen.Settings, Screen.ProgramList, Screen.IntervalList, Screen.Catalogue, Screen.WeeklyReview, Screen.Year, Screen.BodyMap, Screen.BodyWeight -> Screen.Home
         is Screen.CatalogueChain -> screen.returnTo
         is Screen.ExerciseDetail -> if (screen.fromLibrary) Screen.Create else Screen.Home
         Screen.Licenses, Screen.Backup, Screen.CsvDataManagement, Screen.ShareHub -> Screen.Settings
@@ -564,7 +565,9 @@ fun CalisthenicsMemoryApp(
                                     onOpenBodyMap = { currentScreen = Screen.BodyMap },
                                     onOpenBodyWeight = { currentScreen = Screen.BodyWeight },
                                     onOpenWeeklyReview = { currentScreen = Screen.WeeklyReview },
+                                    onOpenYear = { currentScreen = Screen.Year },
                                     onOpenLibrary = { currentScreen = Screen.Create },
+                                    onOpenExercise = { id -> currentScreen = Screen.ExerciseDetail(id) },
                                 )
                                 PrimaryDestination.LIBRARY -> LibraryScreen(
                                     viewModel = viewModel,
@@ -676,6 +679,17 @@ fun CalisthenicsMemoryApp(
                             onOpenChain = { chainId -> currentScreen = Screen.CatalogueChain(chainId, fromReview = true) },
                         )
                     }
+                    is Screen.Year -> {
+                        YearScreen(
+                            viewModel = viewModel,
+                            onNavigateBack = { currentScreen = Screen.Home },
+                            onOpenDay = { day ->
+                                progressFocus = day
+                                primaryDestination = PrimaryDestination.PROGRESS
+                                currentScreen = Screen.Home
+                            },
+                        )
+                    }
                     is Screen.BodyMap -> {
                         BodyMapScreen(viewModel = viewModel, onNavigateBack = { currentScreen = Screen.Home })
                     }
@@ -688,6 +702,7 @@ fun CalisthenicsMemoryApp(
                             exerciseId = screen.exerciseId,
                             onNavigateBack = { currentScreen = if (screen.fromLibrary) Screen.Create else Screen.Home },
                             onStart = { id -> currentScreen = Screen.Workout(exerciseId = id, fromToday = true) },
+                            onOpenChain = { chainId -> currentScreen = Screen.CatalogueChain(chainId, fromHome = true) },
                             onOpenGraph = { id ->
                                 progressFocusExercise = id
                                 progressPage = 2
@@ -825,6 +840,7 @@ sealed class Screen {
     object Settings : Screen()
     object Licenses : Screen()
     object WeeklyReview : Screen()
+    object Year : Screen()
     object BodyMap : Screen()
     object BodyWeight : Screen()
     data class Record(val exerciseId: Long? = null, val fromToDo: Boolean = false) : Screen()
@@ -891,6 +907,7 @@ private val ScreenSaver = mapSaver(
                 Screen.Settings -> put("type", "Settings")
                 Screen.Licenses -> put("type", "Licenses")
                 Screen.WeeklyReview -> put("type", "WeeklyReview")
+                Screen.Year -> put("type", "Year")
                 Screen.BodyMap -> put("type", "BodyMap")
                 Screen.BodyWeight -> put("type", "BodyWeight")
                 Screen.ProgramList -> put("type", "ProgramList")
@@ -959,6 +976,7 @@ private val ScreenSaver = mapSaver(
             "Settings" -> Screen.Settings
             "Licenses" -> Screen.Licenses
             "WeeklyReview" -> Screen.WeeklyReview
+            "Year" -> Screen.Year
             "BodyMap" -> Screen.BodyMap
             "BodyWeight" -> Screen.BodyWeight
             "ProgramList" -> Screen.ProgramList

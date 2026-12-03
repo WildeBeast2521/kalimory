@@ -71,9 +71,9 @@
     <string name="dynamic_type">回数制</string>
     <string name="isometric_type">時間制</string>
     <string name="exercise_type_dynamic">回数</string>
-    <string name="exercise_type_isometric">ホールド</string>
+    <string name="exercise_type_isometric">時間</string>
     <string name="exercise_type_dynamic_description">例：腕立て伏せ、懸垂など。回数で記録します。</string>
-    <string name="exercise_type_isometric_description">例：プランク、Lシットなど。保持時間で記録します。</string>
+    <string name="exercise_type_isometric_description">例：プランク、Lシット、ジャンピングジャック。時間で記録します。</string>
     <!-- View Screen -->
     <string name="no_records_yet">記録がまだありません</string>
     <string name="unknown_exercise">不明な種目</string>
@@ -255,6 +255,7 @@
     <string name="left_short">左</string>
     <string name="best_record">最高記録</string>
     <string name="exercise_recent_days">最近の日</string>
+    <string name="exercise_personal_bests">自己ベスト</string>
     <!-- CSV Import/Export -->
     <string name="csv_export_success">%1$sをエクスポートしました: %2$s</string>
     <string name="csv_template_exported">CSVテンプレートをエクスポートしました: %s</string>
@@ -532,7 +533,7 @@
     <string name="nav_resume">再開</string>
     <string name="nav_skipped">スキップ</string>
     <string name="nav_type_dynamic_short">回数</string>
-    <string name="nav_type_isometric_short">静止</string>
+    <string name="nav_type_isometric_short">時間</string>
     <string name="nav_step_decrement">減らす</string>
     <string name="nav_step_increment">増やす</string>
     <!-- Loop Feature -->
@@ -736,7 +737,7 @@
     <string name="workout_summary_title">ワークアウト完了</string>
     <string name="summary_sets">セット</string>
     <string name="summary_reps">レップ</string>
-    <string name="summary_hold">キープ</string>
+    <string name="summary_hold">時間</string>
     <string name="summary_time">時間</string>
     <string name="summary_last_time">前回：%1$s</string>
     <string name="summary_new_best">自己ベスト：%1$s、%2$s</string>
@@ -778,7 +779,7 @@
     <string name="guide_add_exercise">最初の種目を追加</string>
     <string name="guide_go_to_today">「今日」へ</string>
     <string name="placement_title">今のレベルは？</string>
-    <string name="placement_body">今日の1セットの最高回数を入力してください。まだできない場合は0です。Kalimoryが各プログレッションに合ったステップを追加します。あとからすべて変更できます。</string>
+    <string name="placement_body">追加したい種目の最高回数を入力してください。0の行は何も追加されません。あとからすべて変更できます。</string>
     <string name="placement_push">腕立て伏せ（1セット）</string>
     <string name="placement_pull">懸垂（1セット）</string>
     <string name="placement_squat">スクワット（1セット）</string>
@@ -821,6 +822,14 @@
     <string name="catalogue_also">補助</string>
     <string name="catalogue_needs">必要なもの</string>
     <string name="catalogue_no_equipment">器具なし</string>
+    <string name="equipment_profile_title">持っている器具</string>
+    <string name="equipment_profile_not_set">未設定：すべてのステップを表示しています</string>
+    <string name="equipment_profile_everything_on">すべてのステップを表示中</string>
+    <string name="equipment_profile_everything">すべてのステップを表示</string>
+    <string name="equipment_profile_note">持っているものを選ぶと、検索と提案から、それ以外が必要なステップが外れます。「すべてのステップを表示」をオンにすると、またすべて表示されます。</string>
+    <plurals name="equipment_hidden_steps">
+        <item quantity="other">選んでいない器具が必要なステップが%d件あります</item>
+    </plurals>
     <string name="catalogue_how_to">やり方</string>
     <string name="catalogue_builds_on">土台になる種目</string>
     <string name="catalogue_follow">このプログレッションをフォロー</string>
@@ -853,6 +862,7 @@
     <string name="equipment_slider">タオルやスライダー</string>
     <string name="equipment_anchor">足首を固定するもの</string>
     <string name="equipment_pole">縦のポール</string>
+    <string name="equipment_door_anchor">ドアアンカー</string>
     <string name="equipment_rings">体操リング</string>
     <string name="progressions_yours">あなたのプログレッション</string>
     <string name="progressions_targets">目標</string>
@@ -968,6 +978,7 @@
     <string name="weekly_review_core">体幹</string>
     <string name="weekly_review_conditioning">コンディショニング</string>
     <string name="weekly_review_mobility">モビリティ</string>
+    <string name="weekly_review_balance">バランス</string>
     <string name="weekly_review_other">その他の種目</string>
     <string name="weekly_review_other_detail">カタログと未連携</string>
     <string name="body_map_other_detail">筋肉が未選択</string>
@@ -1003,6 +1014,8 @@
     <!-- Body map (ADR 0011) -->
     <string name="body_map_title">ボディマップ</string>
     <string name="body_map_open">ボディマップ</string>
+    <string name="year_title">1年</string>
+    <string name="year_note">1マスが1日です。色が濃く目立つほどセット数が多い日です。日をタップするとカレンダーで開きます。</string>
     <string name="body_map_by_muscle">筋肉ごとのセット数</string>
     <plurals name="body_map_helping">
         <item quantity="other">補助として%dセット</item>

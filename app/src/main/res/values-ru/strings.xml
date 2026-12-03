@@ -56,9 +56,9 @@
     <string name="dynamic_type">Повторения</string>
     <string name="isometric_type">Время</string>
     <string name="exercise_type_dynamic">Повторения</string>
-    <string name="exercise_type_isometric">Удержание</string>
+    <string name="exercise_type_isometric">По времени</string>
     <string name="exercise_type_dynamic_description">Например, отжимания, подтягивания. Учёт по повторениям.</string>
-    <string name="exercise_type_isometric_description">Например, планка, уголок. Учёт по времени удержания.</string>
+    <string name="exercise_type_isometric_description">Например, планка, уголок, прыжки «звёздочка». Учёт по времени.</string>
     <string name="no_records_yet">Нет записей</string>
     <string name="unknown_exercise">Неизвестное упражнение</string>
     <string name="edit_session_info">Редактировать тренировку</string>
@@ -151,7 +151,7 @@
     <string name="workout_summary_title">Тренировка завершена</string>
     <string name="summary_sets">Подходы</string>
     <string name="summary_reps">Повторы</string>
-    <string name="summary_hold">Удержание</string>
+    <string name="summary_hold">Время</string>
     <string name="summary_time">Время</string>
     <string name="summary_last_time">В прошлый раз: %1$s</string>
     <string name="summary_new_best">Новый рекорд: %1$s, %2$s</string>
@@ -200,7 +200,7 @@
     <string name="guide_add_exercise">Добавить первое упражнение</string>
     <string name="guide_go_to_today">Перейти в «Сегодня»</string>
     <string name="placement_title">На каком вы уровне?</string>
-    <string name="placement_body">Введите свой лучший подход сегодня или 0, если пока не получается. Kalimory добавит подходящую ступень каждой прогрессии, и всё можно будет изменить позже.</string>
+    <string name="placement_body">Введите свой лучший подход для тех упражнений, которые хотите. Строка с 0 ничего не добавляет, и всё можно будет изменить позже.</string>
     <string name="placement_push">Отжимания за подход</string>
     <string name="placement_pull">Подтягивания за подход</string>
     <string name="placement_squat">Приседания за подход</string>
@@ -243,6 +243,17 @@
     <string name="catalogue_also">Также</string>
     <string name="catalogue_needs">Нужно</string>
     <string name="catalogue_no_equipment">Без инвентаря</string>
+    <string name="equipment_profile_title">Что у меня есть</string>
+    <string name="equipment_profile_not_set">Не задано: показаны все ступени</string>
+    <string name="equipment_profile_everything_on">Показаны все ступени</string>
+    <string name="equipment_profile_everything">Показывать все ступени</string>
+    <string name="equipment_profile_note">Выберите, что у вас есть. Поиск и подсказки не будут предлагать ступени, которым нужно что-то другое. Включите «Показывать все ступени», чтобы увидеть их снова.</string>
+    <plurals name="equipment_hidden_steps">
+        <item quantity="one">%d ступени нужен инвентарь, который вы не выбрали</item>
+        <item quantity="few">%d ступеням нужен инвентарь, который вы не выбрали</item>
+        <item quantity="many">%d ступеням нужен инвентарь, который вы не выбрали</item>
+        <item quantity="other">%d ступеням нужен инвентарь, который вы не выбрали</item>
+    </plurals>
     <string name="catalogue_how_to">Как выполнять</string>
     <string name="catalogue_builds_on">Опирается на</string>
     <string name="catalogue_follow">Следить за этой прогрессией</string>
@@ -275,6 +286,7 @@
     <string name="equipment_slider">Полотенце или слайдеры</string>
     <string name="equipment_anchor">Фиксация для лодыжек</string>
     <string name="equipment_pole">Вертикальный столб</string>
+    <string name="equipment_door_anchor">Дверной якорь</string>
     <string name="equipment_rings">Гимнастические кольца</string>
     <string name="progressions_yours">Ваши прогрессии</string>
     <string name="progressions_targets">Цели</string>
@@ -493,6 +505,7 @@
     <string name="left_short">Лев.</string>
     <string name="best_record">Лучший</string>
     <string name="exercise_recent_days">Последние дни</string>
+    <string name="exercise_personal_bests">Личные рекорды</string>
     <string name="csv_export_success">%1$s: экспортировано %2$s</string>
     <string name="csv_template_exported">Шаблон CSV экспортирован: %s</string>
     <string name="csv_empty">CSV-файл пуст</string>
@@ -725,7 +738,7 @@
     <string name="nav_resume">Продолжить</string>
     <string name="nav_skipped">Пропущено</string>
     <string name="nav_type_dynamic_short">Повт.</string>
-    <string name="nav_type_isometric_short">Удерж.</string>
+    <string name="nav_type_isometric_short">Время</string>
     <string name="nav_step_decrement">Уменьшить</string>
     <string name="nav_step_increment">Увеличить</string>
     <string name="nav_check_set">Отметить подход выполненным</string>
@@ -985,6 +998,7 @@
     <string name="weekly_review_core">Кор</string>
     <string name="weekly_review_conditioning">Выносливость</string>
     <string name="weekly_review_mobility">Подвижность</string>
+    <string name="weekly_review_balance">Равновесие</string>
     <string name="weekly_review_other">Другие упражнения</string>
     <string name="weekly_review_other_detail">Не связаны с каталогом</string>
     <string name="body_map_other_detail">Мышцы не выбраны</string>
@@ -1023,6 +1037,8 @@
     <!-- Body map (ADR 0011) -->
     <string name="body_map_title">Карта тела</string>
     <string name="body_map_open">Карта тела</string>
+    <string name="year_title">Год</string>
+    <string name="year_note">Каждый квадрат — один день; чем ярче цвет, тем больше подходов. Нажмите на день, чтобы открыть его в календаре.</string>
     <string name="body_map_by_muscle">Подходы по мышцам</string>
     <plurals name="body_map_helping">
         <item quantity="one">Помогала ещё в %d подходе</item>

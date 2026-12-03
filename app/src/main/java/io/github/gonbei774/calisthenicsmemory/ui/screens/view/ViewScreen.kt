@@ -132,7 +132,9 @@ fun ViewScreen(
     onOpenBodyMap: () -> Unit = {},
     onOpenBodyWeight: () -> Unit = {},
     onOpenWeeklyReview: () -> Unit = {},
+    onOpenYear: () -> Unit = {},
     onOpenLibrary: () -> Unit = {},
+    onOpenExercise: (Long) -> Unit = {},
 ) {
     val firstDay = firstDayOfWeek()
     val exercises by viewModel.exercises.collectAsState()
@@ -254,6 +256,7 @@ fun ViewScreen(
                     horizontalArrangement = Arrangement.spacedBy(Spacing.s),
                 ) {
                     ShortcutChip(stringResource(R.string.weekly_review_open), AppIcons.Chart, onOpenWeeklyReview)
+                    ShortcutChip(stringResource(R.string.year_title), AppIcons.Today, onOpenYear)
                     ShortcutChip(stringResource(R.string.body_map_open), AppIcons.BodyMap, onOpenBodyMap)
                     ShortcutChip(stringResource(R.string.body_weight_title), AppIcons.BodyWeight, onOpenBodyWeight)
                 }
@@ -418,6 +421,13 @@ fun ViewScreen(
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp)
                                 )
+                            }
+                            // Every personal best of the graphed exercise is on its page.
+                            graphExercise?.let { shown ->
+                                OutlinedButton(
+                                    onClick = { onOpenExercise(shown.id) },
+                                    modifier = Modifier.padding(horizontal = Spacing.l, vertical = Spacing.s),
+                                ) { Text(stringResource(R.string.exercise_personal_bests)) }
                             }
                             val bodyWeights by viewModel.bodyWeights.collectAsState()
                             GraphView(

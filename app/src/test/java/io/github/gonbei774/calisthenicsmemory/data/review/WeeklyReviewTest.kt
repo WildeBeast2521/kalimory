@@ -85,7 +85,7 @@ class WeeklyReviewTest {
             MovementPattern.SQUAT to MovementFamily.LEGS, MovementPattern.HINGE to MovementFamily.LEGS,
             MovementPattern.CORE_ANTI_EXTENSION to MovementFamily.CORE, MovementPattern.CORE_FLEXION to MovementFamily.CORE,
             MovementPattern.CORE_LATERAL to MovementFamily.CORE, MovementPattern.CONDITIONING to MovementFamily.CONDITIONING,
-            MovementPattern.MOBILITY to MovementFamily.MOBILITY,
+            MovementPattern.MOBILITY to MovementFamily.MOBILITY, MovementPattern.BALANCE to MovementFamily.BALANCE,
         )
         assertEquals(MovementPattern.entries.toSet(), expected.keys)
         expected.forEach { (pattern, family) -> assertEquals(pattern.name, family, pattern.family()) }

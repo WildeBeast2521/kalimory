@@ -11,6 +11,7 @@ class RecommendedRestTest {
     @Test fun `mobility and conditioning rest briefly`() {
         assertEquals(30, Catalogue.step("flex_lower.deep_squat")!!.recommendedRestSeconds())
         assertEquals(60, Catalogue.step("burpee.full")!!.recommendedRestSeconds())
+        assertEquals(45, Catalogue.step("balance.single_stance")!!.recommendedRestSeconds())
     }
 
     @Test fun `strength rest grows with difficulty`() {

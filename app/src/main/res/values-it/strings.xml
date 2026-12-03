@@ -62,7 +62,7 @@
     <string name="dynamic_type">Ripetizioni</string>
     <string name="isometric_type">Tempo</string>
     <string name="exercise_type_dynamic">Ripetizioni</string>
-    <string name="exercise_type_isometric">Tenuta</string>
+    <string name="exercise_type_isometric">A tempo</string>
     <!-- View Screen -->
     <string name="no_records_yet">Nessuna registrazione ancora</string>
     <string name="unknown_exercise">Esercizio Sconosciuto</string>
@@ -210,6 +210,7 @@
     <string name="left_short">Sinistra</string>
     <string name="best_record">Migliore</string>
     <string name="exercise_recent_days">Ultimi giorni</string>
+    <string name="exercise_personal_bests">Record personali</string>
     <!-- CSV Import/Export -->
     <string name="csv_export_success">%1$s esportato: %2$s</string>
     <string name="csv_template_exported">Template CSV esportato: %s</string>
@@ -476,8 +477,8 @@
     <string name="nav_discard">Abbandona</string>
     <string name="nav_resume">Riprendi</string>
     <string name="nav_skipped">Saltato</string>
-    <string name="nav_type_dynamic_short">Din</string>
-    <string name="nav_type_isometric_short">Iso</string>
+    <string name="nav_type_dynamic_short">Rip.</string>
+    <string name="nav_type_isometric_short">Tempo</string>
     <!-- Loop Feature -->
     <string name="loop_round_rest">Riposo del round</string>
     <string name="loop_round_current">Round %1$d/%2$d</string>
@@ -677,7 +678,7 @@
     <string name="workout_summary_title">Allenamento completato</string>
     <string name="summary_sets">Serie</string>
     <string name="summary_reps">Ripetizioni</string>
-    <string name="summary_hold">Tenuta</string>
+    <string name="summary_hold">Tempo</string>
     <string name="summary_time">Tempo</string>
     <string name="summary_last_time">L\'ultima volta: %1$s</string>
     <string name="summary_new_best">Nuovo record: %1$s, %2$s</string>
@@ -723,7 +724,7 @@
     <string name="guide_add_exercise">Aggiungi il primo esercizio</string>
     <string name="guide_go_to_today">Vai a Oggi</string>
     <string name="placement_title">A che punto sei?</string>
-    <string name="placement_body">Inserisci la tua migliore serie di oggi, o 0 se non ne fai ancora una. Kalimory aggiunge il passo corrispondente di ogni progressione e potrai cambiare tutto più tardi.</string>
+    <string name="placement_body">Inserisci la tua migliore serie per quelle che vuoi. Una riga a 0 non aggiunge nulla e potrai cambiare tutto più tardi.</string>
     <string name="placement_push">Flessioni in una serie</string>
     <string name="placement_pull">Trazioni in una serie</string>
     <string name="placement_squat">Squat in una serie</string>
@@ -766,6 +767,16 @@
     <string name="catalogue_also">Anche</string>
     <string name="catalogue_needs">Serve</string>
     <string name="catalogue_no_equipment">Nessuna attrezzatura</string>
+    <string name="equipment_profile_title">Cosa possiedo</string>
+    <string name="equipment_profile_not_set">Non impostato: tutti i passi sono mostrati</string>
+    <string name="equipment_profile_everything_on">Tutti i passi sono mostrati</string>
+    <string name="equipment_profile_everything">Mostra tutti i passi</string>
+    <string name="equipment_profile_note">Scegli ciò che hai. Ricerca e suggerimenti escludono allora i passi che richiedono altro. Attiva «Mostra tutti i passi» per rivederli tutti.</string>
+    <plurals name="equipment_hidden_steps">
+        <item quantity="one">%d passo richiede attrezzi che non hai scelto</item>
+        <item quantity="many">%d passi richiedono attrezzi che non hai scelto</item>
+        <item quantity="other">%d passi richiedono attrezzi che non hai scelto</item>
+    </plurals>
     <string name="catalogue_how_to">Come si fa</string>
     <string name="catalogue_builds_on">Si basa su</string>
     <string name="catalogue_follow">Segui questa progressione</string>
@@ -798,6 +809,7 @@
     <string name="equipment_slider">Asciugamano o slider</string>
     <string name="equipment_anchor">Fermo per le caviglie</string>
     <string name="equipment_pole">Palo verticale</string>
+    <string name="equipment_door_anchor">Ancoraggio per porta</string>
     <string name="equipment_rings">Anelli</string>
     <string name="progressions_yours">Le tue progressioni</string>
     <string name="progressions_targets">Obiettivi</string>
@@ -834,7 +846,7 @@
     <string name="delete_exercise_used_in_intervals">• Intervalli: %s</string>
     <string name="delete_exercise_used_in_programs">• Programmi: %s</string>
     <string name="exercise_type_dynamic_description">es. piegamenti, trazioni. Registrato in ripetizioni.</string>
-    <string name="exercise_type_isometric_description">es. plank, L-sit. Registrato in secondi di tenuta.</string>
+    <string name="exercise_type_isometric_description">es. plank, L-sit, jumping jack. Registrato in secondi.</string>
     <string name="legend_weight">Peso</string>
     <string name="nav_check_set">Segna la serie come completata</string>
     <string name="nav_step_decrement">Diminuisci</string>
@@ -1018,6 +1030,7 @@
     <string name="weekly_review_core">Core</string>
     <string name="weekly_review_conditioning">Condizionamento</string>
     <string name="weekly_review_mobility">Mobilità</string>
+    <string name="weekly_review_balance">Equilibrio</string>
     <string name="weekly_review_other">Altri esercizi</string>
     <string name="weekly_review_other_detail">Non collegati al catalogo</string>
     <string name="body_map_other_detail">Nessun muscolo scelto</string>
@@ -1055,6 +1068,8 @@
     <!-- Body map (ADR 0011) -->
     <string name="body_map_title">Mappa del corpo</string>
     <string name="body_map_open">Mappa del corpo</string>
+    <string name="year_title">Anno</string>
+    <string name="year_note">Ogni quadrato è un giorno; più il colore è intenso, più serie ci sono. Tocca un giorno per aprirlo nel calendario.</string>
     <string name="body_map_by_muscle">Serie per muscolo</string>
     <plurals name="body_map_helping">
         <item quantity="one">Ha aiutato anche in %d serie</item>
