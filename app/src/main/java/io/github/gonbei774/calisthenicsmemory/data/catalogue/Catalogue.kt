@@ -2116,6 +2116,119 @@ object Catalogue {
                 ),
             ),
         ),
+        CatalogueChain(
+            "one_arm_push", R.string.cat_chain_one_arm_push, MovementPattern.HORIZONTAL_PUSH,
+            listOf(
+                CatalogueStep(
+                    "one_arm_push.staggered_knee", "one_arm_push", R.string.cat_one_arm_push_staggered_knee, R.string.cat_one_arm_push_staggered_knee_desc, R.string.cat_one_arm_push_staggered_knee_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 3,
+                    working = Standard(3, 6), moveOn = Standard(3, 12),
+                    primaryMuscles = setOf(Muscle.CHEST), secondaryMuscles = setOf(Muscle.TRICEPS, Muscle.SHOULDERS),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "one_arm_push.staggered", "one_arm_push", R.string.cat_one_arm_push_staggered, R.string.cat_one_arm_push_staggered_desc, R.string.cat_one_arm_push_staggered_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 4,
+                    working = Standard(3, 5), moveOn = Standard(3, 10),
+                    primaryMuscles = setOf(Muscle.CHEST), secondaryMuscles = setOf(Muscle.TRICEPS, Muscle.SHOULDERS, Muscle.ABDOMINALS),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "one_arm_push.incline_archer", "one_arm_push", R.string.cat_one_arm_push_incline_archer, R.string.cat_one_arm_push_incline_archer_desc, R.string.cat_one_arm_push_incline_archer_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 4,
+                    working = Standard(3, 5), moveOn = Standard(3, 10),
+                    primaryMuscles = setOf(Muscle.CHEST), secondaryMuscles = setOf(Muscle.TRICEPS, Muscle.SHOULDERS),
+                    equipment = setOf(Equipment.BENCH),
+                ),
+                CatalogueStep(
+                    "one_arm_push.uneven", "one_arm_push", R.string.cat_one_arm_push_uneven, R.string.cat_one_arm_push_uneven_desc, R.string.cat_one_arm_push_uneven_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 5,
+                    working = Standard(3, 4), moveOn = Standard(3, 8),
+                    primaryMuscles = setOf(Muscle.CHEST), secondaryMuscles = setOf(Muscle.TRICEPS, Muscle.SHOULDERS, Muscle.ABDOMINALS),
+                    equipment = setOf(Equipment.BENCH),
+                ),
+                CatalogueStep(
+                    "one_arm_push.incline_one_arm", "one_arm_push", R.string.cat_one_arm_push_incline_one_arm, R.string.cat_one_arm_push_incline_one_arm_desc, R.string.cat_one_arm_push_incline_one_arm_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 6,
+                    working = Standard(3, 3), moveOn = Standard(3, 8),
+                    primaryMuscles = setOf(Muscle.CHEST, Muscle.TRICEPS), secondaryMuscles = setOf(Muscle.SHOULDERS, Muscle.ABDOMINALS),
+                    equipment = setOf(Equipment.BENCH),
+                ),
+            ),
+        ),
+        CatalogueChain(
+            "front_core", R.string.cat_chain_front_core, MovementPattern.CORE_ANTI_EXTENSION,
+            listOf(
+                CatalogueStep(
+                    "front_core.straight_leg_bug", "front_core", R.string.cat_front_core_straight_leg_bug, R.string.cat_front_core_straight_leg_bug_desc, R.string.cat_front_core_straight_leg_bug_cues,
+                    DYNAMIC, BILATERAL, difficulty = 3,
+                    working = Standard(3, 6), moveOn = Standard(3, 12),
+                    primaryMuscles = setOf(Muscle.ABDOMINALS), secondaryMuscles = emptySet(),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "front_core.long_lever", "front_core", R.string.cat_front_core_long_lever, R.string.cat_front_core_long_lever_desc, R.string.cat_front_core_long_lever_cues,
+                    ISOMETRIC, BILATERAL, difficulty = 4,
+                    working = Standard(3, 15), moveOn = Standard(3, 40),
+                    primaryMuscles = setOf(Muscle.ABDOMINALS), secondaryMuscles = setOf(Muscle.SHOULDERS, Muscle.GLUTES),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "front_core.walkout", "front_core", R.string.cat_front_core_walkout, R.string.cat_front_core_walkout_desc, R.string.cat_front_core_walkout_cues,
+                    DYNAMIC, BILATERAL, difficulty = 4,
+                    working = Standard(3, 5), moveOn = Standard(3, 10),
+                    primaryMuscles = setOf(Muscle.ABDOMINALS), secondaryMuscles = setOf(Muscle.SHOULDERS, Muscle.TRICEPS),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "front_core.body_saw", "front_core", R.string.cat_front_core_body_saw, R.string.cat_front_core_body_saw_desc, R.string.cat_front_core_body_saw_cues,
+                    DYNAMIC, BILATERAL, difficulty = 6,
+                    working = Standard(3, 5), moveOn = Standard(3, 12),
+                    primaryMuscles = setOf(Muscle.ABDOMINALS), secondaryMuscles = setOf(Muscle.SHOULDERS, Muscle.LATS),
+                    equipment = setOf(Equipment.SLIDER),
+                ),
+            ),
+        ),
+        CatalogueChain(
+            "twist_control", R.string.cat_chain_twist_control, MovementPattern.CORE_LATERAL,
+            listOf(
+                CatalogueStep(
+                    "twist_control.plank_reach", "twist_control", R.string.cat_twist_control_plank_reach, R.string.cat_twist_control_plank_reach_desc, R.string.cat_twist_control_plank_reach_cues,
+                    DYNAMIC, BILATERAL, difficulty = 3,
+                    working = Standard(3, 6), moveOn = Standard(3, 12),
+                    primaryMuscles = setOf(Muscle.ABDOMINALS), secondaryMuscles = setOf(Muscle.SHOULDERS, Muscle.GLUTES),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "twist_control.knee_tuck", "twist_control", R.string.cat_twist_control_knee_tuck, R.string.cat_twist_control_knee_tuck_desc, R.string.cat_twist_control_knee_tuck_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 4,
+                    working = Standard(3, 6), moveOn = Standard(3, 12),
+                    primaryMuscles = setOf(Muscle.ABDOMINALS), secondaryMuscles = setOf(Muscle.SHOULDERS, Muscle.GLUTES, Muscle.ABDUCTORS),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "twist_control.arm_leg_reach", "twist_control", R.string.cat_twist_control_arm_leg_reach, R.string.cat_twist_control_arm_leg_reach_desc, R.string.cat_twist_control_arm_leg_reach_cues,
+                    DYNAMIC, BILATERAL, difficulty = 5,
+                    working = Standard(3, 4), moveOn = Standard(3, 10),
+                    primaryMuscles = setOf(Muscle.ABDOMINALS), secondaryMuscles = setOf(Muscle.SHOULDERS, Muscle.GLUTES, Muscle.LOWER_BACK),
+                    equipment = emptySet(),
+                ),
+                CatalogueStep(
+                    "twist_control.feet_raised", "twist_control", R.string.cat_twist_control_feet_raised, R.string.cat_twist_control_feet_raised_desc, R.string.cat_twist_control_feet_raised_cues,
+                    ISOMETRIC, UNILATERAL, difficulty = 5,
+                    working = Standard(3, 10), moveOn = Standard(3, 30),
+                    primaryMuscles = setOf(Muscle.ABDOMINALS), secondaryMuscles = setOf(Muscle.SHOULDERS, Muscle.GLUTES, Muscle.ABDUCTORS),
+                    equipment = setOf(Equipment.BENCH),
+                ),
+                CatalogueStep(
+                    "twist_control.raised_hip_lift", "twist_control", R.string.cat_twist_control_raised_hip_lift, R.string.cat_twist_control_raised_hip_lift_desc, R.string.cat_twist_control_raised_hip_lift_cues,
+                    DYNAMIC, UNILATERAL, difficulty = 6,
+                    working = Standard(3, 5), moveOn = Standard(3, 12),
+                    primaryMuscles = setOf(Muscle.ABDOMINALS), secondaryMuscles = setOf(Muscle.SHOULDERS, Muscle.GLUTES, Muscle.ABDUCTORS),
+                    equipment = setOf(Equipment.BENCH),
+                ),
+            ),
+        ),
     )
 
     private val stepsById: Map<String, CatalogueStep> = chains.flatMap { it.steps }.associateBy { it.id }
