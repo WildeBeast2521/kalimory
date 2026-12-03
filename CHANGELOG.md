@@ -12,6 +12,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Added
 
+- On-ramps in the catalogue: a pike hold and an incline pike push-up below the pike push-up, a long-lever back raise and a one-arm push-up negative at the end of the one-arm push-up path, plus a new shrug progression (inverted, support and hanging). The plank walkout now builds on the high plank. ([#375](https://github.com/WildeBeast2521/kalimory/pull/375))
 - Three new progressions in the catalogue: biceps curls under a low bar, a one-leg squat path from a bench and a hamstring curl ladder with sliders or a towel, fifteen steps in all. ([#374](https://github.com/WildeBeast2521/kalimory/pull/374))
 - Three new progressions in the catalogue: a path to the one-arm push-up, front core strength and twist resistance, fourteen steps in all. ([#373](https://github.com/WildeBeast2521/kalimory/pull/373))
 - Three new progressions in the catalogue: lower leg strength (bent-knee and single-leg calf raises), triceps (wall extensions to sphinx push-ups) and glute kickbacks (prone lift to feet-raised plank leg lift), fifteen steps in all. ([#372](https://github.com/WildeBeast2521/kalimory/pull/372))

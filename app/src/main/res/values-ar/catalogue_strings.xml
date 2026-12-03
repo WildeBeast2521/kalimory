@@ -937,4 +937,26 @@
     <string name="cat_ham_curl_single_negative">النزول البطيء في ثني الساق الواحدة بالانزلاق</string>
     <string name="cat_ham_curl_single_negative_desc">من الجسر والكعبان مسحوبان على أقراص انزلاق، رفع قدم واحدة ودفع الأخرى للخارج ببطء بمفردها.</string>
     <string name="cat_ham_curl_single_negative_cues">ارفع الساق الحرة بعد رفع الوركين\nخذ ثلاث ثوانٍ للانزلاق والوركان مستويان\nابدأ من جديد على كلتا القدمين؛ بدّل الساق بعد كل مجموعة</string>
+    <string name="cat_vpush_pike_hold">ثبات البايك</string>
+    <string name="cat_vpush_pike_hold_desc">الثبات في أعلى وضع لضغط البايك والذراعان مستقيمتان والوركان عاليان، لتعتاد الكتفان على حمل الوزن فوق الرأس.</string>
+    <string name="cat_vpush_pike_hold_cues">اليدان بعرض الكتفين والأصابع مفتوحة لتخفيف الضغط عن المعصمين\nقرّب قدميك حتى يصبح الوركان عاليين والظهر طويلًا\nادفع الأرض بعيدًا؛ مِل فوق يديك بقدر ما هو مريح فقط</string>
+    <string name="cat_vpush_bench_pike">ضغط البايك بيدين مرفوعتين</string>
+    <string name="cat_vpush_bench_pike_desc">ضغط البايك واليدان على مقعد متين أو درجة، مما يخفف جزءًا من الوزن عن الكتفين.</string>
+    <string name="cat_vpush_bench_pike_cues">اليدان على الحافة والقدمان مقتربتان حتى يرتفع الوركان\nاخفض أعلى رأسك نحو الحافة والمرفقان للخلف\nادفع للأعلى بالكتفين؛ كلما ارتفع الدعم كان أسهل</string>
+    <string name="cat_back_ext_long_lever">رفع الظهر بذراع رافعة طويلة</string>
+    <string name="cat_back_ext_long_lever_desc">الاستلقاء على البطن والذراعان ممدودتان فوق الرأس، ورفع الذراعين والصدر قليلًا عن الأرض ثم خفضهما ببطء.</string>
+    <string name="cat_back_ext_long_lever_cues">في البداية الجبهة على منشفة مطوية والرقبة طويلة والنظر إلى الأرض\nتبقى الساقان للأسفل؛ شدّ الأرداف أثناء الرفع\nارفع بقدر ما هو مريح فقط، وتوقف قليلًا، ثم انزل ببطء</string>
+    <string name="cat_one_arm_push_negative">النزول البطيء في الضغط بذراع واحدة</string>
+    <string name="cat_one_arm_push_negative_desc">من الوضع العلوي على يد واحدة والقدمان متباعدتان، النزول ببطء نحو الأرض ثم العودة إلى اليدين معًا.</string>
+    <string name="cat_one_arm_push_negative_cues">القدمان متباعدتان واليد العاملة تحت الصدر واليد الحرة على الظهر\nخذ من ثلاث إلى خمس ثوانٍ للنزول والكتفان مستويان\nفي الأسفل ضع اليدين معًا وادفع بهما؛ بدّل الجانب بعد كل مجموعة</string>
+    <string name="cat_chain_shrug">رفع الكتفين</string>
+    <string name="cat_shrug_inverted">رفع الكتفين المعكوس</string>
+    <string name="cat_shrug_inverted_desc">التعلق تحت عارضة بمستوى الخصر والذراعان مستقيمتان والكعبان على الأرض، وضم لوحي الكتف لرفع الصدر قليلًا.</string>
+    <string name="cat_shrug_inverted_cues">تبقى الذراعان مستقيمتين طوال الوقت\nاسحب لوحي الكتف للخلف وللأسفل ثم دعهما يتباعدان\nتحرك بقدر ما هو مريح فقط؛ الوقوف أكثر انتصابًا يجعلها أسهل</string>
+    <string name="cat_shrug_support">رفع الكتفين على المتوازي</string>
+    <string name="cat_shrug_support_desc">في وضع الثبات على المتوازي والذراعان مستقيمتان، ترك الجسم يهبط قليلًا بين الكتفين ثم دفعه للأعلى.</string>
+    <string name="cat_shrug_support_cues">الذراعان مستقيمتان؛ الكتفان فقط تتحركان\nاهبط ببطء وبقدر ما هو مريح فقط\nادفع العارضتين للأسفل لترتفع من جديد</string>
+    <string name="cat_shrug_hanging">رفع الكتفين في التعلّق</string>
+    <string name="cat_shrug_hanging_desc">من تعلّق ثابت، خفض لوحي الكتف وضمهما والثبات ثانيتين ثم النزول ببطء إلى التعلّق.</string>
+    <string name="cat_shrug_hanging_cues">الذراعان مستقيمتان؛ يرتفع الجسم قليلًا فقط\nضم لوحي الكتف وثبّت ثانيتين\nانزل ببطء إلى تعلّق مسترخٍ</string>
 </resources>

@@ -2,7 +2,7 @@
 
 <!-- Generated from scripts/catalogue/catalogue_spec.py by scripts/catalogue/generate_catalogue.py. Do not edit by hand. -->
 
-294 steps in 49 chains and 5 groups, written for this project. Each step has a starting standard and a move-on standard; they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.
+301 steps in 50 chains and 5 groups, written for this project. Each step has a starting standard and a move-on standard; they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.
 
 ## Push
 
@@ -24,12 +24,14 @@
 
 | Step | Level | Start | Move on | Muscles | Equipment | Builds on | |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1. Pike push-up | 3 | 3 × 5 | 3 × 10 | shoulders; triceps, chest | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Handstand%20push-up%20%E2%80%BA%20Pike%20push-up) |
-| 2. Elevated pike push-up | 4 | 3 × 5 | 3 × 10 | shoulders; triceps | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Handstand%20push-up%20%E2%80%BA%20Elevated%20pike%20push-up) |
-| 3. Wall handstand | 4 | 3 × 15 s | 3 × 45 s | shoulders; triceps, abdominals | wall | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Handstand%20push-up%20%E2%80%BA%20Wall%20handstand) |
-| 4. Wall handstand push-up negative | 6 | 3 × 3 | 3 × 6 | shoulders, triceps | wall | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Handstand%20push-up%20%E2%80%BA%20Wall%20handstand%20push-up%20negative) |
-| 5. Wall handstand push-up | 7 | 3 × 3 | 3 × 8 | shoulders, triceps; traps | wall | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Handstand%20push-up%20%E2%80%BA%20Wall%20handstand%20push-up) |
-| 6. Freestanding handstand push-up | 9 | 3 × 1 | 3 × 5 | shoulders; triceps, traps, abdominals | none | Freestanding handstand | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Handstand%20push-up%20%E2%80%BA%20Freestanding%20handstand%20push-up) |
+| 1. Pike hold | 2 | 3 × 15 s | 3 × 40 s | shoulders; triceps, abdominals | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Handstand%20push-up%20%E2%80%BA%20Pike%20hold) |
+| 2. Incline pike push-up | 2 | 3 × 6 | 3 × 12 | shoulders; triceps, chest | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Handstand%20push-up%20%E2%80%BA%20Incline%20pike%20push-up) |
+| 3. Pike push-up | 3 | 3 × 5 | 3 × 10 | shoulders; triceps, chest | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Handstand%20push-up%20%E2%80%BA%20Pike%20push-up) |
+| 4. Elevated pike push-up | 4 | 3 × 5 | 3 × 10 | shoulders; triceps | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Handstand%20push-up%20%E2%80%BA%20Elevated%20pike%20push-up) |
+| 5. Wall handstand | 4 | 3 × 15 s | 3 × 45 s | shoulders; triceps, abdominals | wall | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Handstand%20push-up%20%E2%80%BA%20Wall%20handstand) |
+| 6. Wall handstand push-up negative | 6 | 3 × 3 | 3 × 6 | shoulders, triceps | wall | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Handstand%20push-up%20%E2%80%BA%20Wall%20handstand%20push-up%20negative) |
+| 7. Wall handstand push-up | 7 | 3 × 3 | 3 × 8 | shoulders, triceps; traps | wall | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Handstand%20push-up%20%E2%80%BA%20Wall%20handstand%20push-up) |
+| 8. Freestanding handstand push-up | 9 | 3 × 1 | 3 × 5 | shoulders; triceps, traps, abdominals | none | Freestanding handstand | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Handstand%20push-up%20%E2%80%BA%20Freestanding%20handstand%20push-up) |
 
 ### Dip
 
@@ -90,6 +92,7 @@
 | 3. Incline archer push-up | 4 | 3 × 5 | 3 × 10 | chest; triceps, shoulders | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=One-arm%20push-up%20path%20%E2%80%BA%20Incline%20archer%20push-up) |
 | 4. Uneven push-up | 5 | 3 × 4 | 3 × 8 | chest; triceps, shoulders, abdominals | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=One-arm%20push-up%20path%20%E2%80%BA%20Uneven%20push-up) |
 | 5. Incline one-arm push-up | 6 | 3 × 3 | 3 × 8 | chest, triceps; shoulders, abdominals | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=One-arm%20push-up%20path%20%E2%80%BA%20Incline%20one-arm%20push-up) |
+| 6. One-arm push-up negative | 7 | 3 × 2 | 3 × 4 | chest, triceps; shoulders, abdominals | none | Archer push-up | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=One-arm%20push-up%20path%20%E2%80%BA%20One-arm%20push-up%20negative) |
 
 ## Pull
 
@@ -179,6 +182,14 @@
 | 4. Bodyweight bar curl | 5 | 3 × 5 | 3 × 10 | biceps; forearms, abdominals | low bar or table | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Biceps%20curls%20%E2%80%BA%20Bodyweight%20bar%20curl) |
 | 5. Feet-raised bar curl | 6 | 3 × 4 | 3 × 8 | biceps; forearms, abdominals | low bar or table, bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Biceps%20curls%20%E2%80%BA%20Feet-raised%20bar%20curl) |
 
+### Shrug
+
+| Step | Level | Start | Move on | Muscles | Equipment | Builds on | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1. Inverted shrug | 2 | 3 × 8 | 3 × 15 | traps; middle back, shoulders | low bar or table | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Shrug%20%E2%80%BA%20Inverted%20shrug) |
+| 2. Support shrug | 3 | 3 × 6 | 3 × 12 | traps; shoulders, triceps, chest | parallel bars | Support hold | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Shrug%20%E2%80%BA%20Support%20shrug) |
+| 3. Hanging shrug | 3 | 3 × 6 | 3 × 12 | traps; lats, middle back, forearms | pull-up bar | Dead hang | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Shrug%20%E2%80%BA%20Hanging%20shrug) |
+
 ## Legs
 
 ### Squat
@@ -242,8 +253,9 @@
 | 1. Bird dog | 1 | 3 × 8 | 3 × 15 | lower back; glutes, abdominals | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Back%20extension%20%E2%80%BA%20Bird%20dog) |
 | 2. Superman hold | 2 | 3 × 15 s | 3 × 40 s | lower back; glutes, middle back | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Back%20extension%20%E2%80%BA%20Superman%20hold) |
 | 3. Reverse snow angel | 2 | 3 × 8 | 3 × 15 | middle back; shoulders, lower back | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Back%20extension%20%E2%80%BA%20Reverse%20snow%20angel) |
-| 4. Bench back extension | 4 | 3 × 8 | 3 × 15 | lower back; glutes, hamstrings | bench or chair, ankle anchor | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Back%20extension%20%E2%80%BA%20Bench%20back%20extension) |
-| 5. Reverse hyperextension | 5 | 3 × 8 | 3 × 15 | lower back; glutes, hamstrings | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Back%20extension%20%E2%80%BA%20Reverse%20hyperextension) |
+| 4. Long-lever back raise | 3 | 3 × 6 | 3 × 12 | lower back; glutes, middle back, shoulders | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Back%20extension%20%E2%80%BA%20Long-lever%20back%20raise) |
+| 5. Bench back extension | 4 | 3 × 8 | 3 × 15 | lower back; glutes, hamstrings | bench or chair, ankle anchor | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Back%20extension%20%E2%80%BA%20Bench%20back%20extension) |
+| 6. Reverse hyperextension | 5 | 3 × 8 | 3 × 15 | lower back; glutes, hamstrings | bench or chair | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Back%20extension%20%E2%80%BA%20Reverse%20hyperextension) |
 
 ### Standing hinge
 
@@ -429,7 +441,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1. Straight-leg dead bug | 3 | 3 × 6 | 3 × 12 | abdominals | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Front%20core%20strength%20%E2%80%BA%20Straight-leg%20dead%20bug) |
 | 2. Long-lever plank | 4 | 3 × 15 s | 3 × 40 s | abdominals; shoulders, glutes | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Front%20core%20strength%20%E2%80%BA%20Long-lever%20plank) |
-| 3. Plank walkout | 4 | 3 × 5 | 3 × 10 | abdominals; shoulders, triceps | none | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Front%20core%20strength%20%E2%80%BA%20Plank%20walkout) |
+| 3. Plank walkout | 4 | 3 × 5 | 3 × 10 | abdominals; shoulders, triceps | none | High plank | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Front%20core%20strength%20%E2%80%BA%20Plank%20walkout) |
 | 4. Body saw | 6 | 3 × 5 | 3 × 12 | abdominals; shoulders, lats | towel or sliders | - | [suggest a change](https://github.com/WildeBeast2521/kalimory/issues/new?template=catalogue.yml&where=Front%20core%20strength%20%E2%80%BA%20Body%20saw) |
 
 ### Twist resistance
