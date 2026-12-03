@@ -10,7 +10,7 @@ B, U = "BILATERAL", "UNILATERAL"
 
 # Chain ids that are groups, not ladders: a warm-up or a stretching routine is a list of exercises to add
 # and use, with no rungs, no climb chart, no follow switch and no suggestions. Everything else is a progression.
-GROUPS = {"mobility_prep_upper", "mobility_prep_lower", "stretch_lower", "stretch_upper", "wrist_prep"}
+GROUPS = {"mobility_prep_upper", "mobility_prep_lower", "stretch_lower", "stretch_upper", "wrist_prep", "neck_prep"}
 
 # chain id, name, pattern, steps
 # step: (local id, name, kind, laterality, difficulty, working (sets, value), move-on (sets, value),
@@ -421,12 +421,18 @@ CHAINS = [
          ["Body straight from knees to shoulders", "Rise onto your toes as you lower", "Go only as deep as you control"], []),
     ]),
     ("explosive", "Explosive", "CONDITIONING", [
+        ("snap_down", "Snap-down", D, B, 2, (3, 5), (3, 10), ["quadriceps"], ["glutes", "calves", "hamstrings"], [],
+         "Rising onto your toes with your arms up, then snapping your feet flat into a quiet half-squat landing without leaving the floor.",
+         ["Swing your arms down as your hips go back", "Land softly on your whole foot, knees over your toes", "Hold the landing for a second, then stand up tall"], ["squat.full"]),
         ("jump_squat", "Jump squat", D, B, 3, (3, 6), (3, 12), ["quadriceps"], ["glutes", "calves"], [],
          "Squatting down and jumping straight up as high as you can, landing softly into the next squat.",
          ["Swing your arms to help", "Jump as high as you can", "Land softly on bent knees"], ["squat.full"]),
         ("box_jump", "Box jump", D, B, 4, (3, 5), (3, 10), ["quadriceps"], ["glutes", "calves", "hamstrings"], ["BENCH"],
          "Jumping from the floor onto a sturdy box or bench, landing in a quiet squat, then stepping down.",
          ["Use something that will not tip or slide", "Land with your whole foot on top", "Step down, do not jump down"], []),
+        ("broad_jump", "Broad jump", D, B, 4, (3, 4), (3, 8), ["quadriceps", "glutes"], ["hamstrings", "calves"], [],
+         "Jumping forward from both feet only as far as you can land under control, landing softly, then walking back to the start.",
+         ["Clear space ahead, on a floor that does not slip", "Swing your arms and push through both feet", "Land softly on bent knees and steady yourself, then step back"], ["squat.full"]),
         ("clap_push", "Clap push-up", D, B, 5, (3, 3), (3, 8), ["chest"], ["triceps", "shoulders"], [],
          "A push-up driven hard enough for your hands to leave the floor and clap before you land.",
          ["Push the floor away fast", "Clap quickly, hands back under your shoulders", "Land with soft elbows"], ["push.full"]),
@@ -1030,5 +1036,33 @@ CHAINS = [
         ("hanging", "Hanging shrug", D, B, 3, (3, 6), (3, 12), ["traps"], ["lats", "middle back", "forearms"], ["PULL_UP_BAR"],
          "From a still hang, drawing your shoulder blades down and together, holding for two seconds, then lowering slowly to the hang.",
          ["Arms straight; your body rises only a little", "Squeeze your shoulder blades together and hold for two seconds", "Lower slowly back to a relaxed hang"], ["pull.dead_hang"]),
+    ]),
+    ("neck_prep", "Neck prep", "MOBILITY", [
+        ("chin_tuck", "Chin tuck", D, B, 1, (2, 5), (2, 10), ["neck"], [], [],
+         "Sitting or standing tall, sliding your chin straight back into a gentle double chin, then letting it return.",
+         ["Keep your eyes level; the chin moves back, not down", "Move slowly, only as far as is comfortable", "Each tuck and return counts as one"], []),
+        ("side_tilt", "Neck side tilt", D, B, 1, (2, 5), (2, 10), ["neck"], ["traps"], [],
+         "Sitting tall with your shoulders relaxed, tilting one ear slowly towards its shoulder, then the other.",
+         ["Keep both shoulders down and still", "Tilt slowly, only as far as is comfortable", "One tilt to each side counts as one"], []),
+        ("turn", "Neck turn", D, B, 1, (2, 5), (2, 10), ["neck"], [], [],
+         "Sitting tall, turning your head slowly to look over one shoulder, then over the other.",
+         ["Chin level, shoulders facing forward", "Turn slowly, only as far as is comfortable", "One turn to each side counts as one"], []),
+        ("look_up_down", "Look up and down", D, B, 1, (2, 5), (2, 10), ["neck"], [], [],
+         "Sitting tall, lowering your gaze slowly towards the floor, then raising it towards the ceiling.",
+         ["Keep your jaw and shoulders relaxed", "Move slowly, only as far as is comfortable", "Down and back up counts as one"], []),
+    ]),
+    ("anti_rotation", "Band anti-rotation", "CORE_LATERAL", [
+        ("half_kneeling_hold", "Half-kneeling band hold", I, U, 2, (3, 15), (3, 30), ["abdominals"], ["glutes", "shoulders"], ["RESISTANCE_BAND", "POLE"],
+         "Kneeling on one knee side-on to a band tied to a post, holding it straight out from your chest while your body stays square.",
+         ["Tie the band firmly at chest height; if it slips, stop and tie it again", "Squeeze the glute of the down knee, ribs down", "Hold, then turn round to face the other way"], []),
+        ("half_kneeling_press", "Half-kneeling press-out", D, U, 2, (3, 8), (3, 12), ["abdominals"], ["glutes", "shoulders"], ["RESISTANCE_BAND", "POLE"],
+         "Kneeling on one knee side-on to a band tied to a post, pressing your hands straight out from your chest and back.",
+         ["Check the band is tied firmly; if it slips, stop and tie it again", "Press out slowly and pause; do not let the band turn you", "Each press out and back counts as one; then face the other way"], []),
+        ("standing_press", "Standing press-out", D, U, 3, (3, 8), (3, 12), ["abdominals"], ["glutes", "shoulders", "abductors"], ["RESISTANCE_BAND", "POLE"],
+         "Standing side-on to a band tied to a post, feet hip width, pressing your hands out from your chest and back without turning.",
+         ["Check the band is tied firmly; if it slips, stop and tie it again", "Knees soft, hips and shoulders facing forward", "Each press out and back counts as one; then face the other way"], []),
+        ("split_press", "Split-stance press-out", D, U, 4, (3, 8), (3, 12), ["abdominals"], ["glutes", "shoulders", "abductors"], ["RESISTANCE_BAND", "POLE"],
+         "Standing side-on to a band in a short split stance, pressing out from your chest and back while your hips stay square.",
+         ["Check the band is tied firmly; if it slips, stop and tie it again", "Short split stance, weight even on both feet", "Each press out and back counts as one; then swap your front foot and side"], []),
     ]),
 ]
