@@ -27,7 +27,9 @@ aboutLibraries {
 
 android {
     namespace = "io.github.gonbei774.calisthenicsmemory"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         applicationId = "io.github.wildebeast2521.kalimory"
