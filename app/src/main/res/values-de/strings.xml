@@ -792,7 +792,9 @@
     <string name="catalogue_no_equipment">Keine Ausrüstung</string>
     <string name="equipment_profile_title">Was ich besitze</string>
     <string name="equipment_profile_not_set">Nicht festgelegt: alle Stufen werden gezeigt</string>
-    <string name="equipment_profile_note">Wähle, was du hast. Liste, Suche und Vorschläge lassen dann Stufen weg, die etwas anderes brauchen. Schalte alles aus, um wieder alle zu sehen.</string>
+    <string name="equipment_profile_bodyweight">Nur Körpergewicht</string>
+    <string name="equipment_profile_bodyweight_description">Nur Stufen ohne Geräte zeigen.</string>
+    <string name="equipment_profile_note">Wähle, was du hast, oder Nur Körpergewicht. Liste, Suche und Vorschläge lassen dann Stufen weg, die etwas anderes brauchen. Schalte alles aus, um wieder alle zu sehen.</string>
     <plurals name="equipment_hidden_steps">
         <item quantity="one">%d Stufe braucht Geräte, die du nicht gewählt hast</item>
         <item quantity="other">%d Stufen brauchen Geräte, die du nicht gewählt hast</item>

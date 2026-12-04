@@ -774,7 +774,9 @@
     <string name="catalogue_no_equipment">Без інвентарю</string>
     <string name="equipment_profile_title">Що в мене є</string>
     <string name="equipment_profile_not_set">Не задано: показано всі щаблі</string>
-    <string name="equipment_profile_note">Виберіть, що у вас є. Список, пошук і підказки не пропонуватимуть щаблі, яким потрібне щось інше. Вимкніть усе, щоб побачити їх знову.</string>
+    <string name="equipment_profile_bodyweight">Лише вага тіла</string>
+    <string name="equipment_profile_bodyweight_description">Показувати лише щаблі без обладнання.</string>
+    <string name="equipment_profile_note">Виберіть, що у вас є, або «Лише вага тіла». Список, пошук і підказки не пропонуватимуть щаблі, яким потрібне щось інше. Вимкніть усе, щоб побачити їх знову.</string>
     <plurals name="equipment_hidden_steps">
         <item quantity="one">%d щаблю потрібне обладнання, якого ви не вибрали</item>
         <item quantity="few">%d щаблям потрібне обладнання, якого ви не вибрали</item>

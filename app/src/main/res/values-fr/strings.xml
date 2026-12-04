@@ -767,7 +767,9 @@
     <string name="catalogue_no_equipment">Sans matériel</string>
     <string name="equipment_profile_title">Ce que je possède</string>
     <string name="equipment_profile_not_set">Non défini : toutes les étapes sont affichées</string>
-    <string name="equipment_profile_note">Choisissez ce que vous avez. La liste, la recherche et les suggestions laissent alors de côté les étapes qui demandent autre chose. Désactivez tout pour tout revoir.</string>
+    <string name="equipment_profile_bodyweight">Poids du corps seulement</string>
+    <string name="equipment_profile_bodyweight_description">Afficher seulement les étapes sans matériel.</string>
+    <string name="equipment_profile_note">Choisissez ce que vous avez, ou Poids du corps seulement. La liste, la recherche et les suggestions laissent alors de côté les étapes qui demandent autre chose. Désactivez tout pour tout revoir.</string>
     <plurals name="equipment_hidden_steps">
         <item quantity="one">%d étape demande du matériel que vous n’avez pas choisi</item>
         <item quantity="many">%d d’étapes demandent du matériel que vous n’avez pas choisi</item>
