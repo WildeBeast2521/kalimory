@@ -188,9 +188,7 @@
     <string name="catalogue_no_equipment">بدون معدات</string>
     <string name="equipment_profile_title">ما أملكه</string>
     <string name="equipment_profile_not_set">غير محدد: تُعرض كل الخطوات</string>
-    <string name="equipment_profile_everything_on">تُعرض كل الخطوات</string>
-    <string name="equipment_profile_everything">عرض كل الخطوات</string>
-    <string name="equipment_profile_note">اختر ما لديك. تستبعد القائمة والبحث والاقتراحات الخطوات التي تحتاج إلى شيء آخر. فعّل «عرض كل الخطوات» لرؤيتها كلها مجددًا.</string>
+    <string name="equipment_profile_note">اختر ما لديك. تستبعد القائمة والبحث والاقتراحات الخطوات التي تحتاج إلى شيء آخر. أوقف كل الخيارات لرؤيتها كلها مجددًا.</string>
     <plurals name="equipment_hidden_steps">
         <item quantity="zero">%d خطوة تحتاج إلى معدات لم تخترها</item>
         <item quantity="one">خطوة واحدة تحتاج إلى معدات لم تخترها</item>
@@ -1250,7 +1248,7 @@
     <string name="tour_equipment_title">ما أملكه</string>
     <string name="tour_equipment_what">قائمة بمعداتك، كي لا يقترح التطبيق إلا خطوات تستطيع أداءها.</string>
     <string name="tour_equipment_how">يستبعد البحث واقتراحات الخطوات الجديدة الخطواتِ التي تحتاج شيئًا لم تحدّده.</string>
-    <string name="tour_equipment_use">افتح المكتبة، ثم كتالوج التمارين، ثم ما أملكه. فعّل عرض كل الخطوات لترى الخطوات كلها من جديد.</string>
+    <string name="tour_equipment_use">افتح المكتبة، ثم كتالوج التمارين، ثم ما أملكه. أوقف كل الخيارات لترى الخطوات كلها من جديد.</string>
     <string name="tour_body_weight_title">وزن الجسم</string>
     <string name="tour_body_weight_what">وزن جسمك عبر الوقت، ويُحتسب في حجم تمارين وزن الجسم.</string>
     <string name="tour_body_weight_how">امنح تمرينًا بالتكرارات نسبة من وزن الجسم، فيُحتسب في كل تكرار تلك النسبة من وزنك في ذلك اليوم، مع أي وزن إضافي.</string>

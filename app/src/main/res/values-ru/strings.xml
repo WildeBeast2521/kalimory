@@ -245,9 +245,7 @@
     <string name="catalogue_no_equipment">Без инвентаря</string>
     <string name="equipment_profile_title">Что у меня есть</string>
     <string name="equipment_profile_not_set">Не задано: показаны все ступени</string>
-    <string name="equipment_profile_everything_on">Показаны все ступени</string>
-    <string name="equipment_profile_everything">Показывать все ступени</string>
-    <string name="equipment_profile_note">Выберите, что у вас есть. Список, поиск и подсказки не будут предлагать ступени, которым нужно что-то другое. Включите «Показывать все ступени», чтобы увидеть их снова.</string>
+    <string name="equipment_profile_note">Выберите, что у вас есть. Список, поиск и подсказки не будут предлагать ступени, которым нужно что-то другое. Выключите всё, чтобы увидеть их снова.</string>
     <plurals name="equipment_hidden_steps">
         <item quantity="one">%d ступени нужен инвентарь, который вы не выбрали</item>
         <item quantity="few">%d ступеням нужен инвентарь, который вы не выбрали</item>
@@ -1184,7 +1182,7 @@
     <string name="tour_equipment_title">Что у меня есть</string>
     <string name="tour_equipment_what">Список вашего инвентаря, чтобы приложение предлагало только шаги, которые вы можете сделать.</string>
     <string name="tour_equipment_how">Поиск и предложения новых шагов пропускают шаги, которым нужно то, что вы не отметили.</string>
-    <string name="tour_equipment_use">Откройте Библиотеку, затем Каталог упражнений, затем Что у меня есть. Включите Показывать все ступени, чтобы снова видеть все шаги.</string>
+    <string name="tour_equipment_use">Откройте Библиотеку, затем Каталог упражнений, затем Что у меня есть. Выключите всё, чтобы снова видеть все шаги.</string>
     <string name="tour_body_weight_title">Вес тела</string>
     <string name="tour_body_weight_what">Ваш вес тела во времени; он учитывается в объёме упражнений с собственным весом.</string>
     <string name="tour_body_weight_how">Задайте упражнению на повторы долю веса тела, и каждый повтор будет считать эту долю вашего веса в тот день плюс дополнительный вес.</string>

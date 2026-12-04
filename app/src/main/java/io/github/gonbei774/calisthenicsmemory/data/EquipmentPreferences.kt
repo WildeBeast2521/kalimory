@@ -4,7 +4,7 @@ import android.content.Context
 import androidx.core.content.edit
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Equipment
 
-/** The "what I own" profile: the equipment the user has, or null until they choose, and a switch to ignore it. */
+/** The "what I own" profile: the equipment the user has, or null until they choose. */
 class EquipmentPreferences(context: Context) {
     private val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
@@ -15,14 +15,8 @@ class EquipmentPreferences(context: Context) {
 
     fun setOwned(owned: Set<Equipment>) = prefs.edit { putStringSet(KEY_OWNED, owned.map { it.name }.toSet()) }
 
-    /** Show every step whatever the profile says. */
-    fun showEverything(): Boolean = prefs.getBoolean(KEY_SHOW_EVERYTHING, false)
-
-    fun setShowEverything(show: Boolean) = prefs.edit { putBoolean(KEY_SHOW_EVERYTHING, show) }
-
     private companion object {
         const val PREFS_NAME = "equipment_preferences"
         const val KEY_OWNED = "owned"
-        const val KEY_SHOW_EVERYTHING = "show_everything"
     }
 }

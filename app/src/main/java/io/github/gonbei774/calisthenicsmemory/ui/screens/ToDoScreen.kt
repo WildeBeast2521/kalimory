@@ -16,7 +16,6 @@ import androidx.compose.ui.semantics.semantics
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.ConnectedChoices
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.DialogSystemBars
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.Notice
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.RowGroup
 import io.github.gonbei774.calisthenicsmemory.ui.theme.Sizes
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.showUndo
 import androidx.compose.runtime.rememberCoroutineScope
@@ -1257,24 +1256,33 @@ private fun ExercisesList(
                     val open = key !in collapsedGroups
                     val ids = inGroup.map { it.id }
                     val all = ids.all { it in selectedIds }
-                    item(key = "header-$key") {
-                        ListRow(
-                            title = group.groupName ?: stringResource(R.string.no_group),
-                            supporting = pluralStringResource(R.plurals.exercise_count, ids.size, ids.size),
-                            leading = { Icon(if (open) AppIcons.ExpandLess else AppIcons.ExpandMore, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
-                            onClick = { viewModel.togglePickerGroup(key) },
-                            trailing = {
-                                Checkbox(
-                                    checked = all,
-                                    onCheckedChange = { ids.forEach { id -> if (all || id !in selectedIds) onToggle(id) } },
-                                    modifier = Modifier.semantics { contentDescription = group.groupName ?: "" },
-                                )
-                            },
-                        )
-                    }
-                    if (open) {
-                        items(inGroup, key = { "ex-${it.id}" }) { exercise ->
-                            ExerciseCheckRow(exercise, isSelected = exercise.id in selectedIds, onToggle = onToggle)
+                    // One card per group with its exercises inside, as on Exercises and groups.
+                    item(key = "group-$key") {
+                        Card(
+                            modifier = Modifier.fillMaxWidth(),
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+                            shape = MaterialTheme.shapes.large,
+                        ) {
+                            ListRow(
+                                title = group.groupName ?: stringResource(R.string.no_group),
+                                supporting = pluralStringResource(R.plurals.exercise_count, ids.size, ids.size),
+                                leading = { Icon(if (open) AppIcons.ExpandMore else AppIcons.Forward, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface) },
+                                onClick = { viewModel.togglePickerGroup(key) },
+                                trailing = {
+                                    Checkbox(
+                                        checked = all,
+                                        onCheckedChange = { ids.forEach { id -> if (all || id !in selectedIds) onToggle(id) } },
+                                        modifier = Modifier.semantics { contentDescription = group.groupName ?: "" },
+                                    )
+                                },
+                            )
+                            if (open) {
+                                Column(Modifier.padding(start = Spacing.m, end = Spacing.m, bottom = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                                    inGroup.forEach { exercise ->
+                                        ExerciseCheckRow(exercise, isSelected = exercise.id in selectedIds, onToggle = onToggle)
+                                    }
+                                }
+                            }
                         }
                     }
                 }
@@ -1283,13 +1291,20 @@ private fun ExercisesList(
     }
 }
 
-/** One card of rows, each ticked by a tap anywhere on it: a checkbox, a name and what it holds. */
+/** One card per item, each ticked by a tap anywhere on it: a checkbox, a name and what it holds. */
 @Composable
 private fun CheckList(rows: List<Triple<Long, String, String?>>, selectedIds: Set<Long>, onToggle: (Long) -> Unit) {
-    Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = Spacing.l, vertical = Spacing.s)) {
-        RowGroup {
-            rows.forEach { (id, name, supporting) ->
-                val on = id in selectedIds
+    Column(
+        Modifier.verticalScroll(rememberScrollState()).padding(horizontal = Spacing.l, vertical = Spacing.s),
+        verticalArrangement = Arrangement.spacedBy(Spacing.s),
+    ) {
+        rows.forEach { (id, name, supporting) ->
+            val on = id in selectedIds
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+                shape = MaterialTheme.shapes.large,
+            ) {
                 ListRow(
                     title = name,
                     supporting = supporting,

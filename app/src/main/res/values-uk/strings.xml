@@ -774,9 +774,7 @@
     <string name="catalogue_no_equipment">Без інвентарю</string>
     <string name="equipment_profile_title">Що в мене є</string>
     <string name="equipment_profile_not_set">Не задано: показано всі щаблі</string>
-    <string name="equipment_profile_everything_on">Показано всі щаблі</string>
-    <string name="equipment_profile_everything">Показувати всі щаблі</string>
-    <string name="equipment_profile_note">Виберіть, що у вас є. Список, пошук і підказки не пропонуватимуть щаблі, яким потрібне щось інше. Увімкніть «Показувати всі щаблі», щоб побачити їх знову.</string>
+    <string name="equipment_profile_note">Виберіть, що у вас є. Список, пошук і підказки не пропонуватимуть щаблі, яким потрібне щось інше. Вимкніть усе, щоб побачити їх знову.</string>
     <plurals name="equipment_hidden_steps">
         <item quantity="one">%d щаблю потрібне обладнання, якого ви не вибрали</item>
         <item quantity="few">%d щаблям потрібне обладнання, якого ви не вибрали</item>
@@ -1187,7 +1185,7 @@
     <string name="tour_equipment_title">Що в мене є</string>
     <string name="tour_equipment_what">Список вашого інвентарю, щоб застосунок пропонував лише кроки, які ви можете виконати.</string>
     <string name="tour_equipment_how">Пошук і пропозиції нових кроків пропускають кроки, яким потрібне те, чого ви не позначили.</string>
-    <string name="tour_equipment_use">Відкрийте Бібліотеку, потім Каталог вправ, потім Що в мене є. Увімкніть Показувати всі щаблі, щоб знову бачити всі кроки.</string>
+    <string name="tour_equipment_use">Відкрийте Бібліотеку, потім Каталог вправ, потім Що в мене є. Вимкніть усе, щоб знову бачити всі кроки.</string>
     <string name="tour_body_weight_title">Вага тіла</string>
     <string name="tour_body_weight_what">Ваша вага тіла з часом; вона враховується в обсязі вправ із власною вагою.</string>
     <string name="tour_body_weight_how">Задайте вправі на повторення частку ваги тіла, і кожен повтор рахуватиме цю частку вашої ваги того дня плюс додаткову вагу.</string>
