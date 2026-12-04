@@ -152,7 +152,7 @@ request that did it.
 - [x] A clean lint report
 - [x] Start-up measurements
 
-**1.2 Training insight** (in progress)
+**1.2 Training insight** (released in 1.2.0)
 
 - [x] A weekly review
 - [x] Warm-up sets and an optional effort rating
@@ -167,7 +167,7 @@ request that did it.
 - [x] Choose the muscles for your own exercises
 - [x] Search that finds anything a section shows
 
-**1.3 Progression v2**
+**1.3 Progression v2** (in progress)
 
 - [ ] The design
 - [ ] Supersets
