@@ -23,7 +23,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/** The "what I own" profile narrows catalogue search and says how much it hid; clearing every item undoes it. */
+/** The "what I own" profile narrows catalogue search and says how much it hid; forgetting the choice undoes it. */
 @RunWith(AndroidJUnit4::class)
 class EquipmentProfileTest {
     @get:Rule
@@ -49,8 +49,8 @@ class EquipmentProfileTest {
         val hiddenNote = hasText("equipment you did not choose", substring = true)
         rule.waitUntil(10_000) { rule.onAllNodes(hiddenNote).fetchSemanticsNodes().isNotEmpty() }
 
-        // Choosing nothing: the note goes and nothing is held back.
-        InstrumentationRegistry.getInstrumentation().runOnMainSync { viewModel.setOwnedEquipment(emptySet()) }
+        // Forgetting the choice: the note goes and nothing is held back.
+        InstrumentationRegistry.getInstrumentation().runOnMainSync { viewModel.setOwnedEquipment(null) }
         rule.waitUntil(10_000) { rule.onAllNodes(hiddenNote).fetchSemanticsNodes().isEmpty() }
         rule.onAllNodes(hiddenNote).assertCountEquals(0)
     }

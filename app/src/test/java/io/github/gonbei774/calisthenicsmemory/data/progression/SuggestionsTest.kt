@@ -60,11 +60,11 @@ class SuggestionsTest {
             SuggestionReason.NEXT_STEP_NOT_ADDED,
             Suggestions.forDay(today, notAdded, mastered, ownedEquipment = setOf(Equipment.PULL_UP_BAR)).single().reason,
         )
-        assertEquals(emptyList<Suggestion>(), Suggestions.forDay(today, notAdded, mastered, ownedEquipment = setOf(Equipment.RINGS)))
+        assertEquals(emptyList<Suggestion>(), Suggestions.forDay(today, notAdded, mastered, ownedEquipment = emptySet()))
 
         // The user's own exercise is shown whatever the profile says.
         val inLibrary = listOf(exercise(1, "pull.chin", 3, 8), exercise(2, "pull.full"))
-        assertEquals(SuggestionReason.NEXT_STEP, Suggestions.forDay(today, inLibrary, mastered, ownedEquipment = setOf(Equipment.RINGS)).single().reason)
+        assertEquals(SuggestionReason.NEXT_STEP, Suggestions.forDay(today, inLibrary, mastered, ownedEquipment = emptySet()).single().reason)
     }
 
     @Test fun `a met standard suggests the next step at its working standard`() {

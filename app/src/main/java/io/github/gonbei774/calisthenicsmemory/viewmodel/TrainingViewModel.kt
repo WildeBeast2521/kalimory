@@ -91,7 +91,7 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
     /** The equipment the user chose, or null before they choose. */
     val ownedEquipment: StateFlow<Set<Equipment>?> = _ownedEquipment.asStateFlow()
 
-    fun setOwnedEquipment(owned: Set<Equipment>) {
+    fun setOwnedEquipment(owned: Set<Equipment>?) {
         equipmentPrefs.setOwned(owned)
         _ownedEquipment.value = owned
     }

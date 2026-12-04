@@ -170,7 +170,8 @@ fun CatalogueScreen(viewModel: TrainingViewModel, onNavigateBack: () -> Unit, on
 private fun EquipmentProfileRow(owned: Set<Equipment>?, onClick: () -> Unit) {
     val labels = Equipment.entries.associateWith { equipmentLabel(it) }
     val summary = when {
-        owned.isNullOrEmpty() -> stringResource(R.string.equipment_profile_not_set)
+        owned == null -> stringResource(R.string.equipment_profile_not_set)
+        owned.isEmpty() -> stringResource(R.string.catalogue_no_equipment)
         else -> Equipment.entries.filter { it in owned }.joinToString(", ") { labels.getValue(it) }
     }
     RowGroup {
@@ -183,12 +184,12 @@ private fun EquipmentProfileRow(owned: Set<Equipment>?, onClick: () -> Unit) {
     }
 }
 
-/** Choose the equipment the user has. Nothing is locked: clearing every item shows every step again. */
+/** Choose the equipment the user has, or bodyweight only. Nothing is locked: clearing every choice shows every step again. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun EquipmentSheet(
     owned: Set<Equipment>?,
-    onOwned: (Set<Equipment>) -> Unit,
+    onOwned: (Set<Equipment>?) -> Unit,
     onDismiss: () -> Unit,
 ) {
     AppSheet(
@@ -209,9 +210,22 @@ private fun EquipmentSheet(
                         SettingSwitchRow(
                             title = equipmentLabel(item),
                             checked = owned?.contains(item) == true,
-                            onCheckedChange = { on -> onOwned((owned ?: emptySet()).let { if (on) it + item else it - item }) },
+                            // Switching the last item off forgets the choice: nothing chosen shows every step.
+                            onCheckedChange = { on -> onOwned((owned ?: emptySet()).let { if (on) it + item else it - item }.ifEmpty { null }) },
                         )
                     }
+                }
+            }
+            Spacer(Modifier.height(Spacing.l))
+            // Bodyweight only is its own choice, on its own card, not one more piece of equipment.
+            Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
+                Column(Modifier.padding(vertical = Spacing.s)) {
+                    SettingSwitchRow(
+                        title = stringResource(R.string.equipment_profile_bodyweight),
+                        description = stringResource(R.string.equipment_profile_bodyweight_description),
+                        checked = owned?.isEmpty() == true,
+                        onCheckedChange = { on -> onOwned(if (on) emptySet() else null) },
+                    )
                 }
             }
             Spacer(Modifier.height(Spacing.l))
