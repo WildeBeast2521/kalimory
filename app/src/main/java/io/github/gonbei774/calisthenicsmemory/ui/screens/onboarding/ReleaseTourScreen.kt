@@ -6,6 +6,7 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -25,7 +26,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -69,11 +73,22 @@ fun ReleaseTourScreen(
             if (!last) OutlinedButton(onClick = onClose) { Text(stringResource(R.string.guide_skip)) }
             else Spacer(Modifier.height(Spacing.xxxl))
         }
-        HorizontalPager(state = pager, modifier = Modifier.weight(1f)) { index ->
-            val position = stringResource(R.string.guide_page_position, index + 1, pages.size)
-            val visible = pager.currentPage == index
-            GuidePage(visible = visible, position = position) { TourPage(pages[index], visible && animate, animate) }
+        Box(Modifier.weight(1f)) {
+            HorizontalPager(state = pager, modifier = Modifier.fillMaxSize()) { index ->
+                val position = stringResource(R.string.guide_page_position, index + 1, pages.size)
+                val visible = pager.currentPage == index
+                GuidePage(visible = visible, position = position) { TourPage(pages[index], visible && animate, animate) }
+            }
+            // A page that scrolls fades out at the bottom instead of being cut through a line of text.
+            Spacer(
+                Modifier
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .height(Spacing.xl)
+                    .background(Brush.verticalGradient(listOf(Color.Transparent, MaterialTheme.colorScheme.background))),
+            )
         }
+        Spacer(Modifier.height(Spacing.s))
         PageDots(pager.currentPage, pages.size)
         Spacer(Modifier.height(Spacing.l))
         if (last) {
