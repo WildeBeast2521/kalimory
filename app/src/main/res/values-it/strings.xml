@@ -770,7 +770,9 @@
     <string name="catalogue_no_equipment">Nessuna attrezzatura</string>
     <string name="equipment_profile_title">Cosa possiedo</string>
     <string name="equipment_profile_not_set">Non impostato: tutti i passi sono mostrati</string>
-    <string name="equipment_profile_note">Scegli ciò che hai. L’elenco, la ricerca e i suggerimenti escludono allora i passi che richiedono altro. Disattiva tutto per rivederli tutti.</string>
+    <string name="equipment_profile_bodyweight">Solo corpo libero</string>
+    <string name="equipment_profile_bodyweight_description">Mostra solo i passi senza attrezzi.</string>
+    <string name="equipment_profile_note">Scegli ciò che hai, oppure Solo corpo libero. L’elenco, la ricerca e i suggerimenti escludono allora i passi che richiedono altro. Disattiva tutto per rivederli tutti.</string>
     <plurals name="equipment_hidden_steps">
         <item quantity="one">%d passo richiede attrezzi che non hai scelto</item>
         <item quantity="many">%d passi richiedono attrezzi che non hai scelto</item>

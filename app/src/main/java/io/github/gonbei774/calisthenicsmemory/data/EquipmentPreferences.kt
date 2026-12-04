@@ -13,7 +13,10 @@ class EquipmentPreferences(context: Context) {
         if (!prefs.contains(KEY_OWNED)) null
         else prefs.getStringSet(KEY_OWNED, null).orEmpty().mapNotNull { name -> Equipment.entries.firstOrNull { it.name == name } }.toSet()
 
-    fun setOwned(owned: Set<Equipment>) = prefs.edit { putStringSet(KEY_OWNED, owned.map { it.name }.toSet()) }
+    /** Null forgets the choice, so every step is shown again. */
+    fun setOwned(owned: Set<Equipment>?) = prefs.edit {
+        if (owned == null) remove(KEY_OWNED) else putStringSet(KEY_OWNED, owned.map { it.name }.toSet())
+    }
 
     private companion object {
         const val PREFS_NAME = "equipment_preferences"

@@ -822,7 +822,9 @@
     <string name="catalogue_no_equipment">Sin equipo</string>
     <string name="equipment_profile_title">Lo que tengo</string>
     <string name="equipment_profile_not_set">Sin definir: se muestran todos los pasos</string>
-    <string name="equipment_profile_note">Elige lo que tienes. La lista, la búsqueda y las sugerencias omiten entonces los pasos que necesitan otra cosa. Desactiva todo para verlos de nuevo.</string>
+    <string name="equipment_profile_bodyweight">Solo peso corporal</string>
+    <string name="equipment_profile_bodyweight_description">Mostrar solo los pasos que no necesitan equipo.</string>
+    <string name="equipment_profile_note">Elige lo que tienes, o Solo peso corporal. La lista, la búsqueda y las sugerencias omiten entonces los pasos que necesitan otra cosa. Desactiva todo para verlos de nuevo.</string>
     <plurals name="equipment_hidden_steps">
         <item quantity="one">%d paso necesita equipo que no elegiste</item>
         <item quantity="many">%d de pasos necesitan equipo que no elegiste</item>

@@ -245,7 +245,9 @@
     <string name="catalogue_no_equipment">Без инвентаря</string>
     <string name="equipment_profile_title">Что у меня есть</string>
     <string name="equipment_profile_not_set">Не задано: показаны все ступени</string>
-    <string name="equipment_profile_note">Выберите, что у вас есть. Список, поиск и подсказки не будут предлагать ступени, которым нужно что-то другое. Выключите всё, чтобы увидеть их снова.</string>
+    <string name="equipment_profile_bodyweight">Только вес тела</string>
+    <string name="equipment_profile_bodyweight_description">Показывать только ступени без инвентаря.</string>
+    <string name="equipment_profile_note">Выберите, что у вас есть, или «Только вес тела». Список, поиск и подсказки не будут предлагать ступени, которым нужно что-то другое. Выключите всё, чтобы увидеть их снова.</string>
     <plurals name="equipment_hidden_steps">
         <item quantity="one">%d ступени нужен инвентарь, который вы не выбрали</item>
         <item quantity="few">%d ступеням нужен инвентарь, который вы не выбрали</item>
