@@ -73,6 +73,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Fixed
 
+- The welcome guide places an answer from the exercise it asks about, so six push-ups start on the push-up. ([#387](https://github.com/WildeBeast2521/kalimory/pull/387))
 - An interval's Start button stays at the bottom of the screen like a program's, and sets × reps no longer split across lines at large text sizes. ([#382](https://github.com/WildeBeast2521/kalimory/pull/382))
 - A workout summary no longer shows a bare "reps" line for an exercise whose sets were all skipped; it says Skipped. ([#382](https://github.com/WildeBeast2521/kalimory/pull/382))
 - In Spanish and French the plank and the full planche have different names, so both can be added to your exercises. ([#361](https://github.com/WildeBeast2521/kalimory/pull/361))
