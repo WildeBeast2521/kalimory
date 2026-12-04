@@ -75,7 +75,7 @@ application ID changed.
   report newer library, plugin or target API releases (Dependabot handles those).
 - **Dependency checksums.** `gradle/verification-metadata.xml` holds the SHA-256 of everything
   Gradle downloads; a missing or different checksum fails the build. After any dependency change,
-  run `scripts/update-dependency-verification.sh` (needs the emulator) and review the diff: every
+  run `scripts/update-dependency-verification.sh` (needs the emulator; after a failed download add `--resume` to carry on) and review the diff: every
   changed entry must belong to the update. Never trust a group or delete the file to get past a
   failure.
 - **Screenshots.** `app/src/test/screenshots` holds golden images of the shared components and

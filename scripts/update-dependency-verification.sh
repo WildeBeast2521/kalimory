@@ -14,8 +14,18 @@
 #
 # Needs: JDK 17+, the Android SDK, network access and an emulator or device (ANDROID_SERIAL,
 # default emulator-5554).
-# Usage: scripts/update-dependency-verification.sh [extra Gradle arguments]
+# If a download fails (Maven Central sometimes answers HTTP 429 to the large Robolectric jars),
+# the Gradle home and the partly written list are kept; run the script again with --resume as
+# the first argument to carry on from them. The two always travel together: a kept cache with a
+# fresh list would skip the parent POMs it already holds and leave their checksums out.
+# Usage: scripts/update-dependency-verification.sh [--resume] [extra Gradle arguments]
 set -euo pipefail
+
+resume=false
+if [ "${1:-}" = "--resume" ]; then
+    resume=true
+    shift
+fi
 
 cd "$(dirname "$0")/.."
 
@@ -31,20 +41,27 @@ adb get-state >/dev/null 2>&1 || fail "no device at $ANDROID_SERIAL for the inst
 
 # Outside the project: Robolectric cannot load its native graphics from a path with a space.
 export GRADLE_USER_HOME="${XDG_CACHE_HOME:-$HOME/.cache}/kalimory-dependency-verification"
-rm -rf "$GRADLE_USER_HOME"
+$resume || rm -rf "$GRADLE_USER_HOME"
+[ -d "$GRADLE_USER_HOME" ] || ! $resume || fail "nothing to resume: no Gradle home at $GRADLE_USER_HOME"
 tmp="$(mktemp -d)"
 # Stops this Gradle home's daemon and removes it, keeping the script's own exit status.
 cleanup() {
     local status=$?
     ./gradlew --stop >/dev/null 2>&1 || true
-    for _ in 1 2 3 4 5; do
-        rm -rf "$GRADLE_USER_HOME" "$tmp" 2>/dev/null && break
-        sleep 2
-    done
+    rm -rf "$tmp"
+    if [ "$status" -eq 0 ]; then
+        for _ in 1 2 3 4 5; do
+            rm -rf "$GRADLE_USER_HOME" 2>/dev/null && break
+            sleep 2
+        done
+    else
+        echo "kept $GRADLE_USER_HOME and the partial $metadata; run again with --resume" >&2
+    fi
     exit "$status"
 }
 trap cleanup EXIT
 
+if ! $resume; then
 cat > "$metadata" <<'XML'
 <?xml version="1.0" encoding="UTF-8"?>
 <verification-metadata xmlns="https://schema.gradle.org/dependency-verification" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://schema.gradle.org/dependency-verification https://schema.gradle.org/dependency-verification/dependency-verification-1.3.xsd">
@@ -60,6 +77,7 @@ cat > "$metadata" <<'XML'
    <components/>
 </verification-metadata>
 XML
+fi
 
 ./gradlew --write-verification-metadata sha256 \
     help assembleDebug assembleRelease lintDebug testDebugUnitTest :baselineprofile:assemble "$@"
