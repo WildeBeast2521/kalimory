@@ -232,7 +232,7 @@ The app also shows this file in its "What's new" sheet, one more reason to keep 
   `## [x.y.z] - YYYY-MM-DD [YANKED]`, and its GitHub release title gets ` [YANKED]`; the next
   release says why under `### Fixed` or `### Security`.
 - Each bullet is one change a user can notice, written as a plain sentence in the present tense,
-  ending with the pull request that made it: `([#143](https://github.com/WildeBeast2521/kalimory/pull/143))`.
+  at most about 120 characters before the pull request, ending with the pull request that made it: `([#143](https://github.com/WildeBeast2521/kalimory/pull/143))`.
   Tests, refactors, CI and documentation stay out unless they change what users get.
 - Add bullets in the same pull request as the change, under `## [Unreleased]`; the release renames
   it to the version and date.
