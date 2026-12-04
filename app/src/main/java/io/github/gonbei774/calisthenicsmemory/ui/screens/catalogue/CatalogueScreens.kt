@@ -115,6 +115,9 @@ fun CatalogueScreen(viewModel: TrainingViewModel, onNavigateBack: () -> Unit, on
     }
     val results = remember(matching, profile) { matching.filter { EquipmentFit.fits(it.step, profile) } }
     val hidden = matching.size - results.size
+    // The chain list follows the profile too: a chain with no step you can do is left out.
+    val chains = remember(profile) { Catalogue.chains.filter { chain -> chain.steps.any { !it.retired && EquipmentFit.fits(it, profile) } } }
+    val shown = if (query.isBlank() && !filtering) entries.count { EquipmentFit.fits(it.step, profile) } else results.size
     CatalogueScaffold(stringResource(R.string.library_catalogue), onNavigateBack) {
         item {
             CalmSearchField(query = query, onQueryChange = { query = it }, placeholder = stringResource(R.string.search_exercise))
@@ -128,10 +131,18 @@ fun CatalogueScreen(viewModel: TrainingViewModel, onNavigateBack: () -> Unit, on
                 onMuscle = { muscles = if (it in muscles) muscles - it else muscles + it },
             )
         }
+        item {
+            Text(
+                if (shown == entries.size) stringResource(R.string.catalogue_count_all, entries.size)
+                else pluralStringResource(R.plurals.catalogue_count_of, entries.size, shown, entries.size),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
         if (query.isBlank() && !filtering) {
             item {
                 RowGroup {
-                    Catalogue.chains.forEach { chain ->
+                    chains.forEach { chain ->
                         ChainRow(chain, inLibrary = chain.steps.count { it.id in linked }) { onOpenChain(chain.id) }
                     }
                 }
@@ -196,14 +207,26 @@ private fun EquipmentSheet(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(bottom = Spacing.s),
             )
-            Equipment.entries.forEach { item ->
-                SettingSwitchRow(
-                    title = equipmentLabel(item),
-                    checked = owned?.contains(item) == true,
-                    onCheckedChange = { on -> onOwned((owned ?: emptySet()).let { if (on) it + item else it - item }) },
-                )
+            // Each group sits on its own card, a step brighter than the sheet, so the switch that
+            // overrides the list is not read as one more piece of equipment.
+            Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
+                Column(Modifier.padding(vertical = Spacing.s)) {
+                    Equipment.entries.forEach { item ->
+                        SettingSwitchRow(
+                            title = equipmentLabel(item),
+                            checked = owned?.contains(item) == true,
+                            onCheckedChange = { on -> onOwned((owned ?: emptySet()).let { if (on) it + item else it - item }) },
+                        )
+                    }
+                }
             }
-            SettingSwitchRow(title = stringResource(R.string.equipment_profile_everything), checked = showEverything, onCheckedChange = onShowEverything)
+            Spacer(Modifier.height(Spacing.l))
+            Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
+                Column(Modifier.padding(vertical = Spacing.s)) {
+                    SettingSwitchRow(title = stringResource(R.string.equipment_profile_everything), checked = showEverything, onCheckedChange = onShowEverything)
+                }
+            }
+            Spacer(Modifier.height(Spacing.l))
         }
     }
 }

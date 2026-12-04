@@ -111,7 +111,6 @@
     <string name="data_overwrite_title">数据覆盖</string>
     <string name="existing_data_will_be_deleted">所有现有数据将被删除。</string>
     <string name="cannot_undo">此操作无法撤销。</string>
-    <string name="import_backup_required">请先备份当前数据。备份保存并校验后即可恢复。</string>
     <string name="import_backup_verified">备份已保存并校验。</string>
     <string name="import_confirm">恢复</string>
     <!-- ViewModel Messages -->
@@ -380,13 +379,13 @@
     <string name="todo_choose_mode">选择模式</string>
     <string name="todo_mode_record">记录</string>
     <string name="todo_mode_workout">训练</string>
+    <plurals name="todo_add_count">
+        <item quantity="other">添加 %d 项</item>
+    </plurals>
     <string name="todo_tab_exercises">动作</string>
     <string name="todo_tab_programs">计划</string>
     <string name="todo_tab_intervals">间歇</string>
     <string name="todo_tab_groups">分组</string>
-    <string name="todo_no_groups">无分组</string>
-    <string name="todo_no_programs">无计划</string>
-    <string name="todo_no_intervals">无间歇</string>
     <string name="todo_add_items">添加项目</string>
     <string name="todo_repeat_title">重复</string>
     <string name="todo_repeat_save">保存</string>
@@ -763,9 +762,13 @@
     <string name="equipment_profile_not_set">未设置：显示所有阶段</string>
     <string name="equipment_profile_everything_on">正在显示所有阶段</string>
     <string name="equipment_profile_everything">显示所有阶段</string>
-    <string name="equipment_profile_note">选择你拥有的器材后，搜索和建议会排除需要其他器材的阶段。打开“显示所有阶段”即可再次看到全部。</string>
+    <string name="equipment_profile_note">选择你拥有的器材后，列表、搜索和建议会排除需要其他器材的阶段。打开“显示所有阶段”即可再次看到全部。</string>
     <plurals name="equipment_hidden_steps">
         <item quantity="other">有 %d 个阶段需要你没有选择的器材</item>
+    </plurals>
+    <string name="catalogue_count_all">阶段：%1$d</string>
+    <plurals name="catalogue_count_of">
+        <item quantity="other">阶段：共 %2$d 个，显示 %1$d 个</item>
     </plurals>
     <string name="catalogue_how_to">动作要领</string>
     <string name="catalogue_builds_on">基础动作</string>
@@ -1009,7 +1012,7 @@
     <string name="body_map_title">身体图</string>
     <string name="body_map_open">身体图</string>
     <string name="year_title">全年</string>
-    <string name="year_note">每个方块代表一天，颜色越醒目组数越多。点按某一天即可在日历中打开。</string>
+    <string name="year_note">每个方块代表一天，颜色越醒目组数越多。每一列是一周，从上往下读。展开下方的月份即可查看其中的日期。</string>
     <string name="body_map_by_muscle">按肌肉的组数</string>
     <plurals name="body_map_helping">
         <item quantity="other">另有 %d 组为辅助</item>

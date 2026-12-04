@@ -111,7 +111,6 @@
     <string name="data_overwrite_title">Écrasement des Données</string>
     <string name="existing_data_will_be_deleted">Toutes les données existantes seront supprimées.</string>
     <string name="cannot_undo">Cette action ne peut pas être annulée.</string>
-    <string name="import_backup_required">Sauvegardez d\'abord vos données actuelles. Vous pourrez restaurer une fois la sauvegarde enregistrée et vérifiée.</string>
     <string name="import_backup_verified">Sauvegarde enregistrée et vérifiée.</string>
     <string name="import_confirm">Restaurer</string>
     <!-- ViewModel Messages -->
@@ -380,13 +379,15 @@
     <string name="todo_choose_mode">Choisir le mode</string>
     <string name="todo_mode_record">Enregistrer</string>
     <string name="todo_mode_workout">Entraînement</string>
+    <plurals name="todo_add_count">
+        <item quantity="one">Ajouter %d élément</item>
+        <item quantity="many">Ajouter %d d’éléments</item>
+        <item quantity="other">Ajouter %d éléments</item>
+    </plurals>
     <string name="todo_tab_exercises">Exercices</string>
     <string name="todo_tab_programs">Programmes</string>
     <string name="todo_tab_intervals">Intervalles</string>
     <string name="todo_tab_groups">Groupes</string>
-    <string name="todo_no_groups">Aucun groupe</string>
-    <string name="todo_no_programs">Aucun programme</string>
-    <string name="todo_no_intervals">Aucun intervalle</string>
     <string name="todo_add_items">Ajouter des éléments</string>
     <string name="todo_repeat_title">Répéter</string>
     <string name="todo_repeat_save">Enregistrer</string>
@@ -768,11 +769,17 @@
     <string name="equipment_profile_not_set">Non défini : toutes les étapes sont affichées</string>
     <string name="equipment_profile_everything_on">Toutes les étapes sont affichées</string>
     <string name="equipment_profile_everything">Afficher toutes les étapes</string>
-    <string name="equipment_profile_note">Choisissez ce que vous avez. La recherche et les suggestions laissent alors de côté les étapes qui demandent autre chose. Activez « Afficher toutes les étapes » pour tout revoir.</string>
+    <string name="equipment_profile_note">Choisissez ce que vous avez. La liste, la recherche et les suggestions laissent alors de côté les étapes qui demandent autre chose. Activez « Afficher toutes les étapes » pour tout revoir.</string>
     <plurals name="equipment_hidden_steps">
         <item quantity="one">%d étape demande du matériel que vous n’avez pas choisi</item>
         <item quantity="many">%d d’étapes demandent du matériel que vous n’avez pas choisi</item>
         <item quantity="other">%d étapes demandent du matériel que vous n’avez pas choisi</item>
+    </plurals>
+    <string name="catalogue_count_all">Étapes : %1$d</string>
+    <plurals name="catalogue_count_of">
+        <item quantity="one">Étapes : %1$d sur %2$d</item>
+        <item quantity="many">Étapes : %1$d sur %2$d</item>
+        <item quantity="other">Étapes : %1$d sur %2$d</item>
     </plurals>
     <string name="catalogue_how_to">Comment le faire</string>
     <string name="catalogue_builds_on">S\'appuie sur</string>
@@ -1064,7 +1071,7 @@
     <string name="body_map_title">Carte du corps</string>
     <string name="body_map_open">Carte du corps</string>
     <string name="year_title">Année</string>
-    <string name="year_note">Chaque carré est un jour ; plus la couleur est marquée, plus il y a de séries. Touchez un jour pour l’ouvrir dans le calendrier.</string>
+    <string name="year_note">Chaque carré est un jour ; plus la couleur est marquée, plus il y a de séries. Chaque colonne est une semaine, lue de haut en bas. Ouvrez un mois ci-dessous pour voir ses jours.</string>
     <string name="body_map_by_muscle">Séries par muscle</string>
     <plurals name="body_map_helping">
         <item quantity="one">A aussi aidé dans %d série</item>

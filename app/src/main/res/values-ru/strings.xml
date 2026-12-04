@@ -247,12 +247,19 @@
     <string name="equipment_profile_not_set">Не задано: показаны все ступени</string>
     <string name="equipment_profile_everything_on">Показаны все ступени</string>
     <string name="equipment_profile_everything">Показывать все ступени</string>
-    <string name="equipment_profile_note">Выберите, что у вас есть. Поиск и подсказки не будут предлагать ступени, которым нужно что-то другое. Включите «Показывать все ступени», чтобы увидеть их снова.</string>
+    <string name="equipment_profile_note">Выберите, что у вас есть. Список, поиск и подсказки не будут предлагать ступени, которым нужно что-то другое. Включите «Показывать все ступени», чтобы увидеть их снова.</string>
     <plurals name="equipment_hidden_steps">
         <item quantity="one">%d ступени нужен инвентарь, который вы не выбрали</item>
         <item quantity="few">%d ступеням нужен инвентарь, который вы не выбрали</item>
         <item quantity="many">%d ступеням нужен инвентарь, который вы не выбрали</item>
         <item quantity="other">%d ступеням нужен инвентарь, который вы не выбрали</item>
+    </plurals>
+    <string name="catalogue_count_all">Ступени: %1$d</string>
+    <plurals name="catalogue_count_of">
+        <item quantity="one">Ступени: %1$d из %2$d</item>
+        <item quantity="few">Ступени: %1$d из %2$d</item>
+        <item quantity="many">Ступени: %1$d из %2$d</item>
+        <item quantity="other">Ступени: %1$d из %2$d</item>
     </plurals>
     <string name="catalogue_how_to">Как выполнять</string>
     <string name="catalogue_builds_on">Опирается на</string>
@@ -370,7 +377,6 @@
     <string name="data_overwrite_title">Перезапись данных</string>
     <string name="existing_data_will_be_deleted">Все текущие данные будут удалены.</string>
     <string name="cannot_undo">Это действие нельзя отменить.</string>
-    <string name="import_backup_required">Сначала сохраните резервную копию текущих данных. Восстановление станет доступно, когда копия будет сохранена и проверена.</string>
     <string name="import_backup_verified">Резервная копия сохранена и проверена.</string>
     <string name="import_confirm">Восстановить</string>
     <string name="already_registered_format">«%1$s (%2$s)» уже есть</string>
@@ -645,13 +651,16 @@
     <string name="todo_choose_mode">Выберите режим</string>
     <string name="todo_mode_record">Запись</string>
     <string name="todo_mode_workout">Тренировка</string>
+    <plurals name="todo_add_count">
+        <item quantity="one">Добавить %d элемент</item>
+        <item quantity="few">Добавить %d элемента</item>
+        <item quantity="many">Добавить %d элементов</item>
+        <item quantity="other">Добавить %d элементов</item>
+    </plurals>
     <string name="todo_tab_exercises">Упражнения</string>
     <string name="todo_tab_groups">Группы</string>
     <string name="todo_tab_programs">Программы</string>
     <string name="todo_tab_intervals">Интервалы</string>
-    <string name="todo_no_groups">Нет групп</string>
-    <string name="todo_no_programs">Нет программ</string>
-    <string name="todo_no_intervals">Нет интервалов</string>
     <string name="todo_add_items">Добавить</string>
     <string name="todo_repeat_title">Повтор</string>
     <string name="todo_repeat_save">Сохранить</string>
@@ -1038,7 +1047,7 @@
     <string name="body_map_title">Карта тела</string>
     <string name="body_map_open">Карта тела</string>
     <string name="year_title">Год</string>
-    <string name="year_note">Каждый квадрат — один день; чем ярче цвет, тем больше подходов. Нажмите на день, чтобы открыть его в календаре.</string>
+    <string name="year_note">Каждый квадрат — один день; чем ярче цвет, тем больше подходов. Каждый столбец — неделя, читать сверху вниз. Откройте месяц ниже, чтобы увидеть его дни.</string>
     <string name="body_map_by_muscle">Подходы по мышцам</string>
     <plurals name="body_map_helping">
         <item quantity="one">Помогала ещё в %d подходе</item>

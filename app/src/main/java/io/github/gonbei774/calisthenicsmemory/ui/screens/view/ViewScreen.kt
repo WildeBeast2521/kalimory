@@ -163,6 +163,14 @@ fun ViewScreen(
     LaunchedEffect(pagerState.currentPage) {
         if (!periodChosen && pagerState.currentPage == 2) selectedPeriod = Period.OneMonth
     }
+    // A day from before the chosen period would not be on the calendar: show every month instead.
+    LaunchedEffect(focusDate) {
+        val period = selectedPeriod
+        if (focusDate != null && period != null && focusDate < period.startDate(AppClock.today(), firstDay)) {
+            selectedPeriod = null
+            periodChosen = true
+        }
+    }
     var showFilterBottomSheet by remember { mutableStateOf(false) }
     LaunchedEffect(focusExerciseId, exercises) {
         if (focusExerciseId != null) {

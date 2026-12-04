@@ -2,6 +2,22 @@
 
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import androidx.compose.material3.Icon
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.ListRow
+import androidx.compose.material3.Button
+import androidx.compose.material3.Checkbox
+import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.material3.Surface
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.ConnectedChoices
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.DialogSystemBars
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.Notice
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.RowGroup
+import io.github.gonbei774.calisthenicsmemory.ui.theme.Sizes
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.showUndo
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.material3.SnackbarHostState
@@ -1074,6 +1090,18 @@ private fun IntervalTaskCard(
     }
 }
 
+private enum class AddKind(@StringRes val label: Int) {
+    EXERCISES(R.string.todo_tab_exercises),
+    GROUPS(R.string.todo_tab_groups),
+    PROGRAMS(R.string.todo_tab_programs),
+    INTERVALS(R.string.todo_tab_intervals),
+}
+
+/**
+ * Adding to the list, in the same full-screen window as the exercise picker of the Program and Interval
+ * editors: kinds to choose from (only those with something left to add), the rows, and an Add button that
+ * counts everything ticked, across kinds.
+ */
 @Composable
 private fun AddItemsDialog(
     viewModel: TrainingViewModel,
@@ -1085,259 +1113,168 @@ private fun AddItemsDialog(
     intervalExerciseCounts: Map<Long, Int>,
     onDismiss: () -> Unit
 ) {
-    val tabTitles = listOf(
-        stringResource(R.string.todo_tab_exercises),
-        stringResource(R.string.todo_tab_groups),
-        stringResource(R.string.todo_tab_programs),
-        stringResource(R.string.todo_tab_intervals)
-    )
-
-    // Existing IDs by type
-    val existingExerciseIds = remember(todoTasks) {
-        todoTasks.filter { it.type == TodoTask.TYPE_EXERCISE }.map { it.referenceId }.toSet()
-    }
-    val existingGroupIds = remember(todoTasks) {
-        todoTasks.filter { it.type == TodoTask.TYPE_GROUP }.map { it.referenceId }.toSet()
-    }
-    val existingProgramIds = remember(todoTasks) {
-        todoTasks.filter { it.type == TodoTask.TYPE_PROGRAM }.map { it.referenceId }.toSet()
-    }
-    val existingIntervalIds = remember(todoTasks) {
-        todoTasks.filter { it.type == TodoTask.TYPE_INTERVAL }.map { it.referenceId }.toSet()
+    fun idsOf(type: String) = todoTasks.filter { it.type == type }.map { it.referenceId }.toSet()
+    val availableExercises = remember(exercises, todoTasks) { idsOf(TodoTask.TYPE_EXERCISE).let { have -> exercises.filter { it.id !in have } } }
+    val availableGroups = remember(groups, todoTasks) { idsOf(TodoTask.TYPE_GROUP).let { have -> groups.filter { it.id !in have } } }
+    val availablePrograms = remember(programs, todoTasks) { idsOf(TodoTask.TYPE_PROGRAM).let { have -> programs.filter { it.id !in have } } }
+    val availableIntervals = remember(intervalPrograms, todoTasks) { idsOf(TodoTask.TYPE_INTERVAL).let { have -> intervalPrograms.filter { it.id !in have } } }
+    val kinds = AddKind.entries.filter {
+        when (it) {
+            AddKind.EXERCISES -> availableExercises.isNotEmpty()
+            AddKind.GROUPS -> availableGroups.isNotEmpty()
+            AddKind.PROGRAMS -> availablePrograms.isNotEmpty()
+            AddKind.INTERVALS -> availableIntervals.isNotEmpty()
+        }
     }
 
-    // Selection state
     var selectedExercises by remember { mutableStateOf(setOf<Long>()) }
     var selectedGroups by remember { mutableStateOf(setOf<Long>()) }
     var selectedPrograms by remember { mutableStateOf(setOf<Long>()) }
     var selectedIntervals by remember { mutableStateOf(setOf<Long>()) }
-
-    val hasSelection = selectedExercises.isNotEmpty() || selectedGroups.isNotEmpty() || selectedPrograms.isNotEmpty() || selectedIntervals.isNotEmpty()
-
-    val pagerState = rememberPagerState(pageCount = { tabTitles.size })
-    val coroutineScope = rememberCoroutineScope()
+    val count = selectedExercises.size + selectedGroups.size + selectedPrograms.size + selectedIntervals.size
+    var chosen by remember { mutableStateOf(AddKind.EXERCISES) }
+    val kind = if (chosen in kinds) chosen else kinds.firstOrNull()
 
     Dialog(
         onDismissRequest = onDismiss,
-        properties = DialogProperties(usePlatformDefaultWidth = false)
+        properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(MaterialTheme.colorScheme.surfaceContainerLow)
-                .systemBarsPadding()
-        ) {
-            CalmTopBar(
-                title = stringResource(R.string.todo_add_items),
-                onBack = onDismiss,
-                scrollBehavior = null,
-                backIcon = AppIcons.Close,
-                backDescription = stringResource(R.string.cancel),
-                actions = {
-                    TopBarAction(
-                        text = stringResource(R.string.add),
-                        enabled = hasSelection,
-                        onClick = {
-                            if (selectedExercises.isNotEmpty()) {
-                                viewModel.addTodoTasks(selectedExercises.toList())
-                            }
-                            if (selectedGroups.isNotEmpty()) {
-                                viewModel.addTodoTaskGroups(selectedGroups.toList())
-                            }
-                            if (selectedPrograms.isNotEmpty()) {
-                                viewModel.addTodoTaskPrograms(selectedPrograms.toList())
-                            }
-                            if (selectedIntervals.isNotEmpty()) {
-                                viewModel.addTodoTaskIntervals(selectedIntervals.toList())
-                            }
-                            onDismiss()
-                        },
+        DialogSystemBars()
+        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+            Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+                CalmTopBar(
+                    title = stringResource(R.string.todo_add_items),
+                    onBack = onDismiss,
+                    scrollBehavior = null,
+                    backIcon = AppIcons.Close,
+                    backDescription = stringResource(R.string.cancel),
+                )
+                if (kind == null) {
+                    Notice(
+                        stringResource(if (exercises.isEmpty()) R.string.no_exercises_available else R.string.todo_all_added),
+                        modifier = Modifier.padding(Spacing.l),
                     )
-                },
-            )
-
-            // Tabs
-            BoxWithConstraints {
-                val minTabWidth = maxWidth / tabTitles.size
-                ScrollableTabRow(
-                    selectedTabIndex = pagerState.currentPage,
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                    contentColor = MaterialTheme.colorScheme.primary,
-                    edgePadding = 0.dp
-                ) {
-                    tabTitles.forEachIndexed { index, title ->
-                        Tab(
-                            selected = pagerState.currentPage == index,
-                            onClick = { coroutineScope.launch { pagerState.animateScrollToPage(index) } },
-                            modifier = Modifier.widthIn(min = minTabWidth),
-                            text = {
-                                Text(
-                                    text = title,
-                                    fontSize = 13.sp,
-                                    color = if (pagerState.currentPage == index) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                            }
+                    return@Column
+                }
+                if (kinds.size > 1) {
+                    ConnectedChoices(
+                        options = kinds,
+                        selected = kind,
+                        onSelect = { it?.let { next -> chosen = next } },
+                        label = { stringResource(it.label) },
+                        modifier = Modifier.padding(horizontal = Spacing.l).padding(bottom = Spacing.m),
+                    )
+                }
+                Box(Modifier.weight(1f).fillMaxWidth()) {
+                    when (kind) {
+                        AddKind.EXERCISES -> ExercisesList(
+                            viewModel = viewModel,
+                            available = availableExercises,
+                            selectedIds = selectedExercises,
+                            onToggle = { id -> selectedExercises = if (id in selectedExercises) selectedExercises - id else selectedExercises + id },
+                        )
+                        AddKind.GROUPS -> CheckList(
+                            rows = availableGroups.map { group ->
+                                val n = exercises.count { it.group == group.name }
+                                Triple(group.id, group.name, pluralStringResource(R.plurals.exercise_count, n, n))
+                            },
+                            selectedIds = selectedGroups,
+                            onToggle = { id -> selectedGroups = if (id in selectedGroups) selectedGroups - id else selectedGroups + id },
+                        )
+                        AddKind.PROGRAMS -> CheckList(
+                            rows = availablePrograms.map { Triple(it.id, it.name, null) },
+                            selectedIds = selectedPrograms,
+                            onToggle = { id -> selectedPrograms = if (id in selectedPrograms) selectedPrograms - id else selectedPrograms + id },
+                        )
+                        AddKind.INTERVALS -> CheckList(
+                            rows = availableIntervals.map { Triple(it.id, it.name, intervalSummary(it, intervalExerciseCounts[it.id] ?: 0)) },
+                            selectedIds = selectedIntervals,
+                            onToggle = { id -> selectedIntervals = if (id in selectedIntervals) selectedIntervals - id else selectedIntervals + id },
                         )
                     }
                 }
-            }
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            // Tab content（スワイプ対応）
-            HorizontalPager(
-                state = pagerState,
-                // The same side margin as every other screen.
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(horizontal = Spacing.l),
-                pageSpacing = Spacing.l,
-            ) { page ->
-                when (page) {
-                    0 -> ExercisesTabContent(
-                        viewModel = viewModel,
-                        exercises = exercises,
-                        existingIds = existingExerciseIds,
-                        selectedIds = selectedExercises,
-                        onToggle = { id ->
-                            selectedExercises = if (id in selectedExercises) selectedExercises - id else selectedExercises + id
-                        }
-                    )
-                    1 -> GroupsTabContent(
-                        groups = groups,
-                        exercises = exercises,
-                        existingIds = existingGroupIds,
-                        selectedIds = selectedGroups,
-                        onToggle = { id ->
-                            selectedGroups = if (id in selectedGroups) selectedGroups - id else selectedGroups + id
-                        }
-                    )
-                    2 -> ProgramsTabContent(
-                        programs = programs,
-                        existingIds = existingProgramIds,
-                        selectedIds = selectedPrograms,
-                        onToggle = { id ->
-                            selectedPrograms = if (id in selectedPrograms) selectedPrograms - id else selectedPrograms + id
-                        }
-                    )
-                    3 -> IntervalsTabContent(
-                        intervalPrograms = intervalPrograms,
-                        existingIds = existingIntervalIds,
-                        selectedIds = selectedIntervals,
-                        exerciseCounts = intervalExerciseCounts,
-                        onToggle = { id ->
-                            selectedIntervals = if (id in selectedIntervals) selectedIntervals - id else selectedIntervals + id
-                        }
-                    )
+                Button(
+                    onClick = {
+                        if (selectedExercises.isNotEmpty()) viewModel.addTodoTasks(selectedExercises.toList())
+                        if (selectedGroups.isNotEmpty()) viewModel.addTodoTaskGroups(selectedGroups.toList())
+                        if (selectedPrograms.isNotEmpty()) viewModel.addTodoTaskPrograms(selectedPrograms.toList())
+                        if (selectedIntervals.isNotEmpty()) viewModel.addTodoTaskIntervals(selectedIntervals.toList())
+                        onDismiss()
+                    },
+                    enabled = count > 0,
+                    modifier = Modifier.fillMaxWidth().padding(Spacing.l),
+                ) {
+                    Text(if (count == 0) stringResource(R.string.add) else pluralStringResource(R.plurals.todo_add_count, count, count))
                 }
             }
         }
     }
 }
 
+/** Exercises under their groups, each group closable and tickable as a whole; a search lists matches with their group. */
 @Composable
-private fun ExercisesTabContent(
+private fun ExercisesList(
     viewModel: TrainingViewModel,
-    exercises: List<Exercise>,
-    existingIds: Set<Long>,
+    available: List<Exercise>,
     selectedIds: Set<Long>,
-    onToggle: (Long) -> Unit
+    onToggle: (Long) -> Unit,
 ) {
     val hierarchicalData by viewModel.hierarchicalExercises.collectAsState()
     val collapsedGroups by viewModel.collapsedPickerGroups.collectAsState()
-
-    var searchQuery by remember { mutableStateOf("") }
-
-    val availableExercises = remember(exercises, existingIds) {
-        exercises.filter { it.id !in existingIds }
-    }
-
-    val searchResults = remember(availableExercises, searchQuery) {
-        SearchUtils.searchExercises(availableExercises, searchQuery)
-    }
-
+    var query by remember { mutableStateOf("") }
+    val results = remember(available, query) { SearchUtils.searchExercises(available, query) }
     val listState = rememberLazyListState()
-
-    LaunchedEffect(searchQuery, searchResults) {
-        if (searchQuery.isNotBlank() && searchResults.isNotEmpty()) {
-            listState.scrollToItem(0)
-        }
+    LaunchedEffect(query, results) {
+        if (query.isNotBlank() && results.isNotEmpty()) listState.scrollToItem(0)
     }
-
-    if (availableExercises.isEmpty()) {
-        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopStart) {
-            Text(
-                text = stringResource(R.string.todo_all_added),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(16.dp)
-            )
-        }
-    } else {
-        Column(modifier = Modifier.fillMaxSize()) {
-            // Search field
-            CalmSearchField(
-                query = searchQuery,
-                onQueryChange = { searchQuery = it },
-                placeholder = stringResource(R.string.search_placeholder),
-                modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
-            )
-
-            LazyColumn(
-                state = listState,
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-                contentPadding = PaddingValues(bottom = 80.dp)
-            ) {
-                if (searchQuery.isNotBlank()) {
-                    if (searchResults.isEmpty()) {
-                        item {
-                            Text(
-                                text = stringResource(R.string.no_results),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(16.dp)
-                            )
-                        }
-                    } else {
-                        items(
-                            count = searchResults.size,
-                            key = { index -> searchResults[index].id }
-                        ) { index ->
-                            val exercise = searchResults[index]
-                            ExerciseCheckRow(
-                                exercise = exercise,
-                                isSelected = exercise.id in selectedIds,
-                                onToggle = onToggle,
-                                showGroup = true,
-                            )
-                        }
-                    }
+    val availableIds = remember(available) { available.map { it.id }.toSet() }
+    Column(Modifier.fillMaxSize()) {
+        CalmSearchField(
+            query = query,
+            onQueryChange = { query = it },
+            placeholder = stringResource(R.string.search_placeholder),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.l, vertical = Spacing.s),
+        )
+        LazyColumn(
+            state = listState,
+            modifier = Modifier.weight(1f).fillMaxWidth(),
+            contentPadding = PaddingValues(horizontal = Spacing.l, vertical = Spacing.s),
+            verticalArrangement = Arrangement.spacedBy(Spacing.s),
+        ) {
+            if (query.isNotBlank()) {
+                if (results.isEmpty()) {
+                    item { Text(stringResource(R.string.no_results), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(Spacing.l)) }
                 } else {
-                    items(
-                        count = hierarchicalData.size,
-                        key = { index -> hierarchicalData[index].groupName ?: "ungrouped" }
-                    ) { index ->
-                        val group = hierarchicalData[index]
-                        val availableInGroup = group.exercises.filter { it.id !in existingIds }
-                        if (availableInGroup.isNotEmpty()) {
-                            AddExerciseGroup(
-                                groupName = group.groupName,
-                                exercises = availableInGroup,
-                                selectedExercises = selectedIds,
-                                isExpanded = (group.groupName ?: "ungrouped") !in collapsedGroups,
-                                onExpandToggle = {
-                                    viewModel.togglePickerGroup(group.groupName ?: "ungrouped")
-                                },
-                                onExerciseToggle = onToggle,
-                                onGroupToggle = { ids ->
-                                    val allSelected = ids.all { it in selectedIds }
-                                    ids.forEach { id ->
-                                        if (allSelected || id !in selectedIds) {
-                                            onToggle(id)
-                                        }
-                                    }
-                                }
-                            )
+                    items(results, key = { it.id }) { exercise ->
+                        ExerciseCheckRow(exercise, isSelected = exercise.id in selectedIds, onToggle = onToggle, showGroup = true)
+                    }
+                }
+            } else {
+                hierarchicalData.forEach { group ->
+                    val inGroup = group.exercises.filter { it.id in availableIds }
+                    if (inGroup.isEmpty()) return@forEach
+                    val key = group.groupName ?: "ungrouped"
+                    val open = key !in collapsedGroups
+                    val ids = inGroup.map { it.id }
+                    val all = ids.all { it in selectedIds }
+                    item(key = "header-$key") {
+                        ListRow(
+                            title = group.groupName ?: stringResource(R.string.no_group),
+                            supporting = pluralStringResource(R.plurals.exercise_count, ids.size, ids.size),
+                            leading = { Icon(if (open) AppIcons.ExpandLess else AppIcons.ExpandMore, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
+                            onClick = { viewModel.togglePickerGroup(key) },
+                            trailing = {
+                                Checkbox(
+                                    checked = all,
+                                    onCheckedChange = { ids.forEach { id -> if (all || id !in selectedIds) onToggle(id) } },
+                                    modifier = Modifier.semantics { contentDescription = group.groupName ?: "" },
+                                )
+                            },
+                        )
+                    }
+                    if (open) {
+                        items(inGroup, key = { "ex-${it.id}" }) { exercise ->
+                            ExerciseCheckRow(exercise, isSelected = exercise.id in selectedIds, onToggle = onToggle)
                         }
                     }
                 }
@@ -1346,381 +1283,20 @@ private fun ExercisesTabContent(
     }
 }
 
+/** One card of rows, each ticked by a tap anywhere on it: a checkbox, a name and what it holds. */
 @Composable
-private fun GroupsTabContent(
-    groups: List<ExerciseGroup>,
-    exercises: List<Exercise>,
-    existingIds: Set<Long>,
-    selectedIds: Set<Long>,
-    onToggle: (Long) -> Unit
-) {
-    val availableGroups = remember(groups, existingIds) {
-        groups.filter { it.id !in existingIds }
-    }
-
-    // グループごとの所属種目を事前計算
-    val groupExercisesMap = remember(groups, exercises) {
-        groups.associate { group ->
-            group.id to exercises.filter { it.group == group.name }.sortedBy { it.displayOrder }
-        }
-    }
-
-    var expandedGroupIds by remember { mutableStateOf(setOf<Long>()) }
-
-    if (availableGroups.isEmpty()) {
-        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopStart) {
-            Text(
-                text = stringResource(R.string.todo_no_groups),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(vertical = 16.dp)
-            )
-        }
-    } else {
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            items(
-                items = availableGroups,
-                key = { it.id }
-            ) { group ->
-                val groupExercises = groupExercisesMap[group.id] ?: emptyList()
-                val isExpanded = group.id in expandedGroupIds
-
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-                    shape = MaterialTheme.shapes.extraSmall
-                ) {
-                    Column {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable {
-                                    expandedGroupIds = if (isExpanded) expandedGroupIds - group.id
-                                        else expandedGroupIds + group.id
-                                }
-                                .padding(horizontal = 8.dp, vertical = 4.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Checkbox(
-                                checked = group.id in selectedIds,
-                                onCheckedChange = { onToggle(group.id) },
-                                colors = CheckboxDefaults.colors(
-                                    checkedColor = MaterialTheme.colorScheme.primary,
-                                    uncheckedColor = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            )
-                            Column(modifier = Modifier.weight(1f).padding(start = 4.dp)) {
-                                Text(
-                                    text = group.name,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                                Text(
-                                    text = pluralStringResource(R.plurals.exercise_count, groupExercises.size, groupExercises.size),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.padding(top = 2.dp)
-                                )
-                            }
-                            Icon(
-                                imageVector = if (isExpanded) AppIcons.ExpandLess
-                                    else AppIcons.ExpandMore,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-
-                        // 展開時: 所属種目のプレビュー
-                        if (isExpanded && groupExercises.isNotEmpty()) {
-                            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                            Column(
-                                modifier = Modifier.padding(start = 48.dp, end = 16.dp, top = 4.dp, bottom = 8.dp)
-                            ) {
-                                groupExercises.forEach { exercise ->
-                                    Text(
-                                        text = exercise.name,
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.padding(vertical = 2.dp)
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun ProgramsTabContent(
-    programs: List<Program>,
-    existingIds: Set<Long>,
-    selectedIds: Set<Long>,
-    onToggle: (Long) -> Unit
-) {
-    val availablePrograms = remember(programs, existingIds) {
-        programs.filter { it.id !in existingIds }
-    }
-
-    if (availablePrograms.isEmpty()) {
-        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopStart) {
-            Text(
-                text = stringResource(R.string.todo_no_programs),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(vertical = 16.dp)
-            )
-        }
-    } else {
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            items(
-                items = availablePrograms,
-                key = { it.id }
-            ) { program ->
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-                    shape = MaterialTheme.shapes.extraSmall
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .toggleable(value = program.id in selectedIds, role = Role.Checkbox, onValueChange = { _ -> onToggle(program.id) })
-                            .padding(horizontal = 8.dp, vertical = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Checkbox(
-                            checked = program.id in selectedIds,
-                            onCheckedChange = null,
-                            colors = CheckboxDefaults.colors(
-                                checkedColor = MaterialTheme.colorScheme.primary,
-                                uncheckedColor = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        )
-                        Text(
-                            text = program.name,
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.padding(start = 4.dp)
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun IntervalsTabContent(
-    intervalPrograms: List<IntervalProgram>,
-    existingIds: Set<Long>,
-    selectedIds: Set<Long>,
-    exerciseCounts: Map<Long, Int>,
-    onToggle: (Long) -> Unit
-) {
-    val availableIntervals = remember(intervalPrograms, existingIds) {
-        intervalPrograms.filter { it.id !in existingIds }
-    }
-
-    if (availableIntervals.isEmpty()) {
-        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopStart) {
-            Text(
-                text = stringResource(R.string.todo_no_intervals),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(vertical = 16.dp)
-            )
-        }
-    } else {
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            items(
-                items = availableIntervals,
-                key = { it.id }
-            ) { program ->
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-                    shape = MaterialTheme.shapes.extraSmall
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .toggleable(value = program.id in selectedIds, role = Role.Checkbox, onValueChange = { _ -> onToggle(program.id) })
-                            .padding(horizontal = 8.dp, vertical = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Checkbox(
-                            checked = program.id in selectedIds,
-                            onCheckedChange = null,
-                            colors = CheckboxDefaults.colors(
-                                checkedColor = MaterialTheme.colorScheme.primary,
-                                uncheckedColor = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        )
-                        Column(modifier = Modifier.padding(start = 4.dp)) {
-                            Text(
-                                text = program.name,
-                                style = MaterialTheme.typography.bodyMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurface
-                            )
-                            Text(
-                                text = intervalSummary(program, exerciseCounts[program.id] ?: 0),
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(top = 2.dp)
-                            )
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-fun AddExerciseGroup(
-    groupName: String?,
-    exercises: List<Exercise>,
-    selectedExercises: Set<Long>,
-    isExpanded: Boolean,
-    onExpandToggle: () -> Unit,
-    onExerciseToggle: (Long) -> Unit,
-    onGroupToggle: (List<Long>) -> Unit = {}
-) {
-    val exerciseIds = exercises.map { it.id }
-    val allSelected = exerciseIds.isNotEmpty() && exerciseIds.all { it in selectedExercises }
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-        shape = MaterialTheme.shapes.extraSmall
-    ) {
-        Column {
-            // Group header
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                color = Color.Transparent,
-                onClick = onExpandToggle
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(12.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Icon(
-                            imageVector = if (isExpanded)
-                                AppIcons.ExpandMore
-                            else
-                                AppIcons.Forward,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurface
-                        )
-                        Text(
-                            text = groupName ?: stringResource(R.string.no_group),
-                            style = MaterialTheme.typography.bodyLarge,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Text(
-                            text = "(${exercises.size})",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    Checkbox(
-                        checked = allSelected,
-                        onCheckedChange = { onGroupToggle(exerciseIds) },
-                        colors = CheckboxDefaults.colors(
-                            checkedColor = MaterialTheme.colorScheme.primary,
-                            uncheckedColor = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    )
-                }
-            }
-
-            // Exercise list
-            AnimatedVisibility(
-                visible = isExpanded,
-                enter = expandVertically(),
-                exit = shrinkVertically()
-            ) {
-                Column(
-                    modifier = Modifier.padding(start = 8.dp, end = 16.dp, bottom = 12.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    exercises.forEach { exercise ->
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .toggleable(value = exercise.id in selectedExercises, role = Role.Checkbox, onValueChange = { _ -> onExerciseToggle(exercise.id) })
-                                .padding(vertical = 4.dp),
-                            verticalAlignment = Alignment.Top
-                        ) {
-                            Checkbox(
-                                checked = exercise.id in selectedExercises,
-                                onCheckedChange = null,
-                                colors = CheckboxDefaults.colors(
-                                    checkedColor = MaterialTheme.colorScheme.primary,
-                                    uncheckedColor = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            )
-                            Column(modifier = Modifier.padding(start = 4.dp, top = 10.dp)) {
-                                Text(
-                                    text = exercise.name,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                                // Badges row
-                                FlowRow(
-                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                                    verticalArrangement = Arrangement.spacedBy(2.dp),
-                                    modifier = Modifier.padding(top = 2.dp)
-                                ) {
-                                    ExerciseBadges(exercise)
-                                    if (exercise.weightTrackingEnabled) {
-                                        Text(text = stringResource(R.string.legend_weight), fontSize = 10.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
-                                    }
-                                    if (exercise.distanceTrackingEnabled) {
-                                        Text(text = stringResource(R.string.legend_distance), fontSize = 10.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.secondary)
-                                    }
-                                    if (exercise.assistanceTrackingEnabled) {
-                                        Text(text = stringResource(R.string.legend_assistance), fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Pink600)
-                                    }
-                                }
-                                if (exercise.targetSets != null && exercise.targetValue != null) {
-                                    Text(
-                                        text = targetText(
-                                            exercise.targetSets!!,
-                                            exercise.targetValue!!,
-                                            dynamic = exercise.type == "Dynamic",
-                                            unilateral = exercise.laterality == "Unilateral",
-                                        ),
-                                        fontSize = 10.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary,
-                                        modifier = Modifier.padding(top = 2.dp)
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
+private fun CheckList(rows: List<Triple<Long, String, String?>>, selectedIds: Set<Long>, onToggle: (Long) -> Unit) {
+    Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = Spacing.l, vertical = Spacing.s)) {
+        RowGroup {
+            rows.forEach { (id, name, supporting) ->
+                val on = id in selectedIds
+                ListRow(
+                    title = name,
+                    supporting = supporting,
+                    modifier = Modifier.toggleable(value = on, role = Role.Checkbox, onValueChange = { onToggle(id) }),
+                    leading = { Checkbox(checked = on, onCheckedChange = null) },
+                    leadingSize = Sizes.touch,
+                )
             }
         }
     }
