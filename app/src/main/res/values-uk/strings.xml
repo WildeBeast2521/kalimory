@@ -214,7 +214,6 @@
     <string name="discard_changes_message">Зміни буде втрачено.</string>
     <string name="next">Далі</string>
     <string name="cannot_undo">Цю дію неможливо скасувати.</string>
-    <string name="import_backup_required">Спершу збережіть резервну копію поточних даних. Відновлення стане доступним, коли копію буде збережено й перевірено.</string>
     <string name="import_backup_verified">Резервну копію збережено й перевірено.</string>
     <string name="dynamic_count_sound_label">Таймер повторень</string>
     <string name="isometric_interval_sound_label">Звук під час підходів за часом</string>
@@ -409,13 +408,16 @@
     <string name="todo_choose_mode">Виберіть режим</string>
     <string name="todo_mode_record">Запис</string>
     <string name="todo_mode_workout">Тренування</string>
+    <plurals name="todo_add_count">
+        <item quantity="one">Додати %d елемент</item>
+        <item quantity="few">Додати %d елементи</item>
+        <item quantity="many">Додати %d елементів</item>
+        <item quantity="other">Додати %d елементів</item>
+    </plurals>
     <string name="todo_tab_exercises">Вправи</string>
     <string name="todo_tab_programs">Програми</string>
     <string name="todo_tab_intervals">Інтервали</string>
     <string name="todo_tab_groups">Групи</string>
-    <string name="todo_no_groups">Немає груп</string>
-    <string name="todo_no_programs">Немає програм</string>
-    <string name="todo_no_intervals">Немає інтервалів</string>
     <string name="todo_add_items">Додати елементи</string>
     <string name="todo_repeat_title">Повтор</string>
     <string name="todo_repeat_save">Зберегти</string>
@@ -774,12 +776,19 @@
     <string name="equipment_profile_not_set">Не задано: показано всі щаблі</string>
     <string name="equipment_profile_everything_on">Показано всі щаблі</string>
     <string name="equipment_profile_everything">Показувати всі щаблі</string>
-    <string name="equipment_profile_note">Виберіть, що у вас є. Пошук і підказки не пропонуватимуть щаблі, яким потрібне щось інше. Увімкніть «Показувати всі щаблі», щоб побачити їх знову.</string>
+    <string name="equipment_profile_note">Виберіть, що у вас є. Список, пошук і підказки не пропонуватимуть щаблі, яким потрібне щось інше. Увімкніть «Показувати всі щаблі», щоб побачити їх знову.</string>
     <plurals name="equipment_hidden_steps">
         <item quantity="one">%d щаблю потрібне обладнання, якого ви не вибрали</item>
         <item quantity="few">%d щаблям потрібне обладнання, якого ви не вибрали</item>
         <item quantity="many">%d щаблям потрібне обладнання, якого ви не вибрали</item>
         <item quantity="other">%d щаблям потрібне обладнання, якого ви не вибрали</item>
+    </plurals>
+    <string name="catalogue_count_all">Щаблі: %1$d</string>
+    <plurals name="catalogue_count_of">
+        <item quantity="one">Щаблі: %1$d з %2$d</item>
+        <item quantity="few">Щаблі: %1$d з %2$d</item>
+        <item quantity="many">Щаблі: %1$d з %2$d</item>
+        <item quantity="other">Щаблі: %1$d з %2$d</item>
     </plurals>
     <string name="catalogue_how_to">Як виконувати</string>
     <string name="catalogue_builds_on">Спирається на</string>
@@ -1041,7 +1050,7 @@
     <string name="body_map_title">Карта тіла</string>
     <string name="body_map_open">Карта тіла</string>
     <string name="year_title">Рік</string>
-    <string name="year_note">Кожен квадрат — один день; чим яскравіший колір, тим більше підходів. Торкніться дня, щоб відкрити його в календарі.</string>
+    <string name="year_note">Кожен квадрат — один день; чим яскравіший колір, тим більше підходів. Кожен стовпець — тиждень, читати зверху вниз. Відкрийте місяць нижче, щоб побачити його дні.</string>
     <string name="body_map_by_muscle">Підходи за м\'язами</string>
     <plurals name="body_map_helping">
         <item quantity="one">Допомагав ще в %d підході</item>

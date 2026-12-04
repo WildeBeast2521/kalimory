@@ -111,7 +111,6 @@
     <string name="data_overwrite_title">Sobrescritura de Datos</string>
     <string name="existing_data_will_be_deleted">Todos los datos existentes serán eliminados.</string>
     <string name="cannot_undo">Esta acción no se puede deshacer.</string>
-    <string name="import_backup_required">Primero guarda una copia de seguridad de tus datos actuales. Podrás restaurar cuando esté guardada y comprobada.</string>
     <string name="import_backup_verified">Copia de seguridad guardada y comprobada.</string>
     <string name="import_confirm">Restaurar</string>
     <!-- ViewModel Messages -->
@@ -380,13 +379,15 @@
     <string name="todo_choose_mode">Elegir modo</string>
     <string name="todo_mode_record">Registro</string>
     <string name="todo_mode_workout">Entrenamiento</string>
+    <plurals name="todo_add_count">
+        <item quantity="one">Añadir %d elemento</item>
+        <item quantity="many">Añadir %d de elementos</item>
+        <item quantity="other">Añadir %d elementos</item>
+    </plurals>
     <string name="todo_tab_exercises">Ejercicios</string>
     <string name="todo_tab_programs">Programas</string>
     <string name="todo_tab_intervals">Intervalos</string>
     <string name="todo_tab_groups">Grupos</string>
-    <string name="todo_no_groups">Sin grupos</string>
-    <string name="todo_no_programs">Sin programas</string>
-    <string name="todo_no_intervals">Sin intervalos</string>
     <string name="todo_add_items">Añadir elementos</string>
     <string name="todo_repeat_title">Repetir</string>
     <string name="todo_repeat_save">Guardar</string>
@@ -823,11 +824,17 @@
     <string name="equipment_profile_not_set">Sin definir: se muestran todos los pasos</string>
     <string name="equipment_profile_everything_on">Se muestran todos los pasos</string>
     <string name="equipment_profile_everything">Mostrar todos los pasos</string>
-    <string name="equipment_profile_note">Elige lo que tienes. La búsqueda y las sugerencias omiten entonces los pasos que necesitan otra cosa. Activa «Mostrar todos los pasos» para verlos de nuevo.</string>
+    <string name="equipment_profile_note">Elige lo que tienes. La lista, la búsqueda y las sugerencias omiten entonces los pasos que necesitan otra cosa. Activa «Mostrar todos los pasos» para verlos de nuevo.</string>
     <plurals name="equipment_hidden_steps">
         <item quantity="one">%d paso necesita equipo que no elegiste</item>
         <item quantity="many">%d de pasos necesitan equipo que no elegiste</item>
         <item quantity="other">%d pasos necesitan equipo que no elegiste</item>
+    </plurals>
+    <string name="catalogue_count_all">Pasos: %1$d</string>
+    <plurals name="catalogue_count_of">
+        <item quantity="one">Pasos: %1$d de %2$d</item>
+        <item quantity="many">Pasos: %1$d de %2$d</item>
+        <item quantity="other">Pasos: %1$d de %2$d</item>
     </plurals>
     <string name="catalogue_how_to">Cómo hacerlo</string>
     <string name="catalogue_builds_on">Se apoya en</string>
@@ -1064,7 +1071,7 @@
     <string name="body_map_title">Mapa corporal</string>
     <string name="body_map_open">Mapa corporal</string>
     <string name="year_title">Año</string>
-    <string name="year_note">Cada cuadrado es un día; cuanto más intenso el color, más series. Toca un día para abrirlo en el calendario.</string>
+    <string name="year_note">Cada cuadrado es un día; cuanto más intenso el color, más series. Cada columna es una semana, de arriba abajo. Abre un mes más abajo para ver sus días.</string>
     <string name="body_map_by_muscle">Series por músculo</string>
     <plurals name="body_map_helping">
         <item quantity="one">También ayudó en %d serie</item>
