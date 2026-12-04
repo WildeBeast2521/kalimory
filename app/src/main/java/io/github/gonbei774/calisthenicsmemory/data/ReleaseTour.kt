@@ -40,6 +40,7 @@ object ReleaseTour {
 
     /** ROADMAP issues that are done but need no page, each with the reason. */
     val notToured: Map<Int, String> = mapOf(
+        166 to "more catalogue steps, found where the catalogue already is",
         278 to "search finds more, but there is no new place to learn",
     )
 
