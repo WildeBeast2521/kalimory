@@ -823,9 +823,7 @@
     <string name="catalogue_no_equipment">器具なし</string>
     <string name="equipment_profile_title">持っている器具</string>
     <string name="equipment_profile_not_set">未設定：すべてのステップを表示しています</string>
-    <string name="equipment_profile_everything_on">すべてのステップを表示中</string>
-    <string name="equipment_profile_everything">すべてのステップを表示</string>
-    <string name="equipment_profile_note">持っているものを選ぶと、一覧、検索、提案から、それ以外が必要なステップが外れます。「すべてのステップを表示」をオンにすると、またすべて表示されます。</string>
+    <string name="equipment_profile_note">持っているものを選ぶと、一覧、検索、提案から、それ以外が必要なステップが外れます。すべてオフにすると、またすべて表示されます。</string>
     <plurals name="equipment_hidden_steps">
         <item quantity="other">選んでいない器具が必要なステップが%d件あります</item>
     </plurals>
@@ -1152,7 +1150,7 @@
     <string name="tour_equipment_title">持っている器具</string>
     <string name="tour_equipment_what">持っている器具のリストです。これをもとに、できるステップだけが提案されます。</string>
     <string name="tour_equipment_how">検索と新しいステップの提案では、チェックしていない器具が必要なステップは除かれます。</string>
-    <string name="tour_equipment_use">ライブラリ、種目カタログ、持っている器具の順に開きます。「すべてのステップを表示」をオンにすると、すべてが再び表示されます。</string>
+    <string name="tour_equipment_use">ライブラリ、種目カタログ、持っている器具の順に開きます。すべてオフにすると、すべてが再び表示されます。</string>
     <string name="tour_body_weight_title">体重</string>
     <string name="tour_body_weight_what">体重の推移です。自重種目のボリュームに含まれます。</string>
     <string name="tour_body_weight_how">回数の種目に体重の割合を設定すると、1回ごとにその日の体重のその割合と、追加した重さが数えられます。</string>

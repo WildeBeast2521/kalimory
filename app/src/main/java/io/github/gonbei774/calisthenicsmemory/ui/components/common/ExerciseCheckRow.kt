@@ -50,7 +50,7 @@ fun ExerciseCheckRow(
                 .fillMaxWidth()
                 .toggleable(value = isSelected, role = Role.Checkbox, onValueChange = { _ -> onToggle(exercise.id) })
                 .padding(horizontal = 8.dp, vertical = 4.dp),
-            verticalAlignment = Alignment.Top
+            verticalAlignment = Alignment.CenterVertically
         ) {
             Checkbox(
                 checked = isSelected,
@@ -60,7 +60,7 @@ fun ExerciseCheckRow(
                     uncheckedColor = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             )
-            Column(modifier = Modifier.weight(1f).padding(start = 4.dp, top = 10.dp, bottom = 6.dp)) {
+            Column(modifier = Modifier.weight(1f).padding(start = 4.dp, top = 4.dp, bottom = 4.dp)) {
                 Text(
                     text = exercise.name,
                     style = MaterialTheme.typography.titleSmall,

@@ -770,9 +770,7 @@
     <string name="catalogue_no_equipment">Nessuna attrezzatura</string>
     <string name="equipment_profile_title">Cosa possiedo</string>
     <string name="equipment_profile_not_set">Non impostato: tutti i passi sono mostrati</string>
-    <string name="equipment_profile_everything_on">Tutti i passi sono mostrati</string>
-    <string name="equipment_profile_everything">Mostra tutti i passi</string>
-    <string name="equipment_profile_note">Scegli ciò che hai. L’elenco, la ricerca e i suggerimenti escludono allora i passi che richiedono altro. Attiva «Mostra tutti i passi» per rivederli tutti.</string>
+    <string name="equipment_profile_note">Scegli ciò che hai. L’elenco, la ricerca e i suggerimenti escludono allora i passi che richiedono altro. Disattiva tutto per rivederli tutti.</string>
     <plurals name="equipment_hidden_steps">
         <item quantity="one">%d passo richiede attrezzi che non hai scelto</item>
         <item quantity="many">%d passi richiedono attrezzi che non hai scelto</item>
@@ -1212,7 +1210,7 @@
     <string name="tour_equipment_title">Cosa possiedo</string>
     <string name="tour_equipment_what">Un elenco della tua attrezzatura, così l\'app suggerisce solo passi che puoi fare.</string>
     <string name="tour_equipment_how">La ricerca e i suggerimenti di nuovi passi escludono i passi che richiedono qualcosa che non hai spuntato.</string>
-    <string name="tour_equipment_use">Apri Libreria, poi Catalogo esercizi, poi Cosa possiedo. Attiva Mostra tutti i passi per rivederli tutti.</string>
+    <string name="tour_equipment_use">Apri Libreria, poi Catalogo esercizi, poi Cosa possiedo. Disattiva tutto per rivederli tutti.</string>
     <string name="tour_body_weight_title">Peso corporeo</string>
     <string name="tour_body_weight_what">Il tuo peso corporeo nel tempo, contato nel volume degli esercizi a corpo libero.</string>
     <string name="tour_body_weight_how">Assegna a un esercizio a ripetizioni una quota del peso corporeo: ogni ripetizione conta quella quota del tuo peso del giorno, più l\'eventuale peso aggiunto.</string>

@@ -18,9 +18,9 @@ class EquipmentFitTest {
         assertFalse(EquipmentFit.fits(pullUp, setOf(Equipment.RINGS)))
     }
 
-    @Test fun `owning nothing still fits bodyweight steps`() {
+    @Test fun `choosing nothing fits every step, as no profile does`() {
         assertTrue(EquipmentFit.fits(floorOnly, emptySet()))
-        assertFalse(EquipmentFit.fits(pullUp, emptySet()))
+        assertTrue(EquipmentFit.fits(pullUp, emptySet()))
     }
 
     @Test fun `a step needing a band and a door anchor fits only when both are owned`() {

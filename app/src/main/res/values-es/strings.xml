@@ -822,9 +822,7 @@
     <string name="catalogue_no_equipment">Sin equipo</string>
     <string name="equipment_profile_title">Lo que tengo</string>
     <string name="equipment_profile_not_set">Sin definir: se muestran todos los pasos</string>
-    <string name="equipment_profile_everything_on">Se muestran todos los pasos</string>
-    <string name="equipment_profile_everything">Mostrar todos los pasos</string>
-    <string name="equipment_profile_note">Elige lo que tienes. La lista, la búsqueda y las sugerencias omiten entonces los pasos que necesitan otra cosa. Activa «Mostrar todos los pasos» para verlos de nuevo.</string>
+    <string name="equipment_profile_note">Elige lo que tienes. La lista, la búsqueda y las sugerencias omiten entonces los pasos que necesitan otra cosa. Desactiva todo para verlos de nuevo.</string>
     <plurals name="equipment_hidden_steps">
         <item quantity="one">%d paso necesita equipo que no elegiste</item>
         <item quantity="many">%d de pasos necesitan equipo que no elegiste</item>
@@ -1207,7 +1205,7 @@
     <string name="tour_equipment_title">Lo que tengo</string>
     <string name="tour_equipment_what">Una lista de tu equipo, para que la app solo sugiera pasos que puedes hacer.</string>
     <string name="tour_equipment_how">La búsqueda y las sugerencias de pasos nuevos omiten los pasos que necesitan algo que no has marcado.</string>
-    <string name="tour_equipment_use">Abre Biblioteca, luego Catálogo de ejercicios y luego Lo que tengo. Activa Mostrar todos los pasos para volver a verlos todos.</string>
+    <string name="tour_equipment_use">Abre Biblioteca, luego Catálogo de ejercicios y luego Lo que tengo. Desactiva todo para volver a verlos todos.</string>
     <string name="tour_body_weight_title">Peso corporal</string>
     <string name="tour_body_weight_what">Tu peso corporal a lo largo del tiempo, contado en el volumen de los ejercicios con peso corporal.</string>
     <string name="tour_body_weight_how">Da a un ejercicio de repeticiones una parte del peso corporal, y cada repetición cuenta esa parte de tu peso de ese día, más el peso añadido.</string>

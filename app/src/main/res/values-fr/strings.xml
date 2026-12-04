@@ -767,9 +767,7 @@
     <string name="catalogue_no_equipment">Sans matériel</string>
     <string name="equipment_profile_title">Ce que je possède</string>
     <string name="equipment_profile_not_set">Non défini : toutes les étapes sont affichées</string>
-    <string name="equipment_profile_everything_on">Toutes les étapes sont affichées</string>
-    <string name="equipment_profile_everything">Afficher toutes les étapes</string>
-    <string name="equipment_profile_note">Choisissez ce que vous avez. La liste, la recherche et les suggestions laissent alors de côté les étapes qui demandent autre chose. Activez « Afficher toutes les étapes » pour tout revoir.</string>
+    <string name="equipment_profile_note">Choisissez ce que vous avez. La liste, la recherche et les suggestions laissent alors de côté les étapes qui demandent autre chose. Désactivez tout pour tout revoir.</string>
     <plurals name="equipment_hidden_steps">
         <item quantity="one">%d étape demande du matériel que vous n’avez pas choisi</item>
         <item quantity="many">%d d’étapes demandent du matériel que vous n’avez pas choisi</item>
@@ -1207,7 +1205,7 @@
     <string name="tour_equipment_title">Ce que je possède</string>
     <string name="tour_equipment_what">La liste de votre matériel, pour que l\'application ne propose que des étapes que vous pouvez faire.</string>
     <string name="tour_equipment_how">La recherche et les suggestions de nouvelles étapes écartent les étapes qui demandent quelque chose que vous n\'avez pas coché.</string>
-    <string name="tour_equipment_use">Ouvrez Bibliothèque, puis Catalogue d\'exercices, puis Ce que je possède. Activez Afficher toutes les étapes pour toutes les revoir.</string>
+    <string name="tour_equipment_use">Ouvrez Bibliothèque, puis Catalogue d\'exercices, puis Ce que je possède. Désactivez tout pour toutes les revoir.</string>
     <string name="tour_body_weight_title">Poids de corps</string>
     <string name="tour_body_weight_what">Votre poids de corps au fil du temps, compté dans le volume des exercices au poids de corps.</string>
     <string name="tour_body_weight_how">Donnez à un exercice en répétitions une part du poids de corps : chaque répétition compte cette part de votre poids du jour, plus la charge ajoutée.</string>
