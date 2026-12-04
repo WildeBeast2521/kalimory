@@ -49,7 +49,9 @@ import io.github.gonbei774.calisthenicsmemory.data.AppTheme
 import io.github.gonbei774.calisthenicsmemory.data.ThemePreferences
 import io.github.gonbei774.calisthenicsmemory.data.OnboardingPreferences
 import androidx.compose.runtime.produceState
+import io.github.gonbei774.calisthenicsmemory.ui.screens.onboarding.ReleaseTourScreen
 import io.github.gonbei774.calisthenicsmemory.ui.screens.whatsnew.WhatsNewSheet
+import io.github.gonbei774.calisthenicsmemory.data.ReleaseTour
 import io.github.gonbei774.calisthenicsmemory.data.CrashReports
 import io.github.gonbei774.calisthenicsmemory.ui.screens.onboarding.WelcomeGuide
 import androidx.compose.animation.AnimatedContent
@@ -401,9 +403,34 @@ fun CalisthenicsMemoryApp(
     CrashReportOffer()
 
     // After an update: what changed, once, over Home and never over a crash report; and again from Settings.
-    var whatsNew by rememberSaveable { mutableIntStateOf(if (onboarding.isWhatsNewDue()) WHATS_NEW_UPDATE else WHATS_NEW_NONE) }
     val lastSeenVersion = rememberSaveable { mutableStateOf(onboarding.lastSeenVersionName()) }.value
+    var whatsNew by rememberSaveable {
+        mutableIntStateOf(
+            when {
+                !onboarding.isWhatsNewDue() -> WHATS_NEW_NONE
+                ReleaseTour.entriesFor(lastSeenVersion, BuildConfig.VERSION_NAME).isNotEmpty() -> WHATS_NEW_TOUR_UPDATE
+                else -> WHATS_NEW_UPDATE
+            }
+        )
+    }
     val crashReportsClear by produceState(false) { value = withContext(Dispatchers.IO) { CrashReports.forApp(context).pending().isEmpty() } }
+    val afterUpdate = whatsNew == WHATS_NEW_UPDATE || whatsNew == WHATS_NEW_TOUR_UPDATE
+    // The release tour: full screen, in place of the sheet when the update brings pages of its own; from the sheet it shows all of them.
+    if (whatsNew == WHATS_NEW_TOUR_SETTINGS || (whatsNew == WHATS_NEW_TOUR_UPDATE && currentScreen is Screen.Home && crashReportsClear)) {
+        val pages = if (whatsNew == WHATS_NEW_TOUR_SETTINGS) ReleaseTour.entries else ReleaseTour.entriesFor(lastSeenVersion, BuildConfig.VERSION_NAME)
+        ReleaseTourScreen(
+            pages = pages,
+            onClose = {
+                if (afterUpdate) onboarding.markWhatsNewSeen()
+                whatsNew = WHATS_NEW_NONE
+            },
+            onAllChanges = {
+                if (afterUpdate) onboarding.markWhatsNewSeen()
+                whatsNew = WHATS_NEW_SETTINGS
+            },
+        )
+        return
+    }
     if (whatsNew == WHATS_NEW_SETTINGS || (whatsNew == WHATS_NEW_UPDATE && currentScreen is Screen.Home && crashReportsClear)) {
         WhatsNewSheet(
             lastSeenVersion = lastSeenVersion,
@@ -411,6 +438,12 @@ fun CalisthenicsMemoryApp(
             onDismiss = {
                 if (whatsNew == WHATS_NEW_UPDATE) onboarding.markWhatsNewSeen()
                 whatsNew = WHATS_NEW_NONE
+            },
+            onOpenTour = if (ReleaseTour.entries.isEmpty()) null else {
+                {
+                    if (whatsNew == WHATS_NEW_UPDATE) onboarding.markWhatsNewSeen()
+                    whatsNew = WHATS_NEW_TOUR_SETTINGS
+                }
             },
         )
     }
@@ -1030,3 +1063,5 @@ private val ScreenSaver = mapSaver(
 private const val WHATS_NEW_NONE = 0
 private const val WHATS_NEW_UPDATE = 1
 private const val WHATS_NEW_SETTINGS = 2
+private const val WHATS_NEW_TOUR_UPDATE = 3
+private const val WHATS_NEW_TOUR_SETTINGS = 4

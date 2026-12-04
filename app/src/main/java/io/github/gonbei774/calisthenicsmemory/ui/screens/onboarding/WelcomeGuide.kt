@@ -156,9 +156,9 @@ fun WelcomeGuide(
     }
 }
 
-/** A page whose picture settles in when the page arrives. */
+/** A page whose picture settles in when the page arrives; shared with the release tour. */
 @Composable
-private fun GuidePage(visible: Boolean, position: String, content: @Composable () -> Unit) {
+internal fun GuidePage(visible: Boolean, position: String, content: @Composable () -> Unit) {
     val arrival = remember { Animatable(0f) }
     LaunchedEffect(visible) { if (visible) arrival.animateTo(1f, tween(450, easing = Decelerate)) }
     Column(
@@ -178,12 +178,12 @@ private fun GuidePage(visible: Boolean, position: String, content: @Composable (
 }
 
 @Composable
-private fun Title(text: String) {
+internal fun Title(text: String) {
     Text(text, style = MaterialTheme.typography.displaySmall, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.semantics { heading() })
 }
 
 @Composable
-private fun Body(text: String) {
+internal fun Body(text: String) {
     Text(text, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
@@ -280,7 +280,7 @@ private fun PlacementPage(answers: MutableMap<String, Int>) {
 }
 
 @Composable
-private fun PageDots(current: Int, count: Int) {
+internal fun PageDots(current: Int, count: Int) {
     Row(
         Modifier.fillMaxWidth().clearAndSetSemantics {},
         horizontalArrangement = Arrangement.spacedBy(Spacing.s, Alignment.CenterHorizontally),

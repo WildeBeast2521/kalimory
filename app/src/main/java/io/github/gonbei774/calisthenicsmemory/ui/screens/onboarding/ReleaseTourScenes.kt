@@ -1,0 +1,156 @@
+package io.github.gonbei774.calisthenicsmemory.ui.screens.onboarding
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import io.github.gonbei774.calisthenicsmemory.data.TourVisual
+import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
+
+private class ScenePalette(val base: Color, val soft: Color, val accent: Color)
+
+/**
+ * A miniature of a feature, drawn in the theme's colours so it follows Light, Dark, AMOLED and right
+ * to left. [progress] runs 0 to 1: the tour loops it, and a static page (reduced motion, tests)
+ * passes 1. It carries no text and is hidden from TalkBack: the page's words say everything.
+ */
+@Composable
+internal fun TourScene(visual: TourVisual, progress: Float, modifier: Modifier = Modifier) {
+    val colors = MaterialTheme.colorScheme
+    val palette = ScenePalette(colors.outlineVariant, colors.primaryContainer, colors.primary)
+    Box(
+        modifier
+            .fillMaxWidth()
+            .aspectRatio(2.4f)
+            .clip(MaterialTheme.shapes.large)
+            .background(colors.surfaceContainerHigh)
+            .clearAndSetSemantics {},
+    ) {
+        Canvas(Modifier.fillMaxSize().padding(Spacing.l)) {
+            when (visual) {
+                TourVisual.CLIMB -> climb(palette, progress)
+                TourVisual.EXERCISE_PAGE -> tiles(palette, progress)
+                TourVisual.WEEKLY_REVIEW -> bars(palette, progress)
+                TourVisual.BODY_MAP -> body(palette, progress)
+                TourVisual.YEAR -> year(palette, progress)
+                TourVisual.EQUIPMENT -> equipment(palette, progress)
+                TourVisual.BODY_WEIGHT -> weight(palette, progress)
+                TourVisual.EFFORT -> effort(palette, progress)
+            }
+        }
+    }
+}
+
+private fun DrawScope.round(color: Color, x: Float, y: Float, w: Float, h: Float) =
+    drawRoundRect(color, Offset(x, y), Size(w, h), CornerRadius(minOf(w, h) * 0.3f))
+
+/** Rungs of a ladder fill one after another, from the bottom left up. */
+private fun DrawScope.climb(p: ScenePalette, t: Float) {
+    repeat(5) { i ->
+        val fill = (t * 5.5f - i).coerceIn(0f, 1f)
+        round(lerp(p.base, p.accent, fill), size.width * (0.04f + 0.17f * i), size.height * (0.78f - 0.17f * i), size.width * 0.28f, size.height * 0.16f)
+    }
+}
+
+/** Three tiles whose bars rise: a best, a count, a recent day. */
+private fun DrawScope.tiles(p: ScenePalette, t: Float) {
+    val heights = floatArrayOf(0.5f, 0.85f, 0.65f)
+    heights.forEachIndexed { i, high ->
+        val x = size.width * (0.02f + 0.33f * i)
+        val w = size.width * 0.29f
+        round(p.soft, x, 0f, w, size.height)
+        val bar = size.height * 0.7f * high * t
+        round(p.accent, x + w * 0.25f, size.height * 0.85f - bar, w * 0.5f, bar)
+    }
+}
+
+/** A week of bars growing, Monday to Sunday. */
+private fun DrawScope.bars(p: ScenePalette, t: Float) {
+    val heights = floatArrayOf(0.45f, 0.75f, 0.1f, 0.6f, 0.9f, 0.3f, 0.65f)
+    val slot = size.width / heights.size
+    heights.forEachIndexed { i, high ->
+        val bar = (size.height * high * t).coerceAtLeast(size.height * 0.04f)
+        round(if (high < 0.2f) p.base else p.accent, slot * i + slot * 0.2f, size.height - bar, slot * 0.6f, bar)
+    }
+}
+
+/** A plain figure whose regions fill in: worked, recovering, untouched. */
+private fun DrawScope.body(p: ScenePalette, t: Float) {
+    val cx = size.width / 2
+    val unit = size.height / 10
+    fun region(from: Float, to: Float) = lerp(p.base, p.accent, ((t - from) / (to - from)).coerceIn(0f, 1f))
+    drawCircle(p.base, unit * 0.9f, Offset(cx, unit * 1f))
+    round(region(0f, 0.4f), cx - unit * 1.2f, unit * 2.2f, unit * 2.4f, unit * 3.2f)
+    round(region(0.3f, 0.7f), cx - unit * 2.6f, unit * 2.3f, unit * 1.0f, unit * 3f)
+    round(region(0.3f, 0.7f), cx + unit * 1.6f, unit * 2.3f, unit * 1.0f, unit * 3f)
+    round(region(0.6f, 1f), cx - unit * 1.2f, unit * 5.6f, unit * 1.1f, unit * 4.2f)
+    round(region(0.6f, 1f), cx + unit * 0.1f, unit * 5.6f, unit * 1.1f, unit * 4.2f)
+}
+
+/** One square per day, darker for more sets, appearing from the left. */
+private fun DrawScope.year(p: ScenePalette, t: Float) {
+    val cols = 16
+    val rows = 7
+    val cell = minOf(size.width / cols, size.height / rows)
+    val left = (size.width - cell * cols) / 2
+    for (c in 0 until cols) for (r in 0 until rows) {
+        val level = ((c * 7 + r) * 37 % 5) / 4f
+        val shown = c.toFloat() / cols < t * 1.05f
+        val color = if (shown) lerp(p.base, p.accent, level) else p.base
+        round(color, left + c * cell + cell * 0.08f, r * cell + cell * 0.08f, cell * 0.84f, cell * 0.84f)
+    }
+}
+
+/** Boxes get ticked, and the rows that need other things fade away. */
+private fun DrawScope.equipment(p: ScenePalette, t: Float) {
+    val row = size.height / 4
+    repeat(4) { i ->
+        val owned = i < 2
+        val ticked = owned && t > 0.15f * (i + 1)
+        val fade = if (owned) 0f else t
+        val tone = lerp(p.base, Color.Transparent, fade * 0.8f)
+        round(if (ticked) p.accent else tone, 0f, row * i + row * 0.15f, row * 0.7f, row * 0.7f)
+        round(if (owned) p.soft else tone, row, row * i + row * 0.25f, size.width * (0.7f - 0.1f * i), row * 0.5f)
+    }
+}
+
+/** A line of weigh-ins draws itself left to right. */
+private fun DrawScope.weight(p: ScenePalette, t: Float) {
+    val ys = floatArrayOf(0.7f, 0.62f, 0.66f, 0.5f, 0.55f, 0.4f)
+    val pts = ys.mapIndexed { i, y -> Offset(size.width * i / (ys.size - 1), size.height * y) }
+    drawLine(p.base, Offset(0f, size.height), Offset(size.width, size.height), strokeWidth = size.height * 0.02f)
+    val reach = t * (pts.size - 1)
+    for (i in 0 until pts.size - 1) {
+        val part = (reach - i).coerceIn(0f, 1f)
+        if (part > 0f) {
+            val end = Offset(pts[i].x + (pts[i + 1].x - pts[i].x) * part, pts[i].y + (pts[i + 1].y - pts[i].y) * part)
+            drawLine(p.accent, pts[i], end, strokeWidth = size.height * 0.05f, cap = StrokeCap.Round)
+        }
+    }
+    pts.forEachIndexed { i, o -> if (reach >= i) drawCircle(p.accent, size.height * 0.05f, o) }
+}
+
+/** Five choices with the chosen one moving along. */
+private fun DrawScope.effort(p: ScenePalette, t: Float) {
+    val chosen = (t * 4.99f).toInt()
+    val slot = size.width / 5
+    repeat(5) { i ->
+        val on = i == chosen
+        drawCircle(if (on) p.accent else p.base, size.height * if (on) 0.2f else 0.12f, Offset(slot * i + slot / 2, size.height / 2))
+    }
+}

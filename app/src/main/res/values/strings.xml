@@ -1147,4 +1147,45 @@
     <string name="delete_group_title">Delete this group?</string>
     <string name="delete_exercise_title">Delete this exercise?</string>
     <string name="delete_workout_title">Delete this workout?</string>
+
+    <!-- Release tour -->
+    <string name="tour_title_fmt">New in %1$s</string>
+    <string name="tour_done">Done</string>
+    <string name="tour_all_changes">See all changes</string>
+    <string name="tour_open">Tour of the new features</string>
+    <string name="tour_what_label">What it is</string>
+    <string name="tour_how_label">How it works</string>
+    <string name="tour_use_label">How to use it</string>
+    <string name="tour_climb_title">Climb: your progressions</string>
+    <string name="tour_climb_what">Climb is a tab for your progressions. Each one is a ladder of steps, from an easy move to a hard one.</string>
+    <string name="tour_climb_how">A rung fills when you reach a step\'s move-on standard, and your current step is marked.</string>
+    <string name="tour_climb_use">Open Climb, pick a progression and tap a step to see its form cues. Start any workout from Today.</string>
+    <string name="tour_exercise_page_title">A page for every exercise</string>
+    <string name="tour_exercise_page_what">Each exercise has a page with your best, your sets and your recent days.</string>
+    <string name="tour_exercise_page_how">Personal bests are listed with their date and set. A note you write on an exercise shows under the set label at every set.</string>
+    <string name="tour_exercise_page_use">Tap an exercise in Library, or a target on Climb, to open its page. Edit stays in the row\'s menu.</string>
+    <string name="tour_weekly_review_title">Weekly review</string>
+    <string name="tour_weekly_review_what">One page for a week of training: your sets, the days you trained and the sets by movement.</string>
+    <string name="tour_weekly_review_how">It opens on this week. Use the arrows to look at earlier weeks.</string>
+    <string name="tour_weekly_review_use">Open it from the chips at the top of Progress.</string>
+    <string name="tour_body_map_title">Body map</string>
+    <string name="tour_body_map_what">A figure of your muscles that shows what you worked, what is recovering and what you have not trained.</string>
+    <string name="tour_body_map_how">Each muscle is coloured by the volume of your recent sets. Exercises you create count once you choose their muscles.</string>
+    <string name="tour_body_map_use">Open it from the chips at the top of Progress.</string>
+    <string name="tour_year_title">Year view</string>
+    <string name="tour_year_what">One square for every day of the year, darker on days with more sets.</string>
+    <string name="tour_year_how">A day with no sets stays light, so gaps and streaks show at a glance.</string>
+    <string name="tour_year_use">Open it from Progress. Tap a day or a month to see it in the calendar.</string>
+    <string name="tour_equipment_title">What I own</string>
+    <string name="tour_equipment_what">A list of your equipment, so the app suggests only steps you can do.</string>
+    <string name="tour_equipment_how">Search and new-step suggestions leave out steps that need anything you have not ticked.</string>
+    <string name="tour_equipment_use">Open Library, then Exercise catalogue, then What I own. Switch on Show every step to see them all again.</string>
+    <string name="tour_body_weight_title">Body weight</string>
+    <string name="tour_body_weight_what">Your body weight over time, counted in the volume of bodyweight exercises.</string>
+    <string name="tour_body_weight_how">Give a rep exercise a share of body weight, and each rep counts that share of your weight on the day, plus any added weight.</string>
+    <string name="tour_body_weight_use">Open Progress, then Body weight, to add a weight. Set the share in the exercise\'s settings.</string>
+    <string name="tour_effort_title">Warm-ups and effort</string>
+    <string name="tour_effort_what">Mark a set as a warm-up so it is not counted as work, and say how much you had left after a set.</string>
+    <string name="tour_effort_how">With effort on, you note after each set how many more reps, or how much longer, you could have done.</string>
+    <string name="tour_effort_use">Switch on effort in Settings. Warm-up sets are listed in your day but not counted as work.</string>
 </resources>

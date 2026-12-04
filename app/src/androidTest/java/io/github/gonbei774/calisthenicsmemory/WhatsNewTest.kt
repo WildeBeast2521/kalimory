@@ -37,7 +37,7 @@ class WhatsNewTest {
 
     @Test fun theSheetShowsAfterAnUpdateAndStaysClosedOnceDismissed() {
         // An install from before this version: the guide is behind it and the stored version is older.
-        context.getSharedPreferences("onboarding_preferences", 0).edit().putInt("last_seen_version_code", BuildConfig.VERSION_CODE - 1).commit()
+        context.getSharedPreferences("onboarding_preferences", 0).edit().putInt("last_seen_version_code", BuildConfig.VERSION_CODE - 1).putString("last_seen_version_name", BuildConfig.VERSION_NAME).commit()
         launch()
         rule.waitUntil(10_000) { sheetShown() }
         rule.onNodeWithText(context.getString(R.string.whats_new_title)).assertExists()
@@ -58,5 +58,16 @@ class WhatsNewTest {
         waitForHome()
         rule.waitForIdle()
         check(!sheetShown()) { "the sheet showed without an update" }
+    }
+
+    @Test fun theTourOpensFromTheSheetAndSkipLeavesIt() {
+        context.getSharedPreferences("onboarding_preferences", 0).edit().putInt("last_seen_version_code", BuildConfig.VERSION_CODE - 1).putString("last_seen_version_name", BuildConfig.VERSION_NAME).commit()
+        launch()
+        rule.waitUntil(10_000) { sheetShown() }
+        rule.onNodeWithText(context.getString(R.string.tour_open)).performClick()
+        rule.waitUntil(10_000) { rule.onAllNodesWithText(context.getString(R.string.guide_skip)).fetchSemanticsNodes().isNotEmpty() }
+        rule.onAllNodesWithText(context.getString(R.string.tour_what_label)).fetchSemanticsNodes().isNotEmpty().let { check(it) }
+        rule.onNodeWithText(context.getString(R.string.guide_skip)).performClick()
+        waitForHome()
     }
 }
