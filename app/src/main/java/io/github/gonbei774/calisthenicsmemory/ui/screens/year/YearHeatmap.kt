@@ -9,14 +9,18 @@ import java.time.YearMonth
 /** One day of the year view: [level] is 0 for a rest day, else 1 to 4 by sets against the busiest day. */
 data class HeatDay(val date: LocalDate, val sets: Int, val level: Int)
 
-/** A month with training in it, with the first day to open in the calendar. */
-data class MonthTotal(val month: YearMonth, val first: LocalDate, val days: Int, val sets: Int)
+/** A month with training in it: its trained days, newest first, and their sets. */
+data class MonthTotal(val month: YearMonth, val trainedDays: List<HeatDay>, val sets: Int) {
+    val days: Int get() = trainedDays.size
+}
 
 data class YearHeat(
     /** Weeks oldest first, each seven days from the first day of the week; a day after today is null. */
     val weeks: List<List<HeatDay?>>,
     /** Months with sets, newest first. */
     val months: List<MonthTotal>,
+    /** The week (column) holding the 1st of each month, with the month, oldest first: where the grid labels go. */
+    val monthStarts: List<Pair<Int, YearMonth>>,
     val daysTrained: Int,
 )
 
@@ -46,9 +50,12 @@ object YearHeatmap {
         }
         val trained = weeks.flatten().filterNotNull().filter { it.sets > 0 }
         val months = trained.groupBy { YearMonth.from(it.date) }
-            .map { (month, days) -> MonthTotal(month, days.minOf { it.date }, days.size, days.sumOf { it.sets }) }
+            .map { (month, days) -> MonthTotal(month, days.sortedByDescending { it.date }, days.sumOf { it.sets }) }
             .sortedByDescending { it.month }
-        return YearHeat(weeks, months, trained.size)
+        val monthStarts = weeks.mapIndexedNotNull { w, week ->
+            week.filterNotNull().firstOrNull { it.date.dayOfMonth == 1 }?.let { w to YearMonth.from(it.date) }
+        }
+        return YearHeat(weeks, months, monthStarts, trained.size)
     }
 
     private operator fun LocalDate.rangeTo(end: LocalDate): Sequence<LocalDate> =

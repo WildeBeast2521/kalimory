@@ -109,7 +109,6 @@
     <string name="data_overwrite_title">Daten überschreiben</string>
     <string name="existing_data_will_be_deleted">Alle vorhandenen Daten werden gelöscht.</string>
     <string name="cannot_undo">Diese Aktion kann nicht rückgängig gemacht werden.</string>
-    <string name="import_backup_required">Sichere zuerst deine aktuellen Daten. Du kannst wiederherstellen, sobald die Sicherung gespeichert und geprüft ist.</string>
     <string name="import_backup_verified">Sicherung gespeichert und geprüft.</string>
     <string name="import_confirm">Wiederherstellen</string>
     <!-- ViewModel Messages -->
@@ -376,13 +375,14 @@
     <string name="todo_choose_mode">Modus wählen</string>
     <string name="todo_mode_record">Aufzeichnen</string>
     <string name="todo_mode_workout">Training</string>
+    <plurals name="todo_add_count">
+        <item quantity="one">%d Eintrag hinzufügen</item>
+        <item quantity="other">%d Einträge hinzufügen</item>
+    </plurals>
     <string name="todo_tab_exercises">Übungen</string>
     <string name="todo_tab_programs">Programme</string>
     <string name="todo_tab_intervals">Intervalle</string>
     <string name="todo_tab_groups">Gruppen</string>
-    <string name="todo_no_groups">Keine Gruppen</string>
-    <string name="todo_no_programs">Keine Programme</string>
-    <string name="todo_no_intervals">Keine Intervalle</string>
     <string name="todo_add_items">Einträge hinzufügen</string>
     <string name="todo_repeat_title">Wiederholen</string>
     <string name="todo_repeat_save">Speichern</string>
@@ -794,10 +794,15 @@
     <string name="equipment_profile_not_set">Nicht festgelegt: alle Stufen werden gezeigt</string>
     <string name="equipment_profile_everything_on">Alle Stufen werden gezeigt</string>
     <string name="equipment_profile_everything">Alle Stufen zeigen</string>
-    <string name="equipment_profile_note">Wähle, was du hast. Suche und Vorschläge lassen dann Stufen weg, die etwas anderes brauchen. Mit „Alle Stufen zeigen“ siehst du wieder alle.</string>
+    <string name="equipment_profile_note">Wähle, was du hast. Liste, Suche und Vorschläge lassen dann Stufen weg, die etwas anderes brauchen. Mit „Alle Stufen zeigen“ siehst du wieder alle.</string>
     <plurals name="equipment_hidden_steps">
         <item quantity="one">%d Stufe braucht Geräte, die du nicht gewählt hast</item>
         <item quantity="other">%d Stufen brauchen Geräte, die du nicht gewählt hast</item>
+    </plurals>
+    <string name="catalogue_count_all">Stufen: %1$d</string>
+    <plurals name="catalogue_count_of">
+        <item quantity="one">Stufen: %1$d von %2$d</item>
+        <item quantity="other">Stufen: %1$d von %2$d</item>
     </plurals>
     <string name="catalogue_how_to">So geht es</string>
     <string name="catalogue_builds_on">Baut auf</string>
@@ -1033,7 +1038,7 @@
     <string name="body_map_title">Muskelkarte</string>
     <string name="body_map_open">Muskelkarte</string>
     <string name="year_title">Jahr</string>
-    <string name="year_note">Jedes Quadrat ist ein Tag; eine kräftigere Farbe bedeutet mehr Sätze. Tippe auf einen Tag, um ihn im Kalender zu öffnen.</string>
+    <string name="year_note">Jedes Quadrat ist ein Tag; eine kräftigere Farbe bedeutet mehr Sätze. Jede Spalte ist eine Woche, von oben nach unten gelesen. Öffne unten einen Monat, um seine Tage zu sehen.</string>
     <string name="body_map_by_muscle">Sätze nach Muskel</string>
     <plurals name="body_map_helping">
         <item quantity="one">Half in %d Satz mit</item>

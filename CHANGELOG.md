@@ -12,6 +12,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Added
 
+- The exercise catalogue shows its step count, or "x out of y" when a filter, search or What I own narrows it. ([#394](https://github.com/WildeBeast2521/kalimory/pull/394))
 - A full-screen tour of what a release adds, with a moving picture, what it is, how it works and how to use it; open it from What's new. ([#388](https://github.com/WildeBeast2521/kalimory/pull/388))
 - Timed cardio progression: march in place to mountain climbers, each set by time. ([#380](https://github.com/WildeBeast2521/kalimory/pull/380))
 - Balance progression from a tandem stance to one-leg head turns, with its own weekly review group and a 45 second rest. ([#378](https://github.com/WildeBeast2521/kalimory/pull/378))
@@ -45,6 +46,10 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Changed
 
+- Year view: months open to their trained days, and the squares gain month and weekday labels. ([#394](https://github.com/WildeBeast2521/kalimory/pull/394))
+- What I own also narrows the catalogue list; Show every step sits on its own card. ([#394](https://github.com/WildeBeast2521/kalimory/pull/394))
+- Add items on To Do uses the same window and rows as the exercise picker, with a count on Add. ([#394](https://github.com/WildeBeast2521/kalimory/pull/394))
+- Restoring a backup no longer requires saving a backup first; it is still offered. ([#394](https://github.com/WildeBeast2521/kalimory/pull/394))
 - Timed sets and time replace "hold" in the sound setting, the effort question and the no-record note; the Arabic Climb tab no longer matches Progress. ([#384](https://github.com/WildeBeast2521/kalimory/pull/384))
 - Seven alternating exercises now say that each side counts as one rep. ([#381](https://github.com/WildeBeast2521/kalimory/pull/381))
 - The timed exercise type is labelled "Timed" instead of "Hold", and the summary calls its total "Time". ([#379](https://github.com/WildeBeast2521/kalimory/pull/379))
@@ -74,6 +79,8 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Fixed
 
+- Tapping a day or month on the Year view opens the calendar at that month. ([#394](https://github.com/WildeBeast2521/kalimory/pull/394))
+- The + button of Sets and Reps is visible again when setting a target. ([#394](https://github.com/WildeBeast2521/kalimory/pull/394))
 - The welcome guide places an answer from the exercise it asks about, so six push-ups start on the push-up. ([#387](https://github.com/WildeBeast2521/kalimory/pull/387))
 - An interval's Start button stays at the bottom, and sets × reps no longer split across lines at large text. ([#382](https://github.com/WildeBeast2521/kalimory/pull/382))
 - A workout summary says Skipped for an exercise whose sets were all skipped. ([#382](https://github.com/WildeBeast2521/kalimory/pull/382))

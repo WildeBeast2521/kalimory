@@ -70,9 +70,12 @@ fun CalendarView(
     }
 
     var selectedDate by remember { mutableStateOf<LocalDate?>(null) }
+    // The month a tap elsewhere (the year view, a week strip) asked for; the list scrolls to it.
+    var scrollTarget by remember { mutableStateOf<LocalDate?>(null) }
     LaunchedEffect(focusDate) {
         if (focusDate != null) {
             selectedDate = focusDate
+            scrollTarget = focusDate
             onFocusShown()
         }
     }
@@ -222,10 +225,9 @@ fun CalendarView(
         }
 
         val listState = rememberLazyListState()
-        LaunchedEffect(months.size) {
-            if (months.isNotEmpty()) {
-                listState.scrollToItem(months.size - 1)
-            }
+        LaunchedEffect(months.size, scrollTarget) {
+            val target = scrollTarget?.let { months.indexOf(YearMonth.from(it)) }?.takeIf { it >= 0 }
+            if (months.isNotEmpty()) listState.scrollToItem(target ?: (months.size - 1))
         }
 
         LazyColumn(
