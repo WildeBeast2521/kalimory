@@ -12,6 +12,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Added
 
+- A full-screen tour of what a release adds, with a moving picture, what it is, how it works and how to use it; open it from What's new. ([#388](https://github.com/WildeBeast2521/kalimory/pull/388))
 - Timed cardio progression: march in place to mountain climbers, each set by time. ([#380](https://github.com/WildeBeast2521/kalimory/pull/380))
 - Balance progression from a tandem stance to one-leg head turns, with its own weekly review group and a 45 second rest. ([#378](https://github.com/WildeBeast2521/kalimory/pull/378))
 - A Door anchor item in your equipment and a band rows progression that needs it. ([#377](https://github.com/WildeBeast2521/kalimory/pull/377))
