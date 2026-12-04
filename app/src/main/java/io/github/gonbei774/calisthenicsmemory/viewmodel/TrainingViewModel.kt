@@ -90,17 +90,10 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
     private val _ownedEquipment = MutableStateFlow(equipmentPrefs.owned())
     /** The equipment the user chose, or null before they choose. */
     val ownedEquipment: StateFlow<Set<Equipment>?> = _ownedEquipment.asStateFlow()
-    private val _showEverything = MutableStateFlow(equipmentPrefs.showEverything())
-    val showEverything: StateFlow<Boolean> = _showEverything.asStateFlow()
 
     fun setOwnedEquipment(owned: Set<Equipment>) {
         equipmentPrefs.setOwned(owned)
         _ownedEquipment.value = owned
-    }
-
-    fun setShowEverything(show: Boolean) {
-        equipmentPrefs.setShowEverything(show)
-        _showEverything.value = show
     }
 
     // Training days a week the user aims for; Today counts the week against it.

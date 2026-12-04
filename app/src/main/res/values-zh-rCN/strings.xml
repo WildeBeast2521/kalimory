@@ -760,9 +760,7 @@
     <string name="catalogue_no_equipment">无需器械</string>
     <string name="equipment_profile_title">我拥有的器材</string>
     <string name="equipment_profile_not_set">未设置：显示所有阶段</string>
-    <string name="equipment_profile_everything_on">正在显示所有阶段</string>
-    <string name="equipment_profile_everything">显示所有阶段</string>
-    <string name="equipment_profile_note">选择你拥有的器材后，列表、搜索和建议会排除需要其他器材的阶段。打开“显示所有阶段”即可再次看到全部。</string>
+    <string name="equipment_profile_note">选择你拥有的器材后，列表、搜索和建议会排除需要其他器材的阶段。全部关闭即可再次看到全部。</string>
     <plurals name="equipment_hidden_steps">
         <item quantity="other">有 %d 个阶段需要你没有选择的器材</item>
     </plurals>
@@ -1146,7 +1144,7 @@
     <string name="tour_equipment_title">我拥有的器材</string>
     <string name="tour_equipment_what">你的器材清单，让应用只推荐你能做的步骤。</string>
     <string name="tour_equipment_how">搜索和新步骤推荐会略过需要你未勾选器材的步骤。</string>
-    <string name="tour_equipment_use">依次打开“资料库”“动作目录”“我拥有的器材”。打开“显示所有阶段”即可再次看到全部步骤。</string>
+    <string name="tour_equipment_use">依次打开“资料库”“动作目录”“我拥有的器材”。全部关闭即可再次看到全部步骤。</string>
     <string name="tour_body_weight_title">体重</string>
     <string name="tour_body_weight_what">你的体重变化，会计入自重动作的容量。</string>
     <string name="tour_body_weight_how">给一个计次动作设置体重占比后，每一次都会按当天体重的这一比例计算，再加上额外负重。</string>

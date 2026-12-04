@@ -825,9 +825,7 @@
     <string name="catalogue_no_equipment">No equipment</string>
     <string name="equipment_profile_title">What I own</string>
     <string name="equipment_profile_not_set">Not set: every step is shown</string>
-    <string name="equipment_profile_everything_on">Showing every step</string>
-    <string name="equipment_profile_everything">Show every step</string>
-    <string name="equipment_profile_note">Pick what you have. The list, search and suggestions then leave out steps that need anything else. Switch on Show every step to see them all again.</string>
+    <string name="equipment_profile_note">Pick what you have. The list, search and suggestions then leave out steps that need anything else. Switch everything off to see them all again.</string>
     <plurals name="equipment_hidden_steps">
         <item quantity="one">%d step needs equipment you did not choose</item>
         <item quantity="other">%d steps need equipment you did not choose</item>
@@ -1184,7 +1182,7 @@
     <string name="tour_equipment_title">What I own</string>
     <string name="tour_equipment_what">A list of your equipment, so the app suggests only steps you can do.</string>
     <string name="tour_equipment_how">Search and new-step suggestions leave out steps that need anything you have not ticked.</string>
-    <string name="tour_equipment_use">Open Library, then Exercise catalogue, then What I own. Switch on Show every step to see them all again.</string>
+    <string name="tour_equipment_use">Open Library, then Exercise catalogue, then What I own. Switch everything off to see them all again.</string>
     <string name="tour_body_weight_title">Body weight</string>
     <string name="tour_body_weight_what">Your body weight over time, counted in the volume of bodyweight exercises.</string>
     <string name="tour_body_weight_how">Give a rep exercise a share of body weight, and each rep counts that share of your weight on the day, plus any added weight.</string>
