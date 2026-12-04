@@ -823,7 +823,9 @@
     <string name="catalogue_no_equipment">器具なし</string>
     <string name="equipment_profile_title">持っている器具</string>
     <string name="equipment_profile_not_set">未設定：すべてのステップを表示しています</string>
-    <string name="equipment_profile_note">持っているものを選ぶと、一覧、検索、提案から、それ以外が必要なステップが外れます。すべてオフにすると、またすべて表示されます。</string>
+    <string name="equipment_profile_bodyweight">自重のみ</string>
+    <string name="equipment_profile_bodyweight_description">器具が不要なステップだけを表示します。</string>
+    <string name="equipment_profile_note">持っているものを選ぶか「自重のみ」を選ぶと、一覧、検索、提案から、それ以外が必要なステップが外れます。すべてオフにすると、またすべて表示されます。</string>
     <plurals name="equipment_hidden_steps">
         <item quantity="other">選んでいない器具が必要なステップが%d件あります</item>
     </plurals>

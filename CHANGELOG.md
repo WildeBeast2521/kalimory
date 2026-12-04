@@ -12,6 +12,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Added
 
+- A Bodyweight only choice in What I own, for steps that need no equipment. ([#396](https://github.com/WildeBeast2521/kalimory/pull/396))
 - The exercise catalogue shows its step count, or "x out of y" when a filter, search or What I own narrows it. ([#394](https://github.com/WildeBeast2521/kalimory/pull/394))
 - A full-screen tour of what a release adds, with a moving picture, what it is, how it works and how to use it; open it from What's new. ([#388](https://github.com/WildeBeast2521/kalimory/pull/388))
 - Timed cardio progression: march in place to mountain climbers, each set by time. ([#380](https://github.com/WildeBeast2521/kalimory/pull/380))

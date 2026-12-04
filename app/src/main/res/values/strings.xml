@@ -825,7 +825,9 @@
     <string name="catalogue_no_equipment">No equipment</string>
     <string name="equipment_profile_title">What I own</string>
     <string name="equipment_profile_not_set">Not set: every step is shown</string>
-    <string name="equipment_profile_note">Pick what you have. The list, search and suggestions then leave out steps that need anything else. Switch everything off to see them all again.</string>
+    <string name="equipment_profile_bodyweight">Bodyweight only</string>
+    <string name="equipment_profile_bodyweight_description">Show only steps that need no equipment.</string>
+    <string name="equipment_profile_note">Pick what you have, or Bodyweight only. The list, search and suggestions then leave out steps that need anything else. Switch everything off to see them all again.</string>
     <plurals name="equipment_hidden_steps">
         <item quantity="one">%d step needs equipment you did not choose</item>
         <item quantity="other">%d steps need equipment you did not choose</item>
