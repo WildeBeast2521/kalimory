@@ -158,11 +158,11 @@ request that did it.
 - [x] Warm-up sets and an optional effort rating
 - [x] A body map of volume, recovery and untrained muscles
 - [x] A climb chart for each chain you follow
-- [ ] Personal-best history
-- [ ] Exercise notes
-- [ ] A year heatmap
-- [ ] A "what I own" equipment profile
-- [ ] A larger catalogue, about 500 curated steps, with warm-up, mobility, stretching and conditioning
+- [x] Personal-best history
+- [x] Exercise notes
+- [x] A year heatmap
+- [x] A "what I own" equipment profile
+- [x] A larger catalogue of 325 curated steps, with warm-up, mobility, stretching and conditioning
 - [x] Body weight, counted in the volume of bodyweight exercises
 - [x] Choose the muscles for your own exercises
 - [x] Search that finds anything a section shows
