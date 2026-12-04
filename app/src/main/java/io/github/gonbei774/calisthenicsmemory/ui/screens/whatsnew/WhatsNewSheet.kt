@@ -96,7 +96,7 @@ private class WhatsNewData(val releases: List<Release>, val summary: String?)
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun WhatsNewSheet(lastSeenVersion: String?, celebrate: Boolean, onDismiss: () -> Unit) {
+fun WhatsNewSheet(lastSeenVersion: String?, celebrate: Boolean, onDismiss: () -> Unit, onOpenTour: (() -> Unit)? = null) {
     val assets = LocalContext.current.assets
     val data by produceState<WhatsNewData?>(null) {
         value = withContext(Dispatchers.IO) {
@@ -122,8 +122,13 @@ fun WhatsNewSheet(lastSeenVersion: String?, celebrate: Boolean, onDismiss: () ->
                     else -> WhatsNewList(loaded.releases, loaded.summary, lastSeenVersion, celebrate, visible = sheetState.currentValue == SheetValue.Expanded)
                 }
             }
-            Button(onClick = close, modifier = Modifier.fillMaxWidth().padding(Spacing.l).navigationBarsPadding()) {
-                Text(stringResource(R.string.whats_new_close))
+            Column(Modifier.fillMaxWidth().padding(Spacing.l).navigationBarsPadding(), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                if (onOpenTour != null) {
+                    OutlinedButton(onClick = onOpenTour, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.tour_open)) }
+                }
+                Button(onClick = close, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.whats_new_close))
+                }
             }
         }
     }
