@@ -792,9 +792,7 @@
     <string name="catalogue_no_equipment">Keine Ausrüstung</string>
     <string name="equipment_profile_title">Was ich besitze</string>
     <string name="equipment_profile_not_set">Nicht festgelegt: alle Stufen werden gezeigt</string>
-    <string name="equipment_profile_everything_on">Alle Stufen werden gezeigt</string>
-    <string name="equipment_profile_everything">Alle Stufen zeigen</string>
-    <string name="equipment_profile_note">Wähle, was du hast. Liste, Suche und Vorschläge lassen dann Stufen weg, die etwas anderes brauchen. Mit „Alle Stufen zeigen“ siehst du wieder alle.</string>
+    <string name="equipment_profile_note">Wähle, was du hast. Liste, Suche und Vorschläge lassen dann Stufen weg, die etwas anderes brauchen. Schalte alles aus, um wieder alle zu sehen.</string>
     <plurals name="equipment_hidden_steps">
         <item quantity="one">%d Stufe braucht Geräte, die du nicht gewählt hast</item>
         <item quantity="other">%d Stufen brauchen Geräte, die du nicht gewählt hast</item>
@@ -1173,7 +1171,7 @@
     <string name="tour_equipment_title">Was ich besitze</string>
     <string name="tour_equipment_what">Eine Liste deiner Ausrüstung, damit die App nur Stufen vorschlägt, die du machen kannst.</string>
     <string name="tour_equipment_how">Suche und Vorschläge für neue Stufen lassen Stufen weg, die etwas brauchen, das du nicht angehakt hast.</string>
-    <string name="tour_equipment_use">Öffne Bibliothek, dann Übungskatalog, dann Was ich besitze. Schalte Alle Stufen zeigen ein, um wieder alle zu sehen.</string>
+    <string name="tour_equipment_use">Öffne Bibliothek, dann Übungskatalog, dann Was ich besitze. Schalte alles aus, um wieder alle zu sehen.</string>
     <string name="tour_body_weight_title">Körpergewicht</string>
     <string name="tour_body_weight_what">Dein Körpergewicht im Verlauf, eingerechnet in das Volumen von Körpergewichtsübungen.</string>
     <string name="tour_body_weight_how">Gib einer Übung mit Wiederholungen einen Anteil am Körpergewicht, dann zählt jede Wiederholung diesen Anteil deines Gewichts am jeweiligen Tag, plus Zusatzgewicht.</string>

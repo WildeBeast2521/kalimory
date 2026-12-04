@@ -169,8 +169,8 @@ paddingDp	ui/screens/WorkoutScreen.kt	15
 paddingDp	ui/screens/WorkoutSetCard.kt	2
 paddingDp	ui/screens/today/TodayParts.kt	1
 paddingDp	ui/screens/view/CalendarView.kt	7
-paddingDp	ui/screens/view/GraphView.kt	14
+paddingDp	ui/screens/view/GraphView.kt	13
 paddingDp	ui/screens/view/ProgressTabRow.kt	2
-paddingDp	ui/screens/view/RecordListView.kt	12
-paddingDp	ui/screens/view/ViewScreen.kt	16
+paddingDp	ui/screens/view/RecordListView.kt	11
+paddingDp	ui/screens/view/ViewScreen.kt	15
 paddingDp	ui/screens/view/WorkoutEditorScreen.kt	7

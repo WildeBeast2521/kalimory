@@ -247,6 +247,8 @@ fun ViewScreen(
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
+        // The navigation bar below this screen already clears the system bar.
+        contentWindowInsets = WindowInsets(0),
         topBar = {
             // The same large title as the other primary destinations. Its three shortcuts are labelled
             // chips under it, not three unlabelled icons; they wrap when a large font leaves no room.
@@ -890,9 +892,9 @@ fun ChallengeView(
     }
 
     LazyColumn(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp),
+        modifier = Modifier.fillMaxSize(),
+        // Padding in the list, not around it, so rows scroll to the navigation bar instead of ending above it.
+        contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         // Followed chains first; the exercise targets the Challenge tab showed stay below (ADR 0005).

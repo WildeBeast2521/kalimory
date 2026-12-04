@@ -23,7 +23,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/** The "what I own" profile narrows catalogue search, says how much it hid, and Show every step undoes it. */
+/** The "what I own" profile narrows catalogue search and says how much it hid; clearing every item undoes it. */
 @RunWith(AndroidJUnit4::class)
 class EquipmentProfileTest {
     @get:Rule
@@ -38,23 +38,20 @@ class EquipmentProfileTest {
     @After fun after() { forgetProfile() }
 
     @Test
-    fun searchHidesStepsNeedingEquipmentNotOwnedUntilShowEverythingIsOn() {
+    fun searchHidesStepsNeedingEquipmentNotOwnedUntilTheProfileIsCleared() {
         lateinit var viewModel: TrainingViewModel
         InstrumentationRegistry.getInstrumentation().runOnMainSync {
             viewModel = TrainingViewModel(context.applicationContext as Application)
-            viewModel.setOwnedEquipment(emptySet())
+            viewModel.setOwnedEquipment(setOf(Equipment.RINGS))
         }
         rule.setContent { CalisthenicsMemoryTheme { CatalogueScreen(viewModel, onNavigateBack = {}, onOpenChain = {}) } }
         rule.onNode(hasSetTextAction()).performTextInput("pull-up")
         val hiddenNote = hasText("equipment you did not choose", substring = true)
         rule.waitUntil(10_000) { rule.onAllNodes(hiddenNote).fetchSemanticsNodes().isNotEmpty() }
 
-        // Show every step: the note goes and nothing is held back.
-        rule.onNodeWithText(context.getString(R.string.equipment_profile_title)).performClick()
-        rule.onNodeWithText(context.getString(R.string.equipment_profile_everything)).performScrollTo().performClick()
+        // Choosing nothing: the note goes and nothing is held back.
+        InstrumentationRegistry.getInstrumentation().runOnMainSync { viewModel.setOwnedEquipment(emptySet()) }
         rule.waitUntil(10_000) { rule.onAllNodes(hiddenNote).fetchSemanticsNodes().isEmpty() }
         rule.onAllNodes(hiddenNote).assertCountEquals(0)
-        // The chosen equipment is still remembered.
-        assert(viewModel.ownedEquipment.value == emptySet<Equipment>())
     }
 }

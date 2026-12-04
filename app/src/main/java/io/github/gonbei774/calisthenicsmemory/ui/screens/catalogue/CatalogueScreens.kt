@@ -105,10 +105,9 @@ fun CatalogueScreen(viewModel: TrainingViewModel, onNavigateBack: () -> Unit, on
     val filtering = families.isNotEmpty() || muscles.isNotEmpty()
     // A query ranks the steps; the chips narrow them. Either one alone shows steps, not the chain list.
     val owned by viewModel.ownedEquipment.collectAsState()
-    val showEverything by viewModel.showEverything.collectAsState()
     var choosing by remember { mutableStateOf(false) }
-    // The profile only narrows what is offered here; with it off, or not chosen, every step shows.
-    val profile = if (showEverything) null else owned
+    // The profile only narrows what is offered here; with nothing chosen, every step shows.
+    val profile = owned
     val matching = remember(entries, query, families, muscles) {
         val base = if (query.isBlank()) entries else CatalogueSearch.search(entries, query)
         CatalogueSearch.filter(base, muscles, families)
@@ -122,7 +121,7 @@ fun CatalogueScreen(viewModel: TrainingViewModel, onNavigateBack: () -> Unit, on
         item {
             CalmSearchField(query = query, onQueryChange = { query = it }, placeholder = stringResource(R.string.search_exercise))
         }
-        item { EquipmentProfileRow(owned, showEverything) { choosing = true } }
+        item { EquipmentProfileRow(owned) { choosing = true } }
         item {
             FilterChips(
                 families = families,
@@ -159,7 +158,7 @@ fun CatalogueScreen(viewModel: TrainingViewModel, onNavigateBack: () -> Unit, on
         }
     }
 
-    if (choosing) EquipmentSheet(owned, showEverything, viewModel::setOwnedEquipment, viewModel::setShowEverything) { choosing = false }
+    if (choosing) EquipmentSheet(owned, viewModel::setOwnedEquipment) { choosing = false }
 
     open?.let { entry ->
         StepSheet(viewModel, entry.step, entry.number, entry.chainName, inLibrary = entry.step.id in linked) { open = null }
@@ -168,11 +167,10 @@ fun CatalogueScreen(viewModel: TrainingViewModel, onNavigateBack: () -> Unit, on
 
 /** What the user owns, in one line; it opens the chooser. */
 @Composable
-private fun EquipmentProfileRow(owned: Set<Equipment>?, showEverything: Boolean, onClick: () -> Unit) {
+private fun EquipmentProfileRow(owned: Set<Equipment>?, onClick: () -> Unit) {
     val labels = Equipment.entries.associateWith { equipmentLabel(it) }
     val summary = when {
-        showEverything || owned == null -> stringResource(if (showEverything) R.string.equipment_profile_everything_on else R.string.equipment_profile_not_set)
-        owned.isEmpty() -> stringResource(R.string.catalogue_no_equipment)
+        owned.isNullOrEmpty() -> stringResource(R.string.equipment_profile_not_set)
         else -> Equipment.entries.filter { it in owned }.joinToString(", ") { labels.getValue(it) }
     }
     RowGroup {
@@ -185,14 +183,12 @@ private fun EquipmentProfileRow(owned: Set<Equipment>?, showEverything: Boolean,
     }
 }
 
-/** Choose the equipment the user has, or switch the profile off. Nothing is locked: Show every step undoes it. */
+/** Choose the equipment the user has. Nothing is locked: clearing every item shows every step again. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun EquipmentSheet(
     owned: Set<Equipment>?,
-    showEverything: Boolean,
     onOwned: (Set<Equipment>) -> Unit,
-    onShowEverything: (Boolean) -> Unit,
     onDismiss: () -> Unit,
 ) {
     AppSheet(
@@ -207,8 +203,6 @@ private fun EquipmentSheet(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(bottom = Spacing.s),
             )
-            // Each group sits on its own card, a step brighter than the sheet, so the switch that
-            // overrides the list is not read as one more piece of equipment.
             Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
                 Column(Modifier.padding(vertical = Spacing.s)) {
                     Equipment.entries.forEach { item ->
@@ -218,12 +212,6 @@ private fun EquipmentSheet(
                             onCheckedChange = { on -> onOwned((owned ?: emptySet()).let { if (on) it + item else it - item }) },
                         )
                     }
-                }
-            }
-            Spacer(Modifier.height(Spacing.l))
-            Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
-                Column(Modifier.padding(vertical = Spacing.s)) {
-                    SettingSwitchRow(title = stringResource(R.string.equipment_profile_everything), checked = showEverything, onCheckedChange = onShowEverything)
                 }
             }
             Spacer(Modifier.height(Spacing.l))
