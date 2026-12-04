@@ -76,7 +76,7 @@ class MainScreenScreenshotTest(private val theme: AppTheme) {
         compose.waitUntil(STARTUP_TIMEOUT_MS) { compose.onAllNodes(hasText("Year")).fetchSemanticsNodes().isNotEmpty() }
         compose.onNode(hasText("Year")).performClick()
         // The month the seeded sets are in, once the database has loaded.
-        snap("Year", waitFor = "Each square is a day; a stronger colour means more sets. Tap a day to open it in the calendar.")
+        snap("Year", waitFor = "Each square is a day; a stronger colour means more sets. Each column is a week, read from top to bottom. Open a month below to see its days.")
     }
 
     @Test

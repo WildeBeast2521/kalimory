@@ -3,6 +3,7 @@ package io.github.gonbei774.calisthenicsmemory
 import android.app.Application
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -24,7 +25,7 @@ import org.junit.runner.RunWith
 import java.time.LocalDate
 import java.time.format.TextStyle
 
-/** The year view lists each trained month, and a month opens the calendar at its first trained day. */
+/** The year view lists each trained month; a month opens to its trained days, and a day opens the calendar. */
 @RunWith(AndroidJUnit4::class)
 class YearScreenTest {
     @get:Rule
@@ -48,7 +49,7 @@ class YearScreenTest {
     }
 
     @Test
-    fun aTrainedMonthOpensItsFirstTrainedDay() {
+    fun aMonthOpensToItsDaysAndADayOpensTheCalendar() {
         lateinit var viewModel: TrainingViewModel
         InstrumentationRegistry.getInstrumentation().runOnMainSync {
             viewModel = TrainingViewModel(context.applicationContext as Application)
@@ -59,8 +60,13 @@ class YearScreenTest {
         }
         val today = AppClock.today()
         val label = today.month.getDisplayName(TextStyle.FULL_STANDALONE, java.util.Locale.getDefault()) + " " + today.year
+        val day = context.resources.getQuantityString(R.plurals.set_count, 1, 1)
         rule.waitUntil(10_000) { rule.onAllNodesWithText(label).fetchSemanticsNodes().isNotEmpty() }
-        rule.onNodeWithText(label).performClick()
+        // The newest month starts open: its day row is there, and tapping it opens that day.
+        rule.onAllNodesWithText(day).onFirst().performClick()
         assertEquals(today, opened)
+        // The month header closes it again.
+        rule.onNodeWithText(label).performClick()
+        rule.waitUntil(5_000) { rule.onAllNodesWithText(day).fetchSemanticsNodes().isEmpty() }
     }
 }

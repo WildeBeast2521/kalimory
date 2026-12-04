@@ -9,7 +9,7 @@ import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.shape.CircleShape
@@ -130,14 +130,15 @@ fun NumberStepper(
     ) {
         NumberStepButton(increment = false, contentDescription = null, enabled = current > min, size = 48.dp) { stepped(-step) }
         androidx.compose.foundation.layout.Row(
-            modifier = Modifier.width(120.dp),
+            // Takes what the buttons leave, up to 120dp: a fixed width pushed the + button out of a half-width column.
+            modifier = Modifier.weight(1f).widthIn(max = 120.dp),
             horizontalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
             verticalAlignment = Alignment.Bottom,
         ) {
             androidx.compose.foundation.text.BasicTextField(
                 value = value,
                 onValueChange = { text -> if (text.all { it.isDigit() } && (text.toIntOrNull() ?: 0) <= max) onValueChange(text) },
-                modifier = Modifier.width(72.dp),
+                modifier = Modifier.weight(1f, fill = false).widthIn(max = 72.dp),
                 singleLine = true,
                 keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Number),
                 textStyle = MaterialTheme.typography.headlineMedium.copy(

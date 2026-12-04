@@ -34,7 +34,6 @@ fixedHeight	ui/screens/IntervalEditScreen.kt	1
 fixedHeight	ui/screens/IntervalExecutionScreen.kt	5
 fixedHeight	ui/screens/ProgramEditScreen.kt	1
 fixedHeight	ui/screens/RecordScreen.kt	1
-fixedHeight	ui/screens/ToDoScreen.kt	1
 fixedHeight	ui/screens/WorkoutScreen.kt	8
 fixedHeight	ui/screens/onboarding/WelcomeGuide.kt	1
 fixedHeight	ui/screens/review/TrendView.kt	1
@@ -45,7 +44,6 @@ fixedHeight	ui/screens/view/ProgressTabRow.kt	2
 fixedHeight	ui/screens/view/ViewScreen.kt	5
 fixedHeight	ui/screens/whatsnew/WhatsNewSheet.kt	1
 fixedWidth	ui/components/common/MetricStepper.kt	2
-fixedWidth	ui/components/common/NumberStepButton.kt	2
 fixedWidth	ui/components/common/PreviousTargetRow.kt	1
 fixedWidth	ui/components/common/RecordAdjustDialog.kt	2
 fixedWidth	ui/components/program/ProgramConfirmComponents.kt	3
@@ -78,7 +76,7 @@ fontSize	ui/screens/IntervalExecutionScreen.kt	8
 fontSize	ui/screens/ProgramEditScreen.kt	2
 fontSize	ui/screens/RecordScreen.kt	5
 fontSize	ui/screens/ShareHubScreen.kt	5
-fontSize	ui/screens/ToDoScreen.kt	6
+fontSize	ui/screens/ToDoScreen.kt	1
 fontSize	ui/screens/WorkoutScreen.kt	6
 fontSize	ui/screens/WorkoutSetCard.kt	1
 fontSize	ui/screens/review/WeeklyReviewScreen.kt	1
@@ -110,7 +108,7 @@ fontWeight	ui/screens/ProgramListScreen.kt	2
 fontWeight	ui/screens/RecordScreen.kt	12
 fontWeight	ui/screens/SettingsScreenNew.kt	1
 fontWeight	ui/screens/ShareHubScreen.kt	17
-fontWeight	ui/screens/ToDoScreen.kt	26
+fontWeight	ui/screens/ToDoScreen.kt	17
 fontWeight	ui/screens/WorkoutScreen.kt	9
 fontWeight	ui/screens/WorkoutSetCard.kt	2
 fontWeight	ui/screens/view/CalendarView.kt	7
@@ -166,7 +164,7 @@ paddingDp	ui/screens/ProgramListScreen.kt	3
 paddingDp	ui/screens/RecordScreen.kt	14
 paddingDp	ui/screens/SettingsScreenNew.kt	1
 paddingDp	ui/screens/ShareHubScreen.kt	13
-paddingDp	ui/screens/ToDoScreen.kt	38
+paddingDp	ui/screens/ToDoScreen.kt	16
 paddingDp	ui/screens/WorkoutScreen.kt	15
 paddingDp	ui/screens/WorkoutSetCard.kt	2
 paddingDp	ui/screens/today/TodayParts.kt	1

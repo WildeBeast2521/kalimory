@@ -50,7 +50,22 @@ class YearHeatmapTest {
         val march = heat.months.first()
         assertEquals(2, march.days)
         assertEquals(7, march.sets)
-        assertEquals(LocalDate.of(2026, 3, 2), march.first)
+        // Its trained days, newest first, add up to the month.
+        assertEquals(listOf(LocalDate.of(2026, 3, 3), LocalDate.of(2026, 3, 2)), march.trainedDays.map { it.date })
+        assertEquals(march.sets, march.trainedDays.sumOf { it.sets })
+    }
+
+    @Test fun `a month label sits on the week holding the 1st`() {
+        val heat = YearHeatmap.of(today, DayOfWeek.MONDAY, emptyList(), emptyList())
+        val (week, month) = heat.monthStarts.last()
+        assertEquals(YearMonth.of(2026, 3), month)
+        assertTrue(heat.weeks[week].filterNotNull().any { it.date == LocalDate.of(2026, 3, 1) })
+        assertEquals(heat.monthStarts.size, heat.monthStarts.map { it.second }.distinct().size)
+    }
+
+    @Test fun `a month with only warm-ups is left out`() {
+        val heat = YearHeatmap.of(today, DayOfWeek.MONDAY, listOf(set("2026-02-10", warmUp = true)), emptyList())
+        assertEquals(emptyList<MonthTotal>(), heat.months)
     }
 
     @Test fun `no training gives an empty month list`() {
