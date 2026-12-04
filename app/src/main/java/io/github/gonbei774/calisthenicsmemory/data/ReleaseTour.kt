@@ -1,0 +1,71 @@
+package io.github.gonbei774.calisthenicsmemory.data
+
+import androidx.annotation.StringRes
+import io.github.gonbei774.calisthenicsmemory.R
+
+/** The picture a tour page draws. Each value has one small scene in `ReleaseTourScenes.kt`. */
+enum class TourVisual { CLIMB, EXERCISE_PAGE, WEEKLY_REVIEW, BODY_MAP, YEAR, EQUIPMENT, BODY_WEIGHT, EFFORT }
+
+/**
+ * One page of the release tour: what a feature is, how it works and how to use it.
+ *
+ * To add a page for a release: add an entry below with its strings (`tour_<id>_title`, `_what`, `_how`,
+ * `_use`, in every locale) and, for a new picture, a [TourVisual] and its scene. [issues] are the
+ * ROADMAP issues the page covers; `ReleaseTourRoadmapTest` fails when a ticked item of a toured
+ * milestone is neither covered here nor listed in [ReleaseTour.notToured].
+ */
+data class TourEntry(
+    val id: String,
+    /** The ROADMAP milestone that ships it, such as "1.2". */
+    val milestone: String,
+    val issues: Set<Int>,
+    val visual: TourVisual,
+    @StringRes val title: Int,
+    @StringRes val what: Int,
+    @StringRes val how: Int,
+    @StringRes val use: Int,
+)
+
+object ReleaseTour {
+    val entries = listOf(
+        TourEntry("climb", "1.2", setOf(161), TourVisual.CLIMB, R.string.tour_climb_title, R.string.tour_climb_what, R.string.tour_climb_how, R.string.tour_climb_use),
+        TourEntry("exercise_page", "1.2", setOf(162, 163), TourVisual.EXERCISE_PAGE, R.string.tour_exercise_page_title, R.string.tour_exercise_page_what, R.string.tour_exercise_page_how, R.string.tour_exercise_page_use),
+        TourEntry("weekly_review", "1.2", setOf(159), TourVisual.WEEKLY_REVIEW, R.string.tour_weekly_review_title, R.string.tour_weekly_review_what, R.string.tour_weekly_review_how, R.string.tour_weekly_review_use),
+        TourEntry("body_map", "1.2", setOf(160, 275), TourVisual.BODY_MAP, R.string.tour_body_map_title, R.string.tour_body_map_what, R.string.tour_body_map_how, R.string.tour_body_map_use),
+        TourEntry("year", "1.2", setOf(164), TourVisual.YEAR, R.string.tour_year_title, R.string.tour_year_what, R.string.tour_year_how, R.string.tour_year_use),
+        TourEntry("equipment", "1.2", setOf(165), TourVisual.EQUIPMENT, R.string.tour_equipment_title, R.string.tour_equipment_what, R.string.tour_equipment_how, R.string.tour_equipment_use),
+        TourEntry("body_weight", "1.2", setOf(276), TourVisual.BODY_WEIGHT, R.string.tour_body_weight_title, R.string.tour_body_weight_what, R.string.tour_body_weight_how, R.string.tour_body_weight_use),
+        TourEntry("effort", "1.2", setOf(168), TourVisual.EFFORT, R.string.tour_effort_title, R.string.tour_effort_what, R.string.tour_effort_how, R.string.tour_effort_use),
+    )
+
+    /** ROADMAP issues that are done but need no page, each with the reason. */
+    val notToured: Map<Int, String> = mapOf(
+        278 to "search finds more, but there is no new place to learn",
+    )
+
+    /**
+     * The pages to show someone who last saw [lastSeenName] and now runs [currentName]: those of every
+     * milestone newer than the last one seen, up to the installed one. A null or unreadable last-seen
+     * version (an install from before the sheet existed) shows all of them. Someone who skips from
+     * 1.1.0 to 1.2.1 sees the 1.2 pages once; someone who goes 1.2.0 to 1.2.1 sees none.
+     */
+    fun entriesFor(lastSeenName: String?, currentName: String, all: List<TourEntry> = entries): List<TourEntry> {
+        val current = milestone(currentName) ?: return emptyList()
+        val last = lastSeenName?.let { milestone(it) }
+        return all.filter { entry ->
+            val m = milestone(entry.milestone) ?: return@filter false
+            compare(m, current) <= 0 && (last == null || compare(m, last) > 0)
+        }
+    }
+
+    /** "1.2.1" is the milestone (1, 2); null when it is not a version. */
+    private fun milestone(name: String): Pair<Int, Int>? {
+        val parts = name.trim().split('.')
+        val major = parts.getOrNull(0)?.toIntOrNull() ?: return null
+        val minor = parts.getOrNull(1)?.toIntOrNull() ?: return null
+        return major to minor
+    }
+
+    private fun compare(a: Pair<Int, Int>, b: Pair<Int, Int>): Int =
+        if (a.first != b.first) a.first.compareTo(b.first) else a.second.compareTo(b.second)
+}
