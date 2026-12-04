@@ -6,7 +6,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class PlacementTest {
-    private fun place(q: Placement.Question, best: Int) = Placement.stepFor(Catalogue.chain(q.chainId)!!, q.kind, best)!!
+    private fun place(q: Placement.Question, best: Int) = Placement.stepFor(Catalogue.chain(q.chainId)!!, q.kind, best, q.referenceStepId)!!
 
     @Test fun `every question has a step of its kind to start on`() {
         Placement.questions.forEach { q ->
@@ -52,5 +52,18 @@ class PlacementTest {
         val steps = Placement.steps(mapOf("push" to 5, "squat" to 0, "core" to 20))
         assertEquals(listOf("push", "core"), steps.map { it.chainId })
         assertEquals(place(Placement.questions.first { it.chainId == "push" }, 5).id, steps.first().id)
+    }
+
+    @Test fun `six push-ups start on the push-up, not the wall push-up`() {
+        val push = Placement.questions.first { it.chainId == "push" }
+        assertEquals("push.full", place(push, 6).id)
+        assertEquals("push.wall", place(push, 2).id)
+    }
+
+    @Test fun `every question names a step of its own chain and kind`() {
+        Placement.questions.forEach { q ->
+            val step = Catalogue.chain(q.chainId)!!.steps.single { it.id == q.referenceStepId }
+            assertEquals(q.kind, step.kind)
+        }
     }
 }
