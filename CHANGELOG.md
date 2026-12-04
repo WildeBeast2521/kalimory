@@ -46,6 +46,8 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Changed
 
+- The Show every step switch is gone: choosing no equipment shows every step. ([#395](https://github.com/WildeBeast2521/kalimory/pull/395))
+- Add items on To Do shows each group as a card with its exercises inside. ([#395](https://github.com/WildeBeast2521/kalimory/pull/395))
 - Year view: months open to their trained days, and the squares gain month and weekday labels. ([#394](https://github.com/WildeBeast2521/kalimory/pull/394))
 - What I own also narrows the catalogue list; Show every step sits on its own card. ([#394](https://github.com/WildeBeast2521/kalimory/pull/394))
 - Add items on To Do uses the same window and rows as the exercise picker, with a count on Add. ([#394](https://github.com/WildeBeast2521/kalimory/pull/394))
@@ -79,6 +81,8 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Fixed
 
+- The black strip above the navigation bar in AMOLED on Climb and the Progress list and graph is gone. ([#395](https://github.com/WildeBeast2521/kalimory/pull/395))
+- Checkboxes in the exercise lists are centred against their row. ([#395](https://github.com/WildeBeast2521/kalimory/pull/395))
 - Tapping a day or month on the Year view opens the calendar at that month. ([#394](https://github.com/WildeBeast2521/kalimory/pull/394))
 - The + button of Sets and Reps is visible again when setting a target. ([#394](https://github.com/WildeBeast2521/kalimory/pull/394))
 - The welcome guide places an answer from the exercise it asks about, so six push-ups start on the push-up. ([#387](https://github.com/WildeBeast2521/kalimory/pull/387))
