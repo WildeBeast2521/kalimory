@@ -10,6 +10,10 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ## [Unreleased]
 
+### Added
+
+- A To Do can be edited: change its item and the days it repeats. ([#401](https://github.com/WildeBeast2521/kalimory/pull/401))
+
 ### Fixed
 
 - Edit program and Edit interval scroll again when the list is longer than the screen. ([#400](https://github.com/WildeBeast2521/kalimory/pull/400))
