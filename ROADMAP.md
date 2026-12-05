@@ -63,7 +63,7 @@ A progression system that explains itself. Designed first, then built step by st
 
 Plan ahead, and bring your history from other apps.
 
-0 of 6 done.
+0 of 7 done.
 
 - [ ] Starter programs ([#171](https://github.com/WildeBeast2521/kalimory/issues/171))
 - [ ] Schedules by weekday or rotation ([#172](https://github.com/WildeBeast2521/kalimory/issues/172))
@@ -71,6 +71,7 @@ Plan ahead, and bring your history from other apps.
 - [ ] Spoken cues ([#174](https://github.com/WildeBeast2521/kalimory/issues/174))
 - [ ] Import from FitNotes, Strong and Hevy ([#175](https://github.com/WildeBeast2521/kalimory/issues/175))
 - [ ] Print or save a program as PDF ([#176](https://github.com/WildeBeast2521/kalimory/issues/176))
+- [ ] To Do entries that hold several items ([#402](https://github.com/WildeBeast2521/kalimory/issues/402))
 
 ## Not planned
 

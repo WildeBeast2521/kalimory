@@ -374,7 +374,6 @@
     <string name="csv_not_recognised">此文件不是分组、动作、记录或体重的 CSV 文件</string>
     <string name="todo_empty">待办清单是空的</string>
     <string name="todo_deleted">已删除任务</string>
-    <string name="todo_all_added">所有动作已添加到列表中</string>
     <string name="todo_drag_to_reorder">拖动以重新排序</string>
     <string name="todo_choose_mode">选择模式</string>
     <string name="todo_mode_record">记录</string>
@@ -388,6 +387,9 @@
     <string name="todo_tab_groups">分组</string>
     <string name="todo_add_items">添加项目</string>
     <string name="todo_change_item">更改项目</string>
+    <string name="todo_select">选择</string>
+    <string name="todo_select_done">完成</string>
+    <string name="todo_no_groups">还没有分组</string>
     <string name="todo_repeat_title">重复</string>
     <string name="todo_repeat_save">保存</string>
     <!-- Notification Channel for Workout Timer -->

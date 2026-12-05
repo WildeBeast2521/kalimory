@@ -4,6 +4,7 @@ package io.github.gonbei774.calisthenicsmemory.ui.screens
 
 import androidx.compose.material3.Icon
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.ListRow
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.DestructiveButton
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.AppSheet
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.ui.semantics.Role
@@ -110,22 +111,28 @@ fun ToDoScreen(
     val scope = rememberCoroutineScope()
     val taskDeletedText = stringResource(R.string.todo_deleted)
     val undoText = stringResource(R.string.undo)
-    val deleteTask: (TodoTask) -> Unit = delete@{ task ->
+    val deleteTasks: (List<TodoTask>) -> Unit = delete@{ tasks ->
         // A swipe can report twice; a second report must not replace the snackbar that offers Undo.
-        if (task.id in hiddenTasks) return@delete
-        hiddenTasks = hiddenTasks + task.id
+        val ids = tasks.map { it.id }.filter { it !in hiddenTasks }
+        if (ids.isEmpty()) return@delete
+        hiddenTasks = hiddenTasks + ids
         scope.launch {
             val undone = snackbar.showUndo(taskDeletedText, undoText)
-            if (!undone) viewModel.deleteTodoTask(task.id)
-            hiddenTasks = hiddenTasks - task.id
+            if (!undone) ids.forEach { viewModel.deleteTodoTask(it) }
+            hiddenTasks = hiddenTasks - ids.toSet()
         }
     }
+    val deleteTask: (TodoTask) -> Unit = { deleteTasks(listOf(it)) }
     val exercises by viewModel.exercises.collectAsState()
     val groups by viewModel.groups.collectAsState()
     val programs by viewModel.programs.collectAsState()
     val intervalPrograms by viewModel.intervalPrograms.collectAsState()
     var showAddDialog by remember { mutableStateOf(false) }
     var repeatDialogTask by remember { mutableStateOf<TodoTask?>(null) }
+    // Selecting several To Dos to set their days or delete them together.
+    var selecting by remember { mutableStateOf(false) }
+    var picked by remember { mutableStateOf(setOf<Long>()) }
+    var repeatForPicked by remember { mutableStateOf(false) }
 
     // Map IDs to objects for display
     val exerciseMap = remember(exercises) {
@@ -195,10 +202,12 @@ fun ToDoScreen(
     val topBarScroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     Scaffold(
         modifier = Modifier.nestedScroll(topBarScroll.nestedScrollConnection),
-        topBar = { CalmTopBar(title = stringResource(R.string.todo_title), onBack = onNavigateBack, scrollBehavior = topBarScroll) },
+        topBar = {
+            CalmTopBar(title = stringResource(R.string.todo_title), onBack = onNavigateBack, scrollBehavior = topBarScroll)
+        },
         snackbarHost = { SnackbarHost(snackbar) },
         floatingActionButton = {
-            AppFab(onClick = { showAddDialog = true }, contentDescription = stringResource(R.string.add))
+            if (!selecting) AppFab(onClick = { showAddDialog = true }, contentDescription = stringResource(R.string.add))
         }
     ) { paddingValues ->
         // Split tasks into active and inactive
@@ -215,6 +224,28 @@ fun ToDoScreen(
                 onAction = { showAddDialog = true },
                 modifier = Modifier.padding(paddingValues),
             )
+        } else if (selecting) {
+            SelectTodos(
+                tasks = todoTasks,
+                nameOf = { task ->
+                    when (task.type) {
+                        TodoTask.TYPE_GROUP -> groupMap[task.referenceId]?.name
+                        TodoTask.TYPE_PROGRAM -> programMap[task.referenceId]?.name
+                        TodoTask.TYPE_INTERVAL -> intervalProgramMap[task.referenceId]?.name
+                        else -> exerciseMap[task.referenceId]?.name
+                    }
+                },
+                picked = picked,
+                onToggle = { id -> picked = if (id in picked) picked - id else picked + id },
+                onDone = { selecting = false; picked = emptySet() },
+                onRepeat = { repeatForPicked = true },
+                onDelete = {
+                    deleteTasks(todoTasks.filter { it.id in picked })
+                    picked = emptySet()
+                    selecting = false
+                },
+                modifier = Modifier.padding(paddingValues),
+            )
         } else {
             val scrollState = rememberScrollState()
             Column(
@@ -225,6 +256,10 @@ fun ToDoScreen(
                     .verticalScroll(scrollState),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
+                FilledTonalButton(
+                    onClick = { selecting = true; picked = emptySet() },
+                    modifier = Modifier.align(Alignment.End),
+                ) { Text(stringResource(R.string.todo_select)) }
                 // Active tasks with drag-and-drop reordering
                 if (activeTasks.isNotEmpty()) {
                     ReorderableColumn(
@@ -333,7 +368,6 @@ fun ToDoScreen(
     // Delete confirmation dialog
     // Edit sheet: the item a To Do points at, and the days it repeats
     repeatDialogTask?.let { task ->
-        fun idsOf(type: String) = todoTasks.filter { it.type == type && it.id != task.id }.map { it.referenceId }.toSet()
         val kind: Int
         val current: Pair<String, String?>?
         val choices: List<Pair<Long, String>>
@@ -341,22 +375,22 @@ fun ToDoScreen(
             TodoTask.TYPE_GROUP -> {
                 kind = R.string.todo_tab_groups
                 current = groupMap[task.referenceId]?.let { it.name to null }
-                choices = groups.filter { it.id !in idsOf(task.type) }.map { it.id to it.name }
+                choices = groups.map { it.id to it.name }
             }
             TodoTask.TYPE_PROGRAM -> {
                 kind = R.string.todo_tab_programs
                 current = programMap[task.referenceId]?.let { it.name to null }
-                choices = programs.filter { it.id !in idsOf(task.type) }.map { it.id to it.name }
+                choices = programs.map { it.id to it.name }
             }
             TodoTask.TYPE_INTERVAL -> {
                 kind = R.string.todo_tab_intervals
                 current = intervalProgramMap[task.referenceId]?.let { it.name to null }
-                choices = intervalPrograms.filter { it.id !in idsOf(task.type) }.map { it.id to it.name }
+                choices = intervalPrograms.map { it.id to it.name }
             }
             else -> {
                 kind = R.string.todo_tab_exercises
                 current = exerciseMap[task.referenceId]?.let { it.name to null }
-                choices = exercises.filter { it.id !in idsOf(task.type) }.map { it.id to it.name }
+                choices = exercises.map { it.id to it.name }
             }
         }
         EditTaskSheet(
@@ -373,11 +407,22 @@ fun ToDoScreen(
         )
     }
 
+    if (repeatForPicked) {
+        RepeatSheet(
+            onSave = { days ->
+                viewModel.updateTodoRepeatDays(picked, days)
+                repeatForPicked = false
+                picked = emptySet()
+                selecting = false
+            },
+            onDismiss = { repeatForPicked = false }
+        )
+    }
+
     // Add items dialog (tabbed)
     if (showAddDialog) {
         AddItemsDialog(
             viewModel = viewModel,
-            todoTasks = todoTasks,
             exercises = exercises,
             groups = groups,
             programs = programs,
@@ -409,7 +454,7 @@ private fun ActiveTaskContent(
     onNavigateToProgramPreview: (Long) -> Unit,
     onNavigateToIntervalPreview: (Long) -> Unit,
     onLongClick: () -> Unit,
-    onDelete: () -> Unit = {},
+    onDelete: () -> Unit,
 ) {
     if (task.hasTarget(exerciseMap.keys, groupMap.keys, programMap.keys, intervalProgramMap.keys) != true) {
         UnavailableTaskCard(isDragging = isDragging, elevation = elevation) {
@@ -554,7 +599,7 @@ private fun InactiveTaskContent(
     intervalProgramMap: Map<Long, IntervalProgram>,
     intervalExerciseCounts: Map<Long, Int>,
     onLongClick: () -> Unit,
-    onDelete: () -> Unit = {},
+    onDelete: () -> Unit,
 ) {
     if (task.hasTarget(exerciseMap.keys, groupMap.keys, programMap.keys, intervalProgramMap.keys) != true) {
         UnavailableTaskCard(isDragging = false, elevation = 0.dp)
@@ -572,6 +617,7 @@ private fun InactiveTaskContent(
                         dragHandleModifier = Modifier,
                         onStart = {},
                         onLongClick = onLongClick,
+                        onDelete = onDelete,
                         showStartButton = false
                     )
                 }
@@ -590,6 +636,7 @@ private fun InactiveTaskContent(
                         onNavigateToRecord = {},
                         onNavigateToWorkout = {},
                         onLongClick = onLongClick,
+                        onDelete = onDelete,
                         showStartButton = false
                     )
                 }
@@ -606,6 +653,7 @@ private fun InactiveTaskContent(
                         dragHandleModifier = Modifier,
                         onNavigate = {},
                         onLongClick = onLongClick,
+                        onDelete = onDelete,
                         showStartButton = false
                     )
                 }
@@ -622,6 +670,7 @@ private fun InactiveTaskContent(
                         dragHandleModifier = Modifier,
                         onNavigate = {},
                         onLongClick = onLongClick,
+                        onDelete = onDelete,
                         showStartButton = false
                     )
                 }
@@ -644,7 +693,7 @@ private fun GroupTaskCard(
     onNavigateToRecord: (Long) -> Unit,
     onNavigateToWorkout: (Long) -> Unit,
     onLongClick: () -> Unit,
-    onDelete: () -> Unit = {},
+    onDelete: () -> Unit,
     showStartButton: Boolean = true
 ) {
     var isExpanded by remember { mutableStateOf(true) }
@@ -859,7 +908,7 @@ private fun ExerciseTaskCard(
     dragHandleModifier: Modifier,
     onStart: () -> Unit,
     onLongClick: () -> Unit,
-    onDelete: () -> Unit = {},
+    onDelete: () -> Unit,
     showStartButton: Boolean = true
 ) {
     Card(
@@ -983,7 +1032,7 @@ private fun ProgramTaskCard(
     dragHandleModifier: Modifier,
     onNavigate: () -> Unit,
     onLongClick: () -> Unit,
-    onDelete: () -> Unit = {},
+    onDelete: () -> Unit,
     showStartButton: Boolean = true
 ) {
     Card(
@@ -1065,7 +1114,7 @@ private fun IntervalTaskCard(
     dragHandleModifier: Modifier,
     onNavigate: () -> Unit,
     onLongClick: () -> Unit,
-    onDelete: () -> Unit = {},
+    onDelete: () -> Unit,
     showStartButton: Boolean = true
 ) {
     Card(
@@ -1136,7 +1185,6 @@ private enum class AddKind(@StringRes val label: Int) {
 @Composable
 private fun AddItemsDialog(
     viewModel: TrainingViewModel,
-    todoTasks: List<TodoTask>,
     exercises: List<Exercise>,
     groups: List<ExerciseGroup>,
     programs: List<Program>,
@@ -1144,19 +1192,8 @@ private fun AddItemsDialog(
     intervalExerciseCounts: Map<Long, Int>,
     onDismiss: () -> Unit
 ) {
-    fun idsOf(type: String) = todoTasks.filter { it.type == type }.map { it.referenceId }.toSet()
-    val availableExercises = remember(exercises, todoTasks) { idsOf(TodoTask.TYPE_EXERCISE).let { have -> exercises.filter { it.id !in have } } }
-    val availableGroups = remember(groups, todoTasks) { idsOf(TodoTask.TYPE_GROUP).let { have -> groups.filter { it.id !in have } } }
-    val availablePrograms = remember(programs, todoTasks) { idsOf(TodoTask.TYPE_PROGRAM).let { have -> programs.filter { it.id !in have } } }
-    val availableIntervals = remember(intervalPrograms, todoTasks) { idsOf(TodoTask.TYPE_INTERVAL).let { have -> intervalPrograms.filter { it.id !in have } } }
-    val kinds = AddKind.entries.filter {
-        when (it) {
-            AddKind.EXERCISES -> availableExercises.isNotEmpty()
-            AddKind.GROUPS -> availableGroups.isNotEmpty()
-            AddKind.PROGRAMS -> availablePrograms.isNotEmpty()
-            AddKind.INTERVALS -> availableIntervals.isNotEmpty()
-        }
-    }
+    // Every kind stays on offer, and an item may be listed more than once, for example on different days.
+    val kinds = AddKind.entries
 
     var selectedExercises by remember { mutableStateOf(setOf<Long>()) }
     var selectedGroups by remember { mutableStateOf(setOf<Long>()) }
@@ -1164,7 +1201,7 @@ private fun AddItemsDialog(
     var selectedIntervals by remember { mutableStateOf(setOf<Long>()) }
     val count = selectedExercises.size + selectedGroups.size + selectedPrograms.size + selectedIntervals.size
     var chosen by remember { mutableStateOf(AddKind.EXERCISES) }
-    val kind = if (chosen in kinds) chosen else kinds.firstOrNull()
+    val kind = chosen
 
     Dialog(
         onDismissRequest = onDismiss,
@@ -1180,32 +1217,30 @@ private fun AddItemsDialog(
                     backIcon = AppIcons.Close,
                     backDescription = stringResource(R.string.cancel),
                 )
-                if (kind == null) {
-                    Notice(
-                        stringResource(if (exercises.isEmpty()) R.string.no_exercises_available else R.string.todo_all_added),
-                        modifier = Modifier.padding(Spacing.l),
-                    )
-                    return@Column
-                }
-                if (kinds.size > 1) {
-                    ConnectedChoices(
-                        options = kinds,
-                        selected = kind,
-                        onSelect = { it?.let { next -> chosen = next } },
-                        label = { stringResource(it.label) },
-                        modifier = Modifier.padding(horizontal = Spacing.l).padding(bottom = Spacing.m),
-                    )
-                }
+                ConnectedChoices(
+                    options = kinds,
+                    selected = kind,
+                    onSelect = { it?.let { next -> chosen = next } },
+                    label = { stringResource(it.label) },
+                    modifier = Modifier.padding(horizontal = Spacing.l).padding(bottom = Spacing.m),
+                )
                 Box(Modifier.weight(1f).fillMaxWidth()) {
-                    when (kind) {
+                    val emptyNote = when (kind) {
+                        AddKind.EXERCISES -> if (exercises.isEmpty()) R.string.no_exercises_available else null
+                        AddKind.GROUPS -> if (groups.isEmpty()) R.string.todo_no_groups else null
+                        AddKind.PROGRAMS -> if (programs.isEmpty()) R.string.share_no_programs else null
+                        AddKind.INTERVALS -> if (intervalPrograms.isEmpty()) R.string.share_no_intervals else null
+                    }
+                    if (emptyNote != null) Notice(stringResource(emptyNote), modifier = Modifier.padding(Spacing.l))
+                    else when (kind) {
                         AddKind.EXERCISES -> ExercisesList(
                             viewModel = viewModel,
-                            available = availableExercises,
+                            available = exercises,
                             selectedIds = selectedExercises,
                             onToggle = { id -> selectedExercises = if (id in selectedExercises) selectedExercises - id else selectedExercises + id },
                         )
                         AddKind.GROUPS -> CheckList(
-                            rows = availableGroups.map { group ->
+                            rows = groups.map { group ->
                                 val n = exercises.count { it.group == group.name }
                                 Triple(group.id, group.name, pluralStringResource(R.plurals.exercise_count, n, n))
                             },
@@ -1213,12 +1248,12 @@ private fun AddItemsDialog(
                             onToggle = { id -> selectedGroups = if (id in selectedGroups) selectedGroups - id else selectedGroups + id },
                         )
                         AddKind.PROGRAMS -> CheckList(
-                            rows = availablePrograms.map { Triple(it.id, it.name, null) },
+                            rows = programs.map { Triple(it.id, it.name, null) },
                             selectedIds = selectedPrograms,
                             onToggle = { id -> selectedPrograms = if (id in selectedPrograms) selectedPrograms - id else selectedPrograms + id },
                         )
                         AddKind.INTERVALS -> CheckList(
-                            rows = availableIntervals.map { Triple(it.id, it.name, intervalSummary(it, intervalExerciseCounts[it.id] ?: 0)) },
+                            rows = intervalPrograms.map { Triple(it.id, it.name, intervalSummary(it, intervalExerciseCounts[it.id] ?: 0)) },
                             selectedIds = selectedIntervals,
                             onToggle = { id -> selectedIntervals = if (id in selectedIntervals) selectedIntervals - id else selectedIntervals + id },
                         )
@@ -1366,7 +1401,110 @@ private fun RepeatDaysLabel(repeatDays: String) {
     )
 }
 
-/** Edit a To Do: change the item it points at (among those not already listed) and the days it repeats. */
+/** Seven equal circles that shrink to fit narrow screens instead of clipping the last day. */
+@Composable
+private fun RepeatDayPicker(selectedDays: Set<Int>, onChange: (Set<Int>) -> Unit) {
+    val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
+    Row(Modifier.fillMaxWidth().padding(horizontal = Spacing.l), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        // In display order from the chosen first day; stored numbers stay ISO (Monday = 1).
+        weekDaysFrom(firstDayOfWeek()).map { it.value }.forEach { dayNum ->
+            val dayName = java.time.DayOfWeek.of(dayNum).getDisplayName(java.time.format.TextStyle.NARROW, locale)
+            val isSelected = dayNum in selectedDays
+            Surface(
+                modifier = Modifier.weight(1f).aspectRatio(1f),
+                shape = CircleShape,
+                color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh,
+                onClick = { onChange(if (isSelected) selectedDays - dayNum else selectedDays + dayNum) }
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Text(
+                        text = dayName,
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** The days several To Dos repeat on at once; none selected makes them one-off. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun RepeatSheet(onSave: (String) -> Unit, onDismiss: () -> Unit) {
+    var days by remember { mutableStateOf(emptySet<Int>()) }
+    AppSheet(onDismissRequest = onDismiss, title = stringResource(R.string.todo_repeat_title)) {
+        Column(Modifier.padding(bottom = Spacing.l)) {
+            RepeatDayPicker(days) { days = it }
+            Button(
+                onClick = { onSave(days.sorted().joinToString(",")) },
+                modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.l).padding(top = Spacing.l),
+            ) { Text(stringResource(R.string.todo_repeat_save)) }
+        }
+    }
+}
+
+/** Pick several To Dos, each on its own card, to set their days or delete them together. */
+@Composable
+private fun SelectTodos(
+    tasks: List<TodoTask>,
+    nameOf: (TodoTask) -> String?,
+    picked: Set<Long>,
+    onToggle: (Long) -> Unit,
+    onDone: () -> Unit,
+    onRepeat: () -> Unit,
+    onDelete: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier.fillMaxSize()) {
+        FilledTonalButton(onClick = onDone, modifier = Modifier.align(Alignment.End).padding(horizontal = Spacing.l)) {
+            Text(stringResource(R.string.todo_select_done))
+        }
+        Column(
+            Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = Spacing.l, vertical = Spacing.s),
+            verticalArrangement = Arrangement.spacedBy(Spacing.s),
+        ) {
+            tasks.forEach { task ->
+                val on = task.id in picked
+                val kind = when (task.type) {
+                    TodoTask.TYPE_GROUP -> R.string.todo_tab_groups
+                    TodoTask.TYPE_PROGRAM -> R.string.todo_tab_programs
+                    TodoTask.TYPE_INTERVAL -> R.string.todo_tab_intervals
+                    else -> R.string.todo_tab_exercises
+                }
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+                    shape = MaterialTheme.shapes.large,
+                ) {
+                    ListRow(
+                        title = nameOf(task) ?: stringResource(kind),
+                        supporting = if (nameOf(task) != null) stringResource(kind) else null,
+                        modifier = Modifier.toggleable(value = on, role = Role.Checkbox, onValueChange = { onToggle(task.id) }),
+                        leading = { Checkbox(checked = on, onCheckedChange = null) },
+                        leadingSize = Sizes.touch,
+                    )
+                }
+            }
+        }
+        if (picked.isNotEmpty()) {
+            Row(Modifier.fillMaxWidth().padding(Spacing.l), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                FilledTonalButton(onClick = onRepeat, modifier = Modifier.weight(1f)) {
+                    Text(stringResource(R.string.todo_repeat_title))
+                }
+                DestructiveButton(
+                    text = stringResource(R.string.delete),
+                    onClick = onDelete,
+                    modifier = Modifier.weight(1f),
+                    icon = AppIcons.Delete,
+                )
+            }
+        }
+    }
+}
+
+/** Edit a To Do: change the item it points at and the days it repeats. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun EditTaskSheet(
@@ -1378,7 +1516,6 @@ private fun EditTaskSheet(
     onSave: (Long, String) -> Unit,
     onDismiss: () -> Unit
 ) {
-    val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
     var selectedDays by remember(currentRepeatDays) { mutableStateOf(TodoTask.parseRepeatDays(currentRepeatDays).toSet()) }
     var itemId by remember(currentId) { mutableStateOf(currentId) }
     var changing by remember { mutableStateOf(false) }
@@ -1408,29 +1545,7 @@ private fun EditTaskSheet(
                 Modifier.padding(horizontal = Spacing.l).padding(top = Spacing.m, bottom = Spacing.s),
                 style = MaterialTheme.typography.titleMedium,
             )
-            // Seven equal circles that shrink to fit narrow screens instead of clipping the last day.
-            Row(Modifier.fillMaxWidth().padding(horizontal = Spacing.l), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                // In display order from the chosen first day; stored numbers stay ISO (Monday = 1).
-                weekDaysFrom(firstDayOfWeek()).map { it.value }.forEach { dayNum ->
-                    val dayName = java.time.DayOfWeek.of(dayNum).getDisplayName(java.time.format.TextStyle.NARROW, locale)
-                    val isSelected = dayNum in selectedDays
-                    Surface(
-                        modifier = Modifier.weight(1f).aspectRatio(1f),
-                        shape = CircleShape,
-                        color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh,
-                        onClick = { selectedDays = if (isSelected) selectedDays - dayNum else selectedDays + dayNum }
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Text(
-                                text = dayName,
-                                style = MaterialTheme.typography.bodyMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
-                }
-            }
+            RepeatDayPicker(selectedDays) { selectedDays = it }
             Button(
                 onClick = { onSave(itemId, selectedDays.sorted().joinToString(",")) },
                 modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.l).padding(top = Spacing.l),
