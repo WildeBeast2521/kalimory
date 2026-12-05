@@ -662,6 +662,7 @@
     <string name="todo_tab_programs">Программы</string>
     <string name="todo_tab_intervals">Интервалы</string>
     <string name="todo_add_items">Добавить</string>
+    <string name="todo_change_item">Сменить элемент</string>
     <string name="todo_repeat_title">Повтор</string>
     <string name="todo_repeat_save">Сохранить</string>
     <string name="notification_channel_workout">Таймер тренировки</string>

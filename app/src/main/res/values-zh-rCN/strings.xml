@@ -387,6 +387,7 @@
     <string name="todo_tab_intervals">间歇</string>
     <string name="todo_tab_groups">分组</string>
     <string name="todo_add_items">添加项目</string>
+    <string name="todo_change_item">更改项目</string>
     <string name="todo_repeat_title">重复</string>
     <string name="todo_repeat_save">保存</string>
     <!-- Notification Channel for Workout Timer -->

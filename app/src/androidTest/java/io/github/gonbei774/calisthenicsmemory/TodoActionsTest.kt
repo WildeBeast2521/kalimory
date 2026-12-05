@@ -44,6 +44,17 @@ class TodoActionsTest {
     }
 
     @Test
+    fun pointingATodoAtAnotherItemKeepsItsPlaceAndStartsFresh() = runBlocking {
+        val id = todos.insert(TodoTask(type = TodoTask.TYPE_EXERCISE, referenceId = 1, sortOrder = 4, repeatDays = "1", lastCompletedDate = "2026-10-08"))
+        todos.updateTarget(id, 2, "2,3")
+        val edited = todos.getAllTasks().first().single()
+        assertEquals(2L, edited.referenceId)
+        assertEquals("2,3", edited.repeatDays)
+        assertEquals(4, edited.sortOrder)
+        assertNull(edited.lastCompletedDate)
+    }
+
+    @Test
     fun newEntriesGoAtTheEndInOrder() = runBlocking {
         actions.add(TodoTask.TYPE_PROGRAM, listOf(9))
         actions.add(TodoTask.TYPE_EXERCISE, listOf(3, 1, 2))

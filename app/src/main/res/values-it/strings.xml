@@ -389,6 +389,7 @@
     <string name="todo_tab_intervals">Intervalli</string>
     <string name="todo_tab_groups">Gruppi</string>
     <string name="todo_add_items">Aggiungi elementi</string>
+    <string name="todo_change_item">Cambia elemento</string>
     <string name="todo_repeat_title">Ripeti</string>
     <string name="todo_repeat_save">Salva</string>
     <!-- Notification Channel for Workout Timer -->

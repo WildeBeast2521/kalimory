@@ -433,6 +433,7 @@
     <string name="todo_tab_intervals">インターバル</string>
     <string name="todo_tab_groups">グループ</string>
     <string name="todo_add_items">追加</string>
+    <string name="todo_change_item">項目を変更</string>
     <string name="todo_repeat_title">繰り返し設定</string>
     <string name="todo_repeat_save">保存</string>
     <!-- Notification Channel for Workout Timer -->
