@@ -370,7 +370,6 @@
     <string name="csv_not_recognised">Diese Datei ist keine CSV-Datei für Gruppen, Übungen, Aufzeichnungen oder Körpergewicht</string>
     <string name="todo_empty">Deine To-do-Liste ist leer</string>
     <string name="todo_deleted">Aufgabe gelöscht</string>
-    <string name="todo_all_added">Alle Übungen sind bereits in der Liste</string>
     <string name="todo_drag_to_reorder">Ziehen zum Sortieren</string>
     <string name="todo_choose_mode">Modus wählen</string>
     <string name="todo_mode_record">Aufzeichnen</string>
@@ -385,6 +384,9 @@
     <string name="todo_tab_groups">Gruppen</string>
     <string name="todo_add_items">Einträge hinzufügen</string>
     <string name="todo_change_item">Element ändern</string>
+    <string name="todo_select">Auswählen</string>
+    <string name="todo_select_done">Fertig</string>
+    <string name="todo_no_groups">Noch keine Gruppen</string>
     <string name="todo_repeat_title">Wiederholen</string>
     <string name="todo_repeat_save">Speichern</string>
     <!-- Notification Channel for Workout Timer -->

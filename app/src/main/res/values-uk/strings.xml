@@ -149,7 +149,6 @@
     <string name="program_duplicated">Програму продублювано</string>
     <string name="exercise_settings">Налаштування вправи</string>
     <string name="timer_settings_optional">Налаштування таймера (необов’язково)</string>
-    <string name="todo_all_added">Усі вправи вже у списку</string>
     <string name="csv_empty">Файл CSV порожній</string>
     <string name="csv_import">Імпорт CSV</string>
     <string name="csv_export">Експорт CSV</string>
@@ -420,6 +419,9 @@
     <string name="todo_tab_groups">Групи</string>
     <string name="todo_add_items">Додати елементи</string>
     <string name="todo_change_item">Змінити елемент</string>
+    <string name="todo_select">Вибрати</string>
+    <string name="todo_select_done">Готово</string>
+    <string name="todo_no_groups">Груп поки немає</string>
     <string name="todo_repeat_title">Повтор</string>
     <string name="todo_repeat_save">Зберегти</string>
     <string name="get_ready">Приготуйтеся</string>

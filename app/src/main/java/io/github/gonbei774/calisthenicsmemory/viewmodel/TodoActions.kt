@@ -27,11 +27,10 @@ class TodoActions(private val database: AppDatabase) {
 
     /** Completes the entry of [type] and [referenceId] on [today]; history days are read in [zone]. */
     suspend fun complete(type: String, referenceId: Long, today: LocalDate, zone: ZoneId) {
-        val task = todoTaskDao.getTaskByReference(type, referenceId)
-        if (task != null && task.isRepeating()) {
-            todoTaskDao.updateLastCompletedDate(type, referenceId, today.toString())
-        } else {
-            todoTaskDao.deleteByReference(type, referenceId)
+        // The same item can be listed more than once, for example on different days: each entry is completed on its own terms.
+        todoTaskDao.getTasksByReference(type, referenceId).forEach { task ->
+            if (task.isRepeating()) todoTaskDao.updateLastCompletedDateById(task.id, today.toString())
+            else todoTaskDao.deleteById(task.id)
         }
         if (type == TodoTask.TYPE_EXERCISE) completeGroupIfDone(referenceId, today, zone)
     }
@@ -39,22 +38,22 @@ class TodoActions(private val database: AppDatabase) {
     private suspend fun completeGroupIfDone(exerciseId: Long, today: LocalDate, zone: ZoneId) {
         val groupName = database.exerciseDao().getExerciseById(exerciseId)?.group ?: return
         val group = database.exerciseGroupDao().getGroupByName(groupName) ?: return
-        val groupTask = todoTaskDao.getTaskByReference(TodoTask.TYPE_GROUP, group.id) ?: return
-
-        // A repeating group entry counts only on its days, and once a day.
-        if (groupTask.isRepeating()) {
-            if (today.dayOfWeek.value !in groupTask.getRepeatDayNumbers()) return
-            if (groupTask.lastCompletedDate == today.toString()) return
-        }
+        val groupTasks = todoTaskDao.getTasksByReference(TodoTask.TYPE_GROUP, group.id)
+        if (groupTasks.isEmpty()) return
 
         val allDone = database.exerciseDao().getExercisesByGroup(groupName).all {
             CompatibilityHistory.hasSetOn(database, it.id, today, zone)
         }
         if (!allDone) return
-        if (groupTask.isRepeating()) {
-            todoTaskDao.updateLastCompletedDate(TodoTask.TYPE_GROUP, group.id, today.toString())
-        } else {
-            todoTaskDao.deleteByReference(TodoTask.TYPE_GROUP, group.id)
+        groupTasks.forEach { groupTask ->
+            if (groupTask.isRepeating()) {
+                // A repeating group entry counts only on its days, and once a day.
+                if (today.dayOfWeek.value !in groupTask.getRepeatDayNumbers()) return@forEach
+                if (groupTask.lastCompletedDate == today.toString()) return@forEach
+                todoTaskDao.updateLastCompletedDateById(groupTask.id, today.toString())
+            } else {
+                todoTaskDao.deleteById(groupTask.id)
+            }
         }
     }
 }
