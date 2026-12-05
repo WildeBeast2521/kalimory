@@ -764,6 +764,16 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
     suspend fun hasRecordOnDate(exerciseId: Long, date: String): Boolean =
         CompatibilityHistory.hasSetOn(database, exerciseId, LocalDate.parse(date), ZoneId.systemDefault())
 
+    fun updateTodoRepeatDays(taskIds: Collection<Long>, repeatDays: String) {
+        viewModelScope.launch {
+            try {
+                taskIds.forEach { todoTaskDao.updateRepeatDays(it, repeatDays) }
+            } catch (e: Exception) {
+                _snackbarMessage.value = UiMessage.ErrorOccurred
+            }
+        }
+    }
+
     fun updateTodoTask(taskId: Long, referenceId: Long, repeatDays: String) {
         viewModelScope.launch {
             try {

@@ -374,7 +374,6 @@
     <string name="csv_not_recognised">Este archivo no es un CSV de grupos, ejercicios, registros o peso corporal</string>
     <string name="todo_empty">Tu lista de tareas está vacía</string>
     <string name="todo_deleted">Tarea eliminada</string>
-    <string name="todo_all_added">Todos los ejercicios ya están en la lista</string>
     <string name="todo_drag_to_reorder">Arrastra para reordenar</string>
     <string name="todo_choose_mode">Elegir modo</string>
     <string name="todo_mode_record">Registro</string>
@@ -390,6 +389,9 @@
     <string name="todo_tab_groups">Grupos</string>
     <string name="todo_add_items">Añadir elementos</string>
     <string name="todo_change_item">Cambiar elemento</string>
+    <string name="todo_select">Seleccionar</string>
+    <string name="todo_select_done">Listo</string>
+    <string name="todo_no_groups">Aún no hay grupos</string>
     <string name="todo_repeat_title">Repetir</string>
     <string name="todo_repeat_save">Guardar</string>
     <!-- Notification Channel for Workout Timer -->

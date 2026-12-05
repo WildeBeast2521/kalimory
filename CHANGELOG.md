@@ -12,10 +12,16 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Added
 
+- Select several To Dos to set their repeat days or delete them together. ([#403](https://github.com/WildeBeast2521/kalimory/pull/403))
 - A To Do can be edited: change its item and the days it repeats. ([#401](https://github.com/WildeBeast2521/kalimory/pull/401))
+
+### Changed
+
+- Add items on To Do always offers every kind, and an item can be listed again. ([#403](https://github.com/WildeBeast2521/kalimory/pull/403))
 
 ### Fixed
 
+- Delete in the menu of a To Do that repeats on days works again. ([#403](https://github.com/WildeBeast2521/kalimory/pull/403))
 - Edit program and Edit interval scroll again when the list is longer than the screen. ([#400](https://github.com/WildeBeast2521/kalimory/pull/400))
 
 ## [1.2.0] - 2026-12-05

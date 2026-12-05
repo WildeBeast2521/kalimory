@@ -420,7 +420,6 @@
     <string name="csv_not_recognised">このファイルはグループ、種目、記録、体重のCSVではありません</string>
     <string name="todo_empty">To Do はまだありません</string>
     <string name="todo_deleted">タスクを削除しました</string>
-    <string name="todo_all_added">すべての種目が追加済みです</string>
     <string name="todo_drag_to_reorder">ドラッグで並び替え</string>
     <string name="todo_choose_mode">モード選択</string>
     <string name="todo_mode_record">記録</string>
@@ -434,6 +433,9 @@
     <string name="todo_tab_groups">グループ</string>
     <string name="todo_add_items">追加</string>
     <string name="todo_change_item">項目を変更</string>
+    <string name="todo_select">選択</string>
+    <string name="todo_select_done">完了</string>
+    <string name="todo_no_groups">グループはまだありません</string>
     <string name="todo_repeat_title">繰り返し設定</string>
     <string name="todo_repeat_save">保存</string>
     <!-- Notification Channel for Workout Timer -->
