@@ -21,6 +21,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Fixed
 
+- A deleted To Do is gone for good even if you leave the screen before the Undo message ends. ([#404](https://github.com/WildeBeast2521/kalimory/pull/404))
 - Delete in the menu of a To Do that repeats on days works again. ([#403](https://github.com/WildeBeast2521/kalimory/pull/403))
 - Edit program and Edit interval scroll again when the list is longer than the screen. ([#400](https://github.com/WildeBeast2521/kalimory/pull/400))
 
