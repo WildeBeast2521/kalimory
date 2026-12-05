@@ -1,0 +1,1 @@
+Edit program and Edit interval scroll again. A To Do can be edited, several can be selected to set their days or delete them, and an item can be listed again. A deleted To Do or body weight now stays deleted, and Undo brings it back. Delete works for To Dos that repeat on days.
