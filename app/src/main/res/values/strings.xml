@@ -450,6 +450,7 @@
     <string name="todo_tab_programs">Programs</string>
     <string name="todo_tab_intervals">Intervals</string>
     <string name="todo_add_items">Add items</string>
+    <string name="todo_change_item">Change item</string>
     <string name="todo_repeat_title">Repeat</string>
     <string name="todo_repeat_save">Save</string>
     <!-- Notification Channel for Workout Timer -->

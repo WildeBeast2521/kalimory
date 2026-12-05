@@ -108,7 +108,7 @@ fontWeight	ui/screens/ProgramListScreen.kt	2
 fontWeight	ui/screens/RecordScreen.kt	12
 fontWeight	ui/screens/SettingsScreenNew.kt	1
 fontWeight	ui/screens/ShareHubScreen.kt	17
-fontWeight	ui/screens/ToDoScreen.kt	17
+fontWeight	ui/screens/ToDoScreen.kt	16
 fontWeight	ui/screens/WorkoutScreen.kt	9
 fontWeight	ui/screens/WorkoutSetCard.kt	2
 fontWeight	ui/screens/view/CalendarView.kt	7

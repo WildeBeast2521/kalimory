@@ -419,6 +419,7 @@
     <string name="todo_tab_intervals">Інтервали</string>
     <string name="todo_tab_groups">Групи</string>
     <string name="todo_add_items">Додати елементи</string>
+    <string name="todo_change_item">Змінити елемент</string>
     <string name="todo_repeat_title">Повтор</string>
     <string name="todo_repeat_save">Зберегти</string>
     <string name="get_ready">Приготуйтеся</string>
