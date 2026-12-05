@@ -21,8 +21,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.LoadingIndicator
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
 import androidx.activity.compose.BackHandler
@@ -172,14 +170,12 @@ fun IntervalEditScreen(
         (rounds.toIntOrNull() ?: 0) > 0 &&
         (roundRestSeconds.toIntOrNull() ?: 0) >= 0
 
-    val topBarScroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     Scaffold(
-        modifier = Modifier.nestedScroll(topBarScroll.nestedScrollConnection),
         topBar = {
             CalmTopBar(
                 title = stringResource(if (programId == null) R.string.new_interval_program else R.string.edit_interval_program),
                 onBack = { handleBackPress() },
-                scrollBehavior = topBarScroll,
+                scrollBehavior = null,
                 compact = true,
             ) {
                 TopBarAction(stringResource(R.string.save), enabled = isValid && !saving) { saveProgram() }
