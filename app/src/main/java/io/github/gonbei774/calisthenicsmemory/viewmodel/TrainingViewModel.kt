@@ -680,10 +680,21 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
     fun addTodoTaskGroups(groupIds: List<Long>) = addTodo(TodoTask.TYPE_GROUP, groupIds)
     fun addTodoTaskIntervals(intervalProgramIds: List<Long>) = addTodo(TodoTask.TYPE_INTERVAL, intervalProgramIds)
 
-    fun deleteTodoTask(taskId: Long) {
+    /** Deletes at once, so leaving the screen cannot cancel it; Undo puts the same rows back with [restoreTodoTasks]. */
+    fun deleteTodoTasks(taskIds: List<Long>) {
         viewModelScope.launch {
             try {
-                todoTaskDao.deleteById(taskId)
+                taskIds.forEach { todoTaskDao.deleteById(it) }
+            } catch (e: Exception) {
+                _snackbarMessage.value = UiMessage.ErrorOccurred
+            }
+        }
+    }
+
+    fun restoreTodoTasks(tasks: List<TodoTask>) {
+        viewModelScope.launch {
+            try {
+                tasks.forEach { todoTaskDao.insert(it) }
             } catch (e: Exception) {
                 _snackbarMessage.value = UiMessage.ErrorOccurred
             }
