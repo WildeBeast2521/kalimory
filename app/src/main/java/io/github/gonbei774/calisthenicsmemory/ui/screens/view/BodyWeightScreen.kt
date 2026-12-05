@@ -80,6 +80,7 @@ fun BodyWeightScreen(viewModel: TrainingViewModel, onNavigateBack: () -> Unit) {
         today = rememberToday(),
         onSave = { date, grams, replacing -> viewModel.saveBodyWeight(date, grams, replacing) },
         onDelete = { viewModel.deleteBodyWeight(it.id) },
+        onRestore = { viewModel.restoreBodyWeight(it) },
         onNavigateBack = onNavigateBack,
         footer = {
             // The entries the latest import added can be taken back as a whole; typed and edited ones never are.
@@ -100,6 +101,7 @@ internal fun BodyWeightContent(
     today: LocalDate,
     onSave: (LocalDate, Int, BodyWeight?) -> Unit,
     onDelete: (BodyWeight) -> Unit,
+    onRestore: (BodyWeight) -> Unit,
     onNavigateBack: () -> Unit,
     /** Shown under the list, for example while an import can be undone. */
     footer: @Composable () -> Unit = {},
@@ -107,21 +109,20 @@ internal fun BodyWeightContent(
     val locale = LocalConfiguration.current.locales[0]
     // The entry being edited by id, or -1 for a new one; null while no dialog is open.
     var editingId by rememberSaveable { mutableStateOf<Long?>(null) }
-    // A deleted entry leaves the list at once and is removed for real only when Undo is not tapped.
-    var hidden by remember { mutableStateOf(emptySet<Long>()) }
+    // A swipe can report twice; a second report must not delete again or replace the snackbar that offers Undo.
+    val justDeleted = remember { mutableSetOf<Long>() }
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val deletedText = stringResource(R.string.body_weight_deleted)
     val undoText = stringResource(R.string.undo)
-    val shown = weights.filter { it.id !in hidden }
+    val shown = weights
     val delete: (BodyWeight) -> Unit = delete@{ entry ->
-        // A swipe can report twice; a second report must not replace the snackbar that offers Undo.
-        if (entry.id in hidden) return@delete
-        hidden = hidden + entry.id
+        if (!justDeleted.add(entry.id)) return@delete
+        // Gone from the database at once: waiting for the snackbar to end lost the delete when the screen was left meanwhile.
+        onDelete(entry)
         scope.launch {
-            val undone = snackbar.showUndo(deletedText, undoText)
-            if (!undone) onDelete(entry)
-            hidden = hidden - entry.id
+            if (snackbar.showUndo(deletedText, undoText)) onRestore(entry)
+            justDeleted.remove(entry.id)
         }
     }
     val topBarScroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
