@@ -49,6 +49,7 @@ import io.github.gonbei774.calisthenicsmemory.data.v2.WorkoutSourceType
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -763,10 +764,12 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
     suspend fun hasRecordOnDate(exerciseId: Long, date: String): Boolean =
         CompatibilityHistory.hasSetOn(database, exerciseId, LocalDate.parse(date), ZoneId.systemDefault())
 
-    fun updateTodoRepeatDays(taskId: Long, repeatDays: String) {
+    fun updateTodoTask(taskId: Long, referenceId: Long, repeatDays: String) {
         viewModelScope.launch {
             try {
-                todoTaskDao.updateRepeatDays(taskId, repeatDays)
+                val task = todoTaskDao.getAllTasks().first().firstOrNull { it.id == taskId } ?: return@launch
+                if (task.referenceId == referenceId) todoTaskDao.updateRepeatDays(taskId, repeatDays)
+                else todoTaskDao.updateTarget(taskId, referenceId, repeatDays)
             } catch (e: Exception) {
                 _snackbarMessage.value = UiMessage.ErrorOccurred
             }

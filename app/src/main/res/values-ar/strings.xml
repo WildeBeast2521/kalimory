@@ -678,6 +678,7 @@
     <string name="todo_tab_programs">البرامج</string>
     <string name="todo_tab_intervals">الفترات</string>
     <string name="todo_add_items">إضافة عناصر</string>
+    <string name="todo_change_item">تغيير العنصر</string>
     <string name="todo_repeat_title">التكرار</string>
     <string name="todo_repeat_save">حفظ</string>
     <string name="notification_channel_workout">مؤقت التمرين</string>

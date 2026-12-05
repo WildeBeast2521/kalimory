@@ -40,6 +40,10 @@ interface TodoTaskDao {
     @Query("UPDATE todo_tasks SET repeatDays = :repeatDays WHERE id = :id")
     suspend fun updateRepeatDays(id: Long, repeatDays: String)
 
+    // A To Do pointed at another item starts fresh: the old item's completion date does not carry over.
+    @Query("UPDATE todo_tasks SET referenceId = :referenceId, repeatDays = :repeatDays, lastCompletedDate = NULL WHERE id = :id")
+    suspend fun updateTarget(id: Long, referenceId: Long, repeatDays: String)
+
     @Query("UPDATE todo_tasks SET lastCompletedDate = :date WHERE type = :type AND referenceId = :referenceId")
     suspend fun updateLastCompletedDate(type: String, referenceId: Long, date: String)
 
