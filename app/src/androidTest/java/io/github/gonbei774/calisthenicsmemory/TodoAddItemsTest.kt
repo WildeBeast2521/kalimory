@@ -22,13 +22,14 @@ import java.time.LocalDate
 import io.github.gonbei774.calisthenicsmemory.ui.screens.ToDoScreen
 import io.github.gonbei774.calisthenicsmemory.ui.theme.CalisthenicsMemoryTheme
 import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/** Add items offers every kind, an item can be listed again, and a To Do that repeats can be deleted from its menu. */
+/** Add items offers every kind, an item can be listed again, and a To Do that repeats can be deleted from its menu, and Undo restores it. */
 @RunWith(AndroidJUnit4::class)
 class TodoAddItemsTest {
     @get:Rule
@@ -66,6 +67,10 @@ class TodoAddItemsTest {
         rule.onNodeWithContentDescription(context.getString(R.string.menu)).performClick()
         rule.onNodeWithText(context.getString(R.string.delete)).performClick()
         rule.onAllNodesWithText(name).assertCountEquals(0)
+        // Gone from the database at once, not after the Undo snackbar: leaving the screen meanwhile used to keep it.
+        rule.waitUntil(10_000) { runBlocking { database.todoTaskDao().getAllTasks().first().none { it.referenceId == exerciseId } } }
+        rule.onNodeWithText(context.getString(R.string.undo)).performClick()
+        rule.waitUntil(10_000) { rule.onAllNodesWithTextCount(name) > 0 }
     }
 
     @Test
