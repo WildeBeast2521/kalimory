@@ -104,22 +104,22 @@ fun ToDoScreen(
     onNavigateToIntervalPreview: (Long) -> Unit
 ) {
     val allTodoTasks by viewModel.todoTasks.collectAsState()
-    // A deleted task leaves the list at once and is removed for real only when Undo is not tapped.
-    var hiddenTasks by remember { mutableStateOf(emptySet<Long>()) }
-    val todoTasks = remember(allTodoTasks, hiddenTasks) { allTodoTasks.filter { it.id !in hiddenTasks } }
+    val todoTasks = allTodoTasks
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val taskDeletedText = stringResource(R.string.todo_deleted)
     val undoText = stringResource(R.string.undo)
+    // A swipe can report twice; a second report must not delete again or replace the snackbar that offers Undo.
+    val justDeleted = remember { mutableSetOf<Long>() }
     val deleteTasks: (List<TodoTask>) -> Unit = delete@{ tasks ->
-        // A swipe can report twice; a second report must not replace the snackbar that offers Undo.
-        val ids = tasks.map { it.id }.filter { it !in hiddenTasks }
-        if (ids.isEmpty()) return@delete
-        hiddenTasks = hiddenTasks + ids
+        val fresh = tasks.filter { it.id !in justDeleted }
+        if (fresh.isEmpty()) return@delete
+        justDeleted.addAll(fresh.map { it.id })
+        // Gone from the database at once: waiting for the snackbar to end lost the delete when the screen was left meanwhile.
+        viewModel.deleteTodoTasks(fresh.map { it.id })
         scope.launch {
-            val undone = snackbar.showUndo(taskDeletedText, undoText)
-            if (!undone) ids.forEach { viewModel.deleteTodoTask(it) }
-            hiddenTasks = hiddenTasks - ids.toSet()
+            if (snackbar.showUndo(taskDeletedText, undoText)) viewModel.restoreTodoTasks(fresh)
+            justDeleted.removeAll(fresh.map { it.id }.toSet())
         }
     }
     val deleteTask: (TodoTask) -> Unit = { deleteTasks(listOf(it)) }
