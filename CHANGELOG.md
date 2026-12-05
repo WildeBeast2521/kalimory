@@ -10,6 +10,10 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ## [Unreleased]
 
+### Fixed
+
+- Edit program and Edit interval scroll again when the list is longer than the screen. ([#400](https://github.com/WildeBeast2521/kalimory/pull/400))
+
 ## [1.2.0] - 2026-12-05
 
 ### Added
