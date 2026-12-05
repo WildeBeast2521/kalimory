@@ -4,6 +4,9 @@ package io.github.gonbei774.calisthenicsmemory.ui.screens
 
 import androidx.compose.material3.Icon
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.ListRow
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.AppSheet
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.ui.semantics.Role
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.annotation.StringRes
@@ -38,7 +41,6 @@ import io.github.gonbei774.calisthenicsmemory.ui.components.common.AppFab
 import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.CalmSearchField
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.CalmTopBar
-import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.aspectRatio
@@ -329,12 +331,42 @@ fun ToDoScreen(
     }
 
     // Delete confirmation dialog
-    // Repeat days dialog
+    // Edit sheet: the item a To Do points at, and the days it repeats
     repeatDialogTask?.let { task ->
-        RepeatDaysDialog(
+        fun idsOf(type: String) = todoTasks.filter { it.type == type && it.id != task.id }.map { it.referenceId }.toSet()
+        val kind: Int
+        val current: Pair<String, String?>?
+        val choices: List<Pair<Long, String>>
+        when (task.type) {
+            TodoTask.TYPE_GROUP -> {
+                kind = R.string.todo_tab_groups
+                current = groupMap[task.referenceId]?.let { it.name to null }
+                choices = groups.filter { it.id !in idsOf(task.type) }.map { it.id to it.name }
+            }
+            TodoTask.TYPE_PROGRAM -> {
+                kind = R.string.todo_tab_programs
+                current = programMap[task.referenceId]?.let { it.name to null }
+                choices = programs.filter { it.id !in idsOf(task.type) }.map { it.id to it.name }
+            }
+            TodoTask.TYPE_INTERVAL -> {
+                kind = R.string.todo_tab_intervals
+                current = intervalProgramMap[task.referenceId]?.let { it.name to null }
+                choices = intervalPrograms.filter { it.id !in idsOf(task.type) }.map { it.id to it.name }
+            }
+            else -> {
+                kind = R.string.todo_tab_exercises
+                current = exerciseMap[task.referenceId]?.let { it.name to null }
+                choices = exercises.filter { it.id !in idsOf(task.type) }.map { it.id to it.name }
+            }
+        }
+        EditTaskSheet(
+            kindLabel = stringResource(kind),
+            currentName = current?.first,
             currentRepeatDays = task.repeatDays,
-            onSave = { newRepeatDays ->
-                viewModel.updateTodoRepeatDays(task.id, newRepeatDays)
+            currentId = task.referenceId,
+            choices = choices,
+            onSave = { newId, newRepeatDays ->
+                viewModel.updateTodoTask(task.id, newId, newRepeatDays)
                 repeatDialogTask = null
             },
             onDismiss = { repeatDialogTask = null }
@@ -1334,47 +1366,59 @@ private fun RepeatDaysLabel(repeatDays: String) {
     )
 }
 
+/** Edit a To Do: change the item it points at (among those not already listed) and the days it repeats. */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun RepeatDaysDialog(
+private fun EditTaskSheet(
+    kindLabel: String,
+    currentName: String?,
     currentRepeatDays: String,
-    onSave: (String) -> Unit,
+    currentId: Long,
+    choices: List<Pair<Long, String>>,
+    onSave: (Long, String) -> Unit,
     onDismiss: () -> Unit
 ) {
     val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
-    var selectedDays by remember(currentRepeatDays) {
-        val initial = if (currentRepeatDays.isEmpty()) emptySet()
-        else TodoTask.parseRepeatDays(currentRepeatDays).toSet()
-        mutableStateOf(initial)
-    }
+    var selectedDays by remember(currentRepeatDays) { mutableStateOf(TodoTask.parseRepeatDays(currentRepeatDays).toSet()) }
+    var itemId by remember(currentId) { mutableStateOf(currentId) }
+    var changing by remember { mutableStateOf(false) }
+    val itemName = choices.firstOrNull { it.first == itemId }?.second ?: currentName.takeIf { itemId == currentId }
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = {
-            Text(
-                text = stringResource(R.string.todo_repeat_title),
-                color = MaterialTheme.colorScheme.onSurface,
-                fontWeight = FontWeight.Bold
+    AppSheet(onDismissRequest = onDismiss, title = stringResource(R.string.edit)) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = Spacing.l)) {
+            ListRow(
+                title = itemName ?: kindLabel,
+                supporting = if (itemName != null) kindLabel else null,
+                onClick = if (choices.isNotEmpty()) { { changing = !changing } } else null,
+                trailing = if (choices.isNotEmpty()) {
+                    { Icon(if (changing) AppIcons.ExpandMore else AppIcons.Forward, contentDescription = stringResource(R.string.todo_change_item)) }
+                } else null,
             )
-        },
-        text = {
-            // Seven equal circles that shrink to fit narrow dialogs instead of clipping the last day.
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
+            if (changing) {
+                choices.forEach { (id, name) ->
+                    ListRow(
+                        title = name,
+                        modifier = Modifier.selectable(selected = id == itemId, role = Role.RadioButton, onClick = { itemId = id; changing = false }),
+                        trailing = { RadioButton(selected = id == itemId, onClick = null) },
+                    )
+                }
+            }
+            Text(
+                stringResource(R.string.todo_repeat_title),
+                Modifier.padding(horizontal = Spacing.l).padding(top = Spacing.m, bottom = Spacing.s),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            // Seven equal circles that shrink to fit narrow screens instead of clipping the last day.
+            Row(Modifier.fillMaxWidth().padding(horizontal = Spacing.l), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 // In display order from the chosen first day; stored numbers stay ISO (Monday = 1).
                 weekDaysFrom(firstDayOfWeek()).map { it.value }.forEach { dayNum ->
-                    val dayOfWeek = java.time.DayOfWeek.of(dayNum)
-                    val dayName = dayOfWeek.getDisplayName(java.time.format.TextStyle.NARROW, locale)
+                    val dayName = java.time.DayOfWeek.of(dayNum).getDisplayName(java.time.format.TextStyle.NARROW, locale)
                     val isSelected = dayNum in selectedDays
-
                     Surface(
                         modifier = Modifier.weight(1f).aspectRatio(1f),
                         shape = CircleShape,
                         color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh,
-                        onClick = {
-                            selectedDays = if (isSelected) selectedDays - dayNum else selectedDays + dayNum
-                        }
+                        onClick = { selectedDays = if (isSelected) selectedDays - dayNum else selectedDays + dayNum }
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Text(
@@ -1387,19 +1431,12 @@ private fun RepeatDaysDialog(
                     }
                 }
             }
-        },
-        confirmButton = {
-            Button(onClick = {
-                val result = selectedDays.sorted().joinToString(",")
-                onSave(result)
-            }) {
-                Text(stringResource(R.string.todo_repeat_save))
-            }
-        },
-        dismissButton = {
-            OutlinedButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
+            Button(
+                onClick = { onSave(itemId, selectedDays.sorted().joinToString(",")) },
+                modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.l).padding(top = Spacing.l),
+            ) { Text(stringResource(R.string.todo_repeat_save)) }
         }
-    )
+    }
 }
 
 /** A task's actions, visible on every card (long-press and swipe stay as shortcuts). */
@@ -1407,7 +1444,7 @@ private fun RepeatDaysDialog(
 private fun TaskMenu(onRepeat: () -> Unit, onDelete: () -> Unit) {
     RowMenu(
         listOf(
-            RowAction(stringResource(R.string.todo_repeat_title), AppIcons.Repeat, onRepeat),
+            RowAction(stringResource(R.string.edit), AppIcons.Edit, onRepeat),
             RowAction(stringResource(R.string.delete), AppIcons.Delete, onDelete, destructive = true),
         )
     )
