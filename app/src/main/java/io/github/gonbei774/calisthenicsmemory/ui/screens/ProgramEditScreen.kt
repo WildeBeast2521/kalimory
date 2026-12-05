@@ -8,8 +8,6 @@ import io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingsCard
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.ExercisePicker
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.TopBarAction
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.CalmTopBar
-import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.LoadingIndicator
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
 import androidx.activity.compose.BackHandler
@@ -182,14 +180,12 @@ fun ProgramEditScreen(
     val hasIncompleteExercises = programExercises.any { it.sets == 0 }
     val isValid = name.isNotBlank() && programExercises.isNotEmpty() && !hasIncompleteExercises
 
-    val topBarScroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     Scaffold(
-        modifier = Modifier.nestedScroll(topBarScroll.nestedScrollConnection),
         topBar = {
             CalmTopBar(
                 title = stringResource(if (programId == null) R.string.new_program else R.string.edit_program),
                 onBack = { handleBackPress() },
-                scrollBehavior = topBarScroll,
+                scrollBehavior = null,
                 compact = true,
             ) {
                 TopBarAction(stringResource(R.string.save), enabled = isValid && !saving) { saveProgram() }
