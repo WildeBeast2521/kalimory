@@ -41,7 +41,7 @@ class BodyWeightScreenTest {
         RuntimeEnvironment.setFontScale(scale)
         compose.setContent {
             CompositionLocalProvider(LocalLayoutDirection provides if (rtl) LayoutDirection.Rtl else LayoutDirection.Ltr) {
-                CalisthenicsMemoryTheme { BodyWeightContent(list, LocalDate.of(2026, 11, 26), { _, _, _ -> }, { deleted += it }, {}) }
+                CalisthenicsMemoryTheme { BodyWeightContent(list, LocalDate.of(2026, 11, 26), { _, _, _ -> }, { deleted += it }, {}, {}) }
             }
         }
         repeat(2) { compose.waitForIdle(); Thread.sleep(150) }

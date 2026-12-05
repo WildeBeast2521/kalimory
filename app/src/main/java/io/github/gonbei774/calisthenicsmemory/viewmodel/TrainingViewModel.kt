@@ -180,8 +180,17 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
+    /** Deletes at once, so leaving the screen cannot cancel it; Undo puts the entry back with [restoreBodyWeight]. */
     fun deleteBodyWeight(id: Long) {
         viewModelScope.launch { database.bodyWeightDao().delete(id) }
+    }
+
+    fun restoreBodyWeight(entry: BodyWeight) {
+        viewModelScope.launch {
+            val dao = database.bodyWeightDao()
+            // A weight typed for that day since the delete wins: one entry per day.
+            if (dao.onDate(entry.date) == null) dao.insert(entry)
+        }
     }
 
     // Exercise Groups

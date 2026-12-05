@@ -57,6 +57,8 @@ class BodyWeightTest {
         // The whole row is the swipe target, not just its text.
         rule.onNode(hasClickAction() and hasText("70 kg")).performTouchInput { swipeLeft() }
         rule.waitUntil(10_000) { rule.onAllNodes(hasText(text(R.string.undo))).fetchSemanticsNodes().isNotEmpty() }
+        // Gone from the database at once, not after the snackbar: leaving the screen meanwhile used to keep it.
+        rule.waitUntil(10_000) { runBlocking { database.backupDao().bodyWeights() }.isEmpty() }
         rule.onNodeWithText(text(R.string.undo)).performClick()
         rule.waitUntil(10_000) { rule.onAllNodes(hasText("70 kg")).fetchSemanticsNodes().isNotEmpty() }
         check(runBlocking { database.backupDao().bodyWeights() }.size == 1) { "Undo must keep the entry" }
