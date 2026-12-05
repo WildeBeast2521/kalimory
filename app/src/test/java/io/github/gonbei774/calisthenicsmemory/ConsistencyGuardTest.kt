@@ -117,6 +117,15 @@ class ConsistencyGuardTest {
         assertTrue("Use AppFab instead: $offenders", offenders.isEmpty())
     }
 
+    @Test fun `a compact top bar has no scroll behaviour to connect`() {
+        // The compact bar never sets the behaviour's height limit, so a connected one swallowed every upward swipe and the list could not scroll.
+        val offenders = kotlin.filter { f ->
+            val text = f.readText()
+            "compact = true" in text && "TopAppBarDefaults.exitUntilCollapsedScrollBehavior" in text
+        }.map { it.name }
+        assertTrue("A screen with compact = true passes scrollBehavior = null and does not nestedScroll it: $offenders", offenders.isEmpty())
+    }
+
     @Test fun `the keyboard is applied once, by the shared helper`() {
         // A screen padding for the keyboard on its own counted it twice (#280).
         val offenders = uses(Regex("""imePadding\(|WindowInsets\.ime\b|isImeVisible"""), except = setOf("KeyboardInsets.kt"))
