@@ -646,7 +646,6 @@
     <string name="csv_not_recognised">Этот файл не является CSV групп, упражнений, записей или веса тела</string>
     <string name="todo_empty">Список дел пока пуст</string>
     <string name="todo_deleted">Задача удалена</string>
-    <string name="todo_all_added">Все упражнения уже в списке</string>
     <string name="todo_drag_to_reorder">Перетащите, чтобы изменить порядок</string>
     <string name="todo_choose_mode">Выберите режим</string>
     <string name="todo_mode_record">Запись</string>
@@ -663,6 +662,9 @@
     <string name="todo_tab_intervals">Интервалы</string>
     <string name="todo_add_items">Добавить</string>
     <string name="todo_change_item">Сменить элемент</string>
+    <string name="todo_select">Выбрать</string>
+    <string name="todo_select_done">Готово</string>
+    <string name="todo_no_groups">Групп пока нет</string>
     <string name="todo_repeat_title">Повтор</string>
     <string name="todo_repeat_save">Сохранить</string>
     <string name="notification_channel_workout">Таймер тренировки</string>

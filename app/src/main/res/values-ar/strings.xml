@@ -660,7 +660,6 @@
     <string name="csv_not_recognised">هذا الملف ليس ملف CSV للمجموعات أو التمارين أو السجلات أو وزن الجسم</string>
     <string name="todo_empty">قائمة المهام فارغة</string>
     <string name="todo_deleted">تم حذف المهمة</string>
-    <string name="todo_all_added">كل التمارين في القائمة بالفعل</string>
     <string name="todo_drag_to_reorder">اسحب لإعادة الترتيب</string>
     <string name="todo_choose_mode">اختر الوضع</string>
     <string name="todo_mode_record">تسجيل</string>
@@ -679,6 +678,9 @@
     <string name="todo_tab_intervals">الفترات</string>
     <string name="todo_add_items">إضافة عناصر</string>
     <string name="todo_change_item">تغيير العنصر</string>
+    <string name="todo_select">تحديد</string>
+    <string name="todo_select_done">تم</string>
+    <string name="todo_no_groups">لا توجد مجموعات بعد</string>
     <string name="todo_repeat_title">التكرار</string>
     <string name="todo_repeat_save">حفظ</string>
     <string name="notification_channel_workout">مؤقت التمرين</string>

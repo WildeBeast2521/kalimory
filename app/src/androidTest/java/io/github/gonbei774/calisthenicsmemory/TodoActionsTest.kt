@@ -55,6 +55,17 @@ class TodoActionsTest {
     }
 
     @Test
+    fun anItemListedTwiceIsCompletedOneEntryAtATime() = runBlocking {
+        val once = todos.insert(TodoTask(type = TodoTask.TYPE_PROGRAM, referenceId = 7, sortOrder = 0))
+        val daily = todos.insert(TodoTask(type = TodoTask.TYPE_PROGRAM, referenceId = 7, sortOrder = 1, repeatDays = "1,2,3,4,5,6,7"))
+        actions.complete(TodoTask.TYPE_PROGRAM, 7, today, zone)
+        val left = todos.getAllTasks().first()
+        assertEquals(listOf(daily), left.map { it.id })
+        assertEquals(today.toString(), left.single().lastCompletedDate)
+        assertNull(todos.getAllTasks().first().firstOrNull { it.id == once })
+    }
+
+    @Test
     fun newEntriesGoAtTheEndInOrder() = runBlocking {
         actions.add(TodoTask.TYPE_PROGRAM, listOf(9))
         actions.add(TodoTask.TYPE_EXERCISE, listOf(3, 1, 2))

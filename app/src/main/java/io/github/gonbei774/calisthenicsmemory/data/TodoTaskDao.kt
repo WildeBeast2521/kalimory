@@ -47,6 +47,12 @@ interface TodoTaskDao {
     @Query("UPDATE todo_tasks SET lastCompletedDate = :date WHERE type = :type AND referenceId = :referenceId")
     suspend fun updateLastCompletedDate(type: String, referenceId: Long, date: String)
 
+    @Query("UPDATE todo_tasks SET lastCompletedDate = :date WHERE id = :id")
+    suspend fun updateLastCompletedDateById(id: Long, date: String)
+
+    @Query("SELECT * FROM todo_tasks WHERE type = :type AND referenceId = :referenceId ORDER BY sortOrder ASC")
+    suspend fun getTasksByReference(type: String, referenceId: Long): List<TodoTask>
+
     @Query("SELECT * FROM todo_tasks WHERE type = :type AND referenceId = :referenceId LIMIT 1")
     suspend fun getTaskByReference(type: String, referenceId: Long): TodoTask?
 }
