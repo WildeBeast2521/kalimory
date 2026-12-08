@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.program
 
+import io.github.gonbei774.calisthenicsmemory.data.isSupersetSet
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.Rungs
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.fractionRungs
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.DestructiveButton
@@ -759,6 +760,7 @@ private fun NavigationExerciseCard(
                     NavigationUnilateralSetRow(
                         setNumber = setNumber,
                         totalSets = totalSets,
+                        superset = (rightSet ?: leftSet)?.let { allSets.isSupersetSet(it) } == true,
                         rightSet = rightSet,
                         leftSet = leftSet,
                         exercise = exercise,
@@ -808,6 +810,7 @@ private fun NavigationExerciseCard(
                         setIndex = setIndex,
                         exercise = exercise,
                         totalSets = totalSets,
+                        superset = allSets.isSupersetSet(set),
                         isCurrent = isCurrent,
                         isIsometric = exerciseType == "Isometric",
                         isEditing = isEditing,
@@ -949,6 +952,7 @@ private fun NavigationBilateralSetRow(
     setIndex: Int,
     exercise: Exercise,
     totalSets: Int,
+    superset: Boolean,
     isCurrent: Boolean,
     isIsometric: Boolean,
     isEditing: Boolean,
@@ -1023,7 +1027,7 @@ private fun NavigationBilateralSetRow(
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 Text(
-                    text = stringResource(R.string.set_format, set.setNumber, totalSets),
+                    text = if (superset) stringResource(R.string.set_format, set.roundNumber, set.totalRounds) else stringResource(R.string.set_format, set.setNumber, totalSets),
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = if (isCurrent) FontWeight.SemiBold else FontWeight.Medium,
                     color = when (setStatus) {
@@ -1033,7 +1037,7 @@ private fun NavigationBilateralSetRow(
                     }
                 )
                 // ループ内のセットならラウンドバッジを表示
-                if (set.loopId != null && set.totalRounds > 1) {
+                if (set.loopId != null && set.totalRounds > 1 && !superset) {
                     Box(
                         modifier = Modifier
                             .background(cs.secondary.copy(alpha = 0.3f), RoundedCornerShape(4.dp))
@@ -1078,6 +1082,7 @@ private fun NavigationBilateralSetRow(
 private fun NavigationUnilateralSetRow(
     setNumber: Int,
     totalSets: Int,
+    superset: Boolean,
     rightSet: ProgramWorkoutSet?,
     leftSet: ProgramWorkoutSet?,
     exercise: Exercise,
@@ -1169,7 +1174,12 @@ private fun NavigationUnilateralSetRow(
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 Text(
-                    text = stringResource(R.string.set_format, setNumber, totalSets),
+                    text = if (superset) {
+                        val round = (rightSet ?: leftSet)
+                        stringResource(R.string.set_format, round?.roundNumber ?: setNumber, round?.totalRounds ?: totalSets)
+                    } else {
+                        stringResource(R.string.set_format, setNumber, totalSets)
+                    },
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = if (isCurrent) FontWeight.SemiBold else FontWeight.Medium,
                     color = when (setStatus) {
@@ -1180,7 +1190,7 @@ private fun NavigationUnilateralSetRow(
                 )
                 // ループ内のセットならラウンドバッジを表示（rightSetから取得）
                 val loopSet = rightSet ?: leftSet
-                if (loopSet != null && loopSet.loopId != null && loopSet.totalRounds > 1) {
+                if (loopSet != null && loopSet.loopId != null && loopSet.totalRounds > 1 && !superset) {
                     Box(
                         modifier = Modifier
                             .background(cs.secondary.copy(alpha = 0.3f), RoundedCornerShape(4.dp))

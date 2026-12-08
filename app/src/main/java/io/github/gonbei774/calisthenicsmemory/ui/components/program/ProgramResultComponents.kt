@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.program
 
+import io.github.gonbei774.calisthenicsmemory.data.isSupersetSet
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -93,6 +94,8 @@ internal fun ProgramResultStep(
             session.exercises.forEachIndexed { exerciseIndex, (_, exercise) ->
                 val setsForExercise = session.sets.filter { it.exerciseIndex == exerciseIndex }
                 val totalRounds = setsForExercise.firstOrNull()?.totalRounds ?: 1
+                // In a superset a round is a set, so the rounds are not shown as headers.
+                val superset = setsForExercise.firstOrNull()?.let { session.sets.isSupersetSet(it) } == true
 
                 // 種目名ヘッダー
                 item(key = "header-$exerciseIndex") {
@@ -109,7 +112,7 @@ internal fun ProgramResultStep(
                 val groupedByRound = setsForExercise.groupBy { it.roundNumber }
                 groupedByRound.toSortedMap().forEach { (roundNumber, setsInRound) ->
                     // ラウンドヘッダー（複数ラウンドの場合のみ表示）
-                    if (totalRounds > 1) {
+                    if (totalRounds > 1 && !superset) {
                         item(key = "exercise-$exerciseIndex-round-$roundNumber-header") {
                             Text(
                                 text = stringResource(R.string.loop_round_current, roundNumber, totalRounds),
@@ -129,7 +132,7 @@ internal fun ProgramResultStep(
 
                             item(key = "exercise-$exerciseIndex-round-$roundNumber-set-$setNumber") {
                                 ProgramUnilateralSetItem(
-                                    setNumber = setNumber,
+                                    setNumber = if (superset) roundNumber else setNumber,
                                     rightSet = rightSet,
                                     leftSet = leftSet,
                                     exercise = exercise,
@@ -144,6 +147,7 @@ internal fun ProgramResultStep(
                             item(key = "exercise-$exerciseIndex-round-$roundNumber-set-${set.setNumber}") {
                                 ProgramBilateralSetItem(
                                     set = set,
+                                    number = if (superset) roundNumber else set.setNumber,
                                     exercise = exercise,
                                     showWarmUp = showWarmUp,
                                     showEffort = showEffort,
@@ -329,6 +333,7 @@ internal fun ProgramUnilateralSetItem(
 // Program用 Bilateralセットアイテム
 @Composable
 internal fun ProgramBilateralSetItem(
+    number: Int,
     set: ProgramWorkoutSet,
     exercise: Exercise,
     showWarmUp: Boolean = false,
@@ -354,7 +359,7 @@ internal fun ProgramBilateralSetItem(
             Column(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.fillMaxWidth()) {
                     Text(
-                        text = stringResource(R.string.set_label, set.setNumber),
+                        text = stringResource(R.string.set_label, number),
                         style = MaterialTheme.typography.bodyLarge,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
