@@ -543,6 +543,15 @@
     <string name="loop_round_current">ラウンド %1$d/%2$d</string>
     <string name="round_badge">R%1$d</string>
     <string name="add_loop">ループを追加</string>
+    <string name="add_superset">スーパーセットを追加</string>
+    <string name="superset_pick_title">2つの種目を選択</string>
+    <string name="superset_label">スーパーセット</string>
+    <string name="superset_settings">スーパーセットの設定</string>
+    <string name="superset_sets_label">セット数</string>
+    <string name="superset_rest_label">各セット後の休憩（秒）</string>
+    <plurals name="superset_set_count">
+        <item quantity="other">スーパーセット、%dセット</item>
+    </plurals>
     <string name="loop_label">ループ</string>
     <string name="loop_settings">ループ設定</string>
     <string name="loop_rounds">ラウンド数</string>

@@ -211,16 +211,17 @@ fun LoopSettingsDialog(
     loop: ProgramLoop?,
     onDismiss: () -> Unit,
     onSave: (rounds: Int, restBetweenRounds: Int) -> Unit,
-    onDelete: (() -> Unit)? = null
+    onDelete: (() -> Unit)? = null,
+    superset: Boolean = false
 ) {
     var rounds by remember(loop) { mutableStateOf(loop?.rounds?.toString() ?: "3") }
     var restBetweenRounds by remember(loop) { mutableStateOf(loop?.restBetweenRounds?.toString() ?: "60") }
 
     // A form collects input, so it is a sheet (docs/ux.md).
-    AppSheet(onDismissRequest = onDismiss, title = stringResource(R.string.loop_settings)) {
+    AppSheet(onDismissRequest = onDismiss, title = stringResource(if (superset) R.string.superset_settings else R.string.loop_settings)) {
         Column(Modifier.padding(horizontal = Spacing.l).keyboardInsets(), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
                 LabelledNumberStepper(
-                    label = stringResource(R.string.loop_rounds),
+                    label = stringResource(if (superset) R.string.superset_sets_label else R.string.loop_rounds),
                     value = rounds,
                     onValueChange = { rounds = it },
                     range = 1..99,
@@ -228,7 +229,7 @@ fun LoopSettingsDialog(
                 )
 
                 LabelledNumberStepper(
-                    label = stringResource(R.string.loop_rest_between_rounds),
+                    label = stringResource(if (superset) R.string.superset_rest_label else R.string.loop_rest_between_rounds),
                     value = restBetweenRounds,
                     onValueChange = { restBetweenRounds = it },
                     range = 0..600,
