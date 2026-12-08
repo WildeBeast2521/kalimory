@@ -1,5 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.program
 
+import io.github.gonbei774.calisthenicsmemory.data.isSupersetSet
+import io.github.gonbei774.calisthenicsmemory.data.setPosition
 import androidx.compose.runtime.getValue
 import io.github.gonbei774.calisthenicsmemory.service.WorkoutCommands
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.rememberCountdownHaptics
@@ -225,6 +227,7 @@ internal fun ProgramIntervalStep(
     fun sameSet(other: ProgramWorkoutSet?) = other != null && other.exerciseIndex == currentSet.exerciseIndex &&
         other.roundNumber == currentSet.roundNumber && other.setNumber == currentSet.setNumber
     val rating = showEffort && currentSet.isCompleted && !sameSet(nextSet)
+    val inSuperset = session.sets.isSupersetSet(currentSet)
 
     Column(
         modifier = Modifier
@@ -241,7 +244,7 @@ internal fun ProgramIntervalStep(
             // The one expressive moment: a completed set is acknowledged as the rest begins.
             if (currentSet.isCompleted) {
                 SetDoneBadge(
-                    label = stringResource(R.string.workout_set_done, currentSet.setNumber),
+                    label = stringResource(R.string.workout_set_done, session.sets.setPosition(currentSet).first),
                     modifier = Modifier.padding(top = Spacing.s)
                 )
             }
@@ -249,10 +252,10 @@ internal fun ProgramIntervalStep(
             Spacer(modifier = if (rating) Modifier.height(Spacing.l) else Modifier.weight(1f))
 
             WorkoutStatus(
-                stringResource(if (hasLoopRest) R.string.loop_round_rest else R.string.interval_rest_label),
+                stringResource(if (hasLoopRest && !inSuperset) R.string.loop_round_rest else R.string.interval_rest_label),
                 WorkoutTone.rest
             )
-            if (currentSet.loopId != null && currentSet.totalRounds > 1) {
+            if (currentSet.loopId != null && currentSet.totalRounds > 1 && !inSuperset) {
                 Text(
                     text = stringResource(R.string.loop_round_current, currentSet.roundNumber, currentSet.totalRounds),
                     style = MaterialTheme.typography.titleMedium,
@@ -290,11 +293,7 @@ internal fun ProgramIntervalStep(
             // What comes next: the exercise, and its set within that exercise.
             nextSet?.let { next ->
                 val (_, nextExercise) = session.exercises[next.exerciseIndex]
-                val nextExerciseSets = session.sets
-                    .filter { it.exerciseIndex == next.exerciseIndex && it.roundNumber == next.roundNumber }
-                    .map { it.setNumber }
-                    .distinct()
-                    .size
+                val (nextSetNumber, nextExerciseSets) = session.sets.setPosition(next)
                 Surface(
                     shape = MaterialTheme.shapes.large,
                     color = cs.surfaceContainerLow,
@@ -313,7 +312,7 @@ internal fun ProgramIntervalStep(
                             modifier = Modifier.padding(top = Spacing.xs)
                         )
                         Text(
-                            text = setLabel(next.setNumber, nextExerciseSets, next.side),
+                            text = setLabel(nextSetNumber, nextExerciseSets, next.side),
                             style = MaterialTheme.typography.bodyLarge,
                             color = cs.onSurfaceVariant
                         )
