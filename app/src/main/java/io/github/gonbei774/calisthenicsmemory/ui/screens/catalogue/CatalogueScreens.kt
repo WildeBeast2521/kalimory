@@ -73,6 +73,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.gonbei774.calisthenicsmemory.R
+import io.github.gonbei774.calisthenicsmemory.ui.screens.today.suggestionWhy
+import io.github.gonbei774.calisthenicsmemory.data.progression.Suggestions
+import io.github.gonbei774.calisthenicsmemory.data.progression.Suggestion
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Catalogue
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.CatalogueChain
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.CatalogueSearch
@@ -330,6 +333,15 @@ fun CatalogueChainScreen(viewModel: TrainingViewModel, chainId: String, onNaviga
     val history by viewModel.history.collectAsState()
     val journeyList = remember(exercises, history) { Progressions.journey(chain, exercises, history) }
     val journey = remember(journeyList) { journeyList.associateBy { it.step.id } }
+    val showSuggestions by viewModel.showSuggestions.collectAsState()
+    val ownedEquipment by viewModel.ownedEquipment.collectAsState()
+    val suggestion = remember(exercises, history, unfollowed, ownedEquipment, showSuggestions) {
+        if (showSuggestions && chain.progression) {
+            Suggestions.all(exercises, history, unfollowed, ownedEquipment).firstOrNull { it.chain.id == chain.id }
+        } else {
+            null
+        }
+    }
     val today = rememberToday()
     val climb = remember(journeyList, today) { Climb.of(chain, journeyList, today) }
     CatalogueScaffold(chainName, onNavigateBack) {
@@ -354,7 +366,7 @@ fun CatalogueChainScreen(viewModel: TrainingViewModel, chainId: String, onNaviga
             RowGroup {
                 // Numbered by place in the chain, as Progressions counts "Step 3 of 11"; equal difficulty
                 // would repeat a number.
-                chain.steps.forEachIndexed { index, step -> StepRow(index + 1, step, step.id in linked, journey[step.id], here = index == here) { open = step } }
+                chain.steps.forEachIndexed { index, step -> StepRow(index + 1, step, step.id in linked, journey[step.id], here = index == here, suggestion = suggestion?.takeIf { it.step.id == step.id }) { open = step } }
             }
         }
     }
@@ -457,7 +469,7 @@ private fun LevelBadge(level: Int) {
 }
 
 @Composable
-private fun StepRow(number: Int, step: CatalogueStep, inLibrary: Boolean, journey: StepJourney?, here: Boolean = false, onClick: () -> Unit) {
+private fun StepRow(number: Int, step: CatalogueStep, inLibrary: Boolean, journey: StepJourney?, here: Boolean = false, suggestion: Suggestion? = null, onClick: () -> Unit) {
     // On a long ladder the page opens at the step you are on.
     val requester = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
     if (here) androidx.compose.runtime.LaunchedEffect(Unit) { requester.bringIntoView() }
@@ -480,6 +492,12 @@ private fun StepRow(number: Int, step: CatalogueStep, inLibrary: Boolean, journe
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            // Why this step has the target it has (ADR 0005, decision 5).
+            if (suggestion != null) {
+                val note = if (here) MaterialTheme.colorScheme.onTertiaryContainer else MaterialTheme.colorScheme.onSurfaceVariant
+                Text(stringResource(R.string.catalogue_aim_for, standardText(suggestion.target, step.kind)), style = MaterialTheme.typography.bodyMedium, color = note)
+                Text(suggestionWhy(suggestion), style = MaterialTheme.typography.bodyMedium, color = note)
+            }
             // The user's own climb, from stored dates only (phase 6 trends). Spruce once met (ADR 0004).
             if (journey != null) {
                 val locale = LocalConfiguration.current.locales[0]

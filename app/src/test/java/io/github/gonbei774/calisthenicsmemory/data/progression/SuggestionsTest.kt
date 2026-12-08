@@ -216,4 +216,13 @@ class SuggestionsTest {
         val warmUps = session(1, "2026-09-26", 9, 9, 9).map { it.copy(warmUp = true) }
         assertTrue(reasonFor(chin, real + warmUps) is SuggestionReason.Continue)
     }
+
+    @Test fun `all lists a followed chain even when it was trained today, and leaves an unfollowed one out`() {
+        val exercises = listOf(exercise(1, "pull.chin", 3, 8), exercise(2, "push.full"))
+        val history = session(1, "2026-10-01", 6, 6, 6)
+
+        assertEquals(setOf("pull", "push"), Suggestions.all(exercises, history).map { it.chain.id }.toSet())
+        assertEquals(emptyList<Suggestion>(), Suggestions.forDay(today, exercises.take(1), history))
+        assertEquals(listOf("push"), Suggestions.all(exercises, history, unfollowedChains = setOf("pull")).map { it.chain.id })
+    }
 }
