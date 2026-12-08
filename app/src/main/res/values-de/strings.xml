@@ -703,7 +703,7 @@
         <item quantity="one">Du hast %2$s bei %3$s in %1$d Einheiten erreicht.</item>
         <item quantity="other">Du hast %2$s bei %3$s in %1$d Einheiten erreicht.</item>
     </plurals>
-    <string name="suggestion_why_stalled">In deinen letzten drei Einheiten hier bist du nicht über %1$s hinausgekommen.</string>
+    <string name="suggestion_why_stalled">Keine Steigerung in deinen letzten drei Einheiten hier (die erste war %1$s). Behalte dieses Ziel bei oder mach eine leichtere Einheit.</string>
     <string name="suggestion_lighter_session">Leichtere Einheit: %1$s</string>
     <string name="catalogue_aim_for">Ziel: %1$s</string>
     <string name="suggestion_why_lighter">Eine leichtere Einheit, dort wo diese Stufe beginnt. Die Ziele bauen sich wieder aus dem auf, was du schaffst.</string>
