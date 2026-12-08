@@ -785,6 +785,18 @@
     <string name="nav_check_set">Отметить подход выполненным</string>
     <string name="nav_uncheck_set">Отметить подход невыполненным</string>
     <string name="add_loop">Добавить круг</string>
+    <string name="add_superset">Добавить суперсет</string>
+    <string name="superset_pick_title">Выберите два упражнения</string>
+    <string name="superset_label">Суперсет</string>
+    <string name="superset_settings">Настройки суперсета</string>
+    <string name="superset_sets_label">Подходы</string>
+    <string name="superset_rest_label">Отдых после каждого подхода (с)</string>
+    <plurals name="superset_set_count">
+        <item quantity="one">Суперсет, подходов: %d</item>
+        <item quantity="few">Суперсет, подходов: %d</item>
+        <item quantity="many">Суперсет, подходов: %d</item>
+        <item quantity="other">Суперсет, подходов: %d</item>
+    </plurals>
     <string name="loop_label">Круг</string>
     <string name="loop_settings">Настройки круга</string>
     <string name="loop_rounds">Повторы круга</string>

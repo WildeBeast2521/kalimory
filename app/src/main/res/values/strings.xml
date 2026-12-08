@@ -553,6 +553,16 @@
     <string name="nav_uncheck_set">Mark set as not done</string>
     <!-- Loop Feature -->
     <string name="add_loop">Add loop</string>
+    <string name="add_superset">Add superset</string>
+    <string name="superset_pick_title">Pick two exercises</string>
+    <string name="superset_label">Superset</string>
+    <string name="superset_settings">Superset settings</string>
+    <string name="superset_sets_label">Sets</string>
+    <string name="superset_rest_label">Rest after each set (sec)</string>
+    <plurals name="superset_set_count">
+        <item quantity="one">Superset, %d set</item>
+        <item quantity="other">Superset, %d sets</item>
+    </plurals>
     <string name="loop_label">Loop</string>
     <string name="loop_settings">Loop settings</string>
     <string name="loop_rounds">Rounds</string>

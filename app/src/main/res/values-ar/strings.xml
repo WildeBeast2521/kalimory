@@ -809,6 +809,20 @@
     <string name="nav_check_set">تعليم المجموعة كمكتملة</string>
     <string name="nav_uncheck_set">تعليم المجموعة كغير مكتملة</string>
     <string name="add_loop">إضافة حلقة</string>
+    <string name="add_superset">إضافة مجموعة فائقة</string>
+    <string name="superset_pick_title">اختر تمرينين</string>
+    <string name="superset_label">مجموعة فائقة</string>
+    <string name="superset_settings">إعدادات المجموعة الفائقة</string>
+    <string name="superset_sets_label">المجموعات</string>
+    <string name="superset_rest_label">الراحة بعد كل مجموعة (ث)</string>
+    <plurals name="superset_set_count">
+        <item quantity="zero">مجموعة فائقة، المجموعات: %d</item>
+        <item quantity="one">مجموعة فائقة، المجموعات: %d</item>
+        <item quantity="two">مجموعة فائقة، المجموعات: %d</item>
+        <item quantity="few">مجموعة فائقة، المجموعات: %d</item>
+        <item quantity="many">مجموعة فائقة، المجموعات: %d</item>
+        <item quantity="other">مجموعة فائقة، المجموعات: %d</item>
+    </plurals>
     <string name="loop_label">حلقة</string>
     <string name="loop_settings">إعدادات الحلقة</string>
     <string name="loop_rounds">الجولات</string>

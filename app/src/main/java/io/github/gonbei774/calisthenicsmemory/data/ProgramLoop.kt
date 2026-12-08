@@ -25,3 +25,6 @@ data class ProgramLoop(
     val rounds: Int,
     val restBetweenRounds: Int
 )
+
+/** A superset is a loop of exactly two exercises with one set each: its rounds are the superset's sets. */
+fun isSupersetShape(setsPerExercise: List<Int>) = setsPerExercise.size == 2 && setsPerExercise.all { it == 1 }

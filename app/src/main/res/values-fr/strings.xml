@@ -488,6 +488,17 @@
     <string name="loop_round_current">Tour %1$d/%2$d</string>
     <string name="round_badge">T%1$d</string>
     <string name="add_loop">Ajouter une boucle</string>
+    <string name="add_superset">Ajouter un superset</string>
+    <string name="superset_pick_title">Choisissez deux exercices</string>
+    <string name="superset_label">Superset</string>
+    <string name="superset_settings">Réglages du superset</string>
+    <string name="superset_sets_label">Séries</string>
+    <string name="superset_rest_label">Repos après chaque série (s)</string>
+    <plurals name="superset_set_count">
+        <item quantity="one">Superset, %d série</item>
+        <item quantity="many">Superset, %d séries</item>
+        <item quantity="other">Superset, %d séries</item>
+    </plurals>
     <string name="loop_label">Boucle</string>
     <string name="loop_settings">Paramètres de la boucle</string>
     <string name="loop_rounds">Tours</string>
