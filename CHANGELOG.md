@@ -23,6 +23,16 @@ from which Kalimory was forked; their version numbers are the original app's, no
 - A progression's page and the workout setup also say why a target was suggested. ([#409](https://github.com/WildeBeast2521/kalimory/pull/409))
 - A suggested target on Today says why: your last sets, the weakest one, or the standard you met. ([#407](https://github.com/WildeBeast2521/kalimory/pull/407))
 
+### Fixed
+
+- A stalled step's reason no longer reads as contradicting its target, and offers the lighter session as the alternative. ([#416](https://github.com/WildeBeast2521/kalimory/pull/416))
+- On the workout start screen a superset's badge says "3 sets" under its Superset label, and the Sets and Rest steppers line up. ([#416](https://github.com/WildeBeast2521/kalimory/pull/416))
+- The program overview counts a superset by set (Set 2/3) instead of Round 2/3. ([#415](https://github.com/WildeBeast2521/kalimory/pull/415))
+- A superset's header on the workout start screen wraps instead of running off the edge at large text sizes. ([#415](https://github.com/WildeBeast2521/kalimory/pull/415))
+- Exercises already in a program, interval or workout show ticked in the picker and cannot be added twice. ([#414](https://github.com/WildeBeast2521/kalimory/pull/414))
+- The plus and minus buttons on Settings sit beside the number instead of stretching to the card's edges. ([#414](https://github.com/WildeBeast2521/kalimory/pull/414))
+- A superset's header no longer splits its exercise count across lines. ([#414](https://github.com/WildeBeast2521/kalimory/pull/414))
+
 ## [1.2.1] - 2026-12-05
 
 ### Added
@@ -36,13 +46,6 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Fixed
 
-- A stalled step's reason no longer reads as contradicting its target, and offers the lighter session as the alternative. ([#416](https://github.com/WildeBeast2521/kalimory/pull/416))
-- On the workout start screen a superset's badge says "3 sets" under its Superset label, and the Sets and Rest steppers line up. ([#416](https://github.com/WildeBeast2521/kalimory/pull/416))
-- The program overview counts a superset by set (Set 2/3) instead of Round 2/3. ([#415](https://github.com/WildeBeast2521/kalimory/pull/415))
-- A superset's header on the workout start screen wraps instead of running off the edge at large text sizes. ([#415](https://github.com/WildeBeast2521/kalimory/pull/415))
-- Exercises already in a program, interval or workout show ticked in the picker and cannot be added twice. ([#414](https://github.com/WildeBeast2521/kalimory/pull/414))
-- The plus and minus buttons on Settings sit beside the number instead of stretching to the card's edges. ([#414](https://github.com/WildeBeast2521/kalimory/pull/414))
-- A superset's header no longer splits its exercise count across lines. ([#414](https://github.com/WildeBeast2521/kalimory/pull/414))
 - A deleted body weight is gone for good even if you leave the screen before the Undo message ends. ([#405](https://github.com/WildeBeast2521/kalimory/pull/405))
 - A deleted To Do is gone for good even if you leave the screen before the Undo message ends. ([#404](https://github.com/WildeBeast2521/kalimory/pull/404))
 - Delete in the menu of a To Do that repeats on days works again. ([#403](https://github.com/WildeBeast2521/kalimory/pull/403))
