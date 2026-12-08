@@ -30,7 +30,7 @@ class SuggestionsTest {
         val step = Catalogue.step("push.incline")!!
         val suggestion = Suggestions.forDay(today, listOf(exercise(1, step.id)), emptyList()).single()
 
-        assertEquals(SuggestionReason.FIRST_SESSION, suggestion.reason)
+        assertEquals(SuggestionReason.FirstSession, suggestion.reason)
         assertEquals(step.working, suggestion.target)
     }
 
@@ -38,7 +38,7 @@ class SuggestionsTest {
         val exercises = listOf(exercise(1, "pull.chin", 3, 8))
         val suggestion = Suggestions.forDay(today, exercises, session(1, "2026-09-28", 7, 6, 6, 3)).single()
 
-        assertEquals(SuggestionReason.CONTINUE, suggestion.reason)
+        assertEquals(SuggestionReason.Continue(TargetRule.ADD, listOf(7, 6, 6), extraSets = true), suggestion.reason)
         assertEquals(Standard(3, 7), suggestion.target)
         assertEquals(listOf(7, 6, 6, 3), suggestion.lastSession!!.values)
     }
@@ -55,16 +55,16 @@ class SuggestionsTest {
     @Test fun `a next step that needs equipment the user does not own is not offered, one already in the library always is`() {
         val mastered = session(1, "2026-09-28", 8, 8, 8)
         val notAdded = listOf(exercise(1, "pull.chin", 3, 8))
-        assertEquals(SuggestionReason.NEXT_STEP_NOT_ADDED, Suggestions.forDay(today, notAdded, mastered).single().reason)
+        assertEquals(true, Suggestions.forDay(today, notAdded, mastered).single().reason is SuggestionReason.StandardMet)
         assertEquals(
-            SuggestionReason.NEXT_STEP_NOT_ADDED,
-            Suggestions.forDay(today, notAdded, mastered, ownedEquipment = setOf(Equipment.PULL_UP_BAR)).single().reason,
+            false,
+            (Suggestions.forDay(today, notAdded, mastered, ownedEquipment = setOf(Equipment.PULL_UP_BAR)).single().reason as SuggestionReason.StandardMet).added,
         )
         assertEquals(emptyList<Suggestion>(), Suggestions.forDay(today, notAdded, mastered, ownedEquipment = emptySet()))
 
         // The user's own exercise is shown whatever the profile says.
         val inLibrary = listOf(exercise(1, "pull.chin", 3, 8), exercise(2, "pull.full"))
-        assertEquals(SuggestionReason.NEXT_STEP, Suggestions.forDay(today, inLibrary, mastered, ownedEquipment = emptySet()).single().reason)
+        assertEquals(true, (Suggestions.forDay(today, inLibrary, mastered, ownedEquipment = emptySet()).single().reason as SuggestionReason.StandardMet).added)
     }
 
     @Test fun `a met standard suggests the next step at its working standard`() {
@@ -72,7 +72,7 @@ class SuggestionsTest {
         val exercises = listOf(exercise(1, "pull.chin", 3, 8), exercise(2, next.id))
         val suggestion = Suggestions.forDay(today, exercises, session(1, "2026-09-28", 8, 8, 8)).single()
 
-        assertEquals(SuggestionReason.NEXT_STEP, suggestion.reason)
+        assertEquals(SuggestionReason.StandardMet(Catalogue.step("pull.chin")!!, "Exercise 1", Standard(3, 8), 1, added = true), suggestion.reason)
         assertEquals(next, suggestion.step)
         assertEquals(2L, suggestion.exercise!!.id)
         assertEquals(next.working, suggestion.target)
@@ -81,7 +81,7 @@ class SuggestionsTest {
     @Test fun `a met standard names the next step even before it is added`() {
         val suggestion = Suggestions.forDay(today, listOf(exercise(1, "pull.chin", 3, 8)), session(1, "2026-09-28", 8, 8, 8)).single()
 
-        assertEquals(SuggestionReason.NEXT_STEP_NOT_ADDED, suggestion.reason)
+        assertEquals(false, (suggestion.reason as SuggestionReason.StandardMet).added)
         assertEquals("pull.full", suggestion.step.id)
         assertNull(suggestion.exercise)
     }
@@ -115,7 +115,7 @@ class SuggestionsTest {
         val suggestion = Suggestions.forDay(today, listOf(exercise(1, chin.id)), history).single()
 
         assertTrue(Progressions.meets(StepSession("d", "t", listOf(chin.working.value, chin.working.value, chin.working.value)), chin.working))
-        assertEquals(Catalogue.step("pull.band"), suggestion.easier)
+        assertEquals(Catalogue.step("pull.band"), (suggestion.reason as SuggestionReason.EasierStep).easier)
         // Still a suggestion for the current step: the easier one is only offered.
         assertEquals(chin, suggestion.step)
     }
@@ -151,5 +151,33 @@ class SuggestionsTest {
         val warmUp = session(1, "2026-09-30", 5).map { it.copy(warmUp = true) }
         val chains = Suggestions.forDay(today, exercises, warmUp).map { it.chain.id }
         assertTrue("a warm-up yesterday does not rest the dip: $chains", "dip" in chains)
+    }
+
+    private fun reasonFor(exercise: Exercise, history: List<HistorySet>) =
+        Suggestions.forDay(today, listOf(exercise), history).single().reason
+
+    @Test fun `the rule says what the last session showed`() {
+        val chin = exercise(1, "pull.chin", 3, 8)
+        assertEquals(SuggestionReason.Continue(TargetRule.REACH, listOf(8, 8, 7), false), reasonFor(chin, session(1, "2026-09-28", 8, 8, 7)))
+        assertEquals(SuggestionReason.Continue(TargetRule.FINISH_SETS, listOf(6, 5), false), reasonFor(chin, session(1, "2026-09-28", 6, 5)))
+        assertEquals(SuggestionReason.Continue(TargetRule.ADD, listOf(7, 6, 6), true), reasonFor(chin, session(1, "2026-09-28", 7, 6, 6, 3)))
+    }
+
+    @Test fun `sets with assistance that reach the standard ask for the same without it`() {
+        val assisted = session(1, "2026-09-28", 8, 8, 8).map { it.copy(assistanceG = 10_000) }
+        assertEquals(SuggestionReason.Continue(TargetRule.WITHOUT_ASSISTANCE, listOf(8, 8, 8), false), reasonFor(exercise(1, "pull.chin", 3, 8), assisted))
+    }
+
+    @Test fun `a met standard counts the sessions that met it`() {
+        val exercises = listOf(exercise(1, "pull.chin", 3, 8), exercise(2, "pull.full"))
+        val twice = session(1, "2026-09-20", 8, 8, 8) + session(1, "2026-09-24", 9, 8, 8)
+        val reason = Suggestions.forDay(today, exercises, twice).single().reason as SuggestionReason.StandardMet
+        assertEquals(2, reason.sessions)
+        assertEquals("Exercise 1", reason.metName)
+    }
+
+    @Test fun `warm-up sets do not make a step trained`() {
+        val warmUp = session(1, "2026-09-28", 10).map { it.copy(warmUp = true) }
+        assertEquals(SuggestionReason.FirstSession, reasonFor(exercise(1, "push.incline"), warmUp))
     }
 }

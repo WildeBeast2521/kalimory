@@ -669,11 +669,30 @@
     <string name="weekly_goal_days">%1$d von 7 Tagen</string>
     <string name="today_suggested_title">Heute vorgeschlagen</string>
     <string name="suggestion_target">%1$s, Ziel %2$s</string>
-    <string name="suggestion_first">Erste Einheit auf dieser Stufe</string>
-    <string name="suggestion_last">Letztes Mal: %1$s</string>
-    <string name="suggestion_next_step">Neue Stufe: Du hast den Standard der vorigen erreicht</string>
-    <string name="suggestion_add_next">Bereit für diese Stufe. Füge sie aus dem Katalog hinzu</string>
-    <string name="suggestion_easier">Kommst du nicht weiter? %1$s ist leichter</string>
+    <string name="suggestion_why_two">%1$s %2$s</string>
+    <string name="suggestion_weaker_side">%1$s (schwächere Seite)</string>
+    <string name="suggestion_why_first">Erste Einheit auf dieser Stufe, also starte dort, wo sie beginnt.</string>
+    <string name="suggestion_why_last">Letztes Mal: %1$s.</string>
+    <string name="suggestion_why_add">Der schwächste Satz war %1$s, also ziele auf %2$s in jedem Satz.</string>
+    <string name="suggestion_why_reach">Ziele auf %1$s in jedem Satz, um den Standard zum Weitergehen zu erreichen.</string>
+    <string name="suggestion_why_unassisted">Sätze mit Hilfe zählen nicht für das Weitergehen. Ziele auf %1$s in jedem Satz ohne Hilfe.</string>
+    <string name="suggestion_why_met_once">Du hast %1$s bei %2$s erreicht.</string>
+    <string name="suggestion_why_next_in_library">Das ist deine nächste Stufe.</string>
+    <string name="suggestion_why_next_add">Füge sie aus dem Katalog hinzu, um sie zu beginnen.</string>
+    <string name="suggestion_why_top">Du hast %1$s auf der letzten Stufe dieser Progression erreicht.</string>
+    <string name="suggestion_why_easier_step">Deine letzten zwei Einheiten lagen unter %1$s, wo diese Stufe beginnt. %2$s ist eine leichtere Stufe.</string>
+    <plurals name="suggestion_why_best">
+        <item quantity="one">Dein bester Satz beim letzten Mal: %2$s.</item>
+        <item quantity="other">Deine besten %1$d Sätze beim letzten Mal: %2$s.</item>
+    </plurals>
+    <plurals name="suggestion_why_finish">
+        <item quantity="one">Mache den Satz mit %2$s, bevor du mehr aufbaust.</item>
+        <item quantity="other">Mache alle %1$d Sätze mit %2$s, bevor du mehr aufbaust.</item>
+    </plurals>
+    <plurals name="suggestion_why_met">
+        <item quantity="one">Du hast %2$s bei %3$s in %1$d Einheiten erreicht.</item>
+        <item quantity="other">Du hast %2$s bei %3$s in %1$d Einheiten erreicht.</item>
+    </plurals>
     <string name="suggestion_dismiss">Heute nicht</string>
     <string name="settings_suggestions">Vorschläge auf „Heute“</string>
     <string name="settings_suggestions_description">Schlägt vor, was du aus deinen Progressionen als Nächstes trainierst. Nichts ändert sich, solange du es nicht startest.</string>

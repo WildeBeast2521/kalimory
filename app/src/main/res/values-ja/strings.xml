@@ -703,11 +703,27 @@
     <string name="weekly_goal_days">週%1$d日</string>
     <string name="today_suggested_title">今日のおすすめ</string>
     <string name="suggestion_target">%1$s、目標 %2$s</string>
-    <string name="suggestion_first">このステップの初回</string>
-    <string name="suggestion_last">前回: %1$s</string>
-    <string name="suggestion_next_step">新しいステップ: 前のステップの基準を達成しました</string>
-    <string name="suggestion_add_next">このステップに進めます。カタログから追加してください</string>
-    <string name="suggestion_easier">伸び悩み中? %1$sはより易しい選択肢です</string>
+    <string name="suggestion_why_two">%1$s%2$s</string>
+    <string name="suggestion_weaker_side">%1$s（弱い側）</string>
+    <string name="suggestion_why_first">このステップの初回です。始まりの目標から始めましょう。</string>
+    <string name="suggestion_why_last">前回: %1$s。</string>
+    <string name="suggestion_why_add">最も低かったセットは%1$sでした。全セットで%2$sを目指しましょう。</string>
+    <string name="suggestion_why_reach">次に進む基準を満たすため、全セットで%1$sを目指しましょう。</string>
+    <string name="suggestion_why_unassisted">補助ありのセットは次に進む基準に数えません。補助なしで全セット%1$sを目指しましょう。</string>
+    <string name="suggestion_why_met_once">%2$sで%1$sを達成しました。</string>
+    <string name="suggestion_why_next_in_library">次のステップです。</string>
+    <string name="suggestion_why_next_add">カタログから追加して始めましょう。</string>
+    <string name="suggestion_why_top">この進行の最後のステップで%1$sを達成しました。</string>
+    <string name="suggestion_why_easier_step">直近2回は、このステップの開始基準%1$sに届きませんでした。%2$sはより易しいステップです。</string>
+    <plurals name="suggestion_why_best">
+        <item quantity="other">前回の上位%1$dセット: %2$s。</item>
+    </plurals>
+    <plurals name="suggestion_why_finish">
+        <item quantity="other">増やす前に、%1$dセットすべてを%2$sで行いましょう。</item>
+    </plurals>
+    <plurals name="suggestion_why_met">
+        <item quantity="other">%3$sで%2$sを%1$d回のセッションで達成しました。</item>
+    </plurals>
     <string name="suggestion_dismiss">今日はしない</string>
     <string name="settings_suggestions">「今日」におすすめを表示</string>
     <string name="settings_suggestions_description">プログレッションから次に行う内容を提案します。開始しない限り何も変わりません。</string>
