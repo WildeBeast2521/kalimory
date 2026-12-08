@@ -27,6 +27,7 @@ import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.ProgramExercise
 import io.github.gonbei774.calisthenicsmemory.data.ProgramLoop
+import io.github.gonbei774.calisthenicsmemory.data.isSupersetShape
 import io.github.gonbei774.calisthenicsmemory.ui.theme.*
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
@@ -102,7 +103,11 @@ fun LoopBlock(
                         Icon(AppIcons.Repeat, contentDescription = null, modifier = Modifier.size(18.dp))
                         // Rounds badge
                         Text(
-                            text = pluralStringResource(R.plurals.loop_round_count, loop.rounds, loop.rounds),
+                            text = if (isSupersetShape(exercises.map { it.first.sets })) {
+                                pluralStringResource(R.plurals.superset_set_count, loop.rounds, loop.rounds)
+                            } else {
+                                pluralStringResource(R.plurals.loop_round_count, loop.rounds, loop.rounds)
+                            },
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary,

@@ -50,6 +50,7 @@ import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.ProgramExercise
 import io.github.gonbei774.calisthenicsmemory.data.ProgramExecutionSession
 import io.github.gonbei774.calisthenicsmemory.data.ProgramLoop
+import io.github.gonbei774.calisthenicsmemory.data.isSupersetShape
 import io.github.gonbei774.calisthenicsmemory.data.ProgramWorkoutSet
 import io.github.gonbei774.calisthenicsmemory.ui.theme.*
 import io.github.gonbei774.calisthenicsmemory.util.ProgramTimeEstimator
@@ -947,6 +948,7 @@ private fun ProgramConfirmLoopBlock(
     onUpdateSetAssistanceG: (Int, Int?) -> Unit
 ) {
     val cs = MaterialTheme.colorScheme
+    val isSuperset = isSupersetShape(exercises.map { it.second.sets })
     val chevronRotation by animateFloatAsState(
         targetValue = if (isExpanded) 180f else 0f,
         label = "loopChevron"
@@ -974,7 +976,7 @@ private fun ProgramConfirmLoopBlock(
 
                 // ループ情報
                 Text(
-                    text = stringResource(R.string.loop_label),
+                    text = stringResource(if (isSuperset) R.string.superset_label else R.string.loop_label),
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = cs.tertiary
@@ -989,7 +991,11 @@ private fun ProgramConfirmLoopBlock(
                         .padding(horizontal = 10.dp, vertical = 4.dp)
                 ) {
                     Text(
-                        text = pluralStringResource(R.plurals.loop_round_count, loop.rounds, loop.rounds),
+                        text = if (isSuperset) {
+                            pluralStringResource(R.plurals.superset_set_count, loop.rounds, loop.rounds)
+                        } else {
+                            pluralStringResource(R.plurals.loop_round_count, loop.rounds, loop.rounds)
+                        },
                         style = MaterialTheme.typography.bodySmall,
                         fontWeight = FontWeight.SemiBold,
                         color = cs.secondary

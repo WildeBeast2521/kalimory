@@ -393,6 +393,18 @@
     <string name="loop_current_round">Раунд %1$d/%2$d</string>
     <string name="loop_rest_format">Відпочинок: %d с</string>
     <string name="interval_short">Відпочинок:</string>
+    <string name="add_superset">Додати суперсет</string>
+    <string name="superset_pick_title">Виберіть дві вправи</string>
+    <string name="superset_label">Суперсет</string>
+    <string name="superset_settings">Налаштування суперсету</string>
+    <string name="superset_sets_label">Підходи</string>
+    <string name="superset_rest_label">Відпочинок після кожного підходу (с)</string>
+    <plurals name="superset_set_count">
+        <item quantity="one">Суперсет, підходів: %d</item>
+        <item quantity="few">Суперсет, підходів: %d</item>
+        <item quantity="many">Суперсет, підходів: %d</item>
+        <item quantity="other">Суперсет, підходів: %d</item>
+    </plurals>
     <string name="loop_label">Цикл</string>
     <string name="loop_round_current">Раунд %1$d/%2$d</string>
     <string name="round_badge">Р%1$d</string>

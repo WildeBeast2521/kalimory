@@ -42,6 +42,8 @@ import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.Program
 import io.github.gonbei774.calisthenicsmemory.data.ProgramExercise
 import io.github.gonbei774.calisthenicsmemory.data.ProgramLoop
+import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
+import io.github.gonbei774.calisthenicsmemory.data.isSupersetShape
 import io.github.gonbei774.calisthenicsmemory.data.WorkoutPreferences
 import io.github.gonbei774.calisthenicsmemory.ui.theme.*
 import io.github.gonbei774.calisthenicsmemory.util.ProgramTimeEstimator
@@ -89,6 +91,7 @@ fun ProgramEditScreen(
     var showDiscardConfirmDialog by remember { mutableStateOf(false) }
     var showLoopSettingsDialog by remember { mutableStateOf<ProgramLoop?>(null) }
     var showAddLoopDialog by remember { mutableStateOf(false) }
+    var showAddSupersetPicker by remember { mutableStateOf(false) }
     var showDeleteLoopConfirmDialog by remember { mutableStateOf<ProgramLoop?>(null) }
     var showAddExerciseToLoopDialog by remember { mutableStateOf<ProgramLoop?>(null) }
 
@@ -453,6 +456,18 @@ OutlinedTextField(
                     }
                 }
 
+                // Add superset button
+                item {
+                    FilledTonalButton(
+                        onClick = { showAddSupersetPicker = true },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Icon(AppIcons.Repeat, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Spacer(modifier = Modifier.width(Spacing.s))
+                        Text(stringResource(R.string.add_superset))
+                    }
+                }
+
                 // Delete program button (only for existing programs)
                 if (programId != null) {
                     item {
@@ -578,9 +593,51 @@ OutlinedTextField(
         )
     }
 
+    // Add Superset: the picked exercises become one loop, one set each, so a round is a set of the superset.
+    if (showAddSupersetPicker) {
+        ExercisePicker(
+            viewModel = viewModel,
+            exercises = exercises,
+            title = stringResource(R.string.superset_pick_title),
+            onDismiss = { showAddSupersetPicker = false },
+            onAdd = { picked ->
+                showAddSupersetPicker = false
+                coroutineScope.launch {
+                    val plans = picked.map { it to defaultPlan(it.targetSets, it.targetValue, viewModel.getLatestSession(it.id)) }
+                    val rests = picked.map { it.restInterval ?: it.recommendedRestSeconds() ?: 0 }
+                    val loopId = System.currentTimeMillis()
+                    val newLoop = ProgramLoop(
+                        id = loopId, // Temporary ID
+                        programId = programId ?: 0L,
+                        sortOrder = programLoops.size,
+                        rounds = plans.maxOf { it.second.sets }.takeIf { it > 1 } ?: 3,
+                        restBetweenRounds = rests.max().takeIf { it > 0 } ?: 60,
+                    )
+                    // Interval 0 runs the second exercise straight after the first; the rest follows the pair.
+                    val members = plans.mapIndexed { index, (exercise, plan) ->
+                        ProgramExercise(
+                            id = loopId + 1 + index,
+                            programId = programId ?: 0L,
+                            exerciseId = exercise.id,
+                            sortOrder = index,
+                            sets = 1,
+                            targetValue = plan.value ?: 0,
+                            intervalSeconds = 0,
+                            loopId = loopId,
+                        )
+                    }
+                    programLoops = programLoops + newLoop
+                    programExercises = programExercises + members
+                    expandedLoopIds = expandedLoopIds + loopId
+                }
+            }
+        )
+    }
+
     // Edit Loop Settings Dialog
     showLoopSettingsDialog?.let { loop ->
         LoopSettingsDialog(
+            superset = isSupersetShape(programExercises.filter { it.loopId == loop.id }.map { it.sets }),
             loop = loop,
             onDismiss = { showLoopSettingsDialog = null },
             onSave = { rounds, restBetweenRounds ->

@@ -488,6 +488,17 @@
     <string name="loop_round_current">Ronda %1$d/%2$d</string>
     <string name="round_badge">R%1$d</string>
     <string name="add_loop">Añadir bucle</string>
+    <string name="add_superset">Añadir superserie</string>
+    <string name="superset_pick_title">Elige dos ejercicios</string>
+    <string name="superset_label">Superserie</string>
+    <string name="superset_settings">Ajustes de la superserie</string>
+    <string name="superset_sets_label">Series</string>
+    <string name="superset_rest_label">Descanso tras cada serie (s)</string>
+    <plurals name="superset_set_count">
+        <item quantity="one">Superserie, %d serie</item>
+        <item quantity="many">Superserie, %d series</item>
+        <item quantity="other">Superserie, %d series</item>
+    </plurals>
     <string name="loop_label">Bucle</string>
     <string name="loop_settings">Configuración del bucle</string>
     <string name="loop_rounds">Rondas</string>
