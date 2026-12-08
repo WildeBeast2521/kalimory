@@ -70,6 +70,9 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import io.github.gonbei774.calisthenicsmemory.R
+import io.github.gonbei774.calisthenicsmemory.ui.screens.today.suggestionWhy
+import io.github.gonbei774.calisthenicsmemory.data.progression.Suggestions
+import io.github.gonbei774.calisthenicsmemory.data.progression.SuggestionReason
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Standard
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.foundation.text.KeyboardOptions
@@ -1095,6 +1098,24 @@ fun SettingsStep(
 
         // ===== 目標 =====
         WorkoutSectionHeader(text = stringResource(R.string.workout_section_target))
+        val allExercises by viewModel.exercises.collectAsState()
+        val allHistory by viewModel.history.collectAsState()
+        val showSuggestions by viewModel.showSuggestions.collectAsState()
+        val why = if (showSuggestions && suggestedTarget != null) {
+            remember(allExercises, allHistory, suggestedTarget) {
+                Suggestions.all(allExercises, allHistory).firstOrNull { it.exercise?.id == exercise.id }
+            }
+        } else {
+            null
+        }
+        if (why != null) {
+            val reason = why.reason
+            when {
+                why.target == suggestedTarget -> suggestionWhy(why)
+                reason is SuggestionReason.Stalled && suggestedTarget == reason.lighter -> stringResource(R.string.suggestion_why_lighter)
+                else -> null
+            }?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        }
         WorkoutSettingsCard {
             WorkoutStepperItem(
                 label = stringResource(R.string.target_sets_label),
