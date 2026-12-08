@@ -462,7 +462,7 @@ OutlinedTextField(
                         onClick = { showAddSupersetPicker = true },
                         modifier = Modifier.fillMaxWidth(),
                     ) {
-                        Icon(AppIcons.Repeat, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Icon(AppIcons.Invert, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(Spacing.s))
                         Text(stringResource(R.string.add_superset))
                     }
@@ -490,6 +490,7 @@ OutlinedTextField(
         ExercisePicker(
             viewModel = viewModel,
             exercises = exercises,
+            alreadyAdded = programExercises.map { it.exerciseId }.toSet(),
             title = stringResource(R.string.add_exercise_to_program),
             onDismiss = { showAddExerciseDialog = false },
             onAdd = { selectedExercisesList ->
@@ -598,6 +599,7 @@ OutlinedTextField(
         ExercisePicker(
             viewModel = viewModel,
             exercises = exercises,
+            alreadyAdded = programExercises.map { it.exerciseId }.toSet(),
             title = stringResource(R.string.superset_pick_title),
             onDismiss = { showAddSupersetPicker = false },
             onAdd = { picked ->
@@ -695,6 +697,7 @@ OutlinedTextField(
         ExercisePicker(
             viewModel = viewModel,
             exercises = exercises,
+            alreadyAdded = programExercises.map { it.exerciseId }.toSet(),
             title = stringResource(R.string.add_exercise_to_program),
             onDismiss = { showAddExerciseToLoopDialog = null },
             onAdd = { selectedExercisesList ->

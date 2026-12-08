@@ -38,6 +38,8 @@ fun ExerciseCheckRow(
     isSelected: Boolean,
     onToggle: (Long) -> Unit,
     showGroup: Boolean = false,
+    // Already added where this list is going: shown ticked and not changeable, so it cannot be added twice.
+    locked: Boolean = false,
 ) {
     val tag = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold)
     Card(
@@ -48,13 +50,14 @@ fun ExerciseCheckRow(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .toggleable(value = isSelected, role = Role.Checkbox, onValueChange = { _ -> onToggle(exercise.id) })
+                .toggleable(value = isSelected || locked, enabled = !locked, role = Role.Checkbox, onValueChange = { _ -> onToggle(exercise.id) })
                 .padding(horizontal = 8.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Checkbox(
-                checked = isSelected,
+                checked = isSelected || locked,
                 onCheckedChange = null,
+                enabled = !locked,
                 colors = CheckboxDefaults.colors(
                     checkedColor = MaterialTheme.colorScheme.primary,
                     uncheckedColor = MaterialTheme.colorScheme.onSurfaceVariant

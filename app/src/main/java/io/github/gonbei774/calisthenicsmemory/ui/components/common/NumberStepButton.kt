@@ -130,8 +130,9 @@ fun NumberStepper(
     ) {
         NumberStepButton(increment = false, contentDescription = null, enabled = current > min, size = 48.dp) { stepped(-step) }
         androidx.compose.foundation.layout.Row(
-            // Takes what the buttons leave, up to 120dp: a fixed width pushed the + button out of a half-width column.
-            modifier = Modifier.weight(1f).widthIn(max = 120.dp),
+            // As wide as the number and unit need, at least 96dp, and less in a narrow column; it does not stretch, so on
+            // a wide card the buttons stay beside the number instead of pushing out to the card's edges.
+            modifier = Modifier.weight(1f, fill = false).widthIn(min = 96.dp).padding(horizontal = io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing.s),
             horizontalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
             verticalAlignment = Alignment.Bottom,
         ) {
