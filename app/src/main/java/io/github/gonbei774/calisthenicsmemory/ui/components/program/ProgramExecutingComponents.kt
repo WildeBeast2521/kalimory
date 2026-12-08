@@ -1,5 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.program
 
+import io.github.gonbei774.calisthenicsmemory.data.isSupersetSet
+import io.github.gonbei774.calisthenicsmemory.data.setPosition
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.SetActions
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.ReportWorkoutProgress
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.holdProgress
@@ -639,18 +641,15 @@ internal fun ProgramExecutingStepDynamicSimple(
 @Composable
 internal fun ProgramSetHeader(session: ProgramExecutionSession, exerciseName: String, currentSetIndex: Int, note: String? = null) {
     val currentSet = session.sets[currentSetIndex]
-    val exerciseSets = session.sets
-        .filter { it.exerciseIndex == currentSet.exerciseIndex && it.roundNumber == currentSet.roundNumber }
-        .map { it.setNumber }
-        .distinct()
+    val (setNumber, totalSets) = session.sets.setPosition(currentSet)
     WorkoutHeader(
         exerciseName = exerciseName,
-        setLabel = setLabel(currentSet.setNumber, exerciseSets.size, currentSet.side),
-        setNumber = currentSet.setNumber,
-        totalSets = exerciseSets.size,
+        setLabel = setLabel(setNumber, totalSets, currentSet.side),
+        setNumber = setNumber,
+        totalSets = totalSets,
         accent = WorkoutTone.work,
         note = note,
-        caption = if (currentSet.loopId != null && currentSet.totalRounds > 1) {
+        caption = if (currentSet.loopId != null && currentSet.totalRounds > 1 && !session.sets.isSupersetSet(currentSet)) {
             stringResource(R.string.loop_round_current, currentSet.roundNumber, currentSet.totalRounds)
         } else null,
     )

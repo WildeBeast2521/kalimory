@@ -162,3 +162,18 @@ fun afterSet(
     if (!restDone && rest > 0) return AfterSet(AfterSet.Kind.REST, index, redoMode)
     return AfterSet(if (redoMode || skipped) ready else AfterSet.Kind.RUN, target, redoMode = false)
 }
+
+/** True when [set] belongs to a superset: a loop of two exercises with one set each (its rounds are the sets). */
+fun List<ProgramWorkoutSet>.isSupersetSet(set: ProgramWorkoutSet): Boolean {
+    if (set.loopId == null) return false
+    val loopSets = filter { it.loopId == set.loopId }
+    return loopSets.map { it.exerciseIndex }.distinct().size == 2 && loopSets.all { it.setNumber == 1 }
+}
+
+/** The set number and set count to show for [set]: the round of a superset, else the set of its exercise in this round. */
+fun List<ProgramWorkoutSet>.setPosition(set: ProgramWorkoutSet): Pair<Int, Int> =
+    if (isSupersetSet(set)) {
+        set.roundNumber to set.totalRounds
+    } else {
+        set.setNumber to filter { it.exerciseIndex == set.exerciseIndex && it.roundNumber == set.roundNumber }.map { it.setNumber }.distinct().size
+    }

@@ -1,5 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.program
 
+import io.github.gonbei774.calisthenicsmemory.data.isSupersetSet
+import io.github.gonbei774.calisthenicsmemory.data.setPosition
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import io.github.gonbei774.calisthenicsmemory.R
@@ -10,12 +12,9 @@ import io.github.gonbei774.calisthenicsmemory.ui.components.workout.setLabel
 @Composable
 internal fun programSetDetail(session: ProgramExecutionSession, setIndex: Int): String {
     val set = session.sets.getOrNull(setIndex) ?: return ""
-    val exerciseSets = session.sets
-        .filter { it.exerciseIndex == set.exerciseIndex && it.roundNumber == set.roundNumber }
-        .map { it.setNumber }
-        .distinct()
-    val label = setLabel(set.setNumber, exerciseSets.size, set.side)
-    return if (set.loopId != null && set.totalRounds > 1) {
+    val (setNumber, totalSets) = session.sets.setPosition(set)
+    val label = setLabel(setNumber, totalSets, set.side)
+    return if (set.loopId != null && set.totalRounds > 1 && !session.sets.isSupersetSet(set)) {
         "$label · " + stringResource(R.string.loop_round_current, set.roundNumber, set.totalRounds)
     } else label
 }
