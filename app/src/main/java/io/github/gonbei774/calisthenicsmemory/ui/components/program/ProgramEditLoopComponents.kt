@@ -1,5 +1,8 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.program
 
+import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SwipeToDeleteBackground
 import io.github.gonbei774.calisthenicsmemory.ui.components.countText
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
@@ -36,6 +39,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.animation.core.animateDpAsState
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun LoopBlock(
     loop: ProgramLoop,
@@ -101,6 +105,13 @@ fun LoopBlock(
                         )
                         // Loop icon
                         Icon(AppIcons.Repeat, contentDescription = null, modifier = Modifier.size(18.dp))
+                        // Badges wrap together on a narrow or enlarged screen, never inside the (n) count.
+                        FlowRow(
+                            modifier = Modifier.weight(1f),
+                            horizontalArrangement = Arrangement.spacedBy(Spacing.s),
+                            verticalArrangement = Arrangement.spacedBy(Spacing.xs),
+                            itemVerticalAlignment = Alignment.CenterVertically,
+                        ) {
                         // Rounds badge
                         Text(
                             text = if (isSupersetShape(exercises.map { it.first.sets })) {
@@ -130,11 +141,16 @@ fun LoopBlock(
                             )
                         }
                         // Exercise count
-                        Text(
-                            text = "(${exercises.size})",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
+                        // A superset is always two exercises, so it needs no count.
+                        if (!isSupersetShape(exercises.map { it.first.sets })) {
+                            Text(
+                                text = "(${exercises.size})",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                softWrap = false,
+                            )
+                        }
+                        }
                     }
 
                     Row(

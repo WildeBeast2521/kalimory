@@ -194,6 +194,7 @@ fun WorkoutEditorScreen(ref: WorkoutRef, viewModel: TrainingViewModel, onClose: 
             io.github.gonbei774.calisthenicsmemory.ui.components.common.ExercisePicker(
                 viewModel = viewModel,
                 exercises = exercises,
+                alreadyAdded = state?.exercises?.map { it.exerciseId }.orEmpty().toSet(),
                 title = stringResource(R.string.select_exercise),
                 onDismiss = { pickExercise = false },
                 onAdd = { picked ->

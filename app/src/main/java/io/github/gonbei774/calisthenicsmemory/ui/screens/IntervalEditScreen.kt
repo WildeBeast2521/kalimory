@@ -394,6 +394,7 @@ OutlinedTextField(
         ExercisePicker(
             viewModel = viewModel,
             exercises = exercises,
+            alreadyAdded = programExercises.map { it.exerciseId }.toSet(),
             title = stringResource(R.string.interval_add_exercise),
             onDismiss = { showAddExerciseDialog = false },
             onAdd = { selectedExercisesList ->
