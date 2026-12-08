@@ -53,9 +53,9 @@ Answer "am I improving?" from the data the app already has.
 
 A progression system that explains itself. Designed first, then built step by step.
 
-2 of 3 done.
+3 of 3 done.
 
-- [ ] The design ([#167](https://github.com/WildeBeast2521/kalimory/issues/167))
+- [x] The design ([#167](https://github.com/WildeBeast2521/kalimory/issues/167), done in [#407](https://github.com/WildeBeast2521/kalimory/pull/407), [#408](https://github.com/WildeBeast2521/kalimory/pull/408), [#409](https://github.com/WildeBeast2521/kalimory/pull/409), [#410](https://github.com/WildeBeast2521/kalimory/pull/410), [#411](https://github.com/WildeBeast2521/kalimory/pull/411), [#412](https://github.com/WildeBeast2521/kalimory/pull/412))
 - [x] Supersets ([#169](https://github.com/WildeBeast2521/kalimory/issues/169), done in [#410](https://github.com/WildeBeast2521/kalimory/pull/410), [#411](https://github.com/WildeBeast2521/kalimory/pull/411), [#412](https://github.com/WildeBeast2521/kalimory/pull/412))
 - [x] Targets that say why, and help when progress stalls ([#170](https://github.com/WildeBeast2521/kalimory/issues/170), done in [#407](https://github.com/WildeBeast2521/kalimory/pull/407), [#408](https://github.com/WildeBeast2521/kalimory/pull/408), [#409](https://github.com/WildeBeast2521/kalimory/pull/409))
 

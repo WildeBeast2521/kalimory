@@ -10,6 +10,8 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-09
+
 ### Added
 
 - Add superset in the program editor: two exercises one after the other, one set each, with rest after each pair. ([#410](https://github.com/WildeBeast2521/kalimory/pull/410))
@@ -876,7 +878,8 @@ This release includes contributions from @unsealed211, @SomeTr, and @balaraz.
 - Multi-language support (Japanese, English)
 - Completely offline, privacy-focused design
 
-[Unreleased]: https://github.com/WildeBeast2521/kalimory/compare/v1.2.1...HEAD
+[Unreleased]: https://github.com/WildeBeast2521/kalimory/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/WildeBeast2521/kalimory/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/WildeBeast2521/kalimory/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/WildeBeast2521/kalimory/compare/v1.1.2...v1.2.0
 [1.1.2]: https://github.com/WildeBeast2521/kalimory/compare/v1.1.1...v1.1.2
