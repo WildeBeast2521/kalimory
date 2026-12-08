@@ -16,7 +16,9 @@ A program is a list of exercises with their sets, run in order. Create one in Li
 
 You can save a program part-way through and finish it later. Only one workout can be saved at a time.
 
-A superset is two exercises done one after the other, one set each, with a rest after each pair. In the program editor, tap Add superset and pick the exercises; you set how many sets it has and the rest after each. While it runs, the app counts it by set (Set 2/3).
+A superset is two exercises done one after the other, one set each, with a rest after each pair. In the program editor, tap Add superset and pick the exercises; you set how many sets it has and the rest after each. While it runs, the app counts it by set (Set 2/3), including in the program overview.
+
+When you add exercises to a program, an interval or a workout, the ones already there show ticked in the picker and cannot be added twice.
 
 ## Interval routines
 
