@@ -16,6 +16,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Changed
 
+- A progression's page and the workout setup also say why a target was suggested. ([#409](https://github.com/WildeBeast2521/kalimory/pull/409))
 - A suggested target on Today says why: your last sets, the weakest one, or the standard you met. ([#407](https://github.com/WildeBeast2521/kalimory/pull/407))
 
 ## [1.2.1] - 2026-12-05
