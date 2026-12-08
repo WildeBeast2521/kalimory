@@ -109,7 +109,7 @@ class SuggestionTextTest {
         val s = suggestion("pull.chin", SuggestionReason.Stalled(listOf(7, 6, 6), chin.working), Standard(3, 7), last = listOf(6, 6, 6))
         var started: Standard? = null
         compose.setContent { CalisthenicsMemoryTheme { SuggestionRow(s, onStart = {}, onDismiss = {}, onStartLighter = { started = it }) } }
-        compose.onNodeWithText("In your last three sessions here, you did not go past 7, 6, 6.").assertExists()
+        compose.onNodeWithText("No gain in your last three sessions here (the first was 7, 6, 6). Keep this target, or take a lighter session.").assertExists()
         compose.onNodeWithText("Lighter session: 3\u00a0×\u00a04").assertHasClickAction().performClick()
         assertEquals(chin.working, started)
     }

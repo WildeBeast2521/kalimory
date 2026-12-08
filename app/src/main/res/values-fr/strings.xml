@@ -679,7 +679,7 @@
         <item quantity="many">Vous avez atteint %2$s à %3$s en %1$d séances.</item>
         <item quantity="other">Vous avez atteint %2$s à %3$s en %1$d séances.</item>
     </plurals>
-    <string name="suggestion_why_stalled">Lors de vos trois dernières séances ici, vous n\'avez pas dépassé %1$s.</string>
+    <string name="suggestion_why_stalled">Pas de progrès lors de vos trois dernières séances ici (la première : %1$s). Gardez cet objectif ou faites une séance plus légère.</string>
     <string name="suggestion_lighter_session">Séance plus légère : %1$s</string>
     <string name="catalogue_aim_for">Visez %1$s</string>
     <string name="suggestion_why_lighter">Une séance plus légère, là où cette étape commence. Les objectifs remontent à partir de ce que vous faites.</string>

@@ -734,7 +734,7 @@
         <item quantity="many">Cumpliste %2$s en %3$s en %1$d sesiones.</item>
         <item quantity="other">Cumpliste %2$s en %3$s en %1$d sesiones.</item>
     </plurals>
-    <string name="suggestion_why_stalled">En tus últimas tres sesiones aquí no pasaste de %1$s.</string>
+    <string name="suggestion_why_stalled">Sin mejora en tus últimas tres sesiones aquí (la primera fue %1$s). Mantén este objetivo o haz una sesión más ligera.</string>
     <string name="suggestion_lighter_session">Sesión más ligera: %1$s</string>
     <string name="catalogue_aim_for">Apunta a %1$s</string>
     <string name="suggestion_why_lighter">Una sesión más ligera, donde empieza este paso. Los objetivos vuelven a subir según lo que hagas.</string>
