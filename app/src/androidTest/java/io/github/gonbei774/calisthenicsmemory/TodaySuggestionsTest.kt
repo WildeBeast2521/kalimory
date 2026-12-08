@@ -87,7 +87,7 @@ class TodaySuggestionsTest {
     fun aFollowedChainIsSuggestedAndCanBeDismissedForTheDay() {
         launch()
         scrollTo(exerciseName)
-        rule.onNodeWithText(text(R.string.suggestion_first)).assertExists()
+        rule.onNodeWithText(text(R.string.suggestion_why_first)).assertExists()
 
         // Scroll the row clear of the floating start-workout button, as a person would.
         rule.onNode(hasScrollAction()).performTouchInput { swipeUp() }
