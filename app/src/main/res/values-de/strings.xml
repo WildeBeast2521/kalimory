@@ -484,6 +484,16 @@
     <string name="loop_round_current">Runde %1$d/%2$d</string>
     <string name="round_badge">R%1$d</string>
     <string name="add_loop">Schleife hinzufügen</string>
+    <string name="add_superset">Supersatz hinzufügen</string>
+    <string name="superset_pick_title">Wähle zwei Übungen</string>
+    <string name="superset_label">Supersatz</string>
+    <string name="superset_settings">Supersatz-Einstellungen</string>
+    <string name="superset_sets_label">Sätze</string>
+    <string name="superset_rest_label">Pause nach jedem Satz (Sek.)</string>
+    <plurals name="superset_set_count">
+        <item quantity="one">Supersatz, %d Satz</item>
+        <item quantity="other">Supersatz, %d Sätze</item>
+    </plurals>
     <string name="loop_label">Schleife</string>
     <string name="loop_settings">Schleifeneinstellungen</string>
     <string name="loop_rounds">Runden</string>
