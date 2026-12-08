@@ -644,11 +644,33 @@
     <string name="weekly_goal_days">%1$d su 7 giorni</string>
     <string name="today_suggested_title">Suggerito oggi</string>
     <string name="suggestion_target">%1$s, obiettivo %2$s</string>
-    <string name="suggestion_first">Prima sessione in questo passo</string>
-    <string name="suggestion_last">L\'ultima volta: %1$s</string>
-    <string name="suggestion_next_step">Nuovo passo: hai raggiunto lo standard del precedente</string>
-    <string name="suggestion_add_next">Pronto per questo passo. Aggiungilo dal catalogo</string>
-    <string name="suggestion_easier">Bloccato? %1$s è un\'opzione più facile</string>
+    <string name="suggestion_why_two">%1$s %2$s</string>
+    <string name="suggestion_weaker_side">%1$s (lato più debole)</string>
+    <string name="suggestion_why_first">Prima sessione a questo livello, quindi parti da dove inizia.</string>
+    <string name="suggestion_why_last">L\'ultima volta: %1$s.</string>
+    <string name="suggestion_why_add">La serie più debole era %1$s, quindi punta a %2$s in ogni serie.</string>
+    <string name="suggestion_why_reach">Punta a %1$s in ogni serie per raggiungere lo standard di passaggio.</string>
+    <string name="suggestion_why_unassisted">Le serie con aiuto non contano per passare oltre. Punta a %1$s in ogni serie senza aiuto.</string>
+    <string name="suggestion_why_met_once">Hai raggiunto %1$s a %2$s.</string>
+    <string name="suggestion_why_next_in_library">Questo è il tuo prossimo livello.</string>
+    <string name="suggestion_why_next_add">Aggiungilo dal catalogo per iniziarlo.</string>
+    <string name="suggestion_why_top">Hai raggiunto %1$s all\'ultimo livello di questa progressione.</string>
+    <string name="suggestion_why_easier_step">Le tue ultime due sessioni erano sotto %1$s, dove inizia questo livello. %2$s è un livello più facile.</string>
+    <plurals name="suggestion_why_best">
+        <item quantity="one">La tua migliore serie dell\'ultima volta: %2$s.</item>
+        <item quantity="many">Le tue %1$d migliori serie dell\'ultima volta: %2$s.</item>
+        <item quantity="other">Le tue %1$d migliori serie dell\'ultima volta: %2$s.</item>
+    </plurals>
+    <plurals name="suggestion_why_finish">
+        <item quantity="one">Fai la serie a %2$s prima di aggiungere altro.</item>
+        <item quantity="many">Fai tutte le %1$d serie a %2$s prima di aggiungere altro.</item>
+        <item quantity="other">Fai tutte le %1$d serie a %2$s prima di aggiungere altro.</item>
+    </plurals>
+    <plurals name="suggestion_why_met">
+        <item quantity="one">Hai raggiunto %2$s a %3$s in %1$d sessioni.</item>
+        <item quantity="many">Hai raggiunto %2$s a %3$s in %1$d sessioni.</item>
+        <item quantity="other">Hai raggiunto %2$s a %3$s in %1$d sessioni.</item>
+    </plurals>
     <string name="suggestion_dismiss">Non oggi</string>
     <string name="settings_suggestions">Suggerimenti su Oggi</string>
     <string name="settings_suggestions_description">Suggerisce cosa allenare dopo in base alle tue progressioni. Non cambia nulla finché non lo avvii.</string>

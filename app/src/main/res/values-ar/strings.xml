@@ -45,11 +45,42 @@
     <string name="weekly_goal_days">%1$d من 7 أيام</string>
     <string name="today_suggested_title">مقترح اليوم</string>
     <string name="suggestion_target">%1$s، الهدف %2$s</string>
-    <string name="suggestion_first">أول جلسة في هذه الخطوة</string>
-    <string name="suggestion_last">آخر مرة: %1$s</string>
-    <string name="suggestion_next_step">خطوة جديدة: حقّقت معيار الخطوة السابقة</string>
-    <string name="suggestion_add_next">جاهز لهذه الخطوة. أضفها من الكتالوج</string>
-    <string name="suggestion_easier">متعثّر؟ %1$s خيار أسهل</string>
+    <string name="suggestion_why_two">%1$s %2$s</string>
+    <string name="suggestion_weaker_side">%1$s (الجانب الأضعف)</string>
+    <string name="suggestion_why_first">أول جلسة في هذه الخطوة، لذا ابدأ من بدايتها.</string>
+    <string name="suggestion_why_last">في المرة الأخيرة: %1$s.</string>
+    <string name="suggestion_why_add">كانت أضعف مجموعة %1$s، لذا استهدف %2$s في كل مجموعة.</string>
+    <string name="suggestion_why_reach">استهدف %1$s في كل مجموعة لتحقق معيار الانتقال.</string>
+    <string name="suggestion_why_unassisted">المجموعات بمساعدة لا تُحتسب للانتقال. استهدف %1$s في كل مجموعة بدونها.</string>
+    <string name="suggestion_why_met_once">حققت %1$s في %2$s.</string>
+    <string name="suggestion_why_next_in_library">هذه خطوتك التالية.</string>
+    <string name="suggestion_why_next_add">أضفها من الفهرس لتبدأها.</string>
+    <string name="suggestion_why_top">حققت %1$s في آخر خطوة من هذا التدرج.</string>
+    <string name="suggestion_why_easier_step">كانت آخر جلستين دون %1$s حيث تبدأ هذه الخطوة. %2$s خطوة أسهل.</string>
+    <plurals name="suggestion_why_best">
+        <item quantity="zero">أفضل المجموعات في المرة الأخيرة (%1$d): %2$s.</item>
+        <item quantity="one">أفضل المجموعات في المرة الأخيرة (%1$d): %2$s.</item>
+        <item quantity="two">أفضل المجموعات في المرة الأخيرة (%1$d): %2$s.</item>
+        <item quantity="few">أفضل المجموعات في المرة الأخيرة (%1$d): %2$s.</item>
+        <item quantity="many">أفضل المجموعات في المرة الأخيرة (%1$d): %2$s.</item>
+        <item quantity="other">أفضل المجموعات في المرة الأخيرة (%1$d): %2$s.</item>
+    </plurals>
+    <plurals name="suggestion_why_finish">
+        <item quantity="zero">أنجز كل المجموعات (%1$d) عند %2$s قبل أن تزيد.</item>
+        <item quantity="one">أنجز كل المجموعات (%1$d) عند %2$s قبل أن تزيد.</item>
+        <item quantity="two">أنجز كل المجموعات (%1$d) عند %2$s قبل أن تزيد.</item>
+        <item quantity="few">أنجز كل المجموعات (%1$d) عند %2$s قبل أن تزيد.</item>
+        <item quantity="many">أنجز كل المجموعات (%1$d) عند %2$s قبل أن تزيد.</item>
+        <item quantity="other">أنجز كل المجموعات (%1$d) عند %2$s قبل أن تزيد.</item>
+    </plurals>
+    <plurals name="suggestion_why_met">
+        <item quantity="zero">حققت %2$s في %3$s، عدد الجلسات: %1$d.</item>
+        <item quantity="one">حققت %2$s في %3$s، عدد الجلسات: %1$d.</item>
+        <item quantity="two">حققت %2$s في %3$s، عدد الجلسات: %1$d.</item>
+        <item quantity="few">حققت %2$s في %3$s، عدد الجلسات: %1$d.</item>
+        <item quantity="many">حققت %2$s في %3$s، عدد الجلسات: %1$d.</item>
+        <item quantity="other">حققت %2$s في %3$s، عدد الجلسات: %1$d.</item>
+    </plurals>
     <string name="suggestion_dismiss">ليس اليوم</string>
     <string name="settings_suggestions">الاقتراحات في «اليوم»</string>
     <string name="settings_suggestions_description">يقترح ما تتدرّب عليه تاليًا من تدرّجاتك. لا يتغيّر شيء ما لم تبدأه.</string>

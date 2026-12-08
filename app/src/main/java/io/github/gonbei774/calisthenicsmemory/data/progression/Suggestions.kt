@@ -12,15 +12,40 @@ import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySet
 import io.github.gonbei774.calisthenicsmemory.data.v2.countsAsWork
 import java.time.LocalDate
 
-enum class SuggestionReason {
+/** How the next target follows from the last session. */
+enum class TargetRule {
+    /** One more rep (or a few seconds) than the weakest counted set. */
+    ADD,
+    /** Fewer sets than the standard: complete every set at that level first. */
+    FINISH_SETS,
+    /** One step from the move-on standard. */
+    REACH,
+    /** Assisted sets reached the standard, which only counts unassisted. */
+    WITHOUT_ASSISTANCE,
+}
+
+/** Why a target was suggested, with the numbers behind it (ADR 0005, decision 5). */
+sealed interface SuggestionReason {
     /** The step has not been trained yet: start at its working standard. */
-    FIRST_SESSION,
-    /** Keep building towards the move-on standard. */
-    CONTINUE,
-    /** The standard was met and the next step is in the library: start it. */
-    NEXT_STEP,
-    /** The standard was met and the next step is not in the library yet. */
-    NEXT_STEP_NOT_ADDED,
+    data object FirstSession : SuggestionReason
+
+    /** Keep building towards the move-on standard. [counted] are the sets that count; [extraSets] is true when more were done. */
+    data class Continue(val rule: TargetRule, val counted: List<Int>, val extraSets: Boolean) : SuggestionReason
+
+    /** The standard of [metStep] was met in [sessions] sessions; the suggestion is the next step, [added] to the library or not. */
+    data class StandardMet(
+        val metStep: CatalogueStep,
+        val metName: String,
+        val standard: Standard,
+        val sessions: Int,
+        val added: Boolean,
+    ) : SuggestionReason
+
+    /** The standard of the last step of the chain was met; there is no next step. */
+    data class TopOfChain(val standard: Standard) : SuggestionReason
+
+    /** Two sessions short of the working standard: [easier] is an option, never forced. */
+    data class EasierStep(val working: Standard, val easier: CatalogueStep) : SuggestionReason
 }
 
 /** One suggestion for today (ADR 0005, decision 5). It only suggests; starting it is up to the user. */
@@ -32,8 +57,6 @@ data class Suggestion(
     val target: Standard,
     val reason: SuggestionReason,
     val lastSession: StepSession?,
-    /** An easier step to consider after two sessions short of the working standard; never forced. */
-    val easier: CatalogueStep?,
 )
 
 object Suggestions {
@@ -80,7 +103,7 @@ object Suggestions {
             .filter { it.chain.id !in dismissedChains && it.chain.id !in unfollowedChains && it.chain.pattern !in restingPatterns }
             .filter { !it.chain.pattern.needsNoRestDay() || !trainedToday(it) }
             .sortedWith(compareBy(nullsFirst()) { lastTrained[it.chain.id] })
-            .map { suggest(it, byCatalogId, historyByExercise) }
+            .map { suggest(it, byCatalogId, historyByExercise, ownedEquipment) }
             // A step to add that needs equipment the user does not have is not offered; steps already in the library always are.
             .filter { it.exercise != null || EquipmentFit.fits(it.step, ownedEquipment) }
     }
@@ -89,8 +112,11 @@ object Suggestions {
         progress: ChainProgress,
         byCatalogId: Map<String, Exercise>,
         historyByExercise: Map<Long, List<HistorySet>>,
+        ownedEquipment: Set<Equipment>?,
     ): Suggestion {
         val next = progress.next
+        val unilateral = progress.exercise.laterality == "Unilateral"
+        val sessions = Progressions.sessions(historyByExercise[progress.exercise.id].orEmpty(), unilateral)
         if (progress.mastered && next != null) {
             val nextExercise = byCatalogId[next.id]
             return Suggestion(
@@ -98,27 +124,47 @@ object Suggestions {
                 step = next,
                 exercise = nextExercise,
                 target = next.working,
-                reason = if (nextExercise != null) SuggestionReason.NEXT_STEP else SuggestionReason.NEXT_STEP_NOT_ADDED,
+                reason = SuggestionReason.StandardMet(
+                    metStep = progress.step,
+                    metName = progress.exercise.name,
+                    standard = progress.moveOn,
+                    sessions = sessions.count { Progressions.meets(it, progress.moveOn) },
+                    added = nextExercise != null,
+                ),
                 lastSession = null,
-                easier = null,
             )
         }
         val last = progress.lastSession
-        val sessions = Progressions.sessions(
-            historyByExercise[progress.exercise.id].orEmpty(),
-            progress.exercise.laterality == "Unilateral",
-        )
-        val shortTwice = sessions.size >= 2 && sessions.takeLast(2).none { Progressions.meets(it, progress.step.working) }
         val steps = progress.chain.steps
+        val easier = steps.getOrNull(steps.indexOf(progress.step) - 1)
+            ?.takeIf { byCatalogId[it.id] != null || EquipmentFit.fits(it, ownedEquipment) }
+        val shortTwice = sessions.size >= 2 && sessions.takeLast(2).none { Progressions.meets(it, progress.step.working) }
+        val reason: SuggestionReason = when {
+            last == null -> SuggestionReason.FirstSession
+            progress.mastered -> SuggestionReason.TopOfChain(progress.moveOn)
+            shortTwice && easier != null -> SuggestionReason.EasierStep(progress.step.working, easier)
+            else -> continueReason(last, progress.moveOn, progress.step.kind)
+        }
         return Suggestion(
             chain = progress.chain,
             step = progress.step,
             exercise = progress.exercise,
             target = if (last == null) progress.step.working else nextTarget(last, progress.moveOn, progress.step.kind),
-            reason = if (last == null) SuggestionReason.FIRST_SESSION else SuggestionReason.CONTINUE,
+            reason = reason,
             lastSession = last,
-            easier = if (shortTwice) steps.getOrNull(steps.indexOf(progress.step) - 1) else null,
         )
+    }
+
+    private fun continueReason(last: StepSession, moveOn: Standard, kind: ExerciseKind): SuggestionReason.Continue {
+        val counted = last.values.take(moveOn.sets)
+        val increment = if (kind == ExerciseKind.ISOMETRIC) HOLD_INCREMENT_SECONDS else 1
+        val rule = when {
+            counted.size < moveOn.sets -> TargetRule.FINISH_SETS
+            counted.min() >= moveOn.value -> TargetRule.WITHOUT_ASSISTANCE
+            counted.min() + increment >= moveOn.value -> TargetRule.REACH
+            else -> TargetRule.ADD
+        }
+        return SuggestionReason.Continue(rule, counted, extraSets = last.values.size > moveOn.sets)
     }
 
     /**
