@@ -46,6 +46,9 @@ sealed interface SuggestionReason {
 
     /** Two sessions short of the working standard: [easier] is an option, never forced. */
     data class EasierStep(val working: Standard, val easier: CatalogueStep) : SuggestionReason
+
+    /** Three sessions here without gain. [since] are the counted sets of the first of them; [lighter] is the step's working standard. */
+    data class Stalled(val since: List<Int>, val lighter: Standard) : SuggestionReason
 }
 
 /** One suggestion for today (ADR 0005, decision 5). It only suggests; starting it is up to the user. */
@@ -143,6 +146,7 @@ object Suggestions {
             last == null -> SuggestionReason.FirstSession
             progress.mastered -> SuggestionReason.TopOfChain(progress.moveOn)
             shortTwice && easier != null -> SuggestionReason.EasierStep(progress.step.working, easier)
+            stalled(sessions, progress.moveOn, progress.step.working) -> SuggestionReason.Stalled(sessions[sessions.size - 3].values.take(progress.moveOn.sets), progress.step.working)
             else -> continueReason(last, progress.moveOn, progress.step.kind)
         }
         return Suggestion(
@@ -153,6 +157,21 @@ object Suggestions {
             reason = reason,
             lastSession = last,
         )
+    }
+
+    /**
+     * Three sessions at the step with no gain: the standard is not met, none of the three used assistance, the
+     * later two did not beat the first (sum of the counted sets, each capped at the move-on value), and the last
+     * one was above the working standard, so a session at the working standard is genuinely lighter.
+     */
+    private fun stalled(sessions: List<StepSession>, moveOn: Standard, working: Standard): Boolean {
+        if (sessions.size < 3) return false
+        val (first, second, third) = sessions.takeLast(3)
+        fun score(s: StepSession) = s.values.take(moveOn.sets).sumOf { minOf(it, moveOn.value) }
+        if (listOf(first, second, third).any { it.values != it.unassisted }) return false
+        if (Progressions.meets(third, moveOn)) return false
+        val aboveStart = third.unassisted.count { it > working.value } >= working.sets
+        return aboveStart && score(second) <= score(first) && score(third) <= score(first)
     }
 
     private fun continueReason(last: StepSession, moveOn: Standard, kind: ExerciseKind): SuggestionReason.Continue {

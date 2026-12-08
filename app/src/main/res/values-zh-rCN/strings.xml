@@ -661,6 +661,8 @@
     <plurals name="suggestion_why_met">
         <item quantity="other">你在%3$s用%1$d次训练达到了%2$s。</item>
     </plurals>
+    <string name="suggestion_why_stalled">最近三次训练中，你没有超过%1$s。</string>
+    <string name="suggestion_lighter_session">较轻的训练：%1$s</string>
     <string name="suggestion_dismiss">今天不练</string>
     <string name="settings_suggestions">在“今天”显示建议</string>
     <string name="settings_suggestions_description">根据你的进阶建议接下来练什么。除非你开始，否则不会改变任何内容。</string>

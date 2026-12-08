@@ -675,6 +675,8 @@
         <item quantity="many">Ви виконали %2$s на «%3$s», тренувань: %1$d.</item>
         <item quantity="other">Ви виконали %2$s на «%3$s», тренувань: %1$d.</item>
     </plurals>
+    <string name="suggestion_why_stalled">У трьох останніх тренуваннях тут ви не перевищили %1$s.</string>
+    <string name="suggestion_lighter_session">Полегшене тренування: %1$s</string>
     <string name="suggestion_dismiss">Не сьогодні</string>
     <string name="settings_suggestions">Пропозиції на екрані «Сьогодні»</string>
     <string name="settings_suggestions_description">Пропонує, що тренувати далі, за вашими прогресіями. Нічого не змінюється, доки ви самі не почнете.</string>
