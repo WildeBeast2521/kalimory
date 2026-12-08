@@ -167,13 +167,13 @@ request that did it.
 - [x] Choose the muscles for your own exercises
 - [x] Search that finds anything a section shows
 
-**1.3 Progression v2** (in progress)
+**1.3 Progression v2** (released in 1.3.0)
 
-- [ ] The design
+- [x] The design
 - [x] Supersets
 - [x] Targets that say why, and help when progress stalls
 
-**1.4 Planning and reach**
+**1.4 Planning and reach** (in progress)
 
 - [ ] Starter programs
 - [ ] Schedules by weekday or rotation
