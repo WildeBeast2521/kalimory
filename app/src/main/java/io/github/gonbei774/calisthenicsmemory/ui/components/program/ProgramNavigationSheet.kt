@@ -440,7 +440,7 @@ private fun NavigationSetsList(
 }
 
 /**
- * ラウンドカード（ループ内の1ラウンド分）
+ * Round card (one round of a loop)
  */
 @Composable
 private fun NavigationRoundCard(
@@ -479,7 +479,7 @@ private fun NavigationRoundCard(
         )
     ) {
         Column {
-            // ラウンドヘッダー
+            // Round header
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -495,14 +495,19 @@ private fun NavigationRoundCard(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                // ラウンドバッジ
+                // Round badge
                 Box(
                     modifier = Modifier
                         .background(cs.secondary, MaterialTheme.shapes.extraSmall)
                         .padding(horizontal = 10.dp, vertical = 4.dp)
                 ) {
                     Text(
-                        text = stringResource(R.string.loop_current_round, roundNumber, totalRounds),
+                        // A superset counts its rounds as sets (Set 2/3), as on the run screens.
+                        text = if (sets.firstOrNull()?.let { allSets.isSupersetSet(it) } == true) {
+                            stringResource(R.string.set_format, roundNumber, totalRounds)
+                        } else {
+                            stringResource(R.string.loop_current_round, roundNumber, totalRounds)
+                        },
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
                         color = cs.onSecondary
@@ -511,7 +516,7 @@ private fun NavigationRoundCard(
 
                 Spacer(modifier = Modifier.weight(1f))
 
-                // ステータスバッジ
+                // Status badge
                 when (roundStatus) {
                     ExerciseStatus.DONE -> {
                         Box(
@@ -541,11 +546,11 @@ private fun NavigationRoundCard(
                             )
                         }
                     }
-                    ExerciseStatus.PENDING -> { /* バッジなし */ }
+                    ExerciseStatus.PENDING -> { /* no badge */ }
                 }
             }
 
-            // ラウンド内の種目を実行順に表示
+            // The round's exercises in running order
             sets.forEachIndexed { index, set ->
                 val setIndex = allSets.indexOf(set)
                 val isCurrent = setIndex == currentSetIndex
