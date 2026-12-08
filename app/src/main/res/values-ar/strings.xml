@@ -81,6 +81,8 @@
         <item quantity="many">حققت %2$s في %3$s، عدد الجلسات: %1$d.</item>
         <item quantity="other">حققت %2$s في %3$s، عدد الجلسات: %1$d.</item>
     </plurals>
+    <string name="suggestion_why_stalled">في آخر ثلاث جلسات هنا لم تتجاوز %1$s.</string>
+    <string name="suggestion_lighter_session">جلسة أخف: %1$s</string>
     <string name="suggestion_dismiss">ليس اليوم</string>
     <string name="settings_suggestions">الاقتراحات في «اليوم»</string>
     <string name="settings_suggestions_description">يقترح ما تتدرّب عليه تاليًا من تدرّجاتك. لا يتغيّر شيء ما لم تبدأه.</string>
