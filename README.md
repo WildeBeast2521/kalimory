@@ -170,8 +170,8 @@ request that did it.
 **1.3 Progression v2** (in progress)
 
 - [ ] The design
-- [ ] Supersets
-- [ ] Targets that say why, and help when progress stalls
+- [x] Supersets
+- [x] Targets that say why, and help when progress stalls
 
 **1.4 Planning and reach**
 
