@@ -53,6 +53,8 @@ fun ExercisePicker(
     title: String,
     onDismiss: () -> Unit,
     onAdd: (List<Exercise>) -> Unit,
+    // Exercises already in the place being added to: ticked and locked, so none is added twice.
+    alreadyAdded: Set<Long> = emptySet(),
 ) {
     val groups by viewModel.hierarchicalExercises.collectAsState()
     val collapsed by viewModel.collapsedPickerGroups.collectAsState()
@@ -91,7 +93,7 @@ fun ExercisePicker(
                                 item { Text(stringResource(R.string.no_results), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(Spacing.l)) }
                             } else {
                                 items(results, key = { it.id }) { exercise ->
-                                    ExerciseCheckRow(exercise, isSelected = exercise.id in selected, onToggle = ::toggle, showGroup = true)
+                                    ExerciseCheckRow(exercise, isSelected = exercise.id in selected, onToggle = ::toggle, showGroup = true, locked = exercise.id in alreadyAdded)
                                 }
                             }
                         } else {
@@ -103,7 +105,7 @@ fun ExercisePicker(
                                 }
                                 if (open) {
                                     items(group.exercises, key = { "ex-${it.id}" }) { exercise ->
-                                        ExerciseCheckRow(exercise, isSelected = exercise.id in selected, onToggle = ::toggle)
+                                        ExerciseCheckRow(exercise, isSelected = exercise.id in selected, onToggle = ::toggle, locked = exercise.id in alreadyAdded)
                                     }
                                 }
                             }
