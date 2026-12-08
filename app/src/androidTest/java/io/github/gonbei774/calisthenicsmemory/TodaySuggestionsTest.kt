@@ -110,6 +110,8 @@ class TodaySuggestionsTest {
         rule.onNodeWithText(exerciseName).performClick()
         rule.waitForIdle()
 
+        // The setup says why, in the words Today used.
+        rule.onNodeWithText(text(R.string.suggestion_why_first)).assertExists()
         // An untrained step starts at its working standard, not the exercise's own 5 × 25.
         rule.onAllNodes(hasSetTextAction() and hasText("25")).assertCountEquals(0)
         rule.onAllNodes(hasSetTextAction() and hasText("${step.working.sets}")).fetchSemanticsNodes().isNotEmpty().let(::assertTrue)
@@ -177,5 +179,17 @@ class TodaySuggestionsTest {
 
         rule.onAllNodes(hasSetTextAction() and hasText("${step.working.value}")).fetchSemanticsNodes().isNotEmpty().let(::assertTrue)
         rule.onAllNodes(hasSetTextAction() and hasText("${flat + 1}")).assertCountEquals(0)
+    }
+
+    @Test
+    fun theChainPageSaysWhyOnTheSuggestedStep() {
+        launch()
+        scrollTo(exerciseName)
+        rule.onNode(hasText(text(PrimaryDestination.LIBRARY.label)) and hasClickAction()).performClick()
+        rule.onNodeWithText(text(R.string.library_catalogue)).performClick()
+        rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(text(Catalogue.chain(step.chainId)!!.name)))
+        rule.onNodeWithText(text(Catalogue.chain(step.chainId)!!.name)).performClick()
+        rule.waitUntil(TIMEOUT_MS) { rule.onAllNodes(hasText(text(R.string.suggestion_why_first))).fetchSemanticsNodes().isNotEmpty() }
+        rule.onNodeWithText(text(R.string.catalogue_aim_for, "${step.working.sets}\u00a0\u00d7\u00a0${step.working.value}")).assertExists()
     }
 }

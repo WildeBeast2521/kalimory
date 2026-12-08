@@ -726,6 +726,8 @@
     </plurals>
     <string name="suggestion_why_stalled">直近3回のセッションでは、%1$sを超えられませんでした。</string>
     <string name="suggestion_lighter_session">軽めのセッション: %1$s</string>
+    <string name="catalogue_aim_for">目標: %1$s</string>
+    <string name="suggestion_why_lighter">このステップの開始基準での軽めのセッションです。目標は、実際にできたことからまた積み上がります。</string>
     <string name="suggestion_dismiss">今日はしない</string>
     <string name="settings_suggestions">「今日」におすすめを表示</string>
     <string name="settings_suggestions_description">プログレッションから次に行う内容を提案します。開始しない限り何も変わりません。</string>

@@ -695,6 +695,8 @@
     </plurals>
     <string name="suggestion_why_stalled">In deinen letzten drei Einheiten hier bist du nicht über %1$s hinausgekommen.</string>
     <string name="suggestion_lighter_session">Leichtere Einheit: %1$s</string>
+    <string name="catalogue_aim_for">Ziel: %1$s</string>
+    <string name="suggestion_why_lighter">Eine leichtere Einheit, dort wo diese Stufe beginnt. Die Ziele bauen sich wieder aus dem auf, was du schaffst.</string>
     <string name="suggestion_dismiss">Heute nicht</string>
     <string name="settings_suggestions">Vorschläge auf „Heute“</string>
     <string name="settings_suggestions_description">Schlägt vor, was du aus deinen Progressionen als Nächstes trainierst. Nichts ändert sich, solange du es nicht startest.</string>

@@ -727,6 +727,8 @@
     </plurals>
     <string name="suggestion_why_stalled">In your last three sessions here, you did not go past %1$s.</string>
     <string name="suggestion_lighter_session">Lighter session: %1$s</string>
+    <string name="catalogue_aim_for">Aim for %1$s</string>
+    <string name="suggestion_why_lighter">A lighter session, where this step starts. Targets build up again from what you do.</string>
     <string name="suggestion_dismiss">Not today</string>
     <string name="settings_suggestions">Suggestions on Today</string>
     <string name="settings_suggestions_description">Suggest what to train next from your progressions. Nothing changes unless you start it.</string>

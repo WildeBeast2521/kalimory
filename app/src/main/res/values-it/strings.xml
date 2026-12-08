@@ -673,6 +673,8 @@
     </plurals>
     <string name="suggestion_why_stalled">Nelle tue ultime tre sessioni qui non sei andato oltre %1$s.</string>
     <string name="suggestion_lighter_session">Sessione più leggera: %1$s</string>
+    <string name="catalogue_aim_for">Punta a %1$s</string>
+    <string name="suggestion_why_lighter">Una sessione più leggera, dove inizia questo livello. Gli obiettivi risalgono da ciò che fai.</string>
     <string name="suggestion_dismiss">Non oggi</string>
     <string name="settings_suggestions">Suggerimenti su Oggi</string>
     <string name="settings_suggestions_description">Suggerisce cosa allenare dopo in base alle tue progressioni. Non cambia nulla finché non lo avvii.</string>
