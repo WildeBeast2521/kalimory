@@ -36,6 +36,9 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Fixed
 
+- Exercises already in a program, interval or workout show ticked in the picker and cannot be added twice. ([#414](https://github.com/WildeBeast2521/kalimory/pull/414))
+- The plus and minus buttons on Settings sit beside the number instead of stretching to the card's edges. ([#414](https://github.com/WildeBeast2521/kalimory/pull/414))
+- A superset's header no longer splits its exercise count across lines. ([#414](https://github.com/WildeBeast2521/kalimory/pull/414))
 - A deleted body weight is gone for good even if you leave the screen before the Undo message ends. ([#405](https://github.com/WildeBeast2521/kalimory/pull/405))
 - A deleted To Do is gone for good even if you leave the screen before the Undo message ends. ([#404](https://github.com/WildeBeast2521/kalimory/pull/404))
 - Delete in the menu of a To Do that repeats on days works again. ([#403](https://github.com/WildeBeast2521/kalimory/pull/403))

@@ -65,6 +65,14 @@ class ExercisePickersTest {
         compose.onNodeWithText("Weighted pull-up").assertIsOn()
     }
 
+    @Test fun `an already added exercise shows ticked and cannot be toggled`() {
+        var toggled = 0
+        compose.setContent { CalisthenicsMemoryTheme { ExerciseCheckRow(pullUp, isSelected = false, onToggle = { toggled++ }, locked = true) } }
+        compose.onNodeWithText("Weighted pull-up").assertIsOn()
+        compose.onNodeWithText("Weighted pull-up").performClick()
+        assertEquals(0, toggled)
+    }
+
     @Test fun `both rows fit and are reachable at 200 percent text`() {
         RuntimeEnvironment.setFontScale(2f)
         try {
