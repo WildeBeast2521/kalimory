@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.program
 
+import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SwitchRow
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SwitchValueRow
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.isLargeFontScale
@@ -930,6 +931,7 @@ internal fun ProgramConfirmExerciseCard(
 /**
  * ループブロック（オレンジ枠で囲まれたグループ）
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ProgramConfirmLoopBlock(
     loop: ProgramLoop,
@@ -962,7 +964,7 @@ private fun ProgramConfirmLoopBlock(
         shape = MaterialTheme.shapes.large
     ) {
         Column {
-            // ループヘッダー
+            // Loop header
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -971,10 +973,16 @@ private fun ProgramConfirmLoopBlock(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                // ループアイコン
+                // Loop icon
                 Icon(AppIcons.Repeat, contentDescription = null, modifier = Modifier.size(16.dp))
 
-                // ループ情報
+                // Label and badges wrap together when text is large; the chevron stays at the end.
+                FlowRow(
+                    modifier = Modifier.weight(1f),
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.s),
+                    verticalArrangement = Arrangement.spacedBy(Spacing.xs),
+                    itemVerticalAlignment = Alignment.CenterVertically,
+                ) {
                 Text(
                     text = stringResource(if (isSuperset) R.string.superset_label else R.string.loop_label),
                     fontSize = 15.sp,
@@ -982,9 +990,7 @@ private fun ProgramConfirmLoopBlock(
                     color = cs.tertiary
                 )
 
-                Spacer(modifier = Modifier.weight(1f))
-
-                // ラウンド数バッジ
+                // Rounds badge
                 Box(
                     modifier = Modifier
                         .background(cs.secondary.copy(alpha = 0.3f), MaterialTheme.shapes.small)
@@ -1002,7 +1008,7 @@ private fun ProgramConfirmLoopBlock(
                     )
                 }
 
-                // ラウンド間休憩バッジ
+                // Rest between rounds badge
                 if (loop.restBetweenRounds > 0) {
                     Box(
                         modifier = Modifier
@@ -1016,8 +1022,9 @@ private fun ProgramConfirmLoopBlock(
                         )
                     }
                 }
+                }
 
-                // シェブロン
+                // Chevron
                 Icon(
                     AppIcons.ExpandMore,
                     contentDescription = null,
@@ -1026,7 +1033,7 @@ private fun ProgramConfirmLoopBlock(
                 )
             }
 
-            // ループ内種目（折りたたみ可能）
+            // Exercises in the loop (collapsible)
             AnimatedVisibility(
                 visible = isExpanded,
                 enter = expandVertically(),
