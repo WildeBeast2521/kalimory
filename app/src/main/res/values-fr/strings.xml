@@ -670,6 +670,8 @@
     </plurals>
     <string name="suggestion_why_stalled">Lors de vos trois dernières séances ici, vous n\'avez pas dépassé %1$s.</string>
     <string name="suggestion_lighter_session">Séance plus légère : %1$s</string>
+    <string name="catalogue_aim_for">Visez %1$s</string>
+    <string name="suggestion_why_lighter">Une séance plus légère, là où cette étape commence. Les objectifs remontent à partir de ce que vous faites.</string>
     <string name="suggestion_dismiss">Pas aujourd\'hui</string>
     <string name="settings_suggestions">Suggestions sur Aujourd\'hui</string>
     <string name="settings_suggestions_description">Suggère quoi entraîner ensuite d\'après vos progressions. Rien ne change sans que vous le lanciez.</string>

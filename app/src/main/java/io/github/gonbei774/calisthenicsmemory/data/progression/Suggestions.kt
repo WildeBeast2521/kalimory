@@ -111,6 +111,22 @@ object Suggestions {
             .filter { it.exercise != null || EquipmentFit.fits(it.step, ownedEquipment) }
     }
 
+    /** One suggestion per followed chain with no day filters, for screens that explain a target at any time. */
+    fun all(
+        exercises: List<Exercise>,
+        history: List<HistorySet>,
+        unfollowedChains: Set<String> = emptySet(),
+        ownedEquipment: Set<Equipment>? = null,
+    ): List<Suggestion> {
+        val work = history.filter { it.countsAsWork }
+        val byCatalogId = exercises.filter { it.catalogId != null }.associateBy { it.catalogId!! }
+        val historyByExercise = work.groupBy { it.exerciseId }
+        return Progressions.chains(exercises, work)
+            .filter { it.chain.id !in unfollowedChains }
+            .map { suggest(it, byCatalogId, historyByExercise, ownedEquipment) }
+            .filter { it.exercise != null || EquipmentFit.fits(it.step, ownedEquipment) }
+    }
+
     private fun suggest(
         progress: ChainProgress,
         byCatalogId: Map<String, Exercise>,

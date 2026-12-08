@@ -140,6 +140,8 @@
     </plurals>
     <string name="suggestion_why_stalled">В трёх последних тренировках здесь вы не превысили %1$s.</string>
     <string name="suggestion_lighter_session">Облегчённая тренировка: %1$s</string>
+    <string name="catalogue_aim_for">Цель: %1$s</string>
+    <string name="suggestion_why_lighter">Облегчённая тренировка, с чего начинается эта ступень. Цели снова растут от того, что вы делаете.</string>
     <string name="suggestion_dismiss">Не сегодня</string>
     <string name="settings_suggestions">Предложения на экране «Сегодня»</string>
     <string name="settings_suggestions_description">Предлагает, что тренировать дальше, по вашим прогрессиям. Ничего не меняется, пока вы сами не начнёте.</string>
