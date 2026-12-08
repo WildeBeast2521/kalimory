@@ -50,7 +50,6 @@ import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.data.TodoTask
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Standard
 import io.github.gonbei774.calisthenicsmemory.data.progression.Suggestion
-import io.github.gonbei774.calisthenicsmemory.data.progression.SuggestionReason
 import io.github.gonbei774.calisthenicsmemory.data.progression.Suggestions
 import io.github.gonbei774.calisthenicsmemory.ui.screens.catalogue.standardText
 import io.github.gonbei774.calisthenicsmemory.ui.UiMessage
@@ -404,20 +403,14 @@ private fun DoneRow(name: String, values: List<String>) {
 }
 
 @Composable
-private fun SuggestionRow(suggestion: Suggestion, onStart: () -> Unit, onDismiss: () -> Unit) {
+internal fun SuggestionRow(suggestion: Suggestion, onStart: () -> Unit, onDismiss: () -> Unit) {
     val name = suggestion.exercise?.name ?: stringResource(suggestion.step.name)
     val target = stringResource(
         R.string.suggestion_target,
         stringResource(suggestion.chain.name),
         standardText(suggestion.target, suggestion.step.kind),
     )
-    val note = suggestion.easier?.let { stringResource(R.string.suggestion_easier, stringResource(it.name)) }
-        ?: when (suggestion.reason) {
-            SuggestionReason.FIRST_SESSION -> stringResource(R.string.suggestion_first)
-            SuggestionReason.CONTINUE -> stringResource(R.string.suggestion_last, suggestion.lastSession!!.values.joinToString(", "))
-            SuggestionReason.NEXT_STEP -> stringResource(R.string.suggestion_next_step)
-            SuggestionReason.NEXT_STEP_NOT_ADDED -> stringResource(R.string.suggestion_add_next)
-        }
+    val note = suggestionWhy(suggestion)
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.weight(1f)) {
             TodayRow(

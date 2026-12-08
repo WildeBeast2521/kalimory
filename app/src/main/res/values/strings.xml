@@ -701,11 +701,30 @@
     <string name="weekly_goal_days">%1$d of 7 days</string>
     <string name="today_suggested_title">Suggested today</string>
     <string name="suggestion_target">%1$s, aim for %2$s</string>
-    <string name="suggestion_first">First session at this step</string>
-    <string name="suggestion_last">Last time: %1$s</string>
-    <string name="suggestion_next_step">New step: you met the standard before it</string>
-    <string name="suggestion_add_next">Ready for this step. Add it from the catalogue</string>
-    <string name="suggestion_easier">Feeling stuck? %1$s is an easier option</string>
+    <string name="suggestion_why_two">%1$s %2$s</string>
+    <string name="suggestion_weaker_side">%1$s (weaker side)</string>
+    <string name="suggestion_why_first">First session at this step, so start where it begins.</string>
+    <string name="suggestion_why_last">Last time: %1$s.</string>
+    <string name="suggestion_why_add">The weakest was %1$s, so aim for %2$s on every set.</string>
+    <string name="suggestion_why_reach">Aim for %1$s on every set to meet the move-on standard.</string>
+    <string name="suggestion_why_unassisted">Sets with assistance do not count toward moving on. Aim for %1$s on every set without it.</string>
+    <string name="suggestion_why_met_once">You met %1$s at %2$s.</string>
+    <string name="suggestion_why_next_in_library">This is your next step.</string>
+    <string name="suggestion_why_next_add">Add it from the catalogue to start it.</string>
+    <string name="suggestion_why_top">You met %1$s on the last step of this progression.</string>
+    <string name="suggestion_why_easier_step">Your last two sessions were short of %1$s, where this step starts. %2$s is an easier step.</string>
+    <plurals name="suggestion_why_best">
+        <item quantity="one">Your best set last time: %2$s.</item>
+        <item quantity="other">Your best %1$d sets last time: %2$s.</item>
+    </plurals>
+    <plurals name="suggestion_why_finish">
+        <item quantity="one">Do the set at %2$s before adding more.</item>
+        <item quantity="other">Do all %1$d sets at %2$s before adding more.</item>
+    </plurals>
+    <plurals name="suggestion_why_met">
+        <item quantity="one">You met %2$s at %3$s in %1$d sessions.</item>
+        <item quantity="other">You met %2$s at %3$s in %1$d sessions.</item>
+    </plurals>
     <string name="suggestion_dismiss">Not today</string>
     <string name="settings_suggestions">Suggestions on Today</string>
     <string name="settings_suggestions_description">Suggest what to train next from your progressions. Nothing changes unless you start it.</string>

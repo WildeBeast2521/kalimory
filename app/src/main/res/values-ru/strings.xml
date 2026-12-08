@@ -108,11 +108,36 @@
     <string name="weekly_goal_days">%1$d из 7 дней</string>
     <string name="today_suggested_title">Предложено на сегодня</string>
     <string name="suggestion_target">%1$s, цель %2$s</string>
-    <string name="suggestion_first">Первая тренировка на этом шаге</string>
-    <string name="suggestion_last">В прошлый раз: %1$s</string>
-    <string name="suggestion_next_step">Новый шаг: вы выполнили норматив предыдущего</string>
-    <string name="suggestion_add_next">Готовы к этому шагу. Добавьте его из каталога</string>
-    <string name="suggestion_easier">Застряли? %1$s — более лёгкий вариант</string>
+    <string name="suggestion_why_two">%1$s %2$s</string>
+    <string name="suggestion_weaker_side">%1$s (слабая сторона)</string>
+    <string name="suggestion_why_first">Первая тренировка на этой ступени, начните с её начала.</string>
+    <string name="suggestion_why_last">В прошлый раз: %1$s.</string>
+    <string name="suggestion_why_add">Самый слабый подход: %1$s, поэтому цельтесь в %2$s в каждом подходе.</string>
+    <string name="suggestion_why_reach">Цельтесь в %1$s в каждом подходе, чтобы выполнить норму перехода.</string>
+    <string name="suggestion_why_unassisted">Подходы с помощью не засчитываются для перехода. Цельтесь в %1$s в каждом подходе без неё.</string>
+    <string name="suggestion_why_met_once">Вы выполнили %1$s на «%2$s».</string>
+    <string name="suggestion_why_next_in_library">Это ваша следующая ступень.</string>
+    <string name="suggestion_why_next_add">Добавьте её из каталога, чтобы начать.</string>
+    <string name="suggestion_why_top">Вы выполнили %1$s на последней ступени этой прогрессии.</string>
+    <string name="suggestion_why_easier_step">Две последние тренировки не дотянули до %1$s, с чего начинается эта ступень. %2$s — более лёгкая ступень.</string>
+    <plurals name="suggestion_why_best">
+        <item quantity="one">Лучшие подходы в прошлый раз (%1$d): %2$s.</item>
+        <item quantity="few">Лучшие подходы в прошлый раз (%1$d): %2$s.</item>
+        <item quantity="many">Лучшие подходы в прошлый раз (%1$d): %2$s.</item>
+        <item quantity="other">Лучшие подходы в прошлый раз (%1$d): %2$s.</item>
+    </plurals>
+    <plurals name="suggestion_why_finish">
+        <item quantity="one">Сделайте все подходы (%1$d) на уровне %2$s, прежде чем добавлять.</item>
+        <item quantity="few">Сделайте все подходы (%1$d) на уровне %2$s, прежде чем добавлять.</item>
+        <item quantity="many">Сделайте все подходы (%1$d) на уровне %2$s, прежде чем добавлять.</item>
+        <item quantity="other">Сделайте все подходы (%1$d) на уровне %2$s, прежде чем добавлять.</item>
+    </plurals>
+    <plurals name="suggestion_why_met">
+        <item quantity="one">Вы выполнили %2$s на «%3$s», тренировок: %1$d.</item>
+        <item quantity="few">Вы выполнили %2$s на «%3$s», тренировок: %1$d.</item>
+        <item quantity="many">Вы выполнили %2$s на «%3$s», тренировок: %1$d.</item>
+        <item quantity="other">Вы выполнили %2$s на «%3$s», тренировок: %1$d.</item>
+    </plurals>
     <string name="suggestion_dismiss">Не сегодня</string>
     <string name="settings_suggestions">Предложения на экране «Сегодня»</string>
     <string name="settings_suggestions_description">Предлагает, что тренировать дальше, по вашим прогрессиям. Ничего не меняется, пока вы сами не начнёте.</string>

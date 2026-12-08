@@ -645,11 +645,36 @@
     <string name="weekly_goal_days">%1$d з 7 днів</string>
     <string name="today_suggested_title">Запропоновано на сьогодні</string>
     <string name="suggestion_target">%1$s, мета %2$s</string>
-    <string name="suggestion_first">Перше тренування на цьому кроці</string>
-    <string name="suggestion_last">Минулого разу: %1$s</string>
-    <string name="suggestion_next_step">Новий крок: ви виконали норматив попереднього</string>
-    <string name="suggestion_add_next">Готові до цього кроку. Додайте його з каталогу</string>
-    <string name="suggestion_easier">Застрягли? %1$s — легший варіант</string>
+    <string name="suggestion_why_two">%1$s %2$s</string>
+    <string name="suggestion_weaker_side">%1$s (слабший бік)</string>
+    <string name="suggestion_why_first">Перше тренування на цьому щаблі, почніть з його початку.</string>
+    <string name="suggestion_why_last">Минулого разу: %1$s.</string>
+    <string name="suggestion_why_add">Найслабший підхід: %1$s, тож цільтеся в %2$s у кожному підході.</string>
+    <string name="suggestion_why_reach">Цільтеся в %1$s у кожному підході, щоб виконати норму переходу.</string>
+    <string name="suggestion_why_unassisted">Підходи з допомогою не зараховуються для переходу. Цільтеся в %1$s у кожному підході без неї.</string>
+    <string name="suggestion_why_met_once">Ви виконали %1$s на «%2$s».</string>
+    <string name="suggestion_why_next_in_library">Це ваш наступний щабель.</string>
+    <string name="suggestion_why_next_add">Додайте його з каталогу, щоб почати.</string>
+    <string name="suggestion_why_top">Ви виконали %1$s на останньому щаблі цієї прогресії.</string>
+    <string name="suggestion_why_easier_step">Два останні тренування не дотягнули до %1$s, з чого починається цей щабель. %2$s — легший щабель.</string>
+    <plurals name="suggestion_why_best">
+        <item quantity="one">Найкращі підходи минулого разу (%1$d): %2$s.</item>
+        <item quantity="few">Найкращі підходи минулого разу (%1$d): %2$s.</item>
+        <item quantity="many">Найкращі підходи минулого разу (%1$d): %2$s.</item>
+        <item quantity="other">Найкращі підходи минулого разу (%1$d): %2$s.</item>
+    </plurals>
+    <plurals name="suggestion_why_finish">
+        <item quantity="one">Зробіть усі підходи (%1$d) на рівні %2$s, перш ніж додавати.</item>
+        <item quantity="few">Зробіть усі підходи (%1$d) на рівні %2$s, перш ніж додавати.</item>
+        <item quantity="many">Зробіть усі підходи (%1$d) на рівні %2$s, перш ніж додавати.</item>
+        <item quantity="other">Зробіть усі підходи (%1$d) на рівні %2$s, перш ніж додавати.</item>
+    </plurals>
+    <plurals name="suggestion_why_met">
+        <item quantity="one">Ви виконали %2$s на «%3$s», тренувань: %1$d.</item>
+        <item quantity="few">Ви виконали %2$s на «%3$s», тренувань: %1$d.</item>
+        <item quantity="many">Ви виконали %2$s на «%3$s», тренувань: %1$d.</item>
+        <item quantity="other">Ви виконали %2$s на «%3$s», тренувань: %1$d.</item>
+    </plurals>
     <string name="suggestion_dismiss">Не сьогодні</string>
     <string name="settings_suggestions">Пропозиції на екрані «Сьогодні»</string>
     <string name="settings_suggestions_description">Пропонує, що тренувати далі, за вашими прогресіями. Нічого не змінюється, доки ви самі не почнете.</string>

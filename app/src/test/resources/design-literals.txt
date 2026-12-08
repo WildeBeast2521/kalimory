@@ -131,7 +131,7 @@ localComposable	ui/screens/WorkoutScreen.kt	3
 localComposable	ui/screens/catalogue/CatalogueScreens.kt	4
 localComposable	ui/screens/library/LibraryScreen.kt	1
 localComposable	ui/screens/review/WeeklyReviewScreen.kt	2
-localComposable	ui/screens/today/TodayScreen.kt	2
+localComposable	ui/screens/today/TodayScreen.kt	1
 localComposable	ui/screens/view/BodyWeightScreen.kt	1
 localComposable	ui/screens/view/CalendarView.kt	4
 localComposable	ui/screens/view/ProgressionsView.kt	1

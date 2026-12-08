@@ -640,11 +640,27 @@
     <string name="weekly_goal_days">每周 %1$d 天</string>
     <string name="today_suggested_title">今日建议</string>
     <string name="suggestion_target">%1$s，目标 %2$s</string>
-    <string name="suggestion_first">这一步的第一次训练</string>
-    <string name="suggestion_last">上次：%1$s</string>
-    <string name="suggestion_next_step">新的一步：你已达到上一步的标准</string>
-    <string name="suggestion_add_next">可以开始这一步了。请从目录中添加</string>
-    <string name="suggestion_easier">遇到瓶颈？%1$s 是更简单的选择</string>
+    <string name="suggestion_why_two">%1$s%2$s</string>
+    <string name="suggestion_weaker_side">%1$s（较弱一侧）</string>
+    <string name="suggestion_why_first">这是该步骤的第一次训练，从起点开始吧。</string>
+    <string name="suggestion_why_last">上次：%1$s。</string>
+    <string name="suggestion_why_add">最弱的一组是%1$s，所以每组目标%2$s。</string>
+    <string name="suggestion_why_reach">每组目标%1$s，以达到晋级标准。</string>
+    <string name="suggestion_why_unassisted">有辅助的组不计入晋级。去掉辅助，每组目标%1$s。</string>
+    <string name="suggestion_why_met_once">你在%2$s达到了%1$s。</string>
+    <string name="suggestion_why_next_in_library">这是你的下一步。</string>
+    <string name="suggestion_why_next_add">从目录中添加即可开始。</string>
+    <string name="suggestion_why_top">你在这个进阶的最后一步达到了%1$s。</string>
+    <string name="suggestion_why_easier_step">最近两次训练未达到%1$s，也就是这一步的起点。%2$s是更容易的一步。</string>
+    <plurals name="suggestion_why_best">
+        <item quantity="other">上次最好的%1$d组：%2$s。</item>
+    </plurals>
+    <plurals name="suggestion_why_finish">
+        <item quantity="other">增加之前，先把%1$d组都做到%2$s。</item>
+    </plurals>
+    <plurals name="suggestion_why_met">
+        <item quantity="other">你在%3$s用%1$d次训练达到了%2$s。</item>
+    </plurals>
     <string name="suggestion_dismiss">今天不练</string>
     <string name="settings_suggestions">在“今天”显示建议</string>
     <string name="settings_suggestions_description">根据你的进阶建议接下来练什么。除非你开始，否则不会改变任何内容。</string>
