@@ -180,4 +180,40 @@ class SuggestionsTest {
         val warmUp = session(1, "2026-09-28", 10).map { it.copy(warmUp = true) }
         assertEquals(SuggestionReason.FirstSession, reasonFor(exercise(1, "push.incline"), warmUp))
     }
+
+    private val chin = exercise(1, "pull.chin", 3, 8)
+    private fun stalledHistory(vararg sessions: IntArray) =
+        sessions.flatMapIndexed { i, values -> session(1, "2026-09-%02d".format(10 + i * 4), *values) }
+
+    @Test fun `three sessions without gain are a stall and offer the working standard`() {
+        val history = stalledHistory(intArrayOf(7, 6, 6), intArrayOf(7, 6, 5), intArrayOf(6, 6, 6))
+        val suggestion = Suggestions.forDay(today, listOf(chin), history).single()
+        assertEquals(SuggestionReason.Stalled(listOf(7, 6, 6), Catalogue.step("pull.chin")!!.working), suggestion.reason)
+        assertEquals(Standard(3, 7), suggestion.target)
+    }
+
+    @Test fun `any gain in the last two sessions is not a stall`() {
+        val history = stalledHistory(intArrayOf(7, 6, 6), intArrayOf(7, 6, 5), intArrayOf(7, 7, 6))
+        assertTrue(reasonFor(chin, history) is SuggestionReason.Continue)
+    }
+
+    @Test fun `two sessions are not enough for a stall`() {
+        assertTrue(reasonFor(chin, stalledHistory(intArrayOf(7, 6, 6), intArrayOf(7, 6, 6))) is SuggestionReason.Continue)
+    }
+
+    @Test fun `assisted sessions are never judged a stall`() {
+        val history = stalledHistory(intArrayOf(7, 6, 6), intArrayOf(7, 6, 5), intArrayOf(6, 6, 6)).map { it.copy(assistanceG = 5_000) }
+        assertFalse(reasonFor(chin, history) is SuggestionReason.Stalled)
+    }
+
+    @Test fun `after a lighter session at the working standard the stall does not repeat`() {
+        val history = stalledHistory(intArrayOf(7, 6, 6), intArrayOf(7, 6, 5), intArrayOf(6, 6, 6), intArrayOf(4, 4, 4))
+        assertEquals(SuggestionReason.Continue(TargetRule.ADD, listOf(4, 4, 4), false), reasonFor(chin, history))
+    }
+
+    @Test fun `warm-up sets do not count toward a stall`() {
+        val real = stalledHistory(intArrayOf(7, 6, 6), intArrayOf(7, 6, 5))
+        val warmUps = session(1, "2026-09-26", 9, 9, 9).map { it.copy(warmUp = true) }
+        assertTrue(reasonFor(chin, real + warmUps) is SuggestionReason.Continue)
+    }
 }

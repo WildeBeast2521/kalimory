@@ -10,6 +10,10 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ## [Unreleased]
 
+### Added
+
+- After three sessions without gain at a step, Today offers a lighter session at its starting standard. ([#408](https://github.com/WildeBeast2521/kalimory/pull/408))
+
 ### Changed
 
 - A suggested target on Today says why: your last sets, the weakest one, or the standard you met. ([#407](https://github.com/WildeBeast2521/kalimory/pull/407))

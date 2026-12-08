@@ -668,6 +668,8 @@
         <item quantity="many">Vous avez atteint %2$s à %3$s en %1$d séances.</item>
         <item quantity="other">Vous avez atteint %2$s à %3$s en %1$d séances.</item>
     </plurals>
+    <string name="suggestion_why_stalled">Lors de vos trois dernières séances ici, vous n\'avez pas dépassé %1$s.</string>
+    <string name="suggestion_lighter_session">Séance plus légère : %1$s</string>
     <string name="suggestion_dismiss">Pas aujourd\'hui</string>
     <string name="settings_suggestions">Suggestions sur Aujourd\'hui</string>
     <string name="settings_suggestions_description">Suggère quoi entraîner ensuite d\'après vos progressions. Rien ne change sans que vous le lanciez.</string>

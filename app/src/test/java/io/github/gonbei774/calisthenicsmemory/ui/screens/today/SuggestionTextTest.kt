@@ -1,7 +1,10 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.today
 
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import org.junit.Assert.assertEquals
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Catalogue
 import io.github.gonbei774.calisthenicsmemory.data.progression.StepSession
@@ -99,5 +102,15 @@ class SuggestionTextTest {
             "Your last two sessions were short of 3 × 4, where this step starts. Band-assisted pull-up is an easier step.",
             suggestion("pull.chin", SuggestionReason.EasierStep(chin.working, band), text, last = listOf(3, 2, 2)),
         )
+    }
+
+    @Test fun `a stall names the sets and offers a lighter session at the working standard`() {
+        val chin = Catalogue.step("pull.chin")!!
+        val s = suggestion("pull.chin", SuggestionReason.Stalled(listOf(7, 6, 6), chin.working), Standard(3, 7), last = listOf(6, 6, 6))
+        var started: Standard? = null
+        compose.setContent { CalisthenicsMemoryTheme { SuggestionRow(s, onStart = {}, onDismiss = {}, onStartLighter = { started = it }) } }
+        compose.onNodeWithText("In your last three sessions here, you did not go past 7, 6, 6.").assertExists()
+        compose.onNodeWithText("Lighter session: 3\u00a0×\u00a04").assertHasClickAction().performClick()
+        assertEquals(chin.working, started)
     }
 }
