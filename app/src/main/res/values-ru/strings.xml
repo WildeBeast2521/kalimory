@@ -138,6 +138,8 @@
         <item quantity="many">Вы выполнили %2$s на «%3$s», тренировок: %1$d.</item>
         <item quantity="other">Вы выполнили %2$s на «%3$s», тренировок: %1$d.</item>
     </plurals>
+    <string name="suggestion_why_stalled">В трёх последних тренировках здесь вы не превысили %1$s.</string>
+    <string name="suggestion_lighter_session">Облегчённая тренировка: %1$s</string>
     <string name="suggestion_dismiss">Не сегодня</string>
     <string name="settings_suggestions">Предложения на экране «Сегодня»</string>
     <string name="settings_suggestions_description">Предлагает, что тренировать дальше, по вашим прогрессиям. Ничего не меняется, пока вы сами не начнёте.</string>

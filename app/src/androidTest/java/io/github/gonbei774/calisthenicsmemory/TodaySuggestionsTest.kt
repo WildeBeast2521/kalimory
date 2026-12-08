@@ -21,6 +21,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import io.github.gonbei774.calisthenicsmemory.data.AppDatabase
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
+import io.github.gonbei774.calisthenicsmemory.data.TrainingRecord
 import io.github.gonbei774.calisthenicsmemory.data.ProgressionPreferences
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Catalogue
 import io.github.gonbei774.calisthenicsmemory.ui.navigation.PrimaryDestination
@@ -52,6 +53,7 @@ class TodaySuggestionsTest {
     private lateinit var scenario: ActivityScenario<MainActivity>
 
     private fun text(id: Int) = context.getString(id)
+    private fun text(id: Int, vararg args: Any) = context.getString(id, *args)
 
     @Before
     fun seed(): Unit = runBlocking {
@@ -154,5 +156,26 @@ class TodaySuggestionsTest {
 
     private companion object {
         const val TIMEOUT_MS = 10_000L
+    }
+
+    @Test
+    fun aStalledStepOffersALighterSessionAtItsWorkingStandard() {
+        // Three flat sessions, all above the working standard and short of the exercise's own 5 x 25.
+        val flat = step.working.value + 1
+        runBlocking {
+            listOf(21L, 14L, 7L).forEach { daysAgo ->
+                val date = LocalDate.now().minusDays(daysAgo).toString()
+                database.trainingRecordDao().insertRecords((1..5).map { n ->
+                    TrainingRecord(exerciseId = exerciseId, valueRight = flat, setNumber = n, date = date, time = "08:00")
+                })
+            }
+        }
+        launch()
+        scrollTo(text(R.string.suggestion_lighter_session, step.working.let { "${it.sets}\u00a0\u00d7\u00a0${it.value}" }))
+        rule.onNodeWithText(text(R.string.suggestion_lighter_session, step.working.let { "${it.sets}\u00a0\u00d7\u00a0${it.value}" })).performClick()
+        rule.waitForIdle()
+
+        rule.onAllNodes(hasSetTextAction() and hasText("${step.working.value}")).fetchSemanticsNodes().isNotEmpty().let(::assertTrue)
+        rule.onAllNodes(hasSetTextAction() and hasText("${flat + 1}")).assertCountEquals(0)
     }
 }

@@ -23,6 +23,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -50,6 +51,7 @@ import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.data.TodoTask
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Standard
 import io.github.gonbei774.calisthenicsmemory.data.progression.Suggestion
+import io.github.gonbei774.calisthenicsmemory.data.progression.SuggestionReason
 import io.github.gonbei774.calisthenicsmemory.data.progression.Suggestions
 import io.github.gonbei774.calisthenicsmemory.ui.screens.catalogue.standardText
 import io.github.gonbei774.calisthenicsmemory.ui.UiMessage
@@ -329,6 +331,7 @@ fun TodayScreen(
                     SuggestionRow(
                         suggestion,
                         onStart = { if (exerciseId != null) onStartExercise(exerciseId, suggestion.target) else onOpenChain(suggestion.chain.id) },
+                        onStartLighter = { standard -> if (exerciseId != null) onStartExercise(exerciseId, standard) },
                         onDismiss = { viewModel.dismissSuggestion(today, suggestion.chain.id) },
                     )
                 }
@@ -403,7 +406,7 @@ private fun DoneRow(name: String, values: List<String>) {
 }
 
 @Composable
-internal fun SuggestionRow(suggestion: Suggestion, onStart: () -> Unit, onDismiss: () -> Unit) {
+internal fun SuggestionRow(suggestion: Suggestion, onStart: () -> Unit, onDismiss: () -> Unit, onStartLighter: (Standard) -> Unit = {}) {
     val name = suggestion.exercise?.name ?: stringResource(suggestion.step.name)
     val target = stringResource(
         R.string.suggestion_target,
@@ -411,19 +414,28 @@ internal fun SuggestionRow(suggestion: Suggestion, onStart: () -> Unit, onDismis
         standardText(suggestion.target, suggestion.step.kind),
     )
     val note = suggestionWhy(suggestion)
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.weight(1f)) {
-            TodayRow(
-                AppIcons.Exercise,
-                name,
-                target,
-                trailing = if (suggestion.exercise != null) AppIcons.Play else AppIcons.Forward,
-                note = note,
-                onClick = onStart,
-            )
+    Column {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.weight(1f)) {
+                TodayRow(
+                    AppIcons.Exercise,
+                    name,
+                    target,
+                    trailing = if (suggestion.exercise != null) AppIcons.Play else AppIcons.Forward,
+                    note = note,
+                    onClick = onStart,
+                )
+            }
+            IconButton(onClick = onDismiss) {
+                Icon(AppIcons.Close, contentDescription = stringResource(R.string.suggestion_dismiss), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
         }
-        IconButton(onClick = onDismiss) {
-            Icon(AppIcons.Close, contentDescription = stringResource(R.string.suggestion_dismiss), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        val reason = suggestion.reason
+        if (reason is SuggestionReason.Stalled && suggestion.exercise != null) {
+            OutlinedButton(
+                onClick = { onStartLighter(reason.lighter) },
+                modifier = Modifier.padding(start = Spacing.m),
+            ) { Text(stringResource(R.string.suggestion_lighter_session, standardText(reason.lighter, suggestion.step.kind))) }
         }
     }
 }

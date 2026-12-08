@@ -51,6 +51,7 @@ internal fun suggestionWhy(s: Suggestion): String {
             join(met, stringResource(if (reason.added) R.string.suggestion_why_next_in_library else R.string.suggestion_why_next_add))
         }
         is SuggestionReason.TopOfChain -> stringResource(R.string.suggestion_why_top, standardText(reason.standard, kind))
+        is SuggestionReason.Stalled -> stringResource(R.string.suggestion_why_stalled, list(reason.since))
         is SuggestionReason.EasierStep ->
             stringResource(R.string.suggestion_why_easier_step, standardText(reason.working, kind), stringResource(reason.easier.name))
     }
