@@ -36,6 +36,8 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Fixed
 
+- The program overview counts a superset by set (Set 2/3) instead of Round 2/3. ([#415](https://github.com/WildeBeast2521/kalimory/pull/415))
+- A superset's header on the workout start screen wraps instead of running off the edge at large text sizes. ([#415](https://github.com/WildeBeast2521/kalimory/pull/415))
 - Exercises already in a program, interval or workout show ticked in the picker and cannot be added twice. ([#414](https://github.com/WildeBeast2521/kalimory/pull/414))
 - The plus and minus buttons on Settings sit beside the number instead of stretching to the card's edges. ([#414](https://github.com/WildeBeast2521/kalimory/pull/414))
 - A superset's header no longer splits its exercise count across lines. ([#414](https://github.com/WildeBeast2521/kalimory/pull/414))
