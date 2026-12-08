@@ -648,7 +648,6 @@ internal fun ProgramConfirmExerciseCard(
                         onMinus = { val next = (currentInterval - REST_STEP_SECONDS).coerceAtLeast(0); currentInterval = next; onUpdateInterval(next); next > 0 },
                         onPlus = { currentInterval += REST_STEP_SECONDS; onUpdateInterval(currentInterval); true },
                         modifier = Modifier.padding(bottom = 12.dp),
-                        valueWidth = 56.dp,
                     )
 
                     // セットごとの値（統一行レイアウト）
@@ -997,8 +996,9 @@ private fun ProgramConfirmLoopBlock(
                         .padding(horizontal = 10.dp, vertical = 4.dp)
                 ) {
                     Text(
+                        // The label beside it already says superset.
                         text = if (isSuperset) {
-                            pluralStringResource(R.plurals.superset_set_count, loop.rounds, loop.rounds)
+                            pluralStringResource(R.plurals.set_count, loop.rounds, loop.rounds)
                         } else {
                             pluralStringResource(R.plurals.loop_round_count, loop.rounds, loop.rounds)
                         },
@@ -1124,7 +1124,7 @@ private fun StepperLine(
     onMinus: () -> Boolean,
     onPlus: () -> Boolean,
     modifier: Modifier = Modifier,
-    valueWidth: Dp = 28.dp,
+    valueWidth: Dp = 56.dp,
 ) {
     val cs = MaterialTheme.colorScheme
     FlowRow(

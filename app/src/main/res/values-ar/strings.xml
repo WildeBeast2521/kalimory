@@ -81,7 +81,7 @@
         <item quantity="many">حققت %2$s في %3$s، عدد الجلسات: %1$d.</item>
         <item quantity="other">حققت %2$s في %3$s، عدد الجلسات: %1$d.</item>
     </plurals>
-    <string name="suggestion_why_stalled">في آخر ثلاث جلسات هنا لم تتجاوز %1$s.</string>
+    <string name="suggestion_why_stalled">لم يتحسن أداؤك في آخر ثلاث جلسات هنا (الأولى كانت %1$s). أبقِ على هذا الهدف، أو خذ جلسة أخف.</string>
     <string name="suggestion_lighter_session">جلسة أخف: %1$s</string>
     <string name="catalogue_aim_for">استهدف %1$s</string>
     <string name="suggestion_why_lighter">جلسة أخف، حيث تبدأ هذه الخطوة. تعود الأهداف للارتفاع انطلاقًا مما تفعله.</string>

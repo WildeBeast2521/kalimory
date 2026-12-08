@@ -687,7 +687,7 @@
         <item quantity="many">Ви виконали %2$s на «%3$s», тренувань: %1$d.</item>
         <item quantity="other">Ви виконали %2$s на «%3$s», тренувань: %1$d.</item>
     </plurals>
-    <string name="suggestion_why_stalled">У трьох останніх тренуваннях тут ви не перевищили %1$s.</string>
+    <string name="suggestion_why_stalled">За три останні тренування тут прогресу не було (у першому: %1$s). Залиште цю ціль або зробіть легше тренування.</string>
     <string name="suggestion_lighter_session">Полегшене тренування: %1$s</string>
     <string name="catalogue_aim_for">Мета: %1$s</string>
     <string name="suggestion_why_lighter">Полегшене тренування, з чого починається цей щабель. Цілі знову зростають від того, що ви робите.</string>
