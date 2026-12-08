@@ -670,7 +670,7 @@
     <plurals name="suggestion_why_met">
         <item quantity="other">你在%3$s用%1$d次训练达到了%2$s。</item>
     </plurals>
-    <string name="suggestion_why_stalled">最近三次训练中，你没有超过%1$s。</string>
+    <string name="suggestion_why_stalled">最近三次训练没有进步（第一次是%1$s）。可以保持这个目标，或改做一次较轻的训练。</string>
     <string name="suggestion_lighter_session">较轻的训练：%1$s</string>
     <string name="catalogue_aim_for">目标：%1$s</string>
     <string name="suggestion_why_lighter">在这一步的起点做一次较轻的训练。目标会从你实际完成的情况重新累积。</string>

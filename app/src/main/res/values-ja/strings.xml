@@ -733,7 +733,7 @@
     <plurals name="suggestion_why_met">
         <item quantity="other">%3$sで%2$sを%1$d回のセッションで達成しました。</item>
     </plurals>
-    <string name="suggestion_why_stalled">直近3回のセッションでは、%1$sを超えられませんでした。</string>
+    <string name="suggestion_why_stalled">直近3回のセッションでは伸びがありませんでした（最初は%1$s）。この目標のまま続けるか、軽めのセッションにしてください。</string>
     <string name="suggestion_lighter_session">軽めのセッション: %1$s</string>
     <string name="catalogue_aim_for">目標: %1$s</string>
     <string name="suggestion_why_lighter">このステップの開始基準での軽めのセッションです。目標は、実際にできたことからまた積み上がります。</string>
