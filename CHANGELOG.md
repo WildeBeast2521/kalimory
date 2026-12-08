@@ -17,6 +17,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Changed
 
+- During a superset, sets are counted by pair (Set 2/3) instead of Round 2/3 with Set 1/1. ([#411](https://github.com/WildeBeast2521/kalimory/pull/411))
 - A loop of two exercises at one set each is now shown as a superset, with its rounds counted as sets. ([#410](https://github.com/WildeBeast2521/kalimory/pull/410))
 - A progression's page and the workout setup also say why a target was suggested. ([#409](https://github.com/WildeBeast2521/kalimory/pull/409))
 - A suggested target on Today says why: your last sets, the weakest one, or the standard you met. ([#407](https://github.com/WildeBeast2521/kalimory/pull/407))
