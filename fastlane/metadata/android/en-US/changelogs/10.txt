@@ -1,0 +1,1 @@
+A superset now has its own icon, takes exactly two exercises, and a loop or superset can be swiped away to delete it. The tour of new features now has pages for supersets and for targets that say why, instead of only the 1.2 pages.
