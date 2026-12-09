@@ -973,7 +973,7 @@ private fun ProgramConfirmLoopBlock(
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 // Loop icon
-                Icon(AppIcons.Repeat, contentDescription = null, modifier = Modifier.size(16.dp))
+                Icon(if (isSuperset) AppIcons.Invert else AppIcons.Repeat, contentDescription = null, modifier = Modifier.size(16.dp))
 
                 // Label and badges wrap together when text is large; the chevron stays at the end.
                 FlowRow(
