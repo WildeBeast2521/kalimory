@@ -158,7 +158,7 @@ deterministic and offline. A known flaky test is named in the release log, never
 - Keep README, CHANGELOG, wiki, Fastlane metadata and this guide true to the shipped app. Public
   pages describe finished features only: a feature's README, wiki and store image changes wait
   until its issue is closed, while its CHANGELOG bullet goes under `## [Unreleased]` with the change.
-- Dependabot opens grouped update pull requests each month (`.github/dependabot.yml`). It cannot
+- Dependabot opens grouped update pull requests each week (`.github/dependabot.yml`). It cannot
   update the dependency checksums, so its Gradle pull requests fail until
   `scripts/update-dependency-verification.sh` runs on the branch and the result is pushed. Review the
   release notes, let CI pass, and merge one group at a time; a major update gets its own pull request.
