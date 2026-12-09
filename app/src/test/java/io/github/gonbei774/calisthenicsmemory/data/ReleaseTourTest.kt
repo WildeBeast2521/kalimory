@@ -7,27 +7,43 @@ import org.junit.Test
 
 /** Which tour pages an update shows, that every page has its words in every language, and that the ROADMAP is covered. */
 class ReleaseTourTest {
-    private val ids = ReleaseTour.entries.map { it.id }
+    private val ids = ReleaseTour.entries.filter { it.milestone == "1.2" }.map { it.id }
+    private val ids13 = ReleaseTour.entries.filter { it.milestone == "1.3" }.map { it.id }
     private fun shown(last: String?, current: String) = ReleaseTour.entriesFor(last, current).map { it.id }
 
     @Test fun `going from 1_1_2 to 1_2_0 shows every 1_2 page`() = assertEquals(ids, shown("1.1.2", "1.2.0"))
 
     @Test fun `skipping from 1_1_0 to 1_2_1 shows the pages once`() = assertEquals(ids, shown("1.1.0", "1.2.1"))
 
+    @Test fun `going from 1_2_1 to 1_3_0 shows only the 1_3 pages`() = assertEquals(ids13, shown("1.2.1", "1.3.0"))
+
+    @Test fun `skipping from 1_1_2 to 1_3_0 shows both milestones once, the newest first`() = assertEquals(ids13 + ids, shown("1.1.2", "1.3.0"))
+
     @Test fun `a patch release of the same milestone shows nothing`() {
         assertTrue(shown("1.2.0", "1.2.1").isEmpty())
+        assertTrue(shown("1.3.0", "1.3.1").isEmpty())
+    }
+
+    private val gradle = File("build.gradle.kts").let { if (it.exists()) it else File("app/build.gradle.kts") }
+
+    @Test fun `the installed minor release has a tour page or a ROADMAP reason`() {
+        // A milestone with no page at all would pass the ROADMAP check below, so the build's own milestone is required.
+        val version = Regex("versionName = \"(\\d+)\\.(\\d+)\\.").find(gradle.readText())!!.groupValues
+        val milestone = "${version[1]}.${version[2]}"
+        assertTrue("No tour page for $milestone: add one to ReleaseTour (see TourEntry)", ReleaseTour.entries.any { it.milestone == milestone })
     }
 
     @Test fun `the milestone being built is not shown before it ships`() = assertTrue(shown("1.1.1", "1.1.2").isEmpty())
 
     @Test fun `a downgrade or an unreadable version shows nothing`() {
-        assertTrue(shown("1.3.0", "1.2.0").isEmpty())
+        assertTrue(shown("1.4.0", "1.3.0").isEmpty())
         assertTrue(shown("1.1.0", "dev").isEmpty())
     }
 
     @Test fun `an install from before the sheet existed sees every page up to the installed version`() {
         assertEquals(ids, shown(null, "1.2.0"))
         assertEquals(ids, shown("unknown", "1.2.0"))
+        assertEquals(ids13 + ids, shown(null, "1.3.0"))
     }
 
     private val res = File("src/main/res").let { if (it.exists()) it else File("app/src/main/res") }
