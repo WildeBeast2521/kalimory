@@ -55,6 +55,8 @@ fun ExercisePicker(
     onAdd: (List<Exercise>) -> Unit,
     // Exercises already in the place being added to: ticked and locked, so none is added twice.
     alreadyAdded: Set<Long> = emptySet(),
+    // When set, exactly this many must be chosen (a superset is a pair): no more can be ticked, and Add waits.
+    exactly: Int? = null,
 ) {
     val groups by viewModel.hierarchicalExercises.collectAsState()
     val collapsed by viewModel.collapsedPickerGroups.collectAsState()
@@ -63,7 +65,13 @@ fun ExercisePicker(
     val results = remember(exercises, query) { SearchUtils.searchExercises(exercises, query) }
     val listState = rememberLazyListState()
     LaunchedEffect(query, results) { if (query.isNotBlank() && results.isNotEmpty()) listState.scrollToItem(0) }
-    fun toggle(id: Long) { selected = if (id in selected) selected - id else selected + id }
+    fun toggle(id: Long) {
+        selected = when {
+            id in selected -> selected - id
+            exactly != null && selected.size >= exactly -> selected
+            else -> selected + id
+        }
+    }
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         DialogSystemBars()
@@ -113,7 +121,7 @@ fun ExercisePicker(
                     }
                     Button(
                         onClick = { onAdd(selected.mapNotNull { id -> exercises.find { it.id == id } }) },
-                        enabled = selected.isNotEmpty(),
+                        enabled = if (exactly != null) selected.size == exactly else selected.isNotEmpty(),
                         modifier = Modifier.fillMaxWidth().padding(Spacing.l),
                     ) {
                         Text(if (selected.isEmpty()) stringResource(R.string.add) else stringResource(R.string.add) + " (" + selected.size + ")")
