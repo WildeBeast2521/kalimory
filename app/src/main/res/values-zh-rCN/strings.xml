@@ -1187,4 +1187,12 @@
     <string name="tour_effort_what">把一组标记为热身，它就不计入正式训练量；完成一组后，还可以记录你还剩多少余力。</string>
     <string name="tour_effort_how">开启余力后，每组结束时记录你还能再做几次，或还能再坚持多久。</string>
     <string name="tour_effort_use">在“设置”中开启余力。热身组会列在当天记录中，但不计入正式训练量。</string>
+    <string name="tour_supersets_title">超级组</string>
+    <string name="tour_supersets_what">连续做两个动作，各做一组，每对之后休息。</string>
+    <string name="tour_supersets_how">先做第一个动作的第1组，再做第二个动作的第1组，然后休息。应用按对计数：第2/3组。</string>
+    <string name="tour_supersets_use">在计划编辑器里点“添加超级组”，选择两个动作。滑动超级组即可删除。</string>
+    <string name="tour_targets_why_title">说明原因的目标</string>
+    <string name="tour_targets_why_what">在“今天”、进阶页面和训练设置里，会告诉你为什么建议这个目标。</string>
+    <string name="tour_targets_why_how">原因来自你自己的组：上次训练、最弱的一组，或你达到的标准。连续三次训练没有进步时，会直接说明。</string>
+    <string name="tour_targets_why_use">进步停滞时，点“今天”里的“较轻的训练”，从该阶段的起始标准开始，或保持目标。</string>
 </resources>

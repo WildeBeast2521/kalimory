@@ -1193,4 +1193,12 @@
     <string name="tour_effort_what">セットをウォームアップとして記録すると本番のセットに数えられません。セット後に余力も記録できます。</string>
     <string name="tour_effort_how">余力をオンにすると、各セットの後にあと何回、またはあとどれくらい続けられたかを記録します。</string>
     <string name="tour_effort_use">設定で余力をオンにします。ウォームアップセットはその日の記録に表示されますが、本番のセットには数えられません。</string>
+    <string name="tour_supersets_title">スーパーセット</string>
+    <string name="tour_supersets_what">2つの種目を続けて、1セットずつ行い、ペアごとに休憩します。</string>
+    <string name="tour_supersets_how">1つ目の1セット、2つ目の1セットの順に行い、休みます。アプリはペア単位で数えます（セット2/3）。</string>
+    <string name="tour_supersets_use">プログラム編集で「スーパーセットを追加」をタップし、種目を2つ選びます。スーパーセットをスワイプすると削除できます。</string>
+    <string name="tour_targets_why_title">理由を伝える目標</string>
+    <string name="tour_targets_why_what">今日、進歩ページ、ワークアウトの設定で、目標が提案された理由が分かります。</string>
+    <string name="tour_targets_why_how">理由はあなた自身のセットから作られます。前回のセッション、最も弱いセット、達成した基準です。3回続けて伸びがないときは、そう伝えます。</string>
+    <string name="tour_targets_why_use">伸び悩んだら、今日の「軽めのセッション」をタップして、そのステップの開始基準から始めるか、目標のまま続けます。</string>
 </resources>

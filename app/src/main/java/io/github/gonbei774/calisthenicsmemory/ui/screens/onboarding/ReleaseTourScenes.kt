@@ -43,6 +43,8 @@ internal fun TourScene(visual: TourVisual, progress: Float, modifier: Modifier =
     ) {
         Canvas(Modifier.fillMaxSize().padding(Spacing.l)) {
             when (visual) {
+                TourVisual.SUPERSET -> superset(palette, progress)
+                TourVisual.TARGET_WHY -> targetWhy(palette, progress)
                 TourVisual.CLIMB -> climb(palette, progress)
                 TourVisual.EXERCISE_PAGE -> tiles(palette, progress)
                 TourVisual.WEEKLY_REVIEW -> bars(palette, progress)
@@ -60,6 +62,24 @@ private fun DrawScope.round(color: Color, x: Float, y: Float, w: Float, h: Float
     drawRoundRect(color, Offset(x, y), Size(w, h), CornerRadius(minOf(w, h) * 0.3f))
 
 /** Rungs of a ladder fill one after another, from the bottom left up. */
+/** Two exercises taking turns: A, B, A, B, appearing one after the other. */
+private fun DrawScope.superset(p: ScenePalette, t: Float) {
+    repeat(4) { i ->
+        val fill = (t * 4.5f - i).coerceIn(0f, 1f)
+        val high = i % 2 == 0
+        round(lerp(p.base, if (high) p.accent else p.soft, fill), size.width * (0.04f + 0.24f * i), size.height * if (high) 0.15f else 0.5f, size.width * 0.2f, size.height * 0.35f)
+    }
+}
+
+/** A target bar, then the lines that say why it was suggested. */
+private fun DrawScope.targetWhy(p: ScenePalette, t: Float) {
+    round(p.accent, 0f, 0f, size.width * 0.45f * t.coerceAtLeast(0.2f), size.height * 0.3f)
+    listOf(0.75f, 0.55f).forEachIndexed { i, w ->
+        val fill = (t * 3f - 1f - i).coerceIn(0f, 1f)
+        round(lerp(p.base, p.soft, fill), 0f, size.height * (0.5f + 0.25f * i), size.width * w, size.height * 0.14f)
+    }
+}
+
 private fun DrawScope.climb(p: ScenePalette, t: Float) {
     repeat(5) { i ->
         val fill = (t * 5.5f - i).coerceIn(0f, 1f)

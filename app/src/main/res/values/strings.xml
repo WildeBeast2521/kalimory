@@ -1229,4 +1229,12 @@
     <string name="tour_effort_what">Mark a set as a warm-up so it is not counted as work, and say how much you had left after a set.</string>
     <string name="tour_effort_how">With effort on, you note after each set how many more reps, or how much longer, you could have done.</string>
     <string name="tour_effort_use">Switch on effort in Settings. Warm-up sets are listed in your day but not counted as work.</string>
+    <string name="tour_supersets_title">Supersets</string>
+    <string name="tour_supersets_what">Two exercises done one after the other, one set each, with a rest after each pair.</string>
+    <string name="tour_supersets_how">You do set 1 of the first, then set 1 of the second, then rest. The app counts by pair: Set 2/3.</string>
+    <string name="tour_supersets_use">In the program editor, tap Add superset and pick two exercises. Swipe a superset away to delete it.</string>
+    <string name="tour_targets_why_title">Targets that say why</string>
+    <string name="tour_targets_why_what">Today, a progression\'s page and the workout setup tell you why a target was suggested.</string>
+    <string name="tour_targets_why_how">The reason comes from your own sets: your last session, the weakest set or the standard you met. After three sessions without gain, it says so.</string>
+    <string name="tour_targets_why_use">When progress stalls, tap Lighter session on Today to start the step at its starting standard, or keep the target.</string>
 </resources>

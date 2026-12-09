@@ -1261,4 +1261,12 @@
     <string name="tour_effort_what">Segna una serie come riscaldamento perché non conti come lavoro, e annota quanto ti restava dopo una serie.</string>
     <string name="tour_effort_how">Con lo sforzo attivo, dopo ogni serie annoti quante ripetizioni in più, o per quanto tempo in più, avresti potuto fare.</string>
     <string name="tour_effort_use">Attiva lo sforzo in Impostazioni. Le serie di riscaldamento compaiono nella tua giornata ma non contano come lavoro.</string>
+    <string name="tour_supersets_title">Superserie</string>
+    <string name="tour_supersets_what">Due esercizi uno dopo l\'altro, una serie ciascuno, con riposo dopo ogni coppia.</string>
+    <string name="tour_supersets_how">Fai la serie 1 del primo, poi la serie 1 del secondo, poi riposi. L\'app conta a coppie: Serie 2/3.</string>
+    <string name="tour_supersets_use">Nell\'editor dei programmi, tocca Aggiungi superserie e scegli due esercizi. Scorri una superserie per eliminarla.</string>
+    <string name="tour_targets_why_title">Obiettivi che spiegano il perché</string>
+    <string name="tour_targets_why_what">Oggi, la pagina di una progressione e la preparazione dell\'allenamento ti dicono perché è stato proposto un obiettivo.</string>
+    <string name="tour_targets_why_how">Il motivo nasce dalle tue serie: l\'ultima sessione, la serie più debole o lo standard raggiunto. Dopo tre sessioni senza progressi, lo dice.</string>
+    <string name="tour_targets_why_use">Quando i progressi si fermano, tocca Sessione più leggera in Oggi per iniziare il passo dal suo standard di partenza, oppure mantieni l\'obiettivo.</string>
 </resources>
