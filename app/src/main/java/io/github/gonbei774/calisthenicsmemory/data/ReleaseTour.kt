@@ -4,7 +4,7 @@ import androidx.annotation.StringRes
 import io.github.gonbei774.calisthenicsmemory.R
 
 /** The picture a tour page draws. Each value has one small scene in `ReleaseTourScenes.kt`. */
-enum class TourVisual { CLIMB, EXERCISE_PAGE, WEEKLY_REVIEW, BODY_MAP, YEAR, EQUIPMENT, BODY_WEIGHT, EFFORT }
+enum class TourVisual { SUPERSET, TARGET_WHY, CLIMB, EXERCISE_PAGE, WEEKLY_REVIEW, BODY_MAP, YEAR, EQUIPMENT, BODY_WEIGHT, EFFORT }
 
 /**
  * One page of the release tour: what a feature is, how it works and how to use it.
@@ -27,7 +27,10 @@ data class TourEntry(
 )
 
 object ReleaseTour {
+    // Newest milestone first, so the tour opened from the What's new sheet starts with what the update brought.
     val entries = listOf(
+        TourEntry("supersets", "1.3", setOf(169), TourVisual.SUPERSET, R.string.tour_supersets_title, R.string.tour_supersets_what, R.string.tour_supersets_how, R.string.tour_supersets_use),
+        TourEntry("targets_why", "1.3", setOf(170), TourVisual.TARGET_WHY, R.string.tour_targets_why_title, R.string.tour_targets_why_what, R.string.tour_targets_why_how, R.string.tour_targets_why_use),
         TourEntry("climb", "1.2", setOf(161), TourVisual.CLIMB, R.string.tour_climb_title, R.string.tour_climb_what, R.string.tour_climb_how, R.string.tour_climb_use),
         TourEntry("exercise_page", "1.2", setOf(162, 163), TourVisual.EXERCISE_PAGE, R.string.tour_exercise_page_title, R.string.tour_exercise_page_what, R.string.tour_exercise_page_how, R.string.tour_exercise_page_use),
         TourEntry("weekly_review", "1.2", setOf(159), TourVisual.WEEKLY_REVIEW, R.string.tour_weekly_review_title, R.string.tour_weekly_review_what, R.string.tour_weekly_review_how, R.string.tour_weekly_review_use),
@@ -40,6 +43,7 @@ object ReleaseTour {
 
     /** ROADMAP issues that are done but need no page, each with the reason. */
     val notToured: Map<Int, String> = mapOf(
+        167 to "the design behind the other 1.3 pages, with nothing of its own to use",
         166 to "more catalogue steps, found where the catalogue already is",
         278 to "search finds more, but there is no new place to learn",
     )

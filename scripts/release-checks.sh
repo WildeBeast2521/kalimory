@@ -33,6 +33,16 @@ if grep -qiE "claude|generated with|co-authored" "$changelog_file"; then
     fail "$changelog_file contains tool attribution"
 fi
 
+# A minor release (x.y.0) brings its own pages to the release tour shown after the update; without them the
+# What's new sheet offers an older milestone's pages as "the new features" (1.3.0 shipped that way once).
+case "$version_name" in
+    *.*.0)
+        milestone="${version_name%.0}"
+        grep -q "TourEntry(\"[a-z_0-9]*\", \"$milestone\"" app/src/main/java/io/github/gonbei774/calisthenicsmemory/data/ReleaseTour.kt \
+            || fail "$milestone has no release tour page: add one to ReleaseTour.kt (see TourEntry) with its strings in every locale"
+        ;;
+esac
+
 # The notes render: the section exists, is not empty and carries no attribution.
 python3 -I scripts/release-notes.py "$version_name" > /dev/null
 

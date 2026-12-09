@@ -173,7 +173,10 @@ deterministic and offline. A known flaky test is named in the release log, never
 
 The first Kalimory release is 1.0.0 (versionCode 1). For a release:
 
-1. Bump `versionCode` (always +1) and `versionName` in `app/build.gradle.kts`. For a minor release
+1. Bump `versionCode` (always +1) and `versionName` in `app/build.gradle.kts`. A minor release also needs its
+   release tour pages in `data/ReleaseTour.kt` (strings in every locale, a scene for a new picture): the
+   What's new sheet offers them after the update. `ReleaseTourTest` and `scripts/release-checks.sh` fail
+   without a page for the milestone. For a minor release
    (x.y.0), first regenerate the Baseline Profile on the API 29 emulator with
    `./gradlew :app:generateReleaseBaselineProfile` and commit the changed
    `app/src/release/generated/baselineProfiles/` files, so the new screens start fast too. With
