@@ -61,188 +61,208 @@ fun LoopBlock(
         mutableStateOf(exercises.map { it.first })
     }
 
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .border(
-                width = 2.dp,
-                color = if (isDragging) MaterialTheme.colorScheme.primary.copy(alpha = 0.7f) else MaterialTheme.colorScheme.primary,
-                shape = MaterialTheme.shapes.large
-            ),
-        colors = CardDefaults.cardColors(
-            containerColor = if (isDragging) MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.9f) else MaterialTheme.colorScheme.surfaceContainerLow
-        ),
-        shape = MaterialTheme.shapes.large,
-        elevation = CardDefaults.cardElevation(defaultElevation = elevation)
+    var pendingDelete by remember { mutableStateOf(false) }
+    val dismissState = rememberSwipeToDismissBoxState(
+        confirmValueChange = { value ->
+            if (value == SwipeToDismissBoxValue.EndToStart) { pendingDelete = true; true } else false
+        }
+    )
+    // Wait for the swipe to finish before the loop and its exercises go.
+    LaunchedEffect(pendingDelete) {
+        if (pendingDelete) {
+            kotlinx.coroutines.delay(300)
+            onDelete()
+        }
+    }
+    SwipeToDismissBox(
+        state = dismissState,
+        backgroundContent = { SwipeToDeleteBackground(dismissState, MaterialTheme.shapes.large) },
+        enableDismissFromStartToEnd = false,
+        enableDismissFromEndToStart = true
     ) {
-        Column {
-            // Loop header
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                color = Color.Transparent,
-                onClick = onExpandToggle
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(12.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+                .border(
+                    width = 2.dp,
+                    color = if (isDragging) MaterialTheme.colorScheme.primary.copy(alpha = 0.7f) else MaterialTheme.colorScheme.primary,
+                    shape = MaterialTheme.shapes.large
+                ),
+            colors = CardDefaults.cardColors(
+                containerColor = if (isDragging) MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.9f) else MaterialTheme.colorScheme.surfaceContainerLow
+            ),
+            shape = MaterialTheme.shapes.large,
+            elevation = CardDefaults.cardElevation(defaultElevation = elevation)
+        ) {
+            Column {
+                // Loop header
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    color = Color.Transparent,
+                    onClick = onExpandToggle
                 ) {
                     Row(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        // Drag handle
-                        Icon(
-                            AppIcons.DragHandle,
-                            contentDescription = stringResource(R.string.todo_drag_to_reorder),
-                            tint = if (isDragging) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier
-                                .size(24.dp)
-                                .then(dragHandle())
-                        )
-                        // Loop icon
-                        Icon(AppIcons.Repeat, contentDescription = null, modifier = Modifier.size(18.dp))
-                        // Badges wrap together on a narrow or enlarged screen, never inside the (n) count.
-                        FlowRow(
-                            modifier = Modifier.weight(1f),
-                            horizontalArrangement = Arrangement.spacedBy(Spacing.s),
-                            verticalArrangement = Arrangement.spacedBy(Spacing.xs),
-                            itemVerticalAlignment = Alignment.CenterVertically,
-                        ) {
-                        // Rounds badge
-                        Text(
-                            text = if (isSupersetShape(exercises.map { it.first.sets })) {
-                                pluralStringResource(R.plurals.superset_set_count, loop.rounds, loop.rounds)
-                            } else {
-                                pluralStringResource(R.plurals.loop_round_count, loop.rounds, loop.rounds)
-                            },
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier
-                                .background(
-                                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f),
-                                    shape = RoundedCornerShape(4.dp)
-                                )
-                                .padding(horizontal = 8.dp, vertical = 2.dp)
-                        )
-                        // Rest between rounds
-                        if (loop.restBetweenRounds > 0) {
-                            Text(
-                                text = stringResource(R.string.loop_rest_format, loop.restBetweenRounds),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier
-                                    .background(MaterialTheme.colorScheme.surfaceContainerHigh, RoundedCornerShape(4.dp))
-                                    .padding(horizontal = 8.dp, vertical = 2.dp)
-                            )
-                        }
-                        // Exercise count
-                        // A superset is always two exercises, so it needs no count.
-                        if (!isSupersetShape(exercises.map { it.first.sets })) {
-                            Text(
-                                text = "(${exercises.size})",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                softWrap = false,
-                            )
-                        }
-                        }
-                    }
-
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(12.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        // Edit button
-                        IconButton(onClick = onEdit) {
-                            Icon(AppIcons.Edit, contentDescription = stringResource(R.string.edit), tint = MaterialTheme.colorScheme.primary)
-                        }
-                        // Expand/collapse icon
-                        Icon(
-                            imageVector = if (isExpanded)
-                                AppIcons.ExpandMore
-                            else
-                                AppIcons.Forward,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
-            }
-
-            // Loop exercises
-            AnimatedVisibility(
-                visible = isExpanded,
-                enter = expandVertically(),
-                exit = shrinkVertically()
-            ) {
-                Column(
-                    modifier = Modifier.padding(start = 8.dp, end = 8.dp, bottom = 8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    if (exercises.isEmpty()) {
-                        // Empty state
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .background(
-                                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                                    shape = MaterialTheme.shapes.extraSmall
-                                )
-                                .border(
-                                    width = 1.dp,
-                                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.3f),
-                                    shape = MaterialTheme.shapes.extraSmall
-                                )
-                                .padding(16.dp),
-                            contentAlignment = Alignment.Center
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.weight(1f)
                         ) {
+                            // Drag handle
+                            Icon(
+                                AppIcons.DragHandle,
+                                contentDescription = stringResource(R.string.todo_drag_to_reorder),
+                                tint = if (isDragging) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier
+                                    .size(24.dp)
+                                    .then(dragHandle())
+                            )
+                            // Loop icon; a superset has its own
+                            Icon(if (isSupersetShape(exercises.map { it.first.sets })) AppIcons.Invert else AppIcons.Repeat, contentDescription = null, modifier = Modifier.size(18.dp))
+                            // Badges wrap together on a narrow or enlarged screen, never inside the (n) count.
+                            FlowRow(
+                                modifier = Modifier.weight(1f),
+                                horizontalArrangement = Arrangement.spacedBy(Spacing.s),
+                                verticalArrangement = Arrangement.spacedBy(Spacing.xs),
+                                itemVerticalAlignment = Alignment.CenterVertically,
+                            ) {
+                            // Rounds badge
                             Text(
-                                text = stringResource(R.string.loop_empty),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                style = MaterialTheme.typography.bodyMedium
+                                text = if (isSupersetShape(exercises.map { it.first.sets })) {
+                                    pluralStringResource(R.plurals.superset_set_count, loop.rounds, loop.rounds)
+                                } else {
+                                    pluralStringResource(R.plurals.loop_round_count, loop.rounds, loop.rounds)
+                                },
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier
+                                    .background(
+                                        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f),
+                                        shape = RoundedCornerShape(4.dp)
+                                    )
+                                    .padding(horizontal = 8.dp, vertical = 2.dp)
+                            )
+                            // Rest between rounds
+                            if (loop.restBetweenRounds > 0) {
+                                Text(
+                                    text = stringResource(R.string.loop_rest_format, loop.restBetweenRounds),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier
+                                        .background(MaterialTheme.colorScheme.surfaceContainerHigh, RoundedCornerShape(4.dp))
+                                        .padding(horizontal = 8.dp, vertical = 2.dp)
+                                )
+                            }
+                            // Exercise count
+                            // A superset is always two exercises, so it needs no count.
+                            if (!isSupersetShape(exercises.map { it.first.sets })) {
+                                Text(
+                                    text = "(${exercises.size})",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    softWrap = false,
+                                )
+                            }
+                            }
+                        }
+
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            // Edit button
+                            IconButton(onClick = onEdit) {
+                                Icon(AppIcons.Edit, contentDescription = stringResource(R.string.edit), tint = MaterialTheme.colorScheme.primary)
+                            }
+                            // Expand/collapse icon
+                            Icon(
+                                imageVector = if (isExpanded)
+                                    AppIcons.ExpandMore
+                                else
+                                    AppIcons.Forward,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
-                    } else {
-                        // Exercise list with reordering
-                        ReorderableLoopExerciseList(
-                            exercises = exercises,
-                            exerciseList = loopExerciseList,
-                            onReorder = { fromIndex, toIndex ->
-                                val reordered = loopExerciseList.toMutableList()
-                                val item = reordered.removeAt(fromIndex)
-                                reordered.add(toIndex, item)
-                                // Update sortOrder
-                                val updated = reordered.mapIndexed { index, pe ->
-                                    pe.copy(sortOrder = index)
-                                }
-                                loopExerciseList = updated
-                                onLoopExercisesReordered(updated)
-                            },
-                            onExerciseEdit = onExerciseEdit,
-                            onExerciseDelete = onExerciseDelete
-                        )
                     }
+                }
 
-                    // Add exercise to loop button
-                    FilledTonalButton(
-                        onClick = onAddExercise,
-                        modifier = Modifier.fillMaxWidth(),
+                // Loop exercises
+                AnimatedVisibility(
+                    visible = isExpanded,
+                    enter = expandVertically(),
+                    exit = shrinkVertically()
+                ) {
+                    Column(
+                        modifier = Modifier.padding(start = 8.dp, end = 8.dp, bottom = 8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Icon(
-                            AppIcons.Add,
-                            contentDescription = null,
-                            modifier = Modifier.size(16.dp)
-                        )
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text(
-                            text = stringResource(R.string.add_exercise_to_loop),
-                            style = MaterialTheme.typography.bodySmall
-                        )
+                        if (exercises.isEmpty()) {
+                            // Empty state
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .background(
+                                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                        shape = MaterialTheme.shapes.extraSmall
+                                    )
+                                    .border(
+                                        width = 1.dp,
+                                        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.3f),
+                                        shape = MaterialTheme.shapes.extraSmall
+                                    )
+                                    .padding(16.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.loop_empty),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    style = MaterialTheme.typography.bodyMedium
+                                )
+                            }
+                        } else {
+                            // Exercise list with reordering
+                            ReorderableLoopExerciseList(
+                                exercises = exercises,
+                                exerciseList = loopExerciseList,
+                                onReorder = { fromIndex, toIndex ->
+                                    val reordered = loopExerciseList.toMutableList()
+                                    val item = reordered.removeAt(fromIndex)
+                                    reordered.add(toIndex, item)
+                                    // Update sortOrder
+                                    val updated = reordered.mapIndexed { index, pe ->
+                                        pe.copy(sortOrder = index)
+                                    }
+                                    loopExerciseList = updated
+                                    onLoopExercisesReordered(updated)
+                                },
+                                onExerciseEdit = onExerciseEdit,
+                                onExerciseDelete = onExerciseDelete
+                            )
+                        }
+
+                        // Add exercise to loop button
+                        FilledTonalButton(
+                            onClick = onAddExercise,
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Icon(
+                                AppIcons.Add,
+                                contentDescription = null,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text(
+                                text = stringResource(R.string.add_exercise_to_loop),
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                        }
                     }
                 }
             }

@@ -601,6 +601,7 @@ OutlinedTextField(
             exercises = exercises,
             alreadyAdded = programExercises.map { it.exerciseId }.toSet(),
             title = stringResource(R.string.superset_pick_title),
+            exactly = 2,
             onDismiss = { showAddSupersetPicker = false },
             onAdd = { picked ->
                 showAddSupersetPicker = false
@@ -703,7 +704,10 @@ OutlinedTextField(
             onAdd = { selectedExercisesList ->
                 val defaultInterval = if (workoutPreferences.isSetIntervalEnabled())
                     workoutPreferences.getSetInterval() else 0
-                val baseSortOrder = programExercises.count { it.loopId == targetLoop.id }
+                val inLoop = programExercises.filter { it.loopId == targetLoop.id }
+                val baseSortOrder = inLoop.size
+                // One exercise at one set plus one more makes a superset, so the new one joins it as a single set.
+                val completesSuperset = isSupersetShape(inLoop.map { it.sets } + 1)
                 showAddExerciseToLoopDialog = null
                 coroutineScope.launch {
                     val newPes = selectedExercisesList.mapIndexed { index, exercise ->
@@ -713,9 +717,9 @@ OutlinedTextField(
                             programId = programId ?: 0L,
                             exerciseId = exercise.id,
                             sortOrder = baseSortOrder + index,
-                            sets = plan.sets,
+                            sets = if (completesSuperset && selectedExercisesList.size == 1) 1 else plan.sets,
                             targetValue = plan.value ?: 0,
-                            intervalSeconds = exercise.restInterval ?: exercise.recommendedRestSeconds() ?: defaultInterval,
+                            intervalSeconds = if (completesSuperset && selectedExercisesList.size == 1) 0 else exercise.restInterval ?: exercise.recommendedRestSeconds() ?: defaultInterval,
                             loopId = targetLoop.id
                         )
                     }

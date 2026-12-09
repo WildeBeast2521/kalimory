@@ -10,6 +10,14 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ## [Unreleased]
 
+### Changed
+
+- A superset is added as exactly two exercises, and a loop or superset can be swiped away to delete it. ([#419](https://github.com/WildeBeast2521/kalimory/pull/419))
+
+### Fixed
+
+- A superset shows its own icon, and a one-exercise loop becomes a superset again when a second exercise is added. ([#419](https://github.com/WildeBeast2521/kalimory/pull/419))
+
 ## [1.3.0] - 2026-12-09
 
 ### Added
