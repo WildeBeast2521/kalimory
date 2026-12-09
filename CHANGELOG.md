@@ -16,6 +16,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Fixed
 
+- The tour of new features has pages for supersets and for targets that say why; it only had 1.2 pages. ([#421](https://github.com/WildeBeast2521/kalimory/pull/421))
 - A superset shows its own icon, and a one-exercise loop becomes a superset again when a second exercise is added. ([#419](https://github.com/WildeBeast2521/kalimory/pull/419))
 
 ## [1.3.0] - 2026-12-09

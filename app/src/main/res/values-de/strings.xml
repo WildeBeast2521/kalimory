@@ -1218,4 +1218,12 @@
     <string name="tour_effort_what">Markiere einen Satz als Aufwärmsatz, damit er nicht als Arbeit zählt, und halte fest, wie viel nach einem Satz noch ging.</string>
     <string name="tour_effort_how">Mit Anstrengung hältst du nach jedem Satz fest, wie viele Wiederholungen mehr oder wie viel länger du noch geschafft hättest.</string>
     <string name="tour_effort_use">Schalte Anstrengung in den Einstellungen ein. Aufwärmsätze stehen in deinem Tag, zählen aber nicht als Arbeit.</string>
+    <string name="tour_supersets_title">Supersätze</string>
+    <string name="tour_supersets_what">Zwei Übungen direkt nacheinander, je ein Satz, mit Pause nach jedem Paar.</string>
+    <string name="tour_supersets_how">Du machst Satz 1 der ersten, dann Satz 1 der zweiten, dann Pause. Die App zählt nach Paaren: Satz 2/3.</string>
+    <string name="tour_supersets_use">Tippe im Programmeditor auf „Supersatz hinzufügen“ und wähle zwei Übungen. Wische einen Supersatz weg, um ihn zu löschen.</string>
+    <string name="tour_targets_why_title">Ziele mit Begründung</string>
+    <string name="tour_targets_why_what">Heute, die Seite einer Progression und die Trainingsvorbereitung sagen dir, warum ein Ziel vorgeschlagen wurde.</string>
+    <string name="tour_targets_why_how">Der Grund stammt aus deinen eigenen Sätzen: deine letzte Einheit, der schwächste Satz oder der erreichte Standard. Nach drei Einheiten ohne Fortschritt sagt er das.</string>
+    <string name="tour_targets_why_use">Stockt der Fortschritt, tippe unter Heute auf „Leichtere Einheit“, um die Stufe mit ihrem Startstandard zu beginnen, oder behalte das Ziel.</string>
 </resources>

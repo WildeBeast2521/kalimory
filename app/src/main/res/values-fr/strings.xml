@@ -1256,4 +1256,12 @@
     <string name="tour_effort_what">Marquez une série comme échauffement pour qu\'elle ne compte pas comme travail, et notez ce qu\'il vous restait après une série.</string>
     <string name="tour_effort_how">Avec l\'effort activé, vous notez après chaque série combien de répétitions de plus, ou combien de temps de plus, vous auriez pu faire.</string>
     <string name="tour_effort_use">Activez l\'effort dans Paramètres. Les séries d\'échauffement figurent dans votre journée mais ne comptent pas comme travail.</string>
+    <string name="tour_supersets_title">Supersets</string>
+    <string name="tour_supersets_what">Deux exercices l\'un après l\'autre, une série chacun, avec du repos après chaque paire.</string>
+    <string name="tour_supersets_how">Vous faites la série 1 du premier, puis la série 1 du second, puis vous vous reposez. L\'appli compte par paire : Série 2/3.</string>
+    <string name="tour_supersets_use">Dans l\'éditeur de programme, touchez Ajouter un superset et choisissez deux exercices. Faites glisser un superset pour le supprimer.</string>
+    <string name="tour_targets_why_title">Des objectifs qui expliquent pourquoi</string>
+    <string name="tour_targets_why_what">Aujourd\'hui, la page d\'une progression et la préparation de la séance disent pourquoi un objectif a été proposé.</string>
+    <string name="tour_targets_why_how">La raison vient de vos propres séries : votre dernière séance, la série la plus faible ou le standard atteint. Après trois séances sans progrès, elle le dit.</string>
+    <string name="tour_targets_why_use">Quand la progression stagne, touchez Séance plus légère dans Aujourd\'hui pour commencer l\'étape à son standard de départ, ou gardez l\'objectif.</string>
 </resources>

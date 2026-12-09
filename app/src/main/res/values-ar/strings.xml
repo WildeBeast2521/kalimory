@@ -1311,4 +1311,12 @@
     <string name="tour_effort_what">علّم مجموعة كإحماء كي لا تُحتسب ضمن العمل، وسجّل ما تبقّى لديك بعد المجموعة.</string>
     <string name="tour_effort_how">عند تفعيل الجهد، تسجّل بعد كل مجموعة كم تكرارًا إضافيًا، أو كم من الوقت أكثر، كان بإمكانك أداؤه.</string>
     <string name="tour_effort_use">فعّل الجهد في الإعدادات. تظهر مجموعات الإحماء في يومك لكنها لا تُحتسب ضمن العمل.</string>
+    <string name="tour_supersets_title">مجموعات فائقة</string>
+    <string name="tour_supersets_what">تمرينان يُؤدّيان واحدًا تلو الآخر، مجموعة واحدة لكل منهما، مع راحة بعد كل زوج.</string>
+    <string name="tour_supersets_how">تؤدي المجموعة 1 من الأول، ثم المجموعة 1 من الثاني، ثم ترتاح. يعدّ التطبيق بالأزواج: المجموعة 2/3.</string>
+    <string name="tour_supersets_use">في محرر البرنامج، اضغط «إضافة مجموعة فائقة» واختر تمرينين. اسحب المجموعة الفائقة بعيدًا لحذفها.</string>
+    <string name="tour_targets_why_title">أهداف تشرح السبب</string>
+    <string name="tour_targets_why_what">في «اليوم» وصفحة التدرّج وإعداد التمرين يُذكر سبب اقتراح الهدف.</string>
+    <string name="tour_targets_why_how">يأتي السبب من مجموعاتك: آخر جلسة، أضعف مجموعة، أو المعيار الذي حققته. بعد ثلاث جلسات بلا تقدّم يذكر ذلك.</string>
+    <string name="tour_targets_why_use">إذا توقف التقدّم، اضغط «جلسة أخف» في «اليوم» لبدء الخطوة من معيارها الابتدائي، أو أبقِ على الهدف.</string>
 </resources>
