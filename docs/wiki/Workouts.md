@@ -56,3 +56,5 @@ Timers keep running in a notification. It shows where you are: the exercise or r
 ## Sounds and vibration
 
 Settings has the sound options for counting and rests, and "Vibrate when a set is done".
+
+Spoken cues are off until you turn them on in Settings, in the Workouts group. Your phone's own voice then says each set when it starts ("Set 2 of 3", with the side for a one-sided set), each rest ("Rest, 1 minute 30 seconds") and each work step of an interval ("Work, 30 seconds"). The words and the voice follow the app's language. A cue comes after the beep and lowers other audio while it speaks. It works with the screen off, and it says nothing when you pause. Tap Test voice to hear it. If the phone has no offline voice for the language, cues stay silent, the beeps still play and Settings shows a notice with a link to the phone's voice settings. If TalkBack is on, the cues repeat what it reads, so you may prefer to leave them off.
