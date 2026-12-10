@@ -435,6 +435,10 @@
     <string name="duplicate_program">复制</string>
     <string name="program_duplicated">计划已复制</string>
     <string name="program_copy_suffix">（副本）</string>
+    <string name="print_program">打印或保存为 PDF</string>
+    <string name="print_sheet_date">打印日期：%s</string>
+    <string name="print_unavailable">此手机没有打印服务</string>
+    <string name="print_failed">无法准备打印该计划</string>
     <string name="starter_programs_title">入门训练计划</string>
     <string name="starter_programs_supporting">现成的计划，可直接使用或修改</string>
     <string name="starter_programs_intro">每个计划都会作为普通计划添加，你可以随时编辑。</string>

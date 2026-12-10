@@ -507,6 +507,10 @@
     <string name="duplicate_program">Duplicate</string>
     <string name="program_duplicated">Program duplicated</string>
     <string name="program_copy_suffix">(Copy)</string>
+    <string name="print_program">Print or save as PDF</string>
+    <string name="print_sheet_date">Printed %s</string>
+    <string name="print_unavailable">This phone has no printing service</string>
+    <string name="print_failed">The program could not be prepared for printing</string>
     <string name="starter_programs_title">Starter programs</string>
     <string name="starter_programs_supporting">Ready-made programs to use as they are or change</string>
     <string name="starter_programs_intro">Each one is added as an ordinary program you can edit.</string>
