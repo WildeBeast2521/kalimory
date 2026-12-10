@@ -544,6 +544,8 @@ fun detectCsvType(csvString: String): CsvType? {
         firstLine.trim() == "name" -> CsvType.GROUPS
         firstLine.startsWith("name,type,group,sortOrder") -> CsvType.EXERCISES
         firstLine.startsWith("exerciseName,exerciseType") -> CsvType.RECORDS
+        // A Strong or Hevy workout export is read as records.
+        io.github.gonbei774.calisthenicsmemory.viewmodel.ForeignWorkoutCsv.detect(csvString) != null -> CsvType.RECORDS
         io.github.gonbei774.calisthenicsmemory.viewmodel.BodyWeightCsv.looksLikeBodyWeights(firstLine) -> CsvType.BODY_WEIGHTS
         else -> null
     }
@@ -561,7 +563,9 @@ suspend fun executeCsvImport(
         when (csvImportType) {
             CsvType.GROUPS -> viewModel.importGroups(csvData)
             CsvType.EXERCISES -> viewModel.importExercises(csvData)
-            CsvType.RECORDS -> viewModel.importRecordsFromCsv(csvData)
+            CsvType.RECORDS ->
+                if (io.github.gonbei774.calisthenicsmemory.viewmodel.ForeignWorkoutCsv.detect(csvData) != null) viewModel.importForeignWorkouts(csvData)
+                else viewModel.importRecordsFromCsv(csvData)
             CsvType.BODY_WEIGHTS -> viewModel.importBodyWeights(csvData)
             else -> null
         }

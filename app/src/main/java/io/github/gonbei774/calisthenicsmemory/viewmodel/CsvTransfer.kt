@@ -4,6 +4,7 @@ import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Muscle
 import io.github.gonbei774.calisthenicsmemory.data.AppDatabase
 import io.github.gonbei774.calisthenicsmemory.data.BodyWeight
+import androidx.room.withTransaction
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.ExerciseGroup
 import io.github.gonbei774.calisthenicsmemory.data.TrainingRecord
@@ -459,6 +460,52 @@ class CsvTransfer(
      * workouts in the current history model (see [CsvWorkoutImport]), all in one transaction: if writing fails,
      * nothing is added.
      */
+    /**
+     * Adds the sets of a Strong or Hevy export as workouts, at the start time the file gives. An exercise is matched
+     * by name (case ignored); one the app does not have is created, with weight or distance tracking when the file
+     * has them. Sets already in History are skipped, so the same file can be imported twice safely.
+     */
+    suspend fun importForeignWorkouts(csvString: String): CsvImportReport = withContext(Dispatchers.IO) {
+        val file = ForeignWorkoutCsv.parse(csvString)
+            ?: return@withContext CsvImportReport(CsvType.RECORDS, 0, 0, 1, emptyList(), listOf(ImportIssue(R.string.csv_issue_empty)))
+        val errors = file.unreadable.map { (line, reason) -> ImportIssue(R.string.csv_issue_text, listOf(reason)).atLine(line) }.toMutableList()
+        val zone = ZoneId.systemDefault()
+        var report: CsvImportReport? = null
+        database.withTransaction {
+            val byName = HashMap<String, Exercise>()
+            val rows = mutableListOf<CsvWorkoutImport.Row>()
+            // A set number counts within a workout and an exercise, in file order.
+            val numbers = HashMap<Triple<String, String, String>, Int>()
+            for (set in file.sets) {
+                val key = set.exerciseName.lowercase()
+                val exercise = byName.getOrPut(key) {
+                    exerciseDao.findExerciseByNameIgnoringCase(set.exerciseName, "Dynamic")
+                        ?: exerciseDao.findExerciseByNameIgnoringCase(set.exerciseName, "Isometric")
+                        ?: Exercise(
+                            name = set.exerciseName, type = if (set.reps > 0) "Dynamic" else "Isometric",
+                            displayOrder = exerciseDao.getMaxDisplayOrder() + 1 + byName.size,
+                            weightTrackingEnabled = file.sets.any { it.exerciseName.equals(set.exerciseName, true) && it.weightG != null },
+                            distanceTrackingEnabled = file.sets.any { it.exerciseName.equals(set.exerciseName, true) && it.distanceCm != null },
+                        ).let { it.copy(id = exerciseDao.insertExercise(it)) }
+                }
+                val number = numbers.merge(Triple(set.date + set.time + set.workout, key, ""), 1, Int::plus)!!
+                rows += CsvWorkoutImport.Row(
+                    line = set.line, exercise = exercise, date = set.date, time = set.time, setNumber = number,
+                    valueRight = if (exercise.type == "Isometric") set.seconds else set.reps, valueLeft = null, comment = set.comment,
+                    distanceCm = set.distanceCm, weightG = set.weightG, assistanceG = null, warmUp = set.warmUp,
+                )
+            }
+            val history = CompatibilityHistory.read(database, zone)
+            val existingKeys = history.map { listOf<Any>(it.exerciseId, it.date, it.time, it.setNumber) }.toHashSet()
+            val existingMinutes = history.map { listOf<Any>(it.exerciseId, it.date, it.time) }.toHashSet()
+            val plan = CsvWorkoutImport.plan(rows, database.backupDao().groups(), existingKeys, existingMinutes, zone, System.currentTimeMillis())
+            plan.refused.forEach { errors += ImportIssue(R.string.csv_issue_old_format).atLine(it.line) }
+            CsvWorkoutImport.write(database, plan)
+            report = CsvImportReport(CsvType.RECORDS, plan.added, plan.skipped.size, errors.size, emptyList(), errors)
+        }
+        report!!
+    }
+
     suspend fun importRecordsFromCsv(csvString: String): CsvImportReport = withContext(Dispatchers.IO) {
         var errorCount = 0
         val skippedItems = mutableListOf<ImportIssue>()
