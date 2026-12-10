@@ -51,7 +51,7 @@ class BackupRoundTripTest {
             Exercise(2, "Squat", "Dynamic", "Deleted group"),
         ),
         records = emptyList(),
-        programs = listOf(Program(1, "A"), Program(2, "B")),
+        programs = listOf(Program(1, "A", 1), Program(2, "B", 0), Program(3, "C")),
         programExercises = listOf(ProgramExercise(1, 2, 1, 0, 3, 10, 60, loopId = 1)),
         programLoops = listOf(ProgramLoop(1, 1, 0, 2, 30)),
         intervalPrograms = emptyList(),
@@ -231,7 +231,7 @@ class BackupRoundTripTest {
         val json = (BackupService(source.backupDao()).export() as BackupResult.Success).value.json
         assertTrue(json.contains("\"bodyWeightPercent\":65"))
         assertTrue(json.contains("\"weightG\":62850"))
-        assertTrue(json.contains("\"version\":14"))
+        assertTrue(json.contains("\"version\":${BackupService.CURRENT_VERSION}"))
         val parsed = BackupService(target.backupDao()).parse(json)
         assertTrue("parse: $parsed", parsed is BackupResult.Success)
         val restored = BackupService(target.backupDao()).restore((parsed as BackupResult.Success).value.data)

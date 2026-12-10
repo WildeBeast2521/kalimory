@@ -16,6 +16,10 @@ from which Kalimory was forked; their version numbers are the original app's, no
 - Spoken cues: your phone's own voice can say the set and the rest time, in the app's language. ([#429](https://github.com/WildeBeast2521/kalimory/pull/429))
 - Starter programs: full body, push, pull and legs, supersets and mobility, added as programs you can edit. ([#425](https://github.com/WildeBeast2521/kalimory/pull/425))
 
+### Changed
+
+- Backups use a new format that keeps a program's place in a rotation; older app versions cannot restore them. ([#432](https://github.com/WildeBeast2521/kalimory/pull/432))
+
 ### Fixed
 
 - A superset or loop added in the program editor stays where you put it, not at the top. ([#428](https://github.com/WildeBeast2521/kalimory/pull/428))

@@ -39,7 +39,7 @@ class BackupMusclesTest {
         val dao = mock<BackupDao> { onBlocking { snapshot() } doReturn snapshot() }
         val service = BackupService(dao)
         val exported = (service.export() as BackupResult.Success).value
-        assertEquals(14, exported.data.version)
+        assertEquals(BackupService.CURRENT_VERSION, exported.data.version)
         val exportedCurl = exported.data.exercises.single { it.id == 1L }
         assertEquals(listOf("biceps"), exportedCurl.primaryMuscles)
         assertEquals(listOf("forearms", "lower back"), exportedCurl.secondaryMuscles)
@@ -78,7 +78,7 @@ class BackupMusclesTest {
     }
 
     @Test fun `a backup newer than this version is still refused`() {
-        val result = BackupService(mock<BackupDao>()).parse(json.encodeToString(backup(15)))
+        val result = BackupService(mock<BackupDao>()).parse(json.encodeToString(backup(BackupService.CURRENT_VERSION + 1)))
         assertTrue(result is BackupResult.Failure)
     }
 }

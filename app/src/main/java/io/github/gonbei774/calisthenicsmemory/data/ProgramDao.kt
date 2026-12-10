@@ -24,6 +24,12 @@ interface ProgramDao {
     @Query("DELETE FROM programs WHERE id = :id")
     suspend fun deleteById(id: Long)
 
+    @Query("UPDATE programs SET rotationOrder = :order WHERE id = :id")
+    suspend fun setRotationOrder(id: Long, order: Int?)
+
+    @Query("SELECT COALESCE(MAX(rotationOrder), -1) + 1 FROM programs")
+    suspend fun nextRotationOrder(): Int
+
     @Query("SELECT * FROM programs WHERE name = :name LIMIT 1")
     suspend fun getProgramByName(name: String): Program?
 }
