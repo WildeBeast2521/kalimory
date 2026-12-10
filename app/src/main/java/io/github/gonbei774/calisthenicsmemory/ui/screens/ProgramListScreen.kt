@@ -41,7 +41,11 @@ import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.data.Program
 import io.github.gonbei774.calisthenicsmemory.data.SavedWorkoutState
 import io.github.gonbei774.calisthenicsmemory.ui.theme.*
+import io.github.gonbei774.calisthenicsmemory.ui.UiMessage
+import io.github.gonbei774.calisthenicsmemory.util.PrintResult
 import io.github.gonbei774.calisthenicsmemory.util.SearchUtils
+import io.github.gonbei774.calisthenicsmemory.util.printProgram
+import kotlinx.coroutines.launch
 import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel
 import androidx.compose.ui.platform.LocalContext
 
@@ -56,6 +60,7 @@ fun ProgramListScreen(
     val programs by viewModel.programs.collectAsState()
     val lastDone by viewModel.lastDone.collectAsState()
     val exercises by viewModel.exercises.collectAsState()
+    val scope = rememberCoroutineScope()
     val programSummaries = rememberProgramSummaries(viewModel, programs, exercises)
     // The names of each program's exercises, so a search finds a program by them (#278).
     val programExerciseNames = remember { mutableStateMapOf<Long, List<String>>() }
@@ -142,7 +147,22 @@ fun ProgramListScreen(
                                 onExecute = { onNavigateToExecute(program.id) },
                                 onResume = { onNavigateToResume(program.id) },
                                 onDelete = { viewModel.deleteProgram(program.id) },
-                                onDuplicate = { viewModel.duplicateProgram(program.id, copySuffix) }
+                                onDuplicate = { viewModel.duplicateProgram(program.id, copySuffix) },
+                                onPrint = {
+                                    scope.launch {
+                                        val result = printProgram(
+                                            context as android.app.Activity, program,
+                                            viewModel.getProgramExercisesSync(program.id),
+                                            viewModel.getProgramLoopsSync(program.id),
+                                            exercises.associateBy { it.id },
+                                        )
+                                        when (result) {
+                                            PrintResult.NoPrintService -> viewModel.showSnackbar(UiMessage.PrintUnavailable)
+                                            PrintResult.Failed -> viewModel.showSnackbar(UiMessage.PrintFailed)
+                                            PrintResult.Started -> Unit
+                                        }
+                                    }
+                                }
                             )
                         }
                         item(key = "starters") {
@@ -173,7 +193,8 @@ private fun ProgramListItem(
     onExecute: () -> Unit,
     onResume: () -> Unit,
     onDelete: () -> Unit,
-    onDuplicate: () -> Unit
+    onDuplicate: () -> Unit,
+    onPrint: () -> Unit
 ) {
     var showDeleteConfirmDialog by remember { mutableStateOf(false) }
     val dismissState = rememberSwipeToDismissBoxState(
@@ -269,6 +290,7 @@ private fun ProgramListItem(
                         listOf(
                             RowAction(stringResource(R.string.edit_program), AppIcons.Edit, onEdit),
                             RowAction(stringResource(R.string.duplicate_program), AppIcons.Add, onDuplicate),
+                            RowAction(stringResource(R.string.print_program), AppIcons.Document, onPrint),
                             RowAction(stringResource(R.string.delete_program), AppIcons.Delete, { showDeleteConfirmDialog = true }, destructive = true),
                         )
                     )

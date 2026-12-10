@@ -780,6 +780,10 @@
     <string name="duplicate_program">تكرار</string>
     <string name="program_duplicated">نُسخ البرنامج</string>
     <string name="program_copy_suffix">(نسخة)</string>
+    <string name="print_program">طباعة أو حفظ بصيغة PDF</string>
+    <string name="print_sheet_date">طُبع في %s</string>
+    <string name="print_unavailable">لا توجد خدمة طباعة على هذا الهاتف</string>
+    <string name="print_failed">تعذّر تجهيز البرنامج للطباعة</string>
     <string name="starter_programs_title">برامج للبدء</string>
     <string name="starter_programs_supporting">برامج جاهزة لاستخدامها كما هي أو تعديلها</string>
     <string name="starter_programs_intro">يُضاف كل منها كبرنامج عادي يمكنك تعديله.</string>

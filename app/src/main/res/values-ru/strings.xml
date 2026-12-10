@@ -752,6 +752,10 @@
     <string name="duplicate_program">Дублировать</string>
     <string name="program_duplicated">Программа скопирована</string>
     <string name="program_copy_suffix">(копия)</string>
+    <string name="print_program">Печать или сохранение в PDF</string>
+    <string name="print_sheet_date">Распечатано: %s</string>
+    <string name="print_unavailable">На этом телефоне нет службы печати</string>
+    <string name="print_failed">Не удалось подготовить программу к печати</string>
     <string name="starter_programs_title">Стартовые программы</string>
     <string name="starter_programs_supporting">Готовые программы: используйте как есть или меняйте</string>
     <string name="starter_programs_intro">Каждая добавляется как обычная программа, которую можно изменить.</string>
