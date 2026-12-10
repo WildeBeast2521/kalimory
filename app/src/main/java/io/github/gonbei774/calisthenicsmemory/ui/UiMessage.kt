@@ -117,6 +117,8 @@ sealed class UiMessage {
     /** プログラムが複製された */
     object ProgramDuplicated : UiMessage()
     data class StarterAdded(val name: String) : UiMessage()
+    object PrintUnavailable : UiMessage()
+    object PrintFailed : UiMessage()
 
     // ===== コミュニティシェア関連 =====
 
