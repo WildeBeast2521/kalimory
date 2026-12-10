@@ -416,9 +416,9 @@ fun CalisthenicsMemoryApp(
     }
     val crashReportsClear by produceState(false) { value = withContext(Dispatchers.IO) { CrashReports.forApp(context).pending().isEmpty() } }
     val afterUpdate = whatsNew == WHATS_NEW_UPDATE || whatsNew == WHATS_NEW_TOUR_UPDATE
-    // The release tour: full screen, in place of the sheet when the update brings pages of its own; from the sheet it shows all of them.
+    // The release tour: full screen, in place of the sheet when the update brings pages of its own; from the sheet it shows the installed version's pages again.
     if (whatsNew == WHATS_NEW_TOUR_SETTINGS || (whatsNew == WHATS_NEW_TOUR_UPDATE && currentScreen is Screen.Home && crashReportsClear)) {
-        val pages = if (whatsNew == WHATS_NEW_TOUR_SETTINGS) ReleaseTour.entries else ReleaseTour.entriesFor(lastSeenVersion, BuildConfig.VERSION_NAME)
+        val pages = if (whatsNew == WHATS_NEW_TOUR_SETTINGS) ReleaseTour.entriesOf(BuildConfig.VERSION_NAME) else ReleaseTour.entriesFor(lastSeenVersion, BuildConfig.VERSION_NAME)
         ReleaseTourScreen(
             pages = pages,
             onClose = {
@@ -440,7 +440,7 @@ fun CalisthenicsMemoryApp(
                 if (whatsNew == WHATS_NEW_UPDATE) onboarding.markWhatsNewSeen()
                 whatsNew = WHATS_NEW_NONE
             },
-            onOpenTour = if (ReleaseTour.entries.isEmpty()) null else {
+            onOpenTour = if (ReleaseTour.entriesOf(BuildConfig.VERSION_NAME).isEmpty()) null else {
                 {
                     if (whatsNew == WHATS_NEW_UPDATE) onboarding.markWhatsNewSeen()
                     whatsNew = WHATS_NEW_TOUR_SETTINGS
