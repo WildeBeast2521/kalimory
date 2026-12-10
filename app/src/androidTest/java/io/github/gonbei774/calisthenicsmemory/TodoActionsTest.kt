@@ -130,4 +130,51 @@ class TodoActionsTest {
         assertEquals(1, tasks.size)
         assertEquals("2", tasks.single().repeatDays)
     }
+
+    @Test
+    fun anEntryWithSeveralItemsIsDoneOnlyWhenEveryItemIs() = runBlocking {
+        val a = exercise("A"); val b = exercise("B")
+        actions.addTogether(listOf(TodoTask.TYPE_EXERCISE to a, TodoTask.TYPE_EXERCISE to b), "Warm-up")
+        val entry = todos.getAllTasks().first().single()
+        assertEquals("Warm-up", entry.name)
+        assertEquals(a, entry.referenceId)
+
+        actions.complete(TodoTask.TYPE_EXERCISE, a, today, zone)
+        assertEquals(1, todos.getAllTasks().first().size)
+        assertEquals(listOf(true, false), todos.getItems(entry.id).map { it.lastCompletedDate != null })
+
+        actions.complete(TodoTask.TYPE_EXERCISE, b, today, zone)
+        assertEquals(0, todos.getAllTasks().first().size)
+        assertEquals(0, todos.getAllItems().first().size)
+    }
+
+    @Test
+    fun deletingOneItemsTargetKeepsTheEntryAndDeletingTheLastRemovesIt() = runBlocking {
+        val a = exercise("A"); val b = exercise("B")
+        actions.addTogether(listOf(TodoTask.TYPE_EXERCISE to a, TodoTask.TYPE_EXERCISE to b))
+        database.exerciseDao().deleteExerciseTodoTasks(a)
+        val entry = todos.getAllTasks().first().single()
+        assertEquals(b, entry.referenceId)
+        database.exerciseDao().deleteExerciseTodoTasks(b)
+        assertEquals(0, todos.getAllTasks().first().size)
+    }
+
+    @Test
+    fun planningDaysLeavesAnEntryWithSeveralItemsAlone() = runBlocking {
+        val a = exercise("A"); val b = exercise("B")
+        actions.addTogether(listOf(TodoTask.TYPE_EXERCISE to a, TodoTask.TYPE_EXERCISE to b))
+        actions.planDays(TodoTask.TYPE_EXERCISE, a, "2")
+        val entries = todos.getAllTasks().first()
+        assertEquals(listOf("", "2"), entries.map { it.repeatDays })
+    }
+
+    @Test
+    fun anEntryWithSeveralItemsSurvivesASnapshotRestore() = runBlocking {
+        val a = exercise("A"); val b = exercise("B")
+        actions.addTogether(listOf(TodoTask.TYPE_EXERCISE to a, TodoTask.TYPE_EXERCISE to b), "Warm-up")
+        val snapshot = database.backupDao().snapshot()
+        database.backupDao().replaceAll(snapshot)
+        assertEquals(snapshot, database.backupDao().snapshot())
+        assertEquals(2, snapshot.todoItems.size)
+    }
 }

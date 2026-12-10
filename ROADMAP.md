@@ -71,7 +71,7 @@ Plan ahead, and bring your history from other apps.
 - [x] Spoken cues ([#174](https://github.com/WildeBeast2521/kalimory/issues/174), done in [#429](https://github.com/WildeBeast2521/kalimory/pull/429))
 - [ ] Import from FitNotes, Strong and Hevy ([#175](https://github.com/WildeBeast2521/kalimory/issues/175))
 - [x] Print or save a program as PDF ([#176](https://github.com/WildeBeast2521/kalimory/issues/176), done in [#431](https://github.com/WildeBeast2521/kalimory/pull/431))
-- [ ] To Do entries that hold several items ([#402](https://github.com/WildeBeast2521/kalimory/issues/402))
+- [x] To Do entries that hold several items ([#402](https://github.com/WildeBeast2521/kalimory/issues/402))
 
 ## Not planned
 
