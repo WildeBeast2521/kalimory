@@ -4,6 +4,8 @@ import io.github.gonbei774.calisthenicsmemory.ui.components.common.RowAction
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.RowMenu
 import androidx.compose.foundation.clickable
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.EmptyState
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.ListRow
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.RowGroup
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.InfoActionRow
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.StartButton
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SwipeToDeleteBackground
@@ -67,6 +69,9 @@ fun ProgramListScreen(
     val savedWorkoutState = remember { SavedWorkoutState(context) }
     val savedProgramId = savedWorkoutState.getSavedProgramId()
 
+    var showStarters by remember { mutableStateOf(false) }
+    if (showStarters) StarterProgramsSheet(viewModel, onDismiss = { showStarters = false })
+
     val topBarScroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     Scaffold(
         modifier = Modifier.nestedScroll(topBarScroll.nestedScrollConnection),
@@ -79,8 +84,8 @@ fun ProgramListScreen(
             // Empty state
             EmptyState(
                 text = stringResource(R.string.program_empty),
-                actionLabel = stringResource(R.string.new_program),
-                onAction = { onNavigateToEdit(null) },
+                actionLabel = stringResource(R.string.starter_programs_title),
+                onAction = { showStarters = true },
                 modifier = Modifier.padding(paddingValues),
             )
         } else {
@@ -119,6 +124,7 @@ fun ProgramListScreen(
                 } else {
                     LazyColumn(
                         modifier = Modifier.fillMaxSize(),
+                        contentPadding = PaddingValues(bottom = Sizes.fabClearance),
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         items(
@@ -138,6 +144,15 @@ fun ProgramListScreen(
                                 onDelete = { viewModel.deleteProgram(program.id) },
                                 onDuplicate = { viewModel.duplicateProgram(program.id, copySuffix) }
                             )
+                        }
+                        item(key = "starters") {
+                            RowGroup {
+                                ListRow(
+                                    stringResource(R.string.starter_programs_title),
+                                    supporting = stringResource(R.string.starter_programs_supporting),
+                                    onClick = { showStarters = true },
+                                )
+                            }
                         }
                     }
                 }

@@ -7,6 +7,9 @@ import io.github.gonbei774.calisthenicsmemory.data.IntervalProgramExercise
 import io.github.gonbei774.calisthenicsmemory.data.Program
 import io.github.gonbei774.calisthenicsmemory.data.ProgramExercise
 import io.github.gonbei774.calisthenicsmemory.data.ProgramLoop
+import io.github.gonbei774.calisthenicsmemory.data.ResolvedStarter
+import io.github.gonbei774.calisthenicsmemory.data.catalogue.CatalogueLibrary
+import io.github.gonbei774.calisthenicsmemory.data.catalogue.recommendedRestSeconds
 import io.github.gonbei774.calisthenicsmemory.data.TodoTask
 
 /**
@@ -91,6 +94,52 @@ class ProgramActions(private val database: AppDatabase) {
             )
         }
         newProgramId
+    }
+
+    /**
+     * Adds each starter day as an ordinary program, in one transaction. Its steps join the library as any
+     * catalogue step does; one the user already has is reused as it is. Targets are where each step starts.
+     * A day is listed after the ones before it, so a multi-day starter reads in order. A name already used
+     * gets [copySuffix], as a copy does. Returns the number of programs added.
+     */
+    suspend fun addStarter(days: List<ResolvedStarter>, copySuffix: String): Int = database.withTransaction {
+        days.asReversed().forEach { day ->
+            val name = if (programDao.getProgramByName(day.name) != null) "${day.name} $copySuffix" else day.name
+            val programId = programDao.insert(Program(name = name))
+            day.items.forEachIndexed { index, members ->
+                val picked = members.map { (step, text) ->
+                    val exercise = database.exerciseDao().getExerciseById(CatalogueLibrary.add(database, step, text).exerciseId)!!
+                    Triple(exercise, step, exercise.restInterval ?: step.recommendedRestSeconds())
+                }
+                if (picked.size == 1) {
+                    val (exercise, step, rest) = picked.single()
+                    programExerciseDao.insert(
+                        ProgramExercise(
+                            programId = programId, exerciseId = exercise.id, sortOrder = index,
+                            sets = step.working.sets, targetValue = step.working.value, intervalSeconds = rest,
+                        )
+                    )
+                } else {
+                    // A superset: one set each in turn, the rest after the pair (as the editor saves it).
+                    val loopId = programLoopDao.insert(
+                        ProgramLoop(
+                            programId = programId, sortOrder = index,
+                            rounds = picked.maxOf { it.second.working.sets },
+                            restBetweenRounds = picked.maxOf { it.third },
+                        )
+                    )
+                    picked.forEachIndexed { position, (exercise, step, _) ->
+                        programExerciseDao.insert(
+                            ProgramExercise(
+                                programId = programId, exerciseId = exercise.id, sortOrder = position,
+                                sets = 1, targetValue = step.working.value, intervalSeconds = 0, loopId = loopId,
+                            )
+                        )
+                    }
+                }
+            }
+        }
+        days.size
     }
 
     /** Copies an interval program as "<name> [copySuffix]" with its exercises; null when it no longer exists. */
