@@ -24,6 +24,11 @@ import io.github.gonbei774.calisthenicsmemory.data.IntervalRecord
 import io.github.gonbei774.calisthenicsmemory.data.ProgramLoop
 import io.github.gonbei774.calisthenicsmemory.data.ResolvedStarter
 import io.github.gonbei774.calisthenicsmemory.data.TodoTask
+import io.github.gonbei774.calisthenicsmemory.data.Rotation
+import io.github.gonbei774.calisthenicsmemory.widget.NextWorkoutWidget
+import io.github.gonbei774.calisthenicsmemory.widget.WidgetRotationEntry
+import io.github.gonbei774.calisthenicsmemory.widget.WidgetSnapshot
+import io.github.gonbei774.calisthenicsmemory.widget.WidgetTodo
 import io.github.gonbei774.calisthenicsmemory.data.TrainingRecord
 import io.github.gonbei774.calisthenicsmemory.data.restoreMissingGroups
 import io.github.gonbei774.calisthenicsmemory.ui.UiMessage
@@ -56,6 +61,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import android.database.sqlite.SQLiteConstraintException
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import java.time.LocalDate
@@ -1093,6 +1099,41 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
     suspend fun importCommunityShare(jsonString: String): CommunityShareImportReport =
         communityShare.importCommunityShare(jsonString)
 
+
+    // The widget reads this snapshot instead of the database; it is rewritten whenever what it shows can change.
+    init {
+        viewModelScope.launch(Dispatchers.Default) {
+            combine(todoTasks, exercises, groups, programs, intervalPrograms, lastDone) { values ->
+                @Suppress("UNCHECKED_CAST")
+                val tasks = values[0] as List<TodoTask>
+                val exerciseNames = (values[1] as List<Exercise>).associate { it.id to it.name }
+                val groupNames = (values[2] as List<ExerciseGroup>).associate { it.id to it.name }
+                val programList = values[3] as List<Program>
+                val intervalNames = (values[4] as List<IntervalProgram>).associate { it.id to it.name }
+                val last = values[5] as LastDone
+                val programNames = programList.associate { it.id to it.name }
+                WidgetSnapshot(
+                    todos = tasks.mapNotNull { t ->
+                        val name = when (t.type) {
+                            TodoTask.TYPE_EXERCISE -> exerciseNames[t.referenceId]
+                            TodoTask.TYPE_GROUP -> groupNames[t.referenceId]
+                            TodoTask.TYPE_PROGRAM -> programNames[t.referenceId]
+                            TodoTask.TYPE_INTERVAL -> intervalNames[t.referenceId]
+                            else -> null
+                        }
+                        name?.let { WidgetTodo(t.type, t.referenceId, it, t.repeatDays, t.lastCompletedDate) }
+                    },
+                    rotation = Rotation.members(programList).mapNotNull { id ->
+                        programNames[id]?.let { WidgetRotationEntry(id, it, last.programStarts[id]) }
+                    },
+                )
+            }.distinctUntilChanged().collect { snapshot ->
+                val app = getApplication<Application>()
+                snapshot.save(app)
+                NextWorkoutWidget.updateAll(app)
+            }
+        }
+    }
 }
 
 /** The day each thing was last done; missing when it never was (or only before v2, for programs). */
