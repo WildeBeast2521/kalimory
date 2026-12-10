@@ -1247,4 +1247,11 @@
     <string name="tour_targets_why_what">今日、進歩ページ、ワークアウトの設定で、目標が提案された理由が分かります。</string>
     <string name="tour_targets_why_how">理由はあなた自身のセットから作られます。前回のセッション、最も弱いセット、達成した基準です。3回続けて伸びがないときは、そう伝えます。</string>
     <string name="tour_targets_why_use">伸び悩んだら、今日の「軽めのセッション」をタップして、そのステップの開始基準から始めるか、目標のまま続けます。</string>
+    <string name="todo_add_together">1つのToDoとして追加</string>
+    <plurals name="todo_first_and_more">
+        <item quantity="other">%1$s ほか%2$d件</item>
+    </plurals>
+    <plurals name="todo_items_done">
+        <item quantity="other">%2$d件中%1$d件完了</item>
+    </plurals>
 </resources>

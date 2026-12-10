@@ -15,6 +15,7 @@ import io.github.gonbei774.calisthenicsmemory.data.IntervalRecord
 import io.github.gonbei774.calisthenicsmemory.data.Program
 import io.github.gonbei774.calisthenicsmemory.data.ProgramExercise
 import io.github.gonbei774.calisthenicsmemory.data.ProgramLoop
+import io.github.gonbei774.calisthenicsmemory.data.TodoItem
 import io.github.gonbei774.calisthenicsmemory.data.TodoTask
 import io.github.gonbei774.calisthenicsmemory.data.TrainingRecord
 import io.github.gonbei774.calisthenicsmemory.data.v2.Effort
@@ -167,6 +168,7 @@ class BackupService(
         duplicateId("interval program exercise", data.intervalProgramExercises.map { it.id })?.let { return it }
         duplicateId("interval record", data.intervalRecords.map { it.id })?.let { return it }
         duplicateId("todo task", data.todoTasks.map { it.id })?.let { return it }
+        duplicateId("todo item", data.todoItems.map { it.id })?.let { return it }
 
         duplicateKey("group name", data.groups.map { it.name })?.let { return it }
         duplicateKey("exercise name/type", data.exercises.map { it.name to it.type })?.let { return it }
@@ -191,6 +193,11 @@ class BackupService(
         data.intervalProgramExercises.forEach {
             if (it.programId !in intervalProgramIds) return "Interval program exercise ${it.id} references missing interval program ${it.programId}"
             if (it.exerciseId !in exerciseIds) return "Interval program exercise ${it.id} references missing exercise ${it.exerciseId}"
+        }
+        // An item is a foreign key to its entry in the database, so no exported backup can break it.
+        val todoTaskIds = data.todoTasks.mapTo(hashSetOf()) { it.id }
+        data.todoItems.firstOrNull { it.todoTaskId !in todoTaskIds }?.let {
+            return "Todo item ${it.id} references missing todo task ${it.todoTaskId}"
         }
         validateV2(data, exerciseIds)?.let { return it }
         return validateProgression(data, exerciseIds)
@@ -332,7 +339,7 @@ class BackupService(
     companion object {
         const val APP_NAME = "CalisthenicsMemory"
         const val MIN_VERSION = 1
-        const val CURRENT_VERSION = 15
+        const val CURRENT_VERSION = 16
     }
 }
 
@@ -349,7 +356,8 @@ private fun BackupSnapshot.toBackupData(exportDate: String) = BackupData(
     intervalPrograms = intervalPrograms.map { ExportIntervalProgram(it.id, it.name, it.workSeconds, it.restSeconds, it.rounds, it.roundRestSeconds) },
     intervalProgramExercises = intervalProgramExercises.map { ExportIntervalProgramExercise(it.id, it.programId, it.exerciseId, it.sortOrder) },
     intervalRecords = intervalRecords.map { ExportIntervalRecord(it.id, it.programName, it.date, it.time, it.workSeconds, it.restSeconds, it.rounds, it.roundRestSeconds, it.completedRounds, it.completedExercisesInLastRound, it.exercisesJson, it.comment) },
-    todoTasks = todoTasks.map { ExportTodoTask(it.id, it.type, it.referenceId, it.sortOrder, it.repeatDays, it.lastCompletedDate) },
+    todoTasks = todoTasks.map { ExportTodoTask(it.id, it.type, it.referenceId, it.sortOrder, it.repeatDays, it.lastCompletedDate, it.name) },
+    todoItems = todoItems.map { ExportTodoItem(it.id, it.todoTaskId, it.type, it.referenceId, it.sortOrder, it.lastCompletedDate) },
     workoutSessions = workoutSessions.map { it.toExport() },
     sessionExercises = sessionExercises.map { it.toExport() },
     setEntries = setEntries.map { it.toExport() },
@@ -367,12 +375,18 @@ private fun BackupData.toSnapshot() = BackupSnapshot(
     intervalPrograms.map { IntervalProgram(it.id, it.name, it.workSeconds, it.restSeconds, it.rounds, it.roundRestSeconds) },
     intervalProgramExercises.map { IntervalProgramExercise(it.id, it.programId, it.exerciseId, it.sortOrder) },
     intervalRecords.map { IntervalRecord(it.id, it.programName, it.date, it.time, it.workSeconds, it.restSeconds, it.rounds, it.roundRestSeconds, it.completedRounds, it.completedExercisesInLastRound, it.exercisesJson, it.comment) },
-    todoTasks.map { TodoTask(it.id, it.type, it.referenceId, it.sortOrder, it.repeatDays, it.lastCompletedDate) },
+    todoTasks.map { TodoTask(it.id, it.type, it.referenceId, it.sortOrder, it.repeatDays, it.lastCompletedDate, it.name) },
     workoutSessions.map { it.toEntity() },
     sessionExercises.map { it.toEntity() },
     setEntries.map { it.toEntity() },
     chainPlacements.map { ChainPlacement(it.exerciseId, it.chainId, it.afterStepId) },
     bodyWeights.map { BodyWeight(it.id, it.date, it.weightG) },
+    // A file below format 16 has no items: each entry is one item, as the database migration makes it.
+    todoItems = if (version < 16) {
+        todoTasks.map { TodoItem(todoTaskId = it.id, type = it.type, referenceId = it.referenceId, sortOrder = 0) }
+    } else {
+        todoItems.map { TodoItem(it.id, it.todoTaskId, it.type, it.referenceId, it.sortOrder, it.lastCompletedDate) }
+    },
 )
 
 private fun BackupData.summary() = BackupSummary(

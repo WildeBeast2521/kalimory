@@ -1241,4 +1241,11 @@
     <string name="tour_targets_why_what">在“今天”、进阶页面和训练设置里，会告诉你为什么建议这个目标。</string>
     <string name="tour_targets_why_how">原因来自你自己的组：上次训练、最弱的一组，或你达到的标准。连续三次训练没有进步时，会直接说明。</string>
     <string name="tour_targets_why_use">进步停滞时，点“今天”里的“较轻的训练”，从该阶段的起始标准开始，或保持目标。</string>
+    <string name="todo_add_together">作为一个待办添加</string>
+    <plurals name="todo_first_and_more">
+        <item quantity="other">%1$s 等另外 %2$d 项</item>
+    </plurals>
+    <plurals name="todo_items_done">
+        <item quantity="other">已完成 %1$d/%2$d</item>
+    </plurals>
 </resources>

@@ -86,7 +86,10 @@ import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.ExerciseGroup
 import io.github.gonbei774.calisthenicsmemory.data.IntervalProgram
 import io.github.gonbei774.calisthenicsmemory.data.Program
+import io.github.gonbei774.calisthenicsmemory.data.TodoItem
 import io.github.gonbei774.calisthenicsmemory.data.TodoTask
+import io.github.gonbei774.calisthenicsmemory.util.AppClock
+import androidx.compose.ui.text.style.TextDecoration
 import io.github.gonbei774.calisthenicsmemory.ui.theme.*
 import io.github.gonbei774.calisthenicsmemory.util.ProgramTimeEstimator
 import io.github.gonbei774.calisthenicsmemory.util.SearchUtils
@@ -105,6 +108,7 @@ fun ToDoScreen(
 ) {
     val allTodoTasks by viewModel.todoTasks.collectAsState()
     val todoTasks = allTodoTasks
+    val todoItems by viewModel.todoItems.collectAsState()
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val taskDeletedText = stringResource(R.string.todo_deleted)
@@ -296,6 +300,7 @@ fun ToDoScreen(
                                 ) {
                                     ActiveTaskContent(
                                         task = task,
+                                        items = todoItems[task.id].orEmpty(),
                                         exerciseMap = exerciseMap,
                                         groupMap = groupMap,
                                         groupExercisesMap = groupExercisesMap,
@@ -438,6 +443,7 @@ fun ToDoScreen(
 @SuppressLint("ModifierParameter")
 private fun ActiveTaskContent(
     task: TodoTask,
+    items: List<TodoItem>,
     exerciseMap: Map<Long, Exercise>,
     groupMap: Map<Long, ExerciseGroup>,
     groupExercisesMap: Map<Long, List<Exercise>>,
@@ -465,6 +471,39 @@ private fun ActiveTaskContent(
                 modifier = Modifier.size(24.dp).then(dragHandleModifier)
             )
         }
+        return
+    }
+    if (items.size > 1) {
+        val nameOf = { item: TodoItem ->
+            when (item.type) {
+                TodoTask.TYPE_GROUP -> groupMap[item.referenceId]?.name
+                TodoTask.TYPE_PROGRAM -> programMap[item.referenceId]?.name
+                TodoTask.TYPE_INTERVAL -> intervalProgramMap[item.referenceId]?.name
+                else -> exerciseMap[item.referenceId]?.name
+            }
+        }
+        val today = AppClock.today().toString()
+        MultiItemTask(
+            task = task,
+            rows = items.mapNotNull { item ->
+                val name = nameOf(item) ?: return@mapNotNull null
+                val done = if (task.isRepeating()) item.lastCompletedDate == today else item.lastCompletedDate != null
+                Triple(item, name, done)
+            },
+            isDragging = isDragging,
+            elevation = elevation,
+            dragHandleModifier = dragHandleModifier,
+            onStart = { item ->
+                when (item.type) {
+                    TodoTask.TYPE_PROGRAM -> onNavigateToProgramPreview(item.referenceId)
+                    TodoTask.TYPE_INTERVAL -> onNavigateToIntervalPreview(item.referenceId)
+                    TodoTask.TYPE_GROUP -> groupExercisesMap[item.referenceId]?.firstOrNull()?.let { onNavigateToWorkout(it.id) }
+                    else -> onNavigateToWorkout(item.referenceId)
+                }
+            },
+            onLongClick = onLongClick,
+            onDelete = onDelete,
+        )
         return
     }
     when (task.type) {
@@ -580,6 +619,70 @@ private fun ActiveTaskContent(
                     onNavigate = { onNavigateToIntervalPreview(intervalProgram.id) },
                     onLongClick = onLongClick,
                     onDelete = onDelete
+                )
+            }
+        }
+    }
+}
+
+/** One entry that holds several items: its name (or the first item and a count) and each item with its own start. */
+@Composable
+// dragHandleModifier styles the drag handle, not the root layout, so it is not "modifier".
+@SuppressLint("ModifierParameter")
+private fun MultiItemTask(
+    task: TodoTask,
+    rows: List<Triple<TodoItem, String, Boolean>>,
+    isDragging: Boolean,
+    elevation: androidx.compose.ui.unit.Dp,
+    dragHandleModifier: Modifier,
+    onStart: (TodoItem) -> Unit,
+    onLongClick: () -> Unit,
+    onDelete: () -> Unit,
+) {
+    val title = task.name ?: rows.firstOrNull()?.second?.let { first ->
+        pluralStringResource(R.plurals.todo_first_and_more, rows.size - 1, first, rows.size - 1)
+    } ?: stringResource(R.string.todo_missing_item)
+    val doneCount = rows.count { it.third }
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(
+            containerColor = if (isDragging) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.surfaceContainerLow
+        ),
+        shape = MaterialTheme.shapes.large,
+        elevation = CardDefaults.cardElevation(defaultElevation = elevation)
+    ) {
+        Column(Modifier.padding(Spacing.m)) {
+            InfoActionRow(
+                infoModifier = Modifier.combinedClickable(onClick = {}, onLongClick = onLongClick),
+                leading = {
+                    Icon(
+                        AppIcons.DragHandle,
+                        contentDescription = stringResource(R.string.todo_drag_to_reorder),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(24.dp).then(dragHandleModifier)
+                    )
+                },
+                info = {
+                    Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
+                    Text(
+                        pluralStringResource(R.plurals.todo_items_done, rows.size, doneCount, rows.size),
+                        style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    RepeatDaysLabel(repeatDays = task.repeatDays)
+                },
+                actions = { TaskMenu(onRepeat = onLongClick, onDelete = onDelete) },
+            )
+            rows.forEach { (item, name, done) ->
+                InfoActionRow(
+                    modifier = Modifier.padding(top = Spacing.s),
+                    info = {
+                        Text(
+                            name, style = MaterialTheme.typography.bodyMedium,
+                            color = if (done) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
+                            textDecoration = if (done) TextDecoration.LineThrough else null,
+                        )
+                    },
+                    actions = { if (!done) StartButton(onClick = { onStart(item) }) },
                 )
             }
         }
@@ -1272,6 +1375,17 @@ private fun AddItemsDialog(
                 ) {
                     Text(if (count == 0) stringResource(R.string.add) else pluralStringResource(R.plurals.todo_add_count, count, count))
                 }
+                if (count > 1) {
+                    OutlinedButton(
+                        onClick = {
+                            val items = selectedExercises.map { TodoTask.TYPE_EXERCISE to it } + selectedGroups.map { TodoTask.TYPE_GROUP to it } +
+                                selectedPrograms.map { TodoTask.TYPE_PROGRAM to it } + selectedIntervals.map { TodoTask.TYPE_INTERVAL to it }
+                            viewModel.addTodoTogether(items, null)
+                            onDismiss()
+                        },
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.l).padding(bottom = Spacing.l),
+                    ) { Text(stringResource(R.string.todo_add_together)) }
+                }
             }
         }
     }
@@ -1517,7 +1631,7 @@ private fun EditTaskSheet(
     onDismiss: () -> Unit
 ) {
     var selectedDays by remember(currentRepeatDays) { mutableStateOf(TodoTask.parseRepeatDays(currentRepeatDays).toSet()) }
-    var itemId by remember(currentId) { mutableStateOf(currentId) }
+    var itemId by remember(currentId) { mutableLongStateOf(currentId) }
     var changing by remember { mutableStateOf(false) }
     val itemName = choices.firstOrNull { it.first == itemId }?.second ?: currentName.takeIf { itemId == currentId }
 

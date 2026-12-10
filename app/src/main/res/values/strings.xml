@@ -1285,4 +1285,13 @@
     <string name="tour_targets_why_what">Today, a progression\'s page and the workout setup tell you why a target was suggested.</string>
     <string name="tour_targets_why_how">The reason comes from your own sets: your last session, the weakest set or the standard you met. After three sessions without gain, it says so.</string>
     <string name="tour_targets_why_use">When progress stalls, tap Lighter session on Today to start the step at its starting standard, or keep the target.</string>
+    <string name="todo_add_together">Add as one To Do</string>
+    <plurals name="todo_first_and_more">
+        <item quantity="one">%1$s and %2$d more</item>
+        <item quantity="other">%1$s and %2$d more</item>
+    </plurals>
+    <plurals name="todo_items_done">
+        <item quantity="one">%1$d of %2$d done</item>
+        <item quantity="other">%1$d of %2$d done</item>
+    </plurals>
 </resources>

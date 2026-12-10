@@ -1375,4 +1375,21 @@
     <string name="tour_targets_why_what">في «اليوم» وصفحة التدرّج وإعداد التمرين يُذكر سبب اقتراح الهدف.</string>
     <string name="tour_targets_why_how">يأتي السبب من مجموعاتك: آخر جلسة، أضعف مجموعة، أو المعيار الذي حققته. بعد ثلاث جلسات بلا تقدّم يذكر ذلك.</string>
     <string name="tour_targets_why_use">إذا توقف التقدّم، اضغط «جلسة أخف» في «اليوم» لبدء الخطوة من معيارها الابتدائي، أو أبقِ على الهدف.</string>
+    <string name="todo_add_together">أضِف كمهمة واحدة</string>
+    <plurals name="todo_first_and_more">
+        <item quantity="zero">%1$s و%2$d آخر</item>
+        <item quantity="one">%1$s و%2$d آخر</item>
+        <item quantity="two">%1$s و%2$d آخر</item>
+        <item quantity="few">%1$s و%2$d آخر</item>
+        <item quantity="many">%1$s و%2$d آخر</item>
+        <item quantity="other">%1$s و%2$d آخر</item>
+    </plurals>
+    <plurals name="todo_items_done">
+        <item quantity="zero">تم %1$d من %2$d</item>
+        <item quantity="one">تم %1$d من %2$d</item>
+        <item quantity="two">تم %1$d من %2$d</item>
+        <item quantity="few">تم %1$d من %2$d</item>
+        <item quantity="many">تم %1$d من %2$d</item>
+        <item quantity="other">تم %1$d من %2$d</item>
+    </plurals>
 </resources>

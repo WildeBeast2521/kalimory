@@ -26,6 +26,7 @@ data class BackupSnapshot(
     val setEntries: List<SetEntryEntity> = emptyList(),
     val chainPlacements: List<ChainPlacement> = emptyList(),
     val bodyWeights: List<BodyWeight> = emptyList(),
+    val todoItems: List<TodoItem> = emptyList(),
 )
 
 @Dao
@@ -59,6 +60,9 @@ interface BackupDao {
 
     @Query("SELECT * FROM todo_tasks ORDER BY id")
     suspend fun todoTasks(): List<TodoTask>
+
+    @Query("SELECT * FROM todo_items ORDER BY id")
+    suspend fun todoItems(): List<TodoItem>
 
     @Query("SELECT * FROM workout_sessions ORDER BY id")
     suspend fun workoutSessions(): List<WorkoutSessionEntity>
@@ -104,7 +108,7 @@ interface BackupDao {
     suspend fun snapshot(): BackupSnapshot = BackupSnapshot(
         groups(), exercises(), records(), programs(), programExercises(), programLoops(),
         intervalPrograms(), intervalProgramExercises(), intervalRecords(), todoTasks(),
-        workoutSessions(), sessionExercises(), setEntries(), chainPlacements(), bodyWeights(),
+        workoutSessions(), sessionExercises(), setEntries(), chainPlacements(), bodyWeights(), todoItems(),
     )
 
     @Query("DELETE FROM set_entries")
@@ -124,6 +128,9 @@ interface BackupDao {
 
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertSetEntries(items: List<SetEntryEntity>)
+
+    @Query("DELETE FROM todo_items")
+    suspend fun deleteTodoItems()
 
     @Query("DELETE FROM todo_tasks")
     suspend fun deleteTodoTasks()
@@ -185,6 +192,9 @@ interface BackupDao {
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertTodoTasks(items: List<TodoTask>)
 
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insertTodoItems(items: List<TodoItem>)
+
     @Transaction
     suspend fun replaceAll(snapshot: BackupSnapshot) {
         // Children first. Keep this explicit so any failed insert rolls the whole transaction back.
@@ -193,6 +203,7 @@ interface BackupDao {
         deleteSessionExercises()
         deleteChainPlacements()
         deleteWorkoutSessions()
+        deleteTodoItems()
         deleteTodoTasks()
         deleteRecords()
         deleteProgramExercises()
@@ -215,6 +226,7 @@ interface BackupDao {
         insertRecords(snapshot.records)
         insertIntervalRecords(snapshot.intervalRecords)
         insertTodoTasks(snapshot.todoTasks)
+        insertTodoItems(snapshot.todoItems)
         // v2 history last: it references exercises and groups.
         insertWorkoutSessions(snapshot.workoutSessions)
         insertSessionExercises(snapshot.sessionExercises)

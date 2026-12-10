@@ -17,8 +17,8 @@ import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
-    entities = [Exercise::class, TrainingRecord::class, ExerciseGroup::class, TodoTask::class, Program::class, ProgramExercise::class, ProgramLoop::class, IntervalProgram::class, IntervalProgramExercise::class, IntervalRecord::class, WorkoutSessionEntity::class, SessionExerciseEntity::class, SetEntryEntity::class, ChainPlacement::class, BodyWeight::class],
-    version = 29,
+    entities = [Exercise::class, TrainingRecord::class, ExerciseGroup::class, TodoTask::class, TodoItem::class, Program::class, ProgramExercise::class, ProgramLoop::class, IntervalProgram::class, IntervalProgramExercise::class, IntervalRecord::class, WorkoutSessionEntity::class, SessionExerciseEntity::class, SetEntryEntity::class, ChainPlacement::class, BodyWeight::class],
+    version = 30,
     exportSchema = true
 )
 @TypeConverters(WorkoutTypeConverters::class, MuscleSetConverters::class)
@@ -60,7 +60,7 @@ abstract class AppDatabase : RoomDatabase() {
         }
 
         // Must equal the version in @Database; MigrationRegistrationTest checks it against the schemas.
-        const val CURRENT_VERSION = 29
+        const val CURRENT_VERSION = 30
 
         // The production configuration. Migration tests open their databases through it.
         // Unsupported installed versions are refused before Room can modify the file, and
@@ -500,6 +500,22 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        // Version 30: To Do entries that hold several items (#402). Additive only: every entry keeps its row and
+        // becomes a single item copied from its own type and reference, with no name; nothing is guessed.
+        val MIGRATION_29_30 = object : Migration(29, 30) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `todo_items` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `todoTaskId` INTEGER NOT NULL, " +
+                        "`type` TEXT NOT NULL, `referenceId` INTEGER NOT NULL, `sortOrder` INTEGER NOT NULL, `lastCompletedDate` TEXT, " +
+                        "FOREIGN KEY(`todoTaskId`) REFERENCES `todo_tasks`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )"
+                )
+                database.execSQL("CREATE INDEX IF NOT EXISTS `index_todo_items_todoTaskId` ON `todo_items` (`todoTaskId`)")
+                // The entry's own date still says whether it is done, so the item's date starts empty.
+                database.execSQL("INSERT INTO todo_items (todoTaskId, type, referenceId, sortOrder) SELECT id, type, referenceId, 0 FROM todo_tasks")
+                database.execSQL("ALTER TABLE `todo_tasks` ADD COLUMN `name` TEXT")
+            }
+        }
+
         // Oldest installed database version that can migrate to the current version.
         const val OLDEST_SUPPORTED_VERSION = 9
 
@@ -526,6 +542,7 @@ abstract class AppDatabase : RoomDatabase() {
             MIGRATION_26_27,
             MIGRATION_27_28,
             MIGRATION_28_29,
+            MIGRATION_29_30,
         )
     }
 }
