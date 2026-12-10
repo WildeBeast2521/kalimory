@@ -451,6 +451,29 @@ private fun SetActionButton(text: String, onClick: () -> Unit) {
  */
 @Composable
 fun RestToolbar(onMinus: () -> Unit, onPlus: () -> Unit, onSkip: () -> Unit, modifier: Modifier = Modifier) {
+    // With a large font three buttons cannot share a row, so they stack and their labels may wrap.
+    if (isLargeFontScale()) {
+        Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                androidx.compose.material3.OutlinedButton(onClick = onMinus, modifier = Modifier.weight(1f).heightIn(min = 48.dp), contentPadding = PaddingValues(horizontal = Spacing.m)) {
+                    Text(stringResource(R.string.minus_10sec), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+                }
+                androidx.compose.material3.OutlinedButton(onClick = onPlus, modifier = Modifier.weight(1f).heightIn(min = 48.dp), contentPadding = PaddingValues(horizontal = Spacing.m)) {
+                    Text(stringResource(R.string.plus_10sec), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+                }
+            }
+            androidx.compose.material3.FilledTonalButton(
+                onClick = onSkip,
+                shapes = ButtonDefaults.shapes(),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            ) {
+                Icon(AppIcons.SkipNext, contentDescription = null)
+                Spacer(Modifier.size(Spacing.s))
+                Text(stringResource(R.string.skip_button), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+            }
+        }
+        return
+    }
     HorizontalFloatingToolbar(expanded = true, modifier = modifier) {
         // A gap between the three buttons, so none touches the next.
         Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs), verticalAlignment = Alignment.CenterVertically) {
@@ -465,14 +488,9 @@ fun RestToolbar(onMinus: () -> Unit, onPlus: () -> Unit, onSkip: () -> Unit, mod
                 shapes = ButtonDefaults.shapes(),
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
-                // With a large font the row has no room left for the word; the icon then says it alone.
-                if (isLargeFontScale()) {
-                    Icon(AppIcons.SkipNext, contentDescription = stringResource(R.string.skip_button))
-                } else {
-                    Icon(AppIcons.SkipNext, contentDescription = null)
-                    Spacer(Modifier.size(Spacing.s))
-                    FitText(stringResource(R.string.skip_button), style = MaterialTheme.typography.titleMedium)
-                }
+                Icon(AppIcons.SkipNext, contentDescription = null)
+                Spacer(Modifier.size(Spacing.s))
+                FitText(stringResource(R.string.skip_button), style = MaterialTheme.typography.titleMedium)
             }
         }
     }
