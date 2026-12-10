@@ -23,6 +23,8 @@ data class BackupData(
     val intervalProgramExercises: List<ExportIntervalProgramExercise> = emptyList(), // v7で追加
     val intervalRecords: List<ExportIntervalRecord> = emptyList(),                 // v7で追加
     val todoTasks: List<ExportTodoTask> = emptyList(),                            // v8で追加
+    // Format 16: the items of each To Do entry. A file below 16 has none: each entry is one item.
+    val todoItems: List<ExportTodoItem> = emptyList(),
     val workoutSessions: List<ExportWorkoutSession> = emptyList(),                // v9で追加（v2 履歴）
     val sessionExercises: List<ExportSessionExercise> = emptyList(),              // v9で追加
     val setEntries: List<ExportSetEntry> = emptyList(),                           // v9で追加; v12: warm-up mark and effort
@@ -159,7 +161,19 @@ data class ExportTodoTask(
     val referenceId: Long,
     val sortOrder: Int,
     val repeatDays: String = "",
-    val lastCompletedDate: String? = null
+    val lastCompletedDate: String? = null,
+    // v16: an optional name for an entry that holds several items.
+    val name: String? = null,
+)
+
+@Serializable
+data class ExportTodoItem(
+    val id: Long,
+    val todoTaskId: Long,
+    val type: String,
+    val referenceId: Long,
+    val sortOrder: Int,
+    val lastCompletedDate: String? = null,
 )
 
 @Serializable

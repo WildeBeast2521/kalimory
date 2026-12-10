@@ -1298,4 +1298,17 @@
     <string name="tour_targets_why_what">На экране «Сегодня», на странице прогрессии и при подготовке тренировки сказано, почему предложена цель.</string>
     <string name="tour_targets_why_how">Причина строится из ваших подходов: последняя тренировка, самый слабый подход или достигнутый стандарт. После трёх тренировок без прогресса об этом сказано.</string>
     <string name="tour_targets_why_use">Если прогресс остановился, нажмите «Облегчённая тренировка» в «Сегодня», чтобы начать ступень со стартового стандарта, или оставьте цель.</string>
+    <string name="todo_add_together">Добавить одним делом</string>
+    <plurals name="todo_first_and_more">
+        <item quantity="one">%1$s и ещё %2$d</item>
+        <item quantity="few">%1$s и ещё %2$d</item>
+        <item quantity="many">%1$s и ещё %2$d</item>
+        <item quantity="other">%1$s и ещё %2$d</item>
+    </plurals>
+    <plurals name="todo_items_done">
+        <item quantity="one">%1$d из %2$d выполнено</item>
+        <item quantity="few">%1$d из %2$d выполнено</item>
+        <item quantity="many">%1$d из %2$d выполнено</item>
+        <item quantity="other">%1$d из %2$d выполнено</item>
+    </plurals>
 </resources>

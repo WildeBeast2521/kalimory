@@ -23,6 +23,7 @@ import io.github.gonbei774.calisthenicsmemory.data.IntervalProgramExercise
 import io.github.gonbei774.calisthenicsmemory.data.IntervalRecord
 import io.github.gonbei774.calisthenicsmemory.data.ProgramLoop
 import io.github.gonbei774.calisthenicsmemory.data.ResolvedStarter
+import io.github.gonbei774.calisthenicsmemory.data.TodoItem
 import io.github.gonbei774.calisthenicsmemory.data.TodoTask
 import io.github.gonbei774.calisthenicsmemory.data.Rotation
 import io.github.gonbei774.calisthenicsmemory.widget.NextWorkoutWidget
@@ -675,6 +676,11 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
     // To Do Task 操作
     // ========================================
 
+    /** Each entry's items in order; an entry with more than one is shown as several items. */
+    val todoItems: StateFlow<Map<Long, List<TodoItem>>> = todoTaskDao.getAllItems()
+        .map { items -> items.groupBy { it.todoTaskId } }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyMap())
+
     val todoTasks: StateFlow<List<TodoTask>> = todoTaskDao.getAllTasks()
         .stateIn(
             scope = viewModelScope,
@@ -697,12 +703,27 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
     fun addTodoTasks(exerciseIds: List<Long>) = addTodo(TodoTask.TYPE_EXERCISE, exerciseIds)
     fun addTodoTaskPrograms(programIds: List<Long>) = addTodo(TodoTask.TYPE_PROGRAM, programIds)
     fun addTodoTaskGroups(groupIds: List<Long>) = addTodo(TodoTask.TYPE_GROUP, groupIds)
+    /** Adds one entry holding all of [items] (To Do type and reference id each), optionally named. */
+    fun addTodoTogether(items: List<Pair<String, Long>>, name: String?) {
+        viewModelScope.launch {
+            try {
+                todoActions.addTogether(items, name)
+            } catch (e: Exception) {
+                _snackbarMessage.value = UiMessage.ErrorOccurred
+            }
+        }
+    }
+
     fun addTodoTaskIntervals(intervalProgramIds: List<Long>) = addTodo(TodoTask.TYPE_INTERVAL, intervalProgramIds)
+
+    /** The items of the entries deleted last, so Undo can put them back with their entries. */
+    private var lastDeletedItems: List<TodoItem> = emptyList()
 
     /** Deletes at once, so leaving the screen cannot cancel it; Undo puts the same rows back with [restoreTodoTasks]. */
     fun deleteTodoTasks(taskIds: List<Long>) {
         viewModelScope.launch {
             try {
+                lastDeletedItems = taskIds.flatMap { todoTaskDao.getItems(it) }
                 taskIds.forEach { todoTaskDao.deleteById(it) }
             } catch (e: Exception) {
                 _snackbarMessage.value = UiMessage.ErrorOccurred
@@ -713,7 +734,12 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
     fun restoreTodoTasks(tasks: List<TodoTask>) {
         viewModelScope.launch {
             try {
-                tasks.forEach { todoTaskDao.insert(it) }
+                val ids = tasks.mapTo(hashSetOf()) { it.id }
+                val items = lastDeletedItems.filter { it.todoTaskId in ids }
+                val itemless = tasks.filter { t -> items.none { it.todoTaskId == t.id } }
+                // An entry whose items were not kept comes back as the single item it mirrors.
+                todoTaskDao.restore(tasks, items)
+                itemless.forEach { t -> todoTaskDao.insertItems(listOf(TodoItem(todoTaskId = t.id, type = t.type, referenceId = t.referenceId, sortOrder = 0))) }
             } catch (e: Exception) {
                 _snackbarMessage.value = UiMessage.ErrorOccurred
             }
@@ -1104,7 +1130,7 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
     // The widget reads this snapshot instead of the database; it is rewritten whenever what it shows can change.
     init {
         viewModelScope.launch(Dispatchers.Default) {
-            combine(todoTasks, exercises, groups, programs, intervalPrograms, lastDone) { values ->
+            combine(todoTasks, exercises, groups, programs, intervalPrograms, lastDone, todoItems) { values ->
                 @Suppress("UNCHECKED_CAST")
                 val tasks = values[0] as List<TodoTask>
                 val exerciseNames = (values[1] as List<Exercise>).associate { it.id to it.name }
@@ -1112,17 +1138,24 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
                 val programList = values[3] as List<Program>
                 val intervalNames = (values[4] as List<IntervalProgram>).associate { it.id to it.name }
                 val last = values[5] as LastDone
+                val itemsByTask = values[6] as Map<Long, List<TodoItem>>
+                val todayText = AppClock.today().toString()
                 val programNames = programList.associate { it.id to it.name }
                 WidgetSnapshot(
                     todos = tasks.mapNotNull { t ->
-                        val name = when (t.type) {
-                            TodoTask.TYPE_EXERCISE -> exerciseNames[t.referenceId]
-                            TodoTask.TYPE_GROUP -> groupNames[t.referenceId]
-                            TodoTask.TYPE_PROGRAM -> programNames[t.referenceId]
-                            TodoTask.TYPE_INTERVAL -> intervalNames[t.referenceId]
+                        // An entry with several items offers its first item that is not ticked yet.
+                        val items = itemsByTask[t.id].orEmpty()
+                        val open = items.firstOrNull { if (t.isRepeating()) it.lastCompletedDate != todayText else it.lastCompletedDate == null }
+                        val type = open?.type ?: t.type
+                        val ref = open?.referenceId ?: t.referenceId
+                        val name = when (type) {
+                            TodoTask.TYPE_EXERCISE -> exerciseNames[ref]
+                            TodoTask.TYPE_GROUP -> groupNames[ref]
+                            TodoTask.TYPE_PROGRAM -> programNames[ref]
+                            TodoTask.TYPE_INTERVAL -> intervalNames[ref]
                             else -> null
                         }
-                        name?.let { WidgetTodo(t.type, t.referenceId, it, t.repeatDays, t.lastCompletedDate) }
+                        name?.let { WidgetTodo(type, ref, it, t.repeatDays, t.lastCompletedDate) }
                     },
                     rotation = Rotation.members(programList).mapNotNull { id ->
                         programNames[id]?.let { WidgetRotationEntry(id, it, last.programStarts[id]) }

@@ -11,6 +11,7 @@ import io.github.gonbei774.calisthenicsmemory.data.IntervalRecord
 import io.github.gonbei774.calisthenicsmemory.data.Program
 import io.github.gonbei774.calisthenicsmemory.data.ProgramExercise
 import io.github.gonbei774.calisthenicsmemory.data.ProgramLoop
+import io.github.gonbei774.calisthenicsmemory.data.TodoItem
 import io.github.gonbei774.calisthenicsmemory.data.TodoTask
 import io.github.gonbei774.calisthenicsmemory.data.TrainingRecord
 import org.junit.Assert.assertEquals
@@ -164,6 +165,15 @@ object MigrationFixtures {
                         repeatDays = if (s >= 20) "1,3,5" else "", lastCompletedDate = if (s >= 20) "2025-01-05" else null),
                     TodoTask(7, TodoTask.TYPE_EXERCISE, 2, 0),
                     if (s >= 19) TodoTask(9, TodoTask.TYPE_PROGRAM, 1, 3) else null,
+                )
+            } else emptyList(),
+            // The migration to 30 gives each entry one item, numbered in the entries' order.
+            todoItems = if (s >= 12) {
+                listOfNotNull(
+                    TodoItem(1, 1, TodoTask.TYPE_EXERCISE, 1, 0),
+                    TodoItem(2, 3, TodoTask.TYPE_EXERCISE, 5, 0),
+                    TodoItem(3, 7, TodoTask.TYPE_EXERCISE, 2, 0),
+                    if (s >= 19) TodoItem(4, 9, TodoTask.TYPE_PROGRAM, 1, 0) else null,
                 )
             } else emptyList(),
         )
