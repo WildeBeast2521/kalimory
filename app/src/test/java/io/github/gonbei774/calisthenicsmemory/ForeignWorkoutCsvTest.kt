@@ -46,4 +46,9 @@ class ForeignWorkoutCsvTest {
         assertNull(ForeignWorkoutCsv.detect("exerciseName,exerciseType,date\n"))
         assertNull(ForeignWorkoutCsv.parse("a,b\n1,2\n"))
     }
+
+    @Test
+    fun theImportScreenTakesTheseFilesForWorkoutsNotBodyWeights() {
+        assertEquals(io.github.gonbei774.calisthenicsmemory.viewmodel.CsvType.RECORDS, io.github.gonbei774.calisthenicsmemory.ui.screens.detectCsvType(strong))
+    }
 }
