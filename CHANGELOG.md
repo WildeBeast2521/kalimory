@@ -10,6 +10,10 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ## [Unreleased]
 
+### Fixed
+
+- The tour of new features shows only the pages of the version you have, not older versions. ([#426](https://github.com/WildeBeast2521/kalimory/pull/426))
+
 ## [1.3.1] - 2026-12-09
 
 ### Changed

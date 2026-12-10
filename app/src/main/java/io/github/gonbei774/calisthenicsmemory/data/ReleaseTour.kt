@@ -48,19 +48,22 @@ object ReleaseTour {
         278 to "search finds more, but there is no new place to learn",
     )
 
+    /** The pages of the milestone [currentName] belongs to, and no other: 1.3.1 shows the 1.3 pages only. */
+    fun entriesOf(currentName: String, all: List<TourEntry> = entries): List<TourEntry> {
+        val current = milestone(currentName) ?: return emptyList()
+        return all.filter { milestone(it.milestone) == current }
+    }
+
     /**
-     * The pages to show someone who last saw [lastSeenName] and now runs [currentName]: those of every
-     * milestone newer than the last one seen, up to the installed one. A null or unreadable last-seen
-     * version (an install from before the sheet existed) shows all of them. Someone who skips from
-     * 1.1.0 to 1.2.1 sees the 1.2 pages once; someone who goes 1.2.0 to 1.2.1 sees none.
+     * The pages to show after an update: those of the installed milestone, once, when it is newer than the
+     * one last seen. A null or unreadable last-seen version (an install from before the sheet existed)
+     * counts as older. A patch release of the same milestone, or a downgrade, shows none, and a skipped
+     * milestone's pages are not shown late (the What's new sheet lists its changes).
      */
     fun entriesFor(lastSeenName: String?, currentName: String, all: List<TourEntry> = entries): List<TourEntry> {
         val current = milestone(currentName) ?: return emptyList()
         val last = lastSeenName?.let { milestone(it) }
-        return all.filter { entry ->
-            val m = milestone(entry.milestone) ?: return@filter false
-            compare(m, current) <= 0 && (last == null || compare(m, last) > 0)
-        }
+        return if (last == null || compare(current, last) > 0) entriesOf(currentName, all) else emptyList()
     }
 
     /** "1.2.1" is the milestone (1, 2); null when it is not a version. */
