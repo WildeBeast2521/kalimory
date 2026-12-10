@@ -332,7 +332,7 @@ class BackupService(
     companion object {
         const val APP_NAME = "CalisthenicsMemory"
         const val MIN_VERSION = 1
-        const val CURRENT_VERSION = 14
+        const val CURRENT_VERSION = 15
     }
 }
 
@@ -343,7 +343,7 @@ private fun BackupSnapshot.toBackupData(exportDate: String) = BackupData(
     groups = groups.map { ExportGroup(it.id, it.name, it.displayOrder) },
     exercises = exercises.map { ExportExercise(it.id, it.name, it.type, it.group, it.sortOrder, it.displayOrder, it.laterality, it.targetSets, it.targetValue, it.isFavorite, it.restInterval, it.repDuration, it.distanceTrackingEnabled, it.weightTrackingEnabled, it.assistanceTrackingEnabled, it.description, it.catalogId, it.primaryMuscles.map { m -> m.code }, it.secondaryMuscles.map { m -> m.code }, it.bodyWeightPercent) },
     records = records.map { ExportRecord(it.id, it.exerciseId, it.valueRight, it.valueLeft, it.setNumber, it.date, it.time, it.comment, it.distanceCm, it.weightG, it.assistanceG) },
-    programs = programs.map { ExportProgram(it.id, it.name) },
+    programs = programs.map { ExportProgram(it.id, it.name, it.rotationOrder) },
     programExercises = programExercises.map { ExportProgramExercise(it.id, it.programId, it.exerciseId, it.sortOrder, it.sets, it.targetValue, it.intervalSeconds, it.loopId) },
     programLoops = programLoops.map { ExportProgramLoop(it.id, it.programId, it.sortOrder, it.rounds, it.restBetweenRounds) },
     intervalPrograms = intervalPrograms.map { ExportIntervalProgram(it.id, it.name, it.workSeconds, it.restSeconds, it.rounds, it.roundRestSeconds) },
@@ -361,7 +361,7 @@ private fun BackupData.toSnapshot() = BackupSnapshot(
     groups.map { ExerciseGroup(it.id, it.name, it.displayOrder) },
     exercises.map { Exercise(it.id, it.name, it.type, it.group, it.sortOrder, it.displayOrder, it.laterality, it.targetSets, it.targetValue, it.isFavorite, it.restInterval, it.repDuration, it.distanceTrackingEnabled, it.weightTrackingEnabled, it.assistanceTrackingEnabled, it.description, it.catalogId, it.primaryMuscles.mapTo(linkedSetOf()) { c -> muscleOfCode(c) }, it.secondaryMuscles.mapTo(linkedSetOf()) { c -> muscleOfCode(c) }, it.bodyWeightPercent) },
     records.map { TrainingRecord(it.id, it.exerciseId, it.valueRight, it.valueLeft, it.setNumber, it.date, it.time, it.comment, it.distanceCm, it.weightG, it.assistanceG) },
-    programs.map { Program(it.id, it.name) },
+    programs.map { Program(it.id, it.name, it.rotationOrder) },
     programExercises.map { ProgramExercise(it.id, it.programId, it.exerciseId, it.sortOrder, it.sets, it.targetValue, it.intervalSeconds, it.loopId) },
     programLoops.map { ProgramLoop(it.id, it.programId, it.sortOrder, it.rounds, it.restBetweenRounds) },
     intervalPrograms.map { IntervalProgram(it.id, it.name, it.workSeconds, it.restSeconds, it.rounds, it.roundRestSeconds) },

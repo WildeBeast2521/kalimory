@@ -130,6 +130,13 @@ class BackupDataTest {
     }
 
     @Test
+    fun `a program keeps its place in the rotation and an older file has none`() {
+        val restored = json.decodeFromString<ExportProgram>(json.encodeToString(ExportProgram(7, "Pull", rotationOrder = 2)))
+        assertEquals(2, restored.rotationOrder)
+        assertEquals(null, json.decodeFromString<ExportProgram>("""{"id":7,"name":"Pull"}""").rotationOrder)
+    }
+
+    @Test
     fun `old JSON with timerMode and startInterval imports correctly`() {
         // Simulate old v4 backup JSON with timerMode/startInterval fields
         val oldJson = """

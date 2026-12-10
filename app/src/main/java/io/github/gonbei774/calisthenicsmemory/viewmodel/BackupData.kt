@@ -90,7 +90,9 @@ data class ExportRecord(
 @Serializable
 data class ExportProgram(
     val id: Long,
-    val name: String
+    val name: String,
+    // v15: the program's place in the rotation; older files have none.
+    val rotationOrder: Int? = null,
     // timerMode/startIntervalはSharedPreferencesへ移行（v14）
     // 旧JSONインポート時はignoreUnknownKeysで無視される
 )

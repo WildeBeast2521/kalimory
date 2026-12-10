@@ -1,0 +1,40 @@
+package io.github.gonbei774.calisthenicsmemory.data
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Test
+
+/** The next program in a rotation comes from real runs only. */
+class RotationTest {
+    private val abc = listOf(1L, 2L, 3L)
+
+    @Test fun `an empty rotation has no next`() = assertNull(Rotation.next(emptyList(), mapOf(1L to 5L)))
+
+    @Test fun `with no runs the first member is next`() = assertEquals(1L, Rotation.next(abc, emptyMap()))
+
+    @Test fun `the member after the last one done is next`() {
+        assertEquals(3L, Rotation.next(abc, mapOf(1L to 10L, 2L to 20L)))
+    }
+
+    @Test fun `the end wraps to the start`() = assertEquals(1L, Rotation.next(abc, mapOf(1L to 10L, 3L to 30L)))
+
+    @Test fun `a run of a program outside the rotation is ignored`() {
+        assertEquals(2L, Rotation.next(abc, mapOf(1L to 10L, 99L to 500L)))
+    }
+
+    @Test fun `the later instant wins even across midnight`() {
+        // 23:30 on one day then 00:10 the next: order follows the instant, not the date.
+        assertEquals(1L, Rotation.next(listOf(1L, 2L), mapOf(1L to 1_000L, 2L to 1_000L + 40 * 60_000L)))
+    }
+
+    @Test fun `when the last member leaves, next follows the latest run among the rest`() {
+        // Program 2 was done last but left the rotation, so the latest remaining run (1) decides.
+        assertEquals(3L, Rotation.next(listOf(1L, 3L), mapOf(1L to 10L, 2L to 99L)))
+        assertEquals(3L, Rotation.next(listOf(1L, 3L), mapOf(1L to 10L)))
+    }
+
+    @Test fun `members are ordered by their place then id`() {
+        val programs = listOf(Program(1, "A", 2), Program(2, "B"), Program(3, "C", 0), Program(4, "D", 2))
+        assertEquals(listOf(3L, 1L, 4L), Rotation.members(programs))
+    }
+}
