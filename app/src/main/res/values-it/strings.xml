@@ -444,6 +444,7 @@
     <string name="program_duplicated">Programma duplicato</string>
     <string name="program_copy_suffix">(Copia)</string>
     <string name="print_program">Stampa o salva come PDF</string>
+    <string name="rest_timer_title">Timer di recupero</string>
     <string name="widget_next_label">Prossimo allenamento</string>
     <string name="widget_next_description">Il prossimo allenamento di oggi, avviato con un tocco</string>
     <string name="widget_open_today">Apri Oggi</string>

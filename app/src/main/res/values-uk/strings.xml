@@ -114,6 +114,7 @@
     <string name="isometric_interval_sound_description">Короткий сигнал кожні кілька секунд під час підходу за часом</string>
     <string name="program_copy_suffix">(копія)</string>
     <string name="print_program">Друк або збереження як PDF</string>
+    <string name="rest_timer_title">Таймер відпочинку</string>
     <string name="widget_next_label">Наступне тренування</string>
     <string name="widget_next_description">Наступне тренування на сьогодні, запуск одним дотиком</string>
     <string name="widget_open_today">Відкрити «Сьогодні»</string>

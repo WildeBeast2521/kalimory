@@ -781,6 +781,7 @@
     <string name="program_duplicated">نُسخ البرنامج</string>
     <string name="program_copy_suffix">(نسخة)</string>
     <string name="print_program">طباعة أو حفظ بصيغة PDF</string>
+    <string name="rest_timer_title">مؤقت الراحة</string>
     <string name="widget_next_label">التمرين التالي</string>
     <string name="widget_next_description">تمرين اليوم التالي، يبدأ بلمسة واحدة</string>
     <string name="widget_open_today">فتح اليوم</string>

@@ -444,6 +444,7 @@
     <string name="program_duplicated">Programme dupliqué</string>
     <string name="program_copy_suffix">(Copie)</string>
     <string name="print_program">Imprimer ou enregistrer en PDF</string>
+    <string name="rest_timer_title">Minuteur de repos</string>
     <string name="widget_next_label">Prochaine séance</string>
     <string name="widget_next_description">La prochaine séance du jour, lancée en un geste</string>
     <string name="widget_open_today">Ouvrir Aujourd\'hui</string>
