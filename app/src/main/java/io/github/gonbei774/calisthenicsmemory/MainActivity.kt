@@ -27,6 +27,7 @@ import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionLayout
 import android.content.Context
 import android.content.res.Configuration
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -138,6 +139,26 @@ import io.github.gonbei774.calisthenicsmemory.util.withAppLanguage
 class MainActivity : ComponentActivity() {
     private val systemDarkMode = mutableStateOf(false)
 
+    /** A workout the widget asked to start, until the app has opened it. */
+    private val launchRequest = mutableStateOf<LaunchRequest?>(null)
+
+    private fun requestFrom(intent: Intent?): LaunchRequest? {
+        val type = intent?.getStringExtra(EXTRA_TYPE) ?: return null
+        val id = intent.getLongExtra(EXTRA_ID, -1L).takeIf { it >= 0 } ?: return null
+        return LaunchRequest(type, id)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        launchRequest.value = requestFrom(intent)
+    }
+
+    companion object {
+        const val EXTRA_TYPE = "launch_type"
+        const val EXTRA_ID = "launch_id"
+    }
+
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(withAppLanguage(newBase))
     }
@@ -155,6 +176,8 @@ class MainActivity : ComponentActivity() {
             (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
 
         val themePrefs = ThemePreferences(this)
+        // A restored activity keeps its old intent: only a fresh start may open a workout.
+        if (savedInstanceState == null) launchRequest.value = requestFrom(intent)
 
         setContent {
             val isSystemDark by systemDarkMode
@@ -202,6 +225,8 @@ class MainActivity : ComponentActivity() {
                             themePrefs.setDynamicColor(enabled)
                             dynamicColor = enabled
                         },
+                        launchRequest = launchRequest.value,
+                        onLaunchHandled = { launchRequest.value = null; intent?.removeExtra(EXTRA_TYPE) },
                         firstDayOfWeek = firstDayOfWeek,
                         onFirstDayOfWeekChange = { day ->
                             themePrefs.setFirstDayOfWeek(day)
@@ -307,6 +332,8 @@ fun CalisthenicsMemoryApp(
     onThemeChange: (AppTheme) -> Unit = {},
     dynamicColor: Boolean = false,
     onDynamicColorChange: (Boolean) -> Unit = {},
+    launchRequest: LaunchRequest? = null,
+    onLaunchHandled: () -> Unit = {},
     firstDayOfWeek: java.time.DayOfWeek? = null,
     onFirstDayOfWeekChange: (java.time.DayOfWeek?) -> Unit = {}
 ) {
@@ -331,6 +358,30 @@ fun CalisthenicsMemoryApp(
         // The save can land before the workout screen has left.
         summaryReturn = currentScreen.workoutExit() ?: currentScreen
         currentScreen = Screen.WorkoutSummary(sessionId)
+    }
+
+    // A workout the widget asked for opens only from the home screen, never over a workout under way, and only
+    // when its target still exists (this activity is exported, so the request is checked like any input).
+    LaunchedEffect(launchRequest) {
+        val request = launchRequest ?: return@LaunchedEffect
+        if (currentScreen !is Screen.Home) { onLaunchHandled(); return@LaunchedEffect }
+        val db = AppDatabase.getDatabase(context)
+        val exists = withContext(Dispatchers.IO) {
+            when (request.type) {
+                TodoTask.TYPE_EXERCISE -> db.exerciseDao().getExerciseById(request.id) != null
+                TodoTask.TYPE_PROGRAM -> db.programDao().getProgramById(request.id) != null
+                TodoTask.TYPE_INTERVAL -> db.intervalProgramDao().getProgramById(request.id) != null
+                else -> false
+            }
+        }
+        if (exists && currentScreen is Screen.Home) {
+            currentScreen = when (request.type) {
+                TodoTask.TYPE_EXERCISE -> Screen.Workout(exerciseId = request.id, fromToDo = true, fromToday = true)
+                TodoTask.TYPE_PROGRAM -> Screen.ProgramExecution(request.id, fromToDo = true, fromToday = true)
+                else -> Screen.IntervalExecution(request.id, fromToDo = true, fromToday = true)
+            }
+        }
+        onLaunchHandled()
     }
 
     // Snackbar message handling
@@ -1068,3 +1119,6 @@ private const val WHATS_NEW_UPDATE = 1
 private const val WHATS_NEW_SETTINGS = 2
 private const val WHATS_NEW_TOUR_UPDATE = 3
 private const val WHATS_NEW_TOUR_SETTINGS = 4
+
+/** A To Do type and the id of its target, as the widget sends them. */
+data class LaunchRequest(val type: String, val id: Long)

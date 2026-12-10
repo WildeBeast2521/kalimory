@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The widget's colours: the app's calm palette (CalmPalette), light; values-night holds the dark ones. -->
+<resources>
+    <color name="widget_surface">#EDF0EC</color>
+    <color name="widget_on_surface">#1F2A27</color>
+    <color name="widget_on_surface_variant">#4A5551</color>
+    <color name="widget_primary">#2F6B5E</color>
+    <color name="widget_on_primary">#FFFFFF</color>
+</resources>
