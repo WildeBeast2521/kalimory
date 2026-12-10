@@ -17,7 +17,18 @@ class ReleaseTourTest {
 
     @Test fun `going from 1_2_1 to 1_3_0 shows only the 1_3 pages`() = assertEquals(ids13, shown("1.2.1", "1.3.0"))
 
-    @Test fun `skipping from 1_1_2 to 1_3_0 shows both milestones once, the newest first`() = assertEquals(ids13 + ids, shown("1.1.2", "1.3.0"))
+    @Test fun `skipping from 1_1_2 to 1_3_0 shows the 1_3 pages only`() = assertEquals(ids13, shown("1.1.2", "1.3.0"))
+
+    @Test fun `a version's tour holds its own pages and no other milestone's`() {
+        assertEquals(ids13, ReleaseTour.entriesOf("1.3.1").map { it.id })
+        assertEquals(ids, ReleaseTour.entriesOf("1.2.0").map { it.id })
+        assertTrue(ReleaseTour.entriesOf("1.1.0").isEmpty())
+        assertTrue(ReleaseTour.entriesOf("dev").isEmpty())
+        // The button on the What's new sheet must never mix milestones.
+        ReleaseTour.entries.map { it.milestone }.toSet().forEach { m ->
+            assertEquals(setOf(m), ReleaseTour.entriesOf("$m.0").map { it.milestone }.toSet())
+        }
+    }
 
     @Test fun `a patch release of the same milestone shows nothing`() {
         assertTrue(shown("1.2.0", "1.2.1").isEmpty())
@@ -40,10 +51,10 @@ class ReleaseTourTest {
         assertTrue(shown("1.1.0", "dev").isEmpty())
     }
 
-    @Test fun `an install from before the sheet existed sees every page up to the installed version`() {
+    @Test fun `an install from before the sheet existed sees the installed version's pages`() {
         assertEquals(ids, shown(null, "1.2.0"))
         assertEquals(ids, shown("unknown", "1.2.0"))
-        assertEquals(ids13 + ids, shown(null, "1.3.0"))
+        assertEquals(ids13, shown(null, "1.3.0"))
     }
 
     private val res = File("src/main/res").let { if (it.exists()) it else File("app/src/main/res") }
