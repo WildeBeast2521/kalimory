@@ -18,7 +18,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
     entities = [Exercise::class, TrainingRecord::class, ExerciseGroup::class, TodoTask::class, Program::class, ProgramExercise::class, ProgramLoop::class, IntervalProgram::class, IntervalProgramExercise::class, IntervalRecord::class, WorkoutSessionEntity::class, SessionExerciseEntity::class, SetEntryEntity::class, ChainPlacement::class, BodyWeight::class],
-    version = 28,
+    version = 29,
     exportSchema = true
 )
 @TypeConverters(WorkoutTypeConverters::class, MuscleSetConverters::class)
@@ -60,7 +60,7 @@ abstract class AppDatabase : RoomDatabase() {
         }
 
         // Must equal the version in @Database; MigrationRegistrationTest checks it against the schemas.
-        const val CURRENT_VERSION = 28
+        const val CURRENT_VERSION = 29
 
         // The production configuration. Migration tests open their databases through it.
         // Unsupported installed versions are refused before Room can modify the file, and
@@ -492,6 +492,14 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        // Version 29: a program's place in the rotation (#172). Additive only: every program is kept,
+        // outside the rotation, as it was; nothing is guessed.
+        val MIGRATION_28_29 = object : Migration(28, 29) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL("ALTER TABLE `programs` ADD COLUMN `rotationOrder` INTEGER")
+            }
+        }
+
         // Oldest installed database version that can migrate to the current version.
         const val OLDEST_SUPPORTED_VERSION = 9
 
@@ -517,6 +525,7 @@ abstract class AppDatabase : RoomDatabase() {
             MIGRATION_25_26,
             MIGRATION_26_27,
             MIGRATION_27_28,
+            MIGRATION_28_29,
         )
     }
 }

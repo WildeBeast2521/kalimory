@@ -52,7 +52,7 @@ class BackupBodyWeightTest {
         val dao = mock<BackupDao> { onBlocking { snapshot() } doReturn snapshot() }
         val service = BackupService(dao)
         val exported = (service.export() as BackupResult.Success).value
-        assertEquals(14, exported.data.version)
+        assertEquals(BackupService.CURRENT_VERSION, exported.data.version)
         assertEquals(listOf("2026-10-12" to 65_000, "2026-11-11" to 62_850), exported.data.bodyWeights.map { it.date to it.weightG })
         assertEquals(65, exported.data.exercises.single { it.id == 1L }.bodyWeightPercent)
         assertTrue("an import marker must not travel", !exported.json.contains("importId"))
