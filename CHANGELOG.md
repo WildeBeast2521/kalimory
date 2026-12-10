@@ -10,6 +10,10 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ## [Unreleased]
 
+### Added
+
+- Starter programs: full body, push, pull and legs, supersets and mobility, added as programs you can edit. ([#425](https://github.com/WildeBeast2521/kalimory/pull/425))
+
 ### Fixed
 
 - The tour of new features shows only the pages of the version you have, not older versions. ([#426](https://github.com/WildeBeast2521/kalimory/pull/426))
