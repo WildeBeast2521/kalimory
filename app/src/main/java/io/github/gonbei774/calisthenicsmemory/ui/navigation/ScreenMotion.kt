@@ -22,7 +22,7 @@ import io.github.gonbei774.calisthenicsmemory.ui.theme.Motion
  */
 internal fun Screen.depth(): Int = when (this) {
     Screen.Home -> 0
-    Screen.ToDo, Screen.Create, Screen.Settings, Screen.ProgramList, Screen.IntervalList, Screen.Catalogue, Screen.WeeklyReview, Screen.BodyMap, Screen.BodyWeight -> 1
+    Screen.ToDo, Screen.Create, Screen.Settings, Screen.ProgramList, Screen.IntervalList, Screen.Catalogue, Screen.WeeklyReview, Screen.BodyMap, Screen.BodyWeight, Screen.RestTimer -> 1
     is Screen.CatalogueChain -> if (fromHome && !fromReview) 1 else 2
     is Screen.ExerciseDetail -> 1
     Screen.Year -> 1

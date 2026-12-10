@@ -18,6 +18,7 @@ internal object ScreenCatalogue {
         "WeeklyReview" to { io.github.gonbei774.calisthenicsmemory.ui.screens.review.WeeklyReviewScreen(it, {}, {}) },
         "BodyMap" to { io.github.gonbei774.calisthenicsmemory.ui.screens.review.BodyMapScreen(it, {}) },
         "BodyWeight" to { io.github.gonbei774.calisthenicsmemory.ui.screens.view.BodyWeightScreen(it, {}) },
+        "RestTimer" to { RestTimerScreen({}) },
         "Record" to { RecordScreen(it, {}, initialExerciseId = 1L) },
         "Workout" to { WorkoutScreen(it, {}, initialExerciseId = 1L) },
         "ProgramList" to { ProgramListScreen(it, {}, {}, {}) },

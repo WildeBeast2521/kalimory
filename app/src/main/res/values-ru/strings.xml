@@ -753,6 +753,7 @@
     <string name="program_duplicated">Программа скопирована</string>
     <string name="program_copy_suffix">(копия)</string>
     <string name="print_program">Печать или сохранение в PDF</string>
+    <string name="rest_timer_title">Таймер отдыха</string>
     <string name="widget_next_label">Следующая тренировка</string>
     <string name="widget_next_description">Следующая тренировка на сегодня, запуск одним касанием</string>
     <string name="widget_open_today">Открыть «Сегодня»</string>
