@@ -508,6 +508,11 @@
     <string name="program_duplicated">Program duplicated</string>
     <string name="program_copy_suffix">(Copy)</string>
     <string name="print_program">Print or save as PDF</string>
+    <string name="program_plan_days">Plan days</string>
+    <string name="program_rotation_add">Add to rotation</string>
+    <string name="program_rotation_remove">Remove from rotation</string>
+    <string name="program_rotation_place">%1$d of %2$d in rotation</string>
+    <string name="today_rotation_next">Next in your rotation</string>
     <string name="print_sheet_date">Printed %s</string>
     <string name="print_unavailable">This phone has no printing service</string>
     <string name="print_failed">The program could not be prepared for printing</string>
