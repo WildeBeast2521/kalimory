@@ -44,6 +44,7 @@ import io.github.gonbei774.calisthenicsmemory.data.ProgramExercise
 import io.github.gonbei774.calisthenicsmemory.data.ProgramLoop
 import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
 import io.github.gonbei774.calisthenicsmemory.data.isSupersetShape
+import io.github.gonbei774.calisthenicsmemory.data.nextProgramSortOrder
 import io.github.gonbei774.calisthenicsmemory.data.WorkoutPreferences
 import io.github.gonbei774.calisthenicsmemory.ui.theme.*
 import io.github.gonbei774.calisthenicsmemory.util.ProgramTimeEstimator
@@ -496,7 +497,7 @@ OutlinedTextField(
             onAdd = { selectedExercisesList ->
                 val defaultInterval = if (workoutPreferences.isSetIntervalEnabled())
                     workoutPreferences.getSetInterval() else 0
-                val baseSortOrder = programExercises.size
+                val baseSortOrder = nextProgramSortOrder(programExercises, programLoops)
                 showAddExerciseDialog = false
                 coroutineScope.launch {
                     // One set, with the reps of the last session when the exercise has no target of its own.
@@ -583,7 +584,7 @@ OutlinedTextField(
                 val newLoop = ProgramLoop(
                     id = System.currentTimeMillis(), // Temporary ID
                     programId = programId ?: 0L,
-                    sortOrder = programLoops.size,
+                    sortOrder = nextProgramSortOrder(programExercises, programLoops),
                     rounds = rounds,
                     restBetweenRounds = restBetweenRounds
                 )
@@ -612,7 +613,7 @@ OutlinedTextField(
                     val newLoop = ProgramLoop(
                         id = loopId, // Temporary ID
                         programId = programId ?: 0L,
-                        sortOrder = programLoops.size,
+                        sortOrder = nextProgramSortOrder(programExercises, programLoops),
                         rounds = plans.maxOf { it.second.sets }.takeIf { it > 1 } ?: 3,
                         restBetweenRounds = rests.max().takeIf { it > 0 } ?: 60,
                     )

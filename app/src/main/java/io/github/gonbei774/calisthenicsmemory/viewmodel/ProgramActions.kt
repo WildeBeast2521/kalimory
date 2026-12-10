@@ -189,7 +189,7 @@ class ProgramActions(private val database: AppDatabase) {
                 loopIds[loop.id] = programLoopDao.insert(
                     ProgramLoop(
                         programId = programId,
-                        sortOrder = programLoopDao.getNextSortOrder(programId),
+                        sortOrder = loop.sortOrder,
                         rounds = loop.rounds,
                         restBetweenRounds = loop.restBetweenRounds,
                     )
@@ -217,7 +217,7 @@ class ProgramActions(private val database: AppDatabase) {
                 loop.id to programLoopDao.insert(
                     ProgramLoop(
                         programId = newProgramId,
-                        sortOrder = programLoopDao.getNextSortOrder(newProgramId),
+                        sortOrder = loop.sortOrder,
                         rounds = loop.rounds,
                         restBetweenRounds = loop.restBetweenRounds,
                     )

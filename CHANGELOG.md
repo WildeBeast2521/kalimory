@@ -16,6 +16,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Fixed
 
+- A superset or loop added in the program editor stays where you put it, not at the top. ([#428](https://github.com/WildeBeast2521/kalimory/pull/428))
 - The tour of new features shows only the pages of the version you have, not older versions. ([#426](https://github.com/WildeBeast2521/kalimory/pull/426))
 
 ## [1.3.1] - 2026-12-09
