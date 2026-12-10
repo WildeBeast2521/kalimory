@@ -26,5 +26,9 @@ data class ProgramLoop(
     val restBetweenRounds: Int
 )
 
+/** The position after every standalone exercise and loop, which share one order in a program (a loop's own exercises count within it). */
+fun nextProgramSortOrder(exercises: List<ProgramExercise>, loops: List<ProgramLoop>): Int =
+    ((exercises.filter { it.loopId == null }.map { it.sortOrder } + loops.map { it.sortOrder }).maxOrNull() ?: -1) + 1
+
 /** A superset is a loop of exactly two exercises with one set each: its rounds are the superset's sets. */
 fun isSupersetShape(setsPerExercise: List<Int>) = setsPerExercise.size == 2 && setsPerExercise.all { it == 1 }

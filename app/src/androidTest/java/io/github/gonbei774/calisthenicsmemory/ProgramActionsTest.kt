@@ -157,6 +157,31 @@ class ProgramActionsTest {
     }
 
     @Test
+    fun aNewLoopKeepsItsPlaceAmongTheExercises() = runBlocking {
+        val squat = exercise("Squat")
+        val plank = exercise("Plank")
+        val lunge = exercise("Lunge")
+        // Squat, then the loop (position 1), then lunge: the loop must not jump to the top.
+        val draft = ProgramDraft(
+            program = null,
+            name = "Order",
+            originalLoops = emptyList(),
+            loops = listOf(ProgramLoop(id = 5, programId = 0, sortOrder = 1, rounds = 3, restBetweenRounds = 60)),
+            originalExercises = emptyList(),
+            exercises = listOf(
+                ProgramExercise(id = 1, programId = 0, exerciseId = squat, sortOrder = 0, sets = 3, targetValue = 10, intervalSeconds = 60),
+                ProgramExercise(id = 6, programId = 0, exerciseId = plank, sortOrder = 0, sets = 1, targetValue = 30, intervalSeconds = 0, loopId = 5),
+                ProgramExercise(id = 2, programId = 0, exerciseId = lunge, sortOrder = 2, sets = 3, targetValue = 10, intervalSeconds = 60),
+            ),
+        )
+
+        actions.saveProgram(null, draft)
+
+        val program = database.programDao().getProgramByName("Order")!!
+        assertEquals(1, database.programLoopDao().getLoopsForProgramSync(program.id).single().sortOrder)
+    }
+
+    @Test
     fun aSaveThatFailsPartWayChangesNothing() = runBlocking {
         val pushUp = exercise("Push-up")
         val program = database.programDao().insert(Program(name = "Keep me"))
