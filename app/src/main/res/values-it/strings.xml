@@ -158,10 +158,12 @@
     <string name="spoken_duration_min_sec">%1$s %2$s</string>
     <plurals name="spoken_minutes">
         <item quantity="one">%d minuto</item>
+        <item quantity="many">%d di minuti</item>
         <item quantity="other">%d minuti</item>
     </plurals>
     <plurals name="spoken_seconds">
         <item quantity="one">%d secondo</item>
+        <item quantity="many">%d di secondi</item>
         <item quantity="other">%d secondi</item>
     </plurals>
     <string name="pause_button">Pausa</string>
