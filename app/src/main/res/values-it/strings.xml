@@ -444,6 +444,11 @@
     <string name="program_duplicated">Programma duplicato</string>
     <string name="program_copy_suffix">(Copia)</string>
     <string name="print_program">Stampa o salva come PDF</string>
+    <string name="program_plan_days">Pianifica i giorni</string>
+    <string name="program_rotation_add">Aggiungi alla rotazione</string>
+    <string name="program_rotation_remove">Rimuovi dalla rotazione</string>
+    <string name="program_rotation_place">%1$d di %2$d nella rotazione</string>
+    <string name="today_rotation_next">Prossimo nella tua rotazione</string>
     <string name="print_sheet_date">Stampato il %s</string>
     <string name="print_unavailable">Questo telefono non ha un servizio di stampa</string>
     <string name="print_failed">Non è stato possibile preparare il programma per la stampa</string>
