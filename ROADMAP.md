@@ -63,9 +63,9 @@ A progression system that explains itself. Designed first, then built step by st
 
 Plan ahead, and bring your history from other apps.
 
-0 of 7 done.
+1 of 7 done.
 
-- [ ] Starter programs ([#171](https://github.com/WildeBeast2521/kalimory/issues/171))
+- [x] Starter programs ([#171](https://github.com/WildeBeast2521/kalimory/issues/171), done in [#425](https://github.com/WildeBeast2521/kalimory/pull/425))
 - [ ] Schedules by weekday or rotation ([#172](https://github.com/WildeBeast2521/kalimory/issues/172))
 - [ ] A home-screen widget and a Quick Settings rest timer ([#173](https://github.com/WildeBeast2521/kalimory/issues/173))
 - [ ] Spoken cues ([#174](https://github.com/WildeBeast2521/kalimory/issues/174))
