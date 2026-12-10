@@ -172,6 +172,22 @@
     <string name="set_format_with_side">セット %1$d/%2$d - %3$s</string>
     <string name="side_right">右</string>
     <string name="side_left">左</string>
+    <string name="spoken_cue_set">セット%1$d、全%2$dセット</string>
+    <string name="spoken_cue_set_side">セット%1$d、全%2$dセット、%3$s</string>
+    <string name="spoken_cue_rest">休憩、%1$s</string>
+    <string name="spoken_cue_work">運動、%1$s</string>
+    <string name="spoken_cues_setting">音声ガイド</string>
+    <string name="spoken_cues_description">セットと休憩時間を、アプリの言語で、スマートフォンの音声で読み上げます。</string>
+    <string name="spoken_cues_test">音声をテスト</string>
+    <string name="spoken_cues_no_voice">この言語のオフライン音声がスマートフォンにないため、音声ガイドは無音です。ビープ音は鳴ります。</string>
+    <string name="spoken_cues_voice_settings">音声設定</string>
+    <string name="spoken_duration_min_sec">%1$s%2$s</string>
+    <plurals name="spoken_minutes">
+        <item quantity="other">%d分</item>
+    </plurals>
+    <plurals name="spoken_seconds">
+        <item quantity="other">%d秒</item>
+    </plurals>
     <string name="pause_button">一時停止</string>
     <string name="resume_button">再開</string>
     <string name="save_and_exit_button">保存して終了</string>

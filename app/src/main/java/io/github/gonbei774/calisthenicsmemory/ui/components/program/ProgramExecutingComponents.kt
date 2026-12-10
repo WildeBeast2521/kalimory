@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.program
 
+import io.github.gonbei774.calisthenicsmemory.workout.SpokenSet
 import io.github.gonbei774.calisthenicsmemory.data.isSupersetSet
 import io.github.gonbei774.calisthenicsmemory.data.setPosition
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.SetActions
@@ -117,8 +118,9 @@ internal fun ProgramExecutingStepDynamicManual(
 
 
     val notificationDetail = programSetDetail(session, currentSetIndex)
+    val notificationSet = programSpokenSet(session, currentSetIndex)
     ReportWorkoutProgress(currentSetIndex, effectivelyPaused, recordValue) { _ ->
-        repsProgress(exercise.name, notificationDetail, recordValue, currentSet.targetValue, effectivelyPaused, session.setsDone(), session.sets.size)
+        repsProgress(exercise.name, notificationDetail, recordValue, currentSet.targetValue, effectivelyPaused, session.setsDone(), session.sets.size, set = notificationSet)
     }
 
     Column(
@@ -255,9 +257,10 @@ internal fun ProgramExecutingStepIsometricManual(
 
 
     val notificationDetail = programSetDetail(session, currentSetIndex)
+    val notificationSet = programSpokenSet(session, currentSetIndex)
     val holdReached = currentSet.targetValue > 0 && stopwatch.elapsedMillis >= currentSet.targetValue * 1_000L
     ReportWorkoutProgress(currentSetIndex, effectivelyPaused, holdReached) { now ->
-        holdProgress(now, exercise.name, notificationDetail, currentSet.targetValue, stopwatch.elapsedMillis, effectivelyPaused, session.setsDone(), session.sets.size)
+        holdProgress(now, exercise.name, notificationDetail, currentSet.targetValue, stopwatch.elapsedMillis, effectivelyPaused, session.setsDone(), session.sets.size, set = notificationSet)
     }
 
     Column(
@@ -382,9 +385,10 @@ internal fun ProgramExecutingStepIsometricAuto(
 
 
     val notificationDetail = programSetDetail(session, currentSetIndex)
+    val notificationSet = programSpokenSet(session, currentSetIndex)
     val holdReached = stopwatch.elapsedMillis >= currentSet.targetValue * 1_000L
     ReportWorkoutProgress(currentSetIndex, effectivelyPaused, holdReached) { now ->
-        holdProgress(now, exercise.name, notificationDetail, currentSet.targetValue, stopwatch.elapsedMillis, effectivelyPaused, session.setsDone(), session.sets.size)
+        holdProgress(now, exercise.name, notificationDetail, currentSet.targetValue, stopwatch.elapsedMillis, effectivelyPaused, session.setsDone(), session.sets.size, set = notificationSet)
     }
 
     Column(
@@ -503,8 +507,9 @@ internal fun ProgramExecutingStepDynamicAuto(
 
 
     val notificationDetail = programSetDetail(session, currentSetIndex)
+    val notificationSet = programSpokenSet(session, currentSetIndex)
     ReportWorkoutProgress(currentSetIndex, effectivelyPaused, recordValue) { _ ->
-        repsProgress(exercise.name, notificationDetail, recordValue, currentSet.targetValue, effectivelyPaused, session.setsDone(), session.sets.size)
+        repsProgress(exercise.name, notificationDetail, recordValue, currentSet.targetValue, effectivelyPaused, session.setsDone(), session.sets.size, set = notificationSet)
     }
 
     Column(
@@ -586,8 +591,9 @@ internal fun ProgramExecutingStepDynamicSimple(
     var repsCount by remember(currentSetIndex) { mutableIntStateOf(currentSet.targetValue) }
 
     val notificationDetail = programSetDetail(session, currentSetIndex)
+    val notificationSet = programSpokenSet(session, currentSetIndex)
     ReportWorkoutProgress(currentSetIndex, repsCount) { _ ->
-        repsProgress(exercise.name, notificationDetail, repsCount, currentSet.targetValue, false, session.setsDone(), session.sets.size)
+        repsProgress(exercise.name, notificationDetail, repsCount, currentSet.targetValue, false, session.setsDone(), session.sets.size, set = notificationSet)
     }
 
     Column(
