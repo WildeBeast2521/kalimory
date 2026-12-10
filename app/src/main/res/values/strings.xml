@@ -177,6 +177,24 @@
     <string name="set_format_with_side">Set %1$d/%2$d - %3$s</string>
     <string name="side_right">Right</string>
     <string name="side_left">Left</string>
+    <string name="spoken_cue_set">Set %1$d of %2$d</string>
+    <string name="spoken_cue_set_side">Set %1$d of %2$d, %3$s</string>
+    <string name="spoken_cue_rest">Rest, %1$s</string>
+    <string name="spoken_cue_work">Work, %1$s</string>
+    <string name="spoken_cues_setting">Spoken cues</string>
+    <string name="spoken_cues_description">Says the set and the rest time aloud, in the app\'s language, using your phone\'s own voice.</string>
+    <string name="spoken_cues_test">Test voice</string>
+    <string name="spoken_cues_no_voice">Your phone has no offline voice for this language, so cues stay silent. The beeps still play.</string>
+    <string name="spoken_cues_voice_settings">Voice settings</string>
+    <string name="spoken_duration_min_sec">%1$s %2$s</string>
+    <plurals name="spoken_minutes">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+    <plurals name="spoken_seconds">
+        <item quantity="one">%d second</item>
+        <item quantity="other">%d seconds</item>
+    </plurals>
     <string name="pause_button">Pause</string>
     <string name="resume_button">Resume</string>
     <string name="save_and_exit_button">Save and exit</string>

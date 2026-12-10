@@ -13,7 +13,12 @@ import android.os.PowerManager
 import android.util.Log
 import io.github.gonbei774.calisthenicsmemory.MainActivity
 import io.github.gonbei774.calisthenicsmemory.R
+import io.github.gonbei774.calisthenicsmemory.data.WorkoutPreferences
+import io.github.gonbei774.calisthenicsmemory.workout.SpokenCue
+import io.github.gonbei774.calisthenicsmemory.workout.WorkoutProgress
 import io.github.gonbei774.calisthenicsmemory.workout.WorkoutProgressBus
+import io.github.gonbei774.calisthenicsmemory.workout.selectSpokenCue
+import io.github.gonbei774.calisthenicsmemory.workout.text
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -95,10 +100,32 @@ class WorkoutTimerService : Service() {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var foreground = false
+    private var speaker: CueSpeaker? = null
+
+    /** Created on the first cue, so a person who never turns cues on never starts the voice engine. */
+    private fun cueSpeaker(): CueSpeaker = speaker ?: AndroidCueSpeaker(this) { problem ->
+        WorkoutPreferences(this).setSpokenCuesProblem(problem)
+    }.also { speaker = it }
+
+    private fun speakCue(previous: WorkoutProgress?, current: WorkoutProgress?) {
+        if (current == null) return
+        if (current.paused) speaker?.stop()
+        if (!WorkoutPreferences(this).isSpokenCuesEnabled()) return
+        selectSpokenCue(previous, current, System.currentTimeMillis())
+            ?.let { cue: SpokenCue -> cueSpeaker().speak(cue.text(AndroidSpokenCueLabels(this))) }
+    }
 
     override fun onCreate() {
         super.onCreate()
         createNotificationChannel()
+        // Spoken cues (#174): each step is announced once, when it starts.
+        scope.launch {
+            var previous: WorkoutProgress? = null
+            WorkoutProgressBus.progress.collect { current ->
+                speakCue(previous, current)
+                previous = current
+            }
+        }
         // Each change of progress replaces the same notification; it never adds another one.
         scope.launch {
             WorkoutProgressBus.progress.drop(1).collect {
@@ -139,6 +166,7 @@ class WorkoutTimerService : Service() {
     override fun onDestroy() {
         foreground = false
         scope.cancel()
+        speaker?.shutdown()
         super.onDestroy()
         releaseWakeLock()
     }
@@ -146,6 +174,8 @@ class WorkoutTimerService : Service() {
     // Swiping the app away ends the workout screen; the checkpoint lets it resume later.
     override fun onTaskRemoved(rootIntent: Intent?) {
         foreground = false
+        speaker?.shutdown()
+        speaker = null
         releaseWakeLock()
         stopForeground(STOP_FOREGROUND_REMOVE)
         stopSelf()

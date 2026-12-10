@@ -27,7 +27,14 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.material3.TopAppBarDefaults
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
 import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.Intent
+import io.github.gonbei774.calisthenicsmemory.service.AndroidCueSpeaker
+import io.github.gonbei774.calisthenicsmemory.service.AndroidSpokenCueLabels
+import io.github.gonbei774.calisthenicsmemory.service.CueSpeaker
+import io.github.gonbei774.calisthenicsmemory.workout.SpokenCue
+import io.github.gonbei774.calisthenicsmemory.workout.SpokenSet
+import io.github.gonbei774.calisthenicsmemory.workout.text
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -302,6 +309,10 @@ fun SettingsScreenNew(
                 var setDoneVibrationEnabled by remember { mutableStateOf(workoutPrefs.isSetDoneVibrationEnabled()) }
                 var countdownVibrationEnabled by remember { mutableStateOf(workoutPrefs.isCountdownVibrationEnabled()) }
                 var holdSoundEnabled by remember { mutableStateOf(workoutPrefs.isIsometricIntervalSoundEnabled()) }
+                var spokenCues by remember { mutableStateOf(workoutPrefs.isSpokenCuesEnabled()) }
+                var spokenProblem by remember { mutableStateOf(workoutPrefs.hasSpokenCuesProblem()) }
+                var testSpeaker by remember { mutableStateOf<CueSpeaker?>(null) }
+                DisposableEffect(Unit) { onDispose { testSpeaker?.shutdown() } }
 
                 SettingsGroup(stringResource(R.string.section_workout_settings)) {
                     SettingSwitchRow(
@@ -419,6 +430,44 @@ fun SettingsScreenNew(
                         },
                         icon = AppIcons.Interval,
                     )
+                    SettingSwitchRow(
+                        title = stringResource(R.string.spoken_cues_setting),
+                        description = stringResource(R.string.spoken_cues_description),
+                        checked = spokenCues,
+                        onCheckedChange = { enabled ->
+                            spokenCues = enabled
+                            workoutPrefs.setSpokenCuesEnabled(enabled)
+                        },
+                        icon = AppIcons.Comment,
+                    )
+                    if (spokenCues) {
+                        SettingLinkRow(
+                            title = stringResource(R.string.spoken_cues_test),
+                            icon = AppIcons.Play,
+                            onClick = {
+                                testSpeaker?.shutdown()
+                                val labels = AndroidSpokenCueLabels(context)
+                                testSpeaker = AndroidCueSpeaker(context) { problem ->
+                                    workoutPrefs.setSpokenCuesProblem(problem)
+                                    spokenProblem = problem
+                                }.also { it.speak("${SpokenCue.Rest(60).text(labels)}. ${SpokenCue.Set(SpokenSet(2, 3, null)).text(labels)}") }
+                            },
+                        )
+                        if (spokenProblem) {
+                            Notice(
+                                text = stringResource(R.string.spoken_cues_no_voice),
+                                kind = NoticeKind.Warning,
+                                modifier = Modifier.padding(horizontal = Spacing.l, vertical = Spacing.s),
+                                action = stringResource(R.string.spoken_cues_voice_settings) to {
+                                    try {
+                                        context.startActivity(Intent("com.android.settings.TTS_SETTINGS").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                                    } catch (_: ActivityNotFoundException) {
+                                        // No system page for it on this phone; the notice stays.
+                                    }
+                                },
+                            )
+                        }
+                    }
                 }
             }
 
