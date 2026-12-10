@@ -116,6 +116,7 @@ sealed class UiMessage {
 
     /** プログラムが複製された */
     object ProgramDuplicated : UiMessage()
+    data class StarterAdded(val name: String) : UiMessage()
 
     // ===== コミュニティシェア関連 =====
 
