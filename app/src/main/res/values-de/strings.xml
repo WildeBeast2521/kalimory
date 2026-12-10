@@ -1275,4 +1275,13 @@
     <string name="tour_targets_why_what">Heute, die Seite einer Progression und die Trainingsvorbereitung sagen dir, warum ein Ziel vorgeschlagen wurde.</string>
     <string name="tour_targets_why_how">Der Grund stammt aus deinen eigenen Sätzen: deine letzte Einheit, der schwächste Satz oder der erreichte Standard. Nach drei Einheiten ohne Fortschritt sagt er das.</string>
     <string name="tour_targets_why_use">Stockt der Fortschritt, tippe unter Heute auf „Leichtere Einheit“, um die Stufe mit ihrem Startstandard zu beginnen, oder behalte das Ziel.</string>
+    <string name="todo_add_together">Als ein To-do hinzufügen</string>
+    <plurals name="todo_first_and_more">
+        <item quantity="one">%1$s und %2$d weiteres</item>
+        <item quantity="other">%1$s und %2$d weitere</item>
+    </plurals>
+    <plurals name="todo_items_done">
+        <item quantity="one">%1$d von %2$d erledigt</item>
+        <item quantity="other">%1$d von %2$d erledigt</item>
+    </plurals>
 </resources>

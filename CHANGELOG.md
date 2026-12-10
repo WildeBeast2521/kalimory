@@ -12,6 +12,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Added
 
+- A To Do can hold several exercises, groups or programs and is done when all are; add them together. ([#438](https://github.com/WildeBeast2521/kalimory/pull/438))
 - A Quick Settings tile starts a rest timer with your usual rest between sets. ([#437](https://github.com/WildeBeast2521/kalimory/pull/437))
 - A home-screen widget shows the next workout and starts it in one tap. ([#436](https://github.com/WildeBeast2521/kalimory/pull/436))
 - Programs can take turns in a rotation and Today offers the next one; plan a program's weekdays from its menu. ([#434](https://github.com/WildeBeast2521/kalimory/pull/434))
@@ -21,7 +22,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Changed
 
-- Backups use a new format that keeps a program's place in a rotation; older app versions cannot restore them. ([#432](https://github.com/WildeBeast2521/kalimory/pull/432))
+- Backups use a new format that keeps a program's place in a rotation and To Dos with several items; older app versions cannot restore them. ([#432](https://github.com/WildeBeast2521/kalimory/pull/432))
 
 ### Fixed
 

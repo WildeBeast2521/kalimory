@@ -9,6 +9,7 @@ import io.github.gonbei774.calisthenicsmemory.data.AppDatabase
 import io.github.gonbei774.calisthenicsmemory.data.BackupSnapshot
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.ExerciseGroup
+import io.github.gonbei774.calisthenicsmemory.data.TodoItem
 import io.github.gonbei774.calisthenicsmemory.data.TodoTask
 import io.github.gonbei774.calisthenicsmemory.data.TrainingRecord
 import kotlinx.coroutines.runBlocking
@@ -43,6 +44,12 @@ class GroupAndExerciseMutationTest {
             TodoTask(2, TodoTask.TYPE_GROUP, 2, 1),
             TodoTask(3, TodoTask.TYPE_EXERCISE, 3, 2),
             TodoTask(4, TodoTask.TYPE_EXERCISE, 1, 3),
+        ),
+        todoItems = listOf(
+            TodoItem(1, 1, TodoTask.TYPE_GROUP, 1, 0),
+            TodoItem(2, 2, TodoTask.TYPE_GROUP, 2, 0),
+            TodoItem(3, 3, TodoTask.TYPE_EXERCISE, 3, 0),
+            TodoItem(4, 4, TodoTask.TYPE_EXERCISE, 1, 0),
         ),
     )
 

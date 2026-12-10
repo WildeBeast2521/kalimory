@@ -4,7 +4,7 @@ import androidx.room.*
 import kotlinx.coroutines.flow.Flow
 
 @Dao
-interface ExerciseDao {
+interface ExerciseDao : TodoCleanup {
 
     @Query("SELECT * FROM exercises ORDER BY name ASC")
     fun getAllExercises(): Flow<List<Exercise>>
@@ -42,8 +42,20 @@ interface ExerciseDao {
     @Query("DELETE FROM exercises WHERE id = :id")
     suspend fun deleteExerciseById(id: Long)
 
-    @Query("DELETE FROM todo_tasks WHERE type = 'EXERCISE' AND referenceId = :exerciseId")
-    suspend fun deleteExerciseTodoTasks(exerciseId: Long)
+    @Query("DELETE FROM todo_items WHERE type = 'EXERCISE' AND referenceId = :exerciseId")
+    suspend fun deleteExerciseTodoItems(exerciseId: Long)
+
+    /** Removes the exercise from every To Do entry; an entry left with no item goes too. */
+    @Transaction
+    suspend fun deleteExerciseTodoTasks(exerciseId: Long) {
+        val entries = exerciseTodoEntries(exerciseId)
+        deleteExerciseTodoItems(exerciseId)
+        resyncTodoMirrors(entries)
+        deleteEmptyTodoTasks(entries)
+    }
+
+    @Query("SELECT DISTINCT todoTaskId FROM todo_items WHERE type = 'EXERCISE' AND referenceId = :exerciseId")
+    suspend fun exerciseTodoEntries(exerciseId: Long): List<Long>
 
     /** Deletes the exercise (its records and program entries cascade) and its todo tasks together. */
     @Transaction
