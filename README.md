@@ -175,7 +175,7 @@ request that did it.
 
 **1.4 Planning and reach** (in progress)
 
-- [ ] Starter programs
+- [x] Starter programs
 - [ ] Schedules by weekday or rotation
 - [ ] A home-screen widget and a Quick Settings rest timer
 - [ ] Spoken cues
