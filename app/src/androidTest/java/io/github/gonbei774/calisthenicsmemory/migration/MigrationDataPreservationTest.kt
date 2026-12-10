@@ -390,4 +390,21 @@ class MigrationDataPreservationTest {
         assertEquals(listOf(listOf<Any?>(0L)), db.rows("SELECT rotationOrder FROM programs WHERE id = 900"))
         db.close()
     }
+
+    @Test
+    fun migrate29To30TurnsEveryTodoIntoOneItemAndKeepsItsDays() {
+        val db = migrate(29, 30) {
+            it.execSQL("INSERT INTO todo_tasks (id, type, referenceId, sortOrder, repeatDays, lastCompletedDate) VALUES (900, 'PROGRAM', 7, 3, '1,3', '2026-11-02')")
+            it.execSQL("INSERT INTO todo_tasks (id, type, referenceId, sortOrder, repeatDays) VALUES (901, 'EXERCISE', 8, 4, '')")
+        }
+        assertEquals(
+            listOf(listOf<Any?>(900L, "PROGRAM", 7L, 3L, "1,3", "2026-11-02", null), listOf<Any?>(901L, "EXERCISE", 8L, 4L, "", null, null)),
+            db.rows("SELECT id, type, referenceId, sortOrder, repeatDays, lastCompletedDate, name FROM todo_tasks WHERE id >= 900 ORDER BY id"),
+        )
+        assertEquals(
+            listOf(listOf<Any?>(900L, "PROGRAM", 7L, 0L, null), listOf<Any?>(901L, "EXERCISE", 8L, 0L, null)),
+            db.rows("SELECT todoTaskId, type, referenceId, sortOrder, lastCompletedDate FROM todo_items WHERE todoTaskId >= 900 ORDER BY todoTaskId"),
+        )
+        db.close()
+    }
 }

@@ -1315,4 +1315,15 @@
     <string name="tour_targets_why_what">Hoy, la página de una progresión y la preparación del entrenamiento te dicen por qué se sugirió un objetivo.</string>
     <string name="tour_targets_why_how">El motivo sale de tus propias series: tu última sesión, la serie más débil o el estándar que alcanzaste. Tras tres sesiones sin mejora, lo dice.</string>
     <string name="tour_targets_why_use">Si el progreso se estanca, toca Sesión más ligera en Hoy para empezar el paso con su estándar inicial, o mantén el objetivo.</string>
+    <string name="todo_add_together">Añadir como una sola tarea</string>
+    <plurals name="todo_first_and_more">
+        <item quantity="one">%1$s y %2$d más</item>
+        <item quantity="many">%1$s y %2$d más</item>
+        <item quantity="other">%1$s y %2$d más</item>
+    </plurals>
+    <plurals name="todo_items_done">
+        <item quantity="one">%1$d de %2$d hechos</item>
+        <item quantity="many">%1$d de %2$d hechos</item>
+        <item quantity="other">%1$d de %2$d hechos</item>
+    </plurals>
 </resources>

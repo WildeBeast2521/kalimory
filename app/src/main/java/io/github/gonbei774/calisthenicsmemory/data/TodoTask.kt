@@ -11,7 +11,9 @@ data class TodoTask(
     val referenceId: Long,
     val sortOrder: Int,
     val repeatDays: String = "",
-    val lastCompletedDate: String? = null
+    val lastCompletedDate: String? = null,
+    /** An optional name; an entry that holds several items shows it as its title. */
+    val name: String? = null,
 ) {
     companion object {
         const val TYPE_EXERCISE = "EXERCISE"
