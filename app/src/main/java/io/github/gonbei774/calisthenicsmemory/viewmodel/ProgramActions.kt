@@ -51,6 +51,14 @@ class ProgramActions(private val database: AppDatabase) {
     private val intervalProgramExerciseDao = database.intervalProgramExerciseDao()
     private val todoTaskDao = database.todoTaskDao()
 
+    /** Puts a program at the end of the rotation; one already in it keeps its place. */
+    suspend fun addToRotation(programId: Long) = database.withTransaction {
+        val program = programDao.getProgramById(programId) ?: return@withTransaction
+        if (program.rotationOrder == null) programDao.setRotationOrder(programId, programDao.nextRotationOrder())
+    }
+
+    suspend fun removeFromRotation(programId: Long) = programDao.setRotationOrder(programId, null)
+
     /** Deletes a program (its exercises and loops cascade) and its to-do. */
     suspend fun deleteProgram(programId: Long) = database.withTransaction {
         programDao.deleteById(programId)

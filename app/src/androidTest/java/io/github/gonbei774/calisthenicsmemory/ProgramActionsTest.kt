@@ -205,4 +205,28 @@ class ProgramActionsTest {
         assertEquals("Keep me", database.programDao().getProgramById(program)!!.name)
         assertEquals(original, database.programExerciseDao().getExercisesForProgramSync(program))
     }
+
+    @Test
+    fun aProgramJoinsTheRotationAtTheEndAndLeavesWithoutMovingTheOthers() = runBlocking {
+        val a = database.programDao().insert(Program(name = "A"))
+        val b = database.programDao().insert(Program(name = "B"))
+        val c = database.programDao().insert(Program(name = "C"))
+        actions.addToRotation(b)
+        actions.addToRotation(a)
+        actions.addToRotation(b) // already in: keeps its place
+        assertEquals(0, database.programDao().getProgramById(b)!!.rotationOrder)
+        assertEquals(1, database.programDao().getProgramById(a)!!.rotationOrder)
+        assertNull(database.programDao().getProgramById(c)!!.rotationOrder)
+
+        actions.removeFromRotation(b)
+        assertNull(database.programDao().getProgramById(b)!!.rotationOrder)
+        assertEquals(1, database.programDao().getProgramById(a)!!.rotationOrder)
+    }
+
+    @Test
+    fun aCopyIsNotInTheRotation() = runBlocking {
+        val program = database.programDao().insert(Program(name = "A", rotationOrder = 0))
+        val copy = actions.duplicateProgram(program, "(copy)")!!
+        assertNull(database.programDao().getProgramById(copy)!!.rotationOrder)
+    }
 }

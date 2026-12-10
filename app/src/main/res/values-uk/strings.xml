@@ -114,6 +114,11 @@
     <string name="isometric_interval_sound_description">Короткий сигнал кожні кілька секунд під час підходу за часом</string>
     <string name="program_copy_suffix">(копія)</string>
     <string name="print_program">Друк або збереження як PDF</string>
+    <string name="program_plan_days">Запланувати дні</string>
+    <string name="program_rotation_add">Додати до ротації</string>
+    <string name="program_rotation_remove">Прибрати з ротації</string>
+    <string name="program_rotation_place">%1$d з %2$d у ротації</string>
+    <string name="today_rotation_next">Наступна у вашій ротації</string>
     <string name="print_sheet_date">Надруковано: %s</string>
     <string name="print_unavailable">На цьому телефоні немає служби друку</string>
     <string name="print_failed">Не вдалося підготувати програму до друку</string>

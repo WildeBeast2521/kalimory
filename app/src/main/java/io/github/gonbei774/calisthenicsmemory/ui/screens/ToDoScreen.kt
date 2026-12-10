@@ -1432,7 +1432,7 @@ private fun RepeatDayPicker(selectedDays: Set<Int>, onChange: (Set<Int>) -> Unit
 /** The days several To Dos repeat on at once; none selected makes them one-off. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun RepeatSheet(onSave: (String) -> Unit, onDismiss: () -> Unit) {
+internal fun RepeatSheet(onSave: (String) -> Unit, onDismiss: () -> Unit) {
     var days by remember { mutableStateOf(emptySet<Int>()) }
     AppSheet(onDismissRequest = onDismiss, title = stringResource(R.string.todo_repeat_title)) {
         Column(Modifier.padding(bottom = Spacing.l)) {

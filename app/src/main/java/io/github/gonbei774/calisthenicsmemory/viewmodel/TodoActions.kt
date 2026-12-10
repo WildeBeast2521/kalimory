@@ -25,6 +25,18 @@ class TodoActions(private val database: AppDatabase) {
         }
     }
 
+    /**
+     * Plans [referenceId] on [days] (day numbers 1 to 7, comma separated; empty makes it one-off): the
+     * item's existing entry takes them, or an entry is added when it has none.
+     */
+    suspend fun planDays(type: String, referenceId: Long, days: String) {
+        database.withTransaction {
+            val existing = todoTaskDao.getTaskByReference(type, referenceId)
+            if (existing != null) todoTaskDao.updateRepeatDays(existing.id, days)
+            else todoTaskDao.insert(TodoTask(type = type, referenceId = referenceId, sortOrder = todoTaskDao.getNextSortOrder(), repeatDays = days))
+        }
+    }
+
     /** Completes the entry of [type] and [referenceId] on [today]; history days are read in [zone]. */
     suspend fun complete(type: String, referenceId: Long, today: LocalDate, zone: ZoneId) {
         // The same item can be listed more than once, for example on different days: each entry is completed on its own terms.

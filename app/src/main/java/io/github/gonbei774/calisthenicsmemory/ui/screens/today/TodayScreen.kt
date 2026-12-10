@@ -48,6 +48,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import io.github.gonbei774.calisthenicsmemory.R
+import io.github.gonbei774.calisthenicsmemory.data.Rotation
 import io.github.gonbei774.calisthenicsmemory.data.TodoTask
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Standard
 import io.github.gonbei774.calisthenicsmemory.data.progression.Suggestion
@@ -182,6 +183,23 @@ fun TodayScreen(
                 Item(AppIcons.Interval, intervalNames.getValue(workout.programId), intervalLabel) { onResume(workout) }
         }
     }
+    // The next program in the rotation, offered after what is due; nothing locks, and a day with a member done offers none.
+    val rotationNote = stringResource(R.string.today_rotation_next)
+    val rotationProgramId = remember(programs, lastDone, today) {
+        Rotation.offer(Rotation.members(programs), lastDone.programStarts, today, java.time.ZoneId.systemDefault())
+    }
+    val rotationItems = listOfNotNull(
+        rotationProgramId
+            // A program already due as a To Do is shown there.
+            ?.takeIf { id -> dueTasks.none { it.type == TodoTask.TYPE_PROGRAM && it.referenceId == id } }
+            ?.let { id ->
+                programNames[id]?.let { name ->
+                    Item(AppIcons.Program, name, programDetail(id), rotationNote, exercises = programSummaries[id]?.exerciseCount ?: 0) {
+                        onOpenTask(TodoTask(type = TodoTask.TYPE_PROGRAM, referenceId = id, sortOrder = 0))
+                    }
+                }
+            },
+    )
     val dueItems = dueTasks.mapNotNull { task ->
         val (icon, name, kind) = when (task.type) {
             TodoTask.TYPE_EXERCISE -> Triple(AppIcons.Exercise, exerciseNames[task.referenceId], exerciseDetail(task.referenceId))
@@ -199,7 +217,7 @@ fun TodayScreen(
             else -> null
         }
         name?.let { Item(icon, it, kind, note, exercises = if (task.type == TodoTask.TYPE_PROGRAM) programSummaries[task.referenceId]?.exerciseCount ?: 0 else 0) { onOpenTask(task) } }
-    }
+    } + rotationItems
 
     Column(
         modifier = Modifier

@@ -119,4 +119,15 @@ class TodoActionsTest {
 
         assertNull(todos.getTaskByReference(TodoTask.TYPE_GROUP, groupId)!!.lastCompletedDate)
     }
+
+    @Test
+    fun planningDaysAddsAnEntryOrUpdatesTheExistingOne() = runBlocking {
+        actions.planDays(TodoTask.TYPE_PROGRAM, 5, "1,3,5")
+        assertEquals(listOf("1,3,5"), todos.getAllTasks().first().map { it.repeatDays })
+
+        actions.planDays(TodoTask.TYPE_PROGRAM, 5, "2")
+        val tasks = todos.getAllTasks().first()
+        assertEquals(1, tasks.size)
+        assertEquals("2", tasks.single().repeatDays)
+    }
 }

@@ -486,6 +486,11 @@
     <string name="program_duplicated">プログラムを複製しました</string>
     <string name="program_copy_suffix">（コピー）</string>
     <string name="print_program">印刷またはPDFで保存</string>
+    <string name="program_plan_days">曜日を計画</string>
+    <string name="program_rotation_add">ローテーションに追加</string>
+    <string name="program_rotation_remove">ローテーションから外す</string>
+    <string name="program_rotation_place">ローテーション %2$d 件中 %1$d 番目</string>
+    <string name="today_rotation_next">ローテーションの次</string>
     <string name="print_sheet_date">印刷日: %s</string>
     <string name="print_unavailable">このスマートフォンには印刷サービスがありません</string>
     <string name="print_failed">プログラムを印刷用に準備できませんでした</string>
