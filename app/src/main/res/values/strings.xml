@@ -508,6 +508,9 @@
     <string name="program_duplicated">Program duplicated</string>
     <string name="program_copy_suffix">(Copy)</string>
     <string name="print_program">Print or save as PDF</string>
+    <string name="widget_next_label">Next workout</string>
+    <string name="widget_next_description">Today\'s next workout, started in one tap</string>
+    <string name="widget_open_today">Open Today</string>
     <string name="program_plan_days">Plan days</string>
     <string name="program_rotation_add">Add to rotation</string>
     <string name="program_rotation_remove">Remove from rotation</string>

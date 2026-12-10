@@ -444,6 +444,9 @@
     <string name="program_duplicated">Programma duplicato</string>
     <string name="program_copy_suffix">(Copia)</string>
     <string name="print_program">Stampa o salva come PDF</string>
+    <string name="widget_next_label">Prossimo allenamento</string>
+    <string name="widget_next_description">Il prossimo allenamento di oggi, avviato con un tocco</string>
+    <string name="widget_open_today">Apri Oggi</string>
     <string name="program_plan_days">Pianifica i giorni</string>
     <string name="program_rotation_add">Aggiungi alla rotazione</string>
     <string name="program_rotation_remove">Rimuovi dalla rotazione</string>
