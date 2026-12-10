@@ -7,5 +7,7 @@ import androidx.room.PrimaryKey
 data class Program(
     @PrimaryKey(autoGenerate = true)
     val id: Long = 0,
-    val name: String
+    val name: String,
+    /** Its place in the rotation (lower goes first), or null when the program is not in it. */
+    val rotationOrder: Int? = null,
 )

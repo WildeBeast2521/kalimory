@@ -378,4 +378,16 @@ class MigrationDataPreservationTest {
         assertEquals(listOf(listOf<Any?>(65L)), db.rows("SELECT bodyWeightPercent FROM exercises WHERE id = 900"))
         db.close()
     }
+
+    @Test
+    fun migrate28To29KeepsEveryProgramOutsideTheRotation() {
+        val db = migrate(28, 29) {
+            it.execSQL("INSERT INTO programs (id, name) VALUES (900, 'Kept program')")
+        }
+        // The program is kept and is not put in a rotation.
+        assertEquals(listOf(listOf<Any?>("Kept program", null)), db.rows("SELECT name, rotationOrder FROM programs WHERE id = 900"))
+        db.execSQL("UPDATE programs SET rotationOrder = 0 WHERE id = 900")
+        assertEquals(listOf(listOf<Any?>(0L)), db.rows("SELECT rotationOrder FROM programs WHERE id = 900"))
+        db.close()
+    }
 }
