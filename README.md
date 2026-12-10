@@ -180,7 +180,7 @@ request that did it.
 - [ ] A home-screen widget and a Quick Settings rest timer
 - [x] Spoken cues
 - [ ] Import from FitNotes, Strong and Hevy
-- [ ] Print or save a program as PDF
+- [x] Print or save a program as PDF
 
 Accounts, sync servers, cloud backup, ads and AI coaching are not planned.
 
