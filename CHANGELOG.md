@@ -12,6 +12,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Added
 
+- Import your workouts from a Strong or Hevy CSV export in Settings, with their start times. ([#439](https://github.com/WildeBeast2521/kalimory/pull/439))
 - A home-screen widget shows the next workout and starts it in one tap. ([#436](https://github.com/WildeBeast2521/kalimory/pull/436))
 - Programs can take turns in a rotation and Today offers the next one; plan a program's weekdays from its menu. ([#434](https://github.com/WildeBeast2521/kalimory/pull/434))
 - Print a program or save it as a PDF from its menu in Programs, using your phone's print service. ([#431](https://github.com/WildeBeast2521/kalimory/pull/431))

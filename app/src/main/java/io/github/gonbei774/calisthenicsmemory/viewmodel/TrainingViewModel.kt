@@ -669,6 +669,7 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
     suspend fun importGroups(csvString: String): CsvImportReport = csvTransfer.importGroups(csvString)
     suspend fun importExercises(csvString: String): CsvImportReport = csvTransfer.importExercises(csvString)
     suspend fun importRecordsFromCsv(csvString: String): CsvImportReport = csvTransfer.importRecordsFromCsv(csvString)
+    suspend fun importForeignWorkouts(csvString: String): CsvImportReport = csvTransfer.importForeignWorkouts(csvString)
 
     // ========================================
     // To Do Task 操作
