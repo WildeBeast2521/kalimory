@@ -22,6 +22,8 @@ A superset is two exercises done one after the other, one set each, with a rest 
 
 When you add exercises to a program, an interval or a workout, the ones already there show ticked in the picker and cannot be added twice.
 
+To print a program or keep it as a PDF, open its menu in Library › Programs and choose Print or save as PDF. Your phone's print screen opens: pick a printer, or choose Save as PDF to keep a file. The sheet lists each exercise with its sets, target and rest, loops and supersets with their rounds, the estimated time and the date, and a box for each set or round to tick on paper. Nothing leaves the phone unless you print or save it.
+
 ## Interval routines
 
 Timed rounds of work and rest, for example 30 seconds on and 15 seconds off. Create them in Library › Interval.
