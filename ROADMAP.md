@@ -63,15 +63,15 @@ A progression system that explains itself. Designed first, then built step by st
 
 Plan ahead, and bring your history from other apps.
 
-4 of 7 done.
+7 of 7 done.
 
 - [x] Starter programs ([#171](https://github.com/WildeBeast2521/kalimory/issues/171), done in [#425](https://github.com/WildeBeast2521/kalimory/pull/425))
 - [x] Schedules by weekday or rotation ([#172](https://github.com/WildeBeast2521/kalimory/issues/172), done in [#432](https://github.com/WildeBeast2521/kalimory/pull/432) and [#434](https://github.com/WildeBeast2521/kalimory/pull/434))
-- [ ] A home-screen widget and a Quick Settings rest timer ([#173](https://github.com/WildeBeast2521/kalimory/issues/173))
+- [x] A home-screen widget and a Quick Settings rest timer ([#173](https://github.com/WildeBeast2521/kalimory/issues/173), done in [#436](https://github.com/WildeBeast2521/kalimory/pull/436) and [#437](https://github.com/WildeBeast2521/kalimory/pull/437))
 - [x] Spoken cues ([#174](https://github.com/WildeBeast2521/kalimory/issues/174), done in [#429](https://github.com/WildeBeast2521/kalimory/pull/429))
-- [ ] Import from FitNotes, Strong and Hevy ([#175](https://github.com/WildeBeast2521/kalimory/issues/175))
+- [x] Import from Strong and Hevy ([#175](https://github.com/WildeBeast2521/kalimory/issues/175), done in [#439](https://github.com/WildeBeast2521/kalimory/pull/439); FitNotes has no time of day in its export)
 - [x] Print or save a program as PDF ([#176](https://github.com/WildeBeast2521/kalimory/issues/176), done in [#431](https://github.com/WildeBeast2521/kalimory/pull/431))
-- [x] To Do entries that hold several items ([#402](https://github.com/WildeBeast2521/kalimory/issues/402))
+- [x] To Do entries that hold several items ([#402](https://github.com/WildeBeast2521/kalimory/issues/402), done in [#438](https://github.com/WildeBeast2521/kalimory/pull/438))
 
 ## Not planned
 
