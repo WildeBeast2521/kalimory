@@ -436,6 +436,11 @@
     <string name="program_duplicated">Programm dupliziert</string>
     <string name="program_copy_suffix">(Kopie)</string>
     <string name="print_program">Drucken oder als PDF speichern</string>
+    <string name="program_plan_days">Tage planen</string>
+    <string name="program_rotation_add">Zur Rotation hinzufügen</string>
+    <string name="program_rotation_remove">Aus der Rotation entfernen</string>
+    <string name="program_rotation_place">%1$d von %2$d in der Rotation</string>
+    <string name="today_rotation_next">Als Nächstes in deiner Rotation</string>
     <string name="print_sheet_date">Gedruckt am %s</string>
     <string name="print_unavailable">Dieses Telefon hat keinen Druckdienst</string>
     <string name="print_failed">Das Programm konnte nicht zum Drucken vorbereitet werden</string>

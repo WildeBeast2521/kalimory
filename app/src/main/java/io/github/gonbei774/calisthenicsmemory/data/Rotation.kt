@@ -14,6 +14,17 @@ object Rotation {
     fun lastMember(members: List<Long>, lastRuns: Map<Long, Long>): Long? =
         members.filter { it in lastRuns }.maxByOrNull { lastRuns.getValue(it) }
 
+    /**
+     * The program Today offers: the next one, unless a member was already done today, so a finished
+     * day is not nagged. [zone] decides which day a run belongs to.
+     */
+    fun offer(members: List<Long>, lastRuns: Map<Long, Long>, today: java.time.LocalDate, zone: java.time.ZoneId): Long? {
+        val doneToday = members.any { id ->
+            lastRuns[id]?.let { java.time.Instant.ofEpochMilli(it).atZone(zone).toLocalDate() == today } == true
+        }
+        return if (doneToday) null else next(members, lastRuns)
+    }
+
     /** The member to do next, wrapping round at the end; null for an empty rotation. */
     fun next(members: List<Long>, lastRuns: Map<Long, Long>): Long? {
         if (members.isEmpty()) return null

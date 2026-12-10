@@ -781,6 +781,11 @@
     <string name="program_duplicated">نُسخ البرنامج</string>
     <string name="program_copy_suffix">(نسخة)</string>
     <string name="print_program">طباعة أو حفظ بصيغة PDF</string>
+    <string name="program_plan_days">تخطيط الأيام</string>
+    <string name="program_rotation_add">إضافة إلى التناوب</string>
+    <string name="program_rotation_remove">إزالة من التناوب</string>
+    <string name="program_rotation_place">%1$d من %2$d في التناوب</string>
+    <string name="today_rotation_next">التالي في تناوبك</string>
     <string name="print_sheet_date">طُبع في %s</string>
     <string name="print_unavailable">لا توجد خدمة طباعة على هذا الهاتف</string>
     <string name="print_failed">تعذّر تجهيز البرنامج للطباعة</string>

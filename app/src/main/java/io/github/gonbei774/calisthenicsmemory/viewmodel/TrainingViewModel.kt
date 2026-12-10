@@ -234,6 +234,8 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
                 .associate { it.sourceTemplateId to day(it.lastStartedAtEpochMillis) },
             intervals = runs.filter { it.sourceType == WorkoutSourceType.INTERVAL_TEMPLATE }
                 .associate { it.sourceTemplateId to day(it.lastStartedAtEpochMillis) },
+            programStarts = runs.filter { it.sourceType == WorkoutSourceType.PROGRAM_TEMPLATE }
+                .associate { it.sourceTemplateId to it.lastStartedAtEpochMillis },
         )
     }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.Eagerly, LastDone())
 
@@ -875,6 +877,19 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
+    fun addToRotation(programId: Long) = viewModelScope.launch {
+        try { programActions.addToRotation(programId) } catch (e: Exception) { _snackbarMessage.value = UiMessage.ErrorOccurred }
+    }
+
+    fun removeFromRotation(programId: Long) = viewModelScope.launch {
+        try { programActions.removeFromRotation(programId) } catch (e: Exception) { _snackbarMessage.value = UiMessage.ErrorOccurred }
+    }
+
+    /** Plans a program on the given weekdays (a comma list, as To Do stores them) through its To Do entry. */
+    fun planProgramDays(programId: Long, days: String) = viewModelScope.launch {
+        try { todoActions.planDays(TodoTask.TYPE_PROGRAM, programId, days) } catch (e: Exception) { _snackbarMessage.value = UiMessage.ErrorOccurred }
+    }
+
     fun addStarterPrograms(name: String, days: List<ResolvedStarter>, copySuffix: String) {
         viewModelScope.launch {
             try {
@@ -1085,6 +1100,8 @@ data class LastDone(
     val exercises: Map<Long, LocalDate> = emptyMap(),
     val programs: Map<Long, LocalDate> = emptyMap(),
     val intervals: Map<Long, LocalDate> = emptyMap(),
+    /** When each program was last started, as epoch millis; the rotation reads it. */
+    val programStarts: Map<Long, Long> = emptyMap(),
 )
 
 /** Why a group rename failed: the name is taken by another group (nothing changed), or something else went wrong. */

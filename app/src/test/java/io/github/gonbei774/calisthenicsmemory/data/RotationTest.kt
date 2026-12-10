@@ -37,4 +37,20 @@ class RotationTest {
         val programs = listOf(Program(1, "A", 2), Program(2, "B"), Program(3, "C", 0), Program(4, "D", 2))
         assertEquals(listOf(3L, 1L, 4L), Rotation.members(programs))
     }
+
+    private val utc2 = java.time.ZoneOffset.ofHours(2)
+    private val utc5 = java.time.ZoneOffset.ofHours(-5)
+    private val today = java.time.LocalDate.of(2026, 12, 10)
+    private val run = java.time.LocalDateTime.of(2026, 12, 10, 1, 0).toInstant(java.time.ZoneOffset.UTC).toEpochMilli()
+
+    @Test fun `nothing is offered after a member was done today, and it depends on the zone`() {
+        // 01:00 UTC is 03:00 on the 10th at UTC+2 but 20:00 on the 9th at UTC-5.
+        assertNull(Rotation.offer(abc, mapOf(1L to run), today, utc2))
+        assertEquals(2L, Rotation.offer(abc, mapOf(1L to run), today, utc5))
+    }
+
+    @Test fun `the next program is offered on a day with no run`() {
+        assertEquals(1L, Rotation.offer(abc, emptyMap(), today, utc2))
+        assertNull(Rotation.offer(emptyList(), emptyMap(), today, utc2))
+    }
 }

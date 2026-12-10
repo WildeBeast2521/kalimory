@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.data.Program
+import io.github.gonbei774.calisthenicsmemory.data.Rotation
 import io.github.gonbei774.calisthenicsmemory.data.SavedWorkoutState
 import io.github.gonbei774.calisthenicsmemory.ui.theme.*
 import io.github.gonbei774.calisthenicsmemory.ui.UiMessage
@@ -61,6 +62,11 @@ fun ProgramListScreen(
     val lastDone by viewModel.lastDone.collectAsState()
     val exercises by viewModel.exercises.collectAsState()
     val scope = rememberCoroutineScope()
+    val rotation = remember(programs) { Rotation.members(programs) }
+    var planDaysFor by remember { mutableStateOf<Long?>(null) }
+    planDaysFor?.let { id ->
+        RepeatSheet(onSave = { days -> viewModel.planProgramDays(id, days); planDaysFor = null }, onDismiss = { planDaysFor = null })
+    }
     val programSummaries = rememberProgramSummaries(viewModel, programs, exercises)
     // The names of each program's exercises, so a search finds a program by them (#278).
     val programExerciseNames = remember { mutableStateMapOf<Long, List<String>>() }
@@ -148,6 +154,9 @@ fun ProgramListScreen(
                                 onResume = { onNavigateToResume(program.id) },
                                 onDelete = { viewModel.deleteProgram(program.id) },
                                 onDuplicate = { viewModel.duplicateProgram(program.id, copySuffix) },
+                                rotationPlace = rotation.indexOf(program.id).takeIf { it >= 0 }?.let { stringResource(R.string.program_rotation_place, it + 1, rotation.size) },
+                                onToggleRotation = { if (program.id in rotation) viewModel.removeFromRotation(program.id) else viewModel.addToRotation(program.id) },
+                                onPlanDays = { planDaysFor = program.id },
                                 onPrint = {
                                     scope.launch {
                                         val result = printProgram(
@@ -194,7 +203,10 @@ private fun ProgramListItem(
     onResume: () -> Unit,
     onDelete: () -> Unit,
     onDuplicate: () -> Unit,
-    onPrint: () -> Unit
+    onPrint: () -> Unit,
+    rotationPlace: String?,
+    onToggleRotation: () -> Unit,
+    onPlanDays: () -> Unit,
 ) {
     var showDeleteConfirmDialog by remember { mutableStateOf(false) }
     val dismissState = rememberSwipeToDismissBoxState(
@@ -283,6 +295,9 @@ private fun ProgramListItem(
                         if (lastDone != null) {
                             Text(lastDone, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
+                        if (rotationPlace != null) {
+                            Text(rotationPlace, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                     },
                     actions = {
 
@@ -290,7 +305,13 @@ private fun ProgramListItem(
                         listOf(
                             RowAction(stringResource(R.string.edit_program), AppIcons.Edit, onEdit),
                             RowAction(stringResource(R.string.duplicate_program), AppIcons.Add, onDuplicate),
-                            RowAction(stringResource(R.string.print_program), AppIcons.Document, onPrint),
+                            RowAction(
+                stringResource(if (rotationPlace != null) R.string.program_rotation_remove else R.string.program_rotation_add),
+                AppIcons.Repeat,
+                onToggleRotation,
+            ),
+            RowAction(stringResource(R.string.program_plan_days), AppIcons.Today, onPlanDays),
+            RowAction(stringResource(R.string.print_program), AppIcons.Document, onPrint),
                             RowAction(stringResource(R.string.delete_program), AppIcons.Delete, { showDeleteConfirmDialog = true }, destructive = true),
                         )
                     )

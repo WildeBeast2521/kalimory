@@ -753,6 +753,11 @@
     <string name="program_duplicated">Программа скопирована</string>
     <string name="program_copy_suffix">(копия)</string>
     <string name="print_program">Печать или сохранение в PDF</string>
+    <string name="program_plan_days">Запланировать дни</string>
+    <string name="program_rotation_add">Добавить в ротацию</string>
+    <string name="program_rotation_remove">Убрать из ротации</string>
+    <string name="program_rotation_place">%1$d из %2$d в ротации</string>
+    <string name="today_rotation_next">Следующая в вашей ротации</string>
     <string name="print_sheet_date">Распечатано: %s</string>
     <string name="print_unavailable">На этом телефоне нет службы печати</string>
     <string name="print_failed">Не удалось подготовить программу к печати</string>
