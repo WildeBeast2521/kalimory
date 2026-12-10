@@ -486,6 +486,7 @@
     <string name="program_duplicated">プログラムを複製しました</string>
     <string name="program_copy_suffix">（コピー）</string>
     <string name="print_program">印刷またはPDFで保存</string>
+    <string name="rest_timer_title">休憩タイマー</string>
     <string name="widget_next_label">次のトレーニング</string>
     <string name="widget_next_description">今日の次のトレーニングをワンタップで開始</string>
     <string name="widget_open_today">今日を開く</string>

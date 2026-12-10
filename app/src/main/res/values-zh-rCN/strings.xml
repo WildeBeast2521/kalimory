@@ -436,6 +436,7 @@
     <string name="program_duplicated">计划已复制</string>
     <string name="program_copy_suffix">（副本）</string>
     <string name="print_program">打印或保存为 PDF</string>
+    <string name="rest_timer_title">休息计时器</string>
     <string name="widget_next_label">下一个训练</string>
     <string name="widget_next_description">今天的下一个训练，一键开始</string>
     <string name="widget_open_today">打开今天</string>

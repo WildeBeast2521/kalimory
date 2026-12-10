@@ -118,6 +118,7 @@ import io.github.gonbei774.calisthenicsmemory.ui.screens.WorkoutScreen
 import io.github.gonbei774.calisthenicsmemory.ui.screens.view.ViewScreen
 import io.github.gonbei774.calisthenicsmemory.ui.screens.ToDoScreen
 import io.github.gonbei774.calisthenicsmemory.ui.screens.ProgramListScreen
+import io.github.gonbei774.calisthenicsmemory.ui.screens.RestTimerScreen
 import io.github.gonbei774.calisthenicsmemory.ui.screens.ProgramEditScreen
 import io.github.gonbei774.calisthenicsmemory.ui.screens.ProgramExecutionScreen
 import io.github.gonbei774.calisthenicsmemory.ui.screens.IntervalListScreen
@@ -157,6 +158,8 @@ class MainActivity : ComponentActivity() {
     companion object {
         const val EXTRA_TYPE = "launch_type"
         const val EXTRA_ID = "launch_id"
+        /** A launch request that opens the rest timer, from the Quick Settings tile. */
+        const val TYPE_REST = "REST"
     }
 
     override fun attachBaseContext(newBase: Context) {
@@ -371,11 +374,13 @@ fun CalisthenicsMemoryApp(
                 TodoTask.TYPE_EXERCISE -> db.exerciseDao().getExerciseById(request.id) != null
                 TodoTask.TYPE_PROGRAM -> db.programDao().getProgramById(request.id) != null
                 TodoTask.TYPE_INTERVAL -> db.intervalProgramDao().getProgramById(request.id) != null
+                MainActivity.TYPE_REST -> true
                 else -> false
             }
         }
         if (exists && currentScreen is Screen.Home) {
             currentScreen = when (request.type) {
+                MainActivity.TYPE_REST -> Screen.RestTimer
                 TodoTask.TYPE_EXERCISE -> Screen.Workout(exerciseId = request.id, fromToDo = true, fromToday = true)
                 TodoTask.TYPE_PROGRAM -> Screen.ProgramExecution(request.id, fromToDo = true, fromToday = true)
                 else -> Screen.IntervalExecution(request.id, fromToDo = true, fromToday = true)
@@ -404,7 +409,7 @@ fun CalisthenicsMemoryApp(
     // registered later and still take precedence.
     val backTarget: Screen? = when (val screen = currentScreen) {
         Screen.Home -> null
-        Screen.ToDo, Screen.Create, Screen.Settings, Screen.ProgramList, Screen.IntervalList, Screen.Catalogue, Screen.WeeklyReview, Screen.Year, Screen.BodyMap, Screen.BodyWeight -> Screen.Home
+        Screen.ToDo, Screen.Create, Screen.Settings, Screen.ProgramList, Screen.IntervalList, Screen.Catalogue, Screen.WeeklyReview, Screen.Year, Screen.BodyMap, Screen.BodyWeight, Screen.RestTimer -> Screen.Home
         is Screen.CatalogueChain -> screen.returnTo
         is Screen.ExerciseDetail -> if (screen.fromLibrary) Screen.Create else Screen.Home
         Screen.Licenses, Screen.Backup, Screen.CsvDataManagement, Screen.ShareHub -> Screen.Settings
@@ -780,6 +785,9 @@ fun CalisthenicsMemoryApp(
                     is Screen.BodyMap -> {
                         BodyMapScreen(viewModel = viewModel, onNavigateBack = { currentScreen = Screen.Home })
                     }
+                    is Screen.RestTimer -> {
+                        RestTimerScreen(onClose = { currentScreen = Screen.Home })
+                    }
                     is Screen.BodyWeight -> {
                         BodyWeightScreen(viewModel = viewModel, onNavigateBack = { currentScreen = Screen.Home })
                     }
@@ -930,6 +938,7 @@ sealed class Screen {
     object Year : Screen()
     object BodyMap : Screen()
     object BodyWeight : Screen()
+    object RestTimer : Screen()
     data class Record(val exerciseId: Long? = null, val fromToDo: Boolean = false) : Screen()
     // fromToday: opened from the Today destination, so back returns there.
     // suggestedTarget: sets and value from Today's suggestion, which the settings step starts at.
@@ -997,6 +1006,7 @@ private val ScreenSaver = mapSaver(
                 Screen.Year -> put("type", "Year")
                 Screen.BodyMap -> put("type", "BodyMap")
                 Screen.BodyWeight -> put("type", "BodyWeight")
+                Screen.RestTimer -> put("type", "RestTimer")
                 Screen.ProgramList -> put("type", "ProgramList")
                 Screen.IntervalList -> put("type", "IntervalList")
                 is Screen.Record -> {
@@ -1066,6 +1076,7 @@ private val ScreenSaver = mapSaver(
             "Year" -> Screen.Year
             "BodyMap" -> Screen.BodyMap
             "BodyWeight" -> Screen.BodyWeight
+            "RestTimer" -> Screen.RestTimer
             "ProgramList" -> Screen.ProgramList
             "IntervalList" -> Screen.IntervalList
             "Record" -> Screen.Record(
