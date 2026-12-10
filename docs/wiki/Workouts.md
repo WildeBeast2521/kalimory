@@ -34,6 +34,12 @@ Timed rounds of work and rest, for example 30 seconds on and 15 seconds off. Cre
 
 The To Do list holds what you plan to train: exercises, groups, programs and interval routines. Add items with + in Library › To Do; Today shows what is due. Each item's ⋮ menu sets the days it repeats on, or deletes it, and swiping it away deletes it too.
 
+To put several items in one To Do, pick them in the add dialog and choose "Add as one To Do". The card lists each item with its own Start, and the To Do is done once every item is. Deleting an exercise, group or program removes only that item from such a To Do.
+
+## Widget and Quick Settings
+
+Add the Kalimory widget to your home screen to see the next workout and start it in one tap. The Quick Settings tile starts a rest timer with your usual rest between sets. Neither needs a permission, and both stay on the phone.
+
 ## Warm-up sets and effort
 
 Two settings in Settings › Workout settings, both off by default:
