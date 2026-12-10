@@ -146,6 +146,22 @@
     <string name="set_format_with_side">第%1$d/%2$d组 - %3$s</string>
     <string name="side_right">右侧</string>
     <string name="side_left">左侧</string>
+    <string name="spoken_cue_set">第%1$d组，共%2$d组</string>
+    <string name="spoken_cue_set_side">第%1$d组，共%2$d组，%3$s</string>
+    <string name="spoken_cue_rest">休息，%1$s</string>
+    <string name="spoken_cue_work">训练，%1$s</string>
+    <string name="spoken_cues_setting">语音提示</string>
+    <string name="spoken_cues_description">用应用的语言和手机自带的语音，朗读当前组数和休息时间。</string>
+    <string name="spoken_cues_test">测试语音</string>
+    <string name="spoken_cues_no_voice">手机上没有此语言的离线语音，因此语音提示保持静音。提示音仍会播放。</string>
+    <string name="spoken_cues_voice_settings">语音设置</string>
+    <string name="spoken_duration_min_sec">%1$s%2$s</string>
+    <plurals name="spoken_minutes">
+        <item quantity="other">%d分钟</item>
+    </plurals>
+    <plurals name="spoken_seconds">
+        <item quantity="other">%d秒</item>
+    </plurals>
     <string name="pause_button">暂停</string>
     <string name="resume_button">继续</string>
     <string name="retry_set_button">重试组</string>

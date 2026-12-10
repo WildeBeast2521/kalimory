@@ -6,6 +6,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import io.github.gonbei774.calisthenicsmemory.workout.WorkoutPhase
 import io.github.gonbei774.calisthenicsmemory.workout.WorkoutProgress
+import io.github.gonbei774.calisthenicsmemory.workout.SpokenSet
 import io.github.gonbei774.calisthenicsmemory.workout.WorkoutProgressBus
 
 /**
@@ -30,6 +31,7 @@ fun countdownProgress(
     stepsDone: Int,
     stepsTotal: Int,
     canSkipRest: Boolean = false,
+    set: SpokenSet? = null,
 ) = WorkoutProgress(
     title = title,
     detail = detail,
@@ -40,6 +42,7 @@ fun countdownProgress(
     stepsDone = stepsDone,
     stepsTotal = stepsTotal,
     canSkipRest = canSkipRest,
+    set = set,
 )
 
 /** Reps counted so far against the set's goal. */
@@ -51,9 +54,10 @@ fun repsProgress(
     paused: Boolean,
     stepsDone: Int,
     stepsTotal: Int,
+    set: SpokenSet? = null,
 ) = WorkoutProgress(
     title = title, detail = detail, phase = WorkoutPhase.REPS, repsDone = done, repsTarget = target,
-    paused = paused, stepsDone = stepsDone, stepsTotal = stepsTotal,
+    paused = paused, stepsDone = stepsDone, stepsTotal = stepsTotal, set = set,
 )
 
 /**
@@ -69,11 +73,12 @@ fun holdProgress(
     paused: Boolean,
     stepsDone: Int,
     stepsTotal: Int,
+    set: SpokenSet? = null,
 ): WorkoutProgress {
     val remaining = targetSeconds * 1_000L - elapsedMillis
     return if (remaining > 0) {
-        countdownProgress(nowWallMillis, title, detail, WorkoutPhase.HOLD, remaining, paused, stepsDone, stepsTotal)
+        countdownProgress(nowWallMillis, title, detail, WorkoutPhase.HOLD, remaining, paused, stepsDone, stepsTotal, set = set)
     } else {
-        WorkoutProgress(title, detail, WorkoutPhase.HOLD, paused = paused, stepsDone = stepsDone, stepsTotal = stepsTotal)
+        WorkoutProgress(title, detail, WorkoutPhase.HOLD, paused = paused, stepsDone = stepsDone, stepsTotal = stepsTotal, set = set)
     }
 }

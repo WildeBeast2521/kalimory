@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.single
 
+import io.github.gonbei774.calisthenicsmemory.workout.SpokenSet
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.SetActions
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.ReportWorkoutProgress
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.holdProgress
@@ -88,8 +89,9 @@ fun SingleExecutingStepDynamicManual(
 
 
     val notificationDetail = setLabel(currentSet.setNumber, session.totalSets, currentSet.side)
+    val notificationSet = SpokenSet(currentSet.setNumber, session.totalSets, currentSet.side)
     ReportWorkoutProgress(currentSetIndex, effectivelyPaused, recordValue) { _ ->
-        repsProgress(session.exercise.name, notificationDetail, recordValue, currentSet.targetValue, effectivelyPaused, session.sets.count { it.isCompleted || it.isSkipped }, session.sets.size)
+        repsProgress(session.exercise.name, notificationDetail, recordValue, currentSet.targetValue, effectivelyPaused, session.sets.count { it.isCompleted || it.isSkipped }, session.sets.size, set = notificationSet)
     }
 
     Column(
@@ -215,8 +217,9 @@ fun SingleExecutingStepDynamicAuto(
 
 
     val notificationDetail = setLabel(currentSet.setNumber, session.totalSets, currentSet.side)
+    val notificationSet = SpokenSet(currentSet.setNumber, session.totalSets, currentSet.side)
     ReportWorkoutProgress(currentSetIndex, effectivelyPaused, recordValue) { _ ->
-        repsProgress(session.exercise.name, notificationDetail, recordValue, currentSet.targetValue, effectivelyPaused, session.sets.count { it.isCompleted || it.isSkipped }, session.sets.size)
+        repsProgress(session.exercise.name, notificationDetail, recordValue, currentSet.targetValue, effectivelyPaused, session.sets.count { it.isCompleted || it.isSkipped }, session.sets.size, set = notificationSet)
     }
 
     Column(
@@ -306,8 +309,9 @@ fun SingleExecutingStepDynamicSimple(
     val scope = rememberCoroutineScope()
 
     val notificationDetail = setLabel(currentSet.setNumber, session.totalSets, currentSet.side)
+    val notificationSet = SpokenSet(currentSet.setNumber, session.totalSets, currentSet.side)
     ReportWorkoutProgress(currentSetIndex, reps) { _ ->
-        repsProgress(session.exercise.name, notificationDetail, reps, currentSet.targetValue, false, session.sets.count { it.isCompleted || it.isSkipped }, session.sets.size)
+        repsProgress(session.exercise.name, notificationDetail, reps, currentSet.targetValue, false, session.sets.count { it.isCompleted || it.isSkipped }, session.sets.size, set = notificationSet)
     }
 
     Column(
@@ -427,9 +431,10 @@ fun SingleExecutingStepIsometricManual(
 
 
     val notificationDetail = setLabel(currentSet.setNumber, session.totalSets, currentSet.side)
+    val notificationSet = SpokenSet(currentSet.setNumber, session.totalSets, currentSet.side)
     val holdReached = stopwatch.elapsedMillis >= currentSet.targetValue * 1_000L
     ReportWorkoutProgress(currentSetIndex, effectivelyPaused, holdReached) { now ->
-        holdProgress(now, session.exercise.name, notificationDetail, currentSet.targetValue, stopwatch.elapsedMillis, effectivelyPaused, session.sets.count { it.isCompleted || it.isSkipped }, session.sets.size)
+        holdProgress(now, session.exercise.name, notificationDetail, currentSet.targetValue, stopwatch.elapsedMillis, effectivelyPaused, session.sets.count { it.isCompleted || it.isSkipped }, session.sets.size, set = notificationSet)
     }
 
     Column(
@@ -550,9 +555,10 @@ fun SingleExecutingStepIsometricAuto(
 
 
     val notificationDetail = setLabel(currentSet.setNumber, session.totalSets, currentSet.side)
+    val notificationSet = SpokenSet(currentSet.setNumber, session.totalSets, currentSet.side)
     val holdReached = stopwatch.elapsedMillis >= currentSet.targetValue * 1_000L
     ReportWorkoutProgress(currentSetIndex, effectivelyPaused, holdReached) { now ->
-        holdProgress(now, session.exercise.name, notificationDetail, currentSet.targetValue, stopwatch.elapsedMillis, effectivelyPaused, session.sets.count { it.isCompleted || it.isSkipped }, session.sets.size)
+        holdProgress(now, session.exercise.name, notificationDetail, currentSet.targetValue, stopwatch.elapsedMillis, effectivelyPaused, session.sets.count { it.isCompleted || it.isSkipped }, session.sets.size, set = notificationSet)
     }
 
     Column(

@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.program
 
+import io.github.gonbei774.calisthenicsmemory.workout.SpokenSet
 import io.github.gonbei774.calisthenicsmemory.data.isSupersetSet
 import io.github.gonbei774.calisthenicsmemory.data.setPosition
 import androidx.compose.runtime.Composable
@@ -17,6 +18,13 @@ internal fun programSetDetail(session: ProgramExecutionSession, setIndex: Int): 
     return if (set.loopId != null && set.totalRounds > 1 && !session.sets.isSupersetSet(set)) {
         "$label · " + stringResource(R.string.loop_round_current, set.roundNumber, set.totalRounds)
     } else label
+}
+
+/** The program set as numbers for spoken cues: its place within its exercise, or its round in a superset. */
+internal fun programSpokenSet(session: ProgramExecutionSession, setIndex: Int): SpokenSet? {
+    val set = session.sets.getOrNull(setIndex) ?: return null
+    val (setNumber, totalSets) = session.sets.setPosition(set)
+    return SpokenSet(setNumber, totalSets, set.side)
 }
 
 /** The name of the exercise a program set belongs to. */

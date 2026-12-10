@@ -144,6 +144,24 @@
     <string name="set_format_with_side">Satz %1$d/%2$d - %3$s</string>
     <string name="side_right">Rechts</string>
     <string name="side_left">Links</string>
+    <string name="spoken_cue_set">Satz %1$d von %2$d</string>
+    <string name="spoken_cue_set_side">Satz %1$d von %2$d, %3$s</string>
+    <string name="spoken_cue_rest">Pause, %1$s</string>
+    <string name="spoken_cue_work">Belastung, %1$s</string>
+    <string name="spoken_cues_setting">Gesprochene Ansagen</string>
+    <string name="spoken_cues_description">Sagt den Satz und die Pausenzeit laut an, in der Sprache der App, mit der Stimme deines Telefons.</string>
+    <string name="spoken_cues_test">Stimme testen</string>
+    <string name="spoken_cues_no_voice">Dein Telefon hat für diese Sprache keine Offline-Stimme, die Ansagen bleiben daher stumm. Die Signaltöne spielen weiter.</string>
+    <string name="spoken_cues_voice_settings">Spracheinstellungen</string>
+    <string name="spoken_duration_min_sec">%1$s %2$s</string>
+    <plurals name="spoken_minutes">
+        <item quantity="one">%d Minute</item>
+        <item quantity="other">%d Minuten</item>
+    </plurals>
+    <plurals name="spoken_seconds">
+        <item quantity="one">%d Sekunde</item>
+        <item quantity="other">%d Sekunden</item>
+    </plurals>
     <string name="pause_button">Pause</string>
     <string name="resume_button">Fortsetzen</string>
     <string name="retry_set_button">Satz wiederholen</string>

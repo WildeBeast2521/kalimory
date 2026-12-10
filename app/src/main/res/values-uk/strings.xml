@@ -291,6 +291,28 @@
     <string name="legend_reps">Повторення</string>
     <string name="side_right">Права</string>
     <string name="side_left">Ліва</string>
+    <string name="spoken_cue_set">Підхід %1$d з %2$d</string>
+    <string name="spoken_cue_set_side">Підхід %1$d з %2$d, %3$s</string>
+    <string name="spoken_cue_rest">Відпочинок, %1$s</string>
+    <string name="spoken_cue_work">Робота, %1$s</string>
+    <string name="spoken_cues_setting">Голосові підказки</string>
+    <string name="spoken_cues_description">Промовляє підхід і час відпочинку мовою застосунку голосом вашого телефона.</string>
+    <string name="spoken_cues_test">Перевірити голос</string>
+    <string name="spoken_cues_no_voice">На телефоні немає офлайн-голосу для цієї мови, тому підказки не звучать. Звукові сигнали працюють.</string>
+    <string name="spoken_cues_voice_settings">Налаштування голосу</string>
+    <string name="spoken_duration_min_sec">%1$s %2$s</string>
+    <plurals name="spoken_minutes">
+        <item quantity="one">%d хвилина</item>
+        <item quantity="few">%d хвилини</item>
+        <item quantity="many">%d хвилин</item>
+        <item quantity="other">%d хвилин</item>
+    </plurals>
+    <plurals name="spoken_seconds">
+        <item quantity="one">%d секунда</item>
+        <item quantity="few">%d секунди</item>
+        <item quantity="many">%d секунд</item>
+        <item quantity="other">%d секунд</item>
+    </plurals>
     <string name="right_colon">Права:</string>
     <string name="left_colon">Ліва:</string>
     <string name="right_short">Права</string>

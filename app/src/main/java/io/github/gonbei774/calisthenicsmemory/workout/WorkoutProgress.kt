@@ -4,6 +4,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
+/** Which set of its exercise a workout is on, as numbers, so spoken cues need no parsing of display text. [side] is "Right" or "Left". */
+data class SpokenSet(val number: Int, val total: Int, val side: String?)
+
 /** What a running workout is doing now, as its notification shows it. */
 enum class WorkoutPhase { GET_READY, REPS, HOLD, WORK, REST }
 
@@ -29,6 +32,8 @@ data class WorkoutProgress(
     val stepsTotal: Int = 0,
     /** Whether the screen can end this rest when the notification asks (WorkoutCommands.skipRest). */
     val canSkipRest: Boolean = false,
+    /** The set being done, for spoken cues; null for a step that is not a set (getting ready, resting, an interval). */
+    val set: SpokenSet? = null,
 )
 
 /** The words the notification uses, from the app's strings; a plain interface keeps the text testable. */

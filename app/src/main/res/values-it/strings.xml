@@ -146,6 +146,24 @@
     <string name="set_format_with_side">Serie %1$d/%2$d - %3$s</string>
     <string name="side_right">Destra</string>
     <string name="side_left">Sinistra</string>
+    <string name="spoken_cue_set">Serie %1$d di %2$d</string>
+    <string name="spoken_cue_set_side">Serie %1$d di %2$d, %3$s</string>
+    <string name="spoken_cue_rest">Riposo, %1$s</string>
+    <string name="spoken_cue_work">Lavoro, %1$s</string>
+    <string name="spoken_cues_setting">Annunci vocali</string>
+    <string name="spoken_cues_description">Dice a voce alta la serie e il tempo di riposo, nella lingua dell\'app, con la voce del tuo telefono.</string>
+    <string name="spoken_cues_test">Prova la voce</string>
+    <string name="spoken_cues_no_voice">Il telefono non ha una voce offline per questa lingua, quindi gli annunci restano muti. I segnali acustici continuano.</string>
+    <string name="spoken_cues_voice_settings">Impostazioni vocali</string>
+    <string name="spoken_duration_min_sec">%1$s %2$s</string>
+    <plurals name="spoken_minutes">
+        <item quantity="one">%d minuto</item>
+        <item quantity="other">%d minuti</item>
+    </plurals>
+    <plurals name="spoken_seconds">
+        <item quantity="one">%d secondo</item>
+        <item quantity="other">%d secondi</item>
+    </plurals>
     <string name="pause_button">Pausa</string>
     <string name="resume_button">Riprendi</string>
     <string name="retry_set_button">Riprova serie</string>
