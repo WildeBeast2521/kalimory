@@ -177,10 +177,11 @@ request that did it.
 
 - [x] Starter programs
 - [x] Schedules by weekday or rotation
-- [ ] A home-screen widget and a Quick Settings rest timer
+- [x] A home-screen widget and a Quick Settings rest timer
 - [x] Spoken cues
-- [ ] Import from FitNotes, Strong and Hevy
+- [x] Import from Strong and Hevy
 - [x] Print or save a program as PDF
+- [x] To Do entries that hold several items
 
 Accounts, sync servers, cloud backup, ads and AI coaching are not planned.
 
