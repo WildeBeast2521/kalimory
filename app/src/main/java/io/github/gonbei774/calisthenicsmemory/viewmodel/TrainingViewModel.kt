@@ -22,6 +22,7 @@ import io.github.gonbei774.calisthenicsmemory.data.IntervalProgram
 import io.github.gonbei774.calisthenicsmemory.data.IntervalProgramExercise
 import io.github.gonbei774.calisthenicsmemory.data.IntervalRecord
 import io.github.gonbei774.calisthenicsmemory.data.ProgramLoop
+import io.github.gonbei774.calisthenicsmemory.data.ResolvedStarter
 import io.github.gonbei774.calisthenicsmemory.data.TodoTask
 import io.github.gonbei774.calisthenicsmemory.data.TrainingRecord
 import io.github.gonbei774.calisthenicsmemory.data.restoreMissingGroups
@@ -868,6 +869,17 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
                 if (programActions.duplicateProgram(programId, copySuffix) != null) {
                     _snackbarMessage.value = UiMessage.ProgramDuplicated
                 }
+            } catch (e: Exception) {
+                _snackbarMessage.value = UiMessage.ErrorOccurred
+            }
+        }
+    }
+
+    fun addStarterPrograms(name: String, days: List<ResolvedStarter>, copySuffix: String) {
+        viewModelScope.launch {
+            try {
+                programActions.addStarter(days, copySuffix)
+                _snackbarMessage.value = UiMessage.StarterAdded(name)
             } catch (e: Exception) {
                 _snackbarMessage.value = UiMessage.ErrorOccurred
             }
