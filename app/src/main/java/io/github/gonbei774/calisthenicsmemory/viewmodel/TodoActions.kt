@@ -26,12 +26,24 @@ class TodoActions(private val database: AppDatabase) {
     }
 
     /**
+     * Adds one entry that holds all of [items] (type and reference id each), in that order, after the
+     * existing ones. It is done once every item is.
+     */
+    suspend fun addTogether(items: List<Pair<String, Long>>, name: String? = null) {
+        if (items.isEmpty()) return
+        database.withTransaction {
+            todoTaskDao.insertWithItems(TodoTask(type = items.first().first, referenceId = items.first().second, sortOrder = todoTaskDao.getNextSortOrder(), name = name?.trim()?.ifEmpty { null }), items)
+        }
+    }
+
+    /**
      * Plans [referenceId] on [days] (day numbers 1 to 7, comma separated; empty makes it one-off): the
-     * item's existing entry takes them, or an entry is added when it has none.
+     * item's own entry takes them, or an entry is added when it has none. An entry that holds several items
+     * keeps its own days; this only touches an entry that holds just this item.
      */
     suspend fun planDays(type: String, referenceId: Long, days: String) {
         database.withTransaction {
-            val existing = todoTaskDao.getTaskByReference(type, referenceId)
+            val existing = todoTaskDao.getTasksByReference(type, referenceId).firstOrNull { todoTaskDao.getItems(it.id).size == 1 }
             if (existing != null) todoTaskDao.updateRepeatDays(existing.id, days)
             else todoTaskDao.insert(TodoTask(type = type, referenceId = referenceId, sortOrder = todoTaskDao.getNextSortOrder(), repeatDays = days))
         }
@@ -39,33 +51,43 @@ class TodoActions(private val database: AppDatabase) {
 
     /** Completes the entry of [type] and [referenceId] on [today]; history days are read in [zone]. */
     suspend fun complete(type: String, referenceId: Long, today: LocalDate, zone: ZoneId) {
-        // The same item can be listed more than once, for example on different days: each entry is completed on its own terms.
+        completeEntries(type, referenceId, today, onItsDaysOnly = false)
+        if (type == TodoTask.TYPE_EXERCISE) completeGroupIfDone(referenceId, today, zone)
+    }
+
+    /**
+     * Completes every entry that holds the item. The same item can be listed more than once, for example
+     * on different days: each entry is completed on its own terms. An entry with several items ticks this
+     * item and is done once every item is ticked (on [today], for a repeating entry).
+     */
+    private suspend fun completeEntries(type: String, referenceId: Long, today: LocalDate, onItsDaysOnly: Boolean) {
+        val todayText = today.toString()
         todoTaskDao.getTasksByReference(type, referenceId).forEach { task ->
-            if (task.isRepeating()) todoTaskDao.updateLastCompletedDateById(task.id, today.toString())
+            if (onItsDaysOnly && task.isRepeating()) {
+                // A repeating entry counts only on its days, and once a day.
+                if (today.dayOfWeek.value !in task.getRepeatDayNumbers()) return@forEach
+                if (task.lastCompletedDate == todayText) return@forEach
+            }
+            val items = todoTaskDao.getItems(task.id)
+            if (items.size > 1) {
+                items.filter { it.type == type && it.referenceId == referenceId }.forEach { todoTaskDao.updateItemDate(it.id, todayText) }
+                val ticked = todoTaskDao.getItems(task.id).all { if (task.isRepeating()) it.lastCompletedDate == todayText else it.lastCompletedDate != null }
+                if (!ticked) return@forEach
+            }
+            if (task.isRepeating()) todoTaskDao.updateLastCompletedDateById(task.id, todayText)
             else todoTaskDao.deleteById(task.id)
         }
-        if (type == TodoTask.TYPE_EXERCISE) completeGroupIfDone(referenceId, today, zone)
     }
 
     private suspend fun completeGroupIfDone(exerciseId: Long, today: LocalDate, zone: ZoneId) {
         val groupName = database.exerciseDao().getExerciseById(exerciseId)?.group ?: return
         val group = database.exerciseGroupDao().getGroupByName(groupName) ?: return
-        val groupTasks = todoTaskDao.getTasksByReference(TodoTask.TYPE_GROUP, group.id)
-        if (groupTasks.isEmpty()) return
+        if (todoTaskDao.getTasksByReference(TodoTask.TYPE_GROUP, group.id).isEmpty()) return
 
         val allDone = database.exerciseDao().getExercisesByGroup(groupName).all {
             CompatibilityHistory.hasSetOn(database, it.id, today, zone)
         }
         if (!allDone) return
-        groupTasks.forEach { groupTask ->
-            if (groupTask.isRepeating()) {
-                // A repeating group entry counts only on its days, and once a day.
-                if (today.dayOfWeek.value !in groupTask.getRepeatDayNumbers()) return@forEach
-                if (groupTask.lastCompletedDate == today.toString()) return@forEach
-                todoTaskDao.updateLastCompletedDateById(groupTask.id, today.toString())
-            } else {
-                todoTaskDao.deleteById(groupTask.id)
-            }
-        }
+        completeEntries(TodoTask.TYPE_GROUP, group.id, today, onItsDaysOnly = true)
     }
 }

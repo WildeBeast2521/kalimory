@@ -107,6 +107,7 @@ fun TodayScreen(
     val programs by viewModel.programs.collectAsState()
     val intervalPrograms by viewModel.intervalPrograms.collectAsState()
     val todoTasks by viewModel.todoTasks.collectAsState()
+    val todoItems by viewModel.todoItems.collectAsState()
     val history by viewModel.history.collectAsState()
     val intervalHistory by viewModel.intervalHistory.collectAsState()
     val today = rememberToday()
@@ -215,6 +216,15 @@ fun TodayScreen(
             TodoTask.TYPE_PROGRAM -> lastDoneText(lastDone.programs[task.referenceId])
             TodoTask.TYPE_INTERVAL -> lastDoneText(lastDone.intervals[task.referenceId])
             else -> null
+        }
+        val items = todoItems[task.id].orEmpty()
+        if (items.size > 1) {
+            // An entry with several items opens the To Do list, where each item starts on its own.
+            val done = items.count { if (task.isRepeating()) it.lastCompletedDate == today.toString() else it.lastCompletedDate != null }
+            return@mapNotNull Item(
+                AppIcons.Check, task.name ?: pluralStringResource(R.plurals.todo_first_and_more, items.size - 1, name ?: "", items.size - 1),
+                pluralStringResource(R.plurals.todo_items_done, items.size, done, items.size), note = null, open = onOpenToDo,
+            )
         }
         name?.let { Item(icon, it, kind, note, exercises = if (task.type == TodoTask.TYPE_PROGRAM) programSummaries[task.referenceId]?.exerciseCount ?: 0 else 0) { onOpenTask(task) } }
     } + rotationItems

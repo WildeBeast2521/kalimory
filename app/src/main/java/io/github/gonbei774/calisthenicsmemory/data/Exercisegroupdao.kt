@@ -4,7 +4,7 @@ import androidx.room.*
 import kotlinx.coroutines.flow.Flow
 
 @Dao
-interface ExerciseGroupDao {
+interface ExerciseGroupDao : TodoCleanup {
 
     @Query("SELECT * FROM exercise_groups ORDER BY displayOrder ASC")
     fun getAllGroups(): Flow<List<ExerciseGroup>>
@@ -39,8 +39,20 @@ interface ExerciseGroupDao {
     @Query("UPDATE exercises SET `group` = NULL, sortOrder = 0 WHERE `group` = :name")
     suspend fun ungroupExercises(name: String)
 
-    @Query("DELETE FROM todo_tasks WHERE type = 'GROUP' AND referenceId IN (SELECT id FROM exercise_groups WHERE name = :name)")
-    suspend fun deleteGroupTodoTasks(name: String)
+    @Query("DELETE FROM todo_items WHERE type = 'GROUP' AND referenceId IN (SELECT id FROM exercise_groups WHERE name = :name)")
+    suspend fun deleteGroupTodoItems(name: String)
+
+    /** Removes the group from every To Do entry; an entry left with no item goes too. */
+    @Transaction
+    suspend fun deleteGroupTodoTasks(name: String) {
+        val entries = groupTodoEntries(name)
+        deleteGroupTodoItems(name)
+        resyncTodoMirrors(entries)
+        deleteEmptyTodoTasks(entries)
+    }
+
+    @Query("SELECT DISTINCT todoTaskId FROM todo_items WHERE type = 'GROUP' AND referenceId IN (SELECT id FROM exercise_groups WHERE name = :name)")
+    suspend fun groupTodoEntries(name: String): List<Long>
 
     /** Renames the group and every exercise that uses the old name, or nothing on failure. */
     @Transaction
