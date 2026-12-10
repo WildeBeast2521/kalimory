@@ -178,7 +178,7 @@ request that did it.
 - [x] Starter programs
 - [ ] Schedules by weekday or rotation
 - [ ] A home-screen widget and a Quick Settings rest timer
-- [ ] Spoken cues
+- [x] Spoken cues
 - [ ] Import from FitNotes, Strong and Hevy
 - [ ] Print or save a program as PDF
 
