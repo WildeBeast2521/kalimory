@@ -435,6 +435,10 @@
     <string name="duplicate_program">Duplizieren</string>
     <string name="program_duplicated">Programm dupliziert</string>
     <string name="program_copy_suffix">(Kopie)</string>
+    <string name="print_program">Drucken oder als PDF speichern</string>
+    <string name="print_sheet_date">Gedruckt am %s</string>
+    <string name="print_unavailable">Dieses Telefon hat keinen Druckdienst</string>
+    <string name="print_failed">Das Programm konnte nicht zum Drucken vorbereitet werden</string>
     <string name="starter_programs_title">Startprogramme</string>
     <string name="starter_programs_supporting">Fertige Programme zum Übernehmen oder Anpassen</string>
     <string name="starter_programs_intro">Jedes wird als normales Programm hinzugefügt, das du bearbeiten kannst.</string>

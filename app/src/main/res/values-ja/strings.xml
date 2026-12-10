@@ -485,6 +485,10 @@
     <string name="duplicate_program">複製</string>
     <string name="program_duplicated">プログラムを複製しました</string>
     <string name="program_copy_suffix">（コピー）</string>
+    <string name="print_program">印刷またはPDFで保存</string>
+    <string name="print_sheet_date">印刷日: %s</string>
+    <string name="print_unavailable">このスマートフォンには印刷サービスがありません</string>
+    <string name="print_failed">プログラムを印刷用に準備できませんでした</string>
     <string name="starter_programs_title">スタータープログラム</string>
     <string name="starter_programs_supporting">そのまま使える、または変更できる既成のプログラム</string>
     <string name="starter_programs_intro">どれも通常のプログラムとして追加されるので、あとから編集できます。</string>

@@ -282,6 +282,8 @@ fun UiMessage.toMessageString(): String {
         is UiMessage.CopiedToClipboard -> stringResource(R.string.copied_to_clipboard)
         is UiMessage.ProgramDuplicated -> stringResource(R.string.program_duplicated)
         is UiMessage.StarterAdded -> stringResource(R.string.starter_added, name)
+        is UiMessage.PrintUnavailable -> stringResource(R.string.print_unavailable)
+        is UiMessage.PrintFailed -> stringResource(R.string.print_failed)
         is UiMessage.CommunityShareExportComplete ->
             stringResource(R.string.share_export_complete, exerciseCount, programCount, intervalProgramCount)
         is UiMessage.CommunityShareImportComplete -> {

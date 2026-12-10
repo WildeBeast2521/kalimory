@@ -113,6 +113,10 @@
     <string name="dynamic_count_sound_description">Рахує повторення у вашому темпі зі звуком на кожне. Вимк.: рахунок кнопками − і +</string>
     <string name="isometric_interval_sound_description">Короткий сигнал кожні кілька секунд під час підходу за часом</string>
     <string name="program_copy_suffix">(копія)</string>
+    <string name="print_program">Друк або збереження як PDF</string>
+    <string name="print_sheet_date">Надруковано: %s</string>
+    <string name="print_unavailable">На цьому телефоні немає служби друку</string>
+    <string name="print_failed">Не вдалося підготувати програму до друку</string>
     <string name="starter_programs_title">Стартові програми</string>
     <string name="starter_programs_supporting">Готові програми: використовуйте як є або змінюйте</string>
     <string name="starter_programs_intro">Кожна додається як звичайна програма, яку можна змінити.</string>

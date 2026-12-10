@@ -443,6 +443,10 @@
     <string name="duplicate_program">Dupliquer</string>
     <string name="program_duplicated">Programme dupliqué</string>
     <string name="program_copy_suffix">(Copie)</string>
+    <string name="print_program">Imprimer ou enregistrer en PDF</string>
+    <string name="print_sheet_date">Imprimé le %s</string>
+    <string name="print_unavailable">Ce téléphone n\'a pas de service d\'impression</string>
+    <string name="print_failed">Le programme n\'a pas pu être préparé pour l\'impression</string>
     <string name="starter_programs_title">Programmes de départ</string>
     <string name="starter_programs_supporting">Des programmes prêts à utiliser tels quels ou à modifier</string>
     <string name="starter_programs_intro">Chacun est ajouté comme un programme ordinaire que vous pouvez modifier.</string>
