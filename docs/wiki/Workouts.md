@@ -24,6 +24,8 @@ When you add exercises to a program, an interval or a workout, the ones already 
 
 To print a program or keep it as a PDF, open its menu in Library › Programs and choose Print or save as PDF. Your phone's print screen opens: pick a printer, or choose Save as PDF to keep a file. The sheet lists each exercise with its sets, target and rest, loops and supersets with their rounds, the estimated time and the date, and a box for each set or round to tick on paper. Nothing leaves the phone unless you print or save it.
 
+To train your programs in turn, open a program's menu in Library › Programs and choose Add to rotation. Each program in the rotation shows its place, and Today offers the program after the one you started last, or the first when none has been done. Skip a day and it simply waits; nothing is locked. To plan weekdays instead, choose Plan days: the program appears on Today on those days. A program can be both. To move a program in the rotation, remove it and add it again.
+
 ## Interval routines
 
 Timed rounds of work and rest, for example 30 seconds on and 15 seconds off. Create them in Library › Interval.
