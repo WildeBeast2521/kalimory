@@ -155,6 +155,20 @@ class WorkoutPreferences(context: Context) {
     }
 
     /** Whether a set's effort can be rated (ADR 0012); off by default. Turning it off hides the control only. */
+    /** Whether the phone says the set and the rest time aloud (#174); off until the person turns it on. */
+    fun isSpokenCuesEnabled(): Boolean = prefs.getBoolean(KEY_SPOKEN_CUES, false)
+
+    fun setSpokenCuesEnabled(enabled: Boolean) {
+        prefs.edit { putBoolean(KEY_SPOKEN_CUES, enabled) }
+    }
+
+    /** Set when the last try to speak found no offline voice for the language, so Settings can say why it is silent. */
+    fun hasSpokenCuesProblem(): Boolean = prefs.getBoolean(KEY_SPOKEN_CUES_PROBLEM, false)
+
+    fun setSpokenCuesProblem(problem: Boolean) {
+        prefs.edit { putBoolean(KEY_SPOKEN_CUES_PROBLEM, problem) }
+    }
+
     fun isEffortRatingEnabled(): Boolean = prefs.getBoolean(KEY_EFFORT_RATING, false)
 
     fun setEffortRatingEnabled(enabled: Boolean) {
@@ -238,6 +252,8 @@ class WorkoutPreferences(context: Context) {
         private const val KEY_PREFILL_PREVIOUS_RECORD = "prefill_previous_record"
         private const val KEY_WARM_UP_MARKING = "warmup_sets_enabled"
         private const val KEY_EFFORT_RATING = "effort_rating_enabled"
+        private const val KEY_SPOKEN_CUES = "spoken_cues_enabled"
+        private const val KEY_SPOKEN_CUES_PROBLEM = "spoken_cues_problem"
         private const val KEY_TIMER_MODE_AUTO = "timer_mode_auto"
         private const val KEY_DYNAMIC_COUNT_SOUND_ENABLED = "dynamic_count_sound_enabled"
         private const val KEY_ISOMETRIC_INTERVAL_SOUND_ENABLED = "isometric_interval_sound_enabled"

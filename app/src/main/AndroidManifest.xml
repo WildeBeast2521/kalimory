@@ -12,6 +12,13 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-feature android:name="android.hardware.camera.flash" android:required="false" />
 
+    <!-- Android 11 and later hides other apps unless asked for: this finds the phone's text-to-speech engine for spoken cues. It grants no permission. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
     <application
         android:name=".CalisthenicsMemoryApplication"
         android:enableOnBackInvokedCallback="true"

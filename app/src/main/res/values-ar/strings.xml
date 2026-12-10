@@ -471,6 +471,32 @@
     <string name="set_format_with_side">المجموعة %1$d/%2$d - %3$s</string>
     <string name="side_right">اليمين</string>
     <string name="side_left">اليسار</string>
+    <string name="spoken_cue_set">المجموعة %1$d من %2$d</string>
+    <string name="spoken_cue_set_side">المجموعة %1$d من %2$d، %3$s</string>
+    <string name="spoken_cue_rest">راحة، %1$s</string>
+    <string name="spoken_cue_work">تمرين، %1$s</string>
+    <string name="spoken_cues_setting">التنبيهات الصوتية</string>
+    <string name="spoken_cues_description">تنطق المجموعة ووقت الراحة بصوت عالٍ، بلغة التطبيق، بصوت هاتفك.</string>
+    <string name="spoken_cues_test">اختبار الصوت</string>
+    <string name="spoken_cues_no_voice">ليس في هاتفك صوت دون اتصال لهذه اللغة، لذا تبقى التنبيهات صامتة. تستمر الصفارات بالعمل.</string>
+    <string name="spoken_cues_voice_settings">إعدادات الصوت</string>
+    <string name="spoken_duration_min_sec">%1$s و%2$s</string>
+    <plurals name="spoken_minutes">
+        <item quantity="zero">%d دقيقة</item>
+        <item quantity="one">دقيقة واحدة</item>
+        <item quantity="two">دقيقتان</item>
+        <item quantity="few">%d دقائق</item>
+        <item quantity="many">%d دقيقة</item>
+        <item quantity="other">%d دقيقة</item>
+    </plurals>
+    <plurals name="spoken_seconds">
+        <item quantity="zero">%d ثانية</item>
+        <item quantity="one">ثانية واحدة</item>
+        <item quantity="two">ثانيتان</item>
+        <item quantity="few">%d ثوانٍ</item>
+        <item quantity="many">%d ثانية</item>
+        <item quantity="other">%d ثانية</item>
+    </plurals>
     <string name="pause_button">إيقاف مؤقت</string>
     <string name="resume_button">متابعة</string>
     <string name="save_and_exit_button">حفظ وخروج</string>

@@ -451,6 +451,28 @@
     <string name="set_format_with_side">Подход %1$d/%2$d — %3$s</string>
     <string name="side_right">Правая</string>
     <string name="side_left">Левая</string>
+    <string name="spoken_cue_set">Подход %1$d из %2$d</string>
+    <string name="spoken_cue_set_side">Подход %1$d из %2$d, %3$s</string>
+    <string name="spoken_cue_rest">Отдых, %1$s</string>
+    <string name="spoken_cue_work">Работа, %1$s</string>
+    <string name="spoken_cues_setting">Голосовые подсказки</string>
+    <string name="spoken_cues_description">Произносит подход и время отдыха на языке приложения голосом вашего телефона.</string>
+    <string name="spoken_cues_test">Проверить голос</string>
+    <string name="spoken_cues_no_voice">На телефоне нет офлайн-голоса для этого языка, поэтому подсказки не звучат. Звуковые сигналы работают.</string>
+    <string name="spoken_cues_voice_settings">Настройки голоса</string>
+    <string name="spoken_duration_min_sec">%1$s %2$s</string>
+    <plurals name="spoken_minutes">
+        <item quantity="one">%d минута</item>
+        <item quantity="few">%d минуты</item>
+        <item quantity="many">%d минут</item>
+        <item quantity="other">%d минут</item>
+    </plurals>
+    <plurals name="spoken_seconds">
+        <item quantity="one">%d секунда</item>
+        <item quantity="few">%d секунды</item>
+        <item quantity="many">%d секунд</item>
+        <item quantity="other">%d секунд</item>
+    </plurals>
     <string name="pause_button">Пауза</string>
     <string name="resume_button">Продолжить</string>
     <string name="save_and_exit_button">Сохранить и выйти</string>
