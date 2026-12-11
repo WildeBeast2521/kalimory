@@ -10,6 +10,13 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ## [Unreleased]
 
+### Fixed
+
+- A very large CSV or shared file is refused with a message instead of crashing the app. ([#448](https://github.com/WildeBeast2521/kalimory/pull/448))
+- A CSV or shared file that cannot be read now says so, and a refused backup or import explains why in your language. ([#448](https://github.com/WildeBeast2521/kalimory/pull/448))
+- Printing a program no longer sometimes does nothing, and the widget offers the right To Do item after midnight. ([#448](https://github.com/WildeBeast2521/kalimory/pull/448))
+- Strong, Hevy and FitNotes rows that do not fit an existing exercise are reported, not imported as empty sets. ([#448](https://github.com/WildeBeast2521/kalimory/pull/448))
+
 ## [1.4.0] - 2026-12-11
 
 ### Added
