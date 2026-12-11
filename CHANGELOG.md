@@ -10,6 +10,8 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-11
+
 ### Added
 
 - Import a FitNotes CSV too; its sets are kept by day, since the file has no time of day. ([#441](https://github.com/WildeBeast2521/kalimory/pull/441))
@@ -912,7 +914,8 @@ This release includes contributions from @unsealed211, @SomeTr, and @balaraz.
 - Multi-language support (Japanese, English)
 - Completely offline, privacy-focused design
 
-[Unreleased]: https://github.com/WildeBeast2521/kalimory/compare/v1.3.1...HEAD
+[Unreleased]: https://github.com/WildeBeast2521/kalimory/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/WildeBeast2521/kalimory/compare/v1.3.1...v1.4.0
 [1.3.1]: https://github.com/WildeBeast2521/kalimory/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/WildeBeast2521/kalimory/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/WildeBeast2521/kalimory/compare/v1.2.0...v1.2.1

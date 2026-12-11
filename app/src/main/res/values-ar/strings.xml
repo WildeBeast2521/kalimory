@@ -1393,4 +1393,20 @@
         <item quantity="many">تم %1$d من %2$d</item>
         <item quantity="other">تم %1$d من %2$d</item>
     </plurals>
+    <string name="tour_schedules_title">أيام الأسبوع والتناوب</string>
+    <string name="tour_schedules_what">خطّط لبرنامج في أيام تمرينك، أو دع البرامج تتناوب.</string>
+    <string name="tour_schedules_how">يعرض «اليوم» ما حان وقته. يقترح التناوب البرنامج التالي بعد إنهاء برنامج، فلا يؤدي يوم فائت إلى إزاحة أي شيء.</string>
+    <string name="tour_schedules_use">في «البرامج» افتح قائمة برنامج واختر «تخطيط الأيام» أو «إضافة إلى التناوب».</string>
+    <string name="tour_widget_title">الأداة وبطاقة الراحة</string>
+    <string name="tour_widget_what">تبدأ أداة الشاشة الرئيسية تمرينك التالي، وتبدأ بطاقة الإعدادات السريعة مؤقت راحة.</string>
+    <string name="tour_widget_how">تعرض الأداة ما يقترحه «اليوم». تفتح البطاقة مؤقتًا بمدة راحتك المعتادة بين المجموعات.</string>
+    <string name="tour_widget_use">أضف أداة Kalimory من قائمة أدوات الشاشة الرئيسية، والبطاقة من وضع تحرير الإعدادات السريعة.</string>
+    <string name="tour_import_title">أحضر سجلّك</string>
+    <string name="tour_import_what">استورد التمارين من Strong أو Hevy أو FitNotes.</string>
+    <string name="tour_import_how">تحتفظ كل مجموعة بوقتها. لا يحتوي FitNotes على وقت من اليوم، لذا تُحفظ مجموعاته حسب اليوم. استيراد الملف مرتين لا يضيف شيئًا.</string>
+    <string name="tour_import_use">في «المكتبة» افتح الإعدادات ثم ملفات CSV، واختر استيراد CSV ثم ملف التصدير.</string>
+    <string name="tour_todo_items_title">مهام بعدة عناصر</string>
+    <string name="tour_todo_items_what">يمكن أن تضم مهمة واحدة عدة تمارين أو مجموعات أو برامج.</string>
+    <string name="tour_todo_items_how">تكتمل عند اكتمال كل عنصر. لكل عنصر زر «ابدأ» الخاص به.</string>
+    <string name="tour_todo_items_use">عند الإضافة إلى قائمة المهام، اختر عنصرين أو أكثر ثم اضغط «إضافة كمهمة واحدة».</string>
 </resources>

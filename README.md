@@ -138,7 +138,7 @@ The short checklist is below; [ROADMAP.md](ROADMAP.md) has each item with its is
 request that did it.
 
 <details>
-<summary><b>Released: 1.1 to 1.3</b></summary>
+<summary><b>Released: 1.1 to 1.4</b></summary>
 
 **1.1 Trust and polish** (released in 1.1.0)
 
@@ -176,9 +176,7 @@ request that did it.
 - [x] Supersets
 - [x] Targets that say why, and help when progress stalls
 
-</details>
-
-**1.4 Planning and reach** (in progress)
+**1.4 Planning and reach** (released in 1.4.0)
 
 - [x] Starter programs
 - [x] Schedules by weekday or rotation
@@ -187,6 +185,8 @@ request that did it.
 - [x] Import from FitNotes, Strong and Hevy
 - [x] Print or save a program as PDF
 - [x] To Do entries that hold several items
+
+</details>
 
 Accounts, sync servers, cloud backup, ads and AI coaching are not planned.
 
