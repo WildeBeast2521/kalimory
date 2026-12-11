@@ -9,7 +9,7 @@ no tracking and no internet permission, and progressions guide without ever lock
 Ideas that need any of those are out of scope.
 
 <details>
-<summary><b>Released: 1.1 to 1.3</b></summary>
+<summary><b>Released: 1.1 to 1.4</b></summary>
 
 ## 1.1 Trust and polish
 
@@ -62,13 +62,11 @@ A progression system that explains itself. Designed first, then built step by st
 - [x] Supersets ([#169](https://github.com/WildeBeast2521/kalimory/issues/169), done in [#410](https://github.com/WildeBeast2521/kalimory/pull/410), [#411](https://github.com/WildeBeast2521/kalimory/pull/411), [#412](https://github.com/WildeBeast2521/kalimory/pull/412))
 - [x] Targets that say why, and help when progress stalls ([#170](https://github.com/WildeBeast2521/kalimory/issues/170), done in [#407](https://github.com/WildeBeast2521/kalimory/pull/407), [#408](https://github.com/WildeBeast2521/kalimory/pull/408), [#409](https://github.com/WildeBeast2521/kalimory/pull/409))
 
-</details>
-
 ## 1.4 Planning and reach
 
 Plan ahead, and bring your history from other apps.
 
-7 of 7 done.
+7 of 7 done. Released in 1.4.0.
 
 - [x] Starter programs ([#171](https://github.com/WildeBeast2521/kalimory/issues/171), done in [#425](https://github.com/WildeBeast2521/kalimory/pull/425))
 - [x] Schedules by weekday or rotation ([#172](https://github.com/WildeBeast2521/kalimory/issues/172), done in [#432](https://github.com/WildeBeast2521/kalimory/pull/432) and [#434](https://github.com/WildeBeast2521/kalimory/pull/434))
@@ -77,6 +75,8 @@ Plan ahead, and bring your history from other apps.
 - [x] Import from FitNotes, Strong and Hevy ([#175](https://github.com/WildeBeast2521/kalimory/issues/175), done in [#439](https://github.com/WildeBeast2521/kalimory/pull/439) and [#441](https://github.com/WildeBeast2521/kalimory/pull/441))
 - [x] Print or save a program as PDF ([#176](https://github.com/WildeBeast2521/kalimory/issues/176), done in [#431](https://github.com/WildeBeast2521/kalimory/pull/431))
 - [x] To Do entries that hold several items ([#402](https://github.com/WildeBeast2521/kalimory/issues/402), done in [#438](https://github.com/WildeBeast2521/kalimory/pull/438))
+
+</details>
 
 ## Not planned
 

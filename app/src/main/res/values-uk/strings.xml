@@ -1314,4 +1314,20 @@
         <item quantity="many">%1$d з %2$d виконано</item>
         <item quantity="other">%1$d з %2$d виконано</item>
     </plurals>
+    <string name="tour_schedules_title">Дні тижня й ротація</string>
+    <string name="tour_schedules_what">Заплануйте програму на дні тренувань або нехай програми змінюють одна одну.</string>
+    <string name="tour_schedules_how">«Сьогодні» показує, що час робити. Ротація пропонує наступну програму після завершення однієї, тож пропущений день нічого не зсуває.</string>
+    <string name="tour_schedules_use">У «Програмах» відкрийте меню програми й виберіть «Запланувати дні» або «Додати до ротації».</string>
+    <string name="tour_widget_title">Віджет і плитка відпочинку</string>
+    <string name="tour_widget_what">Віджет на головному екрані запускає наступне тренування, а плитка швидких налаштувань — таймер відпочинку.</string>
+    <string name="tour_widget_how">Віджет показує те, що пропонує «Сьогодні». Плитка відкриває таймер зі звичним відпочинком між підходами.</string>
+    <string name="tour_widget_use">Додайте віджет Kalimory зі списку віджетів головного екрана, а плитку — у режимі редагування швидких налаштувань.</string>
+    <string name="tour_import_title">Перенесіть історію</string>
+    <string name="tour_import_what">Імпортуйте тренування зі Strong, Hevy або FitNotes.</string>
+    <string name="tour_import_how">Кожен підхід зберігає свій час. У FitNotes немає часу доби, тому його підходи зберігаються за днями. Повторний імпорт того самого файлу нічого не додасть.</string>
+    <string name="tour_import_use">У «Бібліотеці» відкрийте налаштування, потім файли CSV, виберіть імпорт CSV і вкажіть файл експорту.</string>
+    <string name="tour_todo_items_title">Завдання з кількох пунктів</string>
+    <string name="tour_todo_items_what">В одному завданні може бути кілька вправ, груп або програм.</string>
+    <string name="tour_todo_items_how">Воно виконане, коли виконано кожен пункт. У кожного пункту своя кнопка запуску.</string>
+    <string name="tour_todo_items_use">Додаючи до списку завдань, виберіть два пункти або більше й натисніть «Додати одним завданням».</string>
 </resources>

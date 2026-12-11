@@ -1295,4 +1295,20 @@
         <item quantity="one">%1$d of %2$d done</item>
         <item quantity="other">%1$d of %2$d done</item>
     </plurals>
+    <string name="tour_schedules_title">Weekdays and rotation</string>
+    <string name="tour_schedules_what">Plan a program on the days you train, or let programs take turns.</string>
+    <string name="tour_schedules_how">Today shows what is due. A rotation offers the next program after you finish one, so a missed day shifts nothing.</string>
+    <string name="tour_schedules_use">In Programs, open a program\'s menu and choose Plan days or Add to rotation.</string>
+    <string name="tour_widget_title">Widget and rest tile</string>
+    <string name="tour_widget_what">A home-screen widget starts your next workout, and a Quick Settings tile starts a rest timer.</string>
+    <string name="tour_widget_how">The widget shows what Today offers. The tile opens a rest timer of your usual rest between sets.</string>
+    <string name="tour_widget_use">Add the Kalimory widget from your home screen\'s widget list, and the tile from Quick Settings\' edit view.</string>
+    <string name="tour_import_title">Bring your history</string>
+    <string name="tour_import_what">Import workouts from Strong, Hevy or FitNotes.</string>
+    <string name="tour_import_how">Each set keeps its own time. FitNotes has no time of day, so its sets are kept by day. Importing a file twice adds nothing.</string>
+    <string name="tour_import_use">In Library, open Settings, then CSV files, choose CSV import and pick the export.</string>
+    <string name="tour_todo_items_title">To Do entries with several items</string>
+    <string name="tour_todo_items_what">One To Do can hold several exercises, groups or programs.</string>
+    <string name="tour_todo_items_how">It is done when every item is. Each item has its own Start.</string>
+    <string name="tour_todo_items_use">When adding to the To Do list, pick two or more and choose Add as one To Do.</string>
 </resources>
