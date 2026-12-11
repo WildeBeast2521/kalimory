@@ -10,6 +10,13 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ## [Unreleased]
 
+### Fixed
+
+- A very large CSV or shared file is refused with a message instead of crashing the app. ([#448](https://github.com/WildeBeast2521/kalimory/pull/448))
+- A CSV or shared file that cannot be read now says so, and a refused backup or import explains why in your language. ([#448](https://github.com/WildeBeast2521/kalimory/pull/448))
+- Printing a program no longer sometimes does nothing, and the widget offers the right To Do item after midnight. ([#448](https://github.com/WildeBeast2521/kalimory/pull/448))
+- Strong, Hevy and FitNotes rows that do not fit an existing exercise are reported, not imported as empty sets. ([#448](https://github.com/WildeBeast2521/kalimory/pull/448))
+
 ## [1.4.0] - 2026-12-11
 
 ### Added
@@ -338,7 +345,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 ## [1.0.2] - 2026-10-07
 
 ### Changed
-- The app is about a third of its former size (4.5 MB instead of 14 MB), as the release build is now optimised with R8 ([#145](https://github.com/WildeBeast2521/kalimory/pull/145))
+- The app is about a third of its former size (4.5 MB instead of 14 MB) ([#145](https://github.com/WildeBeast2521/kalimory/pull/145))
 
 ### Fixed
 - Single-exercise workouts say "Get ready" before a set and "Rest" between sets, like programs and intervals ([#145](https://github.com/WildeBeast2521/kalimory/pull/145))
@@ -350,9 +357,6 @@ from which Kalimory was forked; their version numbers are the original app's, no
 - AMOLED cards use the Dark theme's greys on a true-black page ([#143](https://github.com/WildeBeast2521/kalimory/pull/143)) ([#144](https://github.com/WildeBeast2521/kalimory/pull/144))
 - Labels and titles across the app use sentence case ([#143](https://github.com/WildeBeast2521/kalimory/pull/143))
 - The startup profile is regenerated for the current screens, so the app opens faster ([#143](https://github.com/WildeBeast2521/kalimory/pull/143))
-
-### Fixed
-- The Gradle wrapper matches the Gradle version the app builds with, as F-Droid's scanner requires ([#143](https://github.com/WildeBeast2521/kalimory/pull/143))
 
 ## [1.0.0] - 2026-10-04
 

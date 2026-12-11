@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory
 
+import io.github.gonbei774.calisthenicsmemory.util.AppClock
 import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.performScrollToNode
@@ -67,7 +68,7 @@ class ProgressHistoryTest {
     @Before
     fun seed(): Unit = runBlocking {
         exerciseId = database.exerciseDao().insertExercise(Exercise(name = exerciseName, type = "Dynamic"))
-        val today = LocalDate.now()
+        val today = AppClock.today()
         database.trainingRecordDao().insertRecord(
             TrainingRecord(exerciseId = exerciseId, valueRight = 41, setNumber = 1, date = today.toString(), time = "06:00")
         )
@@ -119,7 +120,7 @@ class ProgressHistoryTest {
         }
 
         // Dates are shown in the device's locale, followed by the stored minute.
-        val today = formatStoredDate(LocalDate.now().toString(), context.resources.configuration.locales[0])
+        val today = formatStoredDate(AppClock.today().toString(), context.resources.configuration.locales[0])
         rule.onNodeWithText("$today 06:00").assertExists()
         rule.onNodeWithText("$today 20:00").assertExists()
         // Both sessions can be edited and deleted.
@@ -178,7 +179,7 @@ class ProgressHistoryTest {
         rule.waitUntil(STARTUP_TIMEOUT_MS) {
             rule.onAllNodesWithText(exerciseName).fetchSemanticsNodes().size == 1
         }
-        rule.onNodeWithText("${formatStoredDate(LocalDate.now().toString(), context.resources.configuration.locales[0])} 06:00").assertExists()
+        rule.onNodeWithText("${formatStoredDate(AppClock.today().toString(), context.resources.configuration.locales[0])} 06:00").assertExists()
         runBlocking { assertNull(database.workoutSessionDao().session(sessionId)) }
     }
 

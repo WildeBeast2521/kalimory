@@ -182,6 +182,7 @@ fun CsvDataManagementScreen(
 
     // Read here, not in the launcher callback: a resource looked up later could be in the wrong language.
     val notRecognisedText = stringResource(R.string.csv_not_recognised)
+    val unreadableText = stringResource(R.string.file_unreadable)
 
     // CSVインポート用ランチャー（自動判定機能付き）
     val csvImportLauncher = rememberLauncherForActivityResult(
@@ -194,21 +195,11 @@ fun CsvDataManagementScreen(
                     withContext(Dispatchers.IO) {
                         val fileName = context.contentResolver.query(uri, null, null, null, null)?.use { cursor ->
                             val nameIndex = cursor.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME)
-                            cursor.moveToFirst()
-                            cursor.getString(nameIndex)
+                            if (nameIndex >= 0 && cursor.moveToFirst()) cursor.getString(nameIndex) else null
                         } ?: "unknown.csv"
 
-                        val maxSize = 50 * 1024 * 1024 // 50MB
-                        val csvData = context.contentResolver.openInputStream(uri)?.use { inputStream ->
-                            val bytes = inputStream.readBytes()
-                            if (bytes.size > maxSize) {
-                                withContext(Dispatchers.Main) {
-                                    viewModel.showSnackbar(UiMessage.FileTooLarge(bytes.size / (1024 * 1024), 50))
-                                }
-                                return@withContext
-                            }
-                            bytes.decodeToString()
-                        } ?: ""
+                        // Read with a limit, so a huge file is refused instead of filling the memory.
+                        val csvData = BackupFileIo.readUtf8(openStream = { context.contentResolver.openInputStream(uri) })
 
                         if (csvData.isNotEmpty()) {
                             val detectedType = detectCsvType(csvData)
@@ -234,10 +225,13 @@ fun CsvDataManagementScreen(
                             }
                         }
                     }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: BackupSizeLimitException) {
+                    viewModel.showSnackbar(UiMessage.FileTooLarge(BackupFileIo.MAX_BACKUP_BYTES / (1024 * 1024)))
                 } catch (e: Exception) {
-                    withContext(Dispatchers.Main) {
-                        android.util.Log.e("CsvDataManagementScreen", "CSV import error", e)
-                    }
+                    android.util.Log.e("CsvDataManagementScreen", "CSV import error", e)
+                    viewModel.showSnackbar(UiMessage.ImportError(unreadableText))
                 } finally {
                     isLoading = false
                 }

@@ -456,19 +456,14 @@ class CsvTransfer(
     }
 
     /**
-     * Imports records from a CSV file, adding to what is there and skipping what is already there. Rows become
-     * workouts in the current history model (see [CsvWorkoutImport]), all in one transaction: if writing fails,
-     * nothing is added.
-     */
-    /**
-     * Adds the sets of a Strong or Hevy export as workouts, at the start time the file gives. An exercise is matched
+     * Adds the sets of a Strong, Hevy or FitNotes export as workouts, at the start time the file gives. An exercise is matched
      * by name (case ignored); one the app does not have is created, with weight or distance tracking when the file
      * has them. Sets already in History are skipped, so the same file can be imported twice safely.
      */
     suspend fun importForeignWorkouts(csvString: String): CsvImportReport = withContext(Dispatchers.IO) {
         val file = ForeignWorkoutCsv.parse(csvString)
             ?: return@withContext CsvImportReport(CsvType.RECORDS, 0, 0, 1, emptyList(), listOf(ImportIssue(R.string.csv_issue_empty)))
-        val errors = file.unreadable.map { (line, reason) -> ImportIssue(R.string.csv_issue_text, listOf(reason)).atLine(line) }.toMutableList()
+        val errors = file.unreadable.toMutableList()
         val zone = ZoneId.systemDefault()
         var report: CsvImportReport? = null
         database.withTransaction {
@@ -488,10 +483,16 @@ class CsvTransfer(
                             distanceTrackingEnabled = file.sets.any { it.exerciseName.equals(set.exerciseName, true) && it.distanceCm != null },
                         ).let { it.copy(id = exerciseDao.insertExercise(it)) }
                 }
+                // A row of the other kind (time for a rep exercise, or the reverse) would be stored as an empty set.
+                val value = if (exercise.type == "Isometric") set.seconds else set.reps
+                if (value <= 0) {
+                    errors += ImportIssue(R.string.csv_issue_foreign_kind, listOf(set.exerciseName)).atLine(set.line)
+                    continue
+                }
                 val number = numbers.merge(Triple(set.date + set.time + set.workout, key, ""), 1, Int::plus)!!
                 rows += CsvWorkoutImport.Row(
                     line = set.line, exercise = exercise, date = set.date, time = set.time, setNumber = number,
-                    valueRight = if (exercise.type == "Isometric") set.seconds else set.reps, valueLeft = null, comment = set.comment,
+                    valueRight = value, valueLeft = null, comment = set.comment,
                     distanceCm = set.distanceCm, weightG = set.weightG, assistanceG = null, warmUp = set.warmUp, dayOnly = set.dayOnly,
                 )
             }
@@ -506,6 +507,11 @@ class CsvTransfer(
         report!!
     }
 
+    /**
+     * Imports records from a CSV file, adding to what is there and skipping what is already there. Rows become
+     * workouts in the current history model (see [CsvWorkoutImport]), all in one transaction: if writing fails,
+     * nothing is added.
+     */
     suspend fun importRecordsFromCsv(csvString: String): CsvImportReport = withContext(Dispatchers.IO) {
         var errorCount = 0
         val skippedItems = mutableListOf<ImportIssue>()

@@ -185,12 +185,12 @@ fun BackupScreen(
                         )
                         showDataPreview = true
                     }
-                    is BackupResult.Failure -> viewModel.showSnackbar(UiMessage.ImportError(parsed.message))
+                    is BackupResult.Failure -> viewModel.showSnackbar(UiMessage.ImportError(parsed.userText(context)))
                 }
             } catch (_: CancellationException) {
                 // Cancellation is not a failed import.
             } catch (e: BackupSizeLimitException) {
-                viewModel.showSnackbar(UiMessage.FileTooLarge(51, 50))
+                viewModel.showSnackbar(UiMessage.FileTooLarge(BackupFileIo.MAX_BACKUP_BYTES / (1024 * 1024)))
             } catch (e: IOException) {
                 viewModel.showSnackbar(UiMessage.ImportError(e.message ?: ""))
             } finally {
@@ -548,7 +548,7 @@ fun BackupScreen(
                                             pendingImportData = null
                                         }
                                         is BackupResult.Failure -> {
-                                            viewModel.showSnackbar(UiMessage.ImportError(result.message))
+                                            viewModel.showSnackbar(UiMessage.ImportError(result.userText(context)))
                                             // Keep both the dialog and exact parsed payload for retry.
                                         }
                                     }

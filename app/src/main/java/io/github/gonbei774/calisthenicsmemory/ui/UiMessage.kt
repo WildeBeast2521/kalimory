@@ -138,7 +138,7 @@ sealed class UiMessage {
     data class CommunityShareImportError(val issue: io.github.gonbei774.calisthenicsmemory.viewmodel.ImportIssue) : UiMessage()
 
     /** ファイルサイズ超過 */
-    data class FileTooLarge(val sizeMb: Int, val limitMb: Int) : UiMessage()
+    data class FileTooLarge(val limitMb: Int) : UiMessage()
 
     /** ファイル種別の誤り */
     data class WrongFileType(val detected: String, val expected: String) : UiMessage()

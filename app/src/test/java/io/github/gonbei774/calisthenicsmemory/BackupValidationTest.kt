@@ -38,6 +38,13 @@ class BackupValidationTest {
         assertTrue("${result.message} should contain $text", result.message.contains(text, ignoreCase = true))
     }
 
+    @Test fun `a backup from a newer version is flagged so the person is told to update`() {
+        val newer = service.parse(json.encodeToString(valid().copy(version = BackupService.CURRENT_VERSION + 1))) as BackupResult.Failure
+        assertTrue(newer.newerVersion)
+        val other = service.parse(json.encodeToString(valid().copy(app = "Other", version = BackupService.CURRENT_VERSION + 1))) as BackupResult.Failure
+        assertTrue(!other.newerVersion)
+    }
+
     @Test fun `rejects wrong app and unsupported versions`() {
         assertInvalid(valid().copy(app = "Other"), "app")
         assertInvalid(valid().copy(version = 0), "version")
