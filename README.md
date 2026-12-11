@@ -50,16 +50,16 @@ Android 8.0 (Oreo) or later.
 
 <table>
   <tr>
-    <td width="50%" valign="top"><img src=".github/readme/icon-today.svg" width="40" align="left" alt="">&nbsp;<b>Today</b><br>&nbsp;This week at a glance with a weekly review, what is due, and a suggestion for what to train next.</td>
-    <td width="50%" valign="top"><img src=".github/readme/icon-timer.svg" width="40" align="left" alt="">&nbsp;<b>Guided workouts</b><br>&nbsp;Rep counting, hold and rest timers, programs and intervals. Timers keep going with the screen off.</td>
+    <td width="50%" valign="top"><img src=".github/readme/icon-today.svg" width="40" align="left" alt="">&nbsp;<b>Today</b><br>&nbsp;This week at a glance with a weekly review, what is due, the next program in your rotation, and a suggestion for what to train next.</td>
+    <td width="50%" valign="top"><img src=".github/readme/icon-timer.svg" width="40" align="left" alt="">&nbsp;<b>Guided workouts</b><br>&nbsp;Rep counting, timers for timed sets and rests, programs, supersets and intervals, with optional spoken cues. Timers keep going with the screen off. Starter programs, weekday or rotation schedules, a home-screen widget, a Quick Settings rest timer and printing a program as a PDF round it out.</td>
   </tr>
   <tr>
-    <td valign="top"><img src=".github/readme/icon-stairs.svg" width="40" align="left" alt="">&nbsp;<b>325 steps in 54 chains</b><br>&nbsp;Form cues, a muscle map, the equipment each needs, and clear standards to start and move on.</td>
+    <td valign="top"><img src=".github/readme/icon-stairs.svg" width="40" align="left" alt="">&nbsp;<b>325 steps in 54 chains and 6 warm-up groups</b><br>&nbsp;Form cues, a muscle map, the equipment each needs, and clear standards to start and move on.</td>
     <td valign="top"><img src=".github/readme/icon-insights.svg" width="40" align="left" alt="">&nbsp;<b>Progressions</b><br>&nbsp;Where you stand in each chain, how close you are to the next step, and when you got there.</td>
   </tr>
   <tr>
     <td valign="top"><img src=".github/readme/icon-history.svg" width="40" align="left" alt="">&nbsp;<b>History that lasts</b><br>&nbsp;A calendar, lists, graphs and personal bests, and a body map of the sets each muscle got. Log past workouts with several exercises at once.</td>
-    <td valign="top"><img src=".github/readme/icon-download.svg" width="40" align="left" alt="">&nbsp;<b>Your data, your files</b><br>&nbsp;Complete JSON backups, CSV import and export, and recovery files if the database is ever damaged.</td>
+    <td valign="top"><img src=".github/readme/icon-download.svg" width="40" align="left" alt="">&nbsp;<b>Your data, your files</b><br>&nbsp;Full JSON backups, CSV import and export, imports from Strong, Hevy and FitNotes, and recovery files if the database is ever damaged.</td>
   </tr>
   <tr>
     <td valign="top"><img src=".github/readme/icon-translate.svg" width="40" align="left" alt="">&nbsp;<b>Ten languages</b><br>&nbsp;English, Arabic, Chinese, French, German, Italian, Japanese, Russian, Spanish and Ukrainian.</td>
@@ -124,8 +124,8 @@ Every exercise in the catalogue belongs to a chain of steps, each harder than th
 
 <table>
   <tr>
-    <td width="50%" valign="top"><img src=".github/readme/icon-wifi_off.svg" width="40" align="left" alt="">&nbsp;<b>No internet permission</b><br>&nbsp;The app cannot send anything anywhere. No account, no ads, no analytics and no crash reporting.</td>
-    <td width="50%" valign="top"><img src=".github/readme/icon-lock.svg" width="40" align="left" alt="">&nbsp;<b>Only what workouts need</b><br>&nbsp;<code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_SPECIAL_USE</code> and <code>WAKE_LOCK</code> keep timers running with the screen off; <code>FLASHLIGHT</code> can flash at the end of a rest; <code>VIBRATE</code> gives a short vibration with the last countdown beeps and when a set is done; <code>POST_NOTIFICATIONS</code> shows the running timer, and is asked for only when your first workout opens.</td>
+    <td width="50%" valign="top"><img src=".github/readme/icon-wifi_off.svg" width="40" align="left" alt="">&nbsp;<b>No internet permission</b><br>&nbsp;The app cannot send anything anywhere. No account, no ads, no analytics and no automatic crash reporting.</td>
+    <td width="50%" valign="top"><img src=".github/readme/icon-lock.svg" width="40" align="left" alt="">&nbsp;<b>Only what workouts need</b><br>&nbsp;<code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_SPECIAL_USE</code> and <code>WAKE_LOCK</code> keep timers running with the screen off; <code>FLASHLIGHT</code> can blink with the workout's sounds; <code>VIBRATE</code> gives a short vibration with the last countdown beeps and when a set is done; <code>POST_NOTIFICATIONS</code> shows the running timer, and is asked for only when your first workout opens.</td>
   </tr>
 </table>
 

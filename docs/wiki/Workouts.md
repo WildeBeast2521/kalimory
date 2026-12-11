@@ -4,9 +4,9 @@ Every way of training saves the same kind of workout, so your history, graphs an
 
 ## Single exercise
 
-Start one exercise from Today › Start › Exercise. An exercise's description (Library › Exercises and groups › the exercise) shows under the set label at every set, so use it for a cue such as "slower negatives". For reps, the app can count out loud with the count sound. For holds, it times each set. Between sets it counts down your rest.
+Start one exercise from Today › Start › Exercise. An exercise's description (Library › Exercises and groups › the exercise) shows under the set label at every set, so use it for a cue such as "slower negatives". For reps, the Rep timer counts at your pace with a sound for each rep; turn it off to count with − and +. For timed sets, it times each set. Between sets it counts down your rest.
 
-In auto mode a set ends by itself when it reaches its target, in single exercises and programs alike. To end a set earlier, tap Complete: the set pauses and the app asks for the value to save, as it does in manual mode. Cancel to carry on with the set.
+With Finish sets automatically on, a set ends by itself when it reaches its target, in single exercises and programs alike. To end a set earlier, tap Complete: the set pauses and the app asks for the value to save, as it does when that switch is off. Cancel to carry on with the set.
 
 A one-sided exercise can take its own weight, assistance and distance for each side, in a single exercise, a program, a past workout and when you correct a workout. The left side follows the right until you change it, so one value for both sides takes the same taps as before.
 
@@ -24,28 +24,28 @@ When you add exercises to a program, an interval or a workout, the ones already 
 
 To print a program or keep it as a PDF, open its menu in Library › Programs and choose Print or save as PDF. Your phone's print screen opens: pick a printer, or choose Save as PDF to keep a file. The sheet lists each exercise with its sets, target and rest, loops and supersets with their rounds, the estimated time and the date, and a box for each set or round to tick on paper. Nothing leaves the phone unless you print or save it.
 
-To train your programs in turn, open a program's menu in Library › Programs and choose Add to rotation. Each program in the rotation shows its place, and Today offers the program after the one you started last, or the first when none has been done. Skip a day and it simply waits; nothing is locked. To plan weekdays instead, choose Plan days: the program appears on Today on those days. A program can be both. To move a program in the rotation, remove it and add it again.
+To train your programs in turn, open a program's menu in Library › Programs and choose Add to rotation. Each program in the rotation shows its place, and Today offers the program after the one you started last, or the first when none has been done. Skip a day and it simply waits; nothing is locked. To plan weekdays instead, choose Plan days and pick the days: the program then appears on Today and in To Do on those days, and Plan days shows the days already saved. A program can be both. To move a program in the rotation, remove it and add it again.
 
-## Interval routines
+## Intervals
 
-Timed rounds of work and rest, for example 30 seconds on and 15 seconds off. Create them in Library › Interval.
+Timed rounds of work and rest, for example 30 seconds on and 15 seconds off. Create them in Library › Intervals.
 
 ## To Do
 
-The To Do list holds what you plan to train: exercises, groups, programs and interval routines. Add items with + in Library › To Do; Today shows what is due. Each item's ⋮ menu sets the days it repeats on, or deletes it, and swiping it away deletes it too.
+The To Do list holds what you plan to train: exercises, groups, programs and intervals. Add items with + in Library › To Do; Today shows what is due. Each To Do's ⋮ menu has Edit (change its item and the days it repeats on) and Delete. Select lets you set days for, or delete, several at once. Swiping a To Do away deletes it too.
 
 To put several items in one To Do, pick them in the add dialog and choose "Add as one To Do". The card lists each item with its own Start, and the To Do is done once every item is. Deleting an exercise, group or program removes only that item from such a To Do.
 
 ## Widget and Quick Settings
 
-Add the Kalimory widget to your home screen to see the next workout and start it in one tap. The Quick Settings tile starts a rest timer with your usual rest between sets. Neither needs a permission, and both stay on the phone.
+Add the Next workout widget to your home screen: it shows the first To Do due today, or else the next program in your rotation, and starts it in one tap. With nothing to offer it shows an Open Today button. The Rest timer tile, added from your phone's Quick Settings editor, opens a rest of your Default rest between sets (Settings, in the Workouts group). Neither needs a permission, and both stay on the phone.
 
 ## Warm-up sets and effort
 
-Two settings in Settings › Workout settings, both off by default:
+Two settings in Settings, in the Workouts group, both off by default:
 
 - **Warm-up sets** adds a Warm-up mark to each set when you review a workout before saving, on a program's results, when you log a past workout and when you correct one. A warm-up stays in your history, labelled "Warm-up", and still makes the day a training day, but it is left out of totals, bests, targets and progressions.
-- **Effort per set** asks how much you had left after a set: how many more reps you could have done (None, 1, 2, 3, 4 or more), or for a hold how much longer you could have held it (Limit reached, Little, Some, Fair, Plenty). It is asked while you rest after the set, and in the same places as the warm-up mark. Answering is never needed, and tapping your answer again clears it. History shows the rating after the set, for example "2 reps left". A rating changes no count, best or target.
+- **Effort per set** asks how much you had left after a set: how many more reps you could have done (None, 1, 2, 3, 4 or more), or for a timed set how much longer you could have held it (Limit reached, Little, Some, Fair, Plenty). It is asked while you rest after the set, and in the same places as the warm-up mark. Answering is never needed, and tapping your answer again clears it. History shows the rating after the set, for example "2 reps left". A rating changes no count, best or target.
 
 Turning a setting off hides it while you train; marks and ratings already saved stay, and you can still change them when you correct a workout. Workouts brought in from a CSV file or a Calisthenics Memory backup keep the older record format and cannot be marked.
 
@@ -57,14 +57,14 @@ Today › Start › Log a past workout records sets you already did, with their 
 
 In Progress › List, a workout's ⋮ menu › Edit opens the whole workout. You can change its date, time and comment, change any set, add or remove sets, and add or remove exercises. Nothing changes until you tap Save, and then everything is saved at once. If you remove every set, saving deletes the workout after you confirm.
 
-Graphs, bests and progressions follow the corrected workout. Tapping a single set in the list still changes just that set's value.
+Graphs, bests and progressions follow the corrected workout. Tapping a set in the list also opens its whole workout.
 
 ## If the app is closed during a workout
 
-Timers keep running in a notification. It shows where you are: the exercise or routine, the set or round, the reps counted against your goal, and the time left of a rest, a hold or a countdown, with a bar for how much of the workout is done. It updates quietly in place, without new alerts. If the app is stopped anyway, Today offers to continue where you left off.
+Timers keep running in a notification. It shows where you are: the exercise or routine, the set or round, the reps counted against your goal, and the time left of a rest, a timed set or a countdown, with a bar for how much of the workout is done. It updates quietly in place, without new alerts. If the app is stopped anyway, Today offers to continue where you left off.
 
 ## Sounds and vibration
 
-Settings has the sound options for counting and rests, and "Vibrate when a set is done".
+Settings, in the Workouts group, has the sound options (Rep timer, Sound during timed sets, Flash with sounds, the countdown beeps) and Vibrate when a set is complete.
 
 Spoken cues are off until you turn them on in Settings, in the Workouts group. Your phone's own voice then says each set when it starts ("Set 2 of 3", with the side for a one-sided set), each rest ("Rest, 1 minute 30 seconds") and each work step of an interval ("Work, 30 seconds"). The words and the voice follow the app's language. A cue comes after the beep and lowers other audio while it speaks. It works with the screen off, and it says nothing when you pause. Tap Test voice to hear it. If the phone has no offline voice for the language, cues stay silent, the beeps still play and Settings shows a notice with a link to the phone's voice settings. If TalkBack is on, the cues repeat what it reads, so you may prefer to leave them off.

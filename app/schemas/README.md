@@ -31,15 +31,15 @@ After a database version bump:
 
 ## Provenance
 
-All files were generated with Room 2.6.1 (`androidx.room:room-compiler` through KSP 2.0.21-1.0.28), Kotlin 2.0.21, AGP 8.13.0, and Gradle 8.13, with `./gradlew :app:kspDebugKotlin`. Every historical commit below uses that same toolchain.
+Files 9 to 24 were generated with Room 2.6.1 (`androidx.room:room-compiler` through KSP 2.0.21-1.0.28), Kotlin 2.0.21, AGP 8.13.0, and Gradle 8.13, with `./gradlew :app:kspDebugKotlin`. Every historical commit below up to version 24 uses that same toolchain. Files 25 and later were generated with Room 2.8.5 and the toolchain the build used at that commit.
 
-Since PR #41 the build uses Room 2.8.5, AGP 9 and Kotlin 2.4. With it, `scripts/check-room-schemas.sh` regenerates `24.json` unchanged (checked 2026-09-29).
+Since PR #41 the build uses Room 2.8.5 and AGP 9. With it, `scripts/check-room-schemas.sh` regenerates `24.json` unchanged (checked 2026-09-29), and CI runs the same check on every pull request.
 
 Historical schemas were produced by `scripts/recover-historical-room-schema.sh <commit> <version> <output-dir>`. It checks out the commit in a disposable worktree and makes only two temporary changes there: `exportSchema = true` in `AppDatabase.kt`, and a `ksp { arg("room.schemaLocation", ...) }` block in `app/build.gradle.kts`. No other build change was needed for any version.
 
 Each source commit is the commit that introduced the version. Across the full history of all refs, the entity classes and the `@Database` declaration have exactly one variant for each of versions 9–20, so every commit at a given version generates the same schema. Version 21 has three variants before this directory was added, plus the current sources with `exportSchema = true`; all generate the same file.
 
-| Version | Identity hash | Source commit | Release tags at this version |
+| Version | Identity hash | Source commit | Release tags at this version (up to 21: Calisthenics Memory; from 22: Kalimory) |
 |---:|:---|:---|:---|
 | 9 | `752ba406a4d9425b9f74773bc987da5a` | `d60b3658` | v1.2.0–v1.6.0 |
 | 10 | `bfd7250df1bd016b85c3a7b2bfa8c877` | `435bdce8` | v1.7.0–v1.8.1.1 |
@@ -54,7 +54,12 @@ Each source commit is the commit that introduced the version. Across the full hi
 | 19 | `7d43457ace0a10dca69f31f6acc5ebc2` | `6b37e094` | none (development builds only) |
 | 20 | `d166cf707234a33b8eb210119eb7429e` | `e6661266` | v1.18.0 |
 | 21 | `1bbf3e19ddbcd6f8c8928f6e4f01c8c2` | `eeaa5ae4`; the later entity-source variants `107328b` and `20d2292`, and the current sources, generate byte-identical output | v1.19.0–v1.26.0 |
-| 22 | `f96a9bb3891c84fed410f30467d831f6` | `bd8f3e9` (v2 workout tables, MIGRATION_21_22) | not yet released |
-| 23 | `88dac808210a3dc483c23dc6287b13bf` | Generated from the current sources when the legacy link became unique per side (MIGRATION_22_23) | not yet released |
-| 24 | `d81656f4367a1ea9fe305a32e8bb8732` | Generated from the current sources when interval settings were added to `workout_sessions` (MIGRATION_23_24) | not yet released |
-| 25 | `f41e57adcb36ed518085515a53a7bb84` | Generated with Room 2.8.5 when the progression links were added: `exercises.catalogId` and `chain_placements` (MIGRATION_24_25, ADR 0007) | not yet released |
+| 22 | `f96a9bb3891c84fed410f30467d831f6` | `bd8f3e9` (v2 workout tables, MIGRATION_21_22) | none (development builds only) |
+| 23 | `88dac808210a3dc483c23dc6287b13bf` | Generated from the current sources when the legacy link became unique per side (MIGRATION_22_23) | none (development builds only) |
+| 24 | `d81656f4367a1ea9fe305a32e8bb8732` | Generated from the current sources when interval settings were added to `workout_sessions` (MIGRATION_23_24) | none (development builds only) |
+| 25 | `f41e57adcb36ed518085515a53a7bb84` | Generated with Room 2.8.5 when the progression links were added: `exercises.catalogId` and `chain_placements` (MIGRATION_24_25) | v1.0.0–v1.1.0 |
+| 26 | `a1f5eb47ceb4ac1956facd83efe8499c` | `2812ff9b` (warm-up and effort, MIGRATION_25_26) | v1.1.1 |
+| 27 | `eaaf647ca78c9d62fc02f0a00647c295` | `1da09abe` (muscles of your own exercises, MIGRATION_26_27) | none (development builds only) |
+| 28 | `9dca98306198493f270e4b14a58ff48c` | `f2376809` (body weights, MIGRATION_27_28) | v1.1.2–v1.3.1 |
+| 29 | `4512272363f1fadb3c2927569c9e71db` | `8cfb24ff` (rotation order, MIGRATION_28_29) | none (development builds only) |
+| 30 | `36c40a9b18d297e7ea681ecc38cd693c` | `84eaff4c` (To Do items, MIGRATION_29_30) | v1.4.0 |
