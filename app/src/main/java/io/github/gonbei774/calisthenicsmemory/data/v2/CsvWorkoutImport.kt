@@ -48,6 +48,8 @@ object CsvWorkoutImport {
         val weightLeftG: Int? = null,
         val assistanceLeftG: Int? = null,
         val distanceLeftCm: Int? = null,
+        /** The source gives the day only, so the time is a placeholder and is stored as such. */
+        val dayOnly: Boolean = false,
     ) {
         val hasMarks: Boolean get() = warmUp || effortLeft != null
 
@@ -133,7 +135,7 @@ object CsvWorkoutImport {
                                 distanceCm = if (side == BodySide.LEFT) r.distanceLeftCm ?: r.distanceCm else r.distanceCm,
                                 addedWeightGrams = if (side == BodySide.LEFT) r.weightLeftG ?: r.weightG else r.weightG,
                                 assistanceGrams = if (side == BodySide.LEFT) r.assistanceLeftG ?: r.assistanceG else r.assistanceG,
-                                timePrecision = TimePrecision.MINUTE,
+                                timePrecision = if (r.dayOnly) TimePrecision.DAY else TimePrecision.MINUTE,
                                 isWarmUp = r.warmUp,
                                 effortLeft = r.effortLeft,
                             )
@@ -160,7 +162,7 @@ object CsvWorkoutImport {
                         sourceType = WorkoutSourceType.LEGACY_IMPORT,
                         startedAtEpochMillis = startedAt!!,
                         updatedAtEpochMillis = nowEpochMillis,
-                        timePrecision = TimePrecision.MINUTE,
+                        timePrecision = if (batch.first().dayOnly) TimePrecision.DAY else TimePrecision.MINUTE,
                         comment = batch.first().comment.ifEmpty { null },
                     ),
                     planned,
