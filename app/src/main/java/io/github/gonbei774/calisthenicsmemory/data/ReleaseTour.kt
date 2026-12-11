@@ -29,6 +29,10 @@ data class TourEntry(
 object ReleaseTour {
     // Newest milestone first, so the tour opened from the What's new sheet starts with what the update brought.
     val entries = listOf(
+        TourEntry("schedules", "1.4", setOf(172), TourVisual.YEAR, R.string.tour_schedules_title, R.string.tour_schedules_what, R.string.tour_schedules_how, R.string.tour_schedules_use),
+        TourEntry("widget", "1.4", setOf(173), TourVisual.EXERCISE_PAGE, R.string.tour_widget_title, R.string.tour_widget_what, R.string.tour_widget_how, R.string.tour_widget_use),
+        TourEntry("import", "1.4", setOf(175), TourVisual.BODY_WEIGHT, R.string.tour_import_title, R.string.tour_import_what, R.string.tour_import_how, R.string.tour_import_use),
+        TourEntry("todo_items", "1.4", setOf(402), TourVisual.SUPERSET, R.string.tour_todo_items_title, R.string.tour_todo_items_what, R.string.tour_todo_items_how, R.string.tour_todo_items_use),
         TourEntry("supersets", "1.3", setOf(169), TourVisual.SUPERSET, R.string.tour_supersets_title, R.string.tour_supersets_what, R.string.tour_supersets_how, R.string.tour_supersets_use),
         TourEntry("targets_why", "1.3", setOf(170), TourVisual.TARGET_WHY, R.string.tour_targets_why_title, R.string.tour_targets_why_what, R.string.tour_targets_why_how, R.string.tour_targets_why_use),
         TourEntry("climb", "1.2", setOf(161), TourVisual.CLIMB, R.string.tour_climb_title, R.string.tour_climb_what, R.string.tour_climb_how, R.string.tour_climb_use),
@@ -43,6 +47,9 @@ object ReleaseTour {
 
     /** ROADMAP issues that are done but need no page, each with the reason. */
     val notToured: Map<Int, String> = mapOf(
+        171 to "starter programs are offered where programs are made, with nothing else to learn",
+        174 to "one switch in Settings, with a Test voice button beside it",
+        176 to "one action in a program's menu",
         167 to "the design behind the other 1.3 pages, with nothing of its own to use",
         166 to "more catalogue steps, found where the catalogue already is",
         278 to "search finds more, but there is no new place to learn",

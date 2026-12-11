@@ -1311,4 +1311,20 @@
         <item quantity="many">%1$d из %2$d выполнено</item>
         <item quantity="other">%1$d из %2$d выполнено</item>
     </plurals>
+    <string name="tour_schedules_title">Дни недели и ротация</string>
+    <string name="tour_schedules_what">Запланируйте программу на дни тренировок или пусть программы сменяют друг друга.</string>
+    <string name="tour_schedules_how">«Сегодня» показывает, что пора делать. Ротация предлагает следующую программу после завершения одной, поэтому пропущенный день ничего не сдвигает.</string>
+    <string name="tour_schedules_use">В «Программах» откройте меню программы и выберите «Запланировать дни» или «Добавить в ротацию».</string>
+    <string name="tour_widget_title">Виджет и плитка отдыха</string>
+    <string name="tour_widget_what">Виджет на главном экране запускает следующую тренировку, а плитка быстрых настроек — таймер отдыха.</string>
+    <string name="tour_widget_how">Виджет показывает то, что предлагает «Сегодня». Плитка открывает таймер с вашим обычным отдыхом между подходами.</string>
+    <string name="tour_widget_use">Добавьте виджет Kalimory из списка виджетов главного экрана, а плитку — в режиме правки быстрых настроек.</string>
+    <string name="tour_import_title">Перенесите историю</string>
+    <string name="tour_import_what">Импортируйте тренировки из Strong, Hevy или FitNotes.</string>
+    <string name="tour_import_how">Каждый подход сохраняет своё время. В FitNotes нет времени суток, поэтому его подходы хранятся по дням. Повторный импорт того же файла ничего не добавит.</string>
+    <string name="tour_import_use">В «Библиотеке» откройте настройки, затем файлы CSV, выберите импорт CSV и укажите файл экспорта.</string>
+    <string name="tour_todo_items_title">Задачи из нескольких пунктов</string>
+    <string name="tour_todo_items_what">В одной задаче может быть несколько упражнений, групп или программ.</string>
+    <string name="tour_todo_items_how">Она выполнена, когда выполнен каждый пункт. У каждого пункта своя кнопка запуска.</string>
+    <string name="tour_todo_items_use">При добавлении в список задач выберите два пункта или больше и нажмите «Добавить одной задачей».</string>
 </resources>
