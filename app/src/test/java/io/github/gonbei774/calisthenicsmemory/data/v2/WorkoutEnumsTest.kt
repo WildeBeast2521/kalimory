@@ -16,7 +16,7 @@ class WorkoutEnumsTest {
         assertEquals(listOf("BILATERAL", "RIGHT", "LEFT"), codes<BodySide>())
         assertEquals(listOf("DYNAMIC", "ISOMETRIC"), codes<ExerciseKind>())
         assertEquals(listOf("BILATERAL", "UNILATERAL"), codes<Laterality>())
-        assertEquals(listOf("EXACT", "MINUTE"), codes<TimePrecision>())
+        assertEquals(listOf("EXACT", "MINUTE", "DAY"), codes<TimePrecision>())
     }
 
     @Test fun `converters round trip every value and reject unknown codes`() {

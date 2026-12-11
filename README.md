@@ -179,7 +179,7 @@ request that did it.
 - [x] Schedules by weekday or rotation
 - [x] A home-screen widget and a Quick Settings rest timer
 - [x] Spoken cues
-- [x] Import from Strong and Hevy
+- [x] Import from FitNotes, Strong and Hevy
 - [x] Print or save a program as PDF
 - [x] To Do entries that hold several items
 
