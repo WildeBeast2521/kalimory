@@ -1284,4 +1284,20 @@
         <item quantity="one">%1$d von %2$d erledigt</item>
         <item quantity="other">%1$d von %2$d erledigt</item>
     </plurals>
+    <string name="tour_schedules_title">Wochentage und Rotation</string>
+    <string name="tour_schedules_what">Plane ein Programm für deine Trainingstage oder lass Programme abwechselnd laufen.</string>
+    <string name="tour_schedules_how">Heute zeigt, was fällig ist. Eine Rotation bietet nach einem Programm das nächste an, ein verpasster Tag verschiebt nichts.</string>
+    <string name="tour_schedules_use">Öffne in Programme das Menü eines Programms und wähle Tage planen oder Zur Rotation hinzufügen.</string>
+    <string name="tour_widget_title">Widget und Pausen-Kachel</string>
+    <string name="tour_widget_what">Ein Widget auf dem Startbildschirm startet dein nächstes Training, eine Schnelleinstellungs-Kachel startet einen Pausentimer.</string>
+    <string name="tour_widget_how">Das Widget zeigt, was Heute vorschlägt. Die Kachel öffnet einen Pausentimer mit deiner üblichen Pause zwischen Sätzen.</string>
+    <string name="tour_widget_use">Füge das Kalimory-Widget über die Widget-Liste deines Startbildschirms hinzu und die Kachel in der Bearbeitungsansicht der Schnelleinstellungen.</string>
+    <string name="tour_import_title">Bring deinen Verlauf mit</string>
+    <string name="tour_import_what">Importiere Workouts aus Strong, Hevy oder FitNotes.</string>
+    <string name="tour_import_how">Jeder Satz behält seine Zeit. FitNotes hat keine Uhrzeit, deshalb werden seine Sätze tageweise gespeichert. Eine Datei zweimal zu importieren fügt nichts hinzu.</string>
+    <string name="tour_import_use">Öffne in Bibliothek die Einstellungen, dann CSV-Dateien, wähle CSV-Import und die Exportdatei.</string>
+    <string name="tour_todo_items_title">To-dos mit mehreren Einträgen</string>
+    <string name="tour_todo_items_what">Ein To-do kann mehrere Übungen, Gruppen oder Programme enthalten.</string>
+    <string name="tour_todo_items_how">Es ist erledigt, wenn jeder Eintrag erledigt ist. Jeder Eintrag hat seinen eigenen Start.</string>
+    <string name="tour_todo_items_use">Wähle beim Hinzufügen zur To-do-Liste zwei oder mehr aus und tippe auf Als ein To-do hinzufügen.</string>
 </resources>

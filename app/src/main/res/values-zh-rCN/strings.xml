@@ -1249,4 +1249,20 @@
     <plurals name="todo_items_done">
         <item quantity="other">已完成 %1$d/%2$d</item>
     </plurals>
+    <string name="tour_schedules_title">星期与轮换</string>
+    <string name="tour_schedules_what">把程序安排在你训练的日子，或让程序轮流进行。</string>
+    <string name="tour_schedules_how">“今天”会显示到期的内容。轮换会在你完成一个后推荐下一个，所以漏掉一天也不会打乱顺序。</string>
+    <string name="tour_schedules_use">在“程序”中打开某个程序的菜单，选择“安排日期”或“加入轮换”。</string>
+    <string name="tour_widget_title">小组件与休息磁贴</string>
+    <string name="tour_widget_what">主屏幕小组件可开始你的下一次训练，快捷设置磁贴可开始休息计时。</string>
+    <string name="tour_widget_how">小组件显示“今天”的建议。磁贴会按你惯用的组间休息时长打开计时器。</string>
+    <string name="tour_widget_use">从主屏幕的小组件列表添加 Kalimory 小组件，在快捷设置的编辑视图中添加磁贴。</string>
+    <string name="tour_import_title">带上你的历史记录</string>
+    <string name="tour_import_what">从 Strong、Hevy 或 FitNotes 导入训练。</string>
+    <string name="tour_import_how">每组都保留自己的时间。FitNotes 没有具体时刻，所以它的组按天保存。同一文件导入两次不会重复添加。</string>
+    <string name="tour_import_use">在“资源库”中打开设置，再进入 CSV 文件，选择 CSV 导入并选取导出文件。</string>
+    <string name="tour_todo_items_title">包含多个项目的待办</string>
+    <string name="tour_todo_items_what">一个待办可以包含多个练习、分组或程序。</string>
+    <string name="tour_todo_items_how">所有项目都完成后，待办才算完成。每个项目都有自己的“开始”。</string>
+    <string name="tour_todo_items_use">添加到待办列表时，选择两个或更多，然后点“作为一个待办添加”。</string>
 </resources>

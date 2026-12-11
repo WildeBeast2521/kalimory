@@ -1326,4 +1326,20 @@
         <item quantity="many">%1$d sur %2$d faits</item>
         <item quantity="other">%1$d sur %2$d faits</item>
     </plurals>
+    <string name="tour_schedules_title">Jours de la semaine et rotation</string>
+    <string name="tour_schedules_what">Planifiez un programme les jours où vous vous entraînez, ou laissez les programmes se relayer.</string>
+    <string name="tour_schedules_how">Aujourd\'hui montre ce qui est dû. Une rotation propose le programme suivant quand vous en finissez un, donc un jour manqué ne décale rien.</string>
+    <string name="tour_schedules_use">Dans Programmes, ouvrez le menu d\'un programme et choisissez Planifier les jours ou Ajouter à la rotation.</string>
+    <string name="tour_widget_title">Widget et tuile de repos</string>
+    <string name="tour_widget_what">Un widget sur l\'écran d\'accueil lance votre prochain entraînement et une tuile des réglages rapides lance un minuteur de repos.</string>
+    <string name="tour_widget_how">Le widget montre ce que propose Aujourd\'hui. La tuile ouvre un minuteur avec votre repos habituel entre les séries.</string>
+    <string name="tour_widget_use">Ajoutez le widget Kalimory depuis la liste des widgets de l\'écran d\'accueil, et la tuile depuis la vue de modification des réglages rapides.</string>
+    <string name="tour_import_title">Apportez votre historique</string>
+    <string name="tour_import_what">Importez des entraînements depuis Strong, Hevy ou FitNotes.</string>
+    <string name="tour_import_how">Chaque série garde son heure. FitNotes n\'a pas d\'heure, ses séries sont donc gardées par jour. Importer deux fois un fichier n\'ajoute rien.</string>
+    <string name="tour_import_use">Dans Bibliothèque, ouvrez Réglages, puis Fichiers CSV, choisissez Import CSV et sélectionnez l\'export.</string>
+    <string name="tour_todo_items_title">Tâches à plusieurs éléments</string>
+    <string name="tour_todo_items_what">Une tâche peut contenir plusieurs exercices, groupes ou programmes.</string>
+    <string name="tour_todo_items_how">Elle est faite quand chaque élément l\'est. Chaque élément a son propre Démarrer.</string>
+    <string name="tour_todo_items_use">En ajoutant à la liste de tâches, choisissez-en deux ou plus et touchez Ajouter comme une seule tâche.</string>
 </resources>

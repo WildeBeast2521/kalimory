@@ -1255,4 +1255,20 @@
     <plurals name="todo_items_done">
         <item quantity="other">%2$d件中%1$d件完了</item>
     </plurals>
+    <string name="tour_schedules_title">曜日とローテーション</string>
+    <string name="tour_schedules_what">トレーニングする曜日にプログラムを予定するか、プログラムを順番に回せます。</string>
+    <string name="tour_schedules_how">今日にその日の予定が表示されます。ローテーションは1つ終えると次のプログラムを提案するので、休んだ日があってもずれません。</string>
+    <string name="tour_schedules_use">プログラムで各プログラムのメニューを開き、日を予定またはローテーションに追加を選びます。</string>
+    <string name="tour_widget_title">ウィジェットと休憩タイル</string>
+    <string name="tour_widget_what">ホーム画面のウィジェットで次のワークアウトを開始でき、クイック設定のタイルで休憩タイマーを開始できます。</string>
+    <string name="tour_widget_how">ウィジェットには今日の提案が表示されます。タイルはセット間のいつもの休憩時間でタイマーを開きます。</string>
+    <string name="tour_widget_use">ホーム画面のウィジェット一覧からKalimoryのウィジェットを、クイック設定の編集画面からタイルを追加します。</string>
+    <string name="tour_import_title">履歴を持ち込む</string>
+    <string name="tour_import_what">Strong、Hevy、FitNotesからワークアウトを取り込めます。</string>
+    <string name="tour_import_how">各セットは記録された時刻を保ちます。FitNotesには時刻がないため、セットは日単位で保存されます。同じファイルを2回取り込んでも増えません。</string>
+    <string name="tour_import_use">ライブラリで設定、CSVファイルの順に開き、CSVインポートを選んでエクスポートファイルを選びます。</string>
+    <string name="tour_todo_items_title">複数の項目を持つToDo</string>
+    <string name="tour_todo_items_what">1つのToDoに複数の種目、グループ、プログラムを入れられます。</string>
+    <string name="tour_todo_items_how">すべての項目が終わるとToDoも完了です。各項目に専用の開始ボタンがあります。</string>
+    <string name="tour_todo_items_use">ToDoリストに追加するとき、2つ以上選んで「1つのToDoとして追加」を押します。</string>
 </resources>

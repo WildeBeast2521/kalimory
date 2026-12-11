@@ -1326,4 +1326,20 @@
         <item quantity="many">%1$d de %2$d hechos</item>
         <item quantity="other">%1$d de %2$d hechos</item>
     </plurals>
+    <string name="tour_schedules_title">Días de la semana y rotación</string>
+    <string name="tour_schedules_what">Planifica un programa en los días que entrenas, o deja que los programas se turnen.</string>
+    <string name="tour_schedules_how">Hoy muestra lo que toca. Una rotación ofrece el siguiente programa al terminar uno, así que un día perdido no desplaza nada.</string>
+    <string name="tour_schedules_use">En Programas, abre el menú de un programa y elige Planificar días o Añadir a la rotación.</string>
+    <string name="tour_widget_title">Widget y mosaico de descanso</string>
+    <string name="tour_widget_what">Un widget en la pantalla de inicio empieza tu próximo entrenamiento y un mosaico de Ajustes rápidos inicia un temporizador de descanso.</string>
+    <string name="tour_widget_how">El widget muestra lo que ofrece Hoy. El mosaico abre un temporizador con tu descanso habitual entre series.</string>
+    <string name="tour_widget_use">Añade el widget de Kalimory desde la lista de widgets de tu pantalla de inicio y el mosaico desde la vista de edición de Ajustes rápidos.</string>
+    <string name="tour_import_title">Trae tu historial</string>
+    <string name="tour_import_what">Importa entrenamientos de Strong, Hevy o FitNotes.</string>
+    <string name="tour_import_how">Cada serie conserva su hora. FitNotes no tiene hora del día, así que sus series se guardan por día. Importar un archivo dos veces no añade nada.</string>
+    <string name="tour_import_use">En Biblioteca, abre Ajustes, luego Archivos CSV, elige Importar CSV y selecciona la exportación.</string>
+    <string name="tour_todo_items_title">Tareas con varios elementos</string>
+    <string name="tour_todo_items_what">Una tarea puede contener varios ejercicios, grupos o programas.</string>
+    <string name="tour_todo_items_how">Está hecha cuando lo está cada elemento. Cada elemento tiene su propio Empezar.</string>
+    <string name="tour_todo_items_use">Al añadir a la lista de tareas, elige dos o más y pulsa Añadir como una sola tarea.</string>
 </resources>

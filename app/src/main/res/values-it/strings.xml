@@ -1331,4 +1331,20 @@
         <item quantity="many">%1$d su %2$d fatti</item>
         <item quantity="other">%1$d su %2$d fatti</item>
     </plurals>
+    <string name="tour_schedules_title">Giorni della settimana e rotazione</string>
+    <string name="tour_schedules_what">Pianifica un programma nei giorni in cui ti alleni, o lascia che i programmi si alternino.</string>
+    <string name="tour_schedules_how">Oggi mostra ciò che è previsto. Una rotazione propone il programma successivo quando ne finisci uno, quindi un giorno saltato non sposta nulla.</string>
+    <string name="tour_schedules_use">In Programmi, apri il menu di un programma e scegli Pianifica giorni o Aggiungi alla rotazione.</string>
+    <string name="tour_widget_title">Widget e riquadro di recupero</string>
+    <string name="tour_widget_what">Un widget nella schermata iniziale avvia il prossimo allenamento e un riquadro delle Impostazioni rapide avvia un timer di recupero.</string>
+    <string name="tour_widget_how">Il widget mostra ciò che propone Oggi. Il riquadro apre un timer con il tuo recupero abituale tra le serie.</string>
+    <string name="tour_widget_use">Aggiungi il widget di Kalimory dall\'elenco dei widget della schermata iniziale e il riquadro dalla modifica delle Impostazioni rapide.</string>
+    <string name="tour_import_title">Porta la tua cronologia</string>
+    <string name="tour_import_what">Importa allenamenti da Strong, Hevy o FitNotes.</string>
+    <string name="tour_import_how">Ogni serie mantiene il suo orario. FitNotes non ha l\'ora, quindi le sue serie sono conservate per giorno. Importare due volte un file non aggiunge nulla.</string>
+    <string name="tour_import_use">In Libreria, apri Impostazioni, poi File CSV, scegli Importa CSV e seleziona l\'esportazione.</string>
+    <string name="tour_todo_items_title">Attività con più elementi</string>
+    <string name="tour_todo_items_what">Un\'attività può contenere più esercizi, gruppi o programmi.</string>
+    <string name="tour_todo_items_how">È completata quando lo è ogni elemento. Ogni elemento ha il suo Avvia.</string>
+    <string name="tour_todo_items_use">Aggiungendo alla lista delle attività, scegline due o più e tocca Aggiungi come un\'unica attività.</string>
 </resources>
