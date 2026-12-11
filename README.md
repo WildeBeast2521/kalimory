@@ -137,6 +137,9 @@ Each version has one theme. There are no dates: a version ships when its work is
 The short checklist is below; [ROADMAP.md](ROADMAP.md) has each item with its issue and the pull
 request that did it.
 
+<details>
+<summary><b>Released: 1.1 to 1.3</b></summary>
+
 **1.1 Trust and polish** (released in 1.1.0)
 
 - [x] Crash reports kept on the phone, shared only if you choose to
@@ -172,6 +175,8 @@ request that did it.
 - [x] The design
 - [x] Supersets
 - [x] Targets that say why, and help when progress stalls
+
+</details>
 
 **1.4 Planning and reach** (in progress)
 
