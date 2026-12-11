@@ -56,6 +56,8 @@ enum class Laterality(override val code: String) : StableCode {
 enum class TimePrecision(override val code: String) : StableCode {
     EXACT("EXACT"),
     MINUTE("MINUTE"),
+    /** Only the day is known (an import whose file has no time of day); the stored time of day is a placeholder. */
+    DAY("DAY"),
 }
 
 inline fun <reified E> codeOf(code: String): E where E : Enum<E>, E : StableCode =
