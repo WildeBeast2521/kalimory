@@ -10,7 +10,7 @@ These keep the app what it is. Changes that break them cannot be accepted.
 
 - **Offline.** The app has no `INTERNET` permission and never will. No feature may need the network. CI fails when the built APK asks for any permission the app's manifest does not declare.
 - **No tracking.** No analytics, telemetry, ads, Firebase, Crashlytics or Google Play Services.
-- **Your data is safe.** Database migrations are additive only. Never invent timestamps or workout groupings that old data does not contain.
+- **Your data is safe.** Database migrations are additive only. Never invent timestamps or workout groupings that old data does not contain. Backups, CSV and sharing must read back everything they write.
 - **Nothing is locked.** Progressions guide; they never stop anyone training what they want.
 - **Private data stays out of the repository.** Fixtures and examples use made-up data only. Never commit backups, exports, keystores, `local.properties` or tokens.
 
@@ -42,9 +42,12 @@ Requires JDK 17 or later and the Android SDK. Instrumented tests run on an emula
 
 # The full check that every pull request must pass:
 ./gradlew testDebugUnitTest lintDebug assembleDebug :app:connectedDebugAndroidTest
+
+# When CHANGELOG.md changes (CI runs it too):
+python3 -I scripts/changelog-links.py --check
 ```
 
-`testDebugUnitTest` also compares the shared components with the golden images in `app/src/test/screenshots`. After a deliberate visual change, run `./gradlew recordRoborazziDebug` and commit the updated images with the change. The store and README images come from `scripts/screenshots/update-screenshots.sh`; they, the README text and the wiki are updated once a feature's issue is closed, not with each change.
+`testDebugUnitTest` also compares the shared components, main screens and release tour pictures with the golden images in `app/src/test/screenshots`. After a deliberate visual change, run `./gradlew recordRoborazziDebug` and commit the updated images with the change. The store and README images come from `scripts/screenshots/update-screenshots.sh`; they, the README text and the wiki are updated once a feature's issue is closed, not with each change.
 
 Run `scripts/check-room-schemas.sh` when a Room schema changes, and `scripts/update-dependency-verification.sh` when a dependency changes (Gradle checks the SHA-256 of everything it downloads against `gradle/verification-metadata.xml`). Lint has no baseline and fails on any warning: fix the finding, or suppress it at the line with a comment saying why. Do not add a baseline, weaken validation or skip tests to make the check pass.
 
@@ -60,12 +63,15 @@ app/src/main/java/.../calisthenicsmemory/
   viewmodel/     TrainingViewModel
   ui/            Compose screens, components and theme
   service/       Foreground timer service
+  widget/        Home-screen widget and Quick Settings rest tile
+  util/          Small helpers (language context, printing)
   workout/       Workout sessions and checkpoints
 app/src/test/          Unit tests
 app/src/androidTest/   Instrumented tests
 app/schemas/           Exported Room schemas
 baselineprofile/       Baseline Profile generator
 docs/ux.md              Interface rules for screens
+docs/storage-and-backup.md  File formats and the rules for changing them
 docs/wiki/             User guide
 scripts/               Catalogue, muscle map, sound, icon, README image and schema tools
 fastlane/              Store metadata
