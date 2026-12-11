@@ -2,9 +2,11 @@
 
 ## The catalogue
 
-Library › Exercise catalogue holds 325 steps in 54 chains. A chain goes from an easier step to a harder one: for example, the Push-up chain starts at the wall push-up and ends at the one-arm push-up.
+Library › Exercise catalogue holds 325 steps: 54 chains, plus 6 groups of warm-up and stretching exercises. A chain goes from an easier step to a harder one: for example, the Push-up chain starts at the wall push-up and ends at the one-arm push-up.
 
-The chains cover pushing, pulling, dips, rows, squats, lunges, calves, hips and back extensions, core, rotation and side core, grip, explosive work and conditioning; skills such as the handstand, L-sit, muscle-up, front lever, back lever, planche, human flag, back bridge and rings; and lower body, shoulder and wrist mobility.
+The chains cover pushing, pulling, dips, rows, squats, lunges, calves, hips and back extensions, core, rotation and side core, grip, explosive work and conditioning; skills such as the handstand, L-sit, muscle-up, front lever, back lever, planche, human flag, back bridge and rings; and mobility and stretching. The [Exercise catalogue](Catalogue.md) lists every chain.
+
+What I own, at the top of the catalogue, leaves out steps that need equipment you do not have, in the list, search and suggestions. Bodyweight only keeps the steps that need none; switch everything off to see every step again.
 
 To find a step, type in the search field at the top. It looks through step and chain names, muscles and equipment, in the app's language, whatever the case or accents. Each result shows its chain and place in it, such as "Push-up · Step 5 of 9", and opens the same details as in its chain.
 
