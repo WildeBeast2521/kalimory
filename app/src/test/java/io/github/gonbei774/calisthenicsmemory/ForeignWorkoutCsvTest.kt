@@ -51,4 +51,22 @@ class ForeignWorkoutCsvTest {
     fun theImportScreenTakesTheseFilesForWorkoutsNotBodyWeights() {
         assertEquals(io.github.gonbei774.calisthenicsmemory.viewmodel.CsvType.RECORDS, io.github.gonbei774.calisthenicsmemory.ui.screens.detectCsvType(strong))
     }
+
+    private val fitNotes = """Date,Exercise,Category,Weight (lbs),Reps,Distance,Distance Unit,Time
+2026-01-15,Pull Up,Back,0,8,,,
+2026-01-15,Plank,Abs,,0,,,01:30
+2026-01-15,Run,Cardio,,0,2,km,00:12:00
+"""
+
+    @Test
+    fun readsFitNotesByDayWithClockTimesAndDistanceUnits() {
+        val file = ForeignWorkoutCsv.parse(fitNotes)!!
+        assertEquals(ForeignApp.FITNOTES, file.app)
+        assertEquals(3, file.sets.size)
+        assertEquals(listOf(true, true, true), file.sets.map { it.dayOnly })
+        assertEquals("00:00", file.sets[0].time)
+        assertEquals(90, file.sets[1].seconds)
+        assertEquals(720, file.sets[2].seconds); assertEquals(200_000, file.sets[2].distanceCm)
+        assertEquals(io.github.gonbei774.calisthenicsmemory.viewmodel.CsvType.RECORDS, io.github.gonbei774.calisthenicsmemory.ui.screens.detectCsvType(fitNotes))
+    }
 }

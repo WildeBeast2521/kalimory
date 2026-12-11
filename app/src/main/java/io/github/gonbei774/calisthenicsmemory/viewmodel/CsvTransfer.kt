@@ -492,7 +492,7 @@ class CsvTransfer(
                 rows += CsvWorkoutImport.Row(
                     line = set.line, exercise = exercise, date = set.date, time = set.time, setNumber = number,
                     valueRight = if (exercise.type == "Isometric") set.seconds else set.reps, valueLeft = null, comment = set.comment,
-                    distanceCm = set.distanceCm, weightG = set.weightG, assistanceG = null, warmUp = set.warmUp,
+                    distanceCm = set.distanceCm, weightG = set.weightG, assistanceG = null, warmUp = set.warmUp, dayOnly = set.dayOnly,
                 )
             }
             val history = CompatibilityHistory.read(database, zone)

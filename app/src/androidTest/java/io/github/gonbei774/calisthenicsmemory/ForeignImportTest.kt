@@ -43,4 +43,13 @@ class ForeignImportTest {
         assertEquals(0, again.successCount)
         assertEquals(1, database.backupDao().snapshot().workoutSessions.size)
     }
+
+    @Test
+    fun aFitNotesFileIsStoredAsDaysAndImportsOnce() = runBlocking {
+        val fit = "Date,Exercise,Category,Weight (kgs),Reps,Distance,Distance Unit,Time\n2026-01-15,Pull Up,Back,0,8,,,\n2026-01-15,Pull Up,Back,5,6,,,\n"
+        assertEquals(2, transfer.importForeignWorkouts(fit).successCount)
+        val snapshot = database.backupDao().snapshot()
+        assertEquals(listOf("DAY"), snapshot.workoutSessions.map { it.timePrecision.code })
+        assertEquals(0, transfer.importForeignWorkouts(fit).successCount)
+    }
 }

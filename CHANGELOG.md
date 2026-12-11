@@ -12,6 +12,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Added
 
+- Import a FitNotes CSV too; its sets are kept by day, since the file has no time of day. ([#441](https://github.com/WildeBeast2521/kalimory/pull/441))
 - Import your workouts from a Strong or Hevy CSV export in Settings, with their start times. ([#439](https://github.com/WildeBeast2521/kalimory/pull/439))
 - A To Do can hold several exercises, groups or programs and is done when all are; add them together. ([#438](https://github.com/WildeBeast2521/kalimory/pull/438))
 - A Quick Settings tile starts a rest timer with your usual rest between sets. ([#437](https://github.com/WildeBeast2521/kalimory/pull/437))
