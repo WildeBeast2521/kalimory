@@ -43,7 +43,7 @@ class NextWorkoutWidget : AppWidgetProvider() {
                 views.setTextViewText(R.id.widget_label, localized.getString(R.string.widget_next_label))
                 views.setTextViewText(R.id.widget_name, localized.getString(R.string.today_nothing_planned))
                 views.setTextViewText(R.id.widget_button, localized.getString(R.string.widget_open_today))
-                views.setOnClickPendingIntent(R.id.widget_button, pending(context, 1, open))
+                views.setOnClickPendingIntent(R.id.widget_button, pending(context, 1, Intent(open).putExtra(MainActivity.EXTRA_TYPE, MainActivity.TYPE_TODAY).putExtra(MainActivity.EXTRA_ID, 0L)))
             } else {
                 views.setTextViewText(R.id.widget_label, localized.getString(R.string.today_next_up))
                 views.setTextViewText(R.id.widget_name, target.name)

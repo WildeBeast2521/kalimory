@@ -160,11 +160,21 @@ class MainActivity : ComponentActivity() {
         const val EXTRA_ID = "launch_id"
         /** A launch request that opens the rest timer, from the Quick Settings tile. */
         const val TYPE_REST = "REST"
+        /** A launch request that shows Today, from the widget when nothing is planned. */
+        const val TYPE_TODAY = "TODAY"
     }
 
+    // The language override wraps the base in a context that no longer knows its activity, and PrintManager
+    // refuses to print from one; print uses the activity's original base.
+    private var originalBase: Context? = null
+
     override fun attachBaseContext(newBase: Context) {
+        originalBase = newBase
         super.attachBaseContext(withAppLanguage(newBase))
     }
+
+    override fun getSystemService(name: String): Any? =
+        if (name == Context.PRINT_SERVICE) originalBase?.getSystemService(name) ?: super.getSystemService(name) else super.getSystemService(name)
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
@@ -374,12 +384,13 @@ fun CalisthenicsMemoryApp(
                 TodoTask.TYPE_EXERCISE -> db.exerciseDao().getExerciseById(request.id) != null
                 TodoTask.TYPE_PROGRAM -> db.programDao().getProgramById(request.id) != null
                 TodoTask.TYPE_INTERVAL -> db.intervalProgramDao().getProgramById(request.id) != null
-                MainActivity.TYPE_REST -> true
+                MainActivity.TYPE_REST, MainActivity.TYPE_TODAY -> true
                 else -> false
             }
         }
         if (exists && currentScreen is Screen.Home) {
-            currentScreen = when (request.type) {
+            if (request.type == MainActivity.TYPE_TODAY) primaryDestination = PrimaryDestination.TODAY
+            else currentScreen = when (request.type) {
                 MainActivity.TYPE_REST -> Screen.RestTimer
                 TodoTask.TYPE_EXERCISE -> Screen.Workout(exerciseId = request.id, fromToDo = true, fromToday = true)
                 TodoTask.TYPE_PROGRAM -> Screen.ProgramExecution(request.id, fromToDo = true, fromToday = true)
