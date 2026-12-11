@@ -30,10 +30,9 @@ class RestTileService : TileService() {
         tile.updateTile()
     }
 
-    override fun onClick() {
-        // Over the lock screen the phone is unlocked first, as for any tile that opens an app.
-        if (isLocked) unlockAndRun { openRestTimer() } else openRestTimer()
-    }
+    // Over the lock screen the system asks for the PIN and then opens the app. Wrapping this in unlockAndRun
+    // made it unlock first and then start nothing (seen on Android 16).
+    override fun onClick() = openRestTimer()
 
     // The Intent overload is the only one before API 34 (this app starts at 26), so the deprecation lint does not apply.
     @SuppressLint("StartActivityAndCollapseDeprecated")
