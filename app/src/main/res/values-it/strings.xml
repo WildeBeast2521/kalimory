@@ -1267,7 +1267,7 @@
     <string name="share_issue_unknown_loop">%1$s: l’id del ciclo %2$s non è nel file</string>
     <string name="share_export_complete">Esportato. Esercizi: %1$d, programmi: %2$d, intervalli: %3$d</string>
     <string name="share_import_error">Impossibile importare: %1$s</string>
-    <string name="file_too_large">Il file è troppo grande: %1$d MB (il limite è %2$d MB)</string>
+    <string name="file_too_large">Il file supera %1$d MB</string>
     <string name="wrong_file_type">Tipo di file sbagliato: %1$s invece di %2$s</string>
     <string name="delete_group_title">Eliminare questo gruppo?</string>
     <string name="delete_exercise_title">Eliminare questo esercizio?</string>
@@ -1347,4 +1347,11 @@
     <string name="tour_todo_items_what">Un\'attività può contenere più esercizi, gruppi o programmi.</string>
     <string name="tour_todo_items_how">È completata quando lo è ogni elemento. Ogni elemento ha il suo Avvia.</string>
     <string name="tour_todo_items_use">Aggiungendo alla lista delle attività, scegline due o più e tocca Aggiungi come un\'unica attività.</string>
+    <string name="file_unreadable">Impossibile leggere questo file</string>
+    <string name="backup_failure_invalid">Questo file non è un backup valido di Kalimory oppure è danneggiato.</string>
+    <string name="backup_failure_newer">Questo backup è stato creato con una versione più recente di Kalimory. Aggiorna l\'app per ripristinarlo.</string>
+    <string name="csv_issue_foreign_date">Riga %1$d: impossibile leggere la data \"%2$s\"</string>
+    <string name="csv_issue_no_name">Riga %1$d: nessun nome dell\'esercizio</string>
+    <string name="csv_issue_no_value">Riga %1$d: nessuna ripetizione né tempo</string>
+    <string name="csv_issue_foreign_kind">Riga %1$d: non aggiunta, perché \"%2$s\" è già un esercizio dell\'altro tipo (ripetizioni o tempo)</string>
 </resources>

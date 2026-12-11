@@ -34,7 +34,9 @@ sealed interface BackupResult<out T> {
     data class Failure(
         val kind: BackupFailureKind,
         val message: String,
-        val cause: Throwable? = null
+        val cause: Throwable? = null,
+        /** The file is a valid backup of a format this app version does not know yet. */
+        val newerVersion: Boolean = false,
     ) : BackupResult<Nothing>
 }
 
@@ -124,7 +126,7 @@ class BackupService(
             return BackupResult.Failure(BackupFailureKind.INVALID_JSON, e.message ?: "Invalid JSON", e)
         }
         return validate(data)?.let {
-            BackupResult.Failure(BackupFailureKind.VALIDATION, it)
+            BackupResult.Failure(BackupFailureKind.VALIDATION, it, newerVersion = data.version > CURRENT_VERSION && data.app == APP_NAME)
         } ?: BackupResult.Success(ParsedBackup(data, anomalies(data)))
     }
 

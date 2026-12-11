@@ -1195,7 +1195,7 @@
     <string name="share_issue_unknown_loop">%1$s: ループID %2$s がファイルにありません</string>
     <string name="share_export_complete">エクスポートしました。種目: %1$d、プログラム: %2$d、インターバル: %3$d</string>
     <string name="share_import_error">インポートできませんでした: %1$s</string>
-    <string name="file_too_large">ファイルが大きすぎます: %1$d MB（上限 %2$d MB）</string>
+    <string name="file_too_large">ファイルが %1$d MB を超えています</string>
     <string name="wrong_file_type">ファイルの種類が違います: %1$s（%2$s が必要）</string>
     <string name="delete_group_title">このグループを削除しますか？</string>
     <string name="delete_exercise_title">この種目を削除しますか？</string>
@@ -1271,4 +1271,11 @@
     <string name="tour_todo_items_what">1つのToDoに複数の種目、グループ、プログラムを入れられます。</string>
     <string name="tour_todo_items_how">すべての項目が終わるとToDoも完了です。各項目に専用の開始ボタンがあります。</string>
     <string name="tour_todo_items_use">ToDoリストに追加するとき、2つ以上選んで「1つのToDoとして追加」を押します。</string>
+    <string name="file_unreadable">このファイルを読み込めませんでした</string>
+    <string name="backup_failure_invalid">このファイルは有効なKalimoryのバックアップではないか、破損しています。</string>
+    <string name="backup_failure_newer">このバックアップは新しいバージョンのKalimoryで作成されました。復元するにはアプリを更新してください。</string>
+    <string name="csv_issue_foreign_date">%1$d行目: 日付「%2$s」を読み取れません</string>
+    <string name="csv_issue_no_name">%1$d行目: 種目名がありません</string>
+    <string name="csv_issue_no_value">%1$d行目: 回数も時間もありません</string>
+    <string name="csv_issue_foreign_kind">%1$d行目: 追加しませんでした。「%2$s」はすでに別の種類（回数または時間）の種目です</string>
 </resources>

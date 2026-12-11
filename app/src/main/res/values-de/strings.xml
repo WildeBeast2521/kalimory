@@ -1222,7 +1222,7 @@
     <string name="share_issue_unknown_loop">%1$s: Die Schleifen-ID %2$s steht nicht in der Datei</string>
     <string name="share_export_complete">Exportiert. Übungen: %1$d, Programme: %2$d, Intervalle: %3$d</string>
     <string name="share_import_error">Import nicht möglich: %1$s</string>
-    <string name="file_too_large">Die Datei ist zu groß: %1$d MB (Grenze: %2$d MB)</string>
+    <string name="file_too_large">Die Datei ist größer als %1$d MB</string>
     <string name="wrong_file_type">Falscher Dateityp: %1$s statt %2$s</string>
     <string name="delete_group_title">Diese Gruppe löschen?</string>
     <string name="delete_exercise_title">Diese Übung löschen?</string>
@@ -1300,4 +1300,11 @@
     <string name="tour_todo_items_what">Ein To-do kann mehrere Übungen, Gruppen oder Programme enthalten.</string>
     <string name="tour_todo_items_how">Es ist erledigt, wenn jeder Eintrag erledigt ist. Jeder Eintrag hat seinen eigenen Start.</string>
     <string name="tour_todo_items_use">Wähle beim Hinzufügen zur To-do-Liste zwei oder mehr aus und tippe auf Als ein To-do hinzufügen.</string>
+    <string name="file_unreadable">Diese Datei konnte nicht gelesen werden</string>
+    <string name="backup_failure_invalid">Diese Datei ist keine gültige Kalimory-Sicherung oder sie ist beschädigt.</string>
+    <string name="backup_failure_newer">Diese Sicherung stammt aus einer neueren Version von Kalimory. Aktualisiere die App, um sie wiederherzustellen.</string>
+    <string name="csv_issue_foreign_date">Zeile %1$d: Das Datum \"%2$s\" kann nicht gelesen werden</string>
+    <string name="csv_issue_no_name">Zeile %1$d: kein Übungsname</string>
+    <string name="csv_issue_no_value">Zeile %1$d: keine Wiederholungen oder Zeit</string>
+    <string name="csv_issue_foreign_kind">Zeile %1$d: nicht hinzugefügt, weil \"%2$s\" bereits eine Übung der anderen Art ist (Wiederholungen oder Zeit)</string>
 </resources>

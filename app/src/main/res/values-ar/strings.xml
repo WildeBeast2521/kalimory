@@ -1323,7 +1323,7 @@
     <string name="share_issue_unknown_loop">%1$s: معرّف الحلقة %2$s غير موجود في الملف</string>
     <string name="share_export_complete">تم التصدير. التمارين: %1$d، البرامج: %2$d، الفواصل: %3$d</string>
     <string name="share_import_error">تعذر الاستيراد: %1$s</string>
-    <string name="file_too_large">الملف كبير جدًا: %1$d ميغابايت (الحد %2$d ميغابايت)</string>
+    <string name="file_too_large">الملف أكبر من %1$d ميغابايت</string>
     <string name="wrong_file_type">نوع الملف غير صحيح: %1$s وليس %2$s</string>
     <string name="delete_group_title">حذف هذه المجموعة؟</string>
     <string name="delete_exercise_title">حذف هذا التمرين؟</string>
@@ -1409,4 +1409,11 @@
     <string name="tour_todo_items_what">يمكن أن تضم مهمة واحدة عدة تمارين أو مجموعات أو برامج.</string>
     <string name="tour_todo_items_how">تكتمل عند اكتمال كل عنصر. لكل عنصر زر «ابدأ» الخاص به.</string>
     <string name="tour_todo_items_use">عند الإضافة إلى قائمة المهام، اختر عنصرين أو أكثر ثم اضغط «إضافة كمهمة واحدة».</string>
+    <string name="file_unreadable">تعذّرت قراءة هذا الملف</string>
+    <string name="backup_failure_invalid">هذا الملف ليس نسخة احتياطية صالحة من Kalimory أو أنه تالف.</string>
+    <string name="backup_failure_newer">أُنشئت هذه النسخة الاحتياطية بإصدار أحدث من Kalimory. حدّث التطبيق لاستعادتها.</string>
+    <string name="csv_issue_foreign_date">السطر %1$d: يتعذّر قراءة التاريخ \"%2$s\"</string>
+    <string name="csv_issue_no_name">السطر %1$d: لا يوجد اسم للتمرين</string>
+    <string name="csv_issue_no_value">السطر %1$d: لا توجد تكرارات أو مدة</string>
+    <string name="csv_issue_foreign_kind">السطر %1$d: لم يُضف لأن \"%2$s\" تمرين موجود بالفعل من النوع الآخر (تكرارات أو مدة)</string>
 </resources>

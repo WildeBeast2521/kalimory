@@ -1248,7 +1248,7 @@
     <string name="share_issue_unknown_loop">%1$s: ідентифікатора циклу %2$s немає у файлі</string>
     <string name="share_export_complete">Експортовано. Вправ: %1$d, програм: %2$d, інтервальних: %3$d</string>
     <string name="share_import_error">Не вдалося імпортувати: %1$s</string>
-    <string name="file_too_large">Файл завеликий: %1$d МБ (ліміт %2$d МБ)</string>
+    <string name="file_too_large">Файл більший за %1$d МБ</string>
     <string name="wrong_file_type">Неправильний тип файлу: %1$s замість %2$s</string>
     <string name="delete_group_title">Видалити цю групу?</string>
     <string name="delete_exercise_title">Видалити цю вправу?</string>
@@ -1330,4 +1330,11 @@
     <string name="tour_todo_items_what">В одному завданні може бути кілька вправ, груп або програм.</string>
     <string name="tour_todo_items_how">Воно виконане, коли виконано кожен пункт. У кожного пункту своя кнопка запуску.</string>
     <string name="tour_todo_items_use">Додаючи до списку завдань, виберіть два пункти або більше й натисніть «Додати одним завданням».</string>
+    <string name="file_unreadable">Не вдалося прочитати цей файл</string>
+    <string name="backup_failure_invalid">Цей файл не є коректною резервною копією Kalimory або пошкоджений.</string>
+    <string name="backup_failure_newer">Цю резервну копію створено новішою версією Kalimory. Оновіть застосунок, щоб відновити її.</string>
+    <string name="csv_issue_foreign_date">Рядок %1$d: не вдається прочитати дату \"%2$s\"</string>
+    <string name="csv_issue_no_name">Рядок %1$d: немає назви вправи</string>
+    <string name="csv_issue_no_value">Рядок %1$d: немає ні повторень, ні часу</string>
+    <string name="csv_issue_foreign_kind">Рядок %1$d: не додано, бо \"%2$s\" уже є вправою іншого виду (повторення або час)</string>
 </resources>

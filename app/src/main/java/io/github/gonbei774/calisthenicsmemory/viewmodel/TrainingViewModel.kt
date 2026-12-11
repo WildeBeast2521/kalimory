@@ -27,6 +27,7 @@ import io.github.gonbei774.calisthenicsmemory.data.TodoItem
 import io.github.gonbei774.calisthenicsmemory.data.TodoTask
 import io.github.gonbei774.calisthenicsmemory.data.Rotation
 import io.github.gonbei774.calisthenicsmemory.widget.NextWorkoutWidget
+import io.github.gonbei774.calisthenicsmemory.widget.WidgetItem
 import io.github.gonbei774.calisthenicsmemory.widget.WidgetRotationEntry
 import io.github.gonbei774.calisthenicsmemory.widget.WidgetSnapshot
 import io.github.gonbei774.calisthenicsmemory.widget.WidgetTodo
@@ -1139,23 +1140,22 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
                 val intervalNames = (values[4] as List<IntervalProgram>).associate { it.id to it.name }
                 val last = values[5] as LastDone
                 val itemsByTask = values[6] as Map<Long, List<TodoItem>>
-                val todayText = AppClock.today().toString()
                 val programNames = programList.associate { it.id to it.name }
                 WidgetSnapshot(
                     todos = tasks.mapNotNull { t ->
-                        // An entry with several items offers its first item that is not ticked yet.
-                        val items = itemsByTask[t.id].orEmpty()
-                        val open = items.firstOrNull { if (t.isRepeating()) it.lastCompletedDate != todayText else it.lastCompletedDate == null }
-                        val type = open?.type ?: t.type
-                        val ref = open?.referenceId ?: t.referenceId
-                        val name = when (type) {
+                        fun nameOf(type: String, ref: Long) = when (type) {
                             TodoTask.TYPE_EXERCISE -> exerciseNames[ref]
                             TodoTask.TYPE_GROUP -> groupNames[ref]
                             TodoTask.TYPE_PROGRAM -> programNames[ref]
                             TodoTask.TYPE_INTERVAL -> intervalNames[ref]
                             else -> null
                         }
-                        name?.let { WidgetTodo(type, ref, it, t.repeatDays, t.lastCompletedDate) }
+                        // All items go in; the widget picks the first one not ticked on the day it draws.
+                        val items = itemsByTask[t.id].orEmpty().mapNotNull { i ->
+                            nameOf(i.type, i.referenceId)?.let { WidgetItem(i.type, i.referenceId, it, i.lastCompletedDate) }
+                        }
+                        nameOf(t.type, t.referenceId)?.let { WidgetTodo(t.type, t.referenceId, it, t.repeatDays, t.lastCompletedDate, items) }
+                            ?: items.firstOrNull()?.let { WidgetTodo(it.type, it.referenceId, it.name, t.repeatDays, t.lastCompletedDate, items) }
                     },
                     rotation = Rotation.members(programList).mapNotNull { id ->
                         programNames[id]?.let { WidgetRotationEntry(id, it, last.programStarts[id]) }

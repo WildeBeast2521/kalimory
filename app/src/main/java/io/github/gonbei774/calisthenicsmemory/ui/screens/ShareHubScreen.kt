@@ -50,6 +50,7 @@ fun ShareHubScreen(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    val unreadableText = stringResource(R.string.file_unreadable)
 
     var showShareImportPreview by remember { mutableStateOf(false) }
     var showShareImportResult by remember { mutableStateOf(false) }
@@ -72,21 +73,11 @@ fun ShareHubScreen(
                     withContext(Dispatchers.IO) {
                         val fileName = context.contentResolver.query(uri, null, null, null, null)?.use { cursor ->
                             val nameIndex = cursor.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME)
-                            cursor.moveToFirst()
-                            cursor.getString(nameIndex)
+                            if (nameIndex >= 0 && cursor.moveToFirst()) cursor.getString(nameIndex) else null
                         } ?: "unknown.json"
 
-                        val maxSize = 50 * 1024 * 1024 // 50MB
-                        val jsonData = context.contentResolver.openInputStream(uri)?.use { inputStream ->
-                            val bytes = inputStream.readBytes()
-                            if (bytes.size > maxSize) {
-                                withContext(Dispatchers.Main) {
-                                    viewModel.showSnackbar(UiMessage.FileTooLarge(bytes.size / (1024 * 1024), 50))
-                                }
-                                return@withContext
-                            }
-                            bytes.decodeToString()
-                        } ?: ""
+                        // Read with a limit, so a huge file is refused instead of filling the memory.
+                        val jsonData = BackupFileIo.readUtf8(openStream = { context.contentResolver.openInputStream(uri) })
 
                         if (jsonData.isNotEmpty()) {
                             val fileType = viewModel.detectJsonFileType(jsonData)
@@ -113,10 +104,13 @@ fun ShareHubScreen(
                             }
                         }
                     }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: BackupSizeLimitException) {
+                    viewModel.showSnackbar(UiMessage.FileTooLarge(BackupFileIo.MAX_BACKUP_BYTES / (1024 * 1024)))
                 } catch (e: Exception) {
-                    withContext(Dispatchers.Main) {
-                        android.util.Log.e("ShareHubScreen", "Failed to read share import file", e)
-                    }
+                    android.util.Log.e("ShareHubScreen", "Failed to read share import file", e)
+                    viewModel.showSnackbar(UiMessage.ImportError(unreadableText))
                 } finally {
                     isLoading = false
                 }

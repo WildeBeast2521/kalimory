@@ -1262,7 +1262,7 @@
     <string name="share_issue_unknown_loop">%1$s: el id de bucle %2$s no está en el archivo</string>
     <string name="share_export_complete">Exportado. Ejercicios: %1$d, programas: %2$d, intervalos: %3$d</string>
     <string name="share_import_error">No se pudo importar: %1$s</string>
-    <string name="file_too_large">El archivo es demasiado grande: %1$d MB (el límite es %2$d MB)</string>
+    <string name="file_too_large">El archivo supera los %1$d MB</string>
     <string name="wrong_file_type">Tipo de archivo incorrecto: %1$s en lugar de %2$s</string>
     <string name="delete_group_title">¿Eliminar este grupo?</string>
     <string name="delete_exercise_title">¿Eliminar este ejercicio?</string>
@@ -1342,4 +1342,11 @@
     <string name="tour_todo_items_what">Una tarea puede contener varios ejercicios, grupos o programas.</string>
     <string name="tour_todo_items_how">Está hecha cuando lo está cada elemento. Cada elemento tiene su propio Empezar.</string>
     <string name="tour_todo_items_use">Al añadir a la lista de tareas, elige dos o más y pulsa Añadir como una sola tarea.</string>
+    <string name="file_unreadable">No se pudo leer este archivo</string>
+    <string name="backup_failure_invalid">Este archivo no es una copia de seguridad válida de Kalimory o está dañado.</string>
+    <string name="backup_failure_newer">Esta copia de seguridad se hizo con una versión más reciente de Kalimory. Actualiza la app para restaurarla.</string>
+    <string name="csv_issue_foreign_date">Línea %1$d: no se puede leer la fecha \"%2$s\"</string>
+    <string name="csv_issue_no_name">Línea %1$d: falta el nombre del ejercicio</string>
+    <string name="csv_issue_no_value">Línea %1$d: no hay repeticiones ni tiempo</string>
+    <string name="csv_issue_foreign_kind">Línea %1$d: no se añadió, porque \"%2$s\" ya es un ejercicio del otro tipo (repeticiones o tiempo)</string>
 </resources>
