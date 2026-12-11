@@ -32,11 +32,12 @@ What the app protects and from whom, so a report can say which part it concerns.
 - **What is worth protecting:** a person's training history and plans, and their backup files. Nothing else
   (no account, no payment, no location) is held.
 - **Where data can enter:** only files the person chooses (a backup, a CSV file, a shared file or a recovery
-  file) through the system file picker. There is no network input, and nothing arrives from another app unless
-  the person shares it to Kalimory. Every file is checked before it is used; a bad file is refused and the
+  file) through the system file picker. There is no network input, and nothing arrives from another app: the
+  app accepts no shared content. Every file is checked before it is used; a bad file is refused and the
   existing data is left alone.
-- **Where data can leave:** only files and share sheets the person starts, and a crash report the person
-  chooses to share. Nothing is sent automatically, and the release build has no internet permission.
+- **Where data can leave:** only files and share sheets the person starts, a program the person prints or saves as PDF
+  (it goes to Android's print service), the short cue lines the phone's text-to-speech engine speaks if
+  the person turns spoken cues on, and a crash report the person chooses to share. Nothing is sent automatically, and the release build has no internet permission.
 - **What the app defends against:** malformed or hostile files, another app reading its data, and data
   appearing somewhere the person did not send it.
 - **What it does not defend against:** a rooted or already compromised phone, someone with the unlocked phone,

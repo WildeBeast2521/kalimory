@@ -35,6 +35,8 @@ app/src/main/java/io/github/gonbei774/calisthenicsmemory/
   viewmodel/   TrainingViewModel and the backup service
   ui/          Compose screens (ui/screens), shared components (ui/components), theme
   service/     Foreground timer service (specialUse)
+  widget/      Home-screen widget and Quick Settings rest tile
+  util/        Small helpers (language context, printing)
   workout/     Workout state machine, plans, checkpoints; pure and unit-tested
 app/schemas/   Exported Room schemas: migration-test inputs, never edited by hand
 app/src/test/          JVM unit tests
@@ -78,8 +80,8 @@ application ID changed.
   run `scripts/update-dependency-verification.sh` (needs the emulator; after a failed download add `--resume` to carry on) and review the diff: every
   changed entry must belong to the update. Never trust a group or delete the file to get past a
   failure.
-- **Screenshots.** `app/src/test/screenshots` holds golden images of the shared components and
-  the four main screens in Light, Dark and AMOLED; `testDebugUnitTest` fails when one changes.
+- **Screenshots.** `app/src/test/screenshots` holds golden images of the shared components, the
+  main screens and the release tour pictures in Light, Dark and AMOLED; `testDebugUnitTest` fails when one changes.
   Screens read "today" through `AppClock`, which the tests fix to a set date. After a deliberate visual
   change, run `./gradlew recordRoborazziDebug`, look at every changed image and commit them with
   the change. Never re-record to make an unexplained difference pass.
@@ -118,7 +120,7 @@ Check every new or changed screen against this list; the tests named enforce it 
   AMOLED; wallpaper colours go through `withReadableText`.
 - **Right to left and TalkBack.** Check the screen in Arabic, and that TalkBack reads it in order.
 - **Tests.** Add a new screen to `ScreenCatalogue` (`ScreenCatalogueCoverageTest` fails without it; it is
-  audited at 200 % in en, de, ru and ar, and an accepted problem goes in `ScreenCatalogueKnown` with a
+  audited at 200 % in en, de, ru and ar and the two pseudo-locales, and an accepted problem goes in `ScreenCatalogueKnown` with a
   reason, never to hide a new one), and to `MainScreenAccessibilityTest`/`LargeTextTest` or
   `WorkoutScreensAccessibilityTest` (tap targets via `tapTargetProblems`, text via `textFitProblems`);
   `CalmPaletteContrastTest` covers the colours.
@@ -173,17 +175,18 @@ deterministic and offline. A known flaky test is named in the release log, never
 
 The first Kalimory release is 1.0.0 (versionCode 1). For a release:
 
-1. Bump `versionCode` (always +1) and `versionName` in `app/build.gradle.kts`. A minor release also needs its
-   release tour pages in `data/ReleaseTour.kt` (strings in every locale, a scene for a new picture): the
-   What's new sheet offers them after the update. `ReleaseTourTest` and `scripts/release-checks.sh` fail
-   without a page for the milestone. For a minor release
-   (x.y.0), first regenerate the Baseline Profile on the API 29 emulator with
-   `./gradlew :app:generateReleaseBaselineProfile` and commit the changed
-   `app/src/release/generated/baselineProfiles/` files, so the new screens start fast too. With
-   Benchmark 1.5 the task can report "No baseline profile rules were generated" and leave the two
-   files deleted: the generator writes only `…-startup-prof.txt` under
-   `baselineprofile/build/outputs/connected_android_test_additional_output/`. Copy that file over
-   both `baseline-prof.txt` and `startup-prof.txt` (they were always identical).
+1. Bump `versionCode` (always +1) and `versionName` in `app/build.gradle.kts`. A minor release (x.y.0) also needs:
+   - Its release tour pages in `data/ReleaseTour.kt` (strings in every locale, a scene for a new picture): the
+     What's new sheet offers them after the update. `ReleaseTourTest` and `scripts/release-checks.sh` fail
+     without a page for the milestone. Record the new tour pictures with `./gradlew recordRoborazziDebug` and
+     commit them.
+   - A regenerated Baseline Profile, so the new screens start fast too: run
+     `./gradlew :app:generateReleaseBaselineProfile` on the API 29 emulator (online, so Gradle can resolve
+     everything) and commit the changed `app/src/release/generated/baselineProfiles/` files. With
+     Benchmark 1.5 the task can report "No baseline profile rules were generated" and leave the two
+     files deleted: the generator writes only `…-startup-prof.txt` under
+     `baselineprofile/build/outputs/connected_android_test_additional_output/`. Copy that file over
+     both `baseline-prof.txt` and `startup-prof.txt` (they were always identical).
 2. Date the CHANGELOG entry (`## [x.y.z] - YYYY-MM-DD`), keep an empty `## [Unreleased]` above it,
    then run `python3 -I scripts/changelog-links.py`, which rewrites the link definitions at the
    bottom. Add
@@ -215,9 +218,7 @@ SHA-256 is in `.github/release-certificate.sha256`; a release signed with any ot
 
 ## Changelog and release notes
 
-One standard, for every release:
-
-The app also shows this file in its "What's new" sheet, one more reason to keep each bullet short.
+One standard, for every release. The app also shows `CHANGELOG.md` in its "What's new" sheet, one more reason to keep each bullet short:
 
 - `CHANGELOG.md` follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) and Semantic
   Versioning. The latest version comes first, under an `## [Unreleased]` section that is always
