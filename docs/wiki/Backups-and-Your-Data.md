@@ -1,24 +1,33 @@
 # Backups and your data
 
-Your workouts live only on your phone. If the phone is lost or the app is removed, they are gone unless you have a backup. Make one regularly, and keep a copy somewhere other than the phone.
+Your workouts live only on your phone. If the phone is lost or the app is removed, they are gone unless you have a backup. Make one regularly, and keep a copy somewhere other than the phone. Settings shows a reminder when you have history and no recent backup.
 
-## Complete backup (JSON)
+## Full backup (JSON)
 
-Settings › Data Management › Complete Backup (JSON) exports everything: exercises, groups, programs, interval routines and history. Settings shows when you last made one.
+Settings › Your data › Full backup › Export data saves everything you recorded: exercises, groups, programs, intervals, To Dos, body weights and history. Settings shows when you last made one. App settings such as the theme, sounds and What I own are not included.
 
-A complete backup also keeps warm-up marks and effort ratings, the muscles you chose for your own exercises, your body weights and each exercise's share of body weight. A backup that holds them can only be restored by version 1.2 or later; older versions refuse it rather than lose them.
+A full backup also keeps warm-up marks and effort ratings, the muscles you chose for your own exercises, each exercise's share of body weight, each program's place in the rotation, and To Dos with several items. A backup made by version 1.4.0 can only be restored by 1.4.0 or later; older versions refuse it rather than lose data.
 
-Importing a complete backup replaces all your data, so the app first asks you to save a backup of your current data. Import becomes available once that backup is saved and checked. On a phone with no data yet, as when moving to a new phone, the import starts straight away.
+Restore backup replaces all your data. After you pick the file, the app shows what it holds. The next step warns that your current data will be deleted and offers Backup & continue, which saves a copy of it first. Saving one first is recommended.
 
-## CSV
+## CSV files
 
-CSV export and import cover groups, exercises and records, for use in a spreadsheet. CSV import adds to your data and skips what is already there; it never replaces anything. Dates are written as 2026-10-08 and times as 07:30. An input template helps you prepare records to import. The records file also carries warm-up marks, effort ratings and, for a one-sided exercise, each side's own weight, assistance and distance, in optional last columns; the exercises file carries the muscles you chose for your own exercises. Older files import as before, and older app versions ignore the new columns. The body weight list has its own CSV file (a date and kg), and CSV files can also import an openScale CSV export, read by its date and weight columns as kilograms, with a preview and an undo of the latest import. The same import reads workout exports from Strong and Hevy (weights in kg or lb, each set at its own start time). Exercises are matched by name and missing ones are created; sets already in History are skipped, so importing a file twice adds nothing. A FitNotes export is read too; it has no time of day, so its sets are kept by day (stored at 00:00, marked as day-only) and a day is one workout.
+Settings › Your data › CSV files exports and imports groups, exercises and records, for use in a spreadsheet. CSV import recognises the type of file by itself and adds to your data; it skips what is already there and never replaces anything.
+
+- **Groups, exercises and records.** Dates are written as 2026-10-08 and times as 07:30. An input template helps you prepare records to import. The records file also carries warm-up marks, effort ratings and, for a one-sided exercise, each side's own weight, assistance and distance, in optional last columns. The exercises file carries the muscles you chose for your own exercises. Older files import as before, and older app versions ignore the new columns.
+- **Body weight.** The body weight list has its own CSV file (a date and kg). An openScale CSV export is read by its date and weight columns as kilograms, with a preview and an undo of the latest import.
+- **Strong and Hevy.** Weights in kg or lb are read, and each set keeps its own start time. Exercises are matched by name and missing ones are created. Sets already in History are skipped, so importing a file twice adds nothing.
+- **FitNotes.** The export has no time of day, so its sets are kept by day (stored at 00:00, marked as day-only) and a day is one workout.
+
+## Share
+
+Settings › Your data › Share saves your programs and exercises to a file you can send to someone else, and reads a file someone sent you.
 
 ## Recovery files
 
-If the database ever cannot be opened, the app shows a recovery screen instead of starting empty. From there, or from Settings › Complete Backup, you can export a recovery file or restore from one. A restore keeps your current data inside the app, in case you need it back.
+If the database ever cannot be opened, the app shows a recovery screen instead of starting empty. From there you can export the database files. To restore them later, use Restore from a recovery file on that screen or in Settings › Your data › Full backup. A restore keeps your current data inside the app, in case you need it back.
 
 ## Moving to a new phone
 
-1. On the old phone, make a complete backup and copy the file to the new phone.
-2. On the new phone, install the app and import the backup.
+1. On the old phone, make a full backup and copy the file to the new phone.
+2. On the new phone, install the app and restore the backup.

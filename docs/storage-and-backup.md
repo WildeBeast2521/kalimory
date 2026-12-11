@@ -12,6 +12,7 @@ and every file moves through the Storage Access Framework or a share sheet that 
   committed schema file is never edited.
 - **Settings** live in SharedPreferences, not in the database. They are **not** part of a backup: restoring on a
   new phone starts with default settings. The Backup screen says so.
+- **The widget** keeps its own copy of the To Do names and the rotation in SharedPreferences, so it never opens the database.
 - **Crash reports** are kept on the phone and offered for sharing on the next launch. They are left out of
   Android's own backup and are never sent automatically.
 
@@ -19,10 +20,12 @@ and every file moves through the Storage Access Framework or a share sheet that 
 
 | File | Written by | Read by | What it does on import |
 | --- | --- | --- | --- |
-| Full backup (JSON) | Settings › Your data › Full backup | Restore backup | Replaces **all** current data, after the person has saved a backup of what is there |
+| Full backup (JSON) | Settings › Your data › Full backup › Export data | Restore backup | Replaces **all** current data, after a preview and a warning that offers to save a backup of what is there first |
 | CSV (groups, exercises, records, body weight) | CSV files | CSV files | Adds to the data and skips what is already there; never replaces |
+| Strong, Hevy or FitNotes CSV | the other app | CSV files › CSV import (detected by itself) | Adds workouts; exercises are matched by name and created if missing; sets already in history are skipped; FitNotes sets are stored at 00:00 and marked day-only |
 | Shared file (groups, exercises, programs, interval programs) | Share | Share | Adds what it holds, after checking its format version; a file from a newer format is refused |
-| Recovery file (a zip of the database) | the recovery screen, or the Backup screen | the same | Restores the raw database, but only once the unpacked copy opens, passes SQLite's integrity check and has a supported version; the current files are moved aside to a `before-restore` folder, never deleted |
+| Recovery file (a zip of the database) | the recovery screen | the recovery screen, or Full backup | Restores the raw database, but only once the unpacked copy opens, passes SQLite's integrity check and has a supported version; the current files are moved aside to a `before-restore` folder, never deleted |
+| Program sheet | Program menu › Print or save as PDF | none | Goes to Android's print service; nothing is stored |
 
 The records CSV has one row per set (valueRight, valueLeft and one weight, assistance and distance). Its last five columns are optional on import: warmUp, effortLeft, and weightLeftG, assistanceLeftG, distanceLeftCm, the left side's own values for a one-sided set. An empty cell means the same as the right side, and a file without the columns reads as before.
 
@@ -42,9 +45,9 @@ warm-up marks and effort ratings) is refused by that older version rather than s
    refused with a message that says what is wrong, and the existing data is left as it was. Every message is a
    resource in every language the app ships: the importers return `ImportIssue` values (a string resource and its
    arguments), and the screen turns them into text, so a new reason is a new string, not an English sentence.
-4. **Restore needs a verified backup first**, unless the database is empty. The Import button is enabled only
-   after a backup of the current data has been written, read back byte for byte, and parsed as a valid backup
-   (`BackupFileIo.writeAndVerify`). Do not bypass it.
+4. **Restore offers a verified backup first.** The overwrite warning offers Backup & continue, which writes the
+   current data, reads it back byte for byte and parses it (`BackupFileIo.writeAndVerify`) before the restore goes
+   on. Restore itself is not blocked; keep the warning and the offer.
 5. **Additive formats.** A new field is optional on read, so older files still load. A change that older app
    versions cannot hold bumps the backup version and is listed under **Changed** or **Fixed** in the changelog,
    because it breaks what a user may have.
@@ -55,6 +58,7 @@ warm-up marks and effort ratings) is refused by that older version rather than s
 - `viewmodel/BackupService.kt`: building, validating and restoring the JSON backup.
 - `data/BackupDao.kt`: the database snapshot and the row counts the restore preview shows.
 - `data/RecoveryRestore.kt`: the recovery screen's export and restore.
-- `viewmodel/CsvTransfer.kt` and `viewmodel/CommunityShare.kt`: CSV and shared files.
+- `viewmodel/CsvTransfer.kt` and `viewmodel/ForeignWorkoutCsv.kt`: CSV files, and the Strong, Hevy and FitNotes imports.
+- `viewmodel/CommunityShare.kt` and `viewmodel/CommunityShareImporter.kt`: shared files.
 - `app/src/test` and `app/src/androidTest`: backup, CSV and share round-trip tests; run them with the full check
   in `AGENTS.md` after any change here.
