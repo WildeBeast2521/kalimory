@@ -45,6 +45,7 @@ import io.github.gonbei774.calisthenicsmemory.ui.theme.*
 import io.github.gonbei774.calisthenicsmemory.ui.UiMessage
 import io.github.gonbei774.calisthenicsmemory.util.PrintResult
 import io.github.gonbei774.calisthenicsmemory.util.SearchUtils
+import io.github.gonbei774.calisthenicsmemory.data.TodoTask
 import io.github.gonbei774.calisthenicsmemory.util.printProgram
 import kotlinx.coroutines.launch
 import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel
@@ -64,8 +65,13 @@ fun ProgramListScreen(
     val scope = rememberCoroutineScope()
     val rotation = remember(programs) { Rotation.members(programs) }
     var planDaysFor by remember { mutableStateOf<Long?>(null) }
+    val todoTasks by viewModel.todoTasks.collectAsState()
+    val todoItems by viewModel.todoItems.collectAsState()
     planDaysFor?.let { id ->
-        RepeatSheet(onSave = { days -> viewModel.planProgramDays(id, days); planDaysFor = null }, onDismiss = { planDaysFor = null })
+        // The days already saved are shown selected: the program's own To Do entry (one holding only this program).
+        val saved = todoTasks.firstOrNull { it.type == TodoTask.TYPE_PROGRAM && it.referenceId == id && todoItems[it.id].orEmpty().size <= 1 }
+            ?.let { TodoTask.parseRepeatDays(it.repeatDays).toSet() }.orEmpty()
+        RepeatSheet(onSave = { days -> viewModel.planProgramDays(id, days); planDaysFor = null }, onDismiss = { planDaysFor = null }, initialDays = saved)
     }
     val programSummaries = rememberProgramSummaries(viewModel, programs, exercises)
     // The names of each program's exercises, so a search finds a program by them (#278).
