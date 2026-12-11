@@ -16,6 +16,7 @@
 
         <TextView
             android:id="@+id/widget_label"
+            android:text="@string/today_next_up"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:maxLines="1"
@@ -24,6 +25,7 @@
 
         <TextView
             android:id="@+id/widget_name"
+            android:text="@string/widget_next_label"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:maxLines="2"
@@ -34,6 +36,7 @@
 
     <Button
         android:id="@+id/widget_button"
+        android:text="@string/today_start"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"

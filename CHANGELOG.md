@@ -28,6 +28,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Fixed
 
+- The Quick Settings rest timer opens after you unlock the phone, and the widget shows a readable preview. ([#443](https://github.com/WildeBeast2521/kalimory/pull/443))
 - Printing a program works when the app language is set in Settings, and the widget's Open today button shows Today. ([#442](https://github.com/WildeBeast2521/kalimory/pull/442))
 - A superset or loop added in the program editor stays where you put it, not at the top. ([#428](https://github.com/WildeBeast2521/kalimory/pull/428))
 - The tour of new features shows only the pages of the version you have, not older versions. ([#426](https://github.com/WildeBeast2521/kalimory/pull/426))
