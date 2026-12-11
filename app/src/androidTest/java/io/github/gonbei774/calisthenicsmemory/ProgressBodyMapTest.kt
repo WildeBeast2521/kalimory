@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory
 
+import io.github.gonbei774.calisthenicsmemory.util.AppClock
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
@@ -51,7 +52,7 @@ class ProgressBodyMapTest {
             Exercise(name = "Body map test ${System.nanoTime()}", type = "Dynamic", catalogId = step.id)
         )
         database.trainingRecordDao().insertRecord(
-            TrainingRecord(exerciseId = exerciseId, valueRight = 10, setNumber = 1, date = LocalDate.now().toString(), time = "07:00")
+            TrainingRecord(exerciseId = exerciseId, valueRight = 10, setNumber = 1, date = AppClock.today().toString(), time = "07:00")
         )
     }
 
@@ -86,7 +87,7 @@ class ProgressBodyMapTest {
                 Exercise(name = "Own neck work ${System.nanoTime()}", type = "Dynamic", primaryMuscles = linkedSetOf(Muscle.NECK))
             ).also {
                 database.trainingRecordDao().insertRecord(
-                    TrainingRecord(exerciseId = it, valueRight = 10, setNumber = 1, date = LocalDate.now().toString(), time = "07:05")
+                    TrainingRecord(exerciseId = it, valueRight = 10, setNumber = 1, date = AppClock.today().toString(), time = "07:05")
                 )
             }
         }

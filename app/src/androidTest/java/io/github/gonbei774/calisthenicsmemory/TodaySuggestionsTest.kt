@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory
 
+import io.github.gonbei774.calisthenicsmemory.util.AppClock
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasAnySibling
@@ -100,7 +101,7 @@ class TodaySuggestionsTest {
         ).performClick()
         rule.waitForIdle()
         rule.onNodeWithText(exerciseName).assertDoesNotExist()
-        assertTrue(step.chainId in prefs.dismissedChains(LocalDate.now().toString()))
+        assertTrue(step.chainId in prefs.dismissedChains(AppClock.today().toString()))
     }
 
     @Test
@@ -166,7 +167,7 @@ class TodaySuggestionsTest {
         val flat = step.working.value + 1
         runBlocking {
             listOf(21L, 14L, 7L).forEach { daysAgo ->
-                val date = LocalDate.now().minusDays(daysAgo).toString()
+                val date = AppClock.today().minusDays(daysAgo).toString()
                 database.trainingRecordDao().insertRecords((1..5).map { n ->
                     TrainingRecord(exerciseId = exerciseId, valueRight = flat, setNumber = n, date = date, time = "08:00")
                 })

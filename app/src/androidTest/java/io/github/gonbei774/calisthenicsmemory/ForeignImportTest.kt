@@ -52,4 +52,16 @@ class ForeignImportTest {
         assertEquals(listOf("DAY"), snapshot.workoutSessions.map { it.timePrecision.code })
         assertEquals(0, transfer.importForeignWorkouts(fit).successCount)
     }
+
+    @Test
+    fun aRowOfTheOtherKindIsReportedNotStoredAsAnEmptySet() = runBlocking {
+        // "Plank" is first seen as a timed set, so its later row with reps only cannot be stored as time.
+        val mixed = """Date,Workout Name,Duration,Exercise Name,Set Order,Weight,Reps,Distance,Seconds,Notes,Workout Notes,RPE
+2026-01-15 10:30:00,A,45m,Plank,1,0,0,0,60,,,
+2026-01-15 10:30:00,A,45m,Plank,2,0,5,0,0,,,
+"""
+        val report = transfer.importForeignWorkouts(mixed)
+        assertEquals(1, report.successCount)
+        assertEquals(1, report.errors.size)
+    }
 }

@@ -43,4 +43,17 @@ class WidgetSnapshotTest {
         val json = Json.encodeToString(WidgetSnapshot.serializer(), snapshot)
         assertEquals(snapshot, Json.decodeFromString(WidgetSnapshot.serializer(), json))
     }
+
+    private fun multi(days: String, vararg done: String?) = WidgetTodo(
+        TodoTask.TYPE_PROGRAM, 1, "First", days, null,
+        items = done.mapIndexed { n, d -> WidgetItem(TodoTask.TYPE_PROGRAM, n + 1L, if (n == 0) "First" else "Second", d) },
+    )
+
+    @Test fun `an entry with several items offers its first open item on the day it is drawn`() {
+        val snapshot = WidgetSnapshot(todos = listOf(multi("4,5", "2026-12-10", null)))
+        // Thursday: the first item is ticked, so the second is next.
+        assertEquals("Second", snapshot.nextUp(thursday, zone)?.name)
+        // The next day the tick is from yesterday, so the first item is offered again.
+        assertEquals("First", snapshot.nextUp(thursday.plusDays(1), zone)?.name)
+    }
 }

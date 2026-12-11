@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory
 
+import io.github.gonbei774.calisthenicsmemory.util.AppClock
 import android.app.Application
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -41,7 +42,7 @@ class HistoryReadersViewModelTest {
 
     // Synthetic data, unique per run.
     private val exerciseName = "Readers test ${System.nanoTime()}"
-    private val today = LocalDate.now()
+    private val today = AppClock.today()
     private var exerciseId = 0L
     private var sessionId = 0L
 

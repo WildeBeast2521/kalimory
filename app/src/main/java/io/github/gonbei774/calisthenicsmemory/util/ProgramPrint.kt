@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.util
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.content.pm.PackageManager
@@ -33,6 +34,13 @@ private class ResourceSheetStrings(private val context: Context) : SheetStrings 
     override fun estimate(minutes: Int) = context.getString(R.string.program_estimated_time, minutes)
     override fun printed(date: String) = context.getString(R.string.print_sheet_date, date)
 }
+
+/**
+ * The page being loaded for the sheet; held until it has been handed to the print service, then cleared, so the
+ * view cannot be collected before it prints and is not kept afterwards.
+ */
+@SuppressLint("StaticFieldLeak") // cleared as soon as print() has run, or when loading fails
+private var pendingView: WebView? = null
 
 /**
  * Opens the phone's print screen for a program, which also saves it as a PDF. The page is built from
@@ -70,6 +78,7 @@ fun printProgram(
     )
     return try {
         val webView = WebView(activity)
+        pendingView = webView // a view nothing else holds can be collected before its page finishes loading
         webView.settings.apply {
             javaScriptEnabled = false
             blockNetworkLoads = true // the app has no INTERNET permission; this is the only value that does not throw
@@ -78,14 +87,17 @@ fun printProgram(
         }
         webView.webViewClient = object : WebViewClient() {
             override fun onPageFinished(view: WebView, url: String?) {
-                // Printing earlier gives a blank page. The print job keeps the adapter, and so the view, alive.
+                // Printing earlier gives a blank page. The print job keeps the adapter, and so the view, alive
+                // once print() has run; until then pendingView does.
                 val manager = activity.getSystemService(Context.PRINT_SERVICE) as PrintManager
                 manager.print(program.name, view.createPrintDocumentAdapter(program.name), null)
+                pendingView = null
             }
         }
         webView.loadDataWithBaseURL(null, html, "text/html", "UTF-8", null)
         PrintResult.Started
     } catch (_: RuntimeException) {
+        pendingView = null
         PrintResult.Failed // no WebView provider, or it is being updated
     }
 }

@@ -103,7 +103,7 @@
     <string name="unit_seconds_short">s</string>
     <string name="sets_label_short">Sets:</string>
     <string name="interval_short">Rest:</string>
-    <!-- Challenge Screen -->
+    <!-- Best workout -->
     <string name="challenge_best">Best workout</string>
     <string name="challenge_target_label">Target</string>
     <string name="no_exercises_available">No exercises available</string>
@@ -151,7 +151,6 @@
     <string name="export_error">Export error: %s</string>
     <string name="import_complete">Import complete: %1$s, %2$s, %3$s</string>
     <string name="import_error">Import error: %s</string>
-    <!-- Workout Screen (if exists) -->
     <string name="workout_title">Workout</string>
     <string name="no_exercises_yet_workout">No exercises yet</string>
     <string name="no_group_workout">No group</string>
@@ -227,7 +226,6 @@
     <string name="difficulty_label">Difficulty</string>
     <string name="difficulty_hint">From 1 (easiest) to 10 (hardest), or not set</string>
     <string name="difficulty_not_set">Not set</string>
-    <!-- Additional missing strings -->
     <!-- Common Labels -->
     <string name="tab_list">List</string>
     <string name="tab_graph">Graph</string>
@@ -260,7 +258,6 @@
     <string name="avg_daily_volume">Avg daily volume</string>
     <string name="max_weight">Max weight</string>
     <string name="avg_weight">Avg weight</string>
-    <!-- Additional hardcoded strings that need to be moved -->
     <string name="delete_group_confirm_message">Delete \"%s\"?\nExercises in this group will be moved to \"No group\".</string>
     <string name="delete_exercise_confirm_title">Delete \"%s\"?</string>
     <string name="delete_exercise_record_count">Records to be deleted: %d</string>
@@ -286,9 +283,7 @@
     <string name="create_group_title">Create new group</string>
     <string name="add_exercise_title">Add new exercise</string>
     <!-- GraphView specific strings -->
-    <!-- Additional format strings for remaining hardcoded Japanese -->
     <string name="unknown_short">Unknown</string>
-    <!-- Remaining hardcoded strings migration -->
     <!-- ViewScreen & GraphView remaining strings -->
     <string name="right_short">Right</string>
     <string name="left_short">Left</string>
@@ -299,7 +294,7 @@
     <string name="csv_export_success">%1$s exported: %2$s</string>
     <string name="csv_template_exported">CSV template exported: %s</string>
     <string name="csv_empty">CSV file is empty</string>
-    <string name="csv_import_success">Successfully imported %s</string>
+    <string name="csv_import_success">Imported %s</string>
     <string name="csv_import_partial">Imported %1$s, %2$s</string>
     <string name="csv_import">CSV import</string>
     <string name="csv_import_description">Import groups, exercises, or records (auto-detected)</string>
@@ -332,11 +327,10 @@
     <string name="section_full_backup_description">Save and restore your exercises, records, programs, intervals and to-dos as a JSON file. Settings are not included. Use when changing devices.</string>
     <string name="section_partial_data_management">CSV files</string>
     <string name="section_partial_data_management_description">For data exchange with other apps and spreadsheets.\nExport and import groups, exercises, and records individually via CSV.</string>
-    <!-- Legacy key for compatibility -->
-    <!-- Favorites -->
-    <string name="favorite">Favorite</string>
-    <string name="add_to_favorites">Add to favorites</string>
-    <string name="remove_from_favorites">Remove from favorites</string>
+    <!-- Favourites -->
+    <string name="favorite">Favourite</string>
+    <string name="add_to_favorites">Add to favourites</string>
+    <string name="remove_from_favorites">Remove from favourites</string>
     <!-- Language Settings -->
     <string name="section_language">Language</string>
     <string name="language_setting">Language</string>
@@ -382,7 +376,7 @@
     <string name="timer_settings_description">Configure timers for this exercise. Leave blank to use default settings.</string>
     <string name="rep_duration_seconds">Seconds per rep (sets the counting pace)</string>
     <string name="rest_interval_seconds">Rest between sets (seconds)</string>
-    <!-- Tracking Settings (v1.9) -->
+    <!-- Tracking settings -->
     <string name="tracking_settings_optional">Tracking settings (optional)</string>
     <string name="track_distance">Track distance</string>
     <string name="track_distance_description">Record distance (cm) for each set</string>
@@ -438,7 +432,7 @@
     <string name="body_weight_none_yet">No body weight is recorded yet, so the share of body weight is not counted.</string>
     <string name="heaviest_load_per_body_weight">Heaviest load per body weight</string>
     <string name="csv_export_body_weights_description">Export the body weight list, date and kg</string>
-    <string name="csv_issue_body_weight_percent">Line %1$d: invalid bodyWeightPercent \"%2$s\"</string>
+    <string name="csv_issue_body_weight_percent">Line %1$d: the share of body weight \"%2$s\" must be 1 to 100</string>
     <string name="share_issue_body_weight_percent">%1$s: the share of body weight must be from 1 to 100, not %2$d</string>
     <string name="body_weight_issue_columns">The file needs a date column and a weight column</string>
     <!-- 2026-11-11 is an example of an ISO date, not a range of numbers. -->
@@ -687,8 +681,8 @@
     <string name="share_section_description">Share your programs and exercises with others</string>
     <string name="share_export_title">Export for sharing</string>
     <string name="share_export_description">Select programs and exercises to share</string>
-    <string name="share_import_title">Import shared JSON file</string>
-    <string name="share_import_description">Import programs and exercises from a shared JSON file</string>
+    <string name="share_import_title">Import a shared file</string>
+    <string name="share_import_description">Add programs and exercises from a file someone shared with you</string>
     <string name="share_export_screen_title">Share export</string>
     <string name="share_export_preview_title">Export preview</string>
     <string name="share_export_button">Export</string>
@@ -707,7 +701,7 @@
     <string name="share_no_exercises">No exercises</string>
     <string name="share_exercise_auto_included">Auto-included from program/interval</string>
     <string name="share_ungrouped">Ungrouped</string>
-    <string name="share_import_dialog_title">Import shared JSON file</string>
+    <string name="share_import_dialog_title">Import a shared file</string>
     <string name="share_import_preview_new">New (will be added)</string>
     <string name="share_import_preview_exists">Already exists (will be skipped)</string>
     <string name="share_import_preview_nothing">All items already exist. Nothing will be added.</string>
@@ -717,7 +711,7 @@
     <string name="share_import_errors">Errors (%1$d)</string>
     <string name="import_anomalies_notice">Items that do not match what the app writes: %1$d. They will be imported unchanged.</string>
     <string name="db_unavailable_title">Your training data could not be opened</string>
-    <string name="db_unavailable_unsupported">This database (version %1$d) was created by an app version this build cannot upgrade. Nothing was changed or deleted.</string>
+    <string name="db_unavailable_unsupported">This database (version %1$d) comes from a newer version of Kalimory. Update the app to open it. Nothing was changed or deleted.</string>
     <string name="db_unavailable_open_failed">The database could not be opened. Nothing was deleted.</string>
     <string name="db_unavailable_corruption_reported">The database reported damage earlier. A copy of the damaged files was kept. Some data may fail to load.</string>
     <string name="db_unavailable_export_hint">Export the database files and keep them safe. Do not uninstall the app or clear its storage: that would erase the data.</string>
@@ -1190,7 +1184,7 @@
     <string name="csv_issue_required">Line %1$d: the name, type or laterality is missing</string>
     <string name="csv_issue_type">Line %1$d: invalid type \"%2$s\" (must be Dynamic or Isometric)</string>
     <string name="csv_issue_laterality">Line %1$d: invalid laterality \"%2$s\" (must be Bilateral or Unilateral)</string>
-    <string name="csv_issue_catalog_id">Line %1$d: invalid catalogId \"%2$s\"</string>
+    <string name="csv_issue_catalog_id">Line %1$d: the catalogue step \"%2$s\" is unknown</string>
     <string name="csv_issue_unknown_muscle">Line %1$d: unknown muscle \"%2$s\"</string>
     <string name="csv_issue_text">Line %1$d: %2$s</string>
     <string name="csv_issue_record_columns">Line %1$d: not enough columns</string>
@@ -1219,9 +1213,9 @@
     <string name="share_issue_name_long">%1$s: the name is too long (at most %2$d)</string>
     <string name="share_issue_invalid_type">%1$s: invalid type \"%2$s\"</string>
     <string name="share_issue_invalid_laterality">%1$s: invalid laterality \"%2$s\"</string>
-    <string name="share_issue_invalid_catalog">%1$s: invalid catalogId \"%2$s\"</string>
+    <string name="share_issue_invalid_catalog">%1$s: the catalogue step \"%2$s\" is unknown</string>
     <string name="share_issue_range">%1$s: %2$s must be from %3$d to %4$d</string>
-    <string name="share_issue_dup_catalog">%1$s: the catalogId \"%2$s\" is used twice</string>
+    <string name="share_issue_dup_catalog">%1$s: the catalogue step \"%2$s\" is used twice</string>
     <string name="share_issue_unknown_muscle">%1$s: unknown muscle \"%2$s\"</string>
     <string name="share_issue_dup_exercise">%1$s: the exercise \"%2$s\" appears twice</string>
     <string name="share_issue_dup_program">%1$s: the program name \"%2$s\" is used twice</string>
@@ -1232,7 +1226,7 @@
     <string name="share_issue_unknown_loop">%1$s: the loop id %2$s is not in the file</string>
     <string name="share_export_complete">Exported. Exercises: %1$d, programs: %2$d, intervals: %3$d</string>
     <string name="share_import_error">Could not import: %1$s</string>
-    <string name="file_too_large">The file is too large: %1$d MB (the limit is %2$d MB)</string>
+    <string name="file_too_large">The file is larger than %1$d MB</string>
     <string name="wrong_file_type">This is the wrong kind of file: %1$s, not %2$s</string>
     <string name="delete_group_title">Delete this group?</string>
     <string name="delete_exercise_title">Delete this exercise?</string>
@@ -1311,4 +1305,11 @@
     <string name="tour_todo_items_what">One To Do can hold several exercises, groups or programs.</string>
     <string name="tour_todo_items_how">It is done when every item is. Each item has its own Start.</string>
     <string name="tour_todo_items_use">When adding to the To Do list, pick two or more and choose Add as one To Do.</string>
+    <string name="file_unreadable">This file could not be read</string>
+    <string name="backup_failure_invalid">This file is not a valid Kalimory backup, or it is damaged.</string>
+    <string name="backup_failure_newer">This backup was made by a newer version of Kalimory. Update the app to restore it.</string>
+    <string name="csv_issue_foreign_date">Line %1$d: the date \"%2$s\" cannot be read</string>
+    <string name="csv_issue_no_name">Line %1$d: no exercise name</string>
+    <string name="csv_issue_no_value">Line %1$d: no reps or time</string>
+    <string name="csv_issue_foreign_kind">Line %1$d: not added, because \"%2$s\" is already an exercise of the other kind (reps or time)</string>
 </resources>

@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.viewmodel
 
+import io.github.gonbei774.calisthenicsmemory.R
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
@@ -26,12 +27,13 @@ data class ForeignSet(
     val dayOnly: Boolean = false,
 )
 
-/** What a file holds: the sets that could be read, and the lines that could not be (line number, reason). */
-data class ForeignFile(val app: ForeignApp, val sets: List<ForeignSet>, val unreadable: List<Pair<Int, String>>)
+/** What a file holds: the sets that could be read, and the lines that could not be, each as a message with its line number. */
+data class ForeignFile(val app: ForeignApp, val sets: List<ForeignSet>, val unreadable: List<ImportIssue>)
 
 /**
- * Reads the CSV exports of Strong and Hevy (their workout files, in either weight unit). No file leaves the
- * phone: the user picks it. Rows keep the app's own start time; nothing is guessed.
+ * Reads the CSV exports of Strong, Hevy and FitNotes (their workout files, in either weight unit). No file leaves
+ * the phone: the user picks it. Strong and Hevy rows keep their own start time; FitNotes gives the day only, so its
+ * time is a placeholder and the set is marked day-only. Nothing else is guessed.
  */
 object ForeignWorkoutCsv {
     private const val GRAMS_PER_POUND = 453.59237
@@ -83,7 +85,7 @@ object ForeignWorkoutCsv {
         val orderCol = col("set order")
 
         val sets = mutableListOf<ForeignSet>()
-        val bad = mutableListOf<Pair<Int, String>>()
+        val bad = mutableListOf<ImportIssue>()
         records.drop(1).forEachIndexed { index, row ->
             val line = index + 2
             fun cell(i: Int?) = i?.let { row.getOrNull(it) }?.trim().orEmpty()
@@ -94,13 +96,13 @@ object ForeignWorkoutCsv {
                     ForeignApp.FITNOTES -> java.time.LocalDate.parse(cell(dateCol), FITNOTES_DATE).atStartOfDay()
                 }
             } catch (e: DateTimeParseException) {
-                bad += line to "date: ${cell(dateCol)}"; return@forEachIndexed
+                bad += ImportIssue(R.string.csv_issue_foreign_date, listOf(cell(dateCol))).atLine(line); return@forEachIndexed
             }
             val name = cell(exerciseCol)
-            if (name.isEmpty()) { bad += line to "exercise name"; return@forEachIndexed }
+            if (name.isEmpty()) { bad += ImportIssue(R.string.csv_issue_no_name).atLine(line); return@forEachIndexed }
             val reps = cell(repsCol).toDoubleOrNull()?.toInt() ?: 0
             val seconds = if (app == ForeignApp.FITNOTES) clockSeconds(cell(timeCol)) else cell(secondsCol).toDoubleOrNull()?.toInt() ?: 0
-            if (reps <= 0 && seconds <= 0) { bad += line to "no reps or time"; return@forEachIndexed }
+            if (reps <= 0 && seconds <= 0) { bad += ImportIssue(R.string.csv_issue_no_value).atLine(line); return@forEachIndexed }
             val weight = cell(weightCol.takeIf { it >= 0 }).toDoubleOrNull()?.takeIf { it > 0 }
                 ?.let { Math.round(it * if (lbs) GRAMS_PER_POUND else 1000.0).toInt() }
             val distance = cell(distanceCol.takeIf { it >= 0 }).toDoubleOrNull()?.takeIf { it > 0 }?.let {

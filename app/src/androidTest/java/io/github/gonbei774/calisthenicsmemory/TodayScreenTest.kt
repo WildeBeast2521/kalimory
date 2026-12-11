@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory
 
+import io.github.gonbei774.calisthenicsmemory.util.AppClock
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertCountEquals
 import java.time.format.FormatStyle
@@ -106,7 +107,7 @@ class TodayScreenTest {
     fun weeklyReviewOpensFromTodayWithTheSameWeeklyTotal() {
         runBlocking {
             database.trainingRecordDao().insertRecords(
-                (1..2).map { TrainingRecord(exerciseId = exerciseId, valueRight = 10, setNumber = it, date = LocalDate.now().toString(), time = "07:00") }
+                (1..2).map { TrainingRecord(exerciseId = exerciseId, valueRight = 10, setNumber = it, date = AppClock.today().toString(), time = "07:00") }
             )
         }
         launch()
@@ -134,7 +135,7 @@ class TodayScreenTest {
                 Exercise(name = "Today test row $suffix", type = "Dynamic", catalogId = step.id, targetSets = 1, targetValue = 1)
             ).also { id ->
                 database.trainingRecordDao().insertRecord(
-                    TrainingRecord(exerciseId = id, valueRight = 5, setNumber = 1, date = LocalDate.now().toString(), time = "07:00")
+                    TrainingRecord(exerciseId = id, valueRight = 5, setNumber = 1, date = AppClock.today().toString(), time = "07:00")
                 )
             }
         }
@@ -165,13 +166,13 @@ class TodayScreenTest {
     fun tappingADayOpensItsHistoryInProgress() {
         launch()
         // Today's cell names the full date; trained or not, it opens that day on the Progress calendar.
-        val date = LocalDate.now().format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(context.resources.configuration.locales[0]))
+        val date = AppClock.today().format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(context.resources.configuration.locales[0]))
         rule.onNode(hasContentDescription(date, substring = true) and hasClickAction()).performClick()
         rule.onNode(hasText(text(PrimaryDestination.PROGRESS.label)) and isHeading()).assertExists()
         rule.onNode(hasText(text(R.string.tab_calendar)) and isSelected()).assertExists()
         // The stats narrow from the week to that one day.
         val locale = context.resources.configuration.locales[0]
-        rule.onAllNodesWithText(formatDate(LocalDate.now(), locale)).fetchSemanticsNodes().isNotEmpty().let(::assertTrue)
+        rule.onAllNodesWithText(formatDate(AppClock.today(), locale)).fetchSemanticsNodes().isNotEmpty().let(::assertTrue)
     }
 
     @Test
