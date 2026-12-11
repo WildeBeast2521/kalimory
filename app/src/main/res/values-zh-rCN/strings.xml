@@ -1189,7 +1189,7 @@
     <string name="share_issue_unknown_loop">%1$s：文件中没有循环 ID %2$s</string>
     <string name="share_export_complete">已导出。动作：%1$d，程序：%2$d，间歇：%3$d</string>
     <string name="share_import_error">无法导入：%1$s</string>
-    <string name="file_too_large">文件太大：%1$d MB（上限 %2$d MB）</string>
+    <string name="file_too_large">文件超过 %1$d MB</string>
     <string name="wrong_file_type">文件类型不对：是 %1$s，而不是 %2$s</string>
     <string name="delete_group_title">删除此分组？</string>
     <string name="delete_exercise_title">删除此动作？</string>
@@ -1265,4 +1265,11 @@
     <string name="tour_todo_items_what">一个待办可以包含多个练习、分组或程序。</string>
     <string name="tour_todo_items_how">所有项目都完成后，待办才算完成。每个项目都有自己的“开始”。</string>
     <string name="tour_todo_items_use">添加到待办列表时，选择两个或更多，然后点“作为一个待办添加”。</string>
+    <string name="file_unreadable">无法读取此文件</string>
+    <string name="backup_failure_invalid">此文件不是有效的 Kalimory 备份，或已损坏。</string>
+    <string name="backup_failure_newer">此备份由较新版本的 Kalimory 创建。请更新应用后再恢复。</string>
+    <string name="csv_issue_foreign_date">第 %1$d 行：无法读取日期“%2$s”</string>
+    <string name="csv_issue_no_name">第 %1$d 行：没有练习名称</string>
+    <string name="csv_issue_no_value">第 %1$d 行：没有次数或时间</string>
+    <string name="csv_issue_foreign_kind">第 %1$d 行：未添加，因为“%2$s”已是另一种类型（次数或时间）的练习</string>
 </resources>

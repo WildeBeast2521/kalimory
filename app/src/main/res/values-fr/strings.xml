@@ -1262,7 +1262,7 @@
     <string name="share_issue_unknown_loop">%1$s : l’identifiant de boucle %2$s n’est pas dans le fichier</string>
     <string name="share_export_complete">Exporté. Exercices : %1$d, programmes : %2$d, intervalles : %3$d</string>
     <string name="share_import_error">Import impossible : %1$s</string>
-    <string name="file_too_large">Le fichier est trop volumineux : %1$d Mo (limite : %2$d Mo)</string>
+    <string name="file_too_large">Le fichier dépasse %1$d Mo</string>
     <string name="wrong_file_type">Mauvais type de fichier : %1$s au lieu de %2$s</string>
     <string name="delete_group_title">Supprimer ce groupe ?</string>
     <string name="delete_exercise_title">Supprimer cet exercice ?</string>
@@ -1342,4 +1342,11 @@
     <string name="tour_todo_items_what">Une tâche peut contenir plusieurs exercices, groupes ou programmes.</string>
     <string name="tour_todo_items_how">Elle est faite quand chaque élément l\'est. Chaque élément a son propre Démarrer.</string>
     <string name="tour_todo_items_use">En ajoutant à la liste de tâches, choisissez-en deux ou plus et touchez Ajouter comme une seule tâche.</string>
+    <string name="file_unreadable">Ce fichier n\'a pas pu être lu</string>
+    <string name="backup_failure_invalid">Ce fichier n\'est pas une sauvegarde Kalimory valide, ou il est endommagé.</string>
+    <string name="backup_failure_newer">Cette sauvegarde a été faite avec une version plus récente de Kalimory. Mettez l\'application à jour pour la restaurer.</string>
+    <string name="csv_issue_foreign_date">Ligne %1$d : la date \"%2$s\" est illisible</string>
+    <string name="csv_issue_no_name">Ligne %1$d : aucun nom d\'exercice</string>
+    <string name="csv_issue_no_value">Ligne %1$d : ni répétitions ni durée</string>
+    <string name="csv_issue_foreign_kind">Ligne %1$d : non ajoutée, car \"%2$s\" est déjà un exercice de l\'autre type (répétitions ou durée)</string>
 </resources>

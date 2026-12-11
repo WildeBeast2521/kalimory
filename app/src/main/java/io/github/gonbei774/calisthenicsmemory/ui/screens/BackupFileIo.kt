@@ -1,5 +1,9 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import android.content.Context
+import io.github.gonbei774.calisthenicsmemory.R
+import io.github.gonbei774.calisthenicsmemory.viewmodel.BackupFailureKind
+import io.github.gonbei774.calisthenicsmemory.viewmodel.BackupResult
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.io.InputStream
@@ -59,4 +63,14 @@ object BackupFileIo {
         val readBack = readUtf8(openInput)
         return readBack == value && isRestorable(readBack)
     }
+}
+
+/**
+ * What to tell the person about a backup that could not be read or restored: a sentence in their language
+ * for a file that is invalid or from a newer version, and the system's own message for a database error.
+ */
+fun BackupResult.Failure.userText(context: Context): String = when {
+    newerVersion -> context.getString(R.string.backup_failure_newer)
+    kind == BackupFailureKind.DATABASE -> message
+    else -> context.getString(R.string.backup_failure_invalid)
 }

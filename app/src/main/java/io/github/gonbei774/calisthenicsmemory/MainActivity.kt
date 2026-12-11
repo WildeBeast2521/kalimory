@@ -330,7 +330,7 @@ fun UiMessage.toMessageString(): String {
         }
         is UiMessage.CommunityShareImportError ->
             stringResource(R.string.share_import_error, issue.text(androidx.compose.ui.platform.LocalContext.current))
-        is UiMessage.FileTooLarge -> stringResource(R.string.file_too_large, sizeMb, limitMb)
+        is UiMessage.FileTooLarge -> stringResource(R.string.file_too_large, limitMb)
         is UiMessage.WrongFileType -> stringResource(R.string.wrong_file_type, detected, expected)
         is UiMessage.CatalogueAdded -> stringResource(R.string.catalogue_added, name)
         is UiMessage.CatalogueLinked -> stringResource(R.string.catalogue_linked, name)
