@@ -1,0 +1,1 @@
+Fixes for very large CSV or shared files, which no longer crash the app, and clearer messages when a file or backup cannot be imported, in your language. Printing a program is more reliable, and the widget offers the right To Do item after midnight.
