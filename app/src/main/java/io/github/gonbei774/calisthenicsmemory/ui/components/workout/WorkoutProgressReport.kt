@@ -74,9 +74,13 @@ fun holdProgress(
     stepsDone: Int,
     stepsTotal: Int,
     set: SpokenSet? = null,
+    started: Boolean = true,
 ): WorkoutProgress {
     val remaining = targetSeconds * 1_000L - elapsedMillis
-    return if (remaining > 0) {
+    // A set waiting for its tap is "get ready": a paused hold would read "Paused, 0:30 left" and never announce the set.
+    return if (!started) {
+        WorkoutProgress(title, detail, WorkoutPhase.GET_READY, paused = paused, stepsDone = stepsDone, stepsTotal = stepsTotal, set = set)
+    } else if (remaining > 0) {
         countdownProgress(nowWallMillis, title, detail, WorkoutPhase.HOLD, remaining, paused, stepsDone, stepsTotal, set = set)
     } else {
         WorkoutProgress(title, detail, WorkoutPhase.HOLD, paused = paused, stepsDone = stepsDone, stepsTotal = stepsTotal, set = set)

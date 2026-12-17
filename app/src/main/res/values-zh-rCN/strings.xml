@@ -1275,4 +1275,6 @@
     <plurals name="timer_dial_past_target">
         <item quantity="other">超出目标 %d 秒</item>
     </plurals>
+    <string name="settings_tap_to_start">自己开始计时组</string>
+    <string name="settings_tap_to_start_description">计时组会等你开始计时，让你先摆好姿势</string>
 </resources>
