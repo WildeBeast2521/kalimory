@@ -38,6 +38,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.gonbei774.calisthenicsmemory.R
+import io.github.gonbei774.calisthenicsmemory.ui.components.holdDialValue
 import io.github.gonbei774.calisthenicsmemory.data.reached
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.ProgramExecutionSession
@@ -244,7 +245,11 @@ internal fun ProgramExecutingStepIsometricManual(
     val remainingTime = (currentSet.targetValue - elapsedTime).coerceAtLeast(0)
 
     // プログレス（0〜1）
-    val progress = if (currentSet.targetValue > 0) {
+    // Past the target the ring stays full and turns to the done colour while the dial counts the extra time.
+    val overtime = currentSet.targetValue > 0 && elapsedTime > currentSet.targetValue
+    val progress = if (overtime) {
+        1f
+    } else if (currentSet.targetValue > 0) {
         remainingTime.toFloat() / currentSet.targetValue
     } else 0f
 
@@ -252,7 +257,7 @@ internal fun ProgramExecutingStepIsometricManual(
     val isTimerComplete = remainingTime <= 0
 
     // 色（一時停止中=グレー、完了=緑、実行中=オレンジ）
-    val activeColor = WorkoutTone.work
+    val activeColor = if (overtime) WorkoutTone.done else WorkoutTone.work
 
 
 
@@ -275,10 +280,11 @@ internal fun ProgramExecutingStepIsometricManual(
 
         TimerDial(
             progress = progress,
-            value = "$remainingTime",
+            value = holdDialValue(currentSet.targetValue, elapsedTime),
             accent = activeColor,
             paused = effectivelyPaused,
             onToggle = { isPaused = !isPaused },
+            description = if (overtime) pluralStringResource(R.plurals.timer_dial_past_target, elapsedTime - currentSet.targetValue, elapsedTime - currentSet.targetValue) else holdDialValue(currentSet.targetValue, elapsedTime),
         )
 
         Spacer(modifier = Modifier.weight(1f))

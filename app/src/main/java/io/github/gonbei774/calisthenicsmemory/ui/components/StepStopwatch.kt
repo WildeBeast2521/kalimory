@@ -58,6 +58,16 @@ class StepStopwatch(private val clock: MonotonicClock, startPaused: Boolean = fa
     }
 }
 
+/**
+ * What a timed set's dial shows: the seconds left, "0" at the target and "+12" once the hold runs past it, so the
+ * number tells how much longer it was held. A set with no target (0) just counts up.
+ */
+fun holdDialValue(targetSeconds: Int, elapsedSeconds: Int): String = when {
+    targetSeconds <= 0 -> "$elapsedSeconds"
+    elapsedSeconds > targetSeconds -> "+${elapsedSeconds - targetSeconds}"
+    else -> "${targetSeconds - elapsedSeconds}"
+}
+
 /** Whole seconds a countdown shows for [remainingMillis]: 0.1 s left still shows 1. */
 fun countdownSeconds(remainingMillis: Long): Int = ((remainingMillis.coerceAtLeast(0) + 999) / 1_000).toInt()
 

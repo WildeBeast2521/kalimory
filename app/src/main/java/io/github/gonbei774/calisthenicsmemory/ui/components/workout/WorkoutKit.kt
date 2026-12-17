@@ -197,6 +197,8 @@ fun TimerDial(
     paused: Boolean,
     onToggle: () -> Unit,
     modifier: Modifier = Modifier,
+    // What a screen reader says; the value itself when there is nothing more to explain, such as "+12".
+    description: String = value,
     // Smaller at large text, where the buttons under the dial need the room.
     size: Dp = if (isLargeFontScale()) 208.dp else 264.dp,
 ) {
@@ -207,7 +209,7 @@ fun TimerDial(
     val pausedLabel = stringResource(R.string.pause_button)
     // The last three seconds of a countdown each give the ring a short pulse, with the beeps.
     val pulse = remember { Animatable(1f) }
-    val finalSeconds = !paused && value.toIntOrNull() in 1..3
+    val finalSeconds = !paused && value.firstOrNull()?.isDigit() == true && value.toIntOrNull() in 1..3
     LaunchedEffect(value, finalSeconds) {
         if (finalSeconds) {
             pulse.snapTo(1.35f)
@@ -227,7 +229,7 @@ fun TimerDial(
                 onClick = onToggle,
             )
             .semantics {
-                contentDescription = value
+                contentDescription = description
                 if (paused) stateDescription = pausedLabel
             },
     ) {
@@ -275,7 +277,11 @@ fun TimerDial(
                 value,
                 // Three digits (a 240 s rest) would touch the ring at full size, so they step down,
                 // scaled with the dial.
-                style = if (value.length >= 3) WorkoutNumerals.copy(fontSize = 72.sp * (size / 264.dp), lineHeight = 80.sp * (size / 264.dp)) else WorkoutNumerals,
+                style = if (value.length >= 3) {
+                    // Longer still ("+120") steps down once more, so it stays inside the ring.
+                    val fit = (size / 264.dp) * (3f / maxOf(3, value.count { it != ':' }))
+                    WorkoutNumerals.copy(fontSize = 72.sp * fit, lineHeight = 80.sp * fit)
+                } else WorkoutNumerals,
                 color = MaterialTheme.colorScheme.onSurface,
                 // The dial already announces the value.
                 modifier = Modifier.alpha(if (paused) 0.4f else 1f).clearAndSetSemantics {},

@@ -56,4 +56,21 @@ class StepStopwatchTest {
         assertEquals(0, countdownSeconds(0))
         assertEquals(0, countdownSeconds(-50))
     }
+
+    @Test fun `a timed set's dial counts down, then counts on past the target`() {
+        assertEquals("30", holdDialValue(30, 0))
+        assertEquals("1", holdDialValue(30, 29))
+        assertEquals("0", holdDialValue(30, 30))
+        assertEquals("+12", holdDialValue(30, 42))
+        assertEquals("+1", holdDialValue(1, 2))
+    }
+
+    @Test fun `a timed set with no target just counts up`() = assertEquals("5", holdDialValue(0, 5))
+
+    // The dial's last-seconds pulse reads its value as a number; the sign must not make "+2" one.
+    @Test fun `an overtime value is not mistaken for a final second`() {
+        val value = holdDialValue(30, 32)
+        assertEquals("+2", value)
+        assertEquals(false, value.firstOrNull()?.isDigit() == true)
+    }
 }

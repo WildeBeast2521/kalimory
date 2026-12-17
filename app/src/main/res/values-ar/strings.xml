@@ -1416,4 +1416,12 @@
     <string name="csv_issue_no_name">السطر %1$d: لا يوجد اسم للتمرين</string>
     <string name="csv_issue_no_value">السطر %1$d: لا توجد تكرارات أو مدة</string>
     <string name="csv_issue_foreign_kind">السطر %1$d: لم يُضف لأن \"%2$s\" تمرين موجود بالفعل من النوع الآخر (تكرارات أو مدة)</string>
+    <plurals name="timer_dial_past_target">
+        <item quantity="zero">%d ثانية فوق الهدف</item>
+        <item quantity="one">ثانية واحدة فوق الهدف</item>
+        <item quantity="two">ثانيتان فوق الهدف</item>
+        <item quantity="few">%d ثوانٍ فوق الهدف</item>
+        <item quantity="many">%d ثانية فوق الهدف</item>
+        <item quantity="other">%d ثانية فوق الهدف</item>
+    </plurals>
 </resources>

@@ -1278,4 +1278,7 @@
     <string name="csv_issue_no_name">%1$d行目: 種目名がありません</string>
     <string name="csv_issue_no_value">%1$d行目: 回数も時間もありません</string>
     <string name="csv_issue_foreign_kind">%1$d行目: 追加しませんでした。「%2$s」はすでに別の種類（回数または時間）の種目です</string>
+    <plurals name="timer_dial_past_target">
+        <item quantity="other">目標を%d秒超過</item>
+    </plurals>
 </resources>

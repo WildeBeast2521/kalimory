@@ -1272,4 +1272,7 @@
     <string name="csv_issue_no_name">第 %1$d 行：没有练习名称</string>
     <string name="csv_issue_no_value">第 %1$d 行：没有次数或时间</string>
     <string name="csv_issue_foreign_kind">第 %1$d 行：未添加，因为“%2$s”已是另一种类型（次数或时间）的练习</string>
+    <plurals name="timer_dial_past_target">
+        <item quantity="other">超出目标 %d 秒</item>
+    </plurals>
 </resources>

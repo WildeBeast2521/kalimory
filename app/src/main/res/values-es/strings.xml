@@ -1349,4 +1349,9 @@
     <string name="csv_issue_no_name">Línea %1$d: falta el nombre del ejercicio</string>
     <string name="csv_issue_no_value">Línea %1$d: no hay repeticiones ni tiempo</string>
     <string name="csv_issue_foreign_kind">Línea %1$d: no se añadió, porque \"%2$s\" ya es un ejercicio del otro tipo (repeticiones o tiempo)</string>
+    <plurals name="timer_dial_past_target">
+        <item quantity="one">%d segundo por encima del objetivo</item>
+        <item quantity="many">%d de segundos por encima del objetivo</item>
+        <item quantity="other">%d segundos por encima del objetivo</item>
+    </plurals>
 </resources>

@@ -1334,4 +1334,10 @@
     <string name="csv_issue_no_name">Строка %1$d: нет названия упражнения</string>
     <string name="csv_issue_no_value">Строка %1$d: нет ни повторений, ни времени</string>
     <string name="csv_issue_foreign_kind">Строка %1$d: не добавлена, так как \"%2$s\" уже является упражнением другого вида (повторения или время)</string>
+    <plurals name="timer_dial_past_target">
+        <item quantity="one">%d секунда сверх цели</item>
+        <item quantity="few">%d секунды сверх цели</item>
+        <item quantity="many">%d секунд сверх цели</item>
+        <item quantity="other">%d секунд сверх цели</item>
+    </plurals>
 </resources>
