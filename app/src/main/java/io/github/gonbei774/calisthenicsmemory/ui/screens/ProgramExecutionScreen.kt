@@ -237,6 +237,7 @@ fun ProgramExecutionScreen(
     val soundPlayer = remember { SoundPlayer(context) }
     val flashController = remember { FlashController(context) }
     val isFlashEnabled = remember { workoutPreferences.isFlashNotificationEnabled() }
+    val tapToStart = remember { workoutPreferences.isTapToStartEnabled() }
     val isEffortRatingEnabled = remember { workoutPreferences.isEffortRatingEnabled() }
     val isKeepScreenOnEnabled = remember { workoutPreferences.isKeepScreenOnEnabled() }
 
@@ -938,6 +939,7 @@ fun ProgramExecutionScreen(
                                         isIntervalSoundEnabled = isIsometricIntervalSoundEnabled,
                                         intervalSeconds = isometricIntervalSeconds,
                                         isNavigationOpen = showNavigationSheet || showExitConfirmDialog,
+                                        tapToStart = tapToStart,
                                         onSetComplete = completeSet,
                                         onAbort = {
                                             currentStep = ProgramExecutionStep.Result(step.session)
@@ -995,6 +997,7 @@ fun ProgramExecutionScreen(
                                         isIntervalSoundEnabled = isIsometricIntervalSoundEnabled,
                                         intervalSeconds = isometricIntervalSeconds,
                                         isNavigationOpen = showNavigationSheet || showExitConfirmDialog,
+                                        tapToStart = tapToStart,
                                         onSetComplete = completeSet,
                                         onAbort = {
                                             currentStep = ProgramExecutionStep.Result(step.session)

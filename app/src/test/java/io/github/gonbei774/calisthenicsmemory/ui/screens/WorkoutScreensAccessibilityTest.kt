@@ -1,6 +1,8 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.hasClickAction
@@ -114,6 +116,33 @@ class WorkoutScreensAccessibilityTest {
     }
     @Test fun singleHoldAuto() = audit("Hold, auto", actions = listOf("Restart set", "Skip set")) {
         SingleExecutingStepIsometricAuto(single("Isometric"), 0, sound, flash, isFlashEnabled = false, isIntervalSoundEnabled = false, intervalSeconds = 0, onSetComplete = {}, onSkip = {}, onAbort = {}, onRetry = {})
+    }
+
+    // With "Start timed sets yourself" on, a hold waits for a tap: Start replaces Complete.
+    @Test fun singleHoldWaitingManual() = audit("Hold, waiting, manual", actions = listOf("Start", "Restart set", "Skip set")) {
+        SingleExecutingStepIsometricManual(single("Isometric"), 0, sound, flash, isFlashEnabled = false, isIntervalSoundEnabled = false, intervalSeconds = 0, tapToStart = true, onSetComplete = {}, onSkip = {}, onAbort = {}, onRetry = {})
+    }
+    @Test fun singleHoldWaitingAuto() = audit("Hold, waiting, auto", actions = listOf("Start", "Restart set", "Skip set")) {
+        SingleExecutingStepIsometricAuto(single("Isometric"), 0, sound, flash, isFlashEnabled = false, isIntervalSoundEnabled = false, intervalSeconds = 0, tapToStart = true, onSetComplete = {}, onSkip = {}, onAbort = {}, onRetry = {})
+    }
+    @Test fun programHoldWaitingManual() = audit("Program hold, waiting, manual", actions = listOf("Start", "Restart set", "Skip set", "Skip exercise")) {
+        ProgramExecutingStepIsometricManual(program("Isometric"), 0, sound, flash, isFlashEnabled = false, isIntervalSoundEnabled = false, intervalSeconds = 0, tapToStart = true, onSetComplete = {}, onAbort = {}, onRetry = {}, onSkipSet = {}, onSkipExercise = {})
+    }
+    @Test fun programHoldWaitingAuto() = audit("Program hold, waiting, auto", actions = listOf("Start", "Restart set", "Skip set", "Skip exercise")) {
+        ProgramExecutingStepIsometricAuto(program("Isometric"), 0, sound, flash, isFlashEnabled = false, isIntervalSoundEnabled = false, intervalSeconds = 0, tapToStart = true, onSetComplete = {}, onAbort = {}, onRetry = {}, onSkipSet = {}, onSkipExercise = {})
+    }
+
+    @Test fun aWaitingHoldShowsCompleteOnlyAfterTheTap() {
+        compose.setContent {
+            CalisthenicsMemoryTheme {
+                SingleExecutingStepIsometricManual(single("Isometric"), 0, sound, flash, isFlashEnabled = false, isIntervalSoundEnabled = false, intervalSeconds = 0, tapToStart = true, onSetComplete = {}, onSkip = {}, onAbort = {}, onRetry = {})
+            }
+        }
+        compose.waitForIdle()
+        assertTrue(compose.onAllNodesWithText("Complete (0s)").fetchSemanticsNodes().isEmpty())
+        compose.onNodeWithText("Start").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Complete (0s)").assertIsDisplayed()
     }
 
     @Test fun programGetReady() = audit("Program get ready") {

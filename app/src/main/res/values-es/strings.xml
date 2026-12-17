@@ -1354,4 +1354,6 @@
         <item quantity="many">%d de segundos por encima del objetivo</item>
         <item quantity="other">%d segundos por encima del objetivo</item>
     </plurals>
+    <string name="settings_tap_to_start">Iniciar las series cronometradas tú mismo</string>
+    <string name="settings_tap_to_start_description">Una serie cronometrada espera a que inicies el reloj, para que te coloques antes</string>
 </resources>

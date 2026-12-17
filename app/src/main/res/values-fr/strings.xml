@@ -1354,4 +1354,6 @@
         <item quantity="many">%d de secondes au-delà de l\'objectif</item>
         <item quantity="other">%d secondes au-delà de l\'objectif</item>
     </plurals>
+    <string name="settings_tap_to_start">Lancer soi-même les séries chronométrées</string>
+    <string name="settings_tap_to_start_description">Une série chronométrée attend que vous lanciez le chronomètre, le temps de vous mettre en position</string>
 </resources>

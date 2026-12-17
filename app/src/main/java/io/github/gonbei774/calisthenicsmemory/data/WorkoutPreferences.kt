@@ -112,6 +112,13 @@ class WorkoutPreferences(context: Context) {
         prefs.edit { putBoolean(KEY_KEEP_SCREEN_ON_ENABLED, enabled) }
     }
 
+    /** A timed set waits for a tap before its clock starts (default: off). */
+    fun isTapToStartEnabled(): Boolean = prefs.getBoolean(KEY_TAP_TO_START, false)
+
+    fun setTapToStartEnabled(enabled: Boolean) {
+        prefs.edit { putBoolean(KEY_TAP_TO_START, enabled) }
+    }
+
     /** A short vibration when a set is done (default: on). The system's touch feedback setting still applies. */
     fun isSetDoneVibrationEnabled(): Boolean {
         return prefs.getBoolean(KEY_SET_DONE_VIBRATION_ENABLED, true)
@@ -252,6 +259,7 @@ class WorkoutPreferences(context: Context) {
         private const val KEY_PREFILL_PREVIOUS_RECORD = "prefill_previous_record"
         private const val KEY_WARM_UP_MARKING = "warmup_sets_enabled"
         private const val KEY_EFFORT_RATING = "effort_rating_enabled"
+        private const val KEY_TAP_TO_START = "timed_tap_to_start"
         private const val KEY_SPOKEN_CUES = "spoken_cues_enabled"
         private const val KEY_SPOKEN_CUES_PROBLEM = "spoken_cues_problem"
         private const val KEY_TIMER_MODE_AUTO = "timer_mode_auto"

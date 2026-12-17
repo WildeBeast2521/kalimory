@@ -197,6 +197,8 @@ fun TimerDial(
     paused: Boolean,
     onToggle: () -> Unit,
     modifier: Modifier = Modifier,
+    // A timed set waiting for its tap: the dial reads "Start", not "Resume".
+    notStarted: Boolean = false,
     // What a screen reader says; the value itself when there is nothing more to explain, such as "+12".
     description: String = value,
     // Smaller at large text, where the buttons under the dial need the room.
@@ -205,7 +207,7 @@ fun TimerDial(
     val track = MaterialTheme.colorScheme.surfaceContainerHighest
     // In the dark theme a running dial glows faintly in its own colour, so the screen feels lit.
     val glow = MaterialTheme.colorScheme.background.luminance() < 0.5f && !paused
-    val toggleLabel = stringResource(if (paused) R.string.resume_button else R.string.pause_button)
+    val toggleLabel = stringResource(if (notStarted) R.string.start_workout else if (paused) R.string.resume_button else R.string.pause_button)
     val pausedLabel = stringResource(R.string.pause_button)
     // The last three seconds of a countdown each give the ring a short pulse, with the beeps.
     val pulse = remember { Animatable(1f) }
@@ -230,7 +232,7 @@ fun TimerDial(
             )
             .semantics {
                 contentDescription = description
-                if (paused) stateDescription = pausedLabel
+                if (paused && !notStarted) stateDescription = pausedLabel
             },
     ) {
         if (glow) {

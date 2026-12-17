@@ -1311,4 +1311,6 @@
         <item quantity="one">%d Sekunde über dem Ziel</item>
         <item quantity="other">%d Sekunden über dem Ziel</item>
     </plurals>
+    <string name="settings_tap_to_start">Zeitsätze selbst starten</string>
+    <string name="settings_tap_to_start_description">Ein Zeitsatz wartet, bis du die Uhr startest, damit du dich erst in Position bringen kannst</string>
 </resources>

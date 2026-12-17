@@ -192,6 +192,8 @@ internal fun ProgramExecutingStepIsometricManual(
     isIntervalSoundEnabled: Boolean,
     intervalSeconds: Int,
     isNavigationOpen: Boolean = false,
+    // Wait for a tap before the clock starts (Settings › Workouts).
+    tapToStart: Boolean = false,
     onSetComplete: (Int) -> Unit,
     onAbort: () -> Unit,
     onRetry: () -> Unit,
@@ -207,7 +209,9 @@ internal fun ProgramExecutingStepIsometricManual(
     var isPaused by remember(currentSetIndex) { mutableStateOf(false) }
 
     // ナビゲーション表示中は強制的に一時停止
-    val effectivelyPaused = isPaused || isNavigationOpen
+    var started by remember(currentSetIndex) { mutableStateOf(!tapToStart) }
+    // Until the tap the clock is held, so the dial, the notification and the sounds all wait.
+    val effectivelyPaused = isPaused || isNavigationOpen || !started
 
     // 経過時間はモノトニッククロックから計算（一時停止中は進まず、端数も保持）
     var announcedSecond by remember(currentSetIndex) { mutableIntStateOf(0) }
@@ -265,7 +269,7 @@ internal fun ProgramExecutingStepIsometricManual(
     val notificationSet = programSpokenSet(session, currentSetIndex)
     val holdReached = currentSet.targetValue > 0 && stopwatch.elapsedMillis >= currentSet.targetValue * 1_000L
     ReportWorkoutProgress(currentSetIndex, effectivelyPaused, holdReached) { now ->
-        holdProgress(now, exercise.name, notificationDetail, currentSet.targetValue, stopwatch.elapsedMillis, effectivelyPaused, session.setsDone(), session.sets.size, set = notificationSet)
+        holdProgress(now, exercise.name, notificationDetail, currentSet.targetValue, stopwatch.elapsedMillis, effectivelyPaused, session.setsDone(), session.sets.size, set = notificationSet, started = started)
     }
 
     Column(
@@ -283,7 +287,8 @@ internal fun ProgramExecutingStepIsometricManual(
             value = holdDialValue(currentSet.targetValue, elapsedTime),
             accent = activeColor,
             paused = effectivelyPaused,
-            onToggle = { isPaused = !isPaused },
+            onToggle = { if (started) isPaused = !isPaused else started = true },
+            notStarted = !started,
             description = if (overtime) pluralStringResource(R.plurals.timer_dial_past_target, elapsedTime - currentSet.targetValue, elapsedTime - currentSet.targetValue) else holdDialValue(currentSet.targetValue, elapsedTime),
         )
 
@@ -299,17 +304,21 @@ internal fun ProgramExecutingStepIsometricManual(
         Spacer(modifier = Modifier.height(Spacing.l))
 
         // 完了ボタン: 一時停止して記録を確認する（手動・自動とも）
-        ProgramCompleteSetButton(
-            soundPlayer = soundPlayer,
-            text = stringResource(R.string.complete_with_time, recordValue),
-            recordValue = recordValue,
-            unit = stringResource(R.string.unit_seconds_short),
-            currentSet = currentSet,
-            exercise = exercise,
-            currentSetIndex = currentSetIndex,
-            onPausedChange = { isPaused = it },
-            onSetComplete = onSetComplete,
-        )
+        if (!started) {
+            WorkoutPrimaryButton(text = stringResource(R.string.start_workout), icon = AppIcons.Play, onClick = { started = true })
+        } else {
+            ProgramCompleteSetButton(
+                soundPlayer = soundPlayer,
+                text = stringResource(R.string.complete_with_time, recordValue),
+                recordValue = recordValue,
+                unit = stringResource(R.string.unit_seconds_short),
+                currentSet = currentSet,
+                exercise = exercise,
+                currentSetIndex = currentSetIndex,
+                onPausedChange = { isPaused = it },
+                onSetComplete = onSetComplete,
+            )
+        }
 
         SetActions(onRestart = onRetry, onSkipSet = onSkipSet, onSkipExercise = onSkipExercise)
         NextExerciseText(session = session, currentSetIndex = currentSetIndex)
@@ -327,6 +336,8 @@ internal fun ProgramExecutingStepIsometricAuto(
     isIntervalSoundEnabled: Boolean,
     intervalSeconds: Int,
     isNavigationOpen: Boolean = false,
+    // Wait for a tap before the clock starts (Settings › Workouts).
+    tapToStart: Boolean = false,
     onSetComplete: (Int) -> Unit,
     onAbort: () -> Unit,
     onRetry: () -> Unit,
@@ -342,7 +353,9 @@ internal fun ProgramExecutingStepIsometricAuto(
     var isPaused by remember(currentSetIndex) { mutableStateOf(false) }
 
     // ナビゲーション表示中は強制的に一時停止
-    val effectivelyPaused = isPaused || isNavigationOpen
+    var started by remember(currentSetIndex) { mutableStateOf(!tapToStart) }
+    // Until the tap the clock is held, so the dial, the notification and the sounds all wait.
+    val effectivelyPaused = isPaused || isNavigationOpen || !started
 
     // 経過時間はモノトニッククロックから計算（一時停止中は進まず、端数も保持）
     var announcedSecond by remember(currentSetIndex) { mutableIntStateOf(0) }
@@ -394,7 +407,7 @@ internal fun ProgramExecutingStepIsometricAuto(
     val notificationSet = programSpokenSet(session, currentSetIndex)
     val holdReached = stopwatch.elapsedMillis >= currentSet.targetValue * 1_000L
     ReportWorkoutProgress(currentSetIndex, effectivelyPaused, holdReached) { now ->
-        holdProgress(now, exercise.name, notificationDetail, currentSet.targetValue, stopwatch.elapsedMillis, effectivelyPaused, session.setsDone(), session.sets.size, set = notificationSet)
+        holdProgress(now, exercise.name, notificationDetail, currentSet.targetValue, stopwatch.elapsedMillis, effectivelyPaused, session.setsDone(), session.sets.size, set = notificationSet, started = started)
     }
 
     Column(
@@ -412,7 +425,8 @@ internal fun ProgramExecutingStepIsometricAuto(
             value = "$remainingTime",
             accent = activeColor,
             paused = effectivelyPaused,
-            onToggle = { isPaused = !isPaused },
+            onToggle = { if (started) isPaused = !isPaused else started = true },
+            notStarted = !started,
         )
 
         Spacer(modifier = Modifier.weight(1f))
@@ -427,17 +441,21 @@ internal fun ProgramExecutingStepIsometricAuto(
         Spacer(modifier = Modifier.height(Spacing.l))
 
         // 完了ボタン: 一時停止して記録を確認する（手動・自動とも）
-        ProgramCompleteSetButton(
-            soundPlayer = soundPlayer,
-            text = stringResource(R.string.complete_with_time, recordValue),
-            recordValue = recordValue,
-            unit = stringResource(R.string.unit_seconds_short),
-            currentSet = currentSet,
-            exercise = exercise,
-            currentSetIndex = currentSetIndex,
-            onPausedChange = { isPaused = it },
-            onSetComplete = onSetComplete,
-        )
+        if (!started) {
+            WorkoutPrimaryButton(text = stringResource(R.string.start_workout), icon = AppIcons.Play, onClick = { started = true })
+        } else {
+            ProgramCompleteSetButton(
+                soundPlayer = soundPlayer,
+                text = stringResource(R.string.complete_with_time, recordValue),
+                recordValue = recordValue,
+                unit = stringResource(R.string.unit_seconds_short),
+                currentSet = currentSet,
+                exercise = exercise,
+                currentSetIndex = currentSetIndex,
+                onPausedChange = { isPaused = it },
+                onSetComplete = onSetComplete,
+            )
+        }
 
         SetActions(onRestart = onRetry, onSkipSet = onSkipSet, onSkipExercise = onSkipExercise)
         NextExerciseText(session = session, currentSetIndex = currentSetIndex)

@@ -1316,4 +1316,6 @@
         <item quantity="one">%d second past the target</item>
         <item quantity="other">%d seconds past the target</item>
     </plurals>
+    <string name="settings_tap_to_start">Start timed sets yourself</string>
+    <string name="settings_tap_to_start_description">A timed set waits for you to start its clock, so you can get into position first</string>
 </resources>

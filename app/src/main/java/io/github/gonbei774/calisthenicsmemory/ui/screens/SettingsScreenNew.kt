@@ -300,6 +300,7 @@ fun SettingsScreenNew(
                 var prefillEnabled by remember { mutableStateOf(workoutPrefs.isPrefillPreviousRecordEnabled()) }
                 var warmUpMarking by remember { mutableStateOf(workoutPrefs.isWarmUpMarkingEnabled()) }
                 var effortRating by remember { mutableStateOf(workoutPrefs.isEffortRatingEnabled()) }
+                var tapToStart by remember { mutableStateOf(workoutPrefs.isTapToStartEnabled()) }
                 var startCountdown by remember { mutableIntStateOf(workoutPrefs.getStartCountdown()) }
                 var setInterval by remember { mutableIntStateOf(workoutPrefs.getSetInterval()) }
                 var startCountdownEnabled by remember { mutableStateOf(workoutPrefs.isStartCountdownEnabled()) }
@@ -361,6 +362,16 @@ fun SettingsScreenNew(
                         unit = stringResource(R.string.unit_seconds_short),
                         icon = AppIcons.Timer,
                         max = 60,
+                    )
+                    SettingSwitchRow(
+                        title = stringResource(R.string.settings_tap_to_start),
+                        description = stringResource(R.string.settings_tap_to_start_description),
+                        checked = tapToStart,
+                        onCheckedChange = { enabled ->
+                            tapToStart = enabled
+                            workoutPrefs.setTapToStartEnabled(enabled)
+                        },
+                        icon = AppIcons.Play,
                     )
                     SettingValueRow(
                         title = stringResource(R.string.set_interval_setting),

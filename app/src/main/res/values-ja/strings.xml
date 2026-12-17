@@ -1281,4 +1281,6 @@
     <plurals name="timer_dial_past_target">
         <item quantity="other">目標を%d秒超過</item>
     </plurals>
+    <string name="settings_tap_to_start">タイマー付きセットを自分で開始</string>
+    <string name="settings_tap_to_start_description">タイマー付きセットは開始操作を待つので、先に姿勢を整えられます</string>
 </resources>

@@ -1343,4 +1343,6 @@
         <item quantity="many">%d секунд понад ціль</item>
         <item quantity="other">%d секунд понад ціль</item>
     </plurals>
+    <string name="settings_tap_to_start">Запускати підходи на час самостійно</string>
+    <string name="settings_tap_to_start_description">Підхід на час чекає, поки ви запустите таймер, щоб ви встигли зайняти позицію</string>
 </resources>

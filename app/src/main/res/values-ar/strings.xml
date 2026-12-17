@@ -1424,4 +1424,6 @@
         <item quantity="many">%d ثانية فوق الهدف</item>
         <item quantity="other">%d ثانية فوق الهدف</item>
     </plurals>
+    <string name="settings_tap_to_start">ابدأ المجموعات الموقوتة بنفسك</string>
+    <string name="settings_tap_to_start_description">تنتظر المجموعة الموقوتة أن تبدأ المؤقت، لتتخذ وضعيتك أولاً</string>
 </resources>

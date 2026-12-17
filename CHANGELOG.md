@@ -10,6 +10,10 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ## [Unreleased]
 
+### Added
+
+- Timed sets can wait for you to start the clock, with a new setting in Settings › Workouts. ([#456](https://github.com/WildeBeast2521/kalimory/pull/456))
+
 ### Changed
 
 - A timed set's dial counts on past the target, showing the extra time held, such as +12. ([#455](https://github.com/WildeBeast2521/kalimory/pull/455))

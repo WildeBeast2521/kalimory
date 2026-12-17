@@ -1359,4 +1359,6 @@
         <item quantity="many">%d di secondi oltre l\'obiettivo</item>
         <item quantity="other">%d secondi oltre l\'obiettivo</item>
     </plurals>
+    <string name="settings_tap_to_start">Avvia tu le serie a tempo</string>
+    <string name="settings_tap_to_start_description">Una serie a tempo aspetta che tu avvii il timer, così puoi prima metterti in posizione</string>
 </resources>
