@@ -105,6 +105,17 @@ class SharedComponentScreenshotTest(private val theme: ScreenshotTheme) {
         TimerDial(progress = 0.6f, value = "0:45", accent = MaterialTheme.colorScheme.primary, paused = true, onToggle = {})
     }
 
+    // A timed set past its target: a full ring in the done colour, counting the extra time.
+    @Test
+    fun timerDialOvertime() = snap("TimerDial_overtime") {
+        TimerDial(progress = 1f, value = "+12", accent = io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutTone.done, paused = false, onToggle = {})
+    }
+
+    @Test
+    fun timerDialOvertimeLong() = snap("TimerDial_overtimeLong") {
+        TimerDial(progress = 1f, value = "+120", accent = io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutTone.done, paused = false, onToggle = {})
+    }
+
     // Rest is a cool stone, work is brass: the two dials must not look alike.
     @Test
     fun timerDialRest() = snap("TimerDial_rest") {

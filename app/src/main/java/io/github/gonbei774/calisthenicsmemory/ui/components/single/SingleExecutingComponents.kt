@@ -14,6 +14,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.gonbei774.calisthenicsmemory.R
+import io.github.gonbei774.calisthenicsmemory.ui.components.holdDialValue
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.PreviousTargetRow
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.RecordAdjustDialog
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.RepPaceIndicator
@@ -424,10 +425,12 @@ fun SingleExecutingStepIsometricManual(
 
     val recordValue = elapsedTime
     val remainingTime = (currentSet.targetValue - elapsedTime).coerceAtLeast(0)
-    val progress = if (currentSet.targetValue > 0) remainingTime.toFloat() / currentSet.targetValue else 0f
+    // Past the target the ring stays full and turns to the done colour while the dial counts the extra time.
+    val overtime = currentSet.targetValue > 0 && elapsedTime > currentSet.targetValue
+    val progress = if (overtime) 1f else if (currentSet.targetValue > 0) remainingTime.toFloat() / currentSet.targetValue else 0f
     val isTimerComplete = elapsedTime >= currentSet.targetValue
 
-    val activeColor = WorkoutTone.work
+    val activeColor = if (overtime) WorkoutTone.done else WorkoutTone.work
 
 
     val notificationDetail = setLabel(currentSet.setNumber, session.totalSets, currentSet.side)
@@ -456,10 +459,11 @@ fun SingleExecutingStepIsometricManual(
 
         TimerDial(
             progress = progress,
-            value = "$remainingTime",
+            value = holdDialValue(currentSet.targetValue, elapsedTime),
             accent = activeColor,
             paused = effectivelyPaused,
             onToggle = { isPaused = !isPaused },
+            description = if (overtime) pluralStringResource(R.plurals.timer_dial_past_target, elapsedTime - currentSet.targetValue, elapsedTime - currentSet.targetValue) else holdDialValue(currentSet.targetValue, elapsedTime),
         )
 
         Spacer(modifier = Modifier.weight(1f))

@@ -1337,4 +1337,10 @@
     <string name="csv_issue_no_name">Рядок %1$d: немає назви вправи</string>
     <string name="csv_issue_no_value">Рядок %1$d: немає ні повторень, ні часу</string>
     <string name="csv_issue_foreign_kind">Рядок %1$d: не додано, бо \"%2$s\" уже є вправою іншого виду (повторення або час)</string>
+    <plurals name="timer_dial_past_target">
+        <item quantity="one">%d секунда понад ціль</item>
+        <item quantity="few">%d секунди понад ціль</item>
+        <item quantity="many">%d секунд понад ціль</item>
+        <item quantity="other">%d секунд понад ціль</item>
+    </plurals>
 </resources>

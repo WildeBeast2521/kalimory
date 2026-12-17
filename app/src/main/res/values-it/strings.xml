@@ -1354,4 +1354,9 @@
     <string name="csv_issue_no_name">Riga %1$d: nessun nome dell\'esercizio</string>
     <string name="csv_issue_no_value">Riga %1$d: nessuna ripetizione né tempo</string>
     <string name="csv_issue_foreign_kind">Riga %1$d: non aggiunta, perché \"%2$s\" è già un esercizio dell\'altro tipo (ripetizioni o tempo)</string>
+    <plurals name="timer_dial_past_target">
+        <item quantity="one">%d secondo oltre l\'obiettivo</item>
+        <item quantity="many">%d di secondi oltre l\'obiettivo</item>
+        <item quantity="other">%d secondi oltre l\'obiettivo</item>
+    </plurals>
 </resources>

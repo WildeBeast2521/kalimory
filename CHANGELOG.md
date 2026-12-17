@@ -10,6 +10,10 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ## [Unreleased]
 
+### Changed
+
+- A timed set's dial counts on past the target, showing the extra time held, such as +12. ([#455](https://github.com/WildeBeast2521/kalimory/pull/455))
+
 ## [1.4.1] - 2026-12-16
 
 ### Fixed

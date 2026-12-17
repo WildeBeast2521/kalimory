@@ -1307,4 +1307,8 @@
     <string name="csv_issue_no_name">Zeile %1$d: kein Übungsname</string>
     <string name="csv_issue_no_value">Zeile %1$d: keine Wiederholungen oder Zeit</string>
     <string name="csv_issue_foreign_kind">Zeile %1$d: nicht hinzugefügt, weil \"%2$s\" bereits eine Übung der anderen Art ist (Wiederholungen oder Zeit)</string>
+    <plurals name="timer_dial_past_target">
+        <item quantity="one">%d Sekunde über dem Ziel</item>
+        <item quantity="other">%d Sekunden über dem Ziel</item>
+    </plurals>
 </resources>
