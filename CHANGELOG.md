@@ -18,6 +18,10 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 - A timed set's dial counts on past the target, showing the extra time held, such as +12. ([#455](https://github.com/WildeBeast2521/kalimory/pull/455))
 
+### Fixed
+
+- The welcome guide has a Not yet choice, so someone who cannot do one yet gets the easiest step. ([#463](https://github.com/WildeBeast2521/kalimory/pull/463))
+
 ## [1.4.1] - 2026-12-16
 
 ### Fixed
