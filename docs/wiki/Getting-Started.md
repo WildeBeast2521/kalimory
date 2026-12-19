@@ -1,6 +1,6 @@
 # Getting started
 
-The first time you open the app, a short welcome guide explains the basics. Its last page asks for your best single set of push-ups, pull-ups and squats and your longest plank hold (0 if you cannot do one yet) and adds the matching step of each progression to your exercises. You can skip it, and open it again later from Settings › Welcome guide. After an update, a What's new sheet lists what changed, newest first, and offers a short tour of the new features; open it again from Settings › What's new.
+The first time you open the app, a short welcome guide explains the basics. Its last page asks for your best single set of push-ups, pull-ups and squats and your longest plank hold and adds the matching step of each progression to your exercises. Choose Not yet for one you cannot do, and it adds the easiest step; a row left at 0 adds nothing. You can skip it, and open it again later from Settings › Welcome guide. After an update, a What's new sheet lists what changed, newest first, and offers a short tour of the new features; open it again from Settings › What's new.
 
 ## The four tabs
 

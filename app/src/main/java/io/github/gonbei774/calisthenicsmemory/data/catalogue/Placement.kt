@@ -22,10 +22,16 @@ object Placement {
         Question("core", ExerciseKind.ISOMETRIC, "core.plank"),
     )
 
-    /** The steps to add for the answers given: a question left at 0 (or unanswered) adds nothing. */
+    /** The answer "not yet": the person cannot do one, so the chain's easiest step is added. */
+    const val NOT_YET = -1
+
+    /**
+     * The steps to add for the answers given: a question left at 0 (or unanswered) adds nothing, and
+     * [NOT_YET] adds the easiest step.
+     */
     fun steps(answers: Map<String, Int>): List<CatalogueStep> = questions.mapNotNull { q ->
         val best = answers[q.chainId] ?: 0
-        if (best <= 0) null else Catalogue.chain(q.chainId)?.let { stepFor(it, q.kind, best, q.referenceStepId) }
+        if (best == 0) null else Catalogue.chain(q.chainId)?.let { stepFor(it, q.kind, best.coerceAtLeast(0), q.referenceStepId) }
     }
 
     fun stepFor(chain: CatalogueChain, kind: ExerciseKind, best: Int, referenceStepId: String? = null): CatalogueStep? {

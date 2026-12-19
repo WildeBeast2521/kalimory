@@ -8,6 +8,7 @@ import io.github.gonbei774.calisthenicsmemory.data.catalogue.CatalogueStep
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Catalogue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilterChip
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
@@ -267,14 +268,23 @@ private fun PlacementPage(answers: MutableMap<String, Int>) {
                 "squat" -> R.string.placement_squat
                 else -> R.string.placement_plank
             }
-            LabelledNumberStepper(
-                label = stringResource(label),
-                value = (answers[q.chainId] ?: 0).toString(),
-                onValueChange = { answers[q.chainId] = it.toIntOrNull() ?: 0 },
-                range = 0..300,
-                unit = stringResource(if (q.kind == ExerciseKind.ISOMETRIC) R.string.unit_seconds else R.string.unit_reps),
-                step = if (q.kind == ExerciseKind.ISOMETRIC) 5 else 1,
-            )
+            val notYet = answers[q.chainId] == Placement.NOT_YET
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                LabelledNumberStepper(
+                    label = stringResource(label),
+                    value = (if (notYet) 0 else answers[q.chainId] ?: 0).toString(),
+                    // Typing a number answers the question; "Not yet" is an answer of its own.
+                    onValueChange = { answers[q.chainId] = it.toIntOrNull() ?: 0 },
+                    range = 0..300,
+                    unit = stringResource(if (q.kind == ExerciseKind.ISOMETRIC) R.string.unit_seconds else R.string.unit_reps),
+                    step = if (q.kind == ExerciseKind.ISOMETRIC) 5 else 1,
+                )
+                FilterChip(
+                    selected = notYet,
+                    onClick = { answers[q.chainId] = if (notYet) 0 else Placement.NOT_YET },
+                    label = { Text(stringResource(R.string.placement_not_yet)) },
+                )
+            }
         }
     }
 }

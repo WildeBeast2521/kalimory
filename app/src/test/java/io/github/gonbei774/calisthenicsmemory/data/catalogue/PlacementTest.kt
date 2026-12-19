@@ -66,4 +66,11 @@ class PlacementTest {
             assertEquals(q.kind, step.kind)
         }
     }
+
+    @Test fun `not yet adds the easiest step, and a row left at 0 adds nothing`() {
+        val steps = Placement.steps(mapOf("push" to Placement.NOT_YET, "pull" to 0, "squat" to 12))
+        assertEquals(listOf("push", "squat"), steps.map { it.chainId })
+        assertEquals("push.wall", steps.first().id)
+        assertTrue(Placement.steps(emptyMap()).isEmpty())
+    }
 }
