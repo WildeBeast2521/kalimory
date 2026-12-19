@@ -1,12 +1,56 @@
 # Roadmap
 
-Where Kalimory is going. Each block below is a [GitHub milestone](https://github.com/WildeBeast2521/kalimory/milestones),
-and each line is one of its issues: ticked when the issue is closed, with the pull request that did it.
+Where Kalimory is going. Each block below is a [GitHub milestone](https://github.com/WildeBeast2521/kalimory/milestones).
+Released versions list their issues, ticked with the pull request that did them. Versions still ahead
+list their items in a table: what it is, where it stands, how big it is and why it is worth doing.
 Dates are not promised: a version ships when its work is done and tested.
 
 Kalimory stays what it is: offline, private and for one person. There is no account, no server,
 no tracking and no internet permission, and progressions guide without ever locking anything.
-Ideas that need any of those are out of scope.
+Ideas that need any of those are out of scope. Every item has to make calisthenics training, or the
+app as a training tool, better; an item that only adds a screen or a setting does not belong here.
+
+Status of an item: **proposed** (an idea, not yet taken), **accepted** (it has a design and a
+milestone), **in progress**, **shipped in x.y.z**. Size is a rough guess: small is a day or two of
+work, medium about a week, large more than that. Fixes and tidy-ups are not listed here; they ship
+with the next release and are recorded in the changelog.
+
+Versions follow [semantic versioning](https://semver.org/): a new feature goes in a minor release.
+
+## Now: 1.6 Programs that progress
+
+Make a program the place where progressions happen: the same routine every session, each exercise
+moving up in reps and then to the next step. It builds on the progressions from 1.3.
+
+| Item | Status | Size | Why |
+|---|---|---|---|
+| Suggested targets in a program | proposed | medium | Targets that say why reach Today and single exercises, but a program only offers its fixed values, the exercise's own target or a copy of last time. Most people follow a routine as a program. |
+| Replace an exercise in a program | proposed | small | Swapping a step now means deleting it and typing everything again, and its place in a loop is lost. |
+| Ready for the next step, inside the program | proposed | medium | When you meet a step's standard, the program keeps the old step. Offer the next one for today or for the program, and change nothing unless you choose. |
+| Starter programs start at your step | proposed | small | A starter uses fixed steps, such as a knee push-up for someone doing archer push-ups. It should begin where you are. |
+
+## Later
+
+**1.7 Fit your kit and your week**
+
+Match the catalogue and the schedule to how people actually train: rings, parallettes and chairs.
+
+| Item | Status | Size | Why |
+|---|---|---|---|
+| Equipment that stands in for other equipment | proposed | medium | Someone who owns only rings is offered almost nothing, because rows, pull-ups and dips all want a bar. Step by step, not a blanket rule: a ring row and a bar row are not the same move. |
+| Ask what you own, and offer a plan, in the welcome guide | proposed | small | "What I own" and starter programs are only in the Library, so a new user ends the guide with a few exercises and no plan. |
+| Reorder the rotation | proposed | small | The only way today is to remove a program and add it again. |
+| More catalogue steps | proposed | small each | A straight-bar dip, ring rows and possibly an elbow lever are missing. Equivalents already there are not duplicated. |
+
+**1.8 Data that travels**
+
+Make moving phones and keeping copies easy without breaking the offline promise.
+
+| Item | Status | Size | Why |
+|---|---|---|---|
+| Training settings in backups | proposed | small | "What I own", followed chains and the weekly goal are lost on restore, so Climb and suggestions change silently on a new phone. |
+| Effort from Strong and Hevy imports | proposed | small | Their RPE column is dropped today. A whole-number RPE converts exactly to reps left; anything else stays unrated. |
+| Automatic backups to a folder you choose | proposed | medium | A setting, off by default: pick a folder once and the app keeps dated backups there. It stays visible, is easy to turn off, and uses no network. |
 
 <details>
 <summary><b>Released: 1.1 to 1.4</b></summary>
@@ -80,7 +124,24 @@ Plan ahead, and bring your history from other apps.
 
 ## Not planned
 
-Accounts, sync servers, cloud backup, social features, ads, analytics and AI coaching. Exercises
-are described with text, form cues and the muscle map rather than photos or videos.
+| Idea | Why not |
+|---|---|
+| Accounts, sync servers, cloud backup, social features, ads, analytics | The app is offline and private. |
+| AI coaching | It needs an account or the network, and progressions already explain themselves. |
+| Photos, videos or animated figures for exercises | Exercises are described with text, form cues and the muscle map. |
+| One-rep max estimates and volume-based progression | The formulas are unreliable at bodyweight rep ranges, and the standards stay reps and seconds. |
+| Streaks and badges | They go against the calm design. The weekly goal covers consistency. |
+| A week-long deload mode | A lighter session already exists, and the evidence for fixed deload weeks is mostly coaching opinion. |
+| Pain or injury tracking | It edges into medical advice. A note on the exercise or the session holds "left elbow: easy". |
+| A tempo field and metronome | Negatives are steps already and the rep timer sets the pace. A field adds input to every set for a rare need. |
+| Reminders to practise through the day | They need scheduled notifications, which nag. |
+| Landscape and tablet layouts | The app is portrait on purpose, for now. |
+| Health Connect and Wear OS | They add Google components and a large surface. Revisit with a clear reason. |
 
-Have an idea or found a bug? Open an issue with one of the templates.
+## How to propose something
+
+Open an issue with the feature request template. An idea moves to **accepted** when it has a short
+design note and a milestone, and into **Now** when a milestone takes it. A bug is not a roadmap
+item: use the bug template. Security problems go through [SECURITY.md](SECURITY.md).
+
+Last reviewed: 2026-12-19. The README carries a shorter checklist of the same plan; this page is the detail.
