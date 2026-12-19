@@ -48,6 +48,9 @@ import io.github.gonbei774.calisthenicsmemory.data.ProgramExecutionStep
 import io.github.gonbei774.calisthenicsmemory.data.ProgramWorkoutSet
 import io.github.gonbei774.calisthenicsmemory.data.SavedWorkoutState
 import io.github.gonbei774.calisthenicsmemory.data.WorkoutPreferences
+import io.github.gonbei774.calisthenicsmemory.data.v2.leftAssistanceG
+import io.github.gonbei774.calisthenicsmemory.data.v2.leftDistanceCm
+import io.github.gonbei774.calisthenicsmemory.data.v2.leftWeightG
 import io.github.gonbei774.calisthenicsmemory.service.WorkoutTimerService
 import io.github.gonbei774.calisthenicsmemory.ui.components.program.ProgramConfirmExerciseCard
 import io.github.gonbei774.calisthenicsmemory.ui.components.program.ProgramConfirmStep
@@ -690,15 +693,13 @@ fun ProgramExecutionScreen(
                                                     if (exercise.laterality == "Unilateral") {
                                                         val valueRight = record.valueRight
                                                         val valueLeft = record.valueLeft ?: record.valueRight
-                                                        // 前回値は左右の平均値を使用（目標値も平均値に設定）
-                                                        val prevAverage = (valueRight + valueLeft) / 2
                                                         newSets.add(ProgramWorkoutSet(
                                                             exerciseIndex = index,
                                                             setNumber = record.setNumber,
                                                             side = "Right",
-                                                            targetValue = prevAverage,
+                                                            targetValue = valueRight,
                                                             intervalSeconds = pe.intervalSeconds,
-                                                            previousValue = prevAverage,
+                                                            previousValue = valueRight,
                                                             loopId = loopId,
                                                             roundNumber = round,
                                                             totalRounds = totalRounds,
@@ -714,19 +715,19 @@ fun ProgramExecutionScreen(
                                                             exerciseIndex = index,
                                                             setNumber = record.setNumber,
                                                             side = "Left",
-                                                            targetValue = prevAverage,
+                                                            targetValue = valueLeft,
                                                             intervalSeconds = pe.intervalSeconds,
-                                                            previousValue = prevAverage,
+                                                            previousValue = valueLeft,
                                                             loopId = loopId,
                                                             roundNumber = round,
                                                             totalRounds = totalRounds,
                                                             loopRestAfterSeconds = if (isLastSetOfRound) loopRestAfter else 0,
-                                                            weightG = record.weightG,
-                                                            distanceCm = record.distanceCm,
-                                                            assistanceG = record.assistanceG,
-                                                            previousWeightG = record.weightG,
-                                                            previousDistanceCm = record.distanceCm,
-                                                            previousAssistanceG = record.assistanceG
+                                                            weightG = record.leftWeightG,
+                                                            distanceCm = record.leftDistanceCm,
+                                                            assistanceG = record.leftAssistanceG,
+                                                            previousWeightG = record.leftWeightG,
+                                                            previousDistanceCm = record.leftDistanceCm,
+                                                            previousAssistanceG = record.leftAssistanceG
                                                         ))
                                                     } else {
                                                         newSets.add(ProgramWorkoutSet(
@@ -760,15 +761,16 @@ fun ProgramExecutionScreen(
                                                         val priorRight = originalSets.find { it.exerciseIndex == index && it.setNumber == setNum && it.side == "Right" && it.roundNumber == round }
                                                         val priorLeft = originalSets.find { it.exerciseIndex == index && it.setNumber == setNum && it.side == "Left" && it.roundNumber == round }
                                                         val priorTracking = priorRight ?: priorLeft
-                                                        // 前回値は左右の平均値を使用（目標値も平均値に設定）
-                                                        val prevAverage = record?.let { (it.valueRight + (it.valueLeft ?: it.valueRight)) / 2 }
+                                                        val priorLeftTracking = priorLeft ?: priorRight
+                                                        val prevRight = record?.valueRight
+                                                        val prevLeft = record?.let { it.valueLeft ?: it.valueRight }
                                                         newSets.add(ProgramWorkoutSet(
                                                             exerciseIndex = index,
                                                             setNumber = setNum,
                                                             side = "Right",
-                                                            targetValue = prevAverage ?: pe.targetValue,
+                                                            targetValue = prevRight ?: pe.targetValue,
                                                             intervalSeconds = pe.intervalSeconds,
-                                                            previousValue = prevAverage ?: priorRight?.previousValue,
+                                                            previousValue = prevRight ?: priorRight?.previousValue,
                                                             loopId = loopId,
                                                             roundNumber = round,
                                                             totalRounds = totalRounds,
@@ -784,19 +786,19 @@ fun ProgramExecutionScreen(
                                                             exerciseIndex = index,
                                                             setNumber = setNum,
                                                             side = "Left",
-                                                            targetValue = prevAverage ?: pe.targetValue,
+                                                            targetValue = prevLeft ?: pe.targetValue,
                                                             intervalSeconds = pe.intervalSeconds,
-                                                            previousValue = prevAverage ?: priorLeft?.previousValue,
+                                                            previousValue = prevLeft ?: priorLeft?.previousValue,
                                                             loopId = loopId,
                                                             roundNumber = round,
                                                             totalRounds = totalRounds,
                                                             loopRestAfterSeconds = if (isLastSetOfRound) loopRestAfter else 0,
-                                                            weightG = if (record != null) record.weightG else priorTracking?.weightG,
-                                                            distanceCm = if (record != null) record.distanceCm else priorTracking?.distanceCm,
-                                                            assistanceG = if (record != null) record.assistanceG else priorTracking?.assistanceG,
-                                                            previousWeightG = if (record != null) record.weightG else priorTracking?.previousWeightG,
-                                                            previousDistanceCm = if (record != null) record.distanceCm else priorTracking?.previousDistanceCm,
-                                                            previousAssistanceG = if (record != null) record.assistanceG else priorTracking?.previousAssistanceG
+                                                            weightG = if (record != null) record.leftWeightG else priorLeftTracking?.weightG,
+                                                            distanceCm = if (record != null) record.leftDistanceCm else priorLeftTracking?.distanceCm,
+                                                            assistanceG = if (record != null) record.leftAssistanceG else priorLeftTracking?.assistanceG,
+                                                            previousWeightG = if (record != null) record.leftWeightG else priorLeftTracking?.previousWeightG,
+                                                            previousDistanceCm = if (record != null) record.leftDistanceCm else priorLeftTracking?.previousDistanceCm,
+                                                            previousAssistanceG = if (record != null) record.leftAssistanceG else priorLeftTracking?.previousAssistanceG
                                                         ))
                                                     } else {
                                                         val priorSet = originalSets.find { it.exerciseIndex == index && it.setNumber == setNum && it.side == null && it.roundNumber == round }

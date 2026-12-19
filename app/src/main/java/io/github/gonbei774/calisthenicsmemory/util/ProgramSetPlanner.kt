@@ -105,16 +105,14 @@ object ProgramSetPlanner {
                     if (exercise.laterality == "Unilateral") {
                         val valueRight = record.valueRight
                         val valueLeft = record.valueLeft ?: record.valueRight
-                        // 前回値は左右の平均値を使用（目標値も平均値に設定）
-                        val prevAverage = (valueRight + valueLeft) / 2
                         allSets.add(
                             ProgramWorkoutSet(
                                 exerciseIndex = exerciseIndex,
                                 setNumber = record.setNumber,
                                 side = "Right",
-                                targetValue = prevAverage,
+                                targetValue = valueRight,
                                 intervalSeconds = pe.intervalSeconds,
-                                previousValue = prevAverage,
+                                previousValue = valueRight,
                                 loopId = loopId,
                                 roundNumber = roundNumber,
                                 totalRounds = totalRounds,
@@ -132,9 +130,9 @@ object ProgramSetPlanner {
                                 exerciseIndex = exerciseIndex,
                                 setNumber = record.setNumber,
                                 side = "Left",
-                                targetValue = prevAverage,
+                                targetValue = valueLeft,
                                 intervalSeconds = pe.intervalSeconds,
-                                previousValue = prevAverage,
+                                previousValue = valueLeft,
                                 loopId = loopId,
                                 roundNumber = roundNumber,
                                 totalRounds = totalRounds,
@@ -183,13 +181,6 @@ object ProgramSetPlanner {
                 if (exercise.laterality == "Unilateral") {
                     val prevRight = matchingRecord?.valueRight
                     val prevLeft = matchingRecord?.valueLeft ?: matchingRecord?.valueRight
-                    val prevAverage = when {
-                        prevRight != null && prevLeft != null -> (prevRight + prevLeft) / 2
-                        prevRight != null -> prevRight
-                        prevLeft != null -> prevLeft
-                        else -> null
-                    }
-
                     allSets.add(
                         ProgramWorkoutSet(
                             exerciseIndex = exerciseIndex,
@@ -197,7 +188,7 @@ object ProgramSetPlanner {
                             side = "Right",
                             targetValue = if (prefill && prevRight != null) prevRight else pe.targetValue,
                             intervalSeconds = pe.intervalSeconds,
-                            previousValue = prevAverage,
+                            previousValue = prevRight,
                             loopId = loopId,
                             roundNumber = roundNumber,
                             totalRounds = totalRounds,
@@ -217,7 +208,7 @@ object ProgramSetPlanner {
                             side = "Left",
                             targetValue = if (prefill && prevLeft != null) prevLeft else pe.targetValue,
                             intervalSeconds = pe.intervalSeconds,
-                            previousValue = prevAverage,
+                            previousValue = prevLeft,
                             loopId = loopId,
                             roundNumber = roundNumber,
                             totalRounds = totalRounds,

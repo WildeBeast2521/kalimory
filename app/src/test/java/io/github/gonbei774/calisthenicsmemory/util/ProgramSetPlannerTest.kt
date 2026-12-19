@@ -84,4 +84,20 @@ class ProgramSetPlannerTest {
         val sets = ProgramSetPlanner.plan(listOf(pe(lunge, 0, sets = 1, target = 5) to lunge), emptyList(), mapOf(lunge.id to history), prefill = true)
         assertEquals(listOf("Right" to 5_000, "Left" to 9_000), sets.map { it.side to it.assistanceG })
     }
+
+    @Test fun `with prefill, each side of a one-sided exercise repeats its own reps and weight`() {
+        val history = last(lunge, 8, left = 5).map { it.copy(weightG = 5_000, weightLeftG = 2_500) }
+        val sets = ProgramSetPlanner.plan(listOf(pe(lunge, 0, sets = 1, target = 5) to lunge), emptyList(), mapOf(lunge.id to history), prefill = true)
+        assertEquals(listOf("Right", "Left"), sets.map { it.side })
+        assertEquals(listOf(8, 5), sets.map { it.targetValue })
+        assertEquals(listOf(8, 5), sets.map { it.previousValue })
+        assertEquals(listOf(5_000, 2_500), sets.map { it.weightG })
+    }
+
+    @Test fun `with prefill and a fixed layout, each side's previous value is its own`() {
+        val history = last(lunge, 8, left = 5)
+        val loop = ProgramLoop(id = 9, programId = 1, sortOrder = 0, rounds = 2, restBetweenRounds = 0)
+        val sets = ProgramSetPlanner.plan(listOf(pe(lunge, 0, sets = 1, target = 5, loopId = 9) to lunge), listOf(loop), mapOf(lunge.id to history), prefill = true)
+        assertEquals(listOf(8, 5, 8, 5), sets.map { it.previousValue })
+    }
 }

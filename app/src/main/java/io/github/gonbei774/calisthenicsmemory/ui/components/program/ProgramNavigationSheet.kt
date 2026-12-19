@@ -225,7 +225,7 @@ private fun NavigationProgressSection(
         Text(
             text = stringResource(R.string.nav_overall_progress),
             style = MaterialTheme.typography.bodySmall,
-            color = cs.outline,
+            color = cs.onSurfaceVariant,
             modifier = Modifier.padding(bottom = 8.dp)
         )
         Row(
@@ -1038,7 +1038,7 @@ private fun NavigationBilateralSetRow(
                     color = when (setStatus) {
                         SetStatus.COMPLETED -> cs.onSurface
                         SetStatus.CURRENT -> cs.tertiary
-                        SetStatus.PENDING, SetStatus.SKIPPED -> cs.outline
+                        SetStatus.PENDING, SetStatus.SKIPPED -> cs.onSurfaceVariant
                     }
                 )
                 // ループ内のセットならラウンドバッジを表示
@@ -1190,7 +1190,7 @@ private fun NavigationUnilateralSetRow(
                     color = when (setStatus) {
                         SetStatus.COMPLETED -> cs.onSurface
                         SetStatus.CURRENT -> cs.tertiary
-                        SetStatus.PENDING, SetStatus.SKIPPED -> cs.outline
+                        SetStatus.PENDING, SetStatus.SKIPPED -> cs.onSurfaceVariant
                     }
                 )
                 // ループ内のセットならラウンドバッジを表示（rightSetから取得）
@@ -1328,7 +1328,7 @@ private fun SetValueText(
             text = stringResource(R.string.nav_skipped),
             fontSize = 13.sp,
             fontStyle = FontStyle.Italic,
-            color = cs.outline
+            color = cs.onSurfaceVariant
         )
         return
     }
@@ -1336,8 +1336,8 @@ private fun SetValueText(
     val (valueText, valueColor) = when (status) {
         SetStatus.COMPLETED -> "${set.actualValue}" to cs.primary
         SetStatus.CURRENT -> (if (set.targetValue > 0) "${set.actualValue}/${set.targetValue}" else "${set.actualValue}") to cs.onSurfaceVariant
-        SetStatus.PENDING -> (if (set.targetValue > 0) "${set.targetValue}" else "") to cs.outline
-        SetStatus.SKIPPED -> "" to cs.outline
+        SetStatus.PENDING -> (if (set.targetValue > 0) "${set.targetValue}" else "") to cs.onSurfaceVariant
+        SetStatus.SKIPPED -> "" to cs.onSurfaceVariant
     }
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -1441,7 +1441,7 @@ private fun TrackingPill(
         Spacer(modifier = Modifier.width(3.dp))
         Text(text = valueText, fontSize = 13.sp, color = cs.onSurface)
         Spacer(modifier = Modifier.width(3.dp))
-        Text(text = unit, style = MaterialTheme.typography.labelSmall, color = cs.outline)
+        Text(text = unit, style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant)
         if (onClick != null) {
             Spacer(modifier = Modifier.width(4.dp))
             Icon(AppIcons.Edit, contentDescription = null, modifier = Modifier.size(11.dp), tint = if (isEditing) cs.primary else cs.outline)
@@ -1475,7 +1475,7 @@ private fun ValuePill(
     ) {
         Text(text = valueText, fontSize = 13.sp, color = valueColor)
         Spacer(modifier = Modifier.width(4.dp))
-        Text(text = unit, style = MaterialTheme.typography.labelSmall, color = cs.outline)
+        Text(text = unit, style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant)
         if (onClick != null) {
             Spacer(modifier = Modifier.width(6.dp))
             Icon(AppIcons.Edit, contentDescription = null, modifier = Modifier.size(11.dp), tint = if (isEditing) cs.primary else cs.outline)
@@ -1514,7 +1514,7 @@ private fun UnilateralValueText(
             text = stringResource(R.string.nav_skipped),
             fontSize = 13.sp,
             fontStyle = FontStyle.Italic,
-            color = cs.outline
+            color = cs.onSurfaceVariant
         )
         return
     }
@@ -1591,15 +1591,15 @@ private fun UnilateralSidePill(
     val (valueText, valueColor) = when (sideStatus) {
         SetStatus.COMPLETED -> "${set?.actualValue ?: 0}" to cs.primary
         SetStatus.CURRENT -> "${set?.actualValue ?: 0}/${set?.targetValue ?: 0}" to cs.onSurfaceVariant
-        SetStatus.PENDING -> "${set?.targetValue ?: 0}" to cs.outline
-        SetStatus.SKIPPED -> "-" to cs.outline
+        SetStatus.PENDING -> "${set?.targetValue ?: 0}" to cs.onSurfaceVariant
+        SetStatus.SKIPPED -> "-" to cs.onSurfaceVariant
     }
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(
             text = sideLabel,
             style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.SemiBold,
-            color = cs.outline
+            color = cs.onSurfaceVariant
         )
         Spacer(modifier = Modifier.width(4.dp))
         ValuePill(
@@ -1940,7 +1940,7 @@ private fun UnilateralEditorBlock(
             text = "$sideLabel:",
             fontSize = if (compact) 12.sp else 14.sp,
             fontWeight = FontWeight.SemiBold,
-            color = cs.outline
+            color = cs.onSurfaceVariant
         )
         Spacer(modifier = Modifier.width(if (compact) 6.dp else 10.dp))
         InlineValueEditorCore(
@@ -1996,7 +1996,7 @@ private fun InlineValueEditorCore(
                 Text(
                     text = unit,
                     style = MaterialTheme.typography.labelSmall,
-                    color = cs.outline,
+                    color = cs.onSurfaceVariant,
                     modifier = Modifier.padding(bottom = 2.dp)
                 )
             }
