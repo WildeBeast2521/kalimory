@@ -63,8 +63,11 @@ data class Suggestion(
 )
 
 object Suggestions {
-    /** Seconds added to a hold per session; one rep is added to a dynamic step. */
-    const val HOLD_INCREMENT_SECONDS = 5
+    /**
+     * Seconds added to a hold per session (one rep is added to a dynamic step): a tenth of the standard, from 1 to 5 s,
+     * so a 3 s planche hold grows by 1 s while a minute-long plank still adds 5 s.
+     */
+    fun holdIncrementSeconds(moveOnSeconds: Int): Int = ((moveOnSeconds + 5) / 10).coerceIn(1, 5)
 
     /**
      * Suggestions for [today], least recently trained chain first. A chain is left out when it was
@@ -178,13 +181,15 @@ object Suggestions {
     /**
      * Three sessions at the step with no gain: the standard is not met, none of the three used assistance, the
      * later two did not beat the first (sum of the counted sets, each capped at the move-on value), and the last
-     * one was above the working standard, so a session at the working standard is genuinely lighter.
+     * one was above the working standard, so a session at the working standard is genuinely lighter. Added weight is
+     * progress too: a session heavier than the one before it is never part of a stall.
      */
     private fun stalled(sessions: List<StepSession>, moveOn: Standard, working: Standard): Boolean {
         if (sessions.size < 3) return false
         val (first, second, third) = sessions.takeLast(3)
         fun score(s: StepSession) = s.values.take(moveOn.sets).sumOf { minOf(it, moveOn.value) }
         if (listOf(first, second, third).any { it.values != it.unassisted }) return false
+        if (second.weightG > first.weightG || third.weightG > second.weightG) return false
         if (Progressions.meets(third, moveOn)) return false
         val aboveStart = third.unassisted.count { it > working.value } >= working.sets
         return aboveStart && score(second) <= score(first) && score(third) <= score(first)
@@ -192,7 +197,7 @@ object Suggestions {
 
     private fun continueReason(last: StepSession, moveOn: Standard, kind: ExerciseKind): SuggestionReason.Continue {
         val counted = last.values.take(moveOn.sets)
-        val increment = if (kind == ExerciseKind.ISOMETRIC) HOLD_INCREMENT_SECONDS else 1
+        val increment = if (kind == ExerciseKind.ISOMETRIC) holdIncrementSeconds(moveOn.value) else 1
         val rule = when {
             counted.size < moveOn.sets -> TargetRule.FINISH_SETS
             counted.min() >= moveOn.value -> TargetRule.WITHOUT_ASSISTANCE
@@ -208,7 +213,7 @@ object Suggestions {
      */
     fun nextTarget(last: StepSession, moveOn: Standard, kind: ExerciseKind): Standard {
         val counted = last.values.take(moveOn.sets)
-        val increment = if (kind == ExerciseKind.ISOMETRIC) HOLD_INCREMENT_SECONDS else 1
+        val increment = if (kind == ExerciseKind.ISOMETRIC) holdIncrementSeconds(moveOn.value) else 1
         val value = when {
             counted.isEmpty() -> 1
             // Fewer sets than the standard: complete every set at that level first.
