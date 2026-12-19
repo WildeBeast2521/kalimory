@@ -45,7 +45,16 @@ class SuggestionsTest {
 
     @Test fun `the target never passes the move-on standard and holds add seconds`() {
         assertEquals(Standard(3, 8), Suggestions.nextTarget(StepSession("d", "t", listOf(9, 8, 8)), Standard(3, 8), ExerciseKind.DYNAMIC))
-        assertEquals(Standard(3, 25), Suggestions.nextTarget(StepSession("d", "t", listOf(30, 20, 20)), Standard(3, 30), ExerciseKind.ISOMETRIC))
+        assertEquals(Standard(3, 23), Suggestions.nextTarget(StepSession("d", "t", listOf(30, 20, 20)), Standard(3, 30), ExerciseKind.ISOMETRIC))
+    }
+
+    @Test fun `a short hold grows by a second, a long one by five`() {
+        fun next(moveOn: Int, vararg last: Int) =
+            Suggestions.nextTarget(StepSession("d", "t", last.toList()), Standard(3, moveOn), ExerciseKind.ISOMETRIC)
+        assertEquals(Standard(3, 4), next(8, 3, 3, 3))      // planche: 8 s standard, 1 s steps
+        assertEquals(Standard(3, 4), next(10, 3, 3, 3))     // one-arm handstand
+        assertEquals(Standard(3, 25), next(60, 20, 20, 20)) // plank keeps 5 s
+        assertEquals(Standard(3, 8), next(8, 7, 7, 7))      // never past the standard
     }
 
     @Test fun `missing sets are completed before the reps go up`() {
@@ -195,6 +204,16 @@ class SuggestionsTest {
     @Test fun `any gain in the last two sessions is not a stall`() {
         val history = stalledHistory(intArrayOf(7, 6, 6), intArrayOf(7, 6, 5), intArrayOf(7, 7, 6))
         assertTrue(reasonFor(chin, history) is SuggestionReason.Continue)
+    }
+
+    @Test fun `more added weight at the same reps is progress, not a stall`() {
+        fun withLoads(vararg loads: Int) =
+            stalledHistory(intArrayOf(7, 6, 6), intArrayOf(7, 6, 5), intArrayOf(6, 6, 6)).map {
+                it.copy(weightG = loads[(it.date.takeLast(2).toInt() - 10) / 4])
+            }
+        assertTrue(reasonFor(chin, withLoads(5_000, 7_500, 10_000)) is SuggestionReason.Continue)
+        // The same reps at one unchanged load are still a stall.
+        assertTrue(reasonFor(chin, withLoads(5_000, 5_000, 5_000)) is SuggestionReason.Stalled)
     }
 
     @Test fun `two sessions are not enough for a stall`() {
