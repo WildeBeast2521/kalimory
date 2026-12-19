@@ -25,6 +25,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 - Added weight at the same reps counts as progress, not a stall. ([#460](https://github.com/WildeBeast2521/kalimory/pull/460))
 - Labels and values in the program sheets are easier to read in the light theme. ([#461](https://github.com/WildeBeast2521/kalimory/pull/461))
 - A program's Previous fill keeps each side of a one-sided exercise, with its own reps and weight. ([#462](https://github.com/WildeBeast2521/kalimory/pull/462))
+- The welcome guide has a Not yet choice, so someone who cannot do one yet gets the easiest step. ([#463](https://github.com/WildeBeast2521/kalimory/pull/463))
 
 ## [1.4.1] - 2026-12-16
 
