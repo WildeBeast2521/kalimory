@@ -13,11 +13,11 @@ app as a training tool, better; an item that only adds a screen or a setting doe
 Status of an item: **proposed** (an idea, not yet taken), **accepted** (it has a design and a
 milestone), **in progress**, **shipped in x.y.z**. Size is a rough guess: small is a day or two of
 work, medium about a week, large more than that. Fixes and tidy-ups are not listed here; they ship
-in patch releases and are recorded in the changelog.
+with the next release and are recorded in the changelog.
 
 Versions follow [semantic versioning](https://semver.org/): a new feature goes in a minor release.
 
-## Now: 1.5 Programs that progress
+## Now: 1.6 Programs that progress
 
 Make a program the place where progressions happen: the same routine every session, each exercise
 moving up in reps and then to the next step. It builds on the progressions from 1.3.
@@ -31,7 +31,7 @@ moving up in reps and then to the next step. It builds on the progressions from 
 
 ## Later
 
-**1.6 Fit your kit and your week**
+**1.7 Fit your kit and your week**
 
 Match the catalogue and the schedule to how people actually train: rings, parallettes and chairs.
 
@@ -42,7 +42,7 @@ Match the catalogue and the schedule to how people actually train: rings, parall
 | Reorder the rotation | proposed | small | The only way today is to remove a program and add it again. |
 | More catalogue steps | proposed | small each | A straight-bar dip, ring rows and possibly an elbow lever are missing. Equivalents already there are not duplicated. |
 
-**1.7 Data that travels**
+**1.8 Data that travels**
 
 Make moving phones and keeping copies easy without breaking the offline promise.
 
