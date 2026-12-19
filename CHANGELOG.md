@@ -18,6 +18,10 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 - A timed set's dial counts on past the target, showing the extra time held, such as +12. ([#455](https://github.com/WildeBeast2521/kalimory/pull/455))
 
+### Fixed
+
+- A program's Previous fill keeps each side of a one-sided exercise, with its own reps and weight. ([#462](https://github.com/WildeBeast2521/kalimory/pull/462))
+
 ## [1.4.1] - 2026-12-16
 
 ### Fixed
