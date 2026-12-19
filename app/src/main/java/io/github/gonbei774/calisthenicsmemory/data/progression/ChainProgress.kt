@@ -6,6 +6,7 @@ import io.github.gonbei774.calisthenicsmemory.data.catalogue.CatalogueChain
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.CatalogueStep
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Standard
 import io.github.gonbei774.calisthenicsmemory.data.v2.leftAssistanceG
+import io.github.gonbei774.calisthenicsmemory.data.v2.leftWeightG
 import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySet
 import io.github.gonbei774.calisthenicsmemory.data.v2.countsAsWork
 
@@ -14,7 +15,14 @@ import io.github.gonbei774.calisthenicsmemory.data.v2.countsAsWork
  * One session of a step: [values] of every set, best first, as shown and used for the next target;
  * [unassisted] the same without band or machine assistance, which alone count toward moving on.
  */
-data class StepSession(val date: String, val time: String, val values: List<Int>, val unassisted: List<Int> = values)
+data class StepSession(
+    val date: String,
+    val time: String,
+    val values: List<Int>,
+    val unassisted: List<Int> = values,
+    /** The heaviest added weight of the session's sets, in grams; 0 when none carried weight. */
+    val weightG: Int = 0,
+)
 
 /** Where the user stands in one chain they follow (ADR 0005, decision 7). */
 data class ChainProgress(
@@ -119,6 +127,7 @@ object Progressions {
                     key.second, key.third,
                     sets.map(::value).sortedDescending(),
                     sets.filter { (it.assistanceG ?: 0) == 0 && (it.leftAssistanceG ?: 0) == 0 }.map(::value).sortedDescending(),
+                    sets.maxOf { maxOf(it.weightG ?: 0, it.leftWeightG ?: 0) },
                 )
             }
             .sortedWith(compareBy({ it.date }, { it.time }))
