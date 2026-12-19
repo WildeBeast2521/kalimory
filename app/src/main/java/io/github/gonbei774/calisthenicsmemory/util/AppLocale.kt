@@ -1,8 +1,11 @@
 package io.github.gonbei774.calisthenicsmemory.util
 
 import android.annotation.SuppressLint
+import android.app.LocaleManager
 import android.content.Context
 import android.content.res.Configuration
+import android.os.Build
+import android.os.LocaleList
 import io.github.gonbei774.calisthenicsmemory.data.AppLanguage
 import io.github.gonbei774.calisthenicsmemory.data.LanguagePreferences
 import java.util.Locale
@@ -16,6 +19,9 @@ import java.util.Locale
 @SuppressLint("AppBundleLocaleChanges")
 fun withAppLanguage(context: Context): Context {
     val languagePrefs = LanguagePreferences(context)
+    // Android 13 and later list the app under "App languages" in system settings. A language chosen there
+    // is adopted, so the two places never disagree; an empty system choice leaves the app's own setting.
+    systemChosenLanguage(context)?.let { if (it != languagePrefs.getLanguage()) languagePrefs.setLanguage(it) }
     val selectedLanguage = languagePrefs.getLanguage()
 
     android.util.Log.d("AppLocale", "Selected language: ${selectedLanguage.code}")
@@ -47,4 +53,20 @@ fun withAppLanguage(context: Context): Context {
     config.setLocale(locale)
 
     return context.createConfigurationContext(config)
+}
+
+/** The language picked under the system's "App languages" (Android 13+), or null when none is picked there. */
+private fun systemChosenLanguage(context: Context): AppLanguage? {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return null
+    val locales = context.getSystemService(LocaleManager::class.java)?.applicationLocales ?: return null
+    if (locales.isEmpty) return null
+    return AppLanguage.entries.firstOrNull { it != AppLanguage.SYSTEM && it.code == locales[0].language }
+}
+
+/** Shows the language chosen in Settings under the system's "App languages" too (Android 13+). */
+fun syncSystemAppLanguage(context: Context, language: AppLanguage) {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+    val tag = if (language == AppLanguage.CHINESE) "zh-CN" else language.code
+    context.getSystemService(LocaleManager::class.java)?.applicationLocales =
+        if (language == AppLanguage.SYSTEM) LocaleList.getEmptyLocaleList() else LocaleList.forLanguageTags(tag)
 }

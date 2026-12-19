@@ -13,6 +13,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 ### Added
 
 - Timed sets can wait for you to start the clock, with a new setting in Settings › Workouts. ([#456](https://github.com/WildeBeast2521/kalimory/pull/456))
+- Kalimory appears under App languages in Android's settings (Android 13 and later). ([#464](https://github.com/WildeBeast2521/kalimory/pull/464))
 
 ### Changed
 
