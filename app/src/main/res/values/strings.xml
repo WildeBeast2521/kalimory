@@ -859,7 +859,8 @@
     <string name="guide_add_exercise">Add your first exercise</string>
     <string name="guide_go_to_today">Go to Today</string>
     <string name="placement_title">Where are you now?</string>
-    <string name="placement_body">Enter your best set for the ones you want. A row at 0 adds nothing, and you can change anything later.</string>
+    <string name="placement_body">Enter your best set for the ones you want. If you cannot do one yet, choose Not yet and the easiest step is added. A row left at 0 adds nothing, and you can change anything later.</string>
+    <string name="placement_not_yet">Not yet</string>
     <string name="placement_push">Push-ups in one set</string>
     <string name="placement_pull">Pull-ups in one set</string>
     <string name="placement_squat">Squats in one set</string>
