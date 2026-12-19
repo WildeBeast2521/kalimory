@@ -219,7 +219,7 @@ internal fun ProgramConfirmStep(
                     Text(
                         text = stringResource(R.string.auto_fill_target_label),
                         style = MaterialTheme.typography.bodySmall,
-                        color = cs.outline,
+                        color = cs.onSurfaceVariant,
                         modifier = Modifier.padding(bottom = 8.dp)
                     )
                     // An Expressive connected group, whose labels always read on their own fill.
@@ -691,7 +691,7 @@ internal fun ProgramConfirmExerciseCard(
                                 Text(
                                     text = stringResource(R.string.program_use_previous),
                                     style = MaterialTheme.typography.labelMedium,
-                                    color = cs.outline,
+                                    color = cs.onSurfaceVariant,
                                     textAlign = TextAlign.End
                                 )
                             }
@@ -1199,7 +1199,7 @@ private fun UnifiedStepperRow(
         Text(
             text = previousText,
             style = MaterialTheme.typography.bodyMedium,
-            color = cs.outline,
+            color = cs.onSurfaceVariant,
             textAlign = TextAlign.End,
             modifier = Modifier.widthIn(min = 32.dp)
         )
