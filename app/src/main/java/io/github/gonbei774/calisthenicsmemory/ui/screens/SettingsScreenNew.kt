@@ -59,6 +59,7 @@ import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.ConnectedChoices
 import io.github.gonbei774.calisthenicsmemory.data.ProgressionPreferences
 import io.github.gonbei774.calisthenicsmemory.data.AppLanguage
+import io.github.gonbei774.calisthenicsmemory.util.syncSystemAppLanguage
 import io.github.gonbei774.calisthenicsmemory.data.AppTheme
 import io.github.gonbei774.calisthenicsmemory.data.LanguagePreferences
 import io.github.gonbei774.calisthenicsmemory.ui.theme.*
@@ -185,6 +186,7 @@ fun SettingsScreenNew(
                                         onClick = {
                                             selectedLanguage = language
                                             languagePrefs.setLanguage(language)
+                                            syncSystemAppLanguage(context, language)
                                             showLanguageDialog = false
                                             // The activity is recreated so the language applies.
                                             (context as? Activity)?.recreate()

@@ -31,6 +31,11 @@ android {
         version = release(37) { minorApiLevel = 1 }
     }
 
+    // Lists Kalimory under "App languages" in Android 13+ system settings, from the languages it ships.
+    androidResources {
+        generateLocaleConfig = true
+    }
+
     defaultConfig {
         applicationId = "io.github.wildebeast2521.kalimory"
         minSdk = 26
