@@ -202,6 +202,16 @@ class ConsistencyGuardTest {
         assertTrue("Use NumberStepButton: $offenders", offenders.isEmpty())
     }
 
+    // The outline colour is for borders (3:1). As text it is about 4:1 on the light surfaces, below the 4.5:1 the app promises.
+    @Test fun `text is never drawn in the outline colour`() {
+        val asText = Regex("""(\bcolor\s*=|\bto|->)\s*(cs|MaterialTheme\.colorScheme)\.outline\b""")
+        val offenders = kotlin.flatMap { file ->
+            file.readLines().withIndex().filter { (_, line) -> asText.containsMatchIn(line) && !Regex("""border|background|tint|Divider|Stroke""").containsMatchIn(line) }
+                .map { "${file.name}:${it.index + 1}" }
+        }
+        assertTrue("Use onSurfaceVariant for text: $offenders", offenders.isEmpty())
+    }
+
     @Test fun `numbers use proportional digits outside the workout numeral style`() {
         val offenders = uses(Regex("""fontFeatureSettings = "tnum""""), except = setOf("Type.kt"))
         assertTrue("Tabular digits spread pairs apart: $offenders", offenders.isEmpty())
