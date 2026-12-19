@@ -20,6 +20,8 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Fixed
 
+- A hold's next target grows by a step that fits it, so a 3 s planche hold no longer jumps to 8 s. ([#460](https://github.com/WildeBeast2521/kalimory/pull/460))
+- Added weight at the same reps counts as progress, not a stall. ([#460](https://github.com/WildeBeast2521/kalimory/pull/460))
 - Labels and values in the program sheets are easier to read in the light theme. ([#461](https://github.com/WildeBeast2521/kalimory/pull/461))
 
 ## [1.4.1] - 2026-12-16
