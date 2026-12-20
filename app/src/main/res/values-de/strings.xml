@@ -407,6 +407,13 @@
     <string name="todo_no_groups">Noch keine Gruppen</string>
     <string name="todo_repeat_title">Wiederholen</string>
     <string name="todo_repeat_save">Speichern</string>
+    <string name="todo_repeat_weekly">Wochentage</string>
+    <string name="todo_repeat_cycle">Tageszyklus</string>
+    <string name="todo_repeat_cycle_length">Zykluslänge</string>
+    <string name="todo_repeat_cycle_days">Tage im Zyklus</string>
+    <string name="todo_repeat_today_is">Heute ist Tag</string>
+    <string name="todo_repeat_today_of">von %1$d</string>
+    <string name="unit_days">Tage</string>
     <!-- Notification Channel for Workout Timer -->
     <string name="notification_channel_workout">Trainingstimer</string>
     <string name="notification_channel_workout_description">Zeigt Benachrichtigung, während der Trainingstimer läuft</string>
@@ -1314,10 +1321,17 @@
     </plurals>
     <string name="settings_tap_to_start">Zeitsätze selbst starten</string>
     <string name="settings_tap_to_start_description">Ein Zeitsatz wartet, bis du die Uhr startest, damit du dich erst in Position bringen kannst</string>
+<<<<<<< HEAD
     <string name="backup_auto_title">Automatische Sicherung</string>
     <string name="backup_auto_description">Speichert etwa einmal am Tag eine Sicherung im gewählten Ordner, wenn Android es zulässt. Die Datei ist nicht verschlüsselt, und ein synchronisierter Ordner kopiert sie dorthin, wohin diese App sie sendet. Die letzten 7 bleiben erhalten.</string>
     <string name="backup_auto_folder">Ordner: %1$s</string>
     <string name="backup_auto_change">Ordner ändern</string>
     <string name="backup_auto_folder_lost">Der Ordner ist nicht mehr verfügbar. Wähle ihn erneut.</string>
     <string name="backup_auto_failed">Die letzte automatische Sicherung konnte nicht gespeichert werden.</string>
+=======
+    <plurals name="todo_cycle_days">
+        <item quantity="one">Tag %1$s von %2$d</item>
+        <item quantity="other">Tage %1$s von %2$d</item>
+    </plurals>
+>>>>>>> origin/master
 </resources>

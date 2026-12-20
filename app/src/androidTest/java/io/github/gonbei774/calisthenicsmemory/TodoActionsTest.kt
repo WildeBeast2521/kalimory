@@ -7,6 +7,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.gonbei774.calisthenicsmemory.data.AppDatabase
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.ExerciseGroup
+import io.github.gonbei774.calisthenicsmemory.data.TodoRepeat
 import io.github.gonbei774.calisthenicsmemory.data.TodoTask
 import io.github.gonbei774.calisthenicsmemory.data.TrainingRecord
 import io.github.gonbei774.calisthenicsmemory.viewmodel.TodoActions
@@ -46,7 +47,7 @@ class TodoActionsTest {
     @Test
     fun pointingATodoAtAnotherItemKeepsItsPlaceAndStartsFresh() = runBlocking {
         val id = todos.insert(TodoTask(type = TodoTask.TYPE_EXERCISE, referenceId = 1, sortOrder = 4, repeatDays = "1", lastCompletedDate = "2026-10-08"))
-        todos.updateTarget(id, 2, "2,3")
+        todos.updateTarget(id, 2, TodoRepeat("2,3"))
         val edited = todos.getAllTasks().first().single()
         assertEquals(2L, edited.referenceId)
         assertEquals("2,3", edited.repeatDays)
@@ -79,7 +80,7 @@ class TodoActionsTest {
         val daily = exercise("Plank")
         actions.add(TodoTask.TYPE_EXERCISE, listOf(once, daily))
         val repeating = todos.getTaskByReference(TodoTask.TYPE_EXERCISE, daily)!!
-        todos.updateRepeatDays(repeating.id, "1,2,3,4,5,6,7")
+        todos.updateRepeat(repeating.id, TodoRepeat("1,2,3,4,5,6,7"))
 
         actions.complete(TodoTask.TYPE_EXERCISE, once, today, zone)
         actions.complete(TodoTask.TYPE_EXERCISE, daily, today, zone)
@@ -112,7 +113,7 @@ class TodoActionsTest {
         val squat = exercise("Squat", "Legs")
         actions.add(TodoTask.TYPE_GROUP, listOf(groupId))
         val task = todos.getTaskByReference(TodoTask.TYPE_GROUP, groupId)!!
-        todos.updateRepeatDays(task.id, "1,3") // Monday and Wednesday, not Thursday.
+        todos.updateRepeat(task.id, TodoRepeat("1,3")) // Monday and Wednesday, not Thursday.
 
         trainedToday(squat)
         actions.complete(TodoTask.TYPE_EXERCISE, squat, today, zone)
@@ -122,10 +123,10 @@ class TodoActionsTest {
 
     @Test
     fun planningDaysAddsAnEntryOrUpdatesTheExistingOne() = runBlocking {
-        actions.planDays(TodoTask.TYPE_PROGRAM, 5, "1,3,5")
+        actions.planDays(TodoTask.TYPE_PROGRAM, 5, TodoRepeat("1,3,5"))
         assertEquals(listOf("1,3,5"), todos.getAllTasks().first().map { it.repeatDays })
 
-        actions.planDays(TodoTask.TYPE_PROGRAM, 5, "2")
+        actions.planDays(TodoTask.TYPE_PROGRAM, 5, TodoRepeat("2"))
         val tasks = todos.getAllTasks().first()
         assertEquals(1, tasks.size)
         assertEquals("2", tasks.single().repeatDays)
@@ -163,7 +164,7 @@ class TodoActionsTest {
     fun planningDaysLeavesAnEntryWithSeveralItemsAlone() = runBlocking {
         val a = exercise("A"); val b = exercise("B")
         actions.addTogether(listOf(TodoTask.TYPE_EXERCISE to a, TodoTask.TYPE_EXERCISE to b))
-        actions.planDays(TodoTask.TYPE_EXERCISE, a, "2")
+        actions.planDays(TodoTask.TYPE_EXERCISE, a, TodoRepeat("2"))
         val entries = todos.getAllTasks().first()
         assertEquals(listOf("", "2"), entries.map { it.repeatDays })
     }

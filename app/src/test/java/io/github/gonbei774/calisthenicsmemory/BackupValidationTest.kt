@@ -131,6 +131,13 @@ class BackupValidationTest {
             )
         }
         assertAcceptedWith(base.copy(todoTasks = listOf(todo.copy(repeatDays = "1, 3,7"))))
+        assertAcceptedWith(base.copy(todoTasks = listOf(todo.copy(repeatDays = "1,4,9", cycleLength = 9, cycleStart = "2026-12-01"))))
+        listOf(
+            todo.copy(repeatDays = "10", cycleLength = 9, cycleStart = "2026-12-01"),
+            todo.copy(repeatDays = "1", cycleLength = 20, cycleStart = "2026-12-01"),
+            todo.copy(repeatDays = "1", cycleLength = 9, cycleStart = "someday"),
+            todo.copy(repeatDays = "1", cycleLength = 9),
+        ).forEach { assertAcceptedWith(base.copy(todoTasks = listOf(it)), BackupAnomalyKind.TODO_INVALID_REPEAT_DAYS to 10L) }
     }
 
     @Test fun `accepts legacy defaults`() {

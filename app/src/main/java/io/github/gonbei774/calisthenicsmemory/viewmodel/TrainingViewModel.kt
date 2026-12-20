@@ -24,6 +24,7 @@ import io.github.gonbei774.calisthenicsmemory.data.IntervalRecord
 import io.github.gonbei774.calisthenicsmemory.data.ProgramLoop
 import io.github.gonbei774.calisthenicsmemory.data.ResolvedStarter
 import io.github.gonbei774.calisthenicsmemory.data.TodoItem
+import io.github.gonbei774.calisthenicsmemory.data.TodoRepeat
 import io.github.gonbei774.calisthenicsmemory.data.TodoTask
 import io.github.gonbei774.calisthenicsmemory.data.Rotation
 import io.github.gonbei774.calisthenicsmemory.widget.NextWorkoutWidget
@@ -821,22 +822,22 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
     suspend fun hasRecordOnDate(exerciseId: Long, date: String): Boolean =
         CompatibilityHistory.hasSetOn(database, exerciseId, LocalDate.parse(date), ZoneId.systemDefault())
 
-    fun updateTodoRepeatDays(taskIds: Collection<Long>, repeatDays: String) {
+    fun updateTodoRepeatDays(taskIds: Collection<Long>, repeat: TodoRepeat) {
         viewModelScope.launch {
             try {
-                taskIds.forEach { todoTaskDao.updateRepeatDays(it, repeatDays) }
+                taskIds.forEach { todoTaskDao.updateRepeat(it, repeat) }
             } catch (e: Exception) {
                 _snackbarMessage.value = UiMessage.ErrorOccurred
             }
         }
     }
 
-    fun updateTodoTask(taskId: Long, referenceId: Long, repeatDays: String) {
+    fun updateTodoTask(taskId: Long, referenceId: Long, repeat: TodoRepeat) {
         viewModelScope.launch {
             try {
                 val task = todoTaskDao.getAllTasks().first().firstOrNull { it.id == taskId } ?: return@launch
-                if (task.referenceId == referenceId) todoTaskDao.updateRepeatDays(taskId, repeatDays)
-                else todoTaskDao.updateTarget(taskId, referenceId, repeatDays)
+                if (task.referenceId == referenceId) todoTaskDao.updateRepeat(taskId, repeat)
+                else todoTaskDao.updateTarget(taskId, referenceId, repeat)
             } catch (e: Exception) {
                 _snackbarMessage.value = UiMessage.ErrorOccurred
             }
@@ -919,9 +920,9 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
         try { programActions.removeFromRotation(programId) } catch (e: Exception) { _snackbarMessage.value = UiMessage.ErrorOccurred }
     }
 
-    /** Plans a program on the given weekdays (a comma list, as To Do stores them) through its To Do entry. */
-    fun planProgramDays(programId: Long, days: String) = viewModelScope.launch {
-        try { todoActions.planDays(TodoTask.TYPE_PROGRAM, programId, days) } catch (e: Exception) { _snackbarMessage.value = UiMessage.ErrorOccurred }
+    /** Plans a program on the given weekdays or cycle days through its To Do entry. */
+    fun planProgramDays(programId: Long, repeat: TodoRepeat) = viewModelScope.launch {
+        try { todoActions.planDays(TodoTask.TYPE_PROGRAM, programId, repeat) } catch (e: Exception) { _snackbarMessage.value = UiMessage.ErrorOccurred }
     }
 
     fun addStarterPrograms(name: String, days: List<ResolvedStarter>, copySuffix: String) {
@@ -1154,8 +1155,8 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
                         val items = itemsByTask[t.id].orEmpty().mapNotNull { i ->
                             nameOf(i.type, i.referenceId)?.let { WidgetItem(i.type, i.referenceId, it, i.lastCompletedDate) }
                         }
-                        nameOf(t.type, t.referenceId)?.let { WidgetTodo(t.type, t.referenceId, it, t.repeatDays, t.lastCompletedDate, items) }
-                            ?: items.firstOrNull()?.let { WidgetTodo(it.type, it.referenceId, it.name, t.repeatDays, t.lastCompletedDate, items) }
+                        nameOf(t.type, t.referenceId)?.let { WidgetTodo(t.type, t.referenceId, it, t.repeatDays, t.lastCompletedDate, items, t.cycleLength, t.cycleStart) }
+                            ?: items.firstOrNull()?.let { WidgetTodo(it.type, it.referenceId, it.name, t.repeatDays, t.lastCompletedDate, items, t.cycleLength, t.cycleStart) }
                     },
                     rotation = Rotation.members(programList).mapNotNull { id ->
                         programNames[id]?.let { WidgetRotationEntry(id, it, last.programStarts[id]) }

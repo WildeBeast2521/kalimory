@@ -489,6 +489,13 @@
     <string name="todo_no_groups">Груп поки немає</string>
     <string name="todo_repeat_title">Повтор</string>
     <string name="todo_repeat_save">Зберегти</string>
+    <string name="todo_repeat_weekly">Дні тижня</string>
+    <string name="todo_repeat_cycle">Цикл днів</string>
+    <string name="todo_repeat_cycle_length">Довжина циклу</string>
+    <string name="todo_repeat_cycle_days">Дні циклу</string>
+    <string name="todo_repeat_today_is">Сьогодні день</string>
+    <string name="todo_repeat_today_of">із %1$d</string>
+    <string name="unit_days">дн.</string>
     <string name="get_ready">Приготуйтеся</string>
     <string name="data_contents">Містить такі дані</string>
     <string name="right_value_label">Значення для правої</string>
@@ -1346,10 +1353,19 @@
     </plurals>
     <string name="settings_tap_to_start">Запускати підходи на час самостійно</string>
     <string name="settings_tap_to_start_description">Підхід на час чекає, поки ви запустите таймер, щоб ви встигли зайняти позицію</string>
+<<<<<<< HEAD
     <string name="backup_auto_title">Автоматичне резервне копіювання</string>
     <string name="backup_auto_description">Зберігає копію у вибрану папку приблизно раз на день, коли Android це дозволяє. Файл не зашифрований, а синхронізована папка копіює його туди, куди її надсилає той застосунок. Зберігаються останні 7.</string>
     <string name="backup_auto_folder">Папка: %1$s</string>
     <string name="backup_auto_change">Змінити папку</string>
     <string name="backup_auto_folder_lost">Папка більше недоступна. Виберіть її знову.</string>
     <string name="backup_auto_failed">Не вдалося зберегти останню автокопію.</string>
+=======
+    <plurals name="todo_cycle_days">
+        <item quantity="one">День %1$s із %2$d</item>
+        <item quantity="few">Дні %1$s із %2$d</item>
+        <item quantity="many">Дні %1$s із %2$d</item>
+        <item quantity="other">Дні %1$s із %2$d</item>
+    </plurals>
+>>>>>>> origin/master
 </resources>

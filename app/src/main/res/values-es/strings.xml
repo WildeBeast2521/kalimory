@@ -414,6 +414,13 @@
     <string name="todo_no_groups">Aún no hay grupos</string>
     <string name="todo_repeat_title">Repetir</string>
     <string name="todo_repeat_save">Guardar</string>
+    <string name="todo_repeat_weekly">Días de la semana</string>
+    <string name="todo_repeat_cycle">Ciclo de días</string>
+    <string name="todo_repeat_cycle_length">Duración del ciclo</string>
+    <string name="todo_repeat_cycle_days">Días del ciclo</string>
+    <string name="todo_repeat_today_is">Hoy es el día</string>
+    <string name="todo_repeat_today_of">de %1$d</string>
+    <string name="unit_days">días</string>
     <!-- Notification Channel for Workout Timer -->
     <string name="notification_channel_workout">Temporizador de entrenamiento</string>
     <string name="notification_channel_workout_description">Muestra notificación mientras el temporizador de entrenamiento está activo</string>
@@ -1357,10 +1364,18 @@
     </plurals>
     <string name="settings_tap_to_start">Iniciar las series cronometradas tú mismo</string>
     <string name="settings_tap_to_start_description">Una serie cronometrada espera a que inicies el reloj, para que te coloques antes</string>
+<<<<<<< HEAD
     <string name="backup_auto_title">Copia de seguridad automática</string>
     <string name="backup_auto_description">Guarda una copia en la carpeta que elijas aproximadamente una vez al día, cuando Android lo permite. El archivo no está cifrado, y una carpeta sincronizada lo copia adonde esa app lo envíe. Se conservan las últimas 7.</string>
     <string name="backup_auto_folder">Carpeta: %1$s</string>
     <string name="backup_auto_change">Cambiar carpeta</string>
     <string name="backup_auto_folder_lost">La carpeta ya no está disponible. Vuelve a elegirla.</string>
     <string name="backup_auto_failed">No se pudo guardar la última copia automática.</string>
+=======
+    <plurals name="todo_cycle_days">
+        <item quantity="one">Día %1$s de %2$d</item>
+        <item quantity="many">Días %1$s de %2$d</item>
+        <item quantity="other">Días %1$s de %2$d</item>
+    </plurals>
+>>>>>>> origin/master
 </resources>

@@ -14,10 +14,13 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 - Timed sets can wait for you to start the clock, with a new setting in Settings › Workouts. ([#456](https://github.com/WildeBeast2521/kalimory/pull/456))
 - Kalimory appears under App languages in Android's settings (Android 13 and later). ([#464](https://github.com/WildeBeast2521/kalimory/pull/464))
+- A To Do can repeat on a cycle of 2 to 14 days, such as every 9 days. ([#465](https://github.com/WildeBeast2521/kalimory/pull/465))
+- Automatic backups save a copy about once a day into a folder you choose, off until you turn them on. ([#467](https://github.com/WildeBeast2521/kalimory/pull/467))
 
 ### Changed
 
 - A timed set's dial counts on past the target, showing the extra time held, such as +12. ([#455](https://github.com/WildeBeast2521/kalimory/pull/455))
+- Backups made by this version need this version or newer to restore. ([#465](https://github.com/WildeBeast2521/kalimory/pull/465))
 
 ### Fixed
 

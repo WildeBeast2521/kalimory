@@ -414,6 +414,13 @@
     <string name="todo_no_groups">Aucun groupe pour l’instant</string>
     <string name="todo_repeat_title">Répéter</string>
     <string name="todo_repeat_save">Enregistrer</string>
+    <string name="todo_repeat_weekly">Jours de la semaine</string>
+    <string name="todo_repeat_cycle">Cycle de jours</string>
+    <string name="todo_repeat_cycle_length">Durée du cycle</string>
+    <string name="todo_repeat_cycle_days">Jours du cycle</string>
+    <string name="todo_repeat_today_is">Aujourd\'hui, c\'est le jour</string>
+    <string name="todo_repeat_today_of">sur %1$d</string>
+    <string name="unit_days">jours</string>
     <!-- Notification Channel for Workout Timer -->
     <string name="notification_channel_workout">Minuteur d\'entraînement</string>
     <string name="notification_channel_workout_description">Affiche une notification pendant que le minuteur d\'entraînement est actif</string>
@@ -1357,10 +1364,18 @@
     </plurals>
     <string name="settings_tap_to_start">Lancer soi-même les séries chronométrées</string>
     <string name="settings_tap_to_start_description">Une série chronométrée attend que vous lanciez le chronomètre, le temps de vous mettre en position</string>
+<<<<<<< HEAD
     <string name="backup_auto_title">Sauvegarde automatique</string>
     <string name="backup_auto_description">Enregistre une sauvegarde dans le dossier choisi environ une fois par jour, quand Android le permet. Le fichier n\'est pas chiffré, et un dossier synchronisé le copie là où cette appli l\'envoie. Les 7 dernières sont conservées.</string>
     <string name="backup_auto_folder">Dossier : %1$s</string>
     <string name="backup_auto_change">Changer de dossier</string>
     <string name="backup_auto_folder_lost">Le dossier n\'est plus disponible. Choisissez-le à nouveau.</string>
     <string name="backup_auto_failed">La dernière sauvegarde automatique n\'a pas pu être enregistrée.</string>
+=======
+    <plurals name="todo_cycle_days">
+        <item quantity="one">Jour %1$s sur %2$d</item>
+        <item quantity="many">Jours %1$s sur %2$d</item>
+        <item quantity="other">Jours %1$s sur %2$d</item>
+    </plurals>
+>>>>>>> origin/master
 </resources>
