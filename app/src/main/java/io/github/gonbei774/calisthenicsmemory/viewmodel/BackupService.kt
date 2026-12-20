@@ -298,7 +298,7 @@ class BackupService(
             }
         }
         data.todoTasks.forEach {
-            if (!TodoTask.isValidRepeatDays(it.repeatDays)) {
+            if (!TodoTask.isValidCycle(it.cycleLength, it.cycleStart) || !TodoTask.isValidRepeatDays(it.repeatDays, it.cycleLength ?: 7)) {
                 anomalies += BackupAnomaly(BackupAnomalyKind.TODO_INVALID_REPEAT_DAYS, it.id, "Todo task ${it.id} has invalid repeat days ${it.repeatDays}")
             }
             val todo = TodoTask(it.id, it.type, it.referenceId, it.sortOrder, it.repeatDays, it.lastCompletedDate)
@@ -341,7 +341,7 @@ class BackupService(
     companion object {
         const val APP_NAME = "CalisthenicsMemory"
         const val MIN_VERSION = 1
-        const val CURRENT_VERSION = 16
+        const val CURRENT_VERSION = 17
     }
 }
 
@@ -358,7 +358,7 @@ private fun BackupSnapshot.toBackupData(exportDate: String) = BackupData(
     intervalPrograms = intervalPrograms.map { ExportIntervalProgram(it.id, it.name, it.workSeconds, it.restSeconds, it.rounds, it.roundRestSeconds) },
     intervalProgramExercises = intervalProgramExercises.map { ExportIntervalProgramExercise(it.id, it.programId, it.exerciseId, it.sortOrder) },
     intervalRecords = intervalRecords.map { ExportIntervalRecord(it.id, it.programName, it.date, it.time, it.workSeconds, it.restSeconds, it.rounds, it.roundRestSeconds, it.completedRounds, it.completedExercisesInLastRound, it.exercisesJson, it.comment) },
-    todoTasks = todoTasks.map { ExportTodoTask(it.id, it.type, it.referenceId, it.sortOrder, it.repeatDays, it.lastCompletedDate, it.name) },
+    todoTasks = todoTasks.map { ExportTodoTask(it.id, it.type, it.referenceId, it.sortOrder, it.repeatDays, it.lastCompletedDate, it.name, it.cycleLength, it.cycleStart) },
     todoItems = todoItems.map { ExportTodoItem(it.id, it.todoTaskId, it.type, it.referenceId, it.sortOrder, it.lastCompletedDate) },
     workoutSessions = workoutSessions.map { it.toExport() },
     sessionExercises = sessionExercises.map { it.toExport() },
@@ -377,7 +377,7 @@ private fun BackupData.toSnapshot() = BackupSnapshot(
     intervalPrograms.map { IntervalProgram(it.id, it.name, it.workSeconds, it.restSeconds, it.rounds, it.roundRestSeconds) },
     intervalProgramExercises.map { IntervalProgramExercise(it.id, it.programId, it.exerciseId, it.sortOrder) },
     intervalRecords.map { IntervalRecord(it.id, it.programName, it.date, it.time, it.workSeconds, it.restSeconds, it.rounds, it.roundRestSeconds, it.completedRounds, it.completedExercisesInLastRound, it.exercisesJson, it.comment) },
-    todoTasks.map { TodoTask(it.id, it.type, it.referenceId, it.sortOrder, it.repeatDays, it.lastCompletedDate, it.name) },
+    todoTasks.map { TodoTask(it.id, it.type, it.referenceId, it.sortOrder, it.repeatDays, it.lastCompletedDate, it.name, it.cycleLength, it.cycleStart) },
     workoutSessions.map { it.toEntity() },
     sessionExercises.map { it.toEntity() },
     setEntries.map { it.toEntity() },

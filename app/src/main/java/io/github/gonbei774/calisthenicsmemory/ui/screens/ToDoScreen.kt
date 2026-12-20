@@ -87,6 +87,8 @@ import io.github.gonbei774.calisthenicsmemory.data.ExerciseGroup
 import io.github.gonbei774.calisthenicsmemory.data.IntervalProgram
 import io.github.gonbei774.calisthenicsmemory.data.Program
 import io.github.gonbei774.calisthenicsmemory.data.TodoItem
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.LabelledNumberStepper
+import io.github.gonbei774.calisthenicsmemory.data.TodoRepeat
 import io.github.gonbei774.calisthenicsmemory.data.TodoTask
 import io.github.gonbei774.calisthenicsmemory.util.AppClock
 import androidx.compose.ui.text.style.TextDecoration
@@ -401,11 +403,11 @@ fun ToDoScreen(
         EditTaskSheet(
             kindLabel = stringResource(kind),
             currentName = current?.first,
-            currentRepeatDays = task.repeatDays,
+            currentRepeat = task.repeat,
             currentId = task.referenceId,
             choices = choices,
-            onSave = { newId, newRepeatDays ->
-                viewModel.updateTodoTask(task.id, newId, newRepeatDays)
+            onSave = { newId, newRepeat ->
+                viewModel.updateTodoTask(task.id, newId, newRepeat)
                 repeatDialogTask = null
             },
             onDismiss = { repeatDialogTask = null }
@@ -414,8 +416,8 @@ fun ToDoScreen(
 
     if (repeatForPicked) {
         RepeatSheet(
-            onSave = { days ->
-                viewModel.updateTodoRepeatDays(picked, days)
+            onSave = { repeat ->
+                viewModel.updateTodoRepeatDays(picked, repeat)
                 repeatForPicked = false
                 picked = emptySet()
                 selecting = false
@@ -579,7 +581,7 @@ private fun ActiveTaskContent(
                     group = group,
                     groupExercises = groupExercisesMap[group.id] ?: emptyList(),
                     completedExerciseIds = groupExerciseCompletions[group.id] ?: emptySet(),
-                    repeatDays = task.repeatDays,
+                    repeat = task.repeat,
                     isDragging = isDragging,
                     elevation = elevation,
                     dragHandleModifier = dragHandleModifier,
@@ -596,7 +598,7 @@ private fun ActiveTaskContent(
                 ProgramTaskCard(
                     program = program,
                     estimatedSeconds = programEstimatedSeconds[program.id],
-                    repeatDays = task.repeatDays,
+                    repeat = task.repeat,
                     isDragging = isDragging,
                     elevation = elevation,
                     dragHandleModifier = dragHandleModifier,
@@ -612,7 +614,7 @@ private fun ActiveTaskContent(
                 IntervalTaskCard(
                     intervalProgram = intervalProgram,
                     exerciseCount = intervalExerciseCounts[intervalProgram.id] ?: 0,
-                    repeatDays = task.repeatDays,
+                    repeat = task.repeat,
                     isDragging = isDragging,
                     elevation = elevation,
                     dragHandleModifier = dragHandleModifier,
@@ -668,7 +670,7 @@ private fun MultiItemTask(
                         pluralStringResource(R.plurals.todo_items_done, rows.size, doneCount, rows.size),
                         style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    RepeatDaysLabel(repeatDays = task.repeatDays)
+                    RepeatDaysLabel(repeat = task.repeat)
                 },
                 actions = { TaskMenu(onRepeat = onLongClick, onDelete = onDelete) },
             )
@@ -732,7 +734,7 @@ private fun InactiveTaskContent(
                         group = group,
                         groupExercises = groupExercisesMap[group.id] ?: emptyList(),
                         completedExerciseIds = groupExerciseCompletions[group.id] ?: emptySet(),
-                        repeatDays = task.repeatDays,
+                        repeat = task.repeat,
                         isDragging = false,
                         elevation = 0.dp,
                         dragHandleModifier = Modifier,
@@ -750,7 +752,7 @@ private fun InactiveTaskContent(
                     ProgramTaskCard(
                         program = program,
                         estimatedSeconds = programEstimatedSeconds[program.id],
-                        repeatDays = task.repeatDays,
+                        repeat = task.repeat,
                         isDragging = false,
                         elevation = 0.dp,
                         dragHandleModifier = Modifier,
@@ -767,7 +769,7 @@ private fun InactiveTaskContent(
                     IntervalTaskCard(
                         intervalProgram = intervalProgram,
                         exerciseCount = intervalExerciseCounts[intervalProgram.id] ?: 0,
-                        repeatDays = task.repeatDays,
+                        repeat = task.repeat,
                         isDragging = false,
                         elevation = 0.dp,
                         dragHandleModifier = Modifier,
@@ -789,7 +791,7 @@ private fun GroupTaskCard(
     group: ExerciseGroup,
     groupExercises: List<Exercise>,
     completedExerciseIds: Set<Long>,
-    repeatDays: String,
+    repeat: TodoRepeat,
     isDragging: Boolean,
     elevation: androidx.compose.ui.unit.Dp,
     dragHandleModifier: Modifier,
@@ -875,7 +877,7 @@ private fun GroupTaskCard(
                             )
                         }
                     }
-                    RepeatDaysLabel(repeatDays = repeatDays)
+                    RepeatDaysLabel(repeat = repeat)
                 }
 
                 // 展開ボタン
@@ -1075,7 +1077,7 @@ private fun ExerciseTaskCard(
                         modifier = Modifier.padding(top = 2.dp)
                     )
                 }
-                RepeatDaysLabel(repeatDays = task.repeatDays)
+                RepeatDaysLabel(repeat = task.repeat)
             },
             actions = {
 
@@ -1129,7 +1131,7 @@ private fun UnavailableTaskCard(
 private fun ProgramTaskCard(
     program: Program,
     estimatedSeconds: Int?,
-    repeatDays: String,
+    repeat: TodoRepeat,
     isDragging: Boolean,
     elevation: androidx.compose.ui.unit.Dp,
     dragHandleModifier: Modifier,
@@ -1190,7 +1192,7 @@ private fun ProgramTaskCard(
                         )
                     }
                 }
-                RepeatDaysLabel(repeatDays = repeatDays)
+                RepeatDaysLabel(repeat = repeat)
             },
             actions = {
 
@@ -1211,7 +1213,7 @@ private fun ProgramTaskCard(
 private fun IntervalTaskCard(
     intervalProgram: IntervalProgram,
     exerciseCount: Int,
-    repeatDays: String,
+    repeat: TodoRepeat,
     isDragging: Boolean,
     elevation: androidx.compose.ui.unit.Dp,
     dragHandleModifier: Modifier,
@@ -1259,7 +1261,7 @@ private fun IntervalTaskCard(
                     modifier = Modifier.padding(top = 2.dp)
                 )
                 // The summary above already ends with the estimate ("~14 min").
-                RepeatDaysLabel(repeatDays = repeatDays)
+                RepeatDaysLabel(repeat = repeat)
             },
             actions = {
 
@@ -1499,15 +1501,17 @@ private fun CheckList(rows: List<Triple<Long, String, String?>>, selectedIds: Se
 }
 
 @Composable
-private fun RepeatDaysLabel(repeatDays: String) {
-    if (repeatDays.isEmpty()) return
-    val dayNumbers = TodoTask.parseRepeatDays(repeatDays)
+private fun RepeatDaysLabel(repeat: TodoRepeat) {
+    if (repeat.days.isEmpty()) return
+    val entry = TodoTask(referenceId = 0, sortOrder = 0, repeatDays = repeat.days, cycleLength = repeat.cycleLength, cycleStart = repeat.cycleStart)
+    val dayNumbers = entry.getRepeatDayNumbers()
     val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
-    val dayNames = dayNumbers.map { dayNum ->
-        java.time.DayOfWeek.of(dayNum).getDisplayName(java.time.format.TextStyle.SHORT, locale)
-    }
     Text(
-        text = dayNames.joinToString(" "),
+        text = if (entry.isCycle()) {
+            pluralStringResource(R.plurals.todo_cycle_days, dayNumbers.size, dayNumbers.joinToString(", "), entry.cycleLength!!)
+        } else {
+            dayNumbers.joinToString(" ") { java.time.DayOfWeek.of(it).getDisplayName(java.time.format.TextStyle.SHORT, locale) }
+        },
         fontSize = 10.sp,
         color = MaterialTheme.colorScheme.primary,
         fontWeight = FontWeight.Bold,
@@ -1543,16 +1547,95 @@ private fun RepeatDayPicker(selectedDays: Set<Int>, onChange: (Set<Int>) -> Unit
     }
 }
 
+/**
+ * What the repeat sheets edit: the weekdays, or days of a cycle of [length] days. Saving a cycle sets its start so
+ * that today is day [todayDay]; the start is kept when neither the length nor that day was touched.
+ */
+@Stable
+internal class RepeatDraft(initial: TodoRepeat, private val today: java.time.LocalDate) {
+    private val probe = TodoTask(referenceId = 0, sortOrder = 0, repeatDays = initial.days, cycleLength = initial.cycleLength, cycleStart = initial.cycleStart)
+    private val startDay = probe.cycleDayOn(today)
+    var cycle by mutableStateOf(probe.isCycle())
+    var length by mutableIntStateOf(if (probe.isCycle()) probe.cycleLength!! else 7)
+    var todayDay by mutableIntStateOf(startDay ?: 1)
+    var weekDays by mutableStateOf(if (probe.isCycle()) emptySet() else TodoTask.parseRepeatDays(initial.days).toSet())
+    var cycleDays by mutableStateOf(if (probe.isCycle()) probe.getRepeatDayNumbers().toSet() else emptySet())
+
+    fun toRepeat(): TodoRepeat {
+        if (!cycle) return TodoRepeat(weekDays.sorted().joinToString(","))
+        val days = cycleDays.filter { it <= length }.sorted().joinToString(",")
+        if (days.isEmpty()) return TodoRepeat()
+        val keep = probe.isCycle() && length == probe.cycleLength && todayDay == startDay
+        return TodoRepeat(days, length, if (keep) probe.cycleStart else today.minusDays((todayDay - 1).toLong()).toString())
+    }
+}
+
+/** Weekdays or a day cycle, with the controls for the one chosen. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun RepeatEditor(draft: RepeatDraft) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+        Row(Modifier.padding(horizontal = Spacing.l), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+            FilterChip(selected = !draft.cycle, onClick = { draft.cycle = false }, label = { Text(stringResource(R.string.todo_repeat_weekly)) })
+            FilterChip(selected = draft.cycle, onClick = { draft.cycle = true }, label = { Text(stringResource(R.string.todo_repeat_cycle)) })
+        }
+        if (!draft.cycle) {
+            RepeatDayPicker(draft.weekDays) { draft.weekDays = it }
+        } else {
+            LabelledNumberStepper(
+                label = stringResource(R.string.todo_repeat_cycle_length),
+                value = draft.length.toString(),
+                onValueChange = { typed ->
+                    typed.toIntOrNull()?.let {
+                        draft.length = it
+                        draft.todayDay = draft.todayDay.coerceAtMost(it)
+                        draft.cycleDays = draft.cycleDays.filter { d -> d <= it }.toSet()
+                    }
+                },
+                range = TodoTask.MIN_CYCLE_LENGTH..TodoTask.MAX_CYCLE_LENGTH,
+                unit = stringResource(R.string.unit_days),
+                modifier = Modifier.padding(horizontal = Spacing.l),
+            )
+            Text(
+                stringResource(R.string.todo_repeat_cycle_days),
+                Modifier.padding(horizontal = Spacing.l),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            FlowRow(
+                Modifier.padding(horizontal = Spacing.l),
+                horizontalArrangement = Arrangement.spacedBy(Spacing.s),
+            ) {
+                (1..draft.length).forEach { day ->
+                    FilterChip(
+                        selected = day in draft.cycleDays,
+                        onClick = { draft.cycleDays = if (day in draft.cycleDays) draft.cycleDays - day else draft.cycleDays + day },
+                        label = { Text(day.toString()) },
+                    )
+                }
+            }
+            LabelledNumberStepper(
+                label = stringResource(R.string.todo_repeat_today_is),
+                value = draft.todayDay.toString(),
+                onValueChange = { typed -> typed.toIntOrNull()?.let { draft.todayDay = it.coerceIn(1, draft.length) } },
+                range = 1..draft.length,
+                unit = stringResource(R.string.todo_repeat_today_of, draft.length),
+                modifier = Modifier.padding(horizontal = Spacing.l),
+            )
+        }
+    }
+}
+
 /** The days several To Dos repeat on at once; none selected makes them one-off. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun RepeatSheet(onSave: (String) -> Unit, onDismiss: () -> Unit, initialDays: Set<Int> = emptySet()) {
-    var days by remember { mutableStateOf(initialDays) }
+internal fun RepeatSheet(onSave: (TodoRepeat) -> Unit, onDismiss: () -> Unit, initial: TodoRepeat = TodoRepeat()) {
+    val draft = remember { RepeatDraft(initial, AppClock.today()) }
     AppSheet(onDismissRequest = onDismiss, title = stringResource(R.string.todo_repeat_title)) {
-        Column(Modifier.padding(bottom = Spacing.l)) {
-            RepeatDayPicker(days) { days = it }
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = Spacing.l)) {
+            RepeatEditor(draft)
             Button(
-                onClick = { onSave(days.sorted().joinToString(",")) },
+                onClick = { onSave(draft.toRepeat()) },
                 modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.l).padding(top = Spacing.l),
             ) { Text(stringResource(R.string.todo_repeat_save)) }
         }
@@ -1624,13 +1707,13 @@ private fun SelectTodos(
 private fun EditTaskSheet(
     kindLabel: String,
     currentName: String?,
-    currentRepeatDays: String,
+    currentRepeat: TodoRepeat,
     currentId: Long,
     choices: List<Pair<Long, String>>,
-    onSave: (Long, String) -> Unit,
+    onSave: (Long, TodoRepeat) -> Unit,
     onDismiss: () -> Unit
 ) {
-    var selectedDays by remember(currentRepeatDays) { mutableStateOf(TodoTask.parseRepeatDays(currentRepeatDays).toSet()) }
+    val draft = remember(currentRepeat) { RepeatDraft(currentRepeat, AppClock.today()) }
     var itemId by remember(currentId) { mutableLongStateOf(currentId) }
     var changing by remember { mutableStateOf(false) }
     val itemName = choices.firstOrNull { it.first == itemId }?.second ?: currentName.takeIf { itemId == currentId }
@@ -1659,9 +1742,9 @@ private fun EditTaskSheet(
                 Modifier.padding(horizontal = Spacing.l).padding(top = Spacing.m, bottom = Spacing.s),
                 style = MaterialTheme.typography.titleMedium,
             )
-            RepeatDayPicker(selectedDays) { selectedDays = it }
+            RepeatEditor(draft)
             Button(
-                onClick = { onSave(itemId, selectedDays.sorted().joinToString(",")) },
+                onClick = { onSave(itemId, draft.toRepeat()) },
                 modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.l).padding(top = Spacing.l),
             ) { Text(stringResource(R.string.todo_repeat_save)) }
         }

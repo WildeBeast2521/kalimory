@@ -467,6 +467,13 @@
     <string name="todo_no_groups">No groups yet</string>
     <string name="todo_repeat_title">Repeat</string>
     <string name="todo_repeat_save">Save</string>
+    <string name="todo_repeat_weekly">Weekdays</string>
+    <string name="todo_repeat_cycle">Day cycle</string>
+    <string name="todo_repeat_cycle_length">Cycle length</string>
+    <string name="todo_repeat_cycle_days">Days in the cycle</string>
+    <string name="todo_repeat_today_is">Today is day</string>
+    <string name="todo_repeat_today_of">of %1$d</string>
+    <string name="unit_days">days</string>
     <!-- Notification Channel for Workout Timer -->
     <string name="notification_channel_workout">Workout timer</string>
     <string name="notification_channel_workout_description">Shows notification while workout timer is running</string>
@@ -1319,4 +1326,8 @@
     </plurals>
     <string name="settings_tap_to_start">Start timed sets yourself</string>
     <string name="settings_tap_to_start_description">A timed set waits for you to start its clock, so you can get into position first</string>
+    <plurals name="todo_cycle_days">
+        <item quantity="one">Day %1$s of %2$d</item>
+        <item quantity="other">Days %1$s of %2$d</item>
+    </plurals>
 </resources>

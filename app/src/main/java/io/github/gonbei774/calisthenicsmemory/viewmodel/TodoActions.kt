@@ -2,6 +2,7 @@ package io.github.gonbei774.calisthenicsmemory.viewmodel
 
 import androidx.room.withTransaction
 import io.github.gonbei774.calisthenicsmemory.data.AppDatabase
+import io.github.gonbei774.calisthenicsmemory.data.TodoRepeat
 import io.github.gonbei774.calisthenicsmemory.data.TodoTask
 import io.github.gonbei774.calisthenicsmemory.data.v2.CompatibilityHistory
 import java.time.LocalDate
@@ -37,15 +38,15 @@ class TodoActions(private val database: AppDatabase) {
     }
 
     /**
-     * Plans [referenceId] on [days] (day numbers 1 to 7, comma separated; empty makes it one-off): the
+     * Plans [referenceId] on [repeat] (weekdays 1 to 7 or days of a cycle; empty days make it one-off): the
      * item's own entry takes them, or an entry is added when it has none. An entry that holds several items
      * keeps its own days; this only touches an entry that holds just this item.
      */
-    suspend fun planDays(type: String, referenceId: Long, days: String) {
+    suspend fun planDays(type: String, referenceId: Long, repeat: TodoRepeat) {
         database.withTransaction {
             val existing = todoTaskDao.getTasksByReference(type, referenceId).firstOrNull { todoTaskDao.getItems(it.id).size == 1 }
-            if (existing != null) todoTaskDao.updateRepeatDays(existing.id, days)
-            else todoTaskDao.insert(TodoTask(type = type, referenceId = referenceId, sortOrder = todoTaskDao.getNextSortOrder(), repeatDays = days))
+            if (existing != null) todoTaskDao.updateRepeat(existing.id, repeat)
+            else todoTaskDao.insert(TodoTask(type = type, referenceId = referenceId, sortOrder = todoTaskDao.getNextSortOrder(), repeatDays = repeat.days, cycleLength = repeat.cycleLength, cycleStart = repeat.cycleStart))
         }
     }
 
@@ -65,7 +66,7 @@ class TodoActions(private val database: AppDatabase) {
         todoTaskDao.getTasksByReference(type, referenceId).forEach { task ->
             if (onItsDaysOnly && task.isRepeating()) {
                 // A repeating entry counts only on its days, and once a day.
-                if (today.dayOfWeek.value !in task.getRepeatDayNumbers()) return@forEach
+                if (!task.repeatsOn(today)) return@forEach
                 if (task.lastCompletedDate == todayText) return@forEach
             }
             val items = todoTaskDao.getItems(task.id)

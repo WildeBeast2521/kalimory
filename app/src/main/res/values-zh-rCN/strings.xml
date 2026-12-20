@@ -408,6 +408,13 @@
     <string name="todo_no_groups">还没有分组</string>
     <string name="todo_repeat_title">重复</string>
     <string name="todo_repeat_save">保存</string>
+    <string name="todo_repeat_weekly">星期</string>
+    <string name="todo_repeat_cycle">天数周期</string>
+    <string name="todo_repeat_cycle_length">周期长度</string>
+    <string name="todo_repeat_cycle_days">周期中的天</string>
+    <string name="todo_repeat_today_is">今天是第</string>
+    <string name="todo_repeat_today_of">天（共 %1$d 天）</string>
+    <string name="unit_days">天</string>
     <!-- Notification Channel for Workout Timer -->
     <string name="notification_channel_workout">训练计时器</string>
     <string name="notification_channel_workout_description">训练计时器运行时显示通知</string>
@@ -1278,4 +1285,7 @@
     </plurals>
     <string name="settings_tap_to_start">自己开始计时组</string>
     <string name="settings_tap_to_start_description">计时组会等你开始计时，让你先摆好姿势</string>
+    <plurals name="todo_cycle_days">
+        <item quantity="other">第 %1$s 天（共 %2$d 天）</item>
+    </plurals>
 </resources>

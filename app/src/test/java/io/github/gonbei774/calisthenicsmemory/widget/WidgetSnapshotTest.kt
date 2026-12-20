@@ -56,4 +56,10 @@ class WidgetSnapshotTest {
         // The next day the tick is from yesterday, so the first item is offered again.
         assertEquals("First", snapshot.nextUp(thursday.plusDays(1), zone)?.name)
     }
+
+    @Test fun `a To Do on a day cycle is due only on its days of the cycle`() {
+        fun cycleTodo(start: String) = WidgetTodo(TodoTask.TYPE_PROGRAM, 1, "Cycle", "1", null, cycleLength = 9, cycleStart = start)
+        assertEquals("Cycle", WidgetSnapshot(todos = listOf(cycleTodo("2026-12-10"))).nextUp(thursday, zone)?.name)
+        assertNull(WidgetSnapshot(todos = listOf(cycleTodo("2026-12-09"))).nextUp(thursday, zone))
+    }
 }

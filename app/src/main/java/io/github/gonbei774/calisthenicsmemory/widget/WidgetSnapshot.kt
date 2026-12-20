@@ -26,6 +26,8 @@ data class WidgetTodo(
     val repeatDays: String = "",
     val lastCompletedDate: String? = null,
     val items: List<WidgetItem> = emptyList(),
+    val cycleLength: Int? = null,
+    val cycleStart: String? = null,
 )
 
 /** A program in the rotation, in order, with when it was last started (epoch millis). */
@@ -38,7 +40,7 @@ data class WidgetSnapshot(val todos: List<WidgetTodo> = emptyList(), val rotatio
     /** What to start next: the first To Do due on [today], else the rotation's next program, else nothing. */
     fun nextUp(today: LocalDate, zone: ZoneId): WidgetTarget? {
         todos.firstOrNull {
-            TodoTask(type = it.type, referenceId = it.referenceId, sortOrder = 0, repeatDays = it.repeatDays, lastCompletedDate = it.lastCompletedDate).isDueOn(today)
+            TodoTask(type = it.type, referenceId = it.referenceId, sortOrder = 0, repeatDays = it.repeatDays, lastCompletedDate = it.lastCompletedDate, cycleLength = it.cycleLength, cycleStart = it.cycleStart).isDueOn(today)
         }?.let { todo ->
             val repeating = todo.repeatDays.isNotEmpty()
             val open = todo.items.firstOrNull { if (repeating) it.lastCompletedDate != today.toString() else it.lastCompletedDate == null }

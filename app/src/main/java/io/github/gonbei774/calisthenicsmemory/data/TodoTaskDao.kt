@@ -101,22 +101,24 @@ interface TodoTaskDao : TodoCleanup {
         }
     }
 
-    @Query("UPDATE todo_tasks SET repeatDays = :repeatDays WHERE id = :id")
-    suspend fun updateRepeatDays(id: Long, repeatDays: String)
+    @Query("UPDATE todo_tasks SET repeatDays = :repeatDays, cycleLength = :cycleLength, cycleStart = :cycleStart WHERE id = :id")
+    suspend fun updateRepeatDays(id: Long, repeatDays: String, cycleLength: Int?, cycleStart: String?)
+
+    suspend fun updateRepeat(id: Long, repeat: TodoRepeat) = updateRepeatDays(id, repeat.days, repeat.cycleLength, repeat.cycleStart)
 
     @Query("UPDATE todo_tasks SET name = :name WHERE id = :id")
     suspend fun updateName(id: Long, name: String?)
 
-    @Query("UPDATE todo_tasks SET referenceId = :referenceId, repeatDays = :repeatDays, lastCompletedDate = NULL WHERE id = :id")
-    suspend fun updateEntryTarget(id: Long, referenceId: Long, repeatDays: String)
+    @Query("UPDATE todo_tasks SET referenceId = :referenceId, repeatDays = :repeatDays, cycleLength = :cycleLength, cycleStart = :cycleStart, lastCompletedDate = NULL WHERE id = :id")
+    suspend fun updateEntryTarget(id: Long, referenceId: Long, repeatDays: String, cycleLength: Int?, cycleStart: String?)
 
     @Query("UPDATE todo_items SET referenceId = :referenceId, lastCompletedDate = NULL WHERE todoTaskId = :taskId")
     suspend fun updateItemsTarget(taskId: Long, referenceId: Long)
 
     // A To Do pointed at another item starts fresh: the old item's completion date does not carry over.
     @Transaction
-    suspend fun updateTarget(id: Long, referenceId: Long, repeatDays: String) {
-        updateEntryTarget(id, referenceId, repeatDays)
+    suspend fun updateTarget(id: Long, referenceId: Long, repeat: TodoRepeat) {
+        updateEntryTarget(id, referenceId, repeat.days, repeat.cycleLength, repeat.cycleStart)
         updateItemsTarget(id, referenceId)
     }
 

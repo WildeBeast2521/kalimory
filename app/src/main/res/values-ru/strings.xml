@@ -719,6 +719,13 @@
     <string name="todo_no_groups">Групп пока нет</string>
     <string name="todo_repeat_title">Повтор</string>
     <string name="todo_repeat_save">Сохранить</string>
+    <string name="todo_repeat_weekly">Дни недели</string>
+    <string name="todo_repeat_cycle">Цикл дней</string>
+    <string name="todo_repeat_cycle_length">Длина цикла</string>
+    <string name="todo_repeat_cycle_days">Дни цикла</string>
+    <string name="todo_repeat_today_is">Сегодня день</string>
+    <string name="todo_repeat_today_of">из %1$d</string>
+    <string name="unit_days">дн.</string>
     <string name="notification_channel_workout">Таймер тренировки</string>
     <string name="notification_channel_workout_description">Уведомление, пока идёт таймер тренировки</string>
     <string name="notification_workout_title">Идёт тренировка</string>
@@ -1343,4 +1350,10 @@
     </plurals>
     <string name="settings_tap_to_start">Запускать подходы на время самостоятельно</string>
     <string name="settings_tap_to_start_description">Подход на время ждёт, пока вы запустите таймер, чтобы вы успели занять позицию</string>
+    <plurals name="todo_cycle_days">
+        <item quantity="one">День %1$s из %2$d</item>
+        <item quantity="few">Дни %1$s из %2$d</item>
+        <item quantity="many">Дни %1$s из %2$d</item>
+        <item quantity="other">Дни %1$s из %2$d</item>
+    </plurals>
 </resources>

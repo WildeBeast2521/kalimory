@@ -414,6 +414,13 @@
     <string name="todo_no_groups">Aún no hay grupos</string>
     <string name="todo_repeat_title">Repetir</string>
     <string name="todo_repeat_save">Guardar</string>
+    <string name="todo_repeat_weekly">Días de la semana</string>
+    <string name="todo_repeat_cycle">Ciclo de días</string>
+    <string name="todo_repeat_cycle_length">Duración del ciclo</string>
+    <string name="todo_repeat_cycle_days">Días del ciclo</string>
+    <string name="todo_repeat_today_is">Hoy es el día</string>
+    <string name="todo_repeat_today_of">de %1$d</string>
+    <string name="unit_days">días</string>
     <!-- Notification Channel for Workout Timer -->
     <string name="notification_channel_workout">Temporizador de entrenamiento</string>
     <string name="notification_channel_workout_description">Muestra notificación mientras el temporizador de entrenamiento está activo</string>
@@ -1357,4 +1364,9 @@
     </plurals>
     <string name="settings_tap_to_start">Iniciar las series cronometradas tú mismo</string>
     <string name="settings_tap_to_start_description">Una serie cronometrada espera a que inicies el reloj, para que te coloques antes</string>
+    <plurals name="todo_cycle_days">
+        <item quantity="one">Día %1$s de %2$d</item>
+        <item quantity="many">Días %1$s de %2$d</item>
+        <item quantity="other">Días %1$s de %2$d</item>
+    </plurals>
 </resources>

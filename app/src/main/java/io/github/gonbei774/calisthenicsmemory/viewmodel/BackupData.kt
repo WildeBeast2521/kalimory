@@ -164,6 +164,9 @@ data class ExportTodoTask(
     val lastCompletedDate: String? = null,
     // v16: an optional name for an entry that holds several items.
     val name: String? = null,
+    // v17: a repeat on a cycle of days instead of the week.
+    val cycleLength: Int? = null,
+    val cycleStart: String? = null,
 )
 
 @Serializable

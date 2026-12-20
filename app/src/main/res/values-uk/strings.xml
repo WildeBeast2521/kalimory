@@ -489,6 +489,13 @@
     <string name="todo_no_groups">Груп поки немає</string>
     <string name="todo_repeat_title">Повтор</string>
     <string name="todo_repeat_save">Зберегти</string>
+    <string name="todo_repeat_weekly">Дні тижня</string>
+    <string name="todo_repeat_cycle">Цикл днів</string>
+    <string name="todo_repeat_cycle_length">Довжина циклу</string>
+    <string name="todo_repeat_cycle_days">Дні циклу</string>
+    <string name="todo_repeat_today_is">Сьогодні день</string>
+    <string name="todo_repeat_today_of">із %1$d</string>
+    <string name="unit_days">дн.</string>
     <string name="get_ready">Приготуйтеся</string>
     <string name="data_contents">Містить такі дані</string>
     <string name="right_value_label">Значення для правої</string>
@@ -1346,4 +1353,10 @@
     </plurals>
     <string name="settings_tap_to_start">Запускати підходи на час самостійно</string>
     <string name="settings_tap_to_start_description">Підхід на час чекає, поки ви запустите таймер, щоб ви встигли зайняти позицію</string>
+    <plurals name="todo_cycle_days">
+        <item quantity="one">День %1$s із %2$d</item>
+        <item quantity="few">Дні %1$s із %2$d</item>
+        <item quantity="many">Дні %1$s із %2$d</item>
+        <item quantity="other">Дні %1$s із %2$d</item>
+    </plurals>
 </resources>

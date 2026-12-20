@@ -454,6 +454,13 @@
     <string name="todo_no_groups">グループはまだありません</string>
     <string name="todo_repeat_title">繰り返し設定</string>
     <string name="todo_repeat_save">保存</string>
+    <string name="todo_repeat_weekly">曜日</string>
+    <string name="todo_repeat_cycle">日数サイクル</string>
+    <string name="todo_repeat_cycle_length">サイクルの長さ</string>
+    <string name="todo_repeat_cycle_days">サイクル内の日</string>
+    <string name="todo_repeat_today_is">今日は</string>
+    <string name="todo_repeat_today_of">日目（全%1$d日）</string>
+    <string name="unit_days">日</string>
     <!-- Notification Channel for Workout Timer -->
     <string name="notification_channel_workout">ワークアウトタイマー</string>
     <string name="notification_channel_workout_description">ワークアウトタイマー実行中の通知を表示</string>
@@ -1284,4 +1291,7 @@
     </plurals>
     <string name="settings_tap_to_start">タイマー付きセットを自分で開始</string>
     <string name="settings_tap_to_start_description">タイマー付きセットは開始操作を待つので、先に姿勢を整えられます</string>
+    <plurals name="todo_cycle_days">
+        <item quantity="other">%2$d日サイクルの%1$s日目</item>
+    </plurals>
 </resources>
