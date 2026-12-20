@@ -1313,6 +1313,10 @@
     <string name="tour_todo_items_what">One To Do can hold several exercises, groups or programs.</string>
     <string name="tour_todo_items_how">It is done when every item is. Each item has its own Start.</string>
     <string name="tour_todo_items_use">When adding to the To Do list, pick two or more and choose Add as one To Do.</string>
+    <string name="tour_day_cycles_title">Day cycles</string>
+    <string name="tour_day_cycles_what">Repeat a To Do on a cycle of days instead of the week, such as every 9 days.</string>
+    <string name="tour_day_cycles_how">Pick which days of the cycle you train and which day of it today is. Today and the widget follow it.</string>
+    <string name="tour_day_cycles_use">Open a To Do\'s ⋮ menu, choose Edit, then pick Day cycle under Repeat.</string>
     <string name="file_unreadable">This file could not be read</string>
     <string name="backup_failure_invalid">This file is not a valid Kalimory backup, or it is damaged.</string>
     <string name="backup_failure_newer">This backup was made by a newer version of Kalimory. Update the app to restore it.</string>

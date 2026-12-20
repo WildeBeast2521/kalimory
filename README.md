@@ -118,6 +118,12 @@ Every exercise in the catalogue belongs to a chain of steps, each harder than th
 |  |  | One-leg squat path |  |  |  |  |
 |  |  | Hamstring curl |  |  |  |  |
 
+**1.5 Your own pace** (released in 1.5.0)
+
+- [x] Timed sets that count up and wait for you to start
+- [x] To Do entries on a cycle of days
+- [x] Automatic backups to a folder you choose
+
 </details>
 
 <h2 id="privacy">Privacy</h2>
@@ -155,10 +161,9 @@ request that did it.
 
 - [ ] Training settings in backups
 - [ ] Effort from Strong and Hevy imports
-- [ ] Automatic backups to a folder you choose
 
 <details>
-<summary><b>Released: 1.1 to 1.4</b></summary>
+<summary><b>Released: 1.1 to 1.5</b></summary>
 
 **1.1 Trust and polish** (released in 1.1.0)
 

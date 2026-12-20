@@ -1338,6 +1338,10 @@
     <string name="tour_todo_items_what">В одному завданні може бути кілька вправ, груп або програм.</string>
     <string name="tour_todo_items_how">Воно виконане, коли виконано кожен пункт. У кожного пункту своя кнопка запуску.</string>
     <string name="tour_todo_items_use">Додаючи до списку завдань, виберіть два пункти або більше й натисніть «Додати одним завданням».</string>
+    <string name="tour_day_cycles_title">Цикли з днів</string>
+    <string name="tour_day_cycles_what">Повторюйте завдання за циклом із днів, а не за тижнем, наприклад кожні 9 днів.</string>
+    <string name="tour_day_cycles_how">Виберіть, у які дні циклу ви тренуєтеся і який сьогодні день циклу. «Сьогодні» та віджет йому слідують.</string>
+    <string name="tour_day_cycles_use">Відкрийте завдання, натисніть «Редагувати» і виберіть «Цикл днів» у розділі «Повтор».</string>
     <string name="file_unreadable">Не вдалося прочитати цей файл</string>
     <string name="backup_failure_invalid">Цей файл не є коректною резервною копією Kalimory або пошкоджений.</string>
     <string name="backup_failure_newer">Цю резервну копію створено новішою версією Kalimory. Оновіть застосунок, щоб відновити її.</string>

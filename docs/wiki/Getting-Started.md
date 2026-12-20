@@ -40,4 +40,4 @@ Settings › Weekly goal sets how many days a week you want to train, from 2 to 
 
 ## Look and language
 
-Settings › Theme offers Follow system, Light, Dark and AMOLED (true black, for OLED screens). On Android 12 and later, Dynamic colours can take the colours of your wallpaper instead of the app's own. Settings › Language lists every language the app ships in, each in its own name.
+Settings › Theme offers Follow system, Light, Dark and AMOLED (true black, for OLED screens). On Android 12 and later, Dynamic colours can take the colours of your wallpaper instead of the app's own. Settings › Language lists every language the app ships in, each in its own name. On Android 13 and later the app also appears under Settings › System › Languages › App languages, and a language chosen there or in the app is the same setting.

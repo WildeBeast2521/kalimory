@@ -1350,6 +1350,10 @@
     <string name="tour_todo_items_what">Une tâche peut contenir plusieurs exercices, groupes ou programmes.</string>
     <string name="tour_todo_items_how">Elle est faite quand chaque élément l\'est. Chaque élément a son propre Démarrer.</string>
     <string name="tour_todo_items_use">En ajoutant à la liste de tâches, choisissez-en deux ou plus et touchez Ajouter comme une seule tâche.</string>
+    <string name="tour_day_cycles_title">Cycles de jours</string>
+    <string name="tour_day_cycles_what">Répétez une tâche sur un cycle de jours plutôt que sur la semaine, par exemple tous les 9 jours.</string>
+    <string name="tour_day_cycles_how">Choisissez les jours du cycle où vous vous entraînez et le jour du cycle où l\'on est aujourd\'hui. Aujourd\'hui et le widget le suivent.</string>
+    <string name="tour_day_cycles_use">Ouvrez une tâche, touchez Modifier et choisissez Cycle de jours sous Répéter.</string>
     <string name="file_unreadable">Ce fichier n\'a pas pu être lu</string>
     <string name="backup_failure_invalid">Ce fichier n\'est pas une sauvegarde Kalimory valide, ou il est endommagé.</string>
     <string name="backup_failure_newer">Cette sauvegarde a été faite avec une version plus récente de Kalimory. Mettez l\'application à jour pour la restaurer.</string>

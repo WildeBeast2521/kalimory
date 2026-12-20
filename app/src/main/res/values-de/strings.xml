@@ -1308,6 +1308,10 @@
     <string name="tour_todo_items_what">Ein To-do kann mehrere Übungen, Gruppen oder Programme enthalten.</string>
     <string name="tour_todo_items_how">Es ist erledigt, wenn jeder Eintrag erledigt ist. Jeder Eintrag hat seinen eigenen Start.</string>
     <string name="tour_todo_items_use">Wähle beim Hinzufügen zur To-do-Liste zwei oder mehr aus und tippe auf Als ein To-do hinzufügen.</string>
+    <string name="tour_day_cycles_title">Tageszyklen</string>
+    <string name="tour_day_cycles_what">Wiederhole ein To-do in einem Zyklus aus Tagen statt in der Woche, zum Beispiel alle 9 Tage.</string>
+    <string name="tour_day_cycles_how">Wähle, an welchen Tagen des Zyklus du trainierst und welcher Tag heute ist. Heute und das Widget folgen dem Zyklus.</string>
+    <string name="tour_day_cycles_use">Öffne ein To-do, tippe auf Bearbeiten und wähle unter Wiederholen den Tageszyklus.</string>
     <string name="file_unreadable">Diese Datei konnte nicht gelesen werden</string>
     <string name="backup_failure_invalid">Diese Datei ist keine gültige Kalimory-Sicherung oder sie ist beschädigt.</string>
     <string name="backup_failure_newer">Diese Sicherung stammt aus einer neueren Version von Kalimory. Aktualisiere die App, um sie wiederherzustellen.</string>

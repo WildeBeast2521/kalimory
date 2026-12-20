@@ -1350,6 +1350,10 @@
     <string name="tour_todo_items_what">Una tarea puede contener varios ejercicios, grupos o programas.</string>
     <string name="tour_todo_items_how">Está hecha cuando lo está cada elemento. Cada elemento tiene su propio Empezar.</string>
     <string name="tour_todo_items_use">Al añadir a la lista de tareas, elige dos o más y pulsa Añadir como una sola tarea.</string>
+    <string name="tour_day_cycles_title">Ciclos de días</string>
+    <string name="tour_day_cycles_what">Repite una tarea en un ciclo de días en lugar de la semana, por ejemplo cada 9 días.</string>
+    <string name="tour_day_cycles_how">Elige qué días del ciclo entrenas y qué día del ciclo es hoy. Hoy y el widget lo siguen.</string>
+    <string name="tour_day_cycles_use">Abre una tarea, toca Editar y elige Ciclo de días en Repetir.</string>
     <string name="file_unreadable">No se pudo leer este archivo</string>
     <string name="backup_failure_invalid">Este archivo no es una copia de seguridad válida de Kalimory o está dañado.</string>
     <string name="backup_failure_newer">Esta copia de seguridad se hizo con una versión más reciente de Kalimory. Actualiza la app para restaurarla.</string>

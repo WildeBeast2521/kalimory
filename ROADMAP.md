@@ -50,10 +50,9 @@ Make moving phones and keeping copies easy without breaking the offline promise.
 |---|---|---|---|
 | Training settings in backups | proposed | small | "What I own", followed chains and the weekly goal are lost on restore, so Climb and suggestions change silently on a new phone. |
 | Effort from Strong and Hevy imports | proposed | small | Their RPE column is dropped today. A whole-number RPE converts exactly to reps left; anything else stays unrated. |
-| Automatic backups to a folder you choose | in progress | medium | A setting, off by default: pick a folder once and the app keeps dated backups there. It stays visible, is easy to turn off, and uses no network. |
 
 <details>
-<summary><b>Released: 1.1 to 1.4</b></summary>
+<summary><b>Released: 1.1 to 1.5</b></summary>
 
 ## 1.1 Trust and polish
 
@@ -119,6 +118,16 @@ Plan ahead, and bring your history from other apps.
 - [x] Import from FitNotes, Strong and Hevy ([#175](https://github.com/WildeBeast2521/kalimory/issues/175), done in [#439](https://github.com/WildeBeast2521/kalimory/pull/439) and [#441](https://github.com/WildeBeast2521/kalimory/pull/441))
 - [x] Print or save a program as PDF ([#176](https://github.com/WildeBeast2521/kalimory/issues/176), done in [#431](https://github.com/WildeBeast2521/kalimory/pull/431))
 - [x] To Do entries that hold several items ([#402](https://github.com/WildeBeast2521/kalimory/issues/402), done in [#438](https://github.com/WildeBeast2521/kalimory/pull/438))
+
+## 1.5 Your own pace
+
+Timed sets that follow you, schedules that are not a week, and backups that happen by themselves.
+
+3 of 3 done. Released in 1.5.0.
+
+- [x] Timed sets that count up and wait for you to start ([#454](https://github.com/WildeBeast2521/kalimory/issues/454), done in [#455](https://github.com/WildeBeast2521/kalimory/pull/455) and [#456](https://github.com/WildeBeast2521/kalimory/pull/456))
+- [x] To Do entries on a cycle of days ([#457](https://github.com/WildeBeast2521/kalimory/issues/457), done in [#465](https://github.com/WildeBeast2521/kalimory/pull/465))
+- [x] Automatic backups to a folder you choose ([#458](https://github.com/WildeBeast2521/kalimory/issues/458), done in [#467](https://github.com/WildeBeast2521/kalimory/pull/467))
 
 </details>
 

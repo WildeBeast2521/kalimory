@@ -10,6 +10,8 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-20
+
 ### Added
 
 - Timed sets can wait for you to start the clock, with a new setting in Settings › Workouts. ([#456](https://github.com/WildeBeast2521/kalimory/pull/456))
@@ -941,7 +943,8 @@ This release includes contributions from @unsealed211, @SomeTr, and @balaraz.
 - Multi-language support (Japanese, English)
 - Completely offline, privacy-focused design
 
-[Unreleased]: https://github.com/WildeBeast2521/kalimory/compare/v1.4.1...HEAD
+[Unreleased]: https://github.com/WildeBeast2521/kalimory/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/WildeBeast2521/kalimory/compare/v1.4.1...v1.5.0
 [1.4.1]: https://github.com/WildeBeast2521/kalimory/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/WildeBeast2521/kalimory/compare/v1.3.1...v1.4.0
 [1.3.1]: https://github.com/WildeBeast2521/kalimory/compare/v1.3.0...v1.3.1

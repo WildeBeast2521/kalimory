@@ -1273,6 +1273,10 @@
     <string name="tour_todo_items_what">一个待办可以包含多个练习、分组或程序。</string>
     <string name="tour_todo_items_how">所有项目都完成后，待办才算完成。每个项目都有自己的“开始”。</string>
     <string name="tour_todo_items_use">添加到待办列表时，选择两个或更多，然后点“作为一个待办添加”。</string>
+    <string name="tour_day_cycles_title">天数周期</string>
+    <string name="tour_day_cycles_what">让待办按天数周期重复，而不是按星期，例如每 9 天一次。</string>
+    <string name="tour_day_cycles_how">选择周期中哪几天训练，以及今天是周期的第几天。“今天”和小组件都会跟随它。</string>
+    <string name="tour_day_cycles_use">打开一个待办，点按“编辑”，在“重复”下选择“天数周期”。</string>
     <string name="file_unreadable">无法读取此文件</string>
     <string name="backup_failure_invalid">此文件不是有效的 Kalimory 备份，或已损坏。</string>
     <string name="backup_failure_newer">此备份由较新版本的 Kalimory 创建。请更新应用后再恢复。</string>

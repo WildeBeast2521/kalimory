@@ -1355,6 +1355,10 @@
     <string name="tour_todo_items_what">Un\'attività può contenere più esercizi, gruppi o programmi.</string>
     <string name="tour_todo_items_how">È completata quando lo è ogni elemento. Ogni elemento ha il suo Avvia.</string>
     <string name="tour_todo_items_use">Aggiungendo alla lista delle attività, scegline due o più e tocca Aggiungi come un\'unica attività.</string>
+    <string name="tour_day_cycles_title">Cicli di giorni</string>
+    <string name="tour_day_cycles_what">Ripeti un\'attività su un ciclo di giorni invece che sulla settimana, per esempio ogni 9 giorni.</string>
+    <string name="tour_day_cycles_how">Scegli quali giorni del ciclo ti alleni e che giorno del ciclo è oggi. Oggi e il widget lo seguono.</string>
+    <string name="tour_day_cycles_use">Apri un\'attività, tocca Modifica e scegli Ciclo di giorni sotto Ripeti.</string>
     <string name="file_unreadable">Impossibile leggere questo file</string>
     <string name="backup_failure_invalid">Questo file non è un backup valido di Kalimory oppure è danneggiato.</string>
     <string name="backup_failure_newer">Questo backup è stato creato con una versione più recente di Kalimory. Aggiorna l\'app per ripristinarlo.</string>
