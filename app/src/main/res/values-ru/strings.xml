@@ -1350,19 +1350,16 @@
     </plurals>
     <string name="settings_tap_to_start">Запускать подходы на время самостоятельно</string>
     <string name="settings_tap_to_start_description">Подход на время ждёт, пока вы запустите таймер, чтобы вы успели занять позицию</string>
-<<<<<<< HEAD
     <string name="backup_auto_title">Автоматическое резервное копирование</string>
     <string name="backup_auto_description">Сохраняет копию в выбранную папку примерно раз в день, когда Android это позволяет. Файл не зашифрован, а синхронизируемая папка копирует его туда, куда её отправляет то приложение. Хранятся последние 7.</string>
     <string name="backup_auto_folder">Папка: %1$s</string>
     <string name="backup_auto_change">Сменить папку</string>
     <string name="backup_auto_folder_lost">Папка больше недоступна. Выберите её снова.</string>
     <string name="backup_auto_failed">Не удалось сохранить последнюю автокопию.</string>
-=======
     <plurals name="todo_cycle_days">
         <item quantity="one">День %1$s из %2$d</item>
         <item quantity="few">Дни %1$s из %2$d</item>
         <item quantity="many">Дни %1$s из %2$d</item>
         <item quantity="other">Дни %1$s из %2$d</item>
     </plurals>
->>>>>>> origin/master
 </resources>

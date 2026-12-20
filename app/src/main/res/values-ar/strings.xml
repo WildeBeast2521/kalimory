@@ -1434,14 +1434,12 @@
     </plurals>
     <string name="settings_tap_to_start">ابدأ المجموعات الموقوتة بنفسك</string>
     <string name="settings_tap_to_start_description">تنتظر المجموعة الموقوتة أن تبدأ المؤقت، لتتخذ وضعيتك أولاً</string>
-<<<<<<< HEAD
     <string name="backup_auto_title">النسخ الاحتياطي التلقائي</string>
     <string name="backup_auto_description">يحفظ نسخة احتياطية في المجلد الذي تختاره مرة يوميًا تقريبًا عندما يسمح أندرويد بذلك. الملف غير مشفّر، والمجلد المتزامن ينسخه إلى حيث يرسله ذلك التطبيق. تُحفظ آخر 7 نسخ.</string>
     <string name="backup_auto_folder">المجلد: %1$s</string>
     <string name="backup_auto_change">تغيير المجلد</string>
     <string name="backup_auto_folder_lost">لم يعد المجلد متاحًا. اخترْه مرة أخرى.</string>
     <string name="backup_auto_failed">تعذّر حفظ آخر نسخة تلقائية.</string>
-=======
     <plurals name="todo_cycle_days">
         <item quantity="zero">الأيام %1$s من %2$d</item>
         <item quantity="one">اليوم %1$s من %2$d</item>
@@ -1450,5 +1448,4 @@
         <item quantity="many">الأيام %1$s من %2$d</item>
         <item quantity="other">الأيام %1$s من %2$d</item>
     </plurals>
->>>>>>> origin/master
 </resources>

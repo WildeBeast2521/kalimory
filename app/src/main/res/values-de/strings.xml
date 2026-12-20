@@ -1321,17 +1321,14 @@
     </plurals>
     <string name="settings_tap_to_start">Zeitsätze selbst starten</string>
     <string name="settings_tap_to_start_description">Ein Zeitsatz wartet, bis du die Uhr startest, damit du dich erst in Position bringen kannst</string>
-<<<<<<< HEAD
     <string name="backup_auto_title">Automatische Sicherung</string>
     <string name="backup_auto_description">Speichert etwa einmal am Tag eine Sicherung im gewählten Ordner, wenn Android es zulässt. Die Datei ist nicht verschlüsselt, und ein synchronisierter Ordner kopiert sie dorthin, wohin diese App sie sendet. Die letzten 7 bleiben erhalten.</string>
     <string name="backup_auto_folder">Ordner: %1$s</string>
     <string name="backup_auto_change">Ordner ändern</string>
     <string name="backup_auto_folder_lost">Der Ordner ist nicht mehr verfügbar. Wähle ihn erneut.</string>
     <string name="backup_auto_failed">Die letzte automatische Sicherung konnte nicht gespeichert werden.</string>
-=======
     <plurals name="todo_cycle_days">
         <item quantity="one">Tag %1$s von %2$d</item>
         <item quantity="other">Tage %1$s von %2$d</item>
     </plurals>
->>>>>>> origin/master
 </resources>
