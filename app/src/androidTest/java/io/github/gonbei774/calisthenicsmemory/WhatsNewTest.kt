@@ -7,6 +7,7 @@ import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.test.espresso.Espresso
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -65,9 +66,10 @@ class WhatsNewTest {
         launch()
         rule.waitUntil(10_000) { sheetShown() }
         rule.onNodeWithText(context.getString(R.string.tour_open)).performClick()
-        rule.waitUntil(10_000) { rule.onAllNodesWithText(context.getString(R.string.guide_skip)).fetchSemanticsNodes().isNotEmpty() }
-        rule.onAllNodesWithText(context.getString(R.string.tour_what_label)).fetchSemanticsNodes().isNotEmpty().let { check(it) }
-        rule.onNodeWithText(context.getString(R.string.guide_skip)).performClick()
+        rule.waitUntil(10_000) { rule.onAllNodesWithText(context.getString(R.string.tour_what_label)).fetchSemanticsNodes().isNotEmpty() }
+        // Skip is on every page but the last; a milestone with a single page is left with Back.
+        val skip = rule.onAllNodesWithText(context.getString(R.string.guide_skip))
+        if (skip.fetchSemanticsNodes().isNotEmpty()) skip[0].performClick() else Espresso.pressBack()
         waitForHome()
     }
 }
