@@ -1417,6 +1417,10 @@
     <string name="tour_todo_items_what">يمكن أن تضم مهمة واحدة عدة تمارين أو مجموعات أو برامج.</string>
     <string name="tour_todo_items_how">تكتمل عند اكتمال كل عنصر. لكل عنصر زر «ابدأ» الخاص به.</string>
     <string name="tour_todo_items_use">عند الإضافة إلى قائمة المهام، اختر عنصرين أو أكثر ثم اضغط «إضافة كمهمة واحدة».</string>
+    <string name="tour_day_cycles_title">دورات الأيام</string>
+    <string name="tour_day_cycles_what">كرّر مهمة وفق دورة من الأيام بدل الأسبوع، مثل كل 9 أيام.</string>
+    <string name="tour_day_cycles_how">اختر أيّ أيام الدورة تتدرّب فيها وأيّ يوم من الدورة هو اليوم. يتبعها «اليوم» والودجت.</string>
+    <string name="tour_day_cycles_use">افتح مهمة، واضغط «تعديل»، ثم اختر «دورة أيام» ضمن «التكرار».</string>
     <string name="file_unreadable">تعذّرت قراءة هذا الملف</string>
     <string name="backup_failure_invalid">هذا الملف ليس نسخة احتياطية صالحة من Kalimory أو أنه تالف.</string>
     <string name="backup_failure_newer">أُنشئت هذه النسخة الاحتياطية بإصدار أحدث من Kalimory. حدّث التطبيق لاستعادتها.</string>

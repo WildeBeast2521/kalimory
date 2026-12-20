@@ -1279,6 +1279,10 @@
     <string name="tour_todo_items_what">1つのToDoに複数の種目、グループ、プログラムを入れられます。</string>
     <string name="tour_todo_items_how">すべての項目が終わるとToDoも完了です。各項目に専用の開始ボタンがあります。</string>
     <string name="tour_todo_items_use">ToDoリストに追加するとき、2つ以上選んで「1つのToDoとして追加」を押します。</string>
+    <string name="tour_day_cycles_title">日数サイクル</string>
+    <string name="tour_day_cycles_what">週ではなく日数のサイクルでToDoを繰り返せます。たとえば9日ごとです。</string>
+    <string name="tour_day_cycles_how">サイクルのどの日にトレーニングするかと、今日がサイクルの何日目かを選びます。「今日」とウィジェットもそれに従います。</string>
+    <string name="tour_day_cycles_use">ToDoを開いて「編集」をタップし、「繰り返し設定」で「日数サイクル」を選びます。</string>
     <string name="file_unreadable">このファイルを読み込めませんでした</string>
     <string name="backup_failure_invalid">このファイルは有効なKalimoryのバックアップではないか、破損しています。</string>
     <string name="backup_failure_newer">このバックアップは新しいバージョンのKalimoryで作成されました。復元するにはアプリを更新してください。</string>

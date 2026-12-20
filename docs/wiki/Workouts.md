@@ -4,7 +4,7 @@ Every way of training saves the same kind of workout, so your history, graphs an
 
 ## Single exercise
 
-Start one exercise from Today › Start › Exercise. An exercise's description (Library › Exercises and groups › the exercise) shows under the set label at every set, so use it for a cue such as "slower negatives". For reps, the Rep timer counts at your pace with a sound for each rep; turn it off to count with − and +. For timed sets, it times each set. Between sets it counts down your rest.
+Start one exercise from Today › Start › Exercise. An exercise's description (Library › Exercises and groups › the exercise) shows under the set label at every set, so use it for a cue such as "slower negatives". For reps, the Rep timer counts at your pace with a sound for each rep; turn it off to count with − and +. For timed sets, the dial counts down your target and keeps counting past it (+12 means 12 seconds over), so a hold that goes longer still shows how long you held. With Tap to start turned on in Settings, a timed set waits until you tap Start, so you can get into position first. Between sets it counts down your rest.
 
 With Finish sets automatically on, a set ends by itself when it reaches its target, in single exercises and programs alike. To end a set earlier, tap Complete: the set pauses and the app asks for the value to save, as it does when that switch is off. Cancel to carry on with the set.
 
@@ -32,7 +32,7 @@ Timed rounds of work and rest, for example 30 seconds on and 15 seconds off. Cre
 
 ## To Do
 
-The To Do list holds what you plan to train: exercises, groups, programs and intervals. Add items with + in Library › To Do; Today shows what is due. Each To Do's ⋮ menu has Edit (change its item and the days it repeats on) and Delete. Select lets you set days for, or delete, several at once. Swiping a To Do away deletes it too.
+The To Do list holds what you plan to train: exercises, groups, programs and intervals. Add items with + in Library › To Do; Today shows what is due. Each To Do's ⋮ menu has Edit (change its item and how it repeats) and Delete. A To Do repeats on weekdays, or on a day cycle of 2 to 14 days, such as every 9 days: choose Day cycle under Repeat, tick the days of the cycle you train, and say which day of the cycle today is. Today, the week strip and the widget follow the cycle. Select lets you set days for, or delete, several at once. Swiping a To Do away deletes it too.
 
 To put several items in one To Do, pick them in the add dialog and choose "Add as one To Do". The card lists each item with its own Start, and the To Do is done once every item is. Deleting an exercise, group or program removes only that item from such a To Do.
 
@@ -65,6 +65,6 @@ Timers keep running in a notification. It shows where you are: the exercise or r
 
 ## Sounds and vibration
 
-Settings, in the Workouts group, has the sound options (Rep timer, Sound during timed sets, Flash with sounds, the countdown beeps) and Vibrate when a set is complete.
+Settings, in the Workouts group, has the sound options (Rep timer, Sound during timed sets, Flash with sounds, the countdown beeps), Vibrate when a set is complete and Tap to start for timed sets.
 
 Spoken cues are off until you turn them on in Settings, in the Workouts group. Your phone's own voice then says each set when it starts ("Set 2 of 3", with the side for a one-sided set), each rest ("Rest, 1 minute 30 seconds") and each work step of an interval ("Work, 30 seconds"). The words and the voice follow the app's language. A cue comes after the beep and lowers other audio while it speaks. It works with the screen off, and it says nothing when you pause. Tap Test voice to hear it. If the phone has no offline voice for the language, cues stay silent, the beeps still play and Settings shows a notice with a link to the phone's voice settings. If TalkBack is on, the cues repeat what it reads, so you may prefer to leave them off.
