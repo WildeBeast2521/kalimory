@@ -11,7 +11,9 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.LoadingIndicator
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
+import android.content.Intent
 import android.net.Uri
+import androidx.core.net.toUri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
@@ -29,7 +31,10 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
 import io.github.gonbei774.calisthenicsmemory.ui.UiMessage
 import io.github.gonbei774.calisthenicsmemory.R
+import io.github.gonbei774.calisthenicsmemory.data.AutoBackup
+import io.github.gonbei774.calisthenicsmemory.data.AutoBackupResult
 import io.github.gonbei774.calisthenicsmemory.data.BackupPreferences
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingSwitchRow
 import io.github.gonbei774.calisthenicsmemory.ui.theme.*
 import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel
 import io.github.gonbei774.calisthenicsmemory.viewmodel.BackupData
@@ -71,6 +76,34 @@ fun BackupScreen(
         val now = System.currentTimeMillis()
         backupPrefs.setLastBackupAtMillis(now)
         lastBackupAt = now
+    }
+
+    // Automatic backups: the folder is picked once and kept through a persisted grant; the daily job does the rest.
+    var autoEnabled by remember { mutableStateOf(backupPrefs.isAutoEnabled()) }
+    var autoFolder by remember { mutableStateOf(backupPrefs.getAutoFolder()) }
+    var autoResult by remember { mutableStateOf(backupPrefs.getAutoResult()) }
+    val folderLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri: Uri? ->
+        if (uri != null) {
+            context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+            autoFolder?.takeIf { it != uri.toString() }?.let { old ->
+                runCatching { context.contentResolver.releasePersistableUriPermission(old.toUri(), Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION) }
+            }
+            backupPrefs.setAuto(true, uri.toString())
+            autoEnabled = true
+            autoFolder = uri.toString()
+            autoResult = null
+            AutoBackup.schedule(context)
+        }
+    }
+    val turnAutoOff = {
+        AutoBackup.cancel(context)
+        autoFolder?.let { old ->
+            runCatching { context.contentResolver.releasePersistableUriPermission(old.toUri(), Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION) }
+        }
+        backupPrefs.setAuto(false, null)
+        autoEnabled = false
+        autoFolder = null
+        autoResult = null
     }
 
     // JSONエクスポート用ランチャー
@@ -240,6 +273,31 @@ fun BackupScreen(
                         icon = AppIcons.Download,
                         onClick = { if (!isLoading) importLauncher.launch(arrayOf("application/json")) },
                     )
+                }
+            }
+
+            item {
+                SettingsCard {
+                    SettingSwitchRow(
+                        title = stringResource(R.string.backup_auto_title),
+                        description = stringResource(R.string.backup_auto_description),
+                        icon = AppIcons.Upload,
+                        checked = autoEnabled,
+                        onCheckedChange = { on -> if (on) folderLauncher.launch(null) else turnAutoOff() },
+                    )
+                    if (autoEnabled) {
+                        val folderName = autoFolder?.let { it.toUri().lastPathSegment?.substringAfterLast(':')?.ifEmpty { null } }
+                        SettingLinkRow(
+                            title = stringResource(R.string.backup_auto_change),
+                            description = when (autoResult) {
+                                AutoBackupResult.FOLDER_LOST -> stringResource(R.string.backup_auto_folder_lost)
+                                AutoBackupResult.FAILED -> stringResource(R.string.backup_auto_failed)
+                                else -> stringResource(R.string.backup_auto_folder, folderName ?: "")
+                            },
+                            icon = AppIcons.Folder,
+                            onClick = { folderLauncher.launch(null) },
+                        )
+                    }
                 }
             }
 

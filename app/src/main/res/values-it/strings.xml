@@ -1362,4 +1362,10 @@
     </plurals>
     <string name="settings_tap_to_start">Avvia tu le serie a tempo</string>
     <string name="settings_tap_to_start_description">Una serie a tempo aspetta che tu avvii il timer, così puoi prima metterti in posizione</string>
+    <string name="backup_auto_title">Backup automatico</string>
+    <string name="backup_auto_description">Salva un backup nella cartella scelta circa una volta al giorno, quando Android lo consente. Il file non è cifrato e una cartella sincronizzata lo copia dove quell\'app lo invia. Vengono conservati gli ultimi 7.</string>
+    <string name="backup_auto_folder">Cartella: %1$s</string>
+    <string name="backup_auto_change">Cambia cartella</string>
+    <string name="backup_auto_folder_lost">La cartella non è più disponibile. Sceglila di nuovo.</string>
+    <string name="backup_auto_failed">Non è stato possibile salvare l\'ultimo backup automatico.</string>
 </resources>

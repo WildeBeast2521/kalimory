@@ -2,7 +2,7 @@
 
 How Kalimory keeps data and moves it in and out, for anyone changing code that touches it. The user-facing
 version is the wiki page "Backups and your data". Nothing here sends data anywhere: there is no network access,
-and every file moves through the Storage Access Framework or a share sheet that the person starts.
+and every file moves through the Storage Access Framework or a share sheet that the person starts, or into the one folder the person chose for automatic backups.
 
 ## What is stored
 
@@ -21,6 +21,7 @@ and every file moves through the Storage Access Framework or a share sheet that 
 | File | Written by | Read by | What it does on import |
 | --- | --- | --- | --- |
 | Full backup (JSON) | Settings › Your data › Full backup › Export data | Restore backup | Replaces **all** current data, after a preview and a warning that offers to save a backup of what is there first |
+| Automatic backup (JSON, `kalimory_auto_<UTC time>.json`) | a daily background job, off until Full backup › Automatic backup is turned on | Restore backup | The same file and rules as a Full backup. It is written into the folder the person chose, read back and parsed before it counts, and only the newest 7 `kalimory_auto_` files are kept; other files in the folder are never touched. Not encrypted. A failed or lost folder is shown on the screen, and the job needs the boot permission to come back after a restart |
 | CSV (groups, exercises, records, body weight) | CSV files | CSV files | Adds to the data and skips what is already there; never replaces |
 | Strong, Hevy or FitNotes CSV | the other app | CSV files › CSV import (detected by itself) | Adds workouts; exercises are matched by name and created if missing; sets already in history are skipped; FitNotes sets are stored at 00:00 and marked day-only |
 | Shared file (groups, exercises, programs, interval programs) | Share | Share | Adds what it holds, after checking its format version; a file from a newer format is refused |

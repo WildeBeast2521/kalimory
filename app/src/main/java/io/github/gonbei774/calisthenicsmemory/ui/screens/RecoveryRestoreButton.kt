@@ -24,6 +24,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.data.AppDatabase
+import io.github.gonbei774.calisthenicsmemory.data.AutoBackup
 import io.github.gonbei774.calisthenicsmemory.data.RecoveryRestore
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -132,6 +133,8 @@ private suspend fun restore(context: Context, uri: Uri, messages: RestoreMessage
             )
             is RecoveryRestore.Check.Ready -> {
                 // From here the open database is closed, so the app restarts whatever happens.
+                // A running automatic backup must not read the database while it is closed; the restart schedules it again.
+                AutoBackup.cancel(context)
                 AppDatabase.closeForRestore()
                 val stamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"))
                 try {

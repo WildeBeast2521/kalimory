@@ -2,6 +2,9 @@ package io.github.gonbei774.calisthenicsmemory
 
 import android.app.Application
 import android.content.Context
+import androidx.work.Configuration
+import io.github.gonbei774.calisthenicsmemory.data.AutoBackup
+import io.github.gonbei774.calisthenicsmemory.data.BackupPreferences
 import io.github.gonbei774.calisthenicsmemory.data.CrashContext
 import io.github.gonbei774.calisthenicsmemory.data.CrashReports
 import io.github.gonbei774.calisthenicsmemory.util.withAppLanguage
@@ -10,7 +13,9 @@ import io.github.gonbei774.calisthenicsmemory.util.withAppLanguage
  * カスタムApplicationクラス
  * ViewModelなどがgetApplication()で取得するContextにも言語設定を適用する
  */
-class CalisthenicsMemoryApplication : Application() {
+class CalisthenicsMemoryApplication : Application(), Configuration.Provider {
+    override val workManagerConfiguration: Configuration get() = Configuration.Builder().build()
+
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(withAppLanguage(newBase))
     }
@@ -18,6 +23,8 @@ class CalisthenicsMemoryApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         recordCrashes()
+        // Brings the daily backup job back after a force-stop or an update; a phone with the setting off does nothing.
+        if (BackupPreferences(this).isAutoEnabled()) Thread { AutoBackup.schedule(this) }.start()
     }
 
     /**

@@ -1319,4 +1319,10 @@
     </plurals>
     <string name="settings_tap_to_start">Start timed sets yourself</string>
     <string name="settings_tap_to_start_description">A timed set waits for you to start its clock, so you can get into position first</string>
+    <string name="backup_auto_title">Automatic backup</string>
+    <string name="backup_auto_description">Saves a backup into the folder you choose about once a day, when Android allows. The file is not encrypted, and a synced folder copies it wherever that app sends it. The last 7 are kept.</string>
+    <string name="backup_auto_folder">Folder: %1$s</string>
+    <string name="backup_auto_change">Change folder</string>
+    <string name="backup_auto_folder_lost">The folder is no longer available. Choose it again.</string>
+    <string name="backup_auto_failed">The last automatic backup could not be saved.</string>
 </resources>

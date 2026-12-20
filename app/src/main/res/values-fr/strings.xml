@@ -1357,4 +1357,10 @@
     </plurals>
     <string name="settings_tap_to_start">Lancer soi-même les séries chronométrées</string>
     <string name="settings_tap_to_start_description">Une série chronométrée attend que vous lanciez le chronomètre, le temps de vous mettre en position</string>
+    <string name="backup_auto_title">Sauvegarde automatique</string>
+    <string name="backup_auto_description">Enregistre une sauvegarde dans le dossier choisi environ une fois par jour, quand Android le permet. Le fichier n\'est pas chiffré, et un dossier synchronisé le copie là où cette appli l\'envoie. Les 7 dernières sont conservées.</string>
+    <string name="backup_auto_folder">Dossier : %1$s</string>
+    <string name="backup_auto_change">Changer de dossier</string>
+    <string name="backup_auto_folder_lost">Le dossier n\'est plus disponible. Choisissez-le à nouveau.</string>
+    <string name="backup_auto_failed">La dernière sauvegarde automatique n\'a pas pu être enregistrée.</string>
 </resources>

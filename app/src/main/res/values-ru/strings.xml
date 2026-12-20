@@ -1343,4 +1343,10 @@
     </plurals>
     <string name="settings_tap_to_start">Запускать подходы на время самостоятельно</string>
     <string name="settings_tap_to_start_description">Подход на время ждёт, пока вы запустите таймер, чтобы вы успели занять позицию</string>
+    <string name="backup_auto_title">Автоматическое резервное копирование</string>
+    <string name="backup_auto_description">Сохраняет копию в выбранную папку примерно раз в день, когда Android это позволяет. Файл не зашифрован, а синхронизируемая папка копирует его туда, куда её отправляет то приложение. Хранятся последние 7.</string>
+    <string name="backup_auto_folder">Папка: %1$s</string>
+    <string name="backup_auto_change">Сменить папку</string>
+    <string name="backup_auto_folder_lost">Папка больше недоступна. Выберите её снова.</string>
+    <string name="backup_auto_failed">Не удалось сохранить последнюю автокопию.</string>
 </resources>
