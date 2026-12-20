@@ -26,7 +26,8 @@ dump="$("$aapt" dump permissions "$apk")"
 package="$(printf '%s\n' "$dump" | sed -n "s/^package: //p")"
 [ -n "$package" ] || { echo "check-apk-permissions: could not read the package of $apk" >&2; exit 2; }
 
-declared="$(sed -n 's/.*<uses-permission[^>]*android:name="\([^"]*\)".*/\1/p' "$manifest" | sort -u)"
+# A permission the app removes with tools:node="remove" is not one it declares.
+declared="$(grep -v 'tools:node="remove"' "$manifest" | sed -n 's/.*<uses-permission[^>]*android:name="\([^"]*\)".*/\1/p' | sort -u)"
 allowed="$(printf '%s\n%s\n' "$declared" "$package.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" | sort -u)"
 requested="$(printf '%s\n' "$dump" | sed -n "s/^uses-permission: name='\([^']*\)'.*/\1/p" | sort -u)"
 

@@ -1364,6 +1364,12 @@
     </plurals>
     <string name="settings_tap_to_start">Iniciar las series cronometradas tú mismo</string>
     <string name="settings_tap_to_start_description">Una serie cronometrada espera a que inicies el reloj, para que te coloques antes</string>
+    <string name="backup_auto_title">Copia de seguridad automática</string>
+    <string name="backup_auto_description">Guarda una copia en la carpeta que elijas aproximadamente una vez al día, cuando Android lo permite. El archivo no está cifrado, y una carpeta sincronizada lo copia adonde esa app lo envíe. Se conservan las últimas 7.</string>
+    <string name="backup_auto_folder">Carpeta: %1$s</string>
+    <string name="backup_auto_change">Cambiar carpeta</string>
+    <string name="backup_auto_folder_lost">La carpeta ya no está disponible. Vuelve a elegirla.</string>
+    <string name="backup_auto_failed">No se pudo guardar la última copia automática.</string>
     <plurals name="todo_cycle_days">
         <item quantity="one">Día %1$s de %2$d</item>
         <item quantity="many">Días %1$s de %2$d</item>

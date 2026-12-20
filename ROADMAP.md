@@ -50,7 +50,7 @@ Make moving phones and keeping copies easy without breaking the offline promise.
 |---|---|---|---|
 | Training settings in backups | proposed | small | "What I own", followed chains and the weekly goal are lost on restore, so Climb and suggestions change silently on a new phone. |
 | Effort from Strong and Hevy imports | proposed | small | Their RPE column is dropped today. A whole-number RPE converts exactly to reps left; anything else stays unrated. |
-| Automatic backups to a folder you choose | proposed | medium | A setting, off by default: pick a folder once and the app keeps dated backups there. It stays visible, is easy to turn off, and uses no network. |
+| Automatic backups to a folder you choose | in progress | medium | A setting, off by default: pick a folder once and the app keeps dated backups there. It stays visible, is easy to turn off, and uses no network. |
 
 <details>
 <summary><b>Released: 1.1 to 1.4</b></summary>

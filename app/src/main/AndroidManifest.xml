@@ -10,6 +10,10 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <!-- Android 13+: the workout timer notification. Asked for when the first workout opens. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Automatic backups: Android drops scheduled jobs at a reboot, and this lets WorkManager put the backup job back. It sends nothing anywhere. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- WorkManager asks for this to support network constraints; the app uses none and has no network access. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
     <uses-feature android:name="android.hardware.camera.flash" android:required="false" />
 
     <!-- Android 11 and later hides other apps unless asked for: this finds the phone's text-to-speech engine for spoken cues. It grants no permission. -->
@@ -49,6 +53,18 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- WorkManager starts on demand (CalisthenicsMemoryApplication), so a phone with automatic backups off pays nothing at launch. -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup"
+                tools:node="remove" />
+        </provider>
 
         <!-- The home-screen widget: system_server delivers its updates, so nothing else may send to it. -->
         <receiver

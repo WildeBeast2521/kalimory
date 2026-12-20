@@ -1291,6 +1291,12 @@
     </plurals>
     <string name="settings_tap_to_start">タイマー付きセットを自分で開始</string>
     <string name="settings_tap_to_start_description">タイマー付きセットは開始操作を待つので、先に姿勢を整えられます</string>
+    <string name="backup_auto_title">自動バックアップ</string>
+    <string name="backup_auto_description">選んだフォルダに、Androidが許可するときに1日に1回ほどバックアップを保存します。ファイルは暗号化されず、同期されるフォルダでは、そのアプリが送る先にコピーされます。最新の7件を保持します。</string>
+    <string name="backup_auto_folder">フォルダ: %1$s</string>
+    <string name="backup_auto_change">フォルダを変更</string>
+    <string name="backup_auto_folder_lost">フォルダが使えなくなりました。選び直してください。</string>
+    <string name="backup_auto_failed">前回の自動バックアップを保存できませんでした。</string>
     <plurals name="todo_cycle_days">
         <item quantity="other">%2$d日サイクルの%1$s日目</item>
     </plurals>

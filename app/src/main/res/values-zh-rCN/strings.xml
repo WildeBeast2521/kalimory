@@ -1285,6 +1285,12 @@
     </plurals>
     <string name="settings_tap_to_start">自己开始计时组</string>
     <string name="settings_tap_to_start_description">计时组会等你开始计时，让你先摆好姿势</string>
+    <string name="backup_auto_title">自动备份</string>
+    <string name="backup_auto_description">在 Android 允许时，大约每天向你选择的文件夹保存一份备份。文件未加密，同步文件夹会把它复制到该应用发送的任何地方。保留最近 7 份。</string>
+    <string name="backup_auto_folder">文件夹：%1$s</string>
+    <string name="backup_auto_change">更改文件夹</string>
+    <string name="backup_auto_folder_lost">文件夹已不可用，请重新选择。</string>
+    <string name="backup_auto_failed">上次自动备份无法保存。</string>
     <plurals name="todo_cycle_days">
         <item quantity="other">第 %1$s 天（共 %2$d 天）</item>
     </plurals>

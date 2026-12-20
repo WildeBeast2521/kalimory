@@ -11,7 +11,7 @@ These hold for every change. A change that breaks one is wrong, however good it 
 
 - **Offline and private.** No `INTERNET` permission, no network library, telemetry, analytics, ads,
   Firebase, Crashlytics, Google Play Services, accounts or remote configuration. Files move only
-  through the Storage Access Framework and share sheets the user starts. CI checks the built APKs:
+  through the Storage Access Framework and share sheets the user starts, or into the one folder the user chose for automatic backups. CI checks the built APKs:
   no `INTERNET`, and no permission the app's own manifest does not declare
   (`scripts/check-apk-permissions.sh`), so a library cannot merge one in unseen.
 - **User data is kept.** Room migrations are additive and keep every row. Never invent
