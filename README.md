@@ -137,6 +137,26 @@ Each version has one theme. There are no dates: a version ships when its work is
 The short checklist is below; [ROADMAP.md](ROADMAP.md) has each item with its issue and the pull
 request that did it.
 
+**Next: 1.6 Programs that progress**
+
+- [ ] Suggested targets in a program
+- [ ] Replace an exercise in a program
+- [ ] Ready for the next step, inside the program
+- [ ] Starter programs start at your step
+
+**Later: 1.7 Fit your kit and your week**
+
+- [ ] Equipment that stands in for other equipment
+- [ ] Ask what you own, and offer a plan, in the welcome guide
+- [ ] Reorder the rotation
+- [ ] More catalogue steps
+
+**Later: 1.8 Data that travels**
+
+- [ ] Training settings in backups
+- [ ] Effort from Strong and Hevy imports
+- [ ] Automatic backups to a folder you choose
+
 <details>
 <summary><b>Released: 1.1 to 1.4</b></summary>
 
