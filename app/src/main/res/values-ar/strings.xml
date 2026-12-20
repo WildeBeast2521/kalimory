@@ -745,6 +745,13 @@
     <string name="todo_no_groups">لا توجد مجموعات بعد</string>
     <string name="todo_repeat_title">التكرار</string>
     <string name="todo_repeat_save">حفظ</string>
+    <string name="todo_repeat_weekly">أيام الأسبوع</string>
+    <string name="todo_repeat_cycle">دورة أيام</string>
+    <string name="todo_repeat_cycle_length">طول الدورة</string>
+    <string name="todo_repeat_cycle_days">أيام الدورة</string>
+    <string name="todo_repeat_today_is">اليوم هو اليوم</string>
+    <string name="todo_repeat_today_of">من %1$d</string>
+    <string name="unit_days">أيام</string>
     <string name="notification_channel_workout">مؤقت التمرين</string>
     <string name="notification_channel_workout_description">يعرض إشعارًا أثناء عمل مؤقت التمرين</string>
     <string name="notification_workout_title">تمرين قيد التنفيذ</string>
@@ -1427,4 +1434,12 @@
     </plurals>
     <string name="settings_tap_to_start">ابدأ المجموعات الموقوتة بنفسك</string>
     <string name="settings_tap_to_start_description">تنتظر المجموعة الموقوتة أن تبدأ المؤقت، لتتخذ وضعيتك أولاً</string>
+    <plurals name="todo_cycle_days">
+        <item quantity="zero">الأيام %1$s من %2$d</item>
+        <item quantity="one">اليوم %1$s من %2$d</item>
+        <item quantity="two">الأيام %1$s من %2$d</item>
+        <item quantity="few">الأيام %1$s من %2$d</item>
+        <item quantity="many">الأيام %1$s من %2$d</item>
+        <item quantity="other">الأيام %1$s من %2$d</item>
+    </plurals>
 </resources>

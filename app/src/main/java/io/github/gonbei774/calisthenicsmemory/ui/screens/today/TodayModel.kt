@@ -15,7 +15,7 @@ internal object TodayModel {
 
     /** The days of [week] on which a repeating To Do is planned. */
     fun plannedDays(week: List<LocalDate>, tasks: List<TodoTask>): Set<LocalDate> =
-        week.filter { day -> tasks.any { it.isRepeating() && day.dayOfWeek.value in it.getRepeatDayNumbers() } }.toSet()
+        week.filter { day -> tasks.any { it.repeatsOn(day) } }.toSet()
 
     /** Today's sets grouped by exercise, in the order each exercise was first done and each set in order. */
     fun doneOn(history: List<HistorySet>, day: LocalDate): List<Pair<Long, List<HistorySet>>> =

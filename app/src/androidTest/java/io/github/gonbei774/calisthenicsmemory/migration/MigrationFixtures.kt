@@ -24,6 +24,8 @@ import org.junit.Assert.assertEquals
  * Columns are only written when they exist at the seeded version, so every
  * value that a migration derives or defaults is asserted rather than supplied.
  */
+private data class Quad(val a: Long, val b: Long, val c: String, val d: Long)
+
 object MigrationFixtures {
     const val CURRENT_VERSION = AppDatabase.CURRENT_VERSION
 
@@ -33,6 +35,7 @@ object MigrationFixtures {
             add("training_records")
             add("exercise_groups")
             if (version >= 12) add("todo_tasks")
+            if (version >= 30) add("todo_items")
             if (version >= 13) add("programs")
             if (version >= 13) add("program_exercises")
             if (version >= 15) add("program_loops")
@@ -84,6 +87,13 @@ object MigrationFixtures {
             }
             if (version >= 19) {
                 db.row("todo_tasks", version, "id" to 9L, "type" to TodoTask.TYPE_PROGRAM, "referenceId" to 1L, "sortOrder" to 3, "repeatDays" to (20 to ""))
+            }
+            // From version 30 an entry's items are rows of their own; older versions get them from the migration.
+            if (version >= 30) {
+                for ((id, taskId, type, ref) in listOf(
+                    Quad(1L, 1L, TodoTask.TYPE_EXERCISE, 1L), Quad(2L, 3L, TodoTask.TYPE_EXERCISE, 5L),
+                    Quad(3L, 7L, TodoTask.TYPE_EXERCISE, 2L), Quad(4L, 9L, TodoTask.TYPE_PROGRAM, 1L),
+                )) db.insertRow("todo_items", "id" to id, "todoTaskId" to taskId, "type" to type, "referenceId" to ref, "sortOrder" to 0)
             }
         }
 
@@ -185,13 +195,15 @@ object MigrationFixtures {
         "training_records" to 5,
         "exercise_groups" to 4,
         "todo_tasks" to if (version >= 19) 4 else 3,
+        // Migrating to version 30 gives every entry one item, so older sources end with as many items as entries.
+        "todo_items" to if (version >= 19) 4 else if (version >= 12) 3 else 0,
         "programs" to 2,
         "program_exercises" to if (version >= 15) 3 else 2,
         "program_loops" to 1,
         "interval_programs" to 1,
         "interval_program_exercises" to 2,
         "interval_records" to 1,
-    ).filterKeys { it in TABLES_BY_VERSION.getValue(version) }
+    ).filterKeys { it == "todo_items" || it in TABLES_BY_VERSION.getValue(version) }
 
     fun rowCounts(db: SupportSQLiteDatabase, tables: Collection<String>): Map<String, Int> =
         tables.associateWith { table ->

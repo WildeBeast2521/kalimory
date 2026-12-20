@@ -18,7 +18,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
     entities = [Exercise::class, TrainingRecord::class, ExerciseGroup::class, TodoTask::class, TodoItem::class, Program::class, ProgramExercise::class, ProgramLoop::class, IntervalProgram::class, IntervalProgramExercise::class, IntervalRecord::class, WorkoutSessionEntity::class, SessionExerciseEntity::class, SetEntryEntity::class, ChainPlacement::class, BodyWeight::class],
-    version = 30,
+    version = 31,
     exportSchema = true
 )
 @TypeConverters(WorkoutTypeConverters::class, MuscleSetConverters::class)
@@ -60,7 +60,7 @@ abstract class AppDatabase : RoomDatabase() {
         }
 
         // Must equal the version in @Database; MigrationRegistrationTest checks it against the schemas.
-        const val CURRENT_VERSION = 30
+        const val CURRENT_VERSION = 31
 
         // The production configuration. Migration tests open their databases through it.
         // Unsupported installed versions are refused before Room can modify the file, and
@@ -516,6 +516,15 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        // Version 31: To Do entries that repeat on a cycle of days instead of the week (#457). Additive only: both columns
+        // start empty, so every entry stays a weekly or one-off entry exactly as it was.
+        val MIGRATION_30_31 = object : Migration(30, 31) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL("ALTER TABLE `todo_tasks` ADD COLUMN `cycleLength` INTEGER")
+                database.execSQL("ALTER TABLE `todo_tasks` ADD COLUMN `cycleStart` TEXT")
+            }
+        }
+
         // Oldest installed database version that can migrate to the current version.
         const val OLDEST_SUPPORTED_VERSION = 9
 
@@ -543,6 +552,7 @@ abstract class AppDatabase : RoomDatabase() {
             MIGRATION_27_28,
             MIGRATION_28_29,
             MIGRATION_29_30,
+            MIGRATION_30_31,
         )
     }
 }

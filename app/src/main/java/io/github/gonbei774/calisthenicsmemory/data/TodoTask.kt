@@ -14,6 +14,10 @@ data class TodoTask(
     val lastCompletedDate: String? = null,
     /** An optional name; an entry that holds several items shows it as its title. */
     val name: String? = null,
+    /** A repeat of [cycleLength] days instead of the week: [repeatDays] then holds days of the cycle, counted from [cycleStart]. */
+    val cycleLength: Int? = null,
+    /** The ISO date that is day 1 of the cycle; set together with [cycleLength]. */
+    val cycleStart: String? = null,
 ) {
     companion object {
         const val TYPE_EXERCISE = "EXERCISE"
@@ -21,27 +25,51 @@ data class TodoTask(
         const val TYPE_PROGRAM = "PROGRAM"
         const val TYPE_INTERVAL = "INTERVAL"
 
-        // Day numbers 1 (Monday) to 7 (Sunday). Malformed tokens, which older imports could
-        // store, are skipped rather than thrown on; the stored value is left unchanged.
-        fun parseRepeatDays(value: String): List<Int> =
-            if (value.isEmpty()) emptyList()
-            else value.split(",").mapNotNull { it.trim().toIntOrNull() }.filter { it in 1..7 }.distinct()
+        const val MIN_CYCLE_LENGTH = 2
+        const val MAX_CYCLE_LENGTH = 14
 
-        // True for the format the app writes: empty, or distinct day numbers 1..7 separated by commas.
-        fun isValidRepeatDays(value: String): Boolean {
+        // Day numbers 1 (Monday) to 7 (Sunday), or 1..[max] for a cycle. Malformed tokens, which older
+        // imports could store, are skipped rather than thrown on; the stored value is left unchanged.
+        fun parseRepeatDays(value: String, max: Int = 7): List<Int> =
+            if (value.isEmpty()) emptyList()
+            else value.split(",").mapNotNull { it.trim().toIntOrNull() }.filter { it in 1..max }.distinct()
+
+        // True for the format the app writes: empty, or distinct day numbers 1..[max] separated by commas.
+        fun isValidRepeatDays(value: String, max: Int = 7): Boolean {
             if (value.isEmpty()) return true
             val days = value.split(",").map { it.trim().toIntOrNull() }
-            return days.all { it != null && it in 1..7 } && days.distinct().size == days.size
+            return days.all { it != null && it in 1..max } && days.distinct().size == days.size
+        }
+
+        /** A cycle is valid when its length is in range, its start is a date, and either both or neither are set. */
+        fun isValidCycle(length: Int?, start: String?): Boolean = when {
+            length == null && start == null -> true
+            length == null || start == null -> false
+            else -> length in MIN_CYCLE_LENGTH..MAX_CYCLE_LENGTH && runCatching { java.time.LocalDate.parse(start) }.isSuccess
         }
     }
 
+    /** True when the entry counts days of a cycle rather than weekdays. */
+    fun isCycle(): Boolean = cycleLength != null && cycleStart != null && isValidCycle(cycleLength, cycleStart)
+
     fun isRepeating(): Boolean = repeatDays.isNotEmpty()
 
-    fun getRepeatDayNumbers(): List<Int> = parseRepeatDays(repeatDays)
+    fun getRepeatDayNumbers(): List<Int> = parseRepeatDays(repeatDays, if (isCycle()) cycleLength!! else 7)
+
+    /** The day of the cycle [date] falls on (1..length), or null for a weekly entry. Epoch days, so time zones and DST do not shift it. */
+    fun cycleDayOn(date: java.time.LocalDate): Int? =
+        if (isCycle()) Math.floorMod(date.toEpochDay() - java.time.LocalDate.parse(cycleStart).toEpochDay(), cycleLength!!.toLong()).toInt() + 1 else null
+
+    /** Whether a repeating entry is planned on [date]: its weekday, or its day of the cycle. */
+    fun repeatsOn(date: java.time.LocalDate): Boolean =
+        isRepeating() && (cycleDayOn(date) ?: date.dayOfWeek.value) in getRepeatDayNumbers()
+
+    /** The repeat as one value, for the screens and the DAO. */
+    val repeat: TodoRepeat get() = TodoRepeat(repeatDays, cycleLength, cycleStart)
 
     /** One-off tasks are always due; a repeating task is due on its days until it is completed that day. */
     fun isDueOn(date: java.time.LocalDate): Boolean =
-        !isRepeating() || (date.dayOfWeek.value in getRepeatDayNumbers() && lastCompletedDate != date.toString())
+        !isRepeating() || (repeatsOn(date) && lastCompletedDate != date.toString())
 
     /** Whether the referenced item exists, or null when [type] is not a known task type. */
     fun hasTarget(
@@ -57,3 +85,6 @@ data class TodoTask(
         else -> null
     }
 }
+
+/** How a To Do repeats: [days] are weekdays 1..7, or days of a cycle of [cycleLength] starting on [cycleStart]. Empty [days] is a one-off. */
+data class TodoRepeat(val days: String = "", val cycleLength: Int? = null, val cycleStart: String? = null)

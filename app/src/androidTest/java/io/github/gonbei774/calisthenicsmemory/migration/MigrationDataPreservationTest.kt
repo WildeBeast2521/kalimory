@@ -407,4 +407,16 @@ class MigrationDataPreservationTest {
         )
         db.close()
     }
+
+    @Test
+    fun migrate30To31KeepsEveryTodoAsItWasWithNoCycle() {
+        val db = migrate(30, 31) {
+            it.execSQL("INSERT INTO todo_tasks (id, type, referenceId, sortOrder, repeatDays, lastCompletedDate, name) VALUES (900, 'PROGRAM', 7, 3, '1,3', '2026-11-02', 'Upper')")
+        }
+        assertEquals(
+            listOf(listOf<Any?>(900L, "PROGRAM", 7L, 3L, "1,3", "2026-11-02", "Upper", null, null)),
+            db.rows("SELECT id, type, referenceId, sortOrder, repeatDays, lastCompletedDate, name, cycleLength, cycleStart FROM todo_tasks WHERE id = 900"),
+        )
+        db.close()
+    }
 }
