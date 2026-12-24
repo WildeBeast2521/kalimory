@@ -11,7 +11,7 @@
   <img src="https://img.shields.io/badge/Android-8.0%2B-A63B00?style=for-the-badge&logo=android&logoColor=white" alt="Android 8.0 or later">
   <img src="https://img.shields.io/badge/Internet-none-A63B00?style=for-the-badge" alt="No internet permission">
   <img src="https://img.shields.io/badge/Tracking-zero-A63B00?style=for-the-badge" alt="No tracking">
-  <img src="https://img.shields.io/badge/Languages-10-006781?style=for-the-badge&logo=googletranslate&logoColor=white" alt="Ten languages">
+  <img src="https://img.shields.io/badge/Languages-11-006781?style=for-the-badge&logo=googletranslate&logoColor=white" alt="Eleven languages">
   <a href="https://hosted.weblate.org/engage/kalimory/"><img src="https://img.shields.io/weblate/progress/kalimory?server=https%3A%2F%2Fhosted.weblate.org&style=for-the-badge&label=Translated&color=006781&logo=weblate&logoColor=white" alt="Translation status on Hosted Weblate"></a>
   <img src="https://img.shields.io/badge/License-GPL--3.0-006781?style=for-the-badge&logo=gnu&logoColor=white" alt="License: GPL-3.0">
 </p>
@@ -92,7 +92,7 @@ The phase is also written out, and sounds mark it, so you never have to rely on 
   </tr>
 </table>
 
-The app is in English, Arabic, Chinese, French, German, Italian, Japanese, Russian, Spanish and Ukrainian. The [user guide](docs/wiki/Home.md) explains each part.
+The app is in English, Arabic, Chinese, French, German, Italian, Japanese, Persian, Russian, Spanish and Ukrainian. The [user guide](docs/wiki/Home.md) explains each part.
 
 <h2 id="progressions">Progressions</h2>
 

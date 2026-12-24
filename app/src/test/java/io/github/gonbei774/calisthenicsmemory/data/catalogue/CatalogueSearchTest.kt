@@ -65,6 +65,14 @@ class CatalogueSearchTest {
         assertEquals(listOf("التجديف الأفقي"), names("الإفقي", listOf(hangAr, rowAr)))
     }
 
+    @Test fun `Persian ignores the half-space and Arabic yeh and kaf`() {
+        val hang = entry(pull, 0, "بارفیکس تک\u200Cدست", "بارفیکس")
+        val stretch = entry(pull, 1, "کشش پروانه\u200Cای", "کشش")
+        assertEquals(listOf("بارفیکس تک\u200Cدست"), names("بارفيكس تكدست", listOf(hang, stretch)))
+        assertEquals(listOf("بارفیکس تک\u200Cدست"), names("تک دست", listOf(hang, stretch)))
+        assertEquals(listOf("کشش پروانه\u200Cای"), names("پروانهای", listOf(hang, stretch)))
+    }
+
     @Test fun `Japanese and Chinese match any part of a name`() {
         val ja = entry(push, 4, "ダイヤモンド腕立て伏せ", "腕立て伏せ")
         val zh = entry(push, 4, "钻石俯卧撑", "俯卧撑")

@@ -10,7 +10,7 @@ import javax.xml.parsers.DocumentBuilderFactory
 /** Every locale carries the whole catalogue, with the same cues, line for line. */
 class CatalogueTranslationTest {
     private val res = File("src/main/res")
-    private val locales = listOf("ar", "de", "es", "fr", "it", "ja", "ru", "uk", "zh-rCN")
+    private val locales = listOf("ar", "de", "es", "fa", "fr", "it", "ja", "ru", "uk", "zh-rCN")
 
     private fun strings(dir: String): Map<String, String> {
         val document = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(File(res, "$dir/catalogue_strings.xml"))

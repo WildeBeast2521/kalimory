@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE martif PUBLIC "ISO 12200:1999A//DTD MARTIF core (DXFcdV04)//EN" "TBXcdv04.dtd">
+<martif type="TBX" xml:lang="en">
+    <martifHeader>
+        <fileDesc>
+            <sourceDesc>
+                <p>Weblate Glossary</p>
+            </sourceDesc>
+        </fileDesc>
+    </martifHeader>
+    <text>
+        <body>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>set</term></tig></langSet>
+                <langSet xml:lang="fa"><tig><term>ست</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>rep</term></tig></langSet>
+                <langSet xml:lang="fa"><tig><term>تکرار</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>rest</term></tig></langSet>
+                <langSet xml:lang="fa"><tig><term>استراحت</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>program</term></tig></langSet>
+                <langSet xml:lang="fa"><tig><term>برنامه</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Progressions</term></tig></langSet>
+                <langSet xml:lang="fa"><tig><term>مسیرهای پیشرفت</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>Kalimory</term></tig></langSet>
+                <langSet xml:lang="fa"><tig><term>Kalimory</term></tig></langSet>
+            </termEntry>
+            <termEntry>
+                <langSet xml:lang="en"><tig><term>AMOLED</term></tig></langSet>
+                <langSet xml:lang="fa"><tig><term>AMOLED</term></tig></langSet>
+            </termEntry>
+        </body>
+    </text>
+</martif>

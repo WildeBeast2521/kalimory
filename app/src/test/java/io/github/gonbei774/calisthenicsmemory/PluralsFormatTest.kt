@@ -18,7 +18,7 @@ import java.util.Locale
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class PluralsFormatTest {
-    private val languages = listOf("en", "ar", "de", "es", "fr", "it", "ja", "ru", "uk", "zh-CN")
+    private val languages = listOf("en", "ar", "de", "es", "fa", "fr", "it", "ja", "ru", "uk", "zh-CN")
     private val numbers = listOf(0, 1, 2, 3, 5, 11, 21, 100, 1_000_000)
     private val plurals = R.plurals::class.java.fields.map { it.name to it.getInt(null) }
 
