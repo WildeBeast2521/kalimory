@@ -743,6 +743,8 @@
     <string name="program_use_program_desc">Подходы и цели из программы</string>
     <string name="program_use_challenge_desc">Использует цель каждого упражнения (если её нет — цель программы)</string>
     <string name="program_use_previous_desc">Значения прошлой тренировки (иначе — из программы)</string>
+    <string name="program_use_suggested">Совет</string>
+    <string name="program_use_suggested_desc">Цели по прошлой тренировке с объяснением (если предложения нет — из программы). В кругах число подходов не меняется.</string>
     <string name="auto_fill_target_label">Автозаполнение целей</string>
     <string name="program_estimated_time">Около %d мин</string>
     <string name="previous_value_format">Прошлый: %s</string>

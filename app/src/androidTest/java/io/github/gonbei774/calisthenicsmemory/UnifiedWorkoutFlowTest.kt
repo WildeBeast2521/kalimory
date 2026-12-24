@@ -14,6 +14,7 @@ import androidx.compose.ui.test.hasClickAction
 import android.content.Context
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
@@ -33,6 +34,9 @@ import java.io.File
 import io.github.gonbei774.calisthenicsmemory.workout.WorkoutCheckpointStore
 import io.github.gonbei774.calisthenicsmemory.ui.screens.INTERVAL_CHECKPOINT_FILE
 import io.github.gonbei774.calisthenicsmemory.data.TodoTask
+import io.github.gonbei774.calisthenicsmemory.data.TrainingRecord
+import io.github.gonbei774.calisthenicsmemory.data.catalogue.Catalogue
+import io.github.gonbei774.calisthenicsmemory.util.AppClock
 import io.github.gonbei774.calisthenicsmemory.data.ProgramSessionCheckpointStore
 import io.github.gonbei774.calisthenicsmemory.data.ProgramExercise
 import io.github.gonbei774.calisthenicsmemory.data.Program
@@ -317,6 +321,53 @@ class UnifiedWorkoutFlowTest {
         val sets = database.workoutSessionDao().sessionGraph(session.id)!!.exercises.single().second
         assertEquals(listOf(3, 3), sets.map { it.repetitions })
         waitForText(text(R.string.workout_summary_title))
+    }
+
+    /** Scrolls the open program's start screen to [target], once both are there. */
+    private fun scrollProgramTo(target: SemanticsMatcher) = rule.waitUntil(TIMEOUT_MS) {
+        try {
+            rule.onNode(hasScrollToNodeAction()).performScrollToNode(target)
+            true
+        } catch (_: AssertionError) {
+            false
+        }
+    }
+
+    @Test
+    fun aProgramRunsTheSuggestedTargetOnceChosenAndResumesWithIt() = runBlocking {
+        // The program plans one set of 1; last time was 2, 2 against the exercise's own 2 x 3, so 2 x 3 is suggested.
+        val catalogId = Catalogue.chain("leg_raise")!!.steps.first().id
+        database.exerciseDao().getExerciseByCatalogId(catalogId)?.let { database.exerciseDao().updateExercise(it.copy(catalogId = null)) }
+        database.exerciseDao().updateExercise(database.exerciseDao().getExerciseById(exerciseId)!!.copy(catalogId = catalogId))
+        val step = database.programExerciseDao().getExercisesForProgramSync(programId).single()
+        database.programExerciseDao().update(step.copy(sets = 1, targetValue = 1))
+        val date = AppClock.today().minusDays(3).toString()
+        database.trainingRecordDao().insertRecords((1..2).map { TrainingRecord(exerciseId = exerciseId, valueRight = 2, setNumber = it, date = date, time = "08:00") })
+
+        openFromToday(TodoTask.TYPE_PROGRAM, programId, programName())
+        val why = hasText(context.getString(R.string.suggestion_why_reach, "3"), substring = true)
+        val suggested = hasText(text(R.string.program_use_suggested)) and hasClickAction()
+        scrollProgramTo(suggested)
+        // Nothing is applied until it is chosen.
+        rule.onNode(why).assertDoesNotExist()
+        rule.onNode(suggested).performClick()
+        scrollProgramTo(why)
+
+        rule.onNodeWithText(text(R.string.start_workout)).performClick()
+        completeSet()
+        waitForDone()
+        scenario.recreate()
+        waitForText(text(R.string.interval_resume_title))
+        rule.onNodeWithText(text(R.string.interval_resume_confirm)).performClick()
+        completeSet()
+        waitForText(text(R.string.record_button))
+        rule.onNodeWithText(text(R.string.record_button)).performClick()
+
+        rule.waitUntil(TIMEOUT_MS) { runBlocking { newSessions().isNotEmpty() } }
+        val sets = database.workoutSessionDao().sessionGraph(newSessions().single().id)!!.exercises.single().second
+        assertEquals(listOf<Pair<Int?, Int?>>(3 to 3, 3 to 3), sets.map { it.targetRepetitions to it.repetitions })
+        // The program itself is unchanged.
+        assertEquals(listOf(1 to 1), database.programExerciseDao().getExercisesForProgramSync(programId).map { it.sets to it.targetValue })
     }
 
     @Test

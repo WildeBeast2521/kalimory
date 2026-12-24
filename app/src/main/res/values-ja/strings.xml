@@ -501,6 +501,8 @@
     <string name="program_use_program_desc">プログラムで設定したセット数・目標値を使います</string>
     <string name="program_use_challenge_desc">各種目の目標を使用（なければプログラムの値）</string>
     <string name="program_use_previous_desc">前回の記録値を使います（記録がない種目はプログラム値）</string>
+    <string name="program_use_suggested">おすすめ</string>
+    <string name="program_use_suggested_desc">前回の記録から目標を決め、理由も表示します（おすすめがない種目はプログラム値）。ループのセット数は変わりません。</string>
     <!-- Isometric Manual Mode -->
     <!-- Exit Workout Confirmation -->
     <string name="exit_workout_title">ワークアウトを破棄しますか？</string>

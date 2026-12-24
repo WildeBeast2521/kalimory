@@ -5,7 +5,9 @@ import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalSwitchRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.runtime.key
+import io.github.gonbei774.calisthenicsmemory.data.progression.Suggestion
 import io.github.gonbei774.calisthenicsmemory.data.review.WeeklyReview
+import io.github.gonbei774.calisthenicsmemory.ui.screens.today.suggestionWhy
 import io.github.gonbei774.calisthenicsmemory.ui.screens.view.EditorSet
 import io.github.gonbei774.calisthenicsmemory.ui.screens.catalogue.icon
 import io.github.gonbei774.calisthenicsmemory.ui.screens.catalogue.glyph
@@ -84,6 +86,9 @@ internal fun ProgramConfirmStep(
     onUseAllChallengeValues: () -> Unit,
     // Reads the history, so it calls back once the new sets are in place.
     onUseAllPreviousRecordValues: (onApplied: () -> Unit) -> Unit,
+    // By exercise id; the choice is offered when there is any.
+    suggestions: Map<Long, Suggestion>,
+    onUseAllSuggestedValues: () -> Unit,
     // Sound settings.
     isAutoMode: Boolean,
     startCountdownSeconds: Int,
@@ -129,7 +134,7 @@ internal fun ProgramConfirmStep(
     }
 
     // The selected apply-to-all tab.
-    // 0 = Program (selected first), 1 = Challenge, 2 = Previous (Previous is 1 with no targets).
+    // 0 = Program (selected first), 1 = Challenge, 2 = Previous, 3 = Suggested.
     var selectedBulkTab by remember { mutableIntStateOf(0) }
 
     // The plan scrolls; Start stays pinned at the bottom, within thumb reach.
@@ -194,15 +199,11 @@ internal fun ProgramConfirmStep(
                         add(0)
                         if (hasChallengeExercise) add(1)
                         add(2)
-                    }
-                    val selectedOption = when {
-                        selectedBulkTab == 0 -> 0
-                        hasChallengeExercise && selectedBulkTab == 1 -> 1
-                        else -> 2
+                        if (suggestions.isNotEmpty()) add(3)
                     }
                     KalConnectedChoice(
                         options = bulkOptions,
-                        selected = selectedOption,
+                        selected = selectedBulkTab,
                         onSelect = { option ->
                             when (option) {
                                 0 -> {
@@ -215,8 +216,13 @@ internal fun ProgramConfirmStep(
                                     onUseAllChallengeValues()
                                     refreshKey++
                                 }
+                                3 -> {
+                                    selectedBulkTab = 3
+                                    onUseAllSuggestedValues()
+                                    refreshKey++
+                                }
                                 else -> {
-                                    selectedBulkTab = if (hasChallengeExercise) 2 else 1
+                                    selectedBulkTab = 2
                                     onUseAllPreviousRecordValues { refreshKey++ }
                                 }
                             }
@@ -226,6 +232,7 @@ internal fun ProgramConfirmStep(
                                 when (option) {
                                     0 -> R.string.program_use_program
                                     1 -> R.string.program_use_challenge
+                                    3 -> R.string.program_use_suggested
                                     else -> R.string.program_use_previous
                                 }
                             )
@@ -234,9 +241,10 @@ internal fun ProgramConfirmStep(
                     // What the chosen tab does.
                     Text(
                         text = stringResource(
-                            when {
-                                selectedBulkTab == 0 -> R.string.program_use_program_desc
-                                hasChallengeExercise && selectedBulkTab == 1 -> R.string.program_use_challenge_desc
+                            when (selectedBulkTab) {
+                                0 -> R.string.program_use_program_desc
+                                1 -> R.string.program_use_challenge_desc
+                                3 -> R.string.program_use_suggested_desc
                                 else -> R.string.program_use_previous_desc
                             }
                         ),
@@ -276,6 +284,7 @@ internal fun ProgramConfirmStep(
                                 allSets = session.sets,
                                 isExpanded = exerciseIndex in expandedExercises,
                                 loopRounds = null,
+                                suggestion = suggestions[exercise.id].takeIf { selectedBulkTab == 3 },
                                 onToggleExpanded = {
                                     expandedExercises = if (exerciseIndex in expandedExercises) {
                                         expandedExercises - exerciseIndex
@@ -305,6 +314,7 @@ internal fun ProgramConfirmStep(
                                 session = session,
                                 isExpanded = isLoopExpanded,
                                 expandedExercises = expandedExercises,
+                                suggestions = if (selectedBulkTab == 3) suggestions else emptyMap(),
                                 onToggleLoopExpanded = {
                                     expandedLoopIds = if (loop.id in expandedLoopIds) {
                                         expandedLoopIds - loop.id
@@ -450,6 +460,7 @@ internal fun ProgramConfirmExerciseCard(
     allSets: List<ProgramWorkoutSet>,
     isExpanded: Boolean,
     loopRounds: Int? = null,  // Inside a loop it is the number of rounds.
+    suggestion: Suggestion? = null,  // Set while the suggested targets are chosen.
     onToggleExpanded: () -> Unit,
     onUpdateValue: (Int, Int) -> Unit,
     onUpdateInterval: (Int) -> Unit,
@@ -474,12 +485,16 @@ internal fun ProgramConfirmExerciseCard(
         restText(rest).takeIf { rest > 0 },
         loopRounds?.let { pluralStringResource(R.plurals.loop_round_count, it, it) },
     ).joinToString(" · ")
+    // The reason belongs to the suggested target, so it goes once the plan is another. A loop has its own set count.
+    val why = suggestion
+        ?.takeIf { s -> targets.all { it == s.target.value } && (programExercise.loopId != null || count == s.target.sets) }
+        ?.let { suggestionWhy(it) }
     val family = WeeklyReview.familyOf(exercise)
 
     Column(verticalArrangement = Arrangement.spacedBy(SegmentGap)) {
         KalListRow(
             headline = exercise.name,
-            supporting = summary,
+            supporting = listOfNotNull(summary, why).joinToString("\n"),
             shapes = ListItemDefaults.segmentedShapes(0, if (isExpanded) 2 else 1),
             onClick = onToggleExpanded,
             leading = { KalPatternGlyph(family?.glyph() ?: PatternGlyph.Own, family?.icon() ?: AppIcons.Exercise) },

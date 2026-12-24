@@ -130,6 +130,25 @@ object Suggestions {
             .filter { it.exercise != null || EquipmentFit.fits(it.step, ownedEquipment) }
     }
 
+    /**
+     * What to aim for in a program's [planned] exercises, by exercise id. One that is not the step its chain suggests,
+     * such as an easier push-up kept beside a harder one, is judged by its own sessions. An exercise from outside the
+     * catalogue, or one whose standard is met while a harder step follows, has none.
+     */
+    fun forProgram(
+        planned: List<Exercise>,
+        exercises: List<Exercise>,
+        history: List<HistorySet>,
+        unfollowedChains: Set<String> = emptySet(),
+        ownedEquipment: Set<Equipment>? = null,
+    ): Map<Long, Suggestion> {
+        val current = all(exercises, history, unfollowedChains, ownedEquipment)
+        return planned.distinctBy { it.id }.mapNotNull { exercise ->
+            val own = { list: List<Suggestion> -> list.firstOrNull { it.exercise?.id == exercise.id } }
+            own(current) ?: own(all(listOf(exercise), history.filter { it.exerciseId == exercise.id }, unfollowedChains, ownedEquipment))
+        }.associateBy { it.exercise!!.id }
+    }
+
     private fun suggest(
         progress: ChainProgress,
         byCatalogId: Map<String, Exercise>,

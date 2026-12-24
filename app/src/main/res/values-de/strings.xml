@@ -895,6 +895,8 @@
     <string name="nav_uncheck_set">Satz als nicht erledigt markieren</string>
     <string name="program_use_challenge_desc">Nutzt das eigene Ziel jeder Übung (sonst das des Programms)</string>
     <string name="program_use_previous_desc">Nutzt die Werte deines letzten Trainings (sonst die Werte des Programms)</string>
+    <string name="program_use_suggested">Vorschlag</string>
+    <string name="program_use_suggested_desc">Setzt Ziele nach deiner letzten Einheit und sagt warum (ohne Vorschlag die Werte des Programms). Schleifen behalten ihre Sätze.</string>
     <string name="program_use_program_desc">Nutzt die im Programm festgelegten Sätze und Zielwerte</string>
     <string name="program_validation_missing_sets">Manche Übungen haben keine Sätze</string>
     <string name="rep_pace_format">Tempo: %d s / Wdh.</string>

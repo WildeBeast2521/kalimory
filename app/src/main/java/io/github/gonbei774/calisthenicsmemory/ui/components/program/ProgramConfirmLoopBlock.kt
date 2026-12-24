@@ -26,6 +26,7 @@ import io.github.gonbei774.calisthenicsmemory.data.ProgramExercise
 import io.github.gonbei774.calisthenicsmemory.data.ProgramExecutionSession
 import io.github.gonbei774.calisthenicsmemory.data.ProgramLoop
 import io.github.gonbei774.calisthenicsmemory.data.isSupersetShape
+import io.github.gonbei774.calisthenicsmemory.data.progression.Suggestion
 import io.github.gonbei774.calisthenicsmemory.ui.theme.*
 
 /**
@@ -39,6 +40,7 @@ internal fun ProgramConfirmLoopBlock(
     session: ProgramExecutionSession,
     isExpanded: Boolean,
     expandedExercises: Set<Int>,
+    suggestions: Map<Long, Suggestion>,
     onToggleLoopExpanded: () -> Unit,
     onToggleExerciseExpanded: (Int) -> Unit,
     onUpdateTargetValue: (Int, Int) -> Unit,
@@ -173,6 +175,7 @@ internal fun ProgramConfirmLoopBlock(
                                 allSets = session.sets,
                                 isExpanded = exerciseIndex in expandedExercises,
                                 loopRounds = null,  // Shown in the loop header, so not needed here.
+                                suggestion = suggestions[exercise.id],
                                 onToggleExpanded = { onToggleExerciseExpanded(exerciseIndex) },
                                 onUpdateValue = onUpdateTargetValue,
                                 onUpdateInterval = { newInterval ->

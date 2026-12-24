@@ -513,6 +513,8 @@
     <string name="program_use_program_desc">Uses the sets and target values defined in the program</string>
     <string name="program_use_challenge_desc">Uses each exercise\'s own target (the program\'s when it has none)</string>
     <string name="program_use_previous_desc">Uses your previous workout values (program values if no record)</string>
+    <string name="program_use_suggested">Suggested</string>
+    <string name="program_use_suggested_desc">Builds on your last session and says why (program values if no suggestion). Loops keep their own sets.</string>
     <string name="auto_fill_target_label">Auto-fill target values</string>
     <string name="program_estimated_time">About %d min</string>
     <!-- Isometric Manual Mode -->

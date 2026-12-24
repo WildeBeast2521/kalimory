@@ -6,8 +6,10 @@ import io.github.gonbei774.calisthenicsmemory.data.ExerciseGroup
 import io.github.gonbei774.calisthenicsmemory.data.ProgramExecutionSession
 import io.github.gonbei774.calisthenicsmemory.data.ProgramExercise
 import io.github.gonbei774.calisthenicsmemory.data.ProgramWorkoutSet
+import io.github.gonbei774.calisthenicsmemory.data.catalogue.Standard
 import io.github.gonbei774.calisthenicsmemory.data.v2.BodySide
 import io.github.gonbei774.calisthenicsmemory.data.v2.ExerciseKind
+import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySet
 import io.github.gonbei774.calisthenicsmemory.data.v2.Laterality
 import io.github.gonbei774.calisthenicsmemory.data.v2.ProgramRun
 import io.github.gonbei774.calisthenicsmemory.data.v2.ProgramRunExercise
@@ -254,4 +256,27 @@ fun buildChallengeValueSets(
             }
         }
     return sets
+}
+
+/**
+ * Builds the set list.
+ * Use the suggested [targets] (by exercise id), else the program's values. In a loop
+ * only the value is taken: the rounds already repeat the sets (GitHub issue 18).
+ * @param previousRecords each exercise's last session, by exercise id, shown on sets the suggestion adds
+ */
+fun buildSuggestedValueSets(
+    exercises: List<Pair<ProgramExercise, Exercise>>,
+    originalSets: List<ProgramWorkoutSet>,
+    targets: Map<Long, Standard>,
+    previousRecords: Map<Long, List<HistorySet>>,
+): MutableList<ProgramWorkoutSet> {
+    var sets: List<ProgramWorkoutSet> = buildProgramValueSets(exercises, originalSets)
+    exercises.forEachIndexed { index, (pe, exercise) ->
+        val target = targets[exercise.id] ?: return@forEachIndexed
+        if (pe.loopId == null) {
+            sets = sets.withSetCount(index, target.sets, pe, exercise.laterality == "Unilateral", previousRecords[exercise.id].orEmpty()) ?: sets
+        }
+        sets = sets.map { if (it.exerciseIndex == index) it.copy(targetValue = target.value) else it }
+    }
+    return sets.toMutableList()
 }

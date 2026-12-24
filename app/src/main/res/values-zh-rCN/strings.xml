@@ -879,6 +879,8 @@
     <string name="previous_value_label">上次</string>
     <string name="program_use_challenge_desc">使用每个动作自己的目标（没有时用计划的）</string>
     <string name="program_use_previous_desc">使用上次训练的数值（没有记录时使用计划中的值）</string>
+    <string name="program_use_suggested">建议值</string>
+    <string name="program_use_suggested_desc">根据上次训练设定目标并说明原因（没有建议时使用计划中的值）。循环保留自己的组数。</string>
     <string name="program_use_program_desc">使用计划中设定的组数和目标值</string>
     <string name="program_validation_missing_sets">有些动作没有组数</string>
     <string name="rep_pace_format">节奏：每次 %d 秒</string>
