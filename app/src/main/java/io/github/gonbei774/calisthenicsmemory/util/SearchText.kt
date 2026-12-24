@@ -45,6 +45,7 @@ class SearchQuery(raw: String) {
         /**
          * Text as search compares it: lower case, without accents or Arabic short vowels (harakat),
          * with the hamza and madda forms of alef as plain alef and full-width letters as ordinary ones.
+         * Persian yeh and kaf match the Arabic letters some keyboards type, and the half-space is ignored.
          * Japanese voicing marks stay, so が is not か. Japanese and Chinese match any part of a name,
          * since every word is matched as a substring.
          */
@@ -57,6 +58,9 @@ class SearchQuery(raw: String) {
                     Character.getType(c) == Character.NON_SPACING_MARK.toInt() -> Unit
                     c == 'ٱ' -> out.append('ا') // alef wasla
                     c == 'ـ' -> Unit // tatweel, a stretch with no letter
+                    c == '\u064A' || c == '\u0649' -> out.append('\u06CC') // Arabic yeh, alef maksura
+                    c == '\u0643' -> out.append('\u06A9') // Arabic kaf
+                    c == '\u200C' -> Unit // the Persian half-space
                     else -> out.append(c)
                 }
             }

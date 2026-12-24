@@ -32,7 +32,7 @@ Open them from the buttons at the top of Progress.
 
 ## Search
 
-Each list with a search field finds any name it shows. In Library › Exercises and groups, a group's name shows the whole group. In the lists where you pick an exercise, an exercise is found by its own name or its group's, and each result shows its group. Programs and intervals are also found by the exercises they hold, and a row found that way says which, such as "Includes Dips". Case and accents don't matter, nor do Arabic short vowels, and the words can come in any order. The exercise catalogue also searches muscles and equipment.
+Each list with a search field finds any name it shows. In Library › Exercises and groups, a group's name shows the whole group. In the lists where you pick an exercise, an exercise is found by its own name or its group's, and each result shows its group. Programs and intervals are also found by the exercises they hold, and a row found that way says which, such as "Includes Dips". Case and accents don't matter, nor do Arabic short vowels or the Persian half-space, and the words can come in any order. The exercise catalogue also searches muscles and equipment.
 
 ## A weekly goal
 

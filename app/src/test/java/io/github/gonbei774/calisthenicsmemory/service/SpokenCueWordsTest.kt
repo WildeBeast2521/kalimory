@@ -48,6 +48,12 @@ class SpokenCueWordsTest {
         assertEquals("راحة، دقيقة واحدة و٣٠ ثانية", SpokenCue.Rest(90).text(ar))
     }
 
+    @Test fun `persian keeps the noun singular and joins with its own word`() {
+        val fa = labels(Locale.forLanguageTag("fa-u-nu-latn"))
+        assertEquals("استراحت، 2 دقیقه", SpokenCue.Rest(120).text(fa))
+        assertEquals("استراحت، 1 دقیقه و 30 ثانیه", SpokenCue.Rest(90).text(fa))
+    }
+
     @Test fun `a language the app has no strings for is spoken in english`() {
         assertEquals(Locale.ENGLISH, AndroidCueSpeaker.spokenLocale(Locale("hi")))
         assertEquals(Locale("de", "AT"), AndroidCueSpeaker.spokenLocale(Locale("de", "AT")))

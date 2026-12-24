@@ -165,7 +165,7 @@ class AndroidCueSpeaker(
     companion object {
         private const val CUE_LEAD_MS = SoundPlayer.SET_DONE_MS
 
-        private val SUPPORTED = setOf("ja", "en", "es", "de", "zh", "fr", "it", "uk", "ru", "ar")
+        private val SUPPORTED = setOf("ja", "en", "es", "de", "zh", "fr", "it", "uk", "ru", "ar", "fa")
 
         /** The voice follows the app's text: a language the app has no strings for is spoken in English. */
         fun spokenLocale(locale: Locale): Locale = if (locale.language in SUPPORTED) locale else Locale.ENGLISH

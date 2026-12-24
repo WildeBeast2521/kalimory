@@ -85,7 +85,7 @@ class StatTileWordsTest(private val language: String, private val font: Float) {
     companion object {
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0}, text {1}")
-        fun cases(): List<Array<Any>> = listOf("en", "ar", "de", "es", "fr", "it", "ja", "ru", "uk", "zh-rCN")
+        fun cases(): List<Array<Any>> = listOf("en", "ar", "de", "es", "fa", "fr", "it", "ja", "ru", "uk", "zh-rCN")
             .flatMap { language -> listOf(1f, 1.3f).map { arrayOf<Any>(language, it) } }
     }
 }

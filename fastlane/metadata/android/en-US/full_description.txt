@@ -28,7 +28,7 @@ Kalimory plans your bodyweight training, runs it with you, and remembers every s
 • Full JSON backups, CSV import and export, imports from Strong, Hevy and FitNotes, and recovery files if the database is ever damaged
 
 <b>Calm by design</b>
-• Light, dark and true-black AMOLED themes, optional wallpaper colours, and ten languages
+• Light, dark and true-black AMOLED themes, optional wallpaper colours, and eleven languages
 
 <b>Privacy</b>
 • No internet permission, no ads, no analytics and no automatic crash reporting

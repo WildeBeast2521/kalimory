@@ -17,7 +17,7 @@ import javax.xml.parsers.DocumentBuilderFactory
  */
 class CatalogueValidatorTest {
     private val res = File("src/main/res").let { if (it.exists()) it else File("app/src/main/res") }
-    private val locales = listOf("ar", "de", "es", "fr", "it", "ja", "ru", "uk", "zh-rCN")
+    private val locales = listOf("ar", "de", "es", "fa", "fr", "it", "ja", "ru", "uk", "zh-rCN")
     private val steps = Catalogue.chains.flatMap { chain -> chain.steps.map { chain to it } }
 
     private fun strings(dir: String): Map<String, String> {

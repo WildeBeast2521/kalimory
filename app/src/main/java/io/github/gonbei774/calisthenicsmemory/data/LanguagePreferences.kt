@@ -49,7 +49,8 @@ enum class AppLanguage(val code: String, val nativeName: String) {
     ITALIAN("it", "Italiano"),
     UKRAINIAN("uk", "Українська"),
     RUSSIAN("ru", "Русский"),
-    ARABIC("ar", "العربية");
+    ARABIC("ar", "العربية"),
+    PERSIAN("fa", "فارسی");
 
     companion object {
         fun fromCode(code: String): AppLanguage {

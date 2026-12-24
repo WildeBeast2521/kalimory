@@ -225,7 +225,7 @@ class ConsistencyGuardTest {
     }
 
     @Test fun `user-visible text comes from string resources, not literals`() {
-        // Every user-visible string is a resource, so all ten languages get it. Proper
+        // Every user-visible string is a resource, so all eleven languages get it. Proper
         // names stay as they are.
         val names = setOf("WildeBeast2521", "Gonbei774")
         val literal = Regex("""(?:\bText\(\s*|\btext\s*=\s*)"([^"]*)"""")

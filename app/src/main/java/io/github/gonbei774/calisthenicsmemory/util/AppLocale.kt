@@ -31,7 +31,7 @@ fun withAppLanguage(context: Context): Context {
     if (selectedLanguage == AppLanguage.SYSTEM) {
         Log.d("AppLocale", "Using system language")
         val system = context.resources.configuration.locales[0]
-        return if (system.language == "ar") context.inLocale(system) else context
+        return if (system.language in WESTERN_DIGITS) context.inLocale(system) else context
     }
 
     val locale = when (selectedLanguage) {
@@ -45,6 +45,7 @@ fun withAppLanguage(context: Context): Context {
         AppLanguage.UKRAINIAN -> Locale("uk")
         AppLanguage.RUSSIAN -> Locale("ru")
         AppLanguage.ARABIC -> Locale("ar")
+        AppLanguage.PERSIAN -> Locale("fa")
         AppLanguage.SYSTEM -> return context
     }
 
@@ -52,10 +53,19 @@ fun withAppLanguage(context: Context): Context {
     return context.inLocale(locale)
 }
 
-/** Arabic is written with Western digits, like every other language here (docs/ux.md). */
+/** Languages whose own digits Android would use; the app writes them with Western digits, like the rest (docs/ux.md). */
+private val WESTERN_DIGITS = setOf("ar", "fa")
+
 @SuppressLint("AppBundleLocaleChanges")
 private fun Context.inLocale(locale: Locale): Context {
-    val shown = if (locale.language == "ar") Locale.Builder().setLocale(locale).setUnicodeLocaleKeyword("nu", "latn").build() else locale
+    val shown = if (locale.language in WESTERN_DIGITS) {
+        Locale.Builder().setLocale(locale).setUnicodeLocaleKeyword("nu", "latn")
+            // The app's dates are Gregorian; Persian date patterns otherwise come from the Persian calendar (year before month).
+            .apply { if (locale.language == "fa") setUnicodeLocaleKeyword("ca", "gregory") }
+            .build()
+    } else {
+        locale
+    }
     Locale.setDefault(shown)
     val config = Configuration(resources.configuration)
     config.setLocale(shown)

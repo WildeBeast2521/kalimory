@@ -47,6 +47,6 @@ class ProgressTabRowTest(private val locale: String) {
     companion object {
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
-        fun locales() = listOf("en", "ar", "de", "es", "fr", "it", "ja", "ru", "uk", "zh-rCN").map { arrayOf<Any>(it) }
+        fun locales() = listOf("en", "ar", "de", "es", "fa", "fr", "it", "ja", "ru", "uk", "zh-rCN").map { arrayOf<Any>(it) }
     }
 }

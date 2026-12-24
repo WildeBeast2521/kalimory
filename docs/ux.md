@@ -262,7 +262,7 @@ Formats and their rules are in [storage-and-backup.md](storage-and-backup.md).
 - Touch targets are at least 48 dp. The main workout button is far larger.
 - At 200 % text nothing is cut off or split inside a word; crowded rows rearrange.
 - Text meets 4.5:1 and borders 3:1 in every theme.
-- Arabic lays out right to left, with Western digits. Ladders rise toward the end edge. The body map does not mirror.
+- Arabic and Persian lay out right to left, with Western digits. Ladders rise toward the end edge. The body map does not mirror.
 - TalkBack announces each new phase once, not every second, and lands on the main button. Change notes, which are in
   English, are read with an English voice.
 - Hardware keyboards can run a workout.
