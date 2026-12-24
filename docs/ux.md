@@ -218,7 +218,9 @@ Each has a list and an editor, and Library shows how many there are. Deleting so
 and how many records go with it, before anything happens. Leaving an editor with unsaved changes asks first.
 
 A program holds exercises, supersets and loops, can be reordered, duplicated, printed or saved as PDF, and can join
-the rotation or be given plan days. **Starter programs** are added as ordinary, editable programs.
+the rotation or be given plan days. An exercise can be replaced in its place: its loop, sets and rest stay, and its
+target too unless reps and time would be mixed up. A paused workout goes on with the exercises it was started with.
+**Starter programs** are added as ordinary, editable programs.
 
 ### To Do
 

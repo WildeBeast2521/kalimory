@@ -23,7 +23,8 @@ class SavedWorkoutState(context: Context) {
         currentSetIndex: Int,
         sets: List<ProgramWorkoutSet>,
         comment: String,
-        startedAtWallMillis: Long? = null
+        startedAtWallMillis: Long? = null,
+        exerciseIds: List<Long>? = null
     ) {
         val setsJson = json.encodeToString(sets)
         prefs.edit {
@@ -33,6 +34,7 @@ class SavedWorkoutState(context: Context) {
             putString(KEY_COMMENT, comment)
             putLong(KEY_SAVED_AT, System.currentTimeMillis())
             if (startedAtWallMillis != null) putLong(KEY_STARTED_AT, startedAtWallMillis) else remove(KEY_STARTED_AT)
+            putString(KEY_EXERCISE_IDS, exerciseIds?.joinToString(","))
         }
     }
 
@@ -73,6 +75,10 @@ class SavedWorkoutState(context: Context) {
     fun getStartedAt(): Long? =
         if (prefs.contains(KEY_STARTED_AT)) prefs.getLong(KEY_STARTED_AT, 0L) else null
 
+    /** The exercise at each `exerciseIndex` of the saved sets, or null when it was not recorded. */
+    fun getExerciseIds(): List<Long>? =
+        prefs.getString(KEY_EXERCISE_IDS, null)?.split(",")?.mapNotNull { it.toLongOrNull() }
+
     fun clear() {
         prefs.edit { clear() }
     }
@@ -85,5 +91,6 @@ class SavedWorkoutState(context: Context) {
         private const val KEY_COMMENT = "comment"
         private const val KEY_SAVED_AT = "saved_at"
         private const val KEY_STARTED_AT = "started_at"
+        private const val KEY_EXERCISE_IDS = "exercise_ids"
     }
 }

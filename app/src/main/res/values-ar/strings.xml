@@ -756,6 +756,7 @@
     <string name="program_exercises_required">أضف تمرينًا واحدًا على الأقل</string>
     <string name="program_validation_missing_sets">بعض التمارين بلا مجموعات</string>
     <string name="exercise_settings">إعدادات التمرين</string>
+    <string name="replace_exercise">استبدال التمرين</string>
     <string name="sets_label">المجموعات</string>
     <string name="target_value_label">الهدف</string>
     <string name="interval_seconds_label">الراحة بين المجموعات (ث)</string>

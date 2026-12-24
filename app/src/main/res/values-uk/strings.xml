@@ -174,6 +174,7 @@
     <string name="duplicate_program">Дублювати</string>
     <string name="program_duplicated">Програму продублювано</string>
     <string name="exercise_settings">Налаштування вправи</string>
+    <string name="replace_exercise">Замінити вправу</string>
     <string name="timer_settings_optional">Налаштування таймера (необов’язково)</string>
     <string name="csv_empty">Файл CSV порожній</string>
     <string name="csv_import">Імпорт CSV</string>

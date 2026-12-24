@@ -53,14 +53,15 @@ class ProgramSessionCheckpointStoreTest {
     @Test fun `start and set times round trip, and older files without them still load`() {
         val timed = checkpoint.copy(
             startedAtWallMillis = 500,
+            exerciseIds = listOf(7),
             sets = checkpoint.sets.mapIndexed { i, set -> if (i == 0) set.copy(completedAtWallMillis = 900) else set },
         )
         store.save(timed)
         assertEquals(timed, store.load())
 
         store.save(checkpoint)
-        // A file from before these fields existed has neither key.
-        file.writeText(file.readText().replace(Regex(",\\s*\"(startedAtWallMillis|completedAtWallMillis)\"\\s*:\\s*null"), ""))
+        // A file from before these fields existed has none of them.
+        file.writeText(file.readText().replace(Regex(",\\s*\"(startedAtWallMillis|completedAtWallMillis|exerciseIds)\"\\s*:\\s*null"), ""))
         assertEquals(checkpoint, store.load())
     }
 }

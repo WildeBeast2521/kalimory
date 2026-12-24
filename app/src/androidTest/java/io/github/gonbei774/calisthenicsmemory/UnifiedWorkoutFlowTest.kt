@@ -340,6 +340,35 @@ class UnifiedWorkoutFlowTest {
     }
 
     @Test
+    fun aPausedProgramKeepsTheExerciseItStartedWithAfterAReplacement() = runBlocking {
+        val replacementId = database.exerciseDao().insertExercise(Exercise(name = "Replacement ${System.nanoTime()}", type = "Isometric"))
+        try {
+            openFromToday(TodoTask.TYPE_PROGRAM, programId, programName())
+            waitForText(text(R.string.start_workout))
+            rule.onNodeWithText(text(R.string.start_workout)).performClick()
+            completeSet()
+            waitForDone()
+
+            val step = database.programExerciseDao().getExercisesForProgramSync(programId).single()
+            database.programExerciseDao().update(step.copy(exerciseId = replacementId, targetValue = 30))
+            scenario.recreate()
+            waitForText(text(R.string.interval_resume_title))
+            rule.onNodeWithText(text(R.string.interval_resume_confirm)).performClick()
+            completeSet()
+            waitForText(text(R.string.record_button))
+            rule.onNodeWithText(text(R.string.record_button)).performClick()
+
+            rule.waitUntil(TIMEOUT_MS) { runBlocking { newSessions().isNotEmpty() } }
+            val (recorded, sets) = database.workoutSessionDao().sessionGraph(newSessions().single().id)!!.exercises.single()
+            assertEquals(exerciseId, recorded.exerciseId)
+            assertEquals(3, recorded.targetRepetitions)
+            assertEquals(listOf(3, 3), sets.map { it.repetitions })
+        } finally {
+            database.exerciseDao().deleteExerciseAndTodoTasks(database.exerciseDao().getExerciseById(replacementId)!!)
+        }
+    }
+
+    @Test
     fun pastWorkoutIsRecordedAsEntered() = runBlocking {
         launchAndOpenStartSheet()
         clickSheetRow(text(R.string.home_record))

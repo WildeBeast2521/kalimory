@@ -1353,4 +1353,5 @@
     <string name="reduce_motion_system_off">پویانمایی‌ها در گوشی شما خاموش است، پس Kalimory ثابت می‌ماند. گزینه‌های «حذف پویانمایی‌ها» و «بهینه‌سازی باتری» (Battery saver) را در تنظیمات گوشی بررسی کنید.</string>
     <string name="spoken_cues_test">آزمایش صدا</string>
     <string name="settings_cue_test">آزمایش</string>
+    <string name="replace_exercise">جایگزینی حرکت</string>
 </resources>

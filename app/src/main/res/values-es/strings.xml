@@ -470,6 +470,7 @@
     <string name="interval_seconds_label">Duración del descanso (seg.)</string>
     <string name="program_start">Iniciar</string>
     <string name="exercise_settings">Configuración del ejercicio</string>
+    <string name="replace_exercise">Reemplazar ejercicio</string>
     <string name="sets_label">Series</string>
     <string name="program_use_program">Programa</string>
     <string name="program_use_challenge">Ejercicio</string>

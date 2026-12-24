@@ -272,3 +272,25 @@ fun List<ProgramWorkoutSet>.fitsPlan(plan: List<ProgramWorkoutSet>): Boolean {
     fun blocks(sets: List<ProgramWorkoutSet>) = sets.map { Triple(it.exerciseIndex, it.loopId, it.roundNumber) }.toSet()
     return isNotEmpty() && blocks(this) == blocks(plan)
 }
+
+/**
+ * The exercises these saved sets go on with: those the run was started with ([startedWith], by `exerciseIndex`), even
+ * where the program now has another in that place, so a finished set is never recorded under an exercise that was not
+ * done. Null when one of them is no longer in the [library]. A run saved without the list takes the program's, [now].
+ */
+fun List<ProgramWorkoutSet>.exercisesToResume(
+    startedWith: List<Long>?,
+    now: List<Pair<ProgramExercise, Exercise>>,
+    library: List<Exercise>,
+): List<Pair<ProgramExercise, Exercise>>? {
+    if (startedWith == null) return now
+    if (startedWith.size != now.size) return null
+    return now.mapIndexed { index, step ->
+        val id = startedWith[index]
+        if (step.second.id == id) return@mapIndexed step
+        val exercise = library.find { it.id == id } ?: return null
+        // The program's sets and target are the replacement's now: the run's own are in its sets.
+        val own = filter { it.exerciseIndex == index }
+        step.first.copy(exerciseId = id, sets = own.maxOfOrNull { it.setNumber } ?: 0, targetValue = own.firstOrNull()?.targetValue ?: 0) to exercise
+    }
+}

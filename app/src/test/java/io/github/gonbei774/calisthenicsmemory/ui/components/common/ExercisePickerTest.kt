@@ -35,10 +35,10 @@ class ExercisePickerTest {
     private val push = Exercise(id = 1, name = "Push-up", type = "Dynamic", group = "Push")
     private val plank = Exercise(id = 2, name = "Plank", type = "Isometric")
 
-    private fun open(onAdd: (List<Exercise>) -> Unit) {
+    private fun open(exactly: Int? = null, confirmLabel: String = "Add", onAdd: (List<Exercise>) -> Unit) {
         val vm = TrainingViewModel(ApplicationProvider.getApplicationContext<Application>())
         compose.setContent {
-            CalisthenicsMemoryTheme { ExercisePicker(vm, listOf(push, plank), "Add exercise", onDismiss = {}, onAdd = onAdd) }
+            CalisthenicsMemoryTheme { ExercisePicker(vm, listOf(push, plank), "Add exercise", onDismiss = {}, onAdd = onAdd, exactly = exactly, confirmLabel = confirmLabel) }
         }
     }
 
@@ -70,5 +70,15 @@ class ExercisePickerTest {
         search("plan")
         compose.onNodeWithText("Push-up").assertDoesNotExist()
         compose.onNodeWithText("Plank").assertExists()
+    }
+
+    @Test fun `with one to choose, another tap moves the choice`() {
+        var chosen: List<Exercise> = emptyList()
+        open(exactly = 1, confirmLabel = "Swap") { chosen = it }
+        search("p")
+        compose.onNodeWithText("Push-up").performClick()
+        compose.onNodeWithText("Plank").performClick()
+        compose.onNodeWithText("Swap").performClick()
+        assertEquals(listOf("Plank"), chosen.map { it.name })
     }
 }
