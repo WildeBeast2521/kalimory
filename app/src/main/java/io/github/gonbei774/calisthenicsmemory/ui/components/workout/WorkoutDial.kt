@@ -4,6 +4,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.DialMaxSize
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.res.pluralStringResource
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.unitFor
@@ -96,6 +97,8 @@ fun TimerDial(
     val rest = accent == WorkoutTone.rest
     WorkoutPhaseEffect(if (rest) WorkoutPhase.Rest else WorkoutPhase.Work)
     WorkoutPausedEffect(paused)
+    // Derived, so the dial is rebuilt when the push starts and not on every frame of the glide.
+    val pushing by remember(holdSeconds) { derivedStateOf { shown.value < finalPushShare(holdSeconds) } }
     val finalSecond = if (!paused) value.toIntOrNull()?.takeIf { it in 1..3 && !value.contains(':') } else null
     val overtime = value.startsWith("+")
     val dial: @Composable (String?, String?, Modifier) -> Unit = { top, bottom, dialModifier -> KalTimerDial(
@@ -107,7 +110,7 @@ fun TimerDial(
             spokenState = description,
             phase = if (rest) DialPhase.Rest else DialPhase.Work,
             modifier = dialModifier.widthIn(max = fitted),
-            level = if (rest) (if (ready) WaveLevel.Ready else WaveLevel.Calm) else if (shown.value < finalPushShare(holdSeconds)) WaveLevel.Push else WaveLevel.Working,
+            level = if (rest) (if (ready) WaveLevel.Ready else WaveLevel.Calm) else if (pushing) WaveLevel.Push else WaveLevel.Working,
             paused = paused,
             overtime = overtime,
             finalSecond = finalSecond,

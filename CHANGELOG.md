@@ -40,6 +40,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Fixed
 
+- The workout timer redraws less during timed sets and rests, which saves battery. ([#478](https://github.com/WildeBeast2521/kalimory/pull/478))
 - In Arabic, the hint for a missing To Do item now gives the right swipe direction. ([#473](https://github.com/WildeBeast2521/kalimory/pull/473))
 - A paused program run no longer records its sets under a different exercise if the program changed. ([#474](https://github.com/WildeBeast2521/kalimory/pull/474))
 - The list in Progress no longer crashes when one exercise has two workouts saved in the same minute. ([#472](https://github.com/WildeBeast2521/kalimory/pull/472))

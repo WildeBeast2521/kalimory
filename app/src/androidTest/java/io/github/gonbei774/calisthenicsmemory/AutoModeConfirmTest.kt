@@ -109,15 +109,24 @@ class AutoModeConfirmTest {
         }
     }
 
+    /**
+     * The tests below step the clock themselves. A running hold's ring is always gliding to its next value, so
+     * waiting for the screen to go quiet can time out on a slow emulator.
+     */
+    private fun step() = rule.mainClock.advanceTimeBy(500)
+
     private fun assertSingleAsksFirst(type: String) {
+        rule.mainClock.autoAdvance = false
         val completed = mutableListOf<WorkoutSession>()
         val session = showSingle(type, target = 300, completed)
+        step()
         rule.onNode(completeButton).performClick()
+        step()
         rule.onNodeWithText(confirmTitle).assertExists()
         assertTrue("$type saved without asking", completed.isEmpty())
 
         rule.onNodeWithText(save).performClick()
-        rule.waitForIdle()
+        step()
         assertEquals(type, 1, completed.size)
         assertTrue(type, session.sets[0].isCompleted)
     }
@@ -149,14 +158,17 @@ class AutoModeConfirmTest {
     }
 
     private fun assertProgramAsksFirst(type: String) {
+        rule.mainClock.autoAdvance = false
         val completed = mutableListOf<Int>()
         showProgram(type, target = 300, completed)
+        step()
         rule.onNode(completeButton).performClick()
+        step()
         rule.onNodeWithText(confirmTitle).assertExists()
         assertTrue("$type saved without asking", completed.isEmpty())
 
         rule.onNodeWithText(save).performClick()
-        rule.waitForIdle()
+        step()
         assertEquals(type, 1, completed.size)
     }
 
