@@ -13,7 +13,7 @@ import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 
 /**
- * Loads a saved workout into a [WorkoutDraft] and saves an edited draft back (ADR 0009).
+ * Loads a saved workout into a [WorkoutDraft] and saves an edited draft back.
  * Each save is one transaction. It first checks that the workout is still what was loaded,
  * and writes only what the user entered: no set time, target or grouping is invented.
  */
@@ -292,8 +292,8 @@ object WorkoutEditor {
     }
 
     /**
-     * Saves [edited] over the legacy workout loaded as [original], as legacy records (ADR 0009,
-     * decision 5). Each exercise's sets are numbered 1 to n in the order shown, as a legacy save
+     * Saves [edited] over the legacy workout loaded as [original], as legacy records.
+     * Each exercise's sets are numbered 1 to n in the order shown, as a legacy save
      * numbers them. The hidden v2 copies of changed or removed records are dropped, so they never
      * contradict the records or point at a deleted one.
      */
@@ -307,7 +307,7 @@ object WorkoutEditor {
         return database.withTransaction {
             val loaded = records.workoutRecords(original.date.format(DATE), original.time.format(TIME), original.comment)
             if (draftOf(loaded, library) != original) return@withTransaction WorkoutSaveResult.STALE
-            // Legacy records have no place for a warm-up mark or a rating (ADR 0012).
+            // Legacy records have no place for a warm-up mark or a rating.
             require(edited.exercises.all { exercise -> exercise.sets.all { !it.warmUp && it.effortLeft == null } }) {
                 "A legacy workout cannot hold warm-up marks or effort"
             }

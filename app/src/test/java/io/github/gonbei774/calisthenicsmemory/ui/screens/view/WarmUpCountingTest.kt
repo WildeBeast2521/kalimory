@@ -16,7 +16,7 @@ import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.ZoneOffset
 
-/** Progress and the clipboard summary leave warm-ups out of every count and target (ADR 0012). */
+/** Progress and the clipboard summary leave warm-ups out of every count and target. */
 class WarmUpCountingTest {
     private val today = LocalDate.of(2026, 3, 12)
     private val pushUp = Exercise(id = 1, name = "Push-up", type = "Dynamic", targetSets = 1, targetValue = 10)

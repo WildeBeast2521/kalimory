@@ -10,7 +10,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.DayOfWeek
 
-/** Volume of an exercise with a share of body weight (ADR 0016). */
+/** Volume of an exercise with a share of body weight. */
 class BodyWeightVolumeTest {
     private val pushUp = Exercise(id = 1, name = "Push-up", type = "Dynamic", bodyWeightPercent = 65)
     private val weights = listOf(BodyWeight(1, "2026-10-11", 60_000), BodyWeight(2, "2026-12-10", 65_000))

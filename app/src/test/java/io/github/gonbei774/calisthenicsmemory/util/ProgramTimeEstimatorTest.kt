@@ -40,41 +40,11 @@ class ProgramTimeEstimatorTest {
 
     @Test fun `the start screen and the lists agree for the same planned sets`() {
         val pairs = pes.map { it to byId.getValue(it.exerciseId) }
-        val planned = ProgramSetPlanner.plan(pairs, listOf(loop), emptyMap(), prefill = false)
+        val planned = ProgramSetPlanner.plan(pairs, listOf(loop), emptyMap())
         val session = ProgramExecutionSession(program = Program(id = 1, name = "P"), exercises = pairs, sets = planned.toMutableList(), loops = listOf(loop))
         assertEquals(
             ProgramTimeEstimator.estimateSeconds(session, 5),
             ProgramTimeEstimator.estimateSeconds(pes, listOf(loop), byId, 5),
-        )
-    }
-
-    private fun lastSession(exerciseId: Long, vararg values: Int) = values.mapIndexed { i, v ->
-        io.github.gonbei774.calisthenicsmemory.data.v2.HistorySet(
-            source = io.github.gonbei774.calisthenicsmemory.data.v2.HistorySource.V2, legacyRecordId = null,
-            setEntryIds = emptyList(), exerciseId = exerciseId, date = "2026-10-01", time = "08:00",
-            setNumber = i + 1, valueRight = v, valueLeft = null, comment = "", distanceCm = null, weightG = null, assistanceG = null,
-        )
-    }
-
-    @Test fun `the list shows the next run's estimate, the one its start screen opens with`() = kotlinx.coroutines.test.runTest {
-        // Last time: push-up 3 sets of 15, more than the program's 2 x 10.
-        val history = mapOf(pushUp.id to lastSession(pushUp.id, 15, 15, 15))
-        val pairs = pes.map { it to byId.getValue(it.exerciseId) }
-        val startScreen = ProgramExecutionSession(
-            program = Program(id = 1, name = "P"), exercises = pairs, loops = listOf(loop),
-            sets = ProgramSetPlanner.plan(pairs, listOf(loop), history, prefill = true).toMutableList(),
-        )
-        val list = ProgramTimeEstimator.estimateNextRunSeconds(pes, listOf(loop), byId, 5, prefill = true) { history[it].orEmpty() }
-        assertEquals(ProgramTimeEstimator.estimateSeconds(startScreen, 5), list)
-        // One more set and 5 more reps per set than the plan: the plan's estimate is shorter.
-        assertEquals(true, list > ProgramTimeEstimator.estimateSeconds(pes, listOf(loop), byId, 5))
-    }
-
-    @Test fun `with prefill off the list shows the program's own estimate`() = kotlinx.coroutines.test.runTest {
-        val history = mapOf(pushUp.id to lastSession(pushUp.id, 15, 15, 15))
-        assertEquals(
-            ProgramTimeEstimator.estimateSeconds(pes, listOf(loop), byId, 5),
-            ProgramTimeEstimator.estimateNextRunSeconds(pes, listOf(loop), byId, 5, prefill = false) { history[it].orEmpty() },
         )
     }
 

@@ -1,28 +1,22 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.common
 
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalConnectedChoice
+import androidx.compose.foundation.layout.fillMaxWidth
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalToggleButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.data.v2.Effort
-import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
 import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
 
 /**
- * A set's warm-up mark and effort rating (ADR 0012), the one control used wherever a set is
+ * A set's warm-up mark and effort rating, the one control used wherever a set is
  * marked: the review before saving, the program's results, manual entry and the workout editor.
  * The effort part shows when [onEffort] is given. Nothing is ever set for the user.
  */
@@ -38,16 +32,7 @@ fun SetMarks(
     onEffort: ((Int?) -> Unit)? = null,
 ) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-        if (showWarmUp) {
-            FilterChip(
-                selected = warmUp,
-                onClick = { onWarmUp(!warmUp) },
-                label = { Text(stringResource(R.string.set_warm_up), style = MaterialTheme.typography.labelLarge) },
-                leadingIcon = if (warmUp) {
-                    { Icon(AppIcons.Check, contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize)) }
-                } else null,
-            )
-        }
+        if (showWarmUp) KalToggleButton(stringResource(R.string.set_warm_up), warmUp, onWarmUp)
         if (onEffort != null) EffortChoices(effortLeft, dynamic, onEffort)
     }
 }
@@ -56,26 +41,22 @@ fun SetMarks(
  * The effort question and its five choices, 0 (nothing left) to [Effort.MAX_EFFORT_LEFT].
  * Tapping the chosen one clears it; none is preselected, and answering is never required.
  */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun EffortChoices(selected: Int?, dynamic: Boolean, onSelect: (Int?) -> Unit, modifier: Modifier = Modifier) {
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         Text(
             stringResource(if (dynamic) R.string.effort_question_reps else R.string.effort_question_hold),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-            for (value in 0..Effort.MAX_EFFORT_LEFT) {
-                val description = effortText(value, dynamic)
-                FilterChip(
-                    selected = selected == value,
-                    onClick = { onSelect(if (selected == value) null else value) },
-                    label = { Text(effortChipLabel(value, dynamic), style = MaterialTheme.typography.labelLarge) },
-                    modifier = Modifier.semantics { contentDescription = description },
-                )
-            }
-        }
+        KalConnectedChoice(
+            options = (0..Effort.MAX_EFFORT_LEFT).toList(),
+            selected = selected,
+            onSelect = onSelect,
+            label = { effortChipLabel(it, dynamic) },
+            description = { effortText(it, dynamic) },
+            allowNone = true,
+        )
     }
 }
 
@@ -83,8 +64,8 @@ fun EffortChoices(selected: Int?, dynamic: Boolean, onSelect: (Int?) -> Unit, mo
 @Composable
 private fun effortChipLabel(value: Int, dynamic: Boolean): String = when {
     !dynamic -> holdLabel(value)
-    value == 0 -> stringResource(R.string.effort_reps_none)
-    value >= Effort.MAX_EFFORT_LEFT -> stringResource(R.string.effort_reps_four_or_more)
+    // Numbers, so all five fit in one row in every language; the spoken label says the words.
+    value >= Effort.MAX_EFFORT_LEFT -> "${Effort.MAX_EFFORT_LEFT}+"
     else -> "$value"
 }
 

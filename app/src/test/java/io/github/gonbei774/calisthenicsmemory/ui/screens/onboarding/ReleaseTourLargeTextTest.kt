@@ -3,6 +3,7 @@ package io.github.gonbei774.calisthenicsmemory.ui.screens.onboarding
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.unit.Density
 import io.github.gonbei774.calisthenicsmemory.data.ReleaseTour
 import io.github.gonbei774.calisthenicsmemory.ui.screens.tapTargetProblems
 import io.github.gonbei774.calisthenicsmemory.ui.screens.textFitProblems
@@ -29,7 +30,7 @@ class ReleaseTourLargeTextTest(private val id: String) {
         val entry = ReleaseTour.entries.single { it.id == id }
         RuntimeEnvironment.setFontScale(2f)
         try {
-            var density: androidx.compose.ui.unit.Density? = null
+            var density: Density? = null
             compose.setContent {
                 CalisthenicsMemoryTheme { density = LocalDensity.current; ReleaseTourScreen(listOf(entry), {}, {}, animate = false) }
             }

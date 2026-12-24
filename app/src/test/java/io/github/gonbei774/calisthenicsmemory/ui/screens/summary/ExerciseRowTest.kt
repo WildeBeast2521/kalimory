@@ -21,7 +21,7 @@ class ExerciseRowTest {
     @Test fun `an exercise with every set skipped says skipped`() {
         compose.setContent {
             CalisthenicsMemoryTheme {
-                ExerciseRow(ExerciseResult("Scapular pull-up", ExerciseKind.DYNAMIC, emptyList(), plannedSets = 3, lastTimeTotal = null), interval = false, delayMillis = 0)
+                ExerciseRow(ExerciseResult("Scapular pull-up", ExerciseKind.DYNAMIC, emptyList(), plannedSets = 3, lastTimeTotal = null), interval = false)
             }
         }
         compose.onNodeWithText("Skipped").assertExists()

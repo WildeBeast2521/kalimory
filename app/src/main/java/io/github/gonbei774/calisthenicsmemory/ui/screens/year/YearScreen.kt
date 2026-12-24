@@ -1,12 +1,18 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.year
 
+import androidx.compose.ui.unit.Dp
+import androidx.compose.foundation.border
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentGap
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalListRow
+import io.github.gonbei774.calisthenicsmemory.ui.design.color.LocalKalColors
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalInfoRow
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalListGroup
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -23,11 +29,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
@@ -55,17 +63,16 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.LayoutDirection
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.RowGroup
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
 import java.time.format.DateTimeFormatter
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.CalmTopBar
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.ListRow
 import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
 import io.github.gonbei774.calisthenicsmemory.ui.theme.firstDayOfWeek
 import io.github.gonbei774.calisthenicsmemory.util.rememberToday
 import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel
 import java.time.LocalDate
 import java.time.format.TextStyle
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalConnectedChoice
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalLargeTopBar
 
 /**
  * The last year as one square per day, shaded by sets, so a streak or a gap shows at a glance. The
@@ -87,10 +94,12 @@ fun YearScreen(viewModel: TrainingViewModel, onNavigateBack: () -> Unit, onOpenD
     // The newest month starts open and the rest closed; this keeps the months the person flipped, since the
     // history may still be loading when the screen first appears.
     var flipped by rememberSaveable { mutableStateOf(listOf<String>()) }
+    // The same data as the squares, week by week, for anyone the squares do not serve (docs/ux.md).
+    var asList by rememberSaveable { mutableStateOf(false) }
     Scaffold(
         modifier = Modifier.nestedScroll(topBarScroll.nestedScrollConnection),
         containerColor = MaterialTheme.colorScheme.background,
-        topBar = { CalmTopBar(title = stringResource(R.string.year_title), onBack = onNavigateBack, scrollBehavior = topBarScroll) },
+        topBar = { KalLargeTopBar(title = stringResource(R.string.year_title), onBack = onNavigateBack, scrollBehavior = topBarScroll) },
     ) { padding ->
         LazyColumn(
             Modifier.fillMaxSize().padding(padding),
@@ -98,36 +107,46 @@ fun YearScreen(viewModel: TrainingViewModel, onNavigateBack: () -> Unit, onOpenD
             verticalArrangement = Arrangement.spacedBy(Spacing.l),
         ) {
             item { Text(stringResource(R.string.year_note), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-            item { Grid(heat, locale) }
+            item {
+                KalConnectedChoice(
+                    options = listOf(stringResource(R.string.tab_calendar), stringResource(R.string.tab_list)),
+                    selected = if (asList) 1 else 0,
+                    onSelect = { asList = it == 1 },
+                )
+            }
+            if (asList) item { Weeks(heat, locale) } else {
+                item { Grid(heat, locale) }
+                item { Legend(heat) }
+            }
             if (heat.months.isNotEmpty()) item {
-                RowGroup {
-                    heat.months.forEach { m ->
-                        val key = m.month.toString()
-                        val expanded = (m === heat.months.first()) != (key in flipped)
-                        val state = stringResource(if (expanded) R.string.whats_new_expanded else R.string.whats_new_collapsed)
-                        ListRow(
-                            title = m.month.month.getDisplayName(TextStyle.FULL_STANDALONE, locale) + " " + m.month.year,
-                            supporting = pluralStringResource(R.plurals.weekly_review_days, m.days, m.days) + " · " + pluralStringResource(R.plurals.set_count, m.sets, m.sets),
-                            modifier = Modifier.semantics { heading(); stateDescription = state },
+                KalListGroup(heat.months.size) { index, shapes ->
+                    val m = heat.months[index]
+                    val key = m.month.toString()
+                    val expanded = (index == 0) != (key in flipped)
+                    val state = stringResource(if (expanded) R.string.whats_new_expanded else R.string.whats_new_collapsed)
+                    // One column, so the group's gap does not jump while the days open and close.
+                    Column {
+                        KalListRow(
+                            m.month.month.getDisplayName(TextStyle.FULL_STANDALONE, locale) + " " + m.month.year,
+                            shapes,
                             onClick = { flipped = if (key in flipped) flipped - key else flipped + key },
+                            modifier = Modifier.semantics { heading(); stateDescription = state },
+                            supporting = pluralStringResource(R.plurals.weekly_review_days, m.days, m.days) + " · " + pluralStringResource(R.plurals.set_count, m.sets, m.sets),
                             trailing = { Icon(if (expanded) AppIcons.ExpandLess else AppIcons.ExpandMore, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
                         )
                         AnimatedVisibility(expanded, enter = expandVertically(), exit = shrinkVertically()) {
-                            Column {
-                                val format = remember(locale) {
-                                    DateTimeFormatter.ofPattern(android.text.format.DateFormat.getBestDateTimePattern(locale, "MMMEEEEd"), locale)
-                                }
-                                val rest = MaterialTheme.colorScheme.surfaceContainerHigh
-                                val busy = MaterialTheme.colorScheme.primary
-                                m.trainedDays.forEach { day ->
-                                    ListRow(
-                                        title = day.date.format(format),
-                                        supporting = pluralStringResource(R.plurals.set_count, day.sets, day.sets),
-                                        modifier = Modifier.padding(start = Spacing.l),
-                                        leading = { Box(Modifier.size(Spacing.m).background(heatColor(day.level, rest, busy), MaterialTheme.shapes.extraSmall)) },
-                                        onClick = { onOpenDay(day.date) },
-                                    )
-                                }
+                            val format = remember(locale) {
+                                DateTimeFormatter.ofPattern(android.text.format.DateFormat.getBestDateTimePattern(locale, "MMMEEEEd"), locale)
+                            }
+                            KalListGroup(m.trainedDays.size, Modifier.padding(start = Spacing.l, top = SegmentGap)) { i, dayShapes ->
+                                val day = m.trainedDays[i]
+                                KalListRow(
+                                    day.date.format(format),
+                                    dayShapes,
+                                    onClick = { onOpenDay(day.date) },
+                                    supporting = pluralStringResource(R.plurals.set_count, day.sets, day.sets),
+                                    leading = { Square(day.level, Spacing.m) },
+                                )
                             }
                         }
                     }
@@ -137,7 +156,56 @@ fun YearScreen(viewModel: TrainingViewModel, onNavigateBack: () -> Unit, onOpenD
     }
 }
 
-private fun heatColor(level: Int, rest: Color, busy: Color): Color = if (level == 0) rest else lerp(rest, busy, 0.25f + 0.25f * level)
+/** A key to the squares: no training, then four steps with the set counts each covers. */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+private fun Legend(heat: YearHeat) {
+    val busiest = heat.weeks.maxOf { week -> week.maxOf { it?.sets ?: 0 } }
+    androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+        @Composable
+        fun entry(level: Int, label: String) = Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+            Square(level, 14.dp)
+            Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        entry(0, stringResource(R.string.year_no_training))
+        (1..4).forEach { level ->
+            val range = YearHeatmap.setsFor(level, busiest)
+            if (!range.isEmpty()) {
+                val count = if (range.first == range.last) "${range.first}" else "${range.first}–${range.last}"
+                entry(level, pluralStringResource(R.plurals.year_legend_sets, range.last, count))
+            }
+        }
+    }
+}
+
+/** The squares as a list: every week with training, newest first. */
+@Composable
+private fun Weeks(heat: YearHeat, locale: java.util.Locale) {
+    val format = remember(locale) { DateTimeFormatter.ofPattern(android.text.format.DateFormat.getBestDateTimePattern(locale, "MMMd"), locale) }
+    val trainedWeeks = heat.weeks.asReversed().mapNotNull { week ->
+        val trained = week.filterNotNull().filter { it.sets > 0 }
+        if (trained.isEmpty()) null else week to trained
+    }
+    KalListGroup(trainedWeeks.size) { index, shapes ->
+        val (week, trained) = trainedWeeks[index]
+        val sets = trained.sumOf { it.sets }
+        KalInfoRow(
+            stringResource(R.string.year_week_of, week.first()!!.date.format(format)),
+            shapes,
+            supporting = pluralStringResource(R.plurals.weekly_review_days, trained.size, trained.size) + " · " + pluralStringResource(R.plurals.set_count, sets, sets),
+        )
+    }
+}
+
+private fun heatColor(level: Int, rest: Color, ramp: List<Color>): Color = if (level == 0) rest else ramp[level]
+
+/** One day's square outside the grid; bordered because the low steps are faint on a surface. */
+@Composable
+private fun Square(level: Int, size: Dp) = Box(
+    Modifier.size(size)
+        .background(heatColor(level, MaterialTheme.colorScheme.surfaceContainerHigh, LocalKalColors.current.heat), MaterialTheme.shapes.extraSmall)
+        .border(1.dp, LocalKalColors.current.border, MaterialTheme.shapes.extraSmall),
+)
 
 /**
  * The squares: a column a week, read top to bottom from the first day of the week, oldest week at the
@@ -150,7 +218,7 @@ private fun Grid(heat: YearHeat, locale: java.util.Locale) {
     val cell = with(density) { Spacing.m.toPx() }
     val gap = with(density) { Spacing.xs.toPx() }
     val rest = MaterialTheme.colorScheme.surfaceContainerHigh
-    val busy = MaterialTheme.colorScheme.primary
+    val kal = LocalKalColors.current
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val measurer = rememberTextMeasurer()
     val labelStyle = MaterialTheme.typography.labelSmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -188,12 +256,12 @@ private fun Grid(heat: YearHeat, locale: java.util.Locale) {
                 heat.weeks.forEachIndexed { w, week ->
                     week.forEachIndexed { d, day ->
                         if (day != null) {
-                            drawRoundRect(
-                                color = heatColor(day.level, rest, busy),
-                                topLeft = Offset(slotX(w) + if (rtl) gap else 0f, top + d * slot),
-                                size = Size(cell, cell),
-                                cornerRadius = CornerRadius(cell / 4),
-                            )
+                            val x = slotX(w) + if (rtl) gap else 0f
+                            val y = top + d * slot
+                            drawRoundRect(heatColor(day.level, rest, kal.heat), Offset(x, y), Size(cell, cell), CornerRadius(cell / 4))
+                            // Inset by half its width, so the outline stays out of the gap.
+                            val line = 1.dp.toPx()
+                            drawRoundRect(kal.border, Offset(x + line / 2, y + line / 2), Size(cell - line, cell - line), CornerRadius(cell / 4), style = Stroke(line))
                         }
                     }
                 }

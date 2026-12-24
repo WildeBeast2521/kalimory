@@ -4,7 +4,7 @@ import io.github.gonbei774.calisthenicsmemory.data.catalogue.Muscle
 import io.github.gonbei774.calisthenicsmemory.R
 import kotlinx.serialization.Serializable
 
-// ===== コミュニティ共有用シリアライゼーションモデル =====
+// ===== Serialization models for community sharing =====
 
 @Serializable
 data class CommunityShareData(
@@ -44,12 +44,12 @@ data class ShareExercise(
     val weightTrackingEnabled: Boolean = false,
     val assistanceTrackingEnabled: Boolean = false,
     val description: String? = null,
-    /** The catalogue step it is linked to (ADR 0007); older apps ignore it. */
+    /** The catalogue step it is linked to; older apps ignore it. */
     val catalogId: String? = null,
-    /** The muscles chosen for an own exercise, as muscle codes (ADR 0014); older apps ignore them. */
+    /** The muscles chosen for an own exercise, as muscle codes; older apps ignore them. */
     val primaryMuscles: List<String> = emptyList(),
     val secondaryMuscles: List<String> = emptyList(),
-    /** The share of body weight of a rep exercise, in whole percent (ADR 0016); the weights themselves are never shared. */
+    /** The share of body weight of a rep exercise, in whole percent; the weights themselves are never shared. */
     val bodyWeightPercent: Int? = null
 )
 
@@ -96,7 +96,7 @@ data class ShareIntervalProgramExercise(
     val sortOrder: Int
 )
 
-// ===== インポートレポート =====
+// ===== Import report =====
 
 data class CommunityShareImportReport(
     val groupsAdded: Int = 0,
@@ -110,11 +110,10 @@ data class CommunityShareImportReport(
     val errors: List<ImportIssue> = emptyList()
 )
 
-// ===== バリデーション =====
+// ===== Validation =====
 
 private const val CURRENT_FORMAT_VERSION = 1
 private const val MAX_NAME_LENGTH = 100
-private const val MAX_DESCRIPTION_LENGTH = 60
 private const val MAX_NUMERIC_VALUE = 999
 private val VALID_EXERCISE_TYPES = setOf("Dynamic", "Isometric")
 private val VALID_LATERALITY = setOf("Bilateral", "Unilateral")
@@ -124,13 +123,13 @@ internal val CATALOG_ID_PATTERN = Regex("^[a-z0-9_]+\\.[a-z0-9_]+$")
 fun validateCommunityShareContent(data: CommunityShareData): List<ImportIssue> {
     val errors = mutableListOf<ImportIssue>()
 
-    // フォーマットバージョンチェック
+    // Format version.
     if (data.formatVersion > CURRENT_FORMAT_VERSION) {
         errors.add(ImportIssue(R.string.share_issue_version, listOf(data.formatVersion)))
         return errors
     }
 
-    // exportType チェック
+    // exportType.
     if (data.exportType != "share") {
         errors.add(ImportIssue(R.string.share_issue_export_type, listOf(data.exportType)))
         return errors
@@ -138,7 +137,7 @@ fun validateCommunityShareContent(data: CommunityShareData): List<ImportIssue> {
 
     val content = data.data
 
-    // グループのバリデーション
+    // Groups.
     content.groups.forEachIndexed { index, group ->
         if (group.name.isBlank()) {
             errors.add(ImportIssue(R.string.share_issue_name_empty, listOf("groups[$index]")))
@@ -148,7 +147,7 @@ fun validateCommunityShareContent(data: CommunityShareData): List<ImportIssue> {
         }
     }
 
-    // 種目のバリデーション
+    // Exercises.
     val exerciseKeys = mutableSetOf<String>()
     val catalogIds = mutableSetOf<String>()
     content.exercises.forEachIndexed { index, exercise ->
@@ -198,20 +197,20 @@ fun validateCommunityShareContent(data: CommunityShareData): List<ImportIssue> {
         (exercise.primaryMuscles + exercise.secondaryMuscles).firstOrNull { code -> Muscle.entries.none { it.code == code } }?.let { code ->
             errors.add(ImportIssue(R.string.share_issue_unknown_muscle, listOf("exercises[$index]", code)))
         }
-        // グループ参照チェック
+        // Group references.
         exercise.group?.let { groupName ->
             if (content.groups.none { it.name == groupName }) {
                 errors.add(ImportIssue(R.string.share_issue_unknown_group, listOf("exercises[$index]", "$groupName")))
             }
         }
-        // 重複チェック（先勝ち）
+        // Duplicates (the first wins).
         val key = "${exercise.name}|${exercise.type}"
         if (!exerciseKeys.add(key)) {
             errors.add(ImportIssue(R.string.share_issue_dup_exercise, listOf("exercises[$index]", "${exercise.name} (${exercise.type})")))
         }
     }
 
-    // プログラムのバリデーション
+    // Programs.
     val programNames = mutableSetOf<String>()
     content.programs.forEachIndexed { pIndex, program ->
         if (program.name.isBlank()) {
@@ -224,7 +223,7 @@ fun validateCommunityShareContent(data: CommunityShareData): List<ImportIssue> {
             errors.add(ImportIssue(R.string.share_issue_dup_program, listOf("programs[$pIndex]", "${program.name}")))
         }
 
-        // ループのバリデーション
+        // Loops.
         val loopIds = mutableSetOf<Int>()
         program.loops.forEachIndexed { lIndex, loop ->
             if (!loopIds.add(loop.id)) {
@@ -238,7 +237,7 @@ fun validateCommunityShareContent(data: CommunityShareData): List<ImportIssue> {
             }
         }
 
-        // プログラム内種目のバリデーション
+        // Program exercises.
         program.exercises.forEachIndexed { eIndex, pe ->
             val key = "${pe.exerciseName}|${pe.exerciseType}"
             if (key !in exerciseKeys) {
@@ -261,7 +260,7 @@ fun validateCommunityShareContent(data: CommunityShareData): List<ImportIssue> {
         }
     }
 
-    // インターバルプログラムのバリデーション
+    // Interval programs.
     val intervalNames = mutableSetOf<String>()
     content.intervalPrograms.forEachIndexed { iIndex, interval ->
         if (interval.name.isBlank()) {
@@ -286,7 +285,7 @@ fun validateCommunityShareContent(data: CommunityShareData): List<ImportIssue> {
             errors.add(ImportIssue(R.string.share_issue_range, listOf("intervalPrograms[$iIndex]", "roundRestSeconds", 0, MAX_NUMERIC_VALUE)))
         }
 
-        // インターバル内種目のバリデーション
+        // Interval exercises.
         interval.exercises.forEachIndexed { eIndex, ie ->
             val key = "${ie.exerciseName}|${ie.exerciseType}"
             if (key !in exerciseKeys) {

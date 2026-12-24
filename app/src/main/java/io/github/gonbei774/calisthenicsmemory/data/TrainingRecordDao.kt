@@ -44,8 +44,8 @@ interface TrainingRecordDao {
     suspend fun getSessionRecords(exerciseId: Long, date: String, time: String): List<TrainingRecord>
 
     /**
-     * 指定した種目の最新セッションの記録を取得
-     * @return 最新セッション（日付+時刻）の全レコード、setNumber順
+     * The records of an exercise's latest session.
+     * @return every record of the latest session (by date and time), ordered by setNumber
      */
     @Query("""
         SELECT * FROM training_records

@@ -1,7 +1,7 @@
 """The catalogue: the core chains (v1) and the skill chains (phase 6), the single source for the
 generated Kotlin catalogue and its strings.
 
-Every name, description, cue and standard here is written for this project (ADR 0006). Names and
+Every name, description, cue and standard here is written for this project. Names and
 muscle groups are facts; free-exercise-db was used only as a checklist.
 """
 
@@ -215,7 +215,7 @@ CHAINS = [
          ["Press the bar down slightly with straight arms", "Lift your legs and curl your hips", "Lower under control"], []),
     ]),
 
-    # ---- Skills (phase 6). Prerequisites are hints shown as "Builds on", never locks (ADR 0005). ----
+    # ---- Skills (phase 6). Prerequisites are hints shown as "Builds on", never locks. ----
     ("handstand", "Handstand", "VERTICAL_PUSH", [
         ("crow", "Crow pose", I, B, 3, (3, 10), (3, 30), ["shoulders"], ["forearms", "abdominals", "triceps"], [],
          "Balancing on your hands with your knees resting on the backs of your upper arms. The first taste of weight on the hands.",

@@ -16,9 +16,9 @@ import java.time.LocalDate
 import java.time.temporal.TemporalAdjusters
 import java.time.temporal.ChronoUnit
 
-/** One muscle's sets in a period (ADR 0011): sets where it does the work, and sets it helps in. */
+/** One muscle's sets in a period: sets where it does the work, and sets it helps in. */
 data class MuscleSets(val muscle: Muscle, val direct: Int, val helping: Int) {
-    /** Sets where it does the work in full, sets it helps in as half (the app's convention, ADR 0011). */
+    /** Sets where it does the work in full, sets it helps in as half (the app's convention). */
     val weighted: Double get() = direct + helping / 2.0
 }
 
@@ -44,7 +44,7 @@ data class MuscleVolumeSummary(
     val isEmpty: Boolean get() = totalSets == 0
 }
 
-/** How recently a muscle was worked (ADR 0011, ADR 0012), in calendar days. */
+/** How recently a muscle was worked, in calendar days. */
 enum class RecentTier { WORKED, RECOVERING }
 
 /**
@@ -74,7 +74,7 @@ data class TrendBucket(
     val weeks: Double,
 )
 
-/** Sets per muscle from history and each exercise's muscles: its catalogue step's, or those chosen for an own exercise (ADR 0011, ADR 0014). Pure, nothing stored. */
+/** Sets per muscle from history and each exercise's muscles: its catalogue step's, or those chosen for an own exercise. Pure, nothing stored. */
 object MuscleVolume {
     /** Weekly sets at which the shades change: under 5, 5 to 9, 10 or more. */
     const val MID_SETS = 5
@@ -82,7 +82,7 @@ object MuscleVolume {
 
     /**
      * Sets from [start] to [end], both included. A set counts on its stored day; unreadable dates
-     * are skipped and warm-ups left out (ADR 0012), as the weekly review does. Every other set lands
+     * are skipped and warm-ups left out, as the weekly review does. Every other set lands
      * on the figure, in mobility, in other exercises or in intervals, so none is dropped.
      */
     fun build(
@@ -119,7 +119,7 @@ object MuscleVolume {
     }
 
     /**
-     * The muscles the catalogue's training steps name as doing the work (ADR 0011): the ones the
+     * The muscles the catalogue's training steps name as doing the work: the ones the
      * "Not worked" view can list. Muscles only ever named as helping, and those of mobility steps,
      * are left out, so the view never lists a muscle no training step aims at.
      */
@@ -136,7 +136,7 @@ object MuscleVolume {
     }
 
     /**
-     * Muscles worked recently (ADR 0012, section 4). A muscle is [RecentTier.RECOVERING] when sets
+     * Muscles worked recently. A muscle is [RecentTier.RECOVERING] when sets
      * rated 0 or 1 left ([Effort.isHard]) add up to at least one full set for it today or in the two
      * days before, and [RecentTier.WORKED] when any sets of work add up to one today or yesterday.
      * A set counts 1 for a muscle it mainly works and 0.5 for one that helps. Warm-ups, mobility and
@@ -182,8 +182,8 @@ object MuscleVolume {
     }
 
     /**
-     * A linked exercise uses its step's muscles, fixed (ADR 0007). Only an exercise with no step, or an
-     * unknown one, uses the muscles its owner chose (ADR 0014); with none chosen it is "other".
+     * A linked exercise uses its step's muscles, fixed. Only an exercise with no step, or an
+     * unknown one, uses the muscles its owner chose; with none chosen it is "other".
      */
     private fun targetOf(exercise: Exercise?): Target {
         val step = stepOf(exercise)
@@ -214,7 +214,7 @@ object MuscleVolume {
         summary.muscles.associate { it.muscle to tier(it.weighted / weeks) }
 
     /**
-     * The first day of each week or month the over-time view shows (#274, ADR 0015): weeks from the
+     * The first day of each week or month the over-time view shows (#274): weeks from the
      * user's [firstDay] for a month or three months, calendar months for a year or all time, the
      * first one complete and the last the one that contains [today]. [earliest] is the oldest date
      * with sets, for all time.

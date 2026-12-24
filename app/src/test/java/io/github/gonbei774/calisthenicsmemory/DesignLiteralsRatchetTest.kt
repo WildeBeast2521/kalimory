@@ -26,7 +26,7 @@ class DesignLiteralsRatchetTest {
         "fixedWidth" to Regex("""\.width\(\s*\d+(\.\d+)?\.dp\s*\)"""),
         "paddingDp" to Regex("""\.padding\([^)\n]*\d+(\.\d+)?\.dp"""),
         "alpha" to Regex("""\.copy\(alpha\s*="""),
-        "localComposable" to Regex("""private fun \w*(Row|Card|Header|Button)\("""),
+        "localComposable" to Regex("""(?:private|internal) fun \w*(Row|Card|Header|Button)\("""),
     )
 
     private fun counts(): Map<String, Int> = buildMap {

@@ -5,6 +5,7 @@ import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.gonbei774.calisthenicsmemory.data.AppDatabase
+import io.github.gonbei774.calisthenicsmemory.data.BodyWeight
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.TodoTask
 import kotlinx.coroutines.runBlocking
@@ -36,7 +37,7 @@ class BackupUserRowCountTest {
 
     @Test
     fun aListOfBodyWeightsAloneIsTheUsersDataToo() = runBlocking {
-        database.bodyWeightDao().insert(io.github.gonbei774.calisthenicsmemory.data.BodyWeight(date = "2026-11-11", weightG = 62_850))
+        database.bodyWeightDao().insert(BodyWeight(date = "2026-11-11", weightG = 62_850))
         assertEquals(1, database.backupDao().userRowCount())
     }
 }

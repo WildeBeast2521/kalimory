@@ -1,5 +1,11 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.today
 
+import io.github.gonbei774.calisthenicsmemory.data.canStart
+import io.github.gonbei774.calisthenicsmemory.ui.navigation.MenuScrim
+import io.github.gonbei774.calisthenicsmemory.ui.navigation.LocalMenuScrim
+import androidx.compose.ui.platform.testTag
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
+
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.RowGroup
 import io.github.gonbei774.calisthenicsmemory.ui.components.targetText
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
@@ -9,7 +15,6 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -18,14 +23,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -44,10 +46,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextOverflow
 import io.github.gonbei774.calisthenicsmemory.R
+import io.github.gonbei774.calisthenicsmemory.ui.screens.catalogue.icon
+import io.github.gonbei774.calisthenicsmemory.ui.screens.catalogue.glyph
+import io.github.gonbei774.calisthenicsmemory.data.review.family
 import io.github.gonbei774.calisthenicsmemory.data.Rotation
 import io.github.gonbei774.calisthenicsmemory.data.TodoTask
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Standard
@@ -62,11 +64,21 @@ import io.github.gonbei774.calisthenicsmemory.ui.screens.train.rememberProgramSu
 import io.github.gonbei774.calisthenicsmemory.ui.navigation.PrimaryDestination
 import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
 import io.github.gonbei774.calisthenicsmemory.ui.screens.train.lastDoneText
-import io.github.gonbei774.calisthenicsmemory.ui.theme.WorkoutNumerals
-import io.github.gonbei774.calisthenicsmemory.ui.components.workout.RollingNumber
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalSettingLink
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalListGroup
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalIconButton
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalLargeTopBar
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalProgressBar
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalStartFab
+import io.github.gonbei774.calisthenicsmemory.ui.navigation.WidthClass
+import io.github.gonbei774.calisthenicsmemory.ui.navigation.rememberWidthClass
+import io.github.gonbei774.calisthenicsmemory.ui.navigation.startActions
 import io.github.gonbei774.calisthenicsmemory.ui.theme.firstDayOfWeek
 import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel
 import kotlinx.coroutines.Dispatchers
@@ -77,9 +89,16 @@ import java.time.format.FormatStyle
 import io.github.gonbei774.calisthenicsmemory.util.rememberToday
 import io.github.gonbei774.calisthenicsmemory.data.v2.countsAsWork
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.isLargeFontScale
+import io.github.gonbei774.calisthenicsmemory.data.Exercise
+import io.github.gonbei774.calisthenicsmemory.data.catalogue.Catalogue
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.CairnSize
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalCairn
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalPatternGlyph
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.StoneKind
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.StoneSpec
 
 /**
- * Today (ADR 0004): the week at a glance, then the one thing to do next, then what else is
+ * Today: the week at a glance, then the one thing to do next, then what else is
  * waiting, then what was done today. Only the next thing is loud; the rest stays quiet.
  */
 @OptIn(ExperimentalFoundationApi::class)
@@ -150,6 +169,7 @@ fun TodayScreen(
     val exercisesById = remember(exercises) { exercises.associateBy { it.id } }
     val workoutLabel = stringResource(R.string.home_workout)
     val repsUnit = stringResource(R.string.unit_reps)
+    val repUnit = stringResource(R.string.unit_rep)
     val secondsUnit = stringResource(R.string.unit_seconds)
     // What a due exercise asks for (3 sets × 12 reps), when it has a target.
     @Composable
@@ -186,8 +206,10 @@ fun TodayScreen(
     }
     // The next program in the rotation, offered after what is due; nothing locks, and a day with a member done offers none.
     val rotationNote = stringResource(R.string.today_rotation_next)
-    val rotationProgramId = remember(programs, lastDone, today) {
-        Rotation.offer(Rotation.members(programs), lastDone.programStarts, today, java.time.ZoneId.systemDefault())
+    val rotationProgramId = remember(programs, programSummaries, lastDone, today) {
+        // A program with no exercises cannot be started, so it takes no turn here.
+        val startable = programs.filter { (programSummaries[it.id]?.exerciseCount ?: 0) > 0 }
+        Rotation.offer(Rotation.members(startable), lastDone.programStarts, today, java.time.ZoneId.systemDefault())
     }
     val rotationItems = listOfNotNull(
         rotationProgramId
@@ -226,89 +248,44 @@ fun TodayScreen(
                 pluralStringResource(R.plurals.todo_items_done, items.size, done, items.size), note = null, open = onOpenToDo,
             )
         }
+        if (!canStart(task.type, task.referenceId) { programSummaries[it]?.exerciseCount ?: 0 }) return@mapNotNull null
         name?.let { Item(icon, it, kind, note, exercises = if (task.type == TodoTask.TYPE_PROGRAM) programSummaries[task.referenceId]?.exerciseCount ?: 0 else 0) { onOpenTask(task) } }
     } + rotationItems
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .verticalScroll(rememberScrollState())
-            .padding(Spacing.l)
-            .padding(vertical = Spacing.s),
-        verticalArrangement = Arrangement.spacedBy(Spacing.xl),
-    ) {
-        // Date and title
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Text(
-                    today.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(locale)),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Text(
-                    stringResource(PrimaryDestination.TODAY.label),
-                    style = MaterialTheme.typography.displaySmall,
-                    color = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier.semantics { heading() },
-                )
-            }
-            IconButton(onClick = onOpenSettings) {
-                Icon(AppIcons.Settings, contentDescription = stringResource(R.string.settings), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        }
-
+    // The one thing to do next is the hero's, so what else is due leaves its card.
+    val heroFromDue = resumeItems.isEmpty() && dueItems.isNotEmpty()
+    val widthClass = rememberWidthClass()
+    // The week and the hero on one side, what else is waiting on the other (docs/ux.md).
+    val startPane: @Composable ColumnScope.() -> Unit = {
         val trainedThisWeek = week.count { it in trainedDays }
         val goal = viewModel.weeklyGoal.collectAsState().value
         // With a weekly goal the week counts against it ("2 of 4"), else against its seven days.
-        val weekSummary = when {
-            goal == null -> stringResource(R.string.weekly_goal_days, trainedThisWeek)
-            trainedThisWeek >= goal -> stringResource(R.string.today_week_goal_met, trainedThisWeek, goal)
-            else -> stringResource(R.string.today_week_summary, trainedThisWeek, goal)
-        }
+        val weekSummary = weekSummaryText(trainedThisWeek, goal)
         Column {
-            // The week's work as one big number: the anchor of the page.
-            // Interval work counts too: each work interval done is one set, as the summary counts it.
-            val setsThisWeek = remember(history, intervalHistory, week) {
-                TodayModel.setsInWeek(history, intervalHistory.map { it.record.date to it.completedSets }, week)
-            }
-            val setsLabel = pluralStringResource(R.plurals.today_week_sets, setsThisWeek)
-            Row(
-                verticalAlignment = Alignment.Bottom,
-                modifier = Modifier.clearAndSetSemantics { contentDescription = "$setsThisWeek $setsLabel" },
-            ) {
-                RollingNumber("$setsThisWeek", style = WorkoutNumerals.copy(fontSize = 64.sp, lineHeight = 68.sp), color = MaterialTheme.colorScheme.onBackground)
-                Text(
-                    setsLabel,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(start = Spacing.s, bottom = Spacing.m),
-                )
-            }
-            Spacer(Modifier.height(Spacing.m))
             val plannedDays = remember(week, todoTasks) { TodayModel.plannedDays(week, todoTasks) }
-            WeekStrip(week, trainedDays, today, locale, weekSummary, onDayClick = onOpenDay, planned = plannedDays)
+            val setsPerDay = remember(history, week) {
+                history.filter { it.countsAsWork }.groupingBy { runCatching { LocalDate.parse(it.date) }.getOrNull() }.eachCount()
+                    .mapNotNull { (d, n) -> d?.let { it to n } }.toMap()
+            }
+            WeekStrip(week, trainedDays, today, locale, weekSummary, onDayClick = onOpenDay, planned = plannedDays, sets = setsPerDay)
             Spacer(Modifier.height(Spacing.s))
-            val summaryText: @Composable (Modifier) -> Unit = { m ->
-                Text(weekSummary, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = m)
+            val reached = goal != null && trainedThisWeek >= goal
+            val bar: @Composable (Modifier) -> Unit = { m ->
+                if (goal != null) KalProgressBar({ (trainedThisWeek.toFloat() / goal).coerceIn(0f, 1f) }, m)
             }
-            val reviewButton: @Composable () -> Unit = {
-                FilledTonalButton(onClick = onOpenWeeklyReview) { Text(stringResource(R.string.weekly_review_open)) }
-            }
-            // With a large font the button takes its own line, so the summary keeps its width.
-            if (isLargeFontScale()) {
-                summaryText(Modifier)
-                reviewButton()
+            // The goal's words sit beside its bar; large text gives each its own line.
+            if (goal == null || isLargeFontScale()) {
+                bar(Modifier.fillMaxWidth())
+                WeekGoalLine(weekSummary, reached)
             } else {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    summaryText(Modifier.weight(1f))
-                    reviewButton()
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                    bar(Modifier.weight(1f))
+                    WeekGoalLine(weekSummary, reached)
                 }
             }
         }
 
         // The one thing to do next.
-        val heroFromDue = resumeItems.isEmpty() && dueItems.isNotEmpty()
         when {
             resumeItems.isNotEmpty() -> resumeItems.first().let {
                 HeroCard(
@@ -322,6 +299,10 @@ fun TodayScreen(
                     rungs = it.exercises, secondaryLabel = startSheetLabel, onSecondary = { showStartSheet = true },
                 )
             }
+            doneToday.isNotEmpty() && rotationItems.isEmpty() -> {
+                val n = doneToday.flatMap { it.second }.count { it.countsAsWork }
+                AllDoneCard(n, pluralStringResource(R.plurals.set_count, n, n))
+            }
             else -> HeroCard(
                 stringResource(R.string.today_nothing_planned), stringResource(R.string.today_start_workout), stringResource(R.string.today_start_workout_detail),
                 stringResource(R.string.today_start), AppIcons.Workout, onClick = { showStartSheet = true },
@@ -330,7 +311,8 @@ fun TodayScreen(
         if (resumeItems.size > 1) {
             RowGroup { resumeItems.drop(1).forEach { TodayRow(it.icon, it.name, it.kind, trailing = AppIcons.Play, onClick = it.open) } }
         }
-
+    }
+    val endPane: @Composable ColumnScope.() -> Unit = {
         // What else is due; the hero already shows the first when nothing waits to be resumed.
         val otherDue = if (heroFromDue) dueItems.drop(1) else dueItems
         if (otherDue.isNotEmpty() || !heroFromDue) {
@@ -343,7 +325,7 @@ fun TodayScreen(
             }
         }
 
-        // What to train from the user's progressions (ADR 0005, decision 5): suggestions only.
+        // What to train from the user's progressions: suggestions only.
         val showSuggestions by viewModel.showSuggestions.collectAsState()
         val dismissals by viewModel.dismissals.collectAsState()
         val unfollowed by viewModel.unfollowedChains.collectAsState()
@@ -389,47 +371,118 @@ fun TodayScreen(
             ) {
                 Column(Modifier.padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
                     // Today's totals first: sets, then reps and time held where there are any. Warm-ups
-                    // are listed below but not counted (ADR 0012).
+                    // are listed below but not counted.
                     val todaySets = doneToday.flatMap { it.second }.filter { it.countsAsWork }
                     val reps = todaySets.filter { exercisesById[it.exerciseId]?.type == "Dynamic" }.sumOf { it.valueRight + (it.valueLeft ?: 0) }
                     val held = todaySets.filter { exercisesById[it.exerciseId]?.type == "Isometric" }.sumOf { it.valueRight + (it.valueLeft ?: 0) }
                     val totals = buildList {
                         add(pluralStringResource(R.plurals.set_count, todaySets.size, todaySets.size))
-                        if (reps > 0) add(stringResource(R.string.value_with_unit, reps, repsUnit))
+                        if (reps > 0) add(stringResource(R.string.value_with_unit, reps, if (reps == 1) repUnit else repsUnit))
                         if (held > 0) add(stringResource(R.string.value_with_unit, held, secondsUnit))
                     }
                     Text(totals.joinToString(", "), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurface)
                     doneToday.forEach { (exerciseId, sets) ->
                         val name = exerciseNames[exerciseId] ?: return@forEach
-                        val values = sets.map { set -> set.valueLeft?.let { stringResource(R.string.side_values_short, set.valueRight, it) } ?: set.valueRight.toString() }
-                        DoneRow(name, values)
+                        DoneRow(name, exercisesById[exerciseId], sets.map { it.countsAsWork })
                     }
                 }
             }
         }
+
+        // Mondays it is promoted by sitting first; here it is the last row.
+        KalListGroup(count = 1) { _, shapes ->
+            KalSettingLink(stringResource(R.string.weekly_review_open), shapes, onOpenWeeklyReview)
+        }
+    }
+    val spacing = Arrangement.spacedBy(Spacing.xl)
+    val showFab = widthClass == WidthClass.Compact
+    var fabOpen by remember { mutableStateOf(false) }
+    val topBar = androidx.compose.material3.TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val dateText = today.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(locale))
+    val pageScroll = rememberScrollState()
+    val fabVisible = rememberHiddenOnScrollDown(pageScroll)
+    val menuScrim = LocalMenuScrim.current
+    androidx.compose.runtime.DisposableEffect(showFab && fabOpen) {
+        menuScrim.value = if (showFab && fabOpen) ({ fabOpen = false }) else null
+        onDispose { menuScrim.value = null }
+    }
+
+    Box(Modifier.fillMaxSize()) {
+    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).nestedScroll(topBar.nestedScrollConnection)) {
+    KalLargeTopBar(
+        title = stringResource(PrimaryDestination.TODAY.label),
+        scrollBehavior = topBar,
+        subtitle = dateText,
+        actions = { KalIconButton(AppIcons.Settings, stringResource(R.string.settings), onOpenSettings) },
+    )
+    Box(Modifier.weight(1f).fillMaxWidth()) {
+        if (widthClass >= WidthClass.Expanded) {
+            Row(Modifier.fillMaxSize().padding(horizontal = Spacing.l), horizontalArrangement = Arrangement.spacedBy(Spacing.xl)) {
+                Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(vertical = Spacing.l), verticalArrangement = spacing, content = startPane)
+                Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(vertical = Spacing.l), verticalArrangement = spacing, content = endPane)
+            }
+        } else {
+            Column(Modifier.fillMaxSize().wrapContentWidth(Alignment.CenterHorizontally), horizontalAlignment = Alignment.CenterHorizontally) {
+                Column(
+                    Modifier.widthIn(max = 640.dp).fillMaxSize().verticalScroll(pageScroll)
+                        .padding(Spacing.l).padding(top = Spacing.s, bottom = if (showFab) FAB_CLEARANCE else Spacing.s),
+                    verticalArrangement = spacing,
+                ) { startPane(); endPane() }
+            }
+        }
+    }
+    }
+        // Over the whole page, top bar included, so the menu's items never sit on top of readable text.
+        if (showFab && fabOpen) MenuScrim({ fabOpen = false }, Modifier.matchParentSize())
+        if (showFab) {
+            KalStartFab(
+                startActions(onStartWorkout, onStartProgram, onStartInterval, onLogPast),
+                fabOpen, { fabOpen = it }, stringResource(R.string.today_start),
+                Modifier.align(Alignment.BottomEnd).padding(Spacing.l),
+                visible = fabVisible,
+            )
+        }
     }
 }
 
+/** True until the page is scrolled down; scrolling back up, or reaching the top, brings it back. */
 @Composable
-private fun DoneRow(name: String, values: List<String>) {
-    Column(Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = "$name: ${values.joinToString(", ")}" }) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(name, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
-            TallyMarks(values.size, MaterialTheme.colorScheme.primary)
+private fun rememberHiddenOnScrollDown(scroll: androidx.compose.foundation.ScrollState): Boolean {
+    var visible by remember { mutableStateOf(true) }
+    androidx.compose.runtime.LaunchedEffect(scroll) {
+        var last = scroll.value
+        androidx.compose.runtime.snapshotFlow { scroll.value }.collect {
+            if (it != last) visible = it < last || it == 0
+            last = it
         }
-        Spacer(Modifier.height(Spacing.s))
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-            values.forEach { value ->
-                Surface(shape = MaterialTheme.shapes.small, color = MaterialTheme.colorScheme.secondaryContainer) {
-                    Text(
-                        value,
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onSecondaryContainer,
-                        modifier = Modifier.padding(horizontal = Spacing.m, vertical = Spacing.xs),
-                    )
-                }
-            }
-        }
+    }
+    return visible
+}
+
+/** Room under the last row so the Start button never covers it. */
+private val FAB_CLEARANCE = 96.dp
+
+/** One exercise done today: its movement glyph, name, a small cairn and the count of working sets. */
+@Composable
+private fun DoneRow(name: String, exercise: Exercise?, sets: List<Boolean>) {
+    val working = sets.count { it }
+    val count = pluralStringResource(R.plurals.set_count, working, working)
+    val family = exercise?.catalogId?.let { Catalogue.step(it) }
+        ?.let { Catalogue.chain(it.chainId) }?.pattern?.family()
+    Row(
+        Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = "$name: $count" },
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.m),
+    ) {
+        if (family != null) KalPatternGlyph(family.glyph(), family.icon(), size = 32.dp)
+        Text(name, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
+        KalCairn(
+            sets.mapIndexed { i, work -> StoneSpec(i + 1L, if (work) StoneKind.Work else StoneKind.WarmUp) },
+            description = "",
+            cairnSize = CairnSize.Small,
+            maxHeight = 40.dp,
+        )
+        Text(count, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -451,6 +504,9 @@ internal fun SuggestionRow(suggestion: Suggestion, onStart: () -> Unit, onDismis
                     target,
                     trailing = if (suggestion.exercise != null) AppIcons.Play else AppIcons.Forward,
                     note = note,
+                    glyph = suggestion.chain.pattern.family().let { family ->
+                        { KalPatternGlyph(family.glyph(), family.icon()) }
+                    },
                     onClick = onStart,
                 )
             }
@@ -460,10 +516,24 @@ internal fun SuggestionRow(suggestion: Suggestion, onStart: () -> Unit, onDismis
         }
         val reason = suggestion.reason
         if (reason is SuggestionReason.Stalled && suggestion.exercise != null) {
-            OutlinedButton(
-                onClick = { onStartLighter(reason.lighter) },
-                modifier = Modifier.padding(start = Spacing.m),
-            ) { Text(stringResource(R.string.suggestion_lighter_session, standardText(reason.lighter, suggestion.step.kind))) }
+            KalOutlinedButton(stringResource(R.string.suggestion_lighter_session, standardText(reason.lighter, suggestion.step.kind)), { onStartLighter(reason.lighter) }, modifier = Modifier.padding(start = Spacing.m))
         }
     }
+}
+
+/** The week in words; a goal reached says so with a check as well. */
+@androidx.compose.runtime.Composable
+internal fun WeekGoalLine(summary: String, reached: Boolean, modifier: Modifier = Modifier) {
+    Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+        if (reached) Icon(AppIcons.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.testTag("goalReached"))
+        Text(summary, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+/** "2 of 4" against a weekly goal, else the days trained; Today and the summary say it the same way. */
+@androidx.compose.runtime.Composable
+fun weekSummaryText(trained: Int, goal: Int?): String = when {
+    goal == null -> stringResource(R.string.weekly_goal_days, trained)
+    trained >= goal -> stringResource(R.string.today_week_goal_met, trained, goal)
+    else -> stringResource(R.string.today_week_summary, trained, goal)
 }

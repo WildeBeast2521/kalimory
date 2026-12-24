@@ -5,11 +5,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
-import androidx.compose.ui.graphics.lerp
 
 /**
  * What the colours mean in training, on top of the Material roles, so the same state always looks
- * the same: spruce is done, brass is now, a cool stone is rest, and the track is what is still
+ * the same: ember is done, gold is now, glacier is rest, and the track is what is still
  * ahead. Crimson is only for destructive actions and warnings, never for a muscle or a state.
  * Every value derives from the colour scheme, so it follows dynamic colour and Light, Dark and AMOLED.
  */
@@ -18,7 +17,7 @@ object TrainingColors {
     val done: Color @Composable get() = MaterialTheme.colorScheme.primary
 
     /** The set, step or countdown that is happening now. */
-    val now: Color @Composable get() = MaterialTheme.colorScheme.tertiary
+    val now: Color @Composable get() = MaterialTheme.colorScheme.nowTone()
 
     /** Rest between sets. */
     val rest: Color @Composable get() = MaterialTheme.colorScheme.restTone()
@@ -31,18 +30,15 @@ object TrainingColors {
     fun muscle(level: Int): Color = MaterialTheme.colorScheme.muscleShade(level)
 }
 
-/** Slate for rest, in Light and Dark. Mixed with the scheme's secondary so it stays quiet and follows dynamic colour. */
-private val RestSlateLight = Color(0xFF3F657D)
-private val RestSlateDark = Color(0xFF9CBFD6)
+// Compatibility until the workout screens use the phase colours in KalColors: "now" is a gold, which
+// reaches 4.5:1 on every surface (TrainingColorsTest).
+private val NowGoldLight = Color(0xFF855D00)
+private val NowGoldDark = Color(0xFFE19F00)
 
-/**
- * Rest is cooler than the secondary stone green, so a rest dial no longer looks like a disabled
- * one, and stays far from brass (now) and spruce (done). Reaches 4.5:1 on every surface (TrainingColorsTest).
- */
-internal fun ColorScheme.restTone(): Color {
-    val dark = background.luminanceIsLow()
-    return lerp(secondary, if (dark) RestSlateDark else RestSlateLight, 0.5f)
-}
+internal fun ColorScheme.nowTone(): Color = if (background.luminanceIsLow()) NowGoldDark else NowGoldLight
+
+/** Rest is the glacier blue (tertiary), the cool half of the ember and glacier pair. */
+internal fun ColorScheme.restTone(): Color = tertiary
 
 private fun Color.luminanceIsLow() = (red * 0.2126f + green * 0.7152f + blue * 0.0722f) < 0.5f
 

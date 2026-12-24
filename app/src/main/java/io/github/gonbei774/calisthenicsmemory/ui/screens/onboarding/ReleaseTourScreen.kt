@@ -1,5 +1,9 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.onboarding
 
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalButton
+
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -18,9 +22,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -70,7 +72,7 @@ fun ReleaseTourScreen(
             .padding(horizontal = Spacing.l, vertical = Spacing.m),
     ) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-            if (!last) OutlinedButton(onClick = onClose) { Text(stringResource(R.string.guide_skip)) }
+            if (!last) KalOutlinedButton(stringResource(R.string.guide_skip), onClose)
             else Spacer(Modifier.height(Spacing.xxxl))
         }
         Box(Modifier.weight(1f)) {
@@ -92,20 +94,11 @@ fun ReleaseTourScreen(
         PageDots(pager.currentPage, pages.size)
         Spacer(Modifier.height(Spacing.l))
         if (last) {
-            Button(onClick = onClose, modifier = Modifier.fillMaxWidth().heightIn(min = Spacing.xxxl + Spacing.s)) {
-                Text(stringResource(R.string.tour_done), style = MaterialTheme.typography.titleMedium)
-            }
+            KalButton(stringResource(R.string.tour_done), onClose, modifier = Modifier.fillMaxWidth().heightIn(min = Spacing.xxxl + Spacing.s))
             Spacer(Modifier.height(Spacing.s))
-            OutlinedButton(onClick = onAllChanges, modifier = Modifier.fillMaxWidth().heightIn(min = Spacing.xxxl + Spacing.s)) {
-                Text(stringResource(R.string.tour_all_changes), style = MaterialTheme.typography.titleMedium)
-            }
+            KalOutlinedButton(stringResource(R.string.tour_all_changes), onAllChanges, modifier = Modifier.fillMaxWidth().heightIn(min = Spacing.xxxl + Spacing.s))
         } else {
-            Button(
-                onClick = { scope.launch { pager.animateScrollToPage(pager.currentPage + 1) } },
-                modifier = Modifier.fillMaxWidth().heightIn(min = Spacing.xxxl + Spacing.s),
-            ) {
-                Text(stringResource(R.string.guide_next), style = MaterialTheme.typography.titleMedium)
-            }
+            KalButton(stringResource(R.string.guide_next), { scope.launch { pager.animateScrollToPage(pager.currentPage + 1) } }, modifier = Modifier.fillMaxWidth().heightIn(min = Spacing.xxxl + Spacing.s))
         }
     }
 }

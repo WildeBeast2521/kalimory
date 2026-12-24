@@ -1,6 +1,8 @@
 package io.github.gonbei774.calisthenicsmemory
 
 import android.app.Application
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
@@ -15,6 +17,7 @@ import io.github.gonbei774.calisthenicsmemory.ui.screens.year.YearScreen
 import io.github.gonbei774.calisthenicsmemory.ui.theme.CalisthenicsMemoryTheme
 import io.github.gonbei774.calisthenicsmemory.util.AppClock
 import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel
+import java.util.Locale
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -59,14 +62,16 @@ class YearScreenTest {
             CalisthenicsMemoryTheme { YearScreen(viewModel, onNavigateBack = {}, onOpenDay = { opened = it }) }
         }
         val today = AppClock.today()
-        val label = today.month.getDisplayName(TextStyle.FULL_STANDALONE, java.util.Locale.getDefault()) + " " + today.year
+        val label = today.month.getDisplayName(TextStyle.FULL_STANDALONE, Locale.getDefault()) + " " + today.year
         val day = context.resources.getQuantityString(R.plurals.set_count, 1, 1)
         rule.waitUntil(10_000) { rule.onAllNodesWithText(label).fetchSemanticsNodes().isNotEmpty() }
         // The newest month starts open: its day row is there, and tapping it opens that day.
-        rule.onAllNodesWithText(day).onFirst().performClick()
+        // The legend says "1 set" too; the day row is the one that can be tapped.
+        val dayRow = hasText(day) and hasClickAction()
+        rule.onAllNodes(dayRow).onFirst().performClick()
         assertEquals(today, opened)
         // The month header closes it again.
         rule.onNodeWithText(label).performClick()
-        rule.waitUntil(5_000) { rule.onAllNodesWithText(day).fetchSemanticsNodes().isEmpty() }
+        rule.waitUntil(5_000) { rule.onAllNodes(dayRow).fetchSemanticsNodes().isEmpty() }
     }
 }

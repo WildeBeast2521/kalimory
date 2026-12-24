@@ -51,3 +51,27 @@ timer
 today fill
 upload
 warning
+
+# Movement-pattern glyphs (docs/ux.md)
+arrow_upward
+arrow_downward
+directions_walk
+adjust
+bolt
+self_improvement
+balance
+wallpaper
+contrast
+animation
+lightbulb
+speed
+local_fire_department
+bug_report
+air
+flag
+volume_up
+flashlight_on
+new_releases
+help
+# Not listed: accessibility_new chevron_left monitor_weight pause stairs undo were edited by hand.
+# The fetch script removes every ms_* file, so restore those from git after running it.

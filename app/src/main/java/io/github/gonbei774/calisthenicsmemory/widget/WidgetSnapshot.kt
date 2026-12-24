@@ -36,7 +36,13 @@ data class WidgetRotationEntry(val id: Long, val name: String, val lastStart: Lo
 
 /** What the widget needs from the database, so it never opens the database itself. */
 @Serializable
-data class WidgetSnapshot(val todos: List<WidgetTodo> = emptyList(), val rotation: List<WidgetRotationEntry> = emptyList()) {
+data class WidgetSnapshot(
+    val todos: List<WidgetTodo> = emptyList(),
+    val rotation: List<WidgetRotationEntry> = emptyList(),
+    /** Sets of work on [setsDate], for the widget's small cairn; shown only while that is still today. */
+    val setsToday: Int = 0,
+    val setsDate: String? = null,
+) {
     /** What to start next: the first To Do due on [today], else the rotation's next program, else nothing. */
     fun nextUp(today: LocalDate, zone: ZoneId): WidgetTarget? {
         todos.firstOrNull {

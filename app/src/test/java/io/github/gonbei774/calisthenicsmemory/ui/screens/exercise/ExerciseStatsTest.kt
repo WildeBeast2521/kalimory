@@ -2,6 +2,7 @@ package io.github.gonbei774.calisthenicsmemory.ui.screens.exercise
 
 import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySet
 import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySource
+import org.junit.Assert
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -36,5 +37,23 @@ class ExerciseStatsTest {
         val stats = ExerciseStats.of(listOf(set("2026-03-09", 1, 8, left = 6)))
         assertEquals(listOf(6), stats.days.single().values)
         assertEquals(8, stats.best)
+    }
+
+    @Test fun `the best tile agrees with the list of bests when a weighted set was higher`() {
+        val stats = ExerciseStats.of(listOf(set("2026-09-01", 1, 3), set("2026-09-02", 1, 12).copy(weightG = 10_000)))
+        Assert.assertEquals(3, stats.best)
+        Assert.assertEquals(3, stats.bests.first().value)
+    }
+
+    @Test fun `an exercise never done plain shows its best with the load`() {
+        val stats = ExerciseStats.of(listOf(set("2026-09-01", 1, 12).copy(weightG = 5_000), set("2026-09-02", 1, 12).copy(weightG = 10_000)))
+        assertEquals(12, stats.best)
+        assertEquals(10_000, stats.bestWeightG)
+        assertNull(stats.bestAssistanceG)
+    }
+
+    @Test fun `two workouts on one day are two rows, newest first`() {
+        val stats = ExerciseStats.of(listOf(set("2026-03-09", 1, 12).copy(time = "07:00"), set("2026-03-09", 1, 9).copy(time = "18:30")))
+        assertEquals(listOf(listOf(9), listOf(12)), stats.days.map { it.values })
     }
 }

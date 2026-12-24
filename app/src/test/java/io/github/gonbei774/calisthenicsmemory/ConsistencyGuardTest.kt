@@ -12,7 +12,9 @@ import java.io.File
 class ConsistencyGuardTest {
 
     private val main = File("src/main").let { if (it.exists()) it else File("app/src/main") }
-    private val kotlin = main.resolve("java").walkTopDown().filter { it.extension == "kt" }.toList()
+    // ui/design is the design system itself; these guards are about how the screens use it.
+    private val kotlin = main.resolve("java").walkTopDown()
+        .filter { it.extension == "kt" && "/ui/design/" !in it.invariantSeparatorsPath }.toList()
     private fun uses(pattern: Regex, except: Set<String> = emptySet()) =
         kotlin.filter { it.name !in except && pattern.containsMatchIn(it.readText()) }.map { it.name }
 
@@ -22,7 +24,7 @@ class ConsistencyGuardTest {
     }
 
     // ---- The button scheme (docs/ux.md): filled primary, tonal for helpers, outlined for quiet actions,
-    // DestructiveButton, and a text button only in a dialog's action slots. ----
+    // KalDestructiveButton, and a text button only in a dialog's action slots. ----
 
     /** Index of the bracket that closes the one opening at [open]; the text is not parsed, so brackets inside strings count. */
     private fun closing(text: String, open: Int): Int {
@@ -59,7 +61,7 @@ class ConsistencyGuardTest {
             Regex("""\b(confirmButton|dismissButton)\s*=\s*\{""").findAll(text).mapNotNull { m ->
                 val slot = text.substring(m.range.last, closing(text, m.range.last))
                 val first = Regex("""\b(Outlined|FilledTonal|Text|Elevated|Destructive)?Button\(""").find(slot)?.value
-                val ok = if (m.groupValues[1] == "confirmButton") first == "Button(" || first == "DestructiveButton(" else first == "OutlinedButton(" || first == "DestructiveButton("
+                val ok = if (m.groupValues[1] == "confirmButton") first == "Button(" else first == "OutlinedButton("
                 file.name.takeIf { first != null && !ok }
             }.toList()
         }.distinct()
@@ -78,9 +80,9 @@ class ConsistencyGuardTest {
     }
 
     @Test fun `a button keeps the theme's colours and border`() {
-        // Only an error colour (a destructive confirm) may be set by hand; WorkoutPrimaryButton and DestructiveButton
-        // are the two components that own their look.
-        val owners = setOf("WorkoutKit.kt", "DestructiveButton.kt")
+        // Only an error colour (a destructive confirm) may be set by hand; WorkoutPrimaryButton owns
+        // its look.
+        val owners = setOf("WorkoutKit.kt")
         val call = Regex("""\b(Outlined|FilledTonal|Text|Elevated)?Button\(""")
         val offenders = kotlin.filter { it.name !in owners }.flatMap { file ->
             val text = file.readText()
@@ -144,7 +146,7 @@ class ConsistencyGuardTest {
 
     @Test fun `a corner radius the theme already has comes from the theme`() {
         // 8, 12, 16, 20 and 28 dp are the theme's shapes; the numbers drifted when each screen set its own.
-        val offenders = uses(Regex("""RoundedCornerShape\((8|12|16|20|28)\.dp\)"""), except = setOf("Shapes.kt"))
+        val offenders = uses(Regex("""RoundedCornerShape\((8|12|16|20|28)\.dp\)"""), except = setOf("Shapes.kt", "KalShapes.kt"))
         assertTrue("Use MaterialTheme.shapes instead: $offenders", offenders.isEmpty())
     }
 
@@ -180,9 +182,9 @@ class ConsistencyGuardTest {
         assertTrue("Put the action in RowMenu instead: $offenders", offenders.isEmpty())
     }
 
-    @Test fun `an on-off setting is a SwitchRow, not a switch built by hand`() {
-        val offenders = uses(Regex("""(?<![A-Za-z])Switch\("""), except = setOf("SwitchRow.kt", "SettingRows.kt"))
-        assertTrue("Use SwitchRow or SettingSwitchRow instead: $offenders", offenders.isEmpty())
+    @Test fun `an on-off setting is a KalSwitchRow, not a switch built by hand`() {
+        val offenders = uses(Regex("""(?<![A-Za-z])Switch\("""), except = setOf("SettingRows.kt"))
+        assertTrue("Use KalSwitchRow or SettingSwitchRow instead: $offenders", offenders.isEmpty())
     }
 
     @Test fun `an exercise's badges come from ExerciseBadges`() {
@@ -219,11 +221,11 @@ class ConsistencyGuardTest {
 
     @Test fun `start buttons are the shared pill, not small rectangles`() {
         val offenders = uses(Regex("""R\.string\.(todo_start_button|interval_start|program_list_start)\b"""))
-        assertTrue("Use StartButton: $offenders", offenders.isEmpty())
+        assertTrue("Use the shared KalButton for Start: $offenders", offenders.isEmpty())
     }
 
     @Test fun `user-visible text comes from string resources, not literals`() {
-        // Every user-visible string is a resource (AGENTS.md), so all ten languages get it. Proper
+        // Every user-visible string is a resource, so all ten languages get it. Proper
         // names stay as they are.
         val names = setOf("WildeBeast2521", "Gonbei774")
         val literal = Regex("""(?:\bText\(\s*|\btext\s*=\s*)"([^"]*)"""")

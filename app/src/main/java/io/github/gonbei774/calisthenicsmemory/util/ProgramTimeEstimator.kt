@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.util
 
+import io.github.gonbei774.calisthenicsmemory.data.WorkoutPreferences
 import io.github.gonbei774.calisthenicsmemory.data.isOtherSide
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.IntervalProgram
@@ -7,20 +8,19 @@ import io.github.gonbei774.calisthenicsmemory.data.ProgramExercise
 import io.github.gonbei774.calisthenicsmemory.data.ProgramExecutionSession
 import io.github.gonbei774.calisthenicsmemory.data.ProgramLoop
 import io.github.gonbei774.calisthenicsmemory.data.ProgramWorkoutSet
-import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySet
 import kotlin.math.roundToInt
 
 /**
- * プログラムの推定所要時間を算出する。
+ * Estimates how long a program takes:
  *
- * 計算内訳:
- *   - 各セットの作業時間
- *       Isometric: targetValue 秒
+ * the sum of
+ *   - the work time of each set
+ *       hold sets: targetValue seconds
  *       Dynamic: targetValue × (exercise.repDuration ?: DEFAULT_DYNAMIC_REP_SECONDS)
  *       An entry with no target (targetValue 0) adds no work time, only its countdowns and rests.
- *   - 各セット前の開始前カウントダウン（有効時のみ加算）
- *   - 各セット後の intervalSeconds と loopRestAfterSeconds
- *   - 最後のセット後のインターバル／ラウンド休憩は差し引く（実際には発生しないため）
+ *   - the countdown before each set (when enabled)
+ *   - intervalSeconds and loopRestAfterSeconds after each set
+ *   - minus the rest after the very last set, which does not happen
  */
 object ProgramTimeEstimator {
     private const val DEFAULT_DYNAMIC_REP_SECONDS = 3
@@ -41,25 +41,7 @@ object ProgramTimeEstimator {
         startCountdownSeconds: Int
     ): Int {
         val pairs = programExercises.mapNotNull { pe -> exerciseMap[pe.exerciseId]?.let { pe to it } }
-        return estimateSeconds(ProgramSetPlanner.plan(pairs, loops, emptyMap(), prefill = false), pairs, startCountdownSeconds)
-    }
-
-    /**
-     * The estimate for the next run of a program, as its start screen will show it: with prefill
-     * on, exercises take their last session's sets and values. The Train and To Do lists use this,
-     * so a program shows the same time in the list and when it opens.
-     */
-    suspend fun estimateNextRunSeconds(
-        programExercises: List<ProgramExercise>,
-        loops: List<ProgramLoop>,
-        exerciseMap: Map<Long, Exercise>,
-        startCountdownSeconds: Int,
-        prefill: Boolean,
-        latestSession: suspend (exerciseId: Long) -> List<HistorySet>,
-    ): Int {
-        val pairs = programExercises.mapNotNull { pe -> exerciseMap[pe.exerciseId]?.let { pe to it } }
-        val previous = pairs.map { it.second.id }.distinct().associateWith { latestSession(it) }
-        return estimateSeconds(ProgramSetPlanner.plan(pairs, loops, previous, prefill), pairs, startCountdownSeconds)
+        return estimateSeconds(ProgramSetPlanner.plan(pairs, loops, emptyMap()), pairs, startCountdownSeconds)
     }
 
     /**
@@ -77,7 +59,7 @@ object ProgramTimeEstimator {
      * The start countdown a program run adds before each set, as the user set it. Every screen
      * estimates with it, so one program shows the same time everywhere.
      */
-    fun startCountdownSeconds(preferences: io.github.gonbei774.calisthenicsmemory.data.WorkoutPreferences): Int =
+    fun startCountdownSeconds(preferences: WorkoutPreferences): Int =
         preferences.effectiveStartCountdown()
 
     fun formatMinutes(seconds: Int): Int =

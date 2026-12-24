@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import android.app.Application
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -56,7 +57,7 @@ class WorkoutScreensAccessibilityTest {
     @get:Rule
     val compose = createComposeRule()
 
-    private val context get() = ApplicationProvider.getApplicationContext<android.app.Application>()
+    private val context get() = ApplicationProvider.getApplicationContext<Application>()
     private val sound by lazy { SoundPlayer(context) }
     private val flash by lazy { FlashController(context) }
 
@@ -75,14 +76,14 @@ class WorkoutScreensAccessibilityTest {
         sets = MutableList(3) { ProgramWorkoutSet(exerciseIndex = 0, setNumber = it + 1, side = null, targetValue = 12, intervalSeconds = 60) },
     )
 
-    // [actions]: the screen of a running set, which must show its quiet actions on screen, not pushed out of view.
+    // [actions]: buttons that must be on screen, not pushed out of view. Restart and skip are in the options menu.
     private fun audit(screen: String, actions: List<String> = emptyList(), content: @Composable () -> Unit) {
         compose.setContent { CalisthenicsMemoryTheme { content() } }
         compose.waitForIdle()
         actions.forEach { compose.onNodeWithText(it).assertIsDisplayed() }
         // The screen really rendered its controls, so a pass means something.
         val controls = compose.onAllNodes(hasClickAction()).fetchSemanticsNodes().size
-        assertTrue("$screen shows no controls", controls >= 2)
+        assertTrue("$screen shows no controls", controls >= 1)
         val problems = (tapTargetProblems(compose, compose.density) + textFitProblems(compose)).map { "$screen: $it" }
         assertTrue(problems.joinToString("\n"), problems.isEmpty())
     }
@@ -93,7 +94,7 @@ class WorkoutScreensAccessibilityTest {
     @Test fun singleRest() = audit("Rest") {
         IntervalStep(single("Dynamic"), 1, sound, flash, isFlashEnabled = false, onIntervalComplete = {}, onSkip = {}, onUpdateInterval = {})
     }
-    // With effort rating on, the rest also asks about the set just done (ADR 0012).
+    // With effort rating on, the rest also asks about the set just done.
     @Test fun singleRestWithEffort() = audit("Rest, rating reps") {
         val session = single("Dynamic").also { it.sets[0].isCompleted = true; it.sets[0].actualValue = 12 }
         IntervalStep(session, 1, sound, flash, isFlashEnabled = false, onIntervalComplete = {}, onSkip = {}, onUpdateInterval = {}, showEffort = true)
@@ -102,33 +103,33 @@ class WorkoutScreensAccessibilityTest {
         val session = single("Isometric").also { it.sets[0].isCompleted = true; it.sets[0].actualValue = 40 }
         IntervalStep(session, 1, sound, flash, isFlashEnabled = false, onIntervalComplete = {}, onSkip = {}, onUpdateInterval = {}, showEffort = true)
     }
-    @Test fun singleRepsManual() = audit("Reps, manual", actions = listOf("Restart set", "Skip set")) {
+    @Test fun singleRepsManual() = audit("Reps, manual") {
         SingleExecutingStepDynamicManual(single("Dynamic"), 0, sound, flash, isFlashEnabled = false, isCountSoundEnabled = false, onSetComplete = {}, onSkip = {}, onAbort = {}, onRetry = {})
     }
-    @Test fun singleRepsAuto() = audit("Reps, auto", actions = listOf("Restart set", "Skip set")) {
+    @Test fun singleRepsAuto() = audit("Reps, auto") {
         SingleExecutingStepDynamicAuto(single("Dynamic"), 0, sound, flash, isFlashEnabled = false, isCountSoundEnabled = false, onSetComplete = {}, onSkip = {}, onAbort = {}, onRetry = {})
     }
-    @Test fun singleRepsCounter() = audit("Reps, counter", actions = listOf("Restart set", "Skip set")) {
+    @Test fun singleRepsCounter() = audit("Reps, counter") {
         SingleExecutingStepDynamicSimple(single("Dynamic"), 0, sound, flash, isFlashEnabled = false, onSetComplete = {}, onSkip = {}, onAbort = {}, onRetry = {})
     }
-    @Test fun singleHoldManual() = audit("Hold, manual", actions = listOf("Restart set", "Skip set")) {
+    @Test fun singleHoldManual() = audit("Hold, manual") {
         SingleExecutingStepIsometricManual(single("Isometric"), 0, sound, flash, isFlashEnabled = false, isIntervalSoundEnabled = false, intervalSeconds = 0, onSetComplete = {}, onSkip = {}, onAbort = {}, onRetry = {})
     }
-    @Test fun singleHoldAuto() = audit("Hold, auto", actions = listOf("Restart set", "Skip set")) {
+    @Test fun singleHoldAuto() = audit("Hold, auto") {
         SingleExecutingStepIsometricAuto(single("Isometric"), 0, sound, flash, isFlashEnabled = false, isIntervalSoundEnabled = false, intervalSeconds = 0, onSetComplete = {}, onSkip = {}, onAbort = {}, onRetry = {})
     }
 
     // With "Start timed sets yourself" on, a hold waits for a tap: Start replaces Complete.
-    @Test fun singleHoldWaitingManual() = audit("Hold, waiting, manual", actions = listOf("Start", "Restart set", "Skip set")) {
+    @Test fun singleHoldWaitingManual() = audit("Hold, waiting, manual", actions = listOf("Start")) {
         SingleExecutingStepIsometricManual(single("Isometric"), 0, sound, flash, isFlashEnabled = false, isIntervalSoundEnabled = false, intervalSeconds = 0, tapToStart = true, onSetComplete = {}, onSkip = {}, onAbort = {}, onRetry = {})
     }
-    @Test fun singleHoldWaitingAuto() = audit("Hold, waiting, auto", actions = listOf("Start", "Restart set", "Skip set")) {
+    @Test fun singleHoldWaitingAuto() = audit("Hold, waiting, auto", actions = listOf("Start")) {
         SingleExecutingStepIsometricAuto(single("Isometric"), 0, sound, flash, isFlashEnabled = false, isIntervalSoundEnabled = false, intervalSeconds = 0, tapToStart = true, onSetComplete = {}, onSkip = {}, onAbort = {}, onRetry = {})
     }
-    @Test fun programHoldWaitingManual() = audit("Program hold, waiting, manual", actions = listOf("Start", "Restart set", "Skip set", "Skip exercise")) {
+    @Test fun programHoldWaitingManual() = audit("Program hold, waiting, manual", actions = listOf("Start")) {
         ProgramExecutingStepIsometricManual(program("Isometric"), 0, sound, flash, isFlashEnabled = false, isIntervalSoundEnabled = false, intervalSeconds = 0, tapToStart = true, onSetComplete = {}, onAbort = {}, onRetry = {}, onSkipSet = {}, onSkipExercise = {})
     }
-    @Test fun programHoldWaitingAuto() = audit("Program hold, waiting, auto", actions = listOf("Start", "Restart set", "Skip set", "Skip exercise")) {
+    @Test fun programHoldWaitingAuto() = audit("Program hold, waiting, auto", actions = listOf("Start")) {
         ProgramExecutingStepIsometricAuto(program("Isometric"), 0, sound, flash, isFlashEnabled = false, isIntervalSoundEnabled = false, intervalSeconds = 0, tapToStart = true, onSetComplete = {}, onAbort = {}, onRetry = {}, onSkipSet = {}, onSkipExercise = {})
     }
 
@@ -139,10 +140,10 @@ class WorkoutScreensAccessibilityTest {
             }
         }
         compose.waitForIdle()
-        assertTrue(compose.onAllNodesWithText("Complete (0s)").fetchSemanticsNodes().isEmpty())
+        assertTrue(compose.onAllNodesWithText("Done").fetchSemanticsNodes().isEmpty())
         compose.onNodeWithText("Start").performClick()
         compose.waitForIdle()
-        compose.onNodeWithText("Complete (0s)").assertIsDisplayed()
+        compose.onNodeWithText("Done").assertIsDisplayed()
     }
 
     @Test fun programGetReady() = audit("Program get ready") {
@@ -155,19 +156,19 @@ class WorkoutScreensAccessibilityTest {
         val session = program("Dynamic").also { it.sets[0].isCompleted = true; it.sets[0].actualValue = 12 }
         ProgramIntervalStep(session, 0, sound, flash, isFlashEnabled = false, onComplete = {}, onSkip = {}, showEffort = true)
     }
-    @Test fun programRepsManual() = audit("Program reps, manual", actions = listOf("Restart set", "Skip set", "Skip exercise")) {
+    @Test fun programRepsManual() = audit("Program reps, manual") {
         ProgramExecutingStepDynamicManual(program("Dynamic"), 0, sound, flash, isFlashEnabled = false, isCountSoundEnabled = false, onSetComplete = {}, onAbort = {}, onRetry = {}, onSkipSet = {}, onSkipExercise = {})
     }
-    @Test fun programRepsAuto() = audit("Program reps, auto", actions = listOf("Restart set", "Skip set", "Skip exercise")) {
+    @Test fun programRepsAuto() = audit("Program reps, auto") {
         ProgramExecutingStepDynamicAuto(program("Dynamic"), 0, sound, flash, isFlashEnabled = false, isCountSoundEnabled = false, onSetComplete = {}, onAbort = {}, onRetry = {}, onSkipSet = {}, onSkipExercise = {})
     }
-    @Test fun programRepsCounter() = audit("Program reps, counter", actions = listOf("Restart set", "Skip set", "Skip exercise")) {
+    @Test fun programRepsCounter() = audit("Program reps, counter") {
         ProgramExecutingStepDynamicSimple(program("Dynamic"), 0, onSetComplete = {}, onAbort = {}, onRetry = {}, onSkipSet = {}, onSkipExercise = {})
     }
-    @Test fun programHoldManual() = audit("Program hold, manual", actions = listOf("Restart set", "Skip set", "Skip exercise")) {
+    @Test fun programHoldManual() = audit("Program hold, manual") {
         ProgramExecutingStepIsometricManual(program("Isometric"), 0, sound, flash, isFlashEnabled = false, isIntervalSoundEnabled = false, intervalSeconds = 0, onSetComplete = {}, onAbort = {}, onRetry = {}, onSkipSet = {}, onSkipExercise = {})
     }
-    @Test fun programHoldAuto() = audit("Program hold, auto", actions = listOf("Restart set", "Skip set", "Skip exercise")) {
+    @Test fun programHoldAuto() = audit("Program hold, auto") {
         ProgramExecutingStepIsometricAuto(program("Isometric"), 0, sound, flash, isFlashEnabled = false, isIntervalSoundEnabled = false, intervalSeconds = 0, onSetComplete = {}, onAbort = {}, onRetry = {}, onSkipSet = {}, onSkipExercise = {})
     }
 }

@@ -61,5 +61,5 @@ warm-up marks and effort ratings) is refused by that older version rather than s
 - `data/RecoveryRestore.kt`: the recovery screen's export and restore.
 - `viewmodel/CsvTransfer.kt` and `viewmodel/ForeignWorkoutCsv.kt`: CSV files, and the Strong, Hevy and FitNotes imports.
 - `viewmodel/CommunityShare.kt` and `viewmodel/CommunityShareImporter.kt`: shared files.
-- `app/src/test` and `app/src/androidTest`: backup, CSV and share round-trip tests; run them with the full check
-  in `AGENTS.md` after any change here.
+- `app/src/test` and `app/src/androidTest`: backup, CSV and share round-trip tests; run them with
+  `scripts/run-ci-locally.sh` after any change here.

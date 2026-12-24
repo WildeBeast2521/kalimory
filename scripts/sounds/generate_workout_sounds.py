@@ -1,8 +1,8 @@
-"""Synthesises the app's workout sounds (the "wood and brass" set) as 44.1 kHz mono WAV files.
+"""Synthesises the app's workout sounds (the "ember and glacier" set) as 44.1 kHz mono WAV files.
 
-The owner chose this set on 2026-09-30. The sounds are our
-own work, made by this script: pure Python, no samples, deterministic (seeded noise), all tuned to
-D major so they read as one family. scripts/sounds/build-sounds.sh encodes them into res/raw.
+Warm tines carry the work cues and falling ice marks a finished
+set, so the ear can tell the two apart. The sounds are our own work, made by this script: pure Python,
+no samples, deterministic (seeded noise), all tuned to D major so they read as one family. scripts/sounds/build-sounds.sh encodes them into res/raw.
 
     python3 scripts/sounds/generate_workout_sounds.py <output-dir>
 """
@@ -81,61 +81,45 @@ def noise_click(dur, decay, seed, lowpass=0.35):
     return out
 
 
+def fit(x, sec):
+    n = int(SR * sec)
+    return (x + [0.0] * n)[:n]
+
+
 # ---- instruments -------------------------------------------------------
+# [ring] is how long the fundamental takes to fall to 1/e, in seconds.
 
-def wood(freq, dur=0.12, bright=1.0, seed=1, ring=0.035):
-    """A wood block: a hollow modal body with a short noise strike. [ring] sets how long it sounds."""
-    body = partials(freq, [1, 2.58, 4.2], [1, 0.35 * bright, 0.12 * bright], [ring, ring * 0.5, ring * 0.3], dur)
-    click = noise_click(0.012, 0.003, seed)
-    return mix(body, [c * 0.35 for c in click])
-
-
-def marimba(freq, dur=0.9):
-    """Warm bar: fundamental with the 4th and 10th partials tuned bars have."""
-    return partials(freq, [1, 3.93, 9.9], [1, 0.22, 0.05], [0.35, 0.08, 0.02], dur, attack=0.003)
+def ember(freq, dur, ring):
+    """A warm tine."""
+    return partials(freq, [1, 2, 3, 6.27], [1, 0.55, 0.3, 0.1], [ring, ring * 0.6, ring * 0.3, ring * 0.08], dur, attack=0.004)
 
 
-def brass_bell(freq, dur=1.2):
-    """A small brass bell or singing bowl: inharmonic partials, long warm decay."""
-    ratios = [0.5, 1.0, 1.19, 1.56, 2.0, 2.51, 3.0]
-    amps = [0.25, 1.0, 0.45, 0.3, 0.35, 0.15, 0.08]
-    decays = [0.9, 0.7, 0.5, 0.35, 0.3, 0.18, 0.12]
-    return partials(freq, ratios, amps, decays, dur, attack=0.003)
+def ice(freq, dur, ring):
+    """A glassy strike with a slow beat between two close partials."""
+    return partials(freq, [1, 1.003, 2.32, 4.25], [0.6, 0.4, 0.35, 0.15], [ring, ring, ring * 0.5, ring * 0.2], dur, attack=0.001)
 
 
-def glock(freq, dur=0.8):
-    """Glockenspiel: bright, glassy, fast upper decay."""
-    return partials(freq, [1, 2.76, 5.4], [1, 0.3, 0.12], [0.45, 0.12, 0.05], dur, attack=0.001)
-
-
-def soft_beep(freq, dur=0.12):
-    """A rounded electronic beep: sine with a soft attack and release."""
-    n = int(SR * dur)
-    a, r = int(SR * 0.006), int(SR * 0.04)
-    out = []
-    for i in range(n):
-        env = min(1.0, i / a) * min(1.0, (n - i) / r)
-        out.append(math.sin(2 * math.pi * freq * i / SR) * env + 0.15 * math.sin(4 * math.pi * freq * i / SR) * env)
-    return out
+def crackle():
+    """Four small sparks under the start cue."""
+    return [at([v * 0.18 for v in noise_click(0.012, 0.002, 20 + i, lowpass=0.8)], t) for i, t in enumerate((0.10, 0.17, 0.29, 0.46))]
 
 
 # D major pitches
-D5, Fs5, A5, B5, D6, E6, Fs6, A6 = 587.33, 739.99, 880.0, 987.77, 1174.66, 1318.51, 1479.98, 1760.0
+D5, A5, D6, E6, Fs6, A6 = 587.33, 880.0, 1174.66, 1318.51, 1479.98, 1760.0
 
 # One sound per moment. The more often a sound plays, the shorter and quieter it is.
 SOUNDS = {
-    # Last three seconds of any countdown: a wood block, as audible as the old beep.
-    "countdown": lambda: normalise(wood(A5, 0.22, bright=1.3, ring=0.075), -1),
-    # A set or work phase starts: a small brass bell, a step above the countdown.
-    # It rings out for 1.4 s and fades over the last 0.6 s (it used to stop mid-ring at 0.9 s).
-    "go": lambda: normalise(fade_out(brass_bell(D6, 1.4), 0.6), -1),
-    # Target reached or hold finished: a rising marimba phrase that resolves on the bell.
-    # The closing bell rings to 1.45 s and fades over the last 0.55 s.
-    "set_done": lambda: normalise(fade_out(mix(marimba(D5, 1.2), at(marimba(Fs5, 1.1), 0.09), at(marimba(A5, 1.0), 0.18), at(brass_bell(D6, 1.18), 0.27)), 0.55), -1),
-    # Each rep, when the count sound is on: short, soft and high, so thirty in a row stay light.
-    "rep": lambda: normalise(wood(E6, 0.06, bright=0.6, seed=2), -8),
-    # Every few seconds of a hold, when that sound is on: a lower wood tick.
-    "hold_tick": lambda: normalise(wood(D5, 0.16, seed=3, ring=0.05), -4),
+    # Last three seconds of any countdown.
+    "countdown": lambda: normalise(ice(E6, 0.22, 0.05), -1),
+    # A set or work phase starts: two warm notes a fifth apart. It fades over the last 0.6 s.
+    "go": lambda: normalise(fade_out(fit(mix(ember(D5, 1.4, 0.40), at(ember(A5, 1.3, 0.36), 0.06), *crackle()), 1.4), 0.6), -1),
+    # Target reached or hold finished: three notes of ice falling to D, fading over the last 0.55 s.
+    "set_done": lambda: normalise(fade_out(fit(mix(
+        [v * 0.8 for v in ice(A6, 0.6, 0.16)], at([v * 0.9 for v in ice(Fs6, 0.8, 0.2)], 0.14), at(ice(D6, 1.17, 0.40), 0.28)), 1.45), 0.55), -1),
+    # Each rep, when the count sound is on: short and soft, so thirty in a row stay light.
+    "rep": lambda: normalise(ember(D6, 0.06, 0.022), -7),
+    # Every few seconds of a hold, when that sound is on.
+    "hold_tick": lambda: normalise(ember(D5, 0.16, 0.04), -4),
 }
 
 

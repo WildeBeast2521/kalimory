@@ -16,7 +16,7 @@ fun MacrobenchmarkScope.waitForToday() {
     if (device.wait(Until.hasObject(By.text("Skip")), GUIDE_TIMEOUT_MS) == true) {
         device.findObject(By.text("Skip"))?.click()
     }
-    device.wait(Until.hasObject(By.text("Train")), TIMEOUT_MS)
+    device.wait(Until.hasObject(By.text("Climb")), TIMEOUT_MS)
 }
 
 /**
@@ -24,8 +24,17 @@ fun MacrobenchmarkScope.waitForToday() {
  * English ones, so run on an English device.
  */
 fun MacrobenchmarkScope.visitDestinations() {
-    for (label in listOf("Train", "Progress", "Library", "Today")) {
+    for (label in listOf("Climb", "Progress", "Library", "Today")) {
         device.findObject(By.text(label))?.click()
         device.waitForIdle()
     }
+}
+
+/** Opens Today's Start menu and closes it again: the toggle button and its menu are drawn for the first time. */
+fun MacrobenchmarkScope.openStartMenu() {
+    val start = device.findObject(By.desc("Start")) ?: return
+    start.click()
+    device.waitForIdle()
+    device.pressBack()
+    device.waitForIdle()
 }

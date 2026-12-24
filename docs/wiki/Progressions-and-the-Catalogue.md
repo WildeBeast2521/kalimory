@@ -23,7 +23,7 @@ Nothing is locked. You can add and train any step at any time.
 
 ## Progressions
 
-When a step from a chain is in your library, you follow that chain. Climb shows, for each chain you follow, a row of rungs, one per step:
+When a step from a chain is in your library, you follow that chain. Climb shows, for each chain you follow, a flight of steps with a stone on yours, and:
 
 - the step you are working on, and how close your latest session came to its move-on standard;
 - "Ready for the next step" once a session met the standard;

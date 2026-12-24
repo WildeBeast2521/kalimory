@@ -13,7 +13,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
 
-/** Sets per muscle for the body map (ADR 0011). */
+/** Sets per muscle for the body map. */
 class MuscleVolumeTest {
     // Monday 9 to Sunday 15 March 2026.
     private val start = LocalDate.of(2026, 3, 9)
@@ -160,7 +160,7 @@ class MuscleVolumeTest {
         assertEquals(MuscleVolume.trainable.size, MuscleVolume.notWorked(build(emptyList(), emptyList())).size)
     }
 
-    // Recent (ADR 0012, section 4). Today is Thursday 12 March.
+    // Recent. Today is Thursday 12 March.
 
     private val today = LocalDate.of(2026, 3, 12)
     private val main = stepWithHelpers.primaryMuscles.first()
@@ -211,7 +211,7 @@ class MuscleVolumeTest {
         list.groupBy { it.tier }.values.forEach { group -> assertEquals(group.sortedBy { it.muscle.ordinal }, group) }
     }
 
-    // Own exercises: the muscles their owner chose count like a catalogue step's (ADR 0014).
+    // Own exercises: the muscles their owner chose count like a catalogue step's.
     private fun own(id: Long, primary: Set<Muscle> = emptySet(), helping: Set<Muscle> = emptySet(), stepId: String? = null) =
         Exercise(id = id, name = "Own$id", type = "Dynamic", catalogId = stepId, primaryMuscles = primary, secondaryMuscles = helping)
 

@@ -3,6 +3,7 @@ package io.github.gonbei774.calisthenicsmemory
 import androidx.compose.ui.test.hasClickAction
 import android.content.Context
 import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
@@ -33,8 +34,8 @@ import org.junit.runner.RunWith
 
 /**
  * A program shows the same estimated time in the Train list as on its start screen (#157). The
- * last session is longer than the program's targets and prefill is on, so the start screen opens
- * with the last session's sets; the list used to estimate from the targets instead.
+ * last session is longer than the program's targets and prefill is on; the start screen still
+ * opens with the program's own sets, and the list shows the same time.
  */
 @RunWith(AndroidJUnit4::class)
 class ProgramEstimateTest {
@@ -112,7 +113,7 @@ class ProgramEstimateTest {
         rule.waitUntil(TIMEOUT_MS) { rowEstimate() != null }
         val listEstimate = rowEstimate()
 
-        rule.onNode(hasText(text(R.string.start_workout)) and hasClickAction()).performClick()
+        rule.onNode(hasContentDescription(text(R.string.start_workout)) and hasClickAction()).performClick()
         rule.waitUntil(TIMEOUT_MS) {
             rule.onAllNodesWithText(text(R.string.auto_fill_target_label)).fetchSemanticsNodes().isNotEmpty()
         }
@@ -120,8 +121,8 @@ class ProgramEstimateTest {
             .mapNotNull { node -> estimate.find(node.config.getOrNull(SemanticsProperties.Text).orEmpty().joinToString())?.value }
             .first()
 
-        // 5 x 30 reps x 3 s + 4 x 60 s rest = 690 s: ~12 min, not the plan's ~2 min.
-        assertEquals("About 12 min", startEstimate)
+        // The plan's 2 x 5 reps x 3 s + 60 s rest = 90 s: ~2 min, not last time's ~12 min.
+        assertEquals("About 2 min", startEstimate)
         assertEquals(startEstimate, listEstimate)
     }
 

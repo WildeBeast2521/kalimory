@@ -1,7 +1,9 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.today
 
+import io.github.gonbei774.calisthenicsmemory.ui.navigation.startsWorkout
+import io.github.gonbei774.calisthenicsmemory.ui.design.color.LocalKalColors
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalTextButton
 import io.github.gonbei774.calisthenicsmemory.ui.theme.Sizes
-import androidx.compose.material3.OutlinedButton
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.rungStates
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.Rungs
 import androidx.compose.ui.res.pluralStringResource
@@ -11,7 +13,6 @@ import io.github.gonbei774.calisthenicsmemory.ui.components.common.SectionHeadin
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.FitText
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.layout.layout
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -24,18 +25,16 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalButton
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalTonalButton
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -46,9 +45,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -66,8 +63,11 @@ import java.time.format.TextStyle
 import java.util.Locale
 import io.github.gonbei774.calisthenicsmemory.R
 import androidx.compose.ui.res.stringResource
-import androidx.compose.material3.TextButton
 import androidx.compose.foundation.layout.heightIn
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.CairnSize
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalCairn
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.StoneKind
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.StoneSpec
 
 /**
  * The week so far, one mark per day: filled where you trained, outlined where you did not,
@@ -86,6 +86,8 @@ internal fun WeekStrip(
     onDayClick: ((LocalDate) -> Unit)? = null,
     // Days on which a repeating To Do is planned; one still to come is marked with a dot in its ring.
     planned: Set<LocalDate> = emptySet(),
+    // Sets trained per day: each day with some carries a small cairn of them under its mark.
+    sets: Map<LocalDate, Int> = emptyMap(),
 ) {
     val trainedLabel = stringResource(R.string.today_day_trained)
     val plannedLabel = stringResource(R.string.today_day_planned)
@@ -132,7 +134,7 @@ internal fun WeekStrip(
                 Box(
                     modifier = Modifier
                         .size(36.dp)
-                        .then(if (isToday) Modifier.border(2.dp, MaterialTheme.colorScheme.tertiary, CircleShape) else Modifier)
+                        .then(if (isToday) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, CircleShape) else Modifier)
                         .padding(4.dp)
                         .clip(CircleShape)
                         .then(
@@ -143,15 +145,32 @@ internal fun WeekStrip(
                                         .background(lerp(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.colorScheme.primary, fill))
                                 }
                                 done -> Modifier.background(MaterialTheme.colorScheme.primary)
-                                future -> Modifier.border(1.5.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape)
+                                future -> Modifier.border(1.5.dp, LocalKalColors.current.border, CircleShape)
                                 else -> Modifier.background(MaterialTheme.colorScheme.surfaceContainerHigh)
                             }
                         ),
                     contentAlignment = Alignment.Center,
                 ) {
+                    // Shrinks rather than clips when text is large.
+                    FitText(
+                        day.dayOfMonth.toString(),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = if (done) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.clearAndSetSemantics {},
+                    )
+                }
+                val stones = sets[day] ?: 0
+                // Every day keeps the room, so the cells stay the same height.
+                Box(Modifier.padding(top = Spacing.xs).height(CAIRN_ROOM), contentAlignment = Alignment.TopCenter) {
                     // The plan: a repeating To Do falls on this day and it is not done.
-                    if (day in planned && !done) {
+                    if (stones == 0 && day in planned && !done) {
                         Box(Modifier.size(Sizes.rung + Spacing.xs).clip(CircleShape).background(MaterialTheme.colorScheme.primary))
+                    } else if (stones > 0) {
+                        KalCairn(
+                            List(stones.coerceAtMost(5)) { StoneSpec(it + 1L, StoneKind.Work) },
+                            description = "",
+                            cairnSize = CairnSize.Mini,
+                        )
                     }
                 }
             }
@@ -168,37 +187,6 @@ internal fun weekOf(today: LocalDate, firstDay: DayOfWeek): List<LocalDate> {
     val shift = (today.dayOfWeek.value - firstDay.value + 7) % 7
     val start = today.minusDays(shift.toLong())
     return (0L until 7L).map { start.plusDays(it) }
-}
-
-/**
- * Sets drawn as chalk tallies: four strokes and a fifth across them, the way sets are
- * counted on a wall. Purely visual; the caller describes the count for screen readers.
- */
-@Composable
-internal fun TallyMarks(count: Int, color: Color, modifier: Modifier = Modifier) {
-    val groups = (count + 4) / 5
-    Canvas(modifier.height(22.dp).width((groups * 40).dp)) {
-        val stroke = 2.5.dp.toPx()
-        val gap = 7.dp.toPx()
-        val groupWidth = 40.dp.toPx()
-        for (g in 0 until groups) {
-            val inGroup = minOf(5, count - g * 5)
-            val x0 = g * groupWidth + stroke
-            for (i in 0 until minOf(4, inGroup)) {
-                val x = x0 + i * gap
-                drawLine(color, start = androidx.compose.ui.geometry.Offset(x, 2f), end = androidx.compose.ui.geometry.Offset(x, size.height - 2f), strokeWidth = stroke, cap = StrokeCap.Round)
-            }
-            if (inGroup == 5) {
-                drawLine(
-                    color,
-                    start = androidx.compose.ui.geometry.Offset(x0 - gap * 0.6f, size.height * 0.75f),
-                    end = androidx.compose.ui.geometry.Offset(x0 + 3 * gap + gap * 0.6f, size.height * 0.25f),
-                    strokeWidth = stroke,
-                    cap = StrokeCap.Round,
-                )
-            }
-        }
-    }
 }
 
 /** An icon set in one of Material 3 Expressive's organic shapes. */
@@ -218,16 +206,17 @@ internal fun ShapeBadge(icon: ImageVector, container: Color, content: Color, org
 
 /** One tappable row: badge, name and what it is. */
 @Composable
-internal fun TodayRow(icon: ImageVector, name: String, kind: String, trailing: ImageVector? = null, note: String? = null, onClick: () -> Unit) {
+internal fun TodayRow(icon: ImageVector, name: String, kind: String, trailing: ImageVector? = null, note: String? = null, glyph: (@Composable () -> Unit)? = null, onClick: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .startsWorkout()
             .clip(MaterialTheme.shapes.medium)
             .clickable(onClick = onClick)
             .padding(horizontal = Spacing.m, vertical = Spacing.m),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        ShapeBadge(icon, MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.colorScheme.onSecondaryContainer)
+        if (glyph != null) glyph() else ShapeBadge(icon, MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.colorScheme.onSecondaryContainer)
         Spacer(Modifier.width(Spacing.l))
         Column(Modifier.weight(1f)) {
             Text(name, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -262,8 +251,8 @@ internal fun HeroCard(
 ) {
     val scheme = MaterialTheme.colorScheme
     // One card for every "what to do now" moment (resume, next up, start from scratch), on Today
-    // and Train alike: a container with a faint spruce tint, and the primary on the badge and button.
-    val container = lerp(scheme.surfaceContainerHigh, scheme.primaryContainer, HERO_TINT)
+    // and Train alike: one raised container, and the primary on the badge and button.
+    val container = scheme.surfaceContainerHigh
     Surface(
         onClick = onClick,
         shape = MaterialTheme.shapes.extraLarge,
@@ -277,7 +266,7 @@ internal fun HeroCard(
                 Spacer(Modifier.width(Spacing.m))
                 Text(label, style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { heading() })
             }
-            Spacer(Modifier.height(Spacing.xl))
+            Spacer(Modifier.height(Spacing.l))
             Text(title, style = MaterialTheme.typography.headlineMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Spacer(Modifier.height(Spacing.xs))
             Text(detail, style = MaterialTheme.typography.bodyLarge, color = scheme.onSurfaceVariant)
@@ -285,37 +274,26 @@ internal fun HeroCard(
                 Spacer(Modifier.height(Spacing.l))
                 Rungs(rungStates(rungs, done = 0), pluralStringResource(R.plurals.exercise_count, rungs, rungs))
             }
-            Spacer(Modifier.height(Spacing.xl))
+            Spacer(Modifier.height(Spacing.l))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                Button(
-                    onClick = onClick,
-                    shape = CircleShape,
-                    contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
-                ) {
-                    // The play icon every Start button in the app carries.
-                    Icon(AppIcons.Play, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
-                    Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                    Text(action, style = MaterialTheme.typography.labelLarge)
-                }
+                KalButton(action, onClick, Modifier.startsWorkout(), icon = AppIcons.Play)
                 if (secondaryLabel != null && onSecondary != null) {
-                    OutlinedButton(onClick = onSecondary) { Text(secondaryLabel) }
+                    KalTonalButton(secondaryLabel, onSecondary)
                 }
             }
         }
     }
 }
 
-/** How much of the primary container tints the hero card. */
-private const val HERO_TINT = 0.45f
-
 /** A heading kept close to its rows, with a way to see and edit everything in it when there is one. */
 @Composable
 internal fun Section(title: String, onOpenAll: (() -> Unit)?, actionLabel: String? = null, content: @Composable () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         Row(Modifier.heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
-            SectionHeading(title, Modifier.weight(1f))
+            // The action follows its title, clear of the Start button's corner.
+            SectionHeading(title, Modifier.weight(1f, fill = false))
             if (onOpenAll != null) {
-                FilledTonalButton(onClick = onOpenAll) { Text(actionLabel ?: stringResource(R.string.train_see_all)) }
+                KalTextButton(actionLabel ?: stringResource(R.string.train_see_all), onOpenAll, Modifier.padding(start = Spacing.s))
             }
         }
         content()
@@ -323,6 +301,7 @@ internal fun Section(title: String, onOpenAll: (() -> Unit)?, actionLabel: Strin
 }
 
 private val DAY_TARGET_BLEED = 4.dp
+private val CAIRN_ROOM = 24.dp
 
 /** Lays the content out [each] wider on both sides than the space it was given, centred on it. */
 private fun Modifier.bleed(each: Dp) = layout { measurable, constraints ->
@@ -333,4 +312,19 @@ private fun Modifier.bleed(each: Dp) = layout { measurable, constraints ->
     val placeable = measurable.measure(wider)
     val width = if (constraints.hasBoundedWidth) placeable.width - extra else placeable.width
     layout(width, placeable.height) { placeable.place(-extra / 2, 0) }
+}
+
+/** The day's work is done: today's sets as a cairn and a quiet word. It pushes no new task (docs/ux.md). */
+@Composable
+internal fun AllDoneCard(sets: Int, description: String) {
+    Surface(shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surfaceContainerHigh, modifier = Modifier.fillMaxWidth()) {
+        Row(Modifier.padding(Spacing.xl), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.l)) {
+            KalCairn(
+                List(sets.coerceIn(1, 8)) { StoneSpec(it + 1L, StoneKind.Work) },
+                description = description,
+                cairnSize = CairnSize.Medium,
+            )
+            Text(stringResource(R.string.today_all_done), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f).semantics { heading() })
+        }
+    }
 }

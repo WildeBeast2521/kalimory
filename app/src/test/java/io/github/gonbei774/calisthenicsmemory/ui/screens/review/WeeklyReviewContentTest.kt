@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.review
 
+import android.content.Context
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -16,6 +17,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.test.core.app.ApplicationProvider
 import io.github.gonbei774.calisthenicsmemory.data.review.WeekReview
 import io.github.gonbei774.calisthenicsmemory.ui.screens.tapTargetProblems
 import io.github.gonbei774.calisthenicsmemory.ui.screens.textFitProblems
@@ -96,7 +98,7 @@ class WeeklyReviewContentTest {
     @Test fun `a mastered step reads as one item and opens its progression`() {
         val opened = mutableListOf<String>()
         show(onOpenChain = { opened += it })
-        val context = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
+        val context = ApplicationProvider.getApplicationContext<Context>()
         val step = context.getString(WeeklyReviewSamples.chain.steps[1].name)
         val chain = context.getString(WeeklyReviewSamples.chain.name)
         compose.onNode(hasText("Steps mastered") and isHeading).assertExists()
@@ -149,7 +151,7 @@ class WeeklyReviewContentTest {
 
     @Test fun `an empty week shows only the header and one line`() {
         show(review = WeeklyReviewSamples.empty)
-        compose.onNodeWithText("No sets logged in this week").assertIsDisplayed()
+        compose.onNodeWithText("A quiet week. Rest is part of training.").assertIsDisplayed()
         compose.onNodeWithText("Sets by movement").assertDoesNotExist()
         compose.onNodeWithText("Trained on", substring = true).assertDoesNotExist()
     }

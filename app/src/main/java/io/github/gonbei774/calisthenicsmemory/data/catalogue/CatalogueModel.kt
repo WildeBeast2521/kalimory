@@ -5,11 +5,11 @@ import io.github.gonbei774.calisthenicsmemory.data.v2.ExerciseKind
 import io.github.gonbei774.calisthenicsmemory.data.v2.Laterality
 
 /**
- * The built-in exercise catalogue (ADR 0006): chains of steps from easier to harder (ADR 0005).
- * It is compiled into the app; the database stores only the user's links to it (ADR 0007).
+ * The built-in exercise catalogue: chains of steps from easier to harder.
+ * It is compiled into the app; the database stores only the user's links to it.
  */
 
-/** Muscles, as stable codes shared by the catalogue, the muscle map and backups (ADR 0006). */
+/** Muscles, as stable codes shared by the catalogue, the muscle map and backups. */
 enum class Muscle(val code: String) {
     ABDOMINALS("abdominals"),
     ABDUCTORS("abductors"),
@@ -70,7 +70,7 @@ enum class Equipment {
     RINGS,
 }
 
-/** The movement a chain trains; the same pattern rests about 48 hours between sessions (ADR 0005). */
+/** The movement a chain trains; the same pattern rests about 48 hours between sessions. */
 enum class MovementPattern {
     HORIZONTAL_PUSH,
     VERTICAL_PUSH,
@@ -93,7 +93,7 @@ enum class MovementPattern {
 data class Standard(val sets: Int, val value: Int)
 
 data class CatalogueStep(
-    /** Stable id, never reused or renamed once released (ADR 0006), such as "push.incline". */
+    /** Stable id, never reused or renamed once released, such as "push.incline". */
     val id: String,
     val chainId: String,
     @StringRes val name: Int,
@@ -104,14 +104,14 @@ data class CatalogueStep(
     val laterality: Laterality,
     /** 1 (easiest) to 10, one scale across all chains. */
     val difficulty: Int,
-    /** Where the step starts (ADR 0005). */
+    /** Where the step starts. */
     val working: Standard,
     /** Where the step is mastered and the next one is suggested. */
     val moveOn: Standard,
     val primaryMuscles: Set<Muscle>,
     val secondaryMuscles: Set<Muscle>,
     val equipment: Set<Equipment>,
-    /** Steps in other chains that help first. Guidance only: nothing is ever locked (ADR 0005). */
+    /** Steps in other chains that help first. Guidance only: nothing is ever locked. */
     val prerequisites: Set<String> = emptySet(),
     /** Kept so old links still resolve, but no longer offered. */
     val retired: Boolean = false,

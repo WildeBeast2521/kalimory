@@ -10,6 +10,35 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ## [Unreleased]
 
+### Added
+
+- Contrast and Reduce motion in Settings › Look. ([#472](https://github.com/WildeBeast2521/kalimory/pull/472))
+- Choose how reps are counted before you start: Tap, Timer, or Simple, which counts nothing. ([#472](https://github.com/WildeBeast2521/kalimory/pull/472))
+- During a workout you can undo the last set, turn the sound off, and see a personal best as you set it. ([#472](https://github.com/WildeBeast2521/kalimory/pull/472))
+- Workouts can be used in landscape. Tablets rotate on every screen, and wide screens have a side menu. ([#472](https://github.com/WildeBeast2521/kalimory/pull/472))
+- Two options, off by default: tap the big number to count reps, and a breathing guide during rest. ([#472](https://github.com/WildeBeast2521/kalimory/pull/472))
+- Share a workout's totals from its summary. An exercise's page can edit or delete it, or add it to a program. ([#472](https://github.com/WildeBeast2521/kalimory/pull/472))
+- Test buttons for the flash, vibration and timed-set sound settings. ([#472](https://github.com/WildeBeast2521/kalimory/pull/472))
+
+### Changed
+
+- A new look on every screen: a warm ring for work, a cool ring for rest, and a stone for every set. Your data is kept. ([#472](https://github.com/WildeBeast2521/kalimory/pull/472))
+- The workout screen has one large button for the next step, and going back asks whether to save, discard or keep training. ([#472](https://github.com/WildeBeast2521/kalimory/pull/472))
+- A program starts with its own values; last time’s values are one tap away under Previous, no longer filled in for you. ([#472](https://github.com/WildeBeast2521/kalimory/pull/472))
+- Workout sounds are new, and the rest buttons add or take off 15 seconds instead of 10. ([#472](https://github.com/WildeBeast2521/kalimory/pull/472))
+- The calendar in Progress shows one month at a time, with that month's workouts below it. ([#472](https://github.com/WildeBeast2521/kalimory/pull/472))
+- The weekly goal can be 1 to 7 days instead of 2 to 6, and the widget shows today's sets as stones. ([#472](https://github.com/WildeBeast2521/kalimory/pull/472))
+- A new app icon and typeface, and Arabic always uses Western digits. ([#472](https://github.com/WildeBeast2521/kalimory/pull/472))
+
+### Removed
+
+- The totals card under the calendar in Progress. ([#472](https://github.com/WildeBeast2521/kalimory/pull/472))
+
+### Fixed
+
+- The list in Progress no longer crashes when one exercise has two workouts saved in the same minute. ([#472](https://github.com/WildeBeast2521/kalimory/pull/472))
+- Clearing a set's number when you review a workout no longer saves the old number; Save waits for a new one. ([#472](https://github.com/WildeBeast2521/kalimory/pull/472))
+
 ## [1.5.0] - 2026-12-20
 
 ### Added

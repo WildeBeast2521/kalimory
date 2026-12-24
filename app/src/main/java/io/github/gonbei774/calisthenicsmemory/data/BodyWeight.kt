@@ -12,7 +12,7 @@ import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
 
 /**
- * One body weight, from [date] until the next entry (ADR 0016). One entry per date, so the weight on
+ * One body weight, from [date] until the next entry. One entry per date, so the weight on
  * a day is never ambiguous. [importId] is the time of the import that added it (null for an entry
  * typed by hand or restored from a backup), so undoing an import can only remove what it added.
  */

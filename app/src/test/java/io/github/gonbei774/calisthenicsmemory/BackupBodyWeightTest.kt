@@ -21,7 +21,7 @@ import org.mockito.kotlin.doReturn
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.verify
 
-/** Body weights and the share of body weight travel in backups, format 14 (ADR 0016). */
+/** Body weights and the share of body weight travel in backups, format 14. */
 class BackupBodyWeightTest {
     private val json = Json { ignoreUnknownKeys = true }
 

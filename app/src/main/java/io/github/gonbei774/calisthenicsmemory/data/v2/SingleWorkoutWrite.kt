@@ -15,7 +15,7 @@ data class SingleWorkoutSet(
     val assistanceG: Int?,
     /** When the set was observed to finish; null when it was not timed (for example typed in afterwards). */
     val completedAtWallMillis: Long?,
-    /** The user marked the set as a warm-up (ADR 0012); written only for a set that was done. */
+    /** The user marked the set as a warm-up; written only for a set that was done. */
     val warmUp: Boolean = false,
     /** The user's effort rating, 0..[Effort.MAX_EFFORT_LEFT], or null; written only for a set that was done. */
     val effortLeft: Int? = null,

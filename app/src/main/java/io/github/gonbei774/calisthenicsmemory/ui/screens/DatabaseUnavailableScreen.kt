@@ -1,5 +1,9 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
+
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalButton
+
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.material3.MaterialTheme
 import androidx.activity.result.contract.ActivityResultContracts
@@ -11,8 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -101,22 +103,15 @@ fun DatabaseUnavailableScreen(state: DatabaseStartupState, onContinue: () -> Uni
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface
         )
-        Button(
-            onClick = {
+        KalButton(stringResource(R.string.db_export_files), {
                 val stamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"))
                 exportLauncher.launch("kalimory-database-$stamp.zip")
-            },
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text(stringResource(R.string.db_export_files))
-        }
+            }, modifier = Modifier.fillMaxWidth())
         exportResult?.let { Text(text = it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface) }
         // A recovery file exported earlier, or from another install, can replace these files.
         RecoveryRestoreButton()
         if (state == DatabaseStartupState.CorruptionReported) {
-            OutlinedButton(onClick = onContinue, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.db_continue))
-            }
+            KalOutlinedButton(stringResource(R.string.db_continue), onContinue, modifier = Modifier.fillMaxWidth())
         }
         if (state is DatabaseStartupState.OpenFailed) {
             Text(

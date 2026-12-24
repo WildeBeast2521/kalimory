@@ -1,12 +1,11 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components
 
-import androidx.compose.material3.Icon
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.ListRow
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingRow
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingSwitchRow
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingsGroup
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
@@ -33,7 +32,7 @@ class IndentationTest {
         compose.setContent {
             CalisthenicsMemoryTheme {
                 SettingsGroup("Heading") {
-                    ListRow(title = "Plain row")
+                    SettingRow(title = "Plain row")
                     SettingSwitchRow(title = "Switch row", checked = false, onCheckedChange = {})
                 }
             }
@@ -44,16 +43,14 @@ class IndentationTest {
         assertEquals("A switch row without an icon starts one inset in", Spacing.l, left("Switch row") - edge)
     }
 
-    @Test fun `a row with an icon puts its text after the icon, and leadingSize lines up a mixed card`() {
+    @Test fun `a row with an icon puts its text after the icon`() {
         compose.setContent {
             CalisthenicsMemoryTheme {
                 SettingsGroup("Heading") {
-                    ListRow(title = "With icon", leading = { Icon(AppIcons.Settings, contentDescription = null) })
-                    ListRow(title = "Without icon", leadingSize = 24.dp)
+                    SettingRow(title = "With icon", icon = AppIcons.Settings)
                 }
             }
         }
         assertTrue("The text moves right of the inset when there is an icon", left("With icon") > Spacing.l)
-        assertEquals("A mixed card keeps its titles on one line", left("With icon"), left("Without icon"))
     }
 }

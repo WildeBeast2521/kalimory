@@ -20,7 +20,7 @@ import org.mockito.kotlin.doReturn
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.verify
 
-/** The muscles chosen for an own exercise travel in backups, format 13 (ADR 0014). */
+/** The muscles chosen for an own exercise travel in backups, format 13. */
 class BackupMusclesTest {
     private val json = Json { ignoreUnknownKeys = true }
     private val curl = Exercise(

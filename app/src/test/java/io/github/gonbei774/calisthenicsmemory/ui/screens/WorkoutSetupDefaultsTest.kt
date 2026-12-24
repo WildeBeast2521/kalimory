@@ -2,6 +2,8 @@ package io.github.gonbei774.calisthenicsmemory.ui.screens
 
 import android.app.Application
 import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -9,6 +11,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
 import io.github.gonbei774.calisthenicsmemory.data.AppTheme
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
+import io.github.gonbei774.calisthenicsmemory.data.WorkoutPreferences
 import io.github.gonbei774.calisthenicsmemory.ui.theme.CalisthenicsMemoryTheme
 import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel
 import org.junit.Assert.assertEquals
@@ -47,13 +50,28 @@ class WorkoutSetupDefaultsTest {
 
     @Test fun `a hold follows the Auto mode setting`() {
         val context = ApplicationProvider.getApplicationContext<Application>()
-        io.github.gonbei774.calisthenicsmemory.data.WorkoutPreferences(context).setAutoMode(true)
+        WorkoutPreferences(context).setAutoMode(true)
         val vm = TrainingViewModel(context)
         compose.setContent {
             CalisthenicsMemoryTheme {
                 SettingsStep(exercise = Exercise(id = 98, name = "Plank", type = "Isometric"), viewModel = vm, onStartWorkout = {})
             }
         }
-        compose.onNode(androidx.compose.ui.test.hasText("Finish sets automatically") and androidx.compose.ui.test.isToggleable()).assertIsOn()
+        compose.onNodeWithText("More options").performScrollTo().performClick()
+        compose.onNode(hasText("Finish sets automatically") and isToggleable()).assertIsOn()
+    }
+
+    @Test fun `Simple counting turns the rep timer and the counting off`() {
+        val context = ApplicationProvider.getApplicationContext<Application>()
+        val vm = TrainingViewModel(context)
+        compose.setContent {
+            CalisthenicsMemoryTheme {
+                SettingsStep(exercise = Exercise(id = 97, name = "Squat", type = "Dynamic"), viewModel = vm, onStartWorkout = {})
+            }
+        }
+        compose.onNodeWithText("Simple").performScrollTo().performClick()
+        val prefs = WorkoutPreferences(context)
+        assertEquals(false, prefs.isDynamicCountSoundEnabled())
+        assertEquals(false, prefs.isRepCountEnabled())
     }
 }

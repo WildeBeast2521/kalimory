@@ -22,7 +22,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import io.github.gonbei774.calisthenicsmemory.data.TourVisual
 import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
 
-private class ScenePalette(val base: Color, val soft: Color, val accent: Color)
+private class ScenePalette(val base: Color, val soft: Color, val accent: Color, val cool: Color = Color.Unspecified)
 
 /**
  * A miniature of a feature, drawn in the theme's colours so it follows Light, Dark, AMOLED and right
@@ -32,7 +32,7 @@ private class ScenePalette(val base: Color, val soft: Color, val accent: Color)
 @Composable
 internal fun TourScene(visual: TourVisual, progress: Float, modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme
-    val palette = ScenePalette(colors.outlineVariant, colors.primaryContainer, colors.primary)
+    val palette = ScenePalette(colors.outlineVariant, colors.primaryContainer, colors.primary, colors.tertiary)
     Box(
         modifier
             .fillMaxWidth()
@@ -53,6 +53,7 @@ internal fun TourScene(visual: TourVisual, progress: Float, modifier: Modifier =
                 TourVisual.EQUIPMENT -> equipment(palette, progress)
                 TourVisual.BODY_WEIGHT -> weight(palette, progress)
                 TourVisual.EFFORT -> effort(palette, progress)
+                TourVisual.NEW_LOOK -> newLook(palette, progress)
             }
         }
     }
@@ -173,4 +174,17 @@ private fun DrawScope.effort(p: ScenePalette, t: Float) {
         val on = i == chosen
         drawCircle(if (on) p.accent else p.base, size.height * if (on) 0.2f else 0.12f, Offset(slot * i + slot / 2, size.height / 2))
     }
+}
+
+/** The work ring in ember beside the rest ring in glacier, the second filling as the first empties. */
+private fun DrawScope.newLook(p: ScenePalette, t: Float) {
+    val radius = size.height * 0.36f
+    val stroke = androidx.compose.ui.graphics.drawscope.Stroke(width = radius * 0.22f, cap = StrokeCap.Round)
+    fun ring(cx: Float, color: Color, share: Float) {
+        drawCircle(p.base, radius, Offset(cx, size.height / 2), style = stroke)
+        drawArc(color, -90f, 360f * share, false, Offset(cx - radius, size.height / 2 - radius), Size(radius * 2, radius * 2), style = stroke)
+    }
+    // The ember ring keeps an arc at the end, the frame reduced motion shows.
+    ring(size.width * 0.3f, p.accent, 1f - 0.65f * t)
+    ring(size.width * 0.7f, p.cool, t)
 }

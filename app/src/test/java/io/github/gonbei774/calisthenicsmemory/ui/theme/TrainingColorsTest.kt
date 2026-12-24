@@ -2,6 +2,7 @@ package io.github.gonbei774.calisthenicsmemory.ui.theme
 
 import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
+import kotlin.math.abs
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -32,7 +33,7 @@ class TrainingColorsTest {
         for ((theme, scheme) in themes) {
             assertNotEquals("$theme rest = secondary", scheme.secondary, scheme.restTone())
             assertTrue("$theme rest too close to done", distance(scheme.restTone(), scheme.primary) > 0.12f)
-            assertTrue("$theme rest too close to now", distance(scheme.restTone(), scheme.tertiary) > 0.12f)
+            assertTrue("$theme rest too close to now", distance(scheme.restTone(), scheme.nowTone()) > 0.12f)
         }
     }
 
@@ -46,5 +47,5 @@ class TrainingColorsTest {
         }
     }
 
-    private fun distance(a: Color, b: Color) = kotlin.math.abs(a.red - b.red) + kotlin.math.abs(a.green - b.green) + kotlin.math.abs(a.blue - b.blue)
+    private fun distance(a: Color, b: Color) = abs(a.red - b.red) + abs(a.green - b.green) + abs(a.blue - b.blue)
 }

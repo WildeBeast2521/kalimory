@@ -1,9 +1,11 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.common
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.unit.Density
 import io.github.gonbei774.calisthenicsmemory.ui.screens.layoutProblems
 import io.github.gonbei774.calisthenicsmemory.ui.screens.tapTargetProblems
 import io.github.gonbei774.calisthenicsmemory.ui.screens.textFitProblems
@@ -53,7 +55,7 @@ class ConfirmAndNoticeTest {
         var acted = 0
         compose.setContent {
             CalisthenicsMemoryTheme {
-                androidx.compose.foundation.layout.Column {
+                Column {
                     NoticeKind.entries.forEach { Notice("This is the ${it.name} text", kind = it, action = "Do ${it.name}" to { acted++ }) }
                 }
             }
@@ -70,7 +72,7 @@ class ConfirmAndNoticeTest {
                 CalisthenicsMemoryTheme { Notice("Restoring replaces all current data, including your history.", kind = NoticeKind.Error, action = "Back up first" to {}) }
             }
             val problems = textFitProblems(compose) + layoutProblems(compose, RuntimeEnvironment.getApplication().resources.displayMetrics.widthPixels) +
-                tapTargetProblems(compose, androidx.compose.ui.unit.Density(2f))
+                tapTargetProblems(compose, Density(2f))
             assertTrue(problems.joinToString("\n"), problems.isEmpty())
         } finally {
             RuntimeEnvironment.setFontScale(1f)

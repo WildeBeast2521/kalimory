@@ -2,6 +2,7 @@ package io.github.gonbei774.calisthenicsmemory.ui.screens
 
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
@@ -46,10 +47,10 @@ internal fun layoutProblems(compose: SemanticsNodeInteractionsProvider, windowWi
 
 private fun Rect.contains(other: Rect) = left <= other.left + 1 && top <= other.top + 1 && right >= other.right - 1 && bottom >= other.bottom - 1
 
-private fun text(node: androidx.compose.ui.semantics.SemanticsNode) =
+private fun text(node: SemanticsNode) =
     node.config.getOrNull(SemanticsProperties.Text)?.joinToString(" ") { it.text }.orEmpty()
 
-private fun label(node: androidx.compose.ui.semantics.SemanticsNode): String {
+private fun label(node: SemanticsNode): String {
     val t = text(node).ifEmpty { node.config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString(" ").orEmpty() }
     return "\"${t.take(40)}\""
 }
@@ -67,7 +68,9 @@ internal fun fabClearanceProblems(compose: SemanticsNodeInteractionsProvider): L
     val fab = compose.onAllNodes(hasTestTag(FAB_TAG)).fetchSemanticsNodes().first().boundsInRoot
     val others = compose.onAllNodes(hasClickAction() and !hasTestTag(FAB_TAG), useUnmergedTree = false).fetchSemanticsNodes() +
         compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult), useUnmergedTree = true).fetchSemanticsNodes()
-    return others.filter { it.boundsInRoot.width > 0 && !it.boundsInRoot.contains(fab) }
+    // The extended button's own label sits inside it; that is not content under the button.
+    fun inside(r: Rect) = r.left >= fab.left && r.right <= fab.right && r.top >= fab.top && r.bottom <= fab.bottom
+    return others.filter { it.boundsInRoot.width > 0 && !inside(it.boundsInRoot) }
         .filter { val o = it.boundsInRoot.intersect(fab); o.width > 8 && o.height > 8 }
         .map { "${label(it)} is under the floating button at the end of the list" }.distinct()
 }

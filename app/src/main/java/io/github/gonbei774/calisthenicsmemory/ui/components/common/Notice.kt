@@ -1,11 +1,12 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.common
 
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalTonalButton
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -37,7 +38,8 @@ fun Notice(
     val scheme = MaterialTheme.colorScheme
     val (container, content, icon) = when (kind) {
         NoticeKind.Info -> Triple(scheme.secondaryContainer, scheme.onSecondaryContainer, AppIcons.Info)
-        NoticeKind.Warning -> Triple(scheme.tertiaryContainer, scheme.onTertiaryContainer, AppIcons.Warning)
+        // Neutral, not blue: blue means rest. The icon says it is a warning.
+        NoticeKind.Warning -> Triple(scheme.surfaceContainerHighest, scheme.onSurface, AppIcons.Warning)
         NoticeKind.Error -> Triple(scheme.errorContainer, scheme.onErrorContainer, AppIcons.Warning)
     }
     Surface(modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, shape = MaterialTheme.shapes.large, color = container, contentColor = content) {
@@ -48,7 +50,7 @@ fun Notice(
             }
             if (action != null) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                    FilledTonalButton(onClick = action.second) { Text(action.first) }
+                    KalTonalButton(action.first, action.second)
                 }
             }
         }

@@ -1,7 +1,14 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
 import androidx.compose.runtime.Composable
+import io.github.gonbei774.calisthenicsmemory.ui.screens.catalogue.CatalogueChainScreen
+import io.github.gonbei774.calisthenicsmemory.ui.screens.catalogue.CatalogueScreen
+import io.github.gonbei774.calisthenicsmemory.ui.screens.exercise.ExerciseScreen
+import io.github.gonbei774.calisthenicsmemory.ui.screens.review.BodyMapScreen
+import io.github.gonbei774.calisthenicsmemory.ui.screens.review.WeeklyReviewScreen
 import io.github.gonbei774.calisthenicsmemory.ui.screens.summary.WorkoutSummaryScreen
+import io.github.gonbei774.calisthenicsmemory.ui.screens.view.BodyWeightScreen
+import io.github.gonbei774.calisthenicsmemory.ui.screens.year.YearScreen
 import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel
 
 /**
@@ -15,9 +22,9 @@ internal object ScreenCatalogue {
         "ToDo" to { ToDoScreen(it, {}, {}, {}, {}, {}) },
         "Create" to { CreateScreen(it, onNavigateBack = {}) },
         "Settings" to { SettingsScreenNew(it, {}, {}, {}, {}, {}, {}) },
-        "WeeklyReview" to { io.github.gonbei774.calisthenicsmemory.ui.screens.review.WeeklyReviewScreen(it, {}, {}) },
-        "BodyMap" to { io.github.gonbei774.calisthenicsmemory.ui.screens.review.BodyMapScreen(it, {}) },
-        "BodyWeight" to { io.github.gonbei774.calisthenicsmemory.ui.screens.view.BodyWeightScreen(it, {}) },
+        "WeeklyReview" to { WeeklyReviewScreen(it, {}, {}) },
+        "BodyMap" to { BodyMapScreen(it, {}) },
+        "BodyWeight" to { BodyWeightScreen(it, {}) },
         "RestTimer" to { RestTimerScreen({}) },
         "Record" to { RecordScreen(it, {}, initialExerciseId = 1L) },
         "Workout" to { WorkoutScreen(it, {}, initialExerciseId = 1L) },
@@ -32,16 +39,16 @@ internal object ScreenCatalogue {
         "CsvDataManagement" to { CsvDataManagementScreen(it, {}) },
         "ShareHub" to { ShareHubScreen(it, {}, {}) },
         "WorkoutSummary" to { WorkoutSummaryScreen(viewModel = it, sessionId = 1L, onDone = {}) },
-        "Catalogue" to { io.github.gonbei774.calisthenicsmemory.ui.screens.catalogue.CatalogueScreen(it, {}, {}) },
-        "Year" to { io.github.gonbei774.calisthenicsmemory.ui.screens.year.YearScreen(it, {}, {}) },
-        "ExerciseDetail" to { io.github.gonbei774.calisthenicsmemory.ui.screens.exercise.ExerciseScreen(it, 1L, {}, {}, {}) },
-        "CatalogueChain" to { io.github.gonbei774.calisthenicsmemory.ui.screens.catalogue.CatalogueChainScreen(it, "push", {}) },
+        "Catalogue" to { CatalogueScreen(it, {}, {}) },
+        "Year" to { YearScreen(it, {}, {}) },
+        "ExerciseDetail" to { ExerciseScreen(it, 1L, {}, {}, {}) },
+        "CatalogueChain" to { CatalogueChainScreen(it, "push", {}) },
     )
 
     /** Screens audited elsewhere, with the reason. */
     val auditedElsewhere = mapOf(
         "Home" to "the four tabs: LargeTextTest and the screenshot tests",
-        // The licence list library is compiled for Java 21 and cannot load in the JDK 17 unit tests.
-        "Licenses" to "the library draws the list; checked on the emulator",
+        // The licence data library is compiled for Java 21 and cannot load in the JDK 17 unit tests.
+        "Licenses" to "its data cannot load in unit tests; checked on the emulator",
     )
 }

@@ -12,7 +12,7 @@ import io.github.gonbei774.calisthenicsmemory.data.v2.countsAsWork
 import java.time.LocalDate
 
 /**
- * How the weekly review groups the catalogue's movement patterns (ADR 0010). Only [hasReference]
+ * How the weekly review groups the catalogue's movement patterns. Only [hasReference]
  * groups show the mark at [WeeklyReview.REFERENCE_SETS] sets a week.
  */
 enum class MovementFamily(val hasReference: Boolean) {
@@ -96,7 +96,7 @@ object WeeklyReview {
         for (set in history) {
             val day = inWeek(set.date) ?: continue
             days += day
-            // A warm-up makes a day trained but is not a set of work (ADR 0012).
+            // A warm-up makes a day trained but is not a set of work.
             if (!set.countsAsWork) continue
             setCount++
             when (val family = familyOf(exercisesById[set.exerciseId])) {

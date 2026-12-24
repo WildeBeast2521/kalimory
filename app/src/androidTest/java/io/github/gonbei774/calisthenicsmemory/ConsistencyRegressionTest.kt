@@ -84,6 +84,8 @@ class ConsistencyRegressionTest {
     @Test
     fun climbHasNoRecordFilters() {
         tab(PrimaryDestination.PROGRESS).performClick()
+        // The calendar has no picker; the list does.
+        rule.onNodeWithText(text(R.string.tab_list)).performClick()
         rule.onNodeWithText(text(R.string.select_exercise_filter)).assertExists()
         tab(PrimaryDestination.CLIMB).performClick()
         rule.waitUntil(5_000) {
@@ -95,7 +97,7 @@ class ConsistencyRegressionTest {
     @Test
     fun settingsOfferAmoledAndEveryLanguageByItsOwnName() {
         tab(PrimaryDestination.LIBRARY).performClick()
-        libraryRow(R.string.settings).performClick()
+        libraryRow(R.string.settings).performScrollTo().performClick()
         // Settings is a lazy list: a row exists only once scrolled to.
         rule.onNode(hasScrollAction()).performScrollToNode(hasText(text(R.string.theme_amoled)))
         rule.onNodeWithText(text(R.string.theme_amoled)).assertExists()
@@ -112,7 +114,8 @@ class ConsistencyRegressionTest {
     fun newIntervalIsCalledAnInterval() {
         tab(PrimaryDestination.LIBRARY).performClick()
         libraryRow(R.string.interval_list_title).performClick()
-        rule.onNode(hasContentDescription(text(R.string.new_interval_program))).performClick()
+        // An empty list carries the one action itself; the floating button appears once there is an interval.
+        rule.onNode(hasText(text(R.string.new_interval_program)) and hasClickAction()).performClick()
         rule.onNode(hasText(text(R.string.new_interval_program)) and isHeading()).assertExists()
     }
 

@@ -1,8 +1,13 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.whatsnew
 
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.AppSheet
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.NumeralRole
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalRollingText
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalSheet
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
+
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalButton
+
 import io.github.gonbei774.calisthenicsmemory.ui.theme.motionEnabled
-import android.provider.Settings
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Spring
@@ -30,14 +35,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -78,7 +80,6 @@ import io.github.gonbei774.calisthenicsmemory.data.Release
 import io.github.gonbei774.calisthenicsmemory.data.WhatsNewAssets
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SectionHeading
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.isLargeFontScale
-import io.github.gonbei774.calisthenicsmemory.ui.components.workout.RollingNumber
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
 import io.github.gonbei774.calisthenicsmemory.ui.screens.view.formatStoredDate
 import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
@@ -106,7 +107,7 @@ fun WhatsNewSheet(lastSeenVersion: String?, celebrate: Boolean, onDismiss: () ->
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = rememberCoroutineScope()
     val close: () -> Unit = { scope.launch { sheetState.hide() }.invokeOnCompletion { onDismiss() } }
-    AppSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
+    KalSheet(sheetState = sheetState, onDismiss = onDismiss, padded = false) {
         Column(Modifier.fillMaxWidth()) {
             Box(Modifier.weight(1f, fill = false)) {
                 val loaded = data
@@ -124,11 +125,9 @@ fun WhatsNewSheet(lastSeenVersion: String?, celebrate: Boolean, onDismiss: () ->
             }
             Column(Modifier.fillMaxWidth().padding(Spacing.l).navigationBarsPadding(), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
                 if (onOpenTour != null) {
-                    OutlinedButton(onClick = onOpenTour, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.tour_open)) }
+                    KalOutlinedButton(stringResource(R.string.tour_open), onOpenTour, modifier = Modifier.fillMaxWidth())
                 }
-                Button(onClick = close, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.whats_new_close))
-                }
+                KalButton(stringResource(R.string.whats_new_close), close, modifier = Modifier.fillMaxWidth())
             }
         }
     }
@@ -236,9 +235,11 @@ private fun Hero(release: Release, summary: String?, shown: String, entered: Boo
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.semantics { heading() },
                 )
-                RollingNumber(
-                    text = shown,
-                    style = if (large) MaterialTheme.typography.headlineLarge else MaterialTheme.typography.displaySmall,
+                KalRollingText(
+                    digits = shown,
+                    role = NumeralRole.Medium,
+                    spokenAs = shown,
+                    fontSize = (if (large) MaterialTheme.typography.headlineLarge else MaterialTheme.typography.displaySmall).fontSize,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 release.date?.let {
@@ -351,9 +352,7 @@ private fun SectionCard(section: ChangeSection, owner: String, modifier: Modifie
                 }
             }
             if (shown.size < section.entries.size) {
-                OutlinedButton(onClick = { all = true }, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.whats_new_show_all, section.entries.size))
-                }
+                KalOutlinedButton(stringResource(R.string.whats_new_show_all, section.entries.size), { all = true }, modifier = Modifier.fillMaxWidth())
             }
         }
     }

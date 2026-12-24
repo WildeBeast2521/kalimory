@@ -1,11 +1,19 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.AnimatedVisibility
+import android.provider.OpenableColumns
+import android.util.Log
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
+
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalButton
+
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingLinkRow
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingsCard
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentGroup
 import androidx.compose.runtime.mutableIntStateOf
-import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
 import io.github.gonbei774.calisthenicsmemory.ui.components.countText
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.CalmTopBar
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.LoadingIndicator
@@ -15,12 +23,10 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -42,6 +48,7 @@ import kotlinx.coroutines.withContext
 import java.io.IOException
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalLargeTopBar
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -65,7 +72,6 @@ fun CsvDataManagementScreen(
     var isLoading by remember { mutableStateOf(false) }
     var showBackupConfirmation by remember { mutableStateOf(false) }
 
-    // CSVエクスポート用ランチャー（グループ）
     val csvExportGroupsLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("text/csv")
     ) { uri: Uri? ->
@@ -88,7 +94,6 @@ fun CsvDataManagementScreen(
         }
     }
 
-    // CSVエクスポート用ランチャー（種目）
     val csvExportExercisesLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("text/csv")
     ) { uri: Uri? ->
@@ -111,7 +116,6 @@ fun CsvDataManagementScreen(
         }
     }
 
-    // CSVエクスポート用ランチャー（記録データ）
     val csvExportRecordsLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("text/csv")
     ) { uri: Uri? ->
@@ -157,7 +161,6 @@ fun CsvDataManagementScreen(
         }
     }
 
-    // CSVエクスポート用ランチャー（記録テンプレート）
     val csvExportRecordTemplateLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("text/csv")
     ) { uri: Uri? ->
@@ -184,7 +187,7 @@ fun CsvDataManagementScreen(
     val notRecognisedText = stringResource(R.string.csv_not_recognised)
     val unreadableText = stringResource(R.string.file_unreadable)
 
-    // CSVインポート用ランチャー（自動判定機能付き）
+    // CSV import, detecting the kind of file.
     val csvImportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
     ) { uri: Uri? ->
@@ -194,7 +197,7 @@ fun CsvDataManagementScreen(
                 try {
                     withContext(Dispatchers.IO) {
                         val fileName = context.contentResolver.query(uri, null, null, null, null)?.use { cursor ->
-                            val nameIndex = cursor.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME)
+                            val nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
                             if (nameIndex >= 0 && cursor.moveToFirst()) cursor.getString(nameIndex) else null
                         } ?: "unknown.csv"
 
@@ -219,7 +222,7 @@ fun CsvDataManagementScreen(
                                 }
                             } else {
                                 withContext(Dispatchers.Main) {
-                                    android.util.Log.e("CsvDataManagementScreen", "CSV type detection failed")
+                                    Log.e("CsvDataManagementScreen", "CSV type detection failed")
                                     viewModel.showSnackbar(UiMessage.ImportError(notRecognisedText))
                                 }
                             }
@@ -230,7 +233,7 @@ fun CsvDataManagementScreen(
                 } catch (e: BackupSizeLimitException) {
                     viewModel.showSnackbar(UiMessage.FileTooLarge(BackupFileIo.MAX_BACKUP_BYTES / (1024 * 1024)))
                 } catch (e: Exception) {
-                    android.util.Log.e("CsvDataManagementScreen", "CSV import error", e)
+                    Log.e("CsvDataManagementScreen", "CSV import error", e)
                     viewModel.showSnackbar(UiMessage.ImportError(unreadableText))
                 } finally {
                     isLoading = false
@@ -239,7 +242,7 @@ fun CsvDataManagementScreen(
         }
     }
 
-    // インポート前バックアップ用ランチャー（SAFでユーザーが保存先を選択）
+    // The backup made before an import, saved where the user picks.
     val backupBeforeImportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("application/json")
     ) { uri: Uri? ->
@@ -261,7 +264,7 @@ fun CsvDataManagementScreen(
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
-                    android.util.Log.e("CsvDataManagementScreen", "Backup before import failed", e)
+                    Log.e("CsvDataManagementScreen", "Backup before import failed", e)
                     false
                 }
 
@@ -278,7 +281,7 @@ fun CsvDataManagementScreen(
                         }
                     }
                 } catch (e: Exception) {
-                    android.util.Log.e("CsvDataManagementScreen", "Import error after backup", e)
+                    Log.e("CsvDataManagementScreen", "Import error after backup", e)
                 } finally {
                     withContext(Dispatchers.Main) {
                         isLoading = false
@@ -294,7 +297,7 @@ fun CsvDataManagementScreen(
     val topBarScroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     Scaffold(
         modifier = Modifier.nestedScroll(topBarScroll.nestedScrollConnection),
-        topBar = { CalmTopBar(title = stringResource(R.string.section_partial_data_management), onBack = onNavigateBack, scrollBehavior = topBarScroll) }
+        topBar = { KalLargeTopBar(title = stringResource(R.string.section_partial_data_management), onBack = onNavigateBack, scrollBehavior = topBarScroll) }
     ) { paddingValues ->
         LazyColumn(
             modifier = Modifier
@@ -312,7 +315,7 @@ fun CsvDataManagementScreen(
             }
 
             item {
-                SettingsCard {
+                SegmentGroup {
                     SettingLinkRow(
                         title = stringResource(R.string.csv_export),
                         description = stringResource(R.string.csv_export_description),
@@ -328,7 +331,6 @@ fun CsvDataManagementScreen(
                 }
             }
 
-            // ローディング表示
             if (isLoading) {
                 item {
                     Box(
@@ -346,7 +348,6 @@ fun CsvDataManagementScreen(
         }
     }
 
-    // CSVエクスポート選択ダイアログ
     if (showCsvExportDialog) {
         AlertDialog(
             onDismissRequest = { showCsvExportDialog = false },
@@ -358,7 +359,6 @@ fun CsvDataManagementScreen(
             },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    // グループ
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         colors = CardDefaults.cardColors(
@@ -396,7 +396,6 @@ fun CsvDataManagementScreen(
                         }
                     }
 
-                    // 種目
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         colors = CardDefaults.cardColors(
@@ -434,7 +433,7 @@ fun CsvDataManagementScreen(
                         }
                     }
 
-                    // 記録（実データ）
+                    // Records (real data).
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         colors = CardDefaults.cardColors(
@@ -509,7 +508,6 @@ fun CsvDataManagementScreen(
                         }
                     }
 
-                    // 記録テンプレート
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         colors = CardDefaults.cardColors(
@@ -550,14 +548,11 @@ fun CsvDataManagementScreen(
             },
             confirmButton = {},
             dismissButton = {
-                OutlinedButton(onClick = { showCsvExportDialog = false }) {
-                    Text(stringResource(R.string.cancel))
-                }
+                KalOutlinedButton(stringResource(R.string.cancel), { showCsvExportDialog = false })
             }
         )
     }
 
-    // CSVインポートプレビューダイアログ
     if (showCsvImportPreview) {
         AlertDialog(
             onDismissRequest = {
@@ -671,33 +666,21 @@ fun CsvDataManagementScreen(
                 }
             },
             confirmButton = {
-                Button(
-                    onClick = {
+                KalButton(stringResource(R.string.import_action), {
                         showCsvImportPreview = false
                         showBackupConfirmation = true
-                    },
-                ) {
-                    Text(
-                        text = stringResource(R.string.import_action),
-                        fontWeight = FontWeight.Bold
-                    )
-                }
+                    })
             },
             dismissButton = {
-                OutlinedButton(
-                    onClick = {
+                KalOutlinedButton(stringResource(R.string.cancel), {
                         showCsvImportPreview = false
                         pendingCsvString = null
                         bodyWeightPreview = null
-                    }
-                ) {
-                    Text(stringResource(R.string.cancel))
-                }
+                    })
             }
         )
     }
 
-    // CSVインポート結果ダイアログ
     if (showImportResult && importReport != null) {
         val report = importReport!!
         var showSkippedItems by remember { mutableStateOf(false) }
@@ -722,7 +705,6 @@ fun CsvDataManagementScreen(
                         .padding(horizontal = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    // サマリー
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         colors = CardDefaults.cardColors(
@@ -775,7 +757,7 @@ fun CsvDataManagementScreen(
                         }
                     }
 
-                    // スキップ項目の詳細（折りたたみ可能）
+                    // Skipped rows (collapsible).
                     if (report.skippedItems.isNotEmpty()) {
                         Card(
                             modifier = Modifier.fillMaxWidth(),
@@ -809,25 +791,27 @@ fun CsvDataManagementScreen(
                                     )
                                 }
 
-                                if (showSkippedItems) {
-                                    Column(
-                                        modifier = Modifier.padding(top = 8.dp),
-                                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                                    ) {
-                                        report.skippedItems.take(10).forEach { item ->
-                                            Text(
-                                                text = "\u2022 ${item.text(context)}",
-                                                fontSize = 12.sp,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                lineHeight = 16.sp
-                                            )
-                                        }
-                                        if (report.skippedItems.size > 10) {
-                                            Text(
-                                                text = (report.skippedItems.size - 10).let { countText(R.plurals.csv_import_more_items, it) },
-                                                style = MaterialTheme.typography.bodySmall,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                                            )
+                                AnimatedVisibility(showSkippedItems, enter = expandVertically(), exit = shrinkVertically()) {
+                                    Column {
+                                        Column(
+                                            modifier = Modifier.padding(top = 8.dp),
+                                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                                        ) {
+                                            report.skippedItems.take(10).forEach { item ->
+                                                Text(
+                                                    text = "\u2022 ${item.text(context)}",
+                                                    fontSize = 12.sp,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                    lineHeight = 16.sp
+                                                )
+                                            }
+                                            if (report.skippedItems.size > 10) {
+                                                Text(
+                                                    text = (report.skippedItems.size - 10).let { countText(R.plurals.csv_import_more_items, it) },
+                                                    style = MaterialTheme.typography.bodySmall,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                                )
+                                            }
                                         }
                                     }
                                 }
@@ -835,12 +819,12 @@ fun CsvDataManagementScreen(
                         }
                     }
 
-                    // エラーの詳細（折りたたみ可能）
+                    // Errors (collapsible).
                     if (report.errorCount > 0) {
                         Card(
                             modifier = Modifier.fillMaxWidth(),
                             colors = CardDefaults.cardColors(
-                                containerColor = MaterialTheme.colorScheme.error.copy(alpha = 0.1f)
+                                containerColor = MaterialTheme.colorScheme.errorContainer
                             ),
                             shape = MaterialTheme.shapes.extraSmall,
                             onClick = { showErrors = !showErrors }
@@ -858,36 +842,38 @@ fun CsvDataManagementScreen(
                                     Text(
                                         text = stringResource(R.string.csv_import_errors, report.errorCount),
                                         style = MaterialTheme.typography.bodyMedium,
-                                        color = MaterialTheme.colorScheme.error,
+                                        color = MaterialTheme.colorScheme.onErrorContainer,
                                         fontWeight = FontWeight.Medium
                                     )
                                     Icon(
                                         if (showErrors) AppIcons.ExpandLess else AppIcons.ExpandMore,
                                         contentDescription = null,
                                         modifier = Modifier.size(20.dp),
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                        tint = MaterialTheme.colorScheme.onErrorContainer
                                     )
                                 }
 
-                                if (showErrors) {
-                                    Column(
-                                        modifier = Modifier.padding(top = 8.dp),
-                                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                                    ) {
-                                        report.errors.take(10).forEach { error ->
-                                            Text(
-                                                text = "\u2022 ${error.text(context)}",
-                                                fontSize = 12.sp,
-                                                color = MaterialTheme.colorScheme.error.copy(alpha = 0.8f),
-                                                lineHeight = 16.sp
-                                            )
-                                        }
-                                        if (report.errors.size > 10) {
-                                            Text(
-                                                text = (report.errors.size - 10).let { countText(R.plurals.csv_import_more_items, it) },
-                                                style = MaterialTheme.typography.bodySmall,
-                                                color = MaterialTheme.colorScheme.error.copy(alpha = 0.8f)
-                                            )
+                                AnimatedVisibility(showErrors, enter = expandVertically(), exit = shrinkVertically()) {
+                                    Column {
+                                        Column(
+                                            modifier = Modifier.padding(top = 8.dp),
+                                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                                        ) {
+                                            report.errors.take(10).forEach { error ->
+                                                Text(
+                                                    text = "\u2022 ${error.text(context)}",
+                                                    fontSize = 12.sp,
+                                                    color = MaterialTheme.colorScheme.onErrorContainer,
+                                                    lineHeight = 16.sp
+                                                )
+                                            }
+                                            if (report.errors.size > 10) {
+                                                Text(
+                                                    text = (report.errors.size - 10).let { countText(R.plurals.csv_import_more_items, it) },
+                                                    style = MaterialTheme.typography.bodySmall,
+                                                    color = MaterialTheme.colorScheme.onErrorContainer
+                                                )
+                                            }
                                         }
                                     }
                                 }
@@ -897,19 +883,14 @@ fun CsvDataManagementScreen(
                 }
             },
             confirmButton = {
-                Button(
-                    onClick = {
+                KalButton(stringResource(R.string.ok), {
                         showImportResult = false
                         importReport = null
-                    },
-                ) {
-                    Text(stringResource(R.string.ok))
-                }
+                    })
             }
         )
     }
 
-    // バックアップ確認ダイアログ
     if (showBackupConfirmation) {
         AlertDialog(
             onDismissRequest = {
@@ -932,27 +913,17 @@ fun CsvDataManagementScreen(
                         lineHeight = 22.sp
                     )
 
-                    Button(
-                        onClick = {
+                    KalButton(stringResource(R.string.backup_and_continue), {
                             showBackupConfirmation = false
                             val dateTime = LocalDateTime.now()
                             val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss")
                             val fileName = "kalimory_backup_${dateTime.format(formatter)}.json"
                             backupBeforeImportLauncher.launch(fileName)
-                        },
-                        modifier = Modifier
+                        }, modifier = Modifier
                             .fillMaxWidth()
-                            .heightIn(min = 56.dp),
-                    ) {
-                        Text(
-                            text = stringResource(R.string.backup_and_continue),
-                            fontWeight = FontWeight.Bold,
-                            style = MaterialTheme.typography.bodyLarge
-                        )
-                    }
+                            .heightIn(min = 56.dp))
 
-                    OutlinedButton(
-                        onClick = {
+                    KalOutlinedButton(stringResource(R.string.skip_and_continue), {
                             showBackupConfirmation = false
                             pendingCsvString?.let { csvData ->
                                 scope.launch {
@@ -966,35 +937,24 @@ fun CsvDataManagementScreen(
                                             }
                                         }
                                     } catch (e: Exception) {
-                                        android.util.Log.e("CsvDataManagementScreen", "CSV import error", e)
+                                        Log.e("CsvDataManagementScreen", "CSV import error", e)
                                     } finally {
                                         isLoading = false
                                         pendingCsvString = null
                                     }
                                 }
                             }
-                        },
-                        modifier = Modifier
+                        }, modifier = Modifier
                             .fillMaxWidth()
-                            .heightIn(min = 56.dp),
-                    ) {
-                        Text(
-                            text = stringResource(R.string.skip_and_continue),
-                            style = MaterialTheme.typography.bodyLarge
-                        )
-                    }
+                            .heightIn(min = 56.dp))
                 }
             },
             confirmButton = {},
             dismissButton = {
-                OutlinedButton(
-                    onClick = {
+                KalOutlinedButton(stringResource(R.string.cancel), {
                         showBackupConfirmation = false
                         pendingCsvString = null
-                    }
-                ) {
-                    Text(stringResource(R.string.cancel))
-                }
+                    })
             }
         )
     }

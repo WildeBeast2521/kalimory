@@ -26,6 +26,18 @@ class WorkoutSummaryBuilderTest {
             repetitions = reps, durationMillis = seconds?.let { it * 1_000L }, addedWeightGrams = weight, timePrecision = TimePrecision.EXACT,
         )
 
+    @Test
+    fun `each set keeps its target, a hold's in seconds`() {
+        val graph = WorkoutSessionGraph(
+            session(),
+            listOf(
+                exercise(1, "Squat") to listOf(set(1, reps = 9).copy(targetRepetitions = 12)),
+                exercise(2, "Plank", ExerciseKind.ISOMETRIC) to listOf(set(1, seconds = 20).copy(targetDurationMillis = 30_000)),
+            ),
+        )
+        assertEquals(listOf(12, 30), WorkoutSummaryBuilder.build(graph, emptyList()).exercises.map { it.sets.single().target })
+    }
+
     private fun history(exerciseId: Long, date: String, time: String, right: Int, left: Int? = null, setEntryIds: List<Long> = emptyList(), weight: Int? = null) =
         HistorySet(
             source = if (setEntryIds.isEmpty()) HistorySource.LEGACY else HistorySource.V2, legacyRecordId = null, setEntryIds = setEntryIds,
@@ -168,7 +180,7 @@ class WorkoutSummaryBuilderTest {
         assertNull(summary.durationMinutes)
     }
 
-    // Warm-ups (ADR 0012)
+    // Warm-ups
 
     @Test fun `a warm-up is shown with its set but left out of the totals, last time and bests`() {
         val warmUp = set(1, reps = 20).copy(isWarmUp = true)

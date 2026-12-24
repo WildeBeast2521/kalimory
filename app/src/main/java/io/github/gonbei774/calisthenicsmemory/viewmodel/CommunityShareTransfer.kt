@@ -3,9 +3,10 @@ package io.github.gonbei774.calisthenicsmemory.viewmodel
 import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.data.AppDatabase
 import io.github.gonbei774.calisthenicsmemory.ui.UiMessage
+import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import kotlinx.serialization.encodeToString
+import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -31,7 +32,7 @@ class CommunityShareTransfer(
     private val intervalProgramExerciseDao = database.intervalProgramExerciseDao()
 
     /**
-     * JSON文字列のファイル種別を判定する
+     * Tells what kind of file a JSON string is.
      * @return "backup", "share", "unknown"
      */
     fun detectJsonFileType(jsonString: String): String {
@@ -58,7 +59,7 @@ class CommunityShareTransfer(
     }
 
     /**
-     * 選択されたプログラム・インターバル・種目をコミュニティ共有用JSONにエクスポート
+     * Exports the chosen programs, intervals and exercises as community share JSON.
      */
     suspend fun exportCommunityShare(
         selectedProgramIds: Set<Long>,
@@ -66,20 +67,19 @@ class CommunityShareTransfer(
         selectedExerciseIds: Set<Long>
     ): String = withContext(Dispatchers.IO) {
         try {
-            // 全種目IDを集約（直接選択 + 依存種目）
+            // All exercise IDs (chosen and depended on).
             val allExerciseIds = selectedExerciseIds.toMutableSet()
 
-            // プログラムの依存種目を収集
+            // Exercises the programs need.
             val sharePrograms = mutableListOf<ShareProgram>()
             for (programId in selectedProgramIds) {
                 val program = programDao.getProgramById(programId) ?: continue
                 val programExercises = programExerciseDao.getExercisesForProgramSync(programId)
                 val programLoops = programLoopDao.getLoopsForProgramSync(programId)
 
-                // 依存種目IDを追加
                 programExercises.forEach { pe -> allExerciseIds.add(pe.exerciseId) }
 
-                // ループIDをローカル連番にマッピング
+                // Loop IDs to local numbers.
                 val loopIdMap = mutableMapOf<Long, Int>()
                 programLoops.forEachIndexed { index, loop ->
                     loopIdMap[loop.id] = index + 1
@@ -116,13 +116,12 @@ class CommunityShareTransfer(
                 )
             }
 
-            // インターバルプログラムの依存種目を収集
+            // Exercises the interval programs need.
             val shareIntervalPrograms = mutableListOf<ShareIntervalProgram>()
             for (intervalId in selectedIntervalProgramIds) {
                 val interval = intervalProgramDao.getProgramById(intervalId) ?: continue
                 val intervalExercises = intervalProgramExerciseDao.getExercisesForProgramSync(intervalId)
 
-                // 依存種目IDを追加
                 intervalExercises.forEach { ie -> allExerciseIds.add(ie.exerciseId) }
 
                 val shareIntervalExercises = intervalExercises.map { ie ->
@@ -146,7 +145,7 @@ class CommunityShareTransfer(
                 )
             }
 
-            // 種目を収集、重複排除
+            // Collect exercises without repeats.
             val exerciseMap = mutableMapOf<Long, ShareExercise>()
             val groupNames = mutableSetOf<String>()
             for (exerciseId in allExerciseIds) {
@@ -176,14 +175,14 @@ class CommunityShareTransfer(
 
             val shareGroups = groupNames.sorted().map { ShareGroup(name = it) }
 
-            // アプリバージョン取得
+            // App version.
             val appVersion = appVersion()
 
             val shareData = CommunityShareData(
                 formatVersion = 1,
                 exportType = "share",
                 exportDate = LocalDateTime.now().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME),
-                exportId = java.util.UUID.randomUUID().toString(),
+                exportId = UUID.randomUUID().toString(),
                 appVersion = appVersion,
                 data = CommunityShareContent(
                     groups = shareGroups,
@@ -210,7 +209,7 @@ class CommunityShareTransfer(
     }
 
     /**
-     * コミュニティ共有JSONをインポート
+     * Imports community share JSON.
      */
     suspend fun previewCommunityShareImport(data: CommunityShareData): CommunityShareImportReport = withContext(Dispatchers.IO) {
         val content = data.data
@@ -223,13 +222,11 @@ class CommunityShareTransfer(
         var intervalProgramsAdded = 0
         var intervalProgramsSkipped = 0
 
-        // グループ
         for (shareGroup in content.groups) {
             val existing = groupDao.getGroupByName(shareGroup.name)
             if (existing != null) groupsReused++ else groupsAdded++
         }
 
-        // 種目
         val seenExerciseKeys = mutableSetOf<String>()
         for (shareExercise in content.exercises) {
             val key = "${shareExercise.name}|${shareExercise.type}"
@@ -238,13 +235,13 @@ class CommunityShareTransfer(
             if (existing != null) exercisesSkipped++ else exercisesAdded++
         }
 
-        // プログラム
+        // Programs
         for (shareProgram in content.programs) {
             val existing = programDao.getProgramByName(shareProgram.name)
             if (existing != null) programsSkipped++ else programsAdded++
         }
 
-        // インターバル
+        // Intervals
         for (shareInterval in content.intervalPrograms) {
             val existing = intervalProgramDao.getProgramByName(shareInterval.name)
             if (existing != null) intervalProgramsSkipped++ else intervalProgramsAdded++
@@ -264,7 +261,7 @@ class CommunityShareTransfer(
 
     suspend fun importCommunityShare(jsonString: String): CommunityShareImportReport = withContext(Dispatchers.IO) {
         try {
-            // ファイル種別チェック: バックアップJSONが渡された場合はエラー
+            // A backup JSON given here is an error.
             if (detectJsonFileType(jsonString) == "backup") {
                 onMessage(UiMessage.WrongFileType(detected = "backup", expected = "share"))
                 return@withContext CommunityShareImportReport(
@@ -275,7 +272,7 @@ class CommunityShareTransfer(
             val json = Json { ignoreUnknownKeys = true }
             val shareData = json.decodeFromString<CommunityShareData>(jsonString)
 
-            // バリデーション
+            // Validation.
             val validationErrors = validateCommunityShareContent(shareData)
             if (validationErrors.isNotEmpty()) {
                 onMessage(UiMessage.CommunityShareImportError(validationErrors.first()))
@@ -287,7 +284,7 @@ class CommunityShareTransfer(
             onMessage(UiMessage.CommunityShareImportComplete(report))
 
             report
-        } catch (e: kotlinx.serialization.SerializationException) {
+        } catch (e: SerializationException) {
             onMessage(UiMessage.CommunityShareImportError(ImportIssue(R.string.share_issue_bad_json)))
             CommunityShareImportReport(errors = listOf(ImportIssue(R.string.share_issue_bad_json)))
         } catch (e: Exception) {

@@ -28,10 +28,10 @@ class CommunityShareImporter(private val database: AppDatabase) {
             var intervalProgramsAdded = 0
             var intervalProgramsSkipped = 0
 
-            // displayOrder の現在最大値を取得
+            // The current largest displayOrder.
             var nextDisplayOrder = database.exerciseDao().getMaxDisplayOrder() + 1
 
-            // 1. グループをインポート
+            // 1. import groups
             for (shareGroup in content.groups) {
                 val existing = database.exerciseGroupDao().getGroupByName(shareGroup.name)
                 if (existing != null) {
@@ -44,13 +44,13 @@ class CommunityShareImporter(private val database: AppDatabase) {
                 }
             }
 
-            // 2. 種目をインポート（名前+タイプでマッチ、重複はスキップ）
+            // 2. import exercises (matched by name and type; duplicates skipped)
             // exerciseIdMap: "name|type" -> DB ID
             val exerciseIdMap = mutableMapOf<String, Long>()
             val seenExerciseKeys = mutableSetOf<String>()
             for (shareExercise in content.exercises) {
                 val key = "${shareExercise.name}|${shareExercise.type}"
-                // JSON内重複は先勝ち
+                // Within the file, the first wins.
                 if (!seenExerciseKeys.add(key)) continue
 
                 val existing = database.exerciseDao().getExerciseByNameAndType(shareExercise.name, shareExercise.type)
@@ -85,7 +85,7 @@ class CommunityShareImporter(private val database: AppDatabase) {
                 }
             }
 
-            // 3. プログラムをインポート
+            // 3. import programs
             for (shareProgram in content.programs) {
                 val existing = database.programDao().getProgramByName(shareProgram.name)
                 if (existing != null) {
@@ -93,10 +93,9 @@ class CommunityShareImporter(private val database: AppDatabase) {
                     continue
                 }
 
-                // プログラム作成
                 val newProgramId = database.programDao().insert(Program(name = shareProgram.name))
 
-                // ループ作成（ローカルID → DB IDマッピング）
+                // Create loops (file ID to database ID).
                 val loopIdMap = mutableMapOf<Int, Long>()
                 for (shareLoop in shareProgram.loops) {
                     val newLoopId = database.programLoopDao().insert(
@@ -110,7 +109,6 @@ class CommunityShareImporter(private val database: AppDatabase) {
                     loopIdMap[shareLoop.id] = newLoopId
                 }
 
-                // ProgramExercise作成
                 for (sharePe in shareProgram.exercises) {
                     val exerciseKey = "${sharePe.exerciseName}|${sharePe.exerciseType}"
                     val exerciseId = exerciseIdMap[exerciseKey] ?: continue
@@ -130,7 +128,7 @@ class CommunityShareImporter(private val database: AppDatabase) {
                 programsAdded++
             }
 
-            // 4. インターバルプログラムをインポート
+            // 4. import interval programs
             for (shareInterval in content.intervalPrograms) {
                 val existing = database.intervalProgramDao().getProgramByName(shareInterval.name)
                 if (existing != null) {
@@ -138,7 +136,6 @@ class CommunityShareImporter(private val database: AppDatabase) {
                     continue
                 }
 
-                // インターバルプログラム作成
                 val newIntervalId = database.intervalProgramDao().insert(
                     IntervalProgram(
                         name = shareInterval.name,
@@ -149,7 +146,6 @@ class CommunityShareImporter(private val database: AppDatabase) {
                     )
                 )
 
-                // IntervalProgramExercise作成
                 for (shareIe in shareInterval.exercises) {
                     val exerciseKey = "${shareIe.exerciseName}|${shareIe.exerciseType}"
                     val exerciseId = exerciseIdMap[exerciseKey] ?: continue

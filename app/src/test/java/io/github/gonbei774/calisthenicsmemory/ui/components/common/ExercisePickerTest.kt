@@ -1,6 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.common
 
 import android.app.Application
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -41,7 +42,7 @@ class ExercisePickerTest {
         }
     }
 
-    private fun search(text: String) = compose.onNode(androidx.compose.ui.test.hasSetTextAction()).performTextReplacement(text)
+    private fun search(text: String) = compose.onNode(hasSetTextAction()).performTextReplacement(text)
 
     @Test fun `Add is off until something is ticked and then says how many`() {
         open {}

@@ -1,8 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.common
 
-import androidx.compose.material3.SnackbarDuration
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.showKal
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.SnackbarResult
 
 /**
  * Tells what was just removed and offers to take it back. Returns true when Undo was tapped. The
@@ -11,5 +10,5 @@ import androidx.compose.material3.SnackbarResult
  */
 suspend fun SnackbarHostState.showUndo(message: String, undoLabel: String): Boolean {
     currentSnackbarData?.dismiss()
-    return showSnackbar(message = message, actionLabel = undoLabel, duration = SnackbarDuration.Long) == SnackbarResult.ActionPerformed
+    return showKal(message, undoLabel)
 }

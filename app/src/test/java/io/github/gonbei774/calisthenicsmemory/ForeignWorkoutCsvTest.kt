@@ -1,5 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory
 
+import io.github.gonbei774.calisthenicsmemory.ui.screens.detectCsvType
+import io.github.gonbei774.calisthenicsmemory.viewmodel.CsvType
 import io.github.gonbei774.calisthenicsmemory.viewmodel.ForeignApp
 import io.github.gonbei774.calisthenicsmemory.viewmodel.ForeignWorkoutCsv
 import org.junit.Assert.assertEquals
@@ -49,7 +51,7 @@ class ForeignWorkoutCsvTest {
 
     @Test
     fun theImportScreenTakesTheseFilesForWorkoutsNotBodyWeights() {
-        assertEquals(io.github.gonbei774.calisthenicsmemory.viewmodel.CsvType.RECORDS, io.github.gonbei774.calisthenicsmemory.ui.screens.detectCsvType(strong))
+        assertEquals(CsvType.RECORDS, detectCsvType(strong))
     }
 
     private val fitNotes = """Date,Exercise,Category,Weight (lbs),Reps,Distance,Distance Unit,Time
@@ -67,6 +69,6 @@ class ForeignWorkoutCsvTest {
         assertEquals("00:00", file.sets[0].time)
         assertEquals(90, file.sets[1].seconds)
         assertEquals(720, file.sets[2].seconds); assertEquals(200_000, file.sets[2].distanceCm)
-        assertEquals(io.github.gonbei774.calisthenicsmemory.viewmodel.CsvType.RECORDS, io.github.gonbei774.calisthenicsmemory.ui.screens.detectCsvType(fitNotes))
+        assertEquals(CsvType.RECORDS, detectCsvType(fitNotes))
     }
 }

@@ -49,7 +49,7 @@ import java.util.TimeZone
  */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w360dp-h640dp-xxhdpi")
+@Config(sdk = [35], qualifiers = "w411dp-h731dp-420dpi")
 class StoreScreenshotsTest(private val theme: AppTheme) {
     private val out: String? = System.getenv("KALIMORY_SCREENSHOTS")
     private val context get() = ApplicationProvider.getApplicationContext<Application>()
@@ -85,7 +85,7 @@ class StoreScreenshotsTest(private val theme: AppTheme) {
 
     @Test fun weeklyReview() {
         waitFor(PROGRAM)
-        compose.onNode(hasText("Weekly review") and hasClickAction()).performClick()
+        compose.onNode(hasText("Weekly review") and hasClickAction()).performScrollTo().performClick()
         waitFor("Sets by movement")
         save("review")
     }
@@ -100,8 +100,8 @@ class StoreScreenshotsTest(private val theme: AppTheme) {
 
     @Test fun calendar() {
         open("Progress")
-        // The week's totals sit above the day's list, so this is on screen; the list below it is not.
-        waitFor("Total sets")
+        // The month grid is what the shot shows; the day list is below the fold.
+        waitFor("October")
         save("calendar")
     }
 

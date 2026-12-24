@@ -3,13 +3,12 @@ package io.github.gonbei774.calisthenicsmemory.data
 import androidx.core.content.edit
 import android.content.Context
 import android.content.SharedPreferences
-import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 /**
- * ワークアウトの途中状態を保存・読み込み・削除するクラス
+ * Saves, reads and clears an unfinished workout.
  *
- * Save & Exit機能で使用。1つのプログラムの途中状態のみ保持。
+ * Used by Save & Exit. Holds the state of one program only.
  */
 class SavedWorkoutState(context: Context) {
     private val prefs: SharedPreferences = context.getSharedPreferences(
@@ -19,9 +18,6 @@ class SavedWorkoutState(context: Context) {
 
     private val json = Json { ignoreUnknownKeys = true }
 
-    /**
-     * 途中状態を保存
-     */
     fun save(
         programId: Long,
         currentSetIndex: Int,
@@ -40,16 +36,10 @@ class SavedWorkoutState(context: Context) {
         }
     }
 
-    /**
-     * 保存された途中状態があるかどうか
-     */
     fun hasSavedState(): Boolean {
         return prefs.contains(KEY_PROGRAM_ID)
     }
 
-    /**
-     * 保存されたプログラムIDを取得
-     */
     fun getSavedProgramId(): Long? {
         return if (hasSavedState()) {
             prefs.getLong(KEY_PROGRAM_ID, -1L).takeIf { it >= 0 }
@@ -58,16 +48,10 @@ class SavedWorkoutState(context: Context) {
         }
     }
 
-    /**
-     * 保存された現在セットインデックスを取得
-     */
     fun getCurrentSetIndex(): Int {
         return prefs.getInt(KEY_CURRENT_SET_INDEX, 0)
     }
 
-    /**
-     * 保存されたセットリストを取得
-     */
     fun getSets(): List<ProgramWorkoutSet>? {
         val setsJson = prefs.getString(KEY_SETS, null) ?: return null
         return try {
@@ -77,16 +61,10 @@ class SavedWorkoutState(context: Context) {
         }
     }
 
-    /**
-     * 保存されたコメントを取得
-     */
     fun getComment(): String {
         return prefs.getString(KEY_COMMENT, "") ?: ""
     }
 
-    /**
-     * 保存日時を取得
-     */
     fun getSavedAt(): Long {
         return prefs.getLong(KEY_SAVED_AT, 0L)
     }
@@ -95,9 +73,6 @@ class SavedWorkoutState(context: Context) {
     fun getStartedAt(): Long? =
         if (prefs.contains(KEY_STARTED_AT)) prefs.getLong(KEY_STARTED_AT, 0L) else null
 
-    /**
-     * 途中状態をクリア
-     */
     fun clear() {
         prefs.edit { clear() }
     }

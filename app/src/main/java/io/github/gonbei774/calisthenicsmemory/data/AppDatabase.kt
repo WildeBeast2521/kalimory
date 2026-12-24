@@ -76,29 +76,29 @@ abstract class AppDatabase : RoomDatabase() {
                 .build()
         }
 
-        // マイグレーション 9 → 10: displayOrder, restInterval, repDuration を追加
+        // Migration 9 to 10: adds displayOrder, restInterval and repDuration.
         val MIGRATION_9_10 = object : Migration(9, 10) {
             override fun migrate(database: SupportSQLiteDatabase) {
-                // 1. displayOrder フィールドを追加（並び替え機能用）
+                // 1. displayOrder, for reordering
                 database.execSQL(
                     "ALTER TABLE exercises ADD COLUMN displayOrder INTEGER NOT NULL DEFAULT 0"
                 )
 
-                // 2. restInterval フィールドを追加（タイマー設定機能用）
+                // 2. restInterval, for the timer settings
                 database.execSQL(
                     "ALTER TABLE exercises ADD COLUMN restInterval INTEGER"
                 )
 
-                // 3. repDuration フィールドを追加（タイマー設定機能用）
+                // 3. repDuration, for the timer settings
                 database.execSQL(
                     "ALTER TABLE exercises ADD COLUMN repDuration INTEGER"
                 )
 
-                // 4. displayOrder の初期値を設定
-                //    グループ内で sortOrder の昇順に従って 0, 1, 2... を割り当て
-                //    グループ外は name の昇順で連番を割り当て
+                // 4. initial displayOrder values
+                //    Within a group, number 0, 1, 2... by ascending sortOrder.
+                //    Outside groups, number by ascending name.
 
-                // グループ内の種目に連番を割り当て
+                // Number the exercises in groups.
                 database.execSQL("""
                     UPDATE exercises
                     SET displayOrder = (
@@ -114,7 +114,7 @@ abstract class AppDatabase : RoomDatabase() {
                     WHERE exercises.`group` IS NOT NULL
                 """)
 
-                // グループ外の種目に連番を割り当て（名前順）
+                // Number the ungrouped exercises by name.
                 database.execSQL("""
                     UPDATE exercises
                     SET displayOrder = (
@@ -128,10 +128,10 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
-        // マイグレーション 10 → 11: 距離・荷重トラッキング機能を追加
+        // Migration 10 to 11: distance and weight tracking.
         val MIGRATION_10_11 = object : Migration(10, 11) {
             override fun migrate(database: SupportSQLiteDatabase) {
-                // Exercise テーブルに距離・荷重トラッキングフラグを追加
+                // Tracking flags on the Exercise table.
                 database.execSQL(
                     "ALTER TABLE exercises ADD COLUMN distanceTrackingEnabled INTEGER NOT NULL DEFAULT 0"
                 )
@@ -139,7 +139,7 @@ abstract class AppDatabase : RoomDatabase() {
                     "ALTER TABLE exercises ADD COLUMN weightTrackingEnabled INTEGER NOT NULL DEFAULT 0"
                 )
 
-                // TrainingRecord テーブルに距離・荷重値を追加
+                // Distance and weight values on TrainingRecord.
                 database.execSQL(
                     "ALTER TABLE training_records ADD COLUMN distanceCm INTEGER"
                 )
@@ -149,7 +149,7 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
-        // マイグレーション 11 → 12: To Do機能（TodoTaskテーブル追加）
+        // Migration 11 to 12: To Do (the TodoTask table).
         val MIGRATION_11_12 = object : Migration(11, 12) {
             override fun migrate(database: SupportSQLiteDatabase) {
                 database.execSQL("""
@@ -162,10 +162,9 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
-        // マイグレーション 12 → 13: Program機能（プログラム・種目テーブル追加）
+        // Migration 12 to 13: programs and their exercises.
         val MIGRATION_12_13 = object : Migration(12, 13) {
             override fun migrate(database: SupportSQLiteDatabase) {
-                // Program テーブル作成
                 database.execSQL("""
                     CREATE TABLE IF NOT EXISTS programs (
                         id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
@@ -175,7 +174,6 @@ abstract class AppDatabase : RoomDatabase() {
                     )
                 """)
 
-                // ProgramExercise テーブル作成
                 database.execSQL("""
                     CREATE TABLE IF NOT EXISTS program_exercises (
                         id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
@@ -190,18 +188,17 @@ abstract class AppDatabase : RoomDatabase() {
                     )
                 """)
 
-                // インデックス作成
                 database.execSQL("CREATE INDEX IF NOT EXISTS index_program_exercises_programId ON program_exercises(programId)")
                 database.execSQL("CREATE INDEX IF NOT EXISTS index_program_exercises_exerciseId ON program_exercises(exerciseId)")
             }
         }
 
-        // マイグレーション 13 → 14: timerMode/startIntervalをSharedPreferencesへ移行
-        // これらは「ユーザーの好み」であり「プログラムのコンテンツ」ではないため
+        // Migration 13 to 14: timerMode and startInterval move to SharedPreferences,
+        // because they are the user's preferences, not part of a program.
         val MIGRATION_13_14 = object : Migration(13, 14) {
             override fun migrate(database: SupportSQLiteDatabase) {
-                // SQLiteではカラム削除が直接できないため、テーブル再作成が必要
-                // 1. 新テーブル作成（timerMode, startIntervalなし）
+                // SQLite cannot drop a column, so the table is rebuilt.
+                // 1. new table without timerMode and startInterval
                 database.execSQL("""
                     CREATE TABLE IF NOT EXISTS programs_new (
                         id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
@@ -209,24 +206,24 @@ abstract class AppDatabase : RoomDatabase() {
                     )
                 """)
 
-                // 2. データコピー（id, nameのみ）
+                // 2. copy the data (id and name only)
                 database.execSQL("""
                     INSERT INTO programs_new (id, name)
                     SELECT id, name FROM programs
                 """)
 
-                // 3. 旧テーブル削除
+                // 3. drop the old table
                 database.execSQL("DROP TABLE programs")
 
-                // 4. 新テーブルをリネーム
+                // 4. rename the new table
                 database.execSQL("ALTER TABLE programs_new RENAME TO programs")
             }
         }
 
-        // マイグレーション 14 → 15: ループ機能追加
+        // Migration 14 to 15: loops.
         val MIGRATION_14_15 = object : Migration(14, 15) {
             override fun migrate(database: SupportSQLiteDatabase) {
-                // 1. ProgramLoop テーブル作成
+                // 1. the ProgramLoop table
                 database.execSQL("""
                     CREATE TABLE IF NOT EXISTS program_loops (
                         id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
@@ -239,8 +236,8 @@ abstract class AppDatabase : RoomDatabase() {
                 """)
                 database.execSQL("CREATE INDEX IF NOT EXISTS index_program_loops_programId ON program_loops(programId)")
 
-                // 2. ProgramExercise テーブル再作成（ForeignKey追加のため）
-                // SQLiteではALTER TABLEでForeignKeyを追加できないため、テーブル再作成が必要
+                // 2. rebuild ProgramExercise to add the foreign key,
+                // because SQLite cannot add one with ALTER TABLE.
                 database.execSQL("""
                     CREATE TABLE IF NOT EXISTS program_exercises_new (
                         id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
@@ -257,42 +254,38 @@ abstract class AppDatabase : RoomDatabase() {
                     )
                 """)
 
-                // データコピー
                 database.execSQL("""
                     INSERT INTO program_exercises_new (id, programId, exerciseId, sortOrder, sets, targetValue, intervalSeconds, loopId)
                     SELECT id, programId, exerciseId, sortOrder, sets, targetValue, intervalSeconds, NULL
                     FROM program_exercises
                 """)
 
-                // 旧テーブル削除
                 database.execSQL("DROP TABLE program_exercises")
 
-                // 新テーブルをリネーム
                 database.execSQL("ALTER TABLE program_exercises_new RENAME TO program_exercises")
 
-                // インデックス作成
                 database.execSQL("CREATE INDEX IF NOT EXISTS index_program_exercises_programId ON program_exercises(programId)")
                 database.execSQL("CREATE INDEX IF NOT EXISTS index_program_exercises_exerciseId ON program_exercises(exerciseId)")
                 database.execSQL("CREATE INDEX IF NOT EXISTS index_program_exercises_loopId ON program_exercises(loopId)")
             }
         }
 
-        // マイグレーション 15 → 16: アシストトラッキング機能を追加
+        // Migration 15 to 16: assistance tracking.
         val MIGRATION_15_16 = object : Migration(15, 16) {
             override fun migrate(database: SupportSQLiteDatabase) {
-                // Exercise テーブルにアシストトラッキングフラグを追加
+                // The tracking flag on Exercise.
                 database.execSQL(
                     "ALTER TABLE exercises ADD COLUMN assistanceTrackingEnabled INTEGER NOT NULL DEFAULT 0"
                 )
 
-                // TrainingRecord テーブルにアシスト値を追加
+                // The assistance value on TrainingRecord.
                 database.execSQL(
                     "ALTER TABLE training_records ADD COLUMN assistanceG INTEGER"
                 )
             }
         }
 
-        // マイグレーション 16 → 17: 種目の説明文フィールドを追加
+        // Migration 16 to 17: the exercise description.
         val MIGRATION_16_17 = object : Migration(16, 17) {
             override fun migrate(database: SupportSQLiteDatabase) {
                 database.execSQL(
@@ -301,10 +294,9 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
-        // マイグレーション 17 → 18: インターバルモード用テーブル追加
+        // Migration 17 to 18: the interval mode tables.
         val MIGRATION_17_18 = object : Migration(17, 18) {
             override fun migrate(database: SupportSQLiteDatabase) {
-                // IntervalProgram テーブル作成
                 database.execSQL("""
                     CREATE TABLE IF NOT EXISTS interval_programs (
                         id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
@@ -316,7 +308,6 @@ abstract class AppDatabase : RoomDatabase() {
                     )
                 """)
 
-                // IntervalProgramExercise テーブル作成
                 database.execSQL("""
                     CREATE TABLE IF NOT EXISTS interval_program_exercises (
                         id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
@@ -330,7 +321,6 @@ abstract class AppDatabase : RoomDatabase() {
                 database.execSQL("CREATE INDEX IF NOT EXISTS index_interval_program_exercises_programId ON interval_program_exercises(programId)")
                 database.execSQL("CREATE INDEX IF NOT EXISTS index_interval_program_exercises_exerciseId ON interval_program_exercises(exerciseId)")
 
-                // IntervalRecord テーブル作成
                 database.execSQL("""
                     CREATE TABLE IF NOT EXISTS interval_records (
                         id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
@@ -349,10 +339,9 @@ abstract class AppDatabase : RoomDatabase() {
                 """)
             }
         }
-        // マイグレーション 18 → 19: TodoTaskにtype/referenceIdカラム追加（プログラム・インターバル対応）
+        // Migration 18 to 19: adds type and referenceId to TodoTask (programs and intervals).
         val MIGRATION_18_19 = object : Migration(18, 19) {
             override fun migrate(database: SupportSQLiteDatabase) {
-                // 新テーブル作成
                 database.execSQL("""
                     CREATE TABLE IF NOT EXISTS todo_tasks_new (
                         id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
@@ -362,18 +351,18 @@ abstract class AppDatabase : RoomDatabase() {
                     )
                 """)
 
-                // データ移行（既存はすべてEXERCISE型）
+                // Move the data; every existing row is an EXERCISE.
                 database.execSQL("""
                     INSERT INTO todo_tasks_new (id, type, referenceId, sortOrder)
                     SELECT id, 'EXERCISE', exerciseId, sortOrder FROM todo_tasks
                 """)
 
-                // 入れ替え
+                // Swap the tables.
                 database.execSQL("DROP TABLE todo_tasks")
                 database.execSQL("ALTER TABLE todo_tasks_new RENAME TO todo_tasks")
             }
         }
-        // マイグレーション 19 → 20: TodoTaskに曜日リピート機能追加
+        // Migration 19 to 20: repeat days for To Dos.
         val MIGRATION_19_20 = object : Migration(19, 20) {
             override fun migrate(database: SupportSQLiteDatabase) {
                 database.execSQL(
@@ -385,13 +374,13 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
-        // マイグレーション 20 → 21: exercise_groups に displayOrder を追加（グループ並び替え機能用）
+        // Migration 20 to 21: displayOrder on exercise_groups, for reordering groups.
         val MIGRATION_20_21 = object : Migration(20, 21) {
             override fun migrate(database: SupportSQLiteDatabase) {
                 database.execSQL(
                     "ALTER TABLE exercise_groups ADD COLUMN displayOrder INTEGER NOT NULL DEFAULT 0"
                 )
-                // 既存グループに名前順で連番を割り当て
+                // Number the existing groups by name.
                 database.execSQL("""
                     UPDATE exercise_groups
                     SET displayOrder = (
@@ -403,7 +392,7 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
-        // マイグレーション 21 → 22: v2 ワークアウト履歴テーブルを追加（既存テーブルは変更しない、ADR 0002/0003）
+        // Migration 21 to 22: the v2 workout history tables; existing tables are untouched.
         val MIGRATION_21_22 = object : Migration(21, 22) {
             override fun migrate(database: SupportSQLiteDatabase) {
                 MIGRATION_21_22_SQL.forEach(database::execSQL)
@@ -424,8 +413,8 @@ abstract class AppDatabase : RoomDatabase() {
             "CREATE UNIQUE INDEX IF NOT EXISTS `index_set_entries_legacyTrainingRecordId` ON `set_entries` (`legacyTrainingRecordId`)",
         )
 
-        // マイグレーション 22 → 23: set_entries の legacyTrainingRecordId 一意制約を side 込みに変更
-        // （片側種目の旧レコード1件は左右2件の SetEntry になるため）
+        // Migration 22 to 23: the unique constraint on set_entries.legacyTrainingRecordId now includes the side,
+        // since one old record of a one-sided exercise becomes two SetEntry rows, left and right.
         val MIGRATION_22_23 = object : Migration(22, 23) {
             override fun migrate(database: SupportSQLiteDatabase) {
                 database.execSQL("DROP INDEX IF EXISTS `index_set_entries_legacyTrainingRecordId`")
@@ -445,7 +434,7 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
-        // Version 25: the progression data model (ADR 0007): a library exercise's link to a catalogue
+        // Version 25: the progression data model: a library exercise's link to a catalogue
         // step, and custom exercises placed in built-in chains. Additive only.
         val MIGRATION_24_25 = object : Migration(24, 25) {
             override fun migrate(database: SupportSQLiteDatabase) {
@@ -460,7 +449,7 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
-        // Version 26: a set's warm-up mark and its effort rating (ADR 0012). Additive only: every
+        // Version 26: a set's warm-up mark and its effort rating. Additive only: every
         // existing set is kept unmarked and unrated, which is what it was, since neither could be
         // recorded before.
         val MIGRATION_25_26 = object : Migration(25, 26) {
@@ -470,7 +459,7 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
-        // Version 27: the muscles chosen for an exercise of your own (ADR 0014). Additive only: every
+        // Version 27: the muscles chosen for an exercise of your own. Additive only: every
         // existing exercise is kept with no muscles, which is what it had, since none could be chosen.
         val MIGRATION_26_27 = object : Migration(26, 27) {
             override fun migrate(database: SupportSQLiteDatabase) {
@@ -479,7 +468,7 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
-        // Version 28: a list of body weights and, on an exercise, its share of body weight (ADR 0016).
+        // Version 28: a list of body weights and, on an exercise, its share of body weight.
         // Additive only: every exercise is kept with no share and the list starts empty; nothing is guessed.
         val MIGRATION_27_28 = object : Migration(27, 28) {
             override fun migrate(database: SupportSQLiteDatabase) {

@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory
 
+import androidx.compose.ui.test.hasClickAction
 import io.github.gonbei774.calisthenicsmemory.util.AppClock
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasContentDescription
@@ -27,7 +28,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import java.time.LocalDate
 
-/** Progress opens the body map, which shows this week's sets by muscle, and back returns (ADR 0011). */
+/** Progress opens the body map, which shows this week's sets by muscle, and back returns. */
 @RunWith(AndroidJUnit4::class)
 class ProgressBodyMapTest {
     @get:Rule(order = 0)
@@ -81,7 +82,7 @@ class ProgressBodyMapTest {
 
     @Test
     fun aMuscleOnlyAnOwnExerciseTrainsShowsOnTheMap() {
-        // An exercise of your own with a muscle chosen counts like a catalogue exercise (ADR 0014).
+        // An exercise of your own with a muscle chosen counts like a catalogue exercise.
         val curlId = runBlocking {
             database.exerciseDao().insertExercise(
                 Exercise(name = "Own neck work ${System.nanoTime()}", type = "Dynamic", primaryMuscles = linkedSetOf(Muscle.NECK))
@@ -113,7 +114,7 @@ class ProgressBodyMapTest {
         rule.waitUntil(STARTUP_TIMEOUT_MS) { rule.onAllNodes(hasText(text(R.string.body_map_view_trend))).fetchSemanticsNodes().isNotEmpty() }
         rule.onNode(hasText(text(R.string.body_map_view_trend))).performClick()
         // The seeded chest set is this week's: the chest group lists its weeks, the running one saying so.
-        rule.onNode(hasText(text(R.string.muscle_chest)) and androidx.compose.ui.test.hasClickAction()).performClick()
+        rule.onNode(hasText(text(R.string.muscle_chest)) and hasClickAction()).performClick()
         rule.waitUntil(STARTUP_TIMEOUT_MS) { rule.onAllNodes(hasText(text(R.string.body_map_trend_by_week))).fetchSemanticsNodes().isNotEmpty() }
         rule.onAllNodes(hasText(text(R.string.body_map_trend_so_far))).fetchSemanticsNodes().isNotEmpty().also { check(it) { "the running week is not marked" } }
     }

@@ -2,16 +2,17 @@ package io.github.gonbei774.calisthenicsmemory
 
 import android.app.Application
 import android.content.Context
+import android.os.Process
 import androidx.work.Configuration
 import io.github.gonbei774.calisthenicsmemory.data.AutoBackup
 import io.github.gonbei774.calisthenicsmemory.data.BackupPreferences
 import io.github.gonbei774.calisthenicsmemory.data.CrashContext
 import io.github.gonbei774.calisthenicsmemory.data.CrashReports
 import io.github.gonbei774.calisthenicsmemory.util.withAppLanguage
+import kotlin.system.exitProcess
 
 /**
- * カスタムApplicationクラス
- * ViewModelなどがgetApplication()で取得するContextにも言語設定を適用する
+ * Apply the chosen language to the Context that ViewModels get from getApplication() too.
  */
 class CalisthenicsMemoryApplication : Application(), Configuration.Provider {
     override val workManagerConfiguration: Configuration get() = Configuration.Builder().build()
@@ -40,13 +41,13 @@ class CalisthenicsMemoryApplication : Application(), Configuration.Provider {
             if (previous != null) {
                 previous.uncaughtException(thread, error)
             } else {
-                android.os.Process.killProcess(android.os.Process.myPid())
-                kotlin.system.exitProcess(10)
+                Process.killProcess(Process.myPid())
+                exitProcess(10)
             }
         }
     }
 
     /**
-     * Context の言語設定を更新する（全Androidバージョン対応）
+     * Updates the Context's language (all Android versions).
      */
 }

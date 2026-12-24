@@ -80,7 +80,7 @@ XML
 fi
 
 ./gradlew --write-verification-metadata sha256 \
-    help assembleDebug assembleRelease lintDebug testDebugUnitTest :baselineprofile:assemble "$@"
+    help assembleDebug assembleRelease lintDebug :app:detektDebug testDebugUnitTest :baselineprofile:assemble "$@"
 # One quick instrumented test is enough to resolve the test runner.
 ./gradlew --write-verification-metadata sha256 :app:connectedDebugAndroidTest \
     -Pandroid.testInstrumentationRunnerArguments.class=io.github.gonbei774.calisthenicsmemory.ExampleInstrumentedTest "$@"

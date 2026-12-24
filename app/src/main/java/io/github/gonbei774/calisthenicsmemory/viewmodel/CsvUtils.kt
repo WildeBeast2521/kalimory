@@ -1,21 +1,21 @@
 package io.github.gonbei774.calisthenicsmemory.viewmodel
 
 /**
- * RFC 4180 準拠の CSV ヘルパー（Android 非依存の純粋関数）。
+ * CSV helpers following RFC 4180 (pure functions, no Android).
  *
- * - エクスポート: カンマ・ダブルクォート・改行を含むフィールドのみクォートし、
- *   内部のダブルクォートは "" にエスケープする。
- * - インポート: クォートを考慮してフィールドを分割し、クォート内のカンマ・改行・
- *   "" エスケープを正しく扱う。
+ * - export: quote only fields with a comma, quote or line break,
+ *   and write inner quotes as "".
+ * - import: split fields honouring quotes, including commas, line breaks
+ *   and "" inside them.
  *
- * 後方互換のため「寛容（lenient）」にパースする:
- * クォートはフィールド先頭にある場合のみ開始扱いとし、フィールド途中に現れた " は
- * リテラル文字として扱う。これにより、旧バージョンが出力したクォートなし CSV
- * （コメント中の " などを含む）も誤読せずに読める。
+ * Parsing is lenient for older files:
+ * a quote opens a field only at its start; a " inside a field is
+ * an ordinary character, so unquoted CSV from older versions
+ * (with " in comments, say) is still read correctly.
  */
 
 /**
- * フィールドを RFC 4180 でエスケープする（特殊文字を含む場合のみクォート）。
+ * Escapes a field (RFC 4180; quoted only with special characters).
  */
 fun csvEscape(field: String): String =
     if (field.any { it == ',' || it == '"' || it == '\n' || it == '\r' }) {
@@ -25,24 +25,24 @@ fun csvEscape(field: String): String =
     }
 
 /**
- * 複数フィールドを 1 行の CSV 文字列にまとめる（各フィールドをエスケープ）。
+ * Joins fields into one CSV line, escaping each.
  */
 fun csvRow(vararg fields: String): String = fields.joinToString(",") { csvEscape(it) }
 
 /**
- * CSV 文字列全体をレコード（= フィールドのリスト）の列へ分解する。
+ * Splits CSV text into records (lists of fields),
  *
- * クォート内のカンマ・改行・"" エスケープを処理する。レコード境界はクォート外の
- * 改行（\n / \r\n / \r）。空文字列は空のリストを返す。
+ * handling commas, line breaks and "" inside quotes. Records end at a line break
+ * outside quotes (\n, \r\n or \r). Empty text gives an empty list.
  */
 fun parseCsv(text: String, separator: Char = ','): List<List<String>> {
     val records = mutableListOf<List<String>>()
     var fields = mutableListOf<String>()
     val field = StringBuilder()
     var inQuotes = false
-    // 現在のフィールドがクォートで始まったか（途中の " をリテラル扱いするための判定用）
+    // Whether the field began with a quote (a later " is then literal).
     var fieldStartedWithQuote = false
-    var fieldIsEmpty = true  // まだ何も文字を積んでいない = フィールド先頭
+    var fieldIsEmpty = true  // Nothing collected yet: at the start of the field.
 
     var i = 0
     val n = text.length
@@ -66,7 +66,7 @@ fun parseCsv(text: String, separator: Char = ','): List<List<String>> {
 
         if (inQuotes) {
             if (c == '"') {
-                // "" はエスケープされたダブルクォート、それ以外はクォート終了
+                // "" is an escaped quote; otherwise the quoted part ends.
                 if (i + 1 < n && text[i + 1] == '"') {
                     field.append('"')
                     i += 2
@@ -86,12 +86,12 @@ fun parseCsv(text: String, separator: Char = ','): List<List<String>> {
         when (c) {
             '"' -> {
                 if (fieldIsEmpty) {
-                    // フィールド先頭の " のみクォート開始扱い
+                    // Only a " at the start of a field opens quoting.
                     inQuotes = true
                     fieldStartedWithQuote = true
                     fieldIsEmpty = false
                 } else {
-                    // 途中の " はリテラル（寛容パース）
+                    // A " inside a field is literal (lenient).
                     field.append(c)
                 }
                 i++
@@ -101,7 +101,7 @@ fun parseCsv(text: String, separator: Char = ','): List<List<String>> {
                 i++
             }
             '\r' -> {
-                // \r\n は 1 つの改行として扱う
+                // \r\n is one line break.
                 endRecord()
                 if (i + 1 < n && text[i + 1] == '\n') i += 2 else i++
             }
@@ -117,7 +117,7 @@ fun parseCsv(text: String, separator: Char = ','): List<List<String>> {
         }
     }
 
-    // 末尾の残り（最後の改行がない場合）
+    // The rest, when there is no final line break.
     if (field.isNotEmpty() || fields.isNotEmpty() || fieldStartedWithQuote) {
         endRecord()
     }
@@ -126,17 +126,17 @@ fun parseCsv(text: String, separator: Char = ','): List<List<String>> {
 }
 
 /**
- * コメント行（# 始まり）と空行を除外したデータレコードを返す。
+ * Data records without comment (#) and blank lines,
  *
- * 既存の `lines().filter { it.isNotBlank() && !it.startsWith("#") }` と意味的に一致させる。
- * 旧 CSV では「レコード = 物理行」なので挙動は同一。新 CSV ではクォート内改行を
- * 1 レコードとして保持できる。
+ * matching the old `lines().filter { it.isNotBlank() && !it.startsWith("#") }`.
+ * In old CSV a record is a line, so nothing changes; in new CSV a quoted line break
+ * stays inside one record.
  */
 fun parseCsvRecords(text: String): List<List<String>> =
     parseCsv(text).filter { record ->
-        // 実質空（フィールドが 1 つだけで空文字）のレコードを除外
+        // Drop records that are one empty field.
         val isBlank = record.all { it.isBlank() }
-        // 先頭フィールドが # で始まるコメントレコードを除外
+        // Drop comment records, whose first field starts with #.
         val isComment = record.firstOrNull()?.startsWith("#") == true
         !isBlank && !isComment
     }

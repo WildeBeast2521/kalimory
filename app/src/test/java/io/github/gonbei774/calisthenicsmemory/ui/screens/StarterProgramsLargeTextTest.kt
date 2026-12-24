@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.unit.Density
 import io.github.gonbei774.calisthenicsmemory.data.StarterPrograms
 import io.github.gonbei774.calisthenicsmemory.ui.theme.CalisthenicsMemoryTheme
 import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
@@ -33,7 +34,7 @@ class StarterProgramsLargeTextTest(private val language: String, private val sta
         RuntimeEnvironment.setQualifiers("$language-w360dp-h740dp-xhdpi")
         RuntimeEnvironment.setFontScale(2f)
         try {
-            var density: androidx.compose.ui.unit.Density? = null
+            var density: Density? = null
             compose.setContent {
                 CalisthenicsMemoryTheme {
                     density = LocalDensity.current

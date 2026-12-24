@@ -1,5 +1,8 @@
 package io.github.gonbei774.calisthenicsmemory
 
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasAnyAncestor
@@ -13,6 +16,7 @@ import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
@@ -131,9 +135,12 @@ class WorkoutEditorScreenTest {
         rule.onNodeWithText(text(R.string.workout_edit_add_set)).performClick()
         // An empty set cannot be saved; nothing is filled in for the user.
         save().assertIsNotEnabled()
-        // The fields are the comment, then each set's count in order: the new set is the last.
-        val fields = rule.onAllNodes(hasSetTextAction() and hasAnyAncestor(isDialog()))
-        fields[fields.fetchSemanticsNodes().size - 1].performTextInput("12")
+        // On a short screen the new set is drawn only once scrolled to; the Add button sits right below it.
+        rule.onNode(hasTestTag(WORKOUT_EDITOR_LIST_TAG)).performScrollToNode(hasText(text(R.string.workout_edit_add_set)))
+        // Found by what it is, not by position: the new set's count is the one empty field besides the comment.
+        val empty = SemanticsMatcher.expectValue(SemanticsProperties.EditableText, AnnotatedString(""))
+        rule.onNode(hasSetTextAction() and hasAnyAncestor(isDialog()) and empty and hasText(text(R.string.comment)).not())
+            .performTextInput("12")
         save().assertIsEnabled().performClick()
 
         rule.waitUntil(TIMEOUT_MS) { runBlocking { repetitions() == listOf(10, 12) } }

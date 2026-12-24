@@ -67,7 +67,9 @@ class MainScreenScreenshotTest(private val theme: AppTheme) {
     fun progress() {
         open("Progress")
         // The selected week lists Monday's exercises.
-        snap("Progress", waitFor = "Australian row")
+        // A day with its set count: only there once history has loaded.
+        compose.waitUntil(STARTUP_TIMEOUT_MS) { compose.onAllNodes(hasText("2") and hasText("10")).fetchSemanticsNodes().isNotEmpty() }
+        snap("Progress", waitFor = "Calendar")
     }
 
     @Test

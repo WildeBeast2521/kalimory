@@ -1,0 +1,42 @@
+# A small set of rules for unused and unsafe code, run by `./gradlew :app:detektDebug` (most need
+# type analysis, which the plain `detekt` task does not do). Only the rules listed here run.
+# There is no baseline: fix a finding, or suppress it at the line with a comment saying why.
+# Not yet on: UnsafeCallOnNullableType and UnusedParameter, until the code meets them.
+
+potential-bugs:
+  active: true
+  EqualsAlwaysReturnsTrueOrFalse:
+    active: true
+  EqualsWithHashCodeExist:
+    active: true
+  ExplicitGarbageCollectionCall:
+    active: true
+  InvalidRange:
+    active: true
+  UnconditionalJumpStatementInLoop:
+    active: true
+  UnreachableCatchBlock:
+    active: true
+  UnreachableCode:
+    active: true
+  UnsafeCast:
+    active: true
+  UnusedUnaryOperator:
+    active: true
+  UselessPostfixExpression:
+    active: true
+  WrongEqualsTypeParameter:
+    active: true
+
+style:
+  active: true
+  UnusedImport:
+    active: true
+  UnusedPrivateClass:
+    active: true
+  UnusedPrivateFunction:
+    active: true
+  UnusedPrivateProperty:
+    active: true
+  UnusedVariable:
+    active: true

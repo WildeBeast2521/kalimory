@@ -4,13 +4,13 @@ Your workouts live only on your phone. If the phone is lost or the app is remove
 
 ## Full backup (JSON)
 
-Settings › Your data › Full backup › Export data saves everything you recorded: exercises, groups, programs, intervals, To Dos, body weights and history. Settings shows when you last made one. App settings such as the theme, sounds and What I own are not included.
+Settings › Your data › Back up now › Export data saves everything you recorded: exercises, groups, programs, intervals, To Dos, body weights and history. Settings shows when you last made one. App settings such as the theme, sounds and What I own are not included.
 
 A full backup also keeps warm-up marks and effort ratings, the muscles you chose for your own exercises, each exercise's share of body weight, each program's place in the rotation, and To Dos with several items. A backup made by version 1.5.0 can only be restored by 1.5.0 or later; older versions refuse it rather than lose data.
 
 ## Automatic backup
 
-Settings › Your data › Full backup › Automatic backup is off until you turn it on. Choose a folder once; about once a day, when Android allows, the app saves a full backup there and checks it can be read back. It keeps the newest 7 files, named kalimory_auto_ and the time (UTC), and never touches other files in the folder, so your own backups stay. The screen shows the folder and tells you when it is gone or a backup failed; choose it again to continue. Turning it off releases the folder. The files are not encrypted, and a folder that another app syncs copies them wherever that app sends them. Restore one with Restore backup like any other full backup.
+Settings › Your data › Automatic backup is off until you turn it on. Choose a folder once; about once a day, when Android allows, the app saves a full backup there and checks it can be read back. It keeps the newest 7 files, named kalimory_auto_ and the time (UTC), and never touches other files in the folder, so your own backups stay. The screen shows the folder and tells you when it is gone or a backup failed; choose it again to continue. Turning it off releases the folder. The files are not encrypted, and a folder that another app syncs copies them wherever that app sends them. Restore one with Restore backup like any other full backup.
 
 Restore backup replaces all your data. After you pick the file, the app shows what it holds. The next step warns that your current data will be deleted and offers Backup & continue, which saves a copy of it first. Saving one first is recommended.
 
@@ -29,7 +29,7 @@ Settings › Your data › Share saves your programs and exercises to a file you
 
 ## Recovery files
 
-If the database ever cannot be opened, the app shows a recovery screen instead of starting empty. From there you can export the database files. To restore them later, use Restore from a recovery file on that screen or in Settings › Your data › Full backup. A restore keeps your current data inside the app, in case you need it back.
+If the database ever cannot be opened, the app shows a recovery screen instead of starting empty. From there you can export the database files. To restore them later, use Restore from a recovery file on that screen or in Settings › Your data › Recovery file. A restore keeps your current data inside the app, in case you need it back.
 
 ## Moving to a new phone
 

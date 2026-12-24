@@ -1,0 +1,19 @@
+{
+  "uniqueId": "font:roboto-flex",
+  "artifactVersion": "google/fonts ofl/robotoflex",
+  "name": "Roboto Flex (font)",
+  "description": "The typeface used throughout the app.",
+  "website": "https://github.com/googlefonts/roboto-flex",
+  "developers": [
+    {
+      "name": "The Roboto Flex Project Authors",
+      "organisationUrl": "https://github.com/googlefonts/roboto-flex"
+    }
+  ],
+  "scm": {
+    "url": "https://github.com/googlefonts/roboto-flex"
+  },
+  "licenses": [
+    "OFL-1.1"
+  ]
+}

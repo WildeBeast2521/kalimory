@@ -20,9 +20,9 @@ import io.github.gonbei774.calisthenicsmemory.data.TodoTask
 import io.github.gonbei774.calisthenicsmemory.data.TrainingRecord
 import io.github.gonbei774.calisthenicsmemory.data.v2.Effort
 import io.github.gonbei774.calisthenicsmemory.data.v2.SetEntryStatus
+import java.time.LocalDate
 import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.SerializationException
-import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
@@ -85,7 +85,7 @@ enum class BackupAnomalyKind {
     UNKNOWN_CATALOGUE_ID,
     /**
      * A v2 set entry has an effort rating outside 0..[Effort.MAX_EFFORT_LEFT], or a warm-up mark or
-     * rating on a set that was not completed (ADR 0012). The app never writes one; restored as it is.
+     * rating on a set that was not completed. The app never writes one; restored as it is.
      */
     V2_UNEXPECTED_MARK,
 }
@@ -157,7 +157,7 @@ class BackupService(
             ?.let { return "Exercise ${it.id} has a share of body weight of ${it.bodyWeightPercent} percent" }
         duplicateId("body weight", data.bodyWeights.map { it.id })?.let { return it }
         data.bodyWeights.groupBy { it.date }.entries.firstOrNull { it.value.size > 1 }?.let { return "Duplicate body weight date: ${it.key}" }
-        data.bodyWeights.firstOrNull { runCatching { java.time.LocalDate.parse(it.date) }.isFailure }
+        data.bodyWeights.firstOrNull { runCatching { LocalDate.parse(it.date) }.isFailure }
             ?.let { return "Body weight ${it.id} has an unreadable date ${it.date}" }
         data.bodyWeights.firstOrNull { it.weightG !in 1..500_000 }?.let { return "Body weight ${it.id} is out of range: ${it.weightG} g" }
         duplicateId("group", data.groups.map { it.id })?.let { return it }
@@ -206,7 +206,7 @@ class BackupService(
     }
 
     /**
-     * Format 11 (ADR 0007): a catalogue step links to at most one exercise, and each placement
+     * Format 11: a catalogue step links to at most one exercise, and each placement
      * names an existing exercise once. Both are enforced by the database.
      */
     private fun validateProgression(data: BackupData, exerciseIds: Set<Long>): String? {

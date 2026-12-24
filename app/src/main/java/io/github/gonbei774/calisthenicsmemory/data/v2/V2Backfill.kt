@@ -12,7 +12,7 @@ import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
 
 /**
- * Conservative conversion of legacy training records into v2 sessions (ADR 0003).
+ * Conservative conversion of legacy training records into v2 sessions.
  *
  * Grouping: records with the same date, time, and comment form one session. That is
  * exactly what one legacy save writes (every save stamps all its sets with one date,

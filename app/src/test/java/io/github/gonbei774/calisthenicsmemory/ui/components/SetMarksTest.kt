@@ -1,5 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components
 
+import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.assertIsOff
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -24,7 +26,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** The shared warm-up control (ADR 0012): never preset, toggles, reads as selected, full target. */
+/** The shared warm-up control: never preset, toggles, reads as on, full target. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w360dp-h740dp-xhdpi")
@@ -32,7 +34,7 @@ class SetMarksTest {
     @get:Rule
     val compose = createComposeRule()
 
-    @Test fun `the warm-up chip toggles and reads as selected`() {
+    @Test fun `the warm-up button toggles and reads as on`() {
         val changes = mutableListOf<Boolean>()
         compose.setContent {
             CalisthenicsMemoryTheme {
@@ -40,12 +42,12 @@ class SetMarksTest {
                 SetMarks(warmUp, onWarmUp = { warmUp = it; changes += it })
             }
         }
-        compose.onNodeWithText("Warm-up").assertIsNotSelected().performClick()
-        compose.onNodeWithText("Warm-up").assertIsSelected().performClick()
+        compose.onNodeWithText("Warm-up").assertIsOff().performClick()
+        compose.onNodeWithText("Warm-up").assertIsOn().performClick()
         assertEquals(listOf(true, false), changes)
     }
 
-    @Test fun `at 200 percent font the chip is a full target and its label fits`() {
+    @Test fun `at 200 percent font the button is a full target and its label fits`() {
         RuntimeEnvironment.setFontScale(2f)
         try {
             compose.setContent { CalisthenicsMemoryTheme { SetMarks(true, onWarmUp = {}) } }

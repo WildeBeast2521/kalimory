@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.res.Configuration
 import android.os.Build
 import android.os.LocaleList
+import android.util.Log
 import io.github.gonbei774.calisthenicsmemory.data.AppLanguage
 import io.github.gonbei774.calisthenicsmemory.data.LanguagePreferences
 import java.util.Locale
@@ -24,12 +25,13 @@ fun withAppLanguage(context: Context): Context {
     systemChosenLanguage(context)?.let { if (it != languagePrefs.getLanguage()) languagePrefs.setLanguage(it) }
     val selectedLanguage = languagePrefs.getLanguage()
 
-    android.util.Log.d("AppLocale", "Selected language: ${selectedLanguage.code}")
+    Log.d("AppLocale", "Selected language: ${selectedLanguage.code}")
 
-    // システム設定に従う場合は何もしない
+    // Nothing to do when following the system.
     if (selectedLanguage == AppLanguage.SYSTEM) {
-        android.util.Log.d("AppLocale", "Using system language")
-        return context
+        Log.d("AppLocale", "Using system language")
+        val system = context.resources.configuration.locales[0]
+        return if (system.language == "ar") context.inLocale(system) else context
     }
 
     val locale = when (selectedLanguage) {
@@ -46,13 +48,18 @@ fun withAppLanguage(context: Context): Context {
         AppLanguage.SYSTEM -> return context
     }
 
-    android.util.Log.d("AppLocale", "Setting locale to: ${locale.language}")
-    Locale.setDefault(locale)
+    Log.d("AppLocale", "Setting locale to: ${locale.language}")
+    return context.inLocale(locale)
+}
 
-    val config = Configuration(context.resources.configuration)
-    config.setLocale(locale)
-
-    return context.createConfigurationContext(config)
+/** Arabic is written with Western digits, like every other language here (docs/ux.md). */
+@SuppressLint("AppBundleLocaleChanges")
+private fun Context.inLocale(locale: Locale): Context {
+    val shown = if (locale.language == "ar") Locale.Builder().setLocale(locale).setUnicodeLocaleKeyword("nu", "latn").build() else locale
+    Locale.setDefault(shown)
+    val config = Configuration(resources.configuration)
+    config.setLocale(shown)
+    return createConfigurationContext(config)
 }
 
 /** The language picked under the system's "App languages" (Android 13+), or null when none is picked there. */

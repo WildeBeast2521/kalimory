@@ -1,6 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.data.v2
 
 import io.github.gonbei774.calisthenicsmemory.data.IntervalRecord
+import java.time.ZoneOffset
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -29,7 +30,7 @@ class IntervalHistoryItemTest {
                 IntervalSessionRow(7, "Tabata", 0, null, 40, 20, 3, 60, index, name, round, SetEntryStatus.COMPLETED)
             }
         }
-        val item = IntervalHistory.merge(emptyList(), rows, java.time.ZoneOffset.UTC).single()
+        val item = IntervalHistory.merge(emptyList(), rows, ZoneOffset.UTC).single()
         assertEquals(6, item.completedSets)
     }
 

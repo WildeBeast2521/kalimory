@@ -1,5 +1,11 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.review
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.muscles.muscleRegions
+import io.github.gonbei774.calisthenicsmemory.ui.components.muscles.BodyFigure
+import io.github.gonbei774.calisthenicsmemory.ui.design.color.RecencyRamp
+import io.github.gonbei774.calisthenicsmemory.ui.design.color.LocalKalColors
+import androidx.compose.ui.graphics.Color
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalConnectedChoice
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.RowGroup
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SectionHeading
 import androidx.annotation.StringRes
@@ -8,8 +14,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -20,7 +24,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -54,8 +57,6 @@ import io.github.gonbei774.calisthenicsmemory.data.review.MuscleVolume
 import io.github.gonbei774.calisthenicsmemory.data.review.RecentTier
 import io.github.gonbei774.calisthenicsmemory.data.review.MuscleVolumeSummary
 import io.github.gonbei774.calisthenicsmemory.data.review.VolumeTier
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.ConnectedChoices
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.CalmTopBar
 import io.github.gonbei774.calisthenicsmemory.ui.components.muscles.VolumeMap
 import io.github.gonbei774.calisthenicsmemory.ui.components.muscles.muscleLabel
 import io.github.gonbei774.calisthenicsmemory.ui.components.muscles.tierColor
@@ -65,9 +66,10 @@ import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
 import io.github.gonbei774.calisthenicsmemory.ui.theme.firstDayOfWeek
 import io.github.gonbei774.calisthenicsmemory.util.rememberToday
 import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalLargeTopBar
 
 /**
- * The body map (ADR 0011): sets per muscle for a period, shaded on a front and back figure and
+ * The body map: sets per muscle for a period, shaded on a front and back figure and
  * listed by muscle, from history and each exercise's catalogue step. Nothing is stored.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -87,7 +89,7 @@ fun BodyMapScreen(viewModel: TrainingViewModel, onNavigateBack: () -> Unit) {
     }
     val recent = remember(today, history, exercises) { MuscleVolume.recent(today, history, exercises) }
 
-    // Over time (ADR 0015): computed in one pass off the main thread, only while that view is open.
+    // Over time: computed in one pass off the main thread, only while that view is open.
     var spanName by rememberSaveable { mutableStateOf(TrendSpan.THREE_MONTHS.name) }
     var groupName by rememberSaveable { mutableStateOf("") }
     var muscleName by rememberSaveable { mutableStateOf("") }
@@ -112,7 +114,7 @@ fun BodyMapScreen(viewModel: TrainingViewModel, onNavigateBack: () -> Unit) {
     val topBarScroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     Scaffold(
         modifier = Modifier.nestedScroll(topBarScroll.nestedScrollConnection),
-        topBar = { CalmTopBar(title = stringResource(R.string.body_map_title), onBack = onNavigateBack, scrollBehavior = topBarScroll) },
+        topBar = { KalLargeTopBar(title = stringResource(R.string.body_map_title), onBack = onNavigateBack, scrollBehavior = topBarScroll) },
     ) { padding ->
         BodyMapContent(
             summary = summary,
@@ -208,7 +210,7 @@ internal fun BodyMapContent(
                                 name = muscleLabel(sets.muscle),
                                 value = pluralStringResource(R.plurals.set_count, sets.direct, sets.direct),
                                 detail = sets.helping.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.body_map_helping, it, it) },
-                                leading = { Swatch(tiers[sets.muscle] ?: VolumeTier.NONE) },
+                                leading = { Swatch(tierColor(tiers[sets.muscle] ?: VolumeTier.NONE)) },
                             )
                         }
                     }
@@ -221,7 +223,7 @@ internal fun BodyMapContent(
 
 @Composable
 private fun ViewChips(selected: BodyMapView, onView: (BodyMapView) -> Unit) {
-    ConnectedChoices(
+    KalConnectedChoice(
         options = BodyMapView.entries,
         selected = selected,
         onSelect = { it?.let(onView) },
@@ -230,8 +232,8 @@ private fun ViewChips(selected: BodyMapView, onView: (BodyMapView) -> Unit) {
 }
 
 /**
- * Muscles worked in the last days (ADR 0012): recovering in the strongest shade, worked recently in
- * the middle one. Facts only: it never says to rest, wait or train.
+ * Muscles worked in the last days: the figure shades each by the days since,
+ * the lists say which are recovering and which were worked recently. Facts only: it never says to rest, wait or train.
  */
 @Composable
 private fun Recent(recent: List<MuscleRecent>) {
@@ -239,18 +241,21 @@ private fun Recent(recent: List<MuscleRecent>) {
         Text(stringResource(R.string.body_map_recent_empty), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
         return
     }
-    val tiers = remember(recent) {
-        recent.associate { it.muscle to if (it.tier == RecentTier.RECOVERING) VolumeTier.HIGH else VolumeTier.MID }
+    // A region two muscles share takes the fresher one.
+    val regions = remember(recent) {
+        recent.flatMap { m -> muscleRegions(m.muscle).map { it to m.daysAgo } }.groupBy({ it.first }, { it.second }).mapValues { it.value.min() }
     }
+    fun shade(daysAgo: Int) = RecencyRamp[daysAgo.coerceIn(RecencyRamp.indices)]
+    val untrained = tierColor(VolumeTier.NONE)
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.xl)) {
         // Decorative: the lists below say the same in words.
         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-            VolumeMap(tiers, Modifier.widthIn(max = 320.dp).fillMaxWidth(0.85f).clearAndSetSemantics {})
+            BodyFigure({ region -> regions[region]?.let(::shade) ?: untrained }, Modifier.widthIn(max = 320.dp).fillMaxWidth(0.85f).clearAndSetSemantics {})
         }
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-            listOf(VolumeTier.HIGH to R.string.body_map_recovering, VolumeTier.MID to R.string.body_map_worked_recently).forEach { (tier, label) ->
+            listOf(R.string.body_map_day_today, R.string.body_map_day_yesterday, R.string.body_map_day_two_days_ago).forEachIndexed { daysAgo, label ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.padding(end = Spacing.m)) { Swatch(tier) }
+                    Box(Modifier.padding(end = Spacing.m)) { Swatch(shade(daysAgo)) }
                     Text(stringResource(label), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
                 }
             }
@@ -273,7 +278,7 @@ private fun Recent(recent: List<MuscleRecent>) {
                                     }
                                 ),
                                 detail = null,
-                                leading = { Swatch(tiers.getValue(muscle.muscle)) },
+                                leading = { Swatch(shade(muscle.daysAgo)) },
                             )
                         }
                     }
@@ -283,7 +288,7 @@ private fun Recent(recent: List<MuscleRecent>) {
     }
 }
 
-/** Trainable muscles with no set in the period, outlined on the figure and listed by name. */
+/** Trainable muscles with no set in the period, hatched on the figure and listed by name. */
 @Composable
 private fun NotWorked(muscles: List<Muscle>) {
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
@@ -299,7 +304,7 @@ private fun NotWorked(muscles: List<Muscle>) {
 @Composable
 private fun PeriodChips(selected: Period, onPeriod: (Period) -> Unit) {
     // The body map looks at recent weeks; a year is for the graph.
-    ConnectedChoices(
+    KalConnectedChoice(
         options = Period.entries.filter { it != Period.OneYear },
         selected = selected,
         onSelect = { it?.let(onPeriod) },
@@ -317,7 +322,7 @@ private fun Legend() {
             VolumeTier.HIGH to R.string.body_map_tier_high,
         ).forEach { (tier, label) ->
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.padding(end = Spacing.m)) { Swatch(tier) }
+                Box(Modifier.padding(end = Spacing.m)) { Swatch(tierColor(tier)) }
                 Text(stringResource(label), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
             }
         }
@@ -327,13 +332,13 @@ private fun Legend() {
 
 /** A shade's colour as a small disc, outlined so the lightest one still shows on any background. */
 @Composable
-private fun Swatch(tier: VolumeTier) {
+private fun Swatch(color: Color) {
     Box(
         Modifier
             .size(16.dp)
             .clearAndSetSemantics {}
-            .background(tierColor(tier), CircleShape)
-            .border(1.dp, MaterialTheme.colorScheme.outline, CircleShape)
+            .background(color, CircleShape)
+            .border(1.dp, LocalKalColors.current.border, CircleShape)
     )
 }
 

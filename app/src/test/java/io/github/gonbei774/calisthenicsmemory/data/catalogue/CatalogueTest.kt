@@ -5,7 +5,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 
-/** The rules every catalogue entry follows (ADR 0006). */
+/** The rules every catalogue entry follows. */
 class CatalogueTest {
     private val steps = Catalogue.chains.flatMap { it.steps }
     private val idPattern = Regex("^[a-z]+(_[a-z]+)*\\.[a-z0-9]+(_[a-z0-9]+)*$")

@@ -11,7 +11,7 @@ import kotlin.math.max
 /** One day of an exercise with a share of body weight: volume in kg and the heaviest load as a share of that day's body weight. */
 internal data class ShareDay(val date: String, val volumeRight: Float, val volumeLeft: Float?, val heaviestPercent: Int)
 
-/** The days that have a body weight, and how many days had none and so are not counted (ADR 0016). */
+/** The days that have a body weight, and how many days had none and so are not counted. */
 internal class ShareVolumes(val days: List<ShareDay>, val daysWithoutBodyWeight: Int)
 
 /**

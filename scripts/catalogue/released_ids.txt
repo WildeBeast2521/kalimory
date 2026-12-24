@@ -1,4 +1,4 @@
-# Every catalogue step id that has shipped. An id is never reused or renamed (ADR 0006), so this list only grows;
+# Every catalogue step id that has shipped. An id is never reused or renamed, so this list only grows;
 # CatalogueValidatorTest fails when one of them stops resolving. Add the new ids of a family when it is released.
 back_ext.bench_extension
 back_ext.bird_dog

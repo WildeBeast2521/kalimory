@@ -9,6 +9,7 @@ import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.performTouchInput
@@ -17,6 +18,7 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import io.github.gonbei774.calisthenicsmemory.data.AppDatabase
+import io.github.gonbei774.calisthenicsmemory.data.BodyWeight
 import io.github.gonbei774.calisthenicsmemory.ui.navigation.PRIMARY_NAVIGATION_BAR_TAG
 import io.github.gonbei774.calisthenicsmemory.ui.navigation.PrimaryDestination
 import kotlinx.coroutines.runBlocking
@@ -26,7 +28,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/** The body weight list from Progress: add, change and delete an entry (ADR 0016). */
+/** The body weight list from Progress: add, change and delete an entry. */
 @RunWith(AndroidJUnit4::class)
 class BodyWeightTest {
     @get:Rule(order = 0) val welcomeSeen = WelcomeSeenRule()
@@ -47,11 +49,12 @@ class BodyWeightTest {
         val progress = hasText(text(PrimaryDestination.PROGRESS.label)) and hasAnyAncestor(hasTestTag(PRIMARY_NAVIGATION_BAR_TAG))
         rule.waitUntil(10_000) { rule.onAllNodes(progress).fetchSemanticsNodes().isNotEmpty() }
         rule.onNode(progress).performClick()
-        rule.onNode(hasContentDescription(text(R.string.body_weight_title))).performClick()
+        // On a narrow screen this sits past the edge of a scrolling row.
+        rule.onNode(hasContentDescription(text(R.string.body_weight_title))).performScrollTo().performClick()
     }
 
     @Test fun aDeletedEntryIsGoneAtOnceAndCanBeTakenBack() {
-        runBlocking { database.bodyWeightDao().insert(io.github.gonbei774.calisthenicsmemory.data.BodyWeight(date = "2020-01-01", weightG = 70_000)) }
+        runBlocking { database.bodyWeightDao().insert(BodyWeight(date = "2020-01-01", weightG = 70_000)) }
         openBodyWeight()
         rule.waitUntil(10_000) { rule.onAllNodes(hasText("70 kg")).fetchSemanticsNodes().isNotEmpty() }
         // The whole row is the swipe target, not just its text.
@@ -84,7 +87,7 @@ class BodyWeightTest {
         check(runBlocking { database.backupDao().bodyWeights() }.size == 1) { "editing must not add a second entry" }
 
         // The list is the user's: it is in a backup, and a deleted entry can be taken back.
-        runBlocking { database.bodyWeightDao().insert(io.github.gonbei774.calisthenicsmemory.data.BodyWeight(date = "2020-01-01", weightG = 70_000)) }
+        runBlocking { database.bodyWeightDao().insert(BodyWeight(date = "2020-01-01", weightG = 70_000)) }
         rule.waitUntil(10_000) { rule.onAllNodes(hasText("70 kg")).fetchSemanticsNodes().isNotEmpty() }
         check(runBlocking { database.backupDao().snapshot() }.bodyWeights.size == 2)
     }

@@ -2,50 +2,32 @@
 
 package io.github.gonbei774.calisthenicsmemory.ui.components.program
 
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalDestructiveButton
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalSheet
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
+
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalButton
+
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.keyboardInsets
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.AppSheet
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.DestructiveButton
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.LabelledNumberStepper
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.ExerciseCheckRow
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.ExerciseBadges
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.GroupBadge
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.CalmSearchField
-import io.github.gonbei774.calisthenicsmemory.ui.components.targetText
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.Role
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.ProgramExercise
 import io.github.gonbei774.calisthenicsmemory.data.ProgramLoop
 import io.github.gonbei774.calisthenicsmemory.ui.theme.*
-import io.github.gonbei774.calisthenicsmemory.util.SearchUtils
-import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -73,8 +55,8 @@ fun ExerciseSettingsDialog(
     val showLoopSelection = availableLoops.isNotEmpty()
 
     // A form collects input, so it is a sheet (docs/ux.md).
-    AppSheet(onDismissRequest = onDismiss, title = stringResource(R.string.exercise_settings)) {
-        Column(Modifier.padding(horizontal = Spacing.l).keyboardInsets().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+    KalSheet(onDismiss = onDismiss, title = stringResource(R.string.exercise_settings)) {
+        Column(Modifier.keyboardInsets().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
                 Text(
                     text = exercise.name,
                     style = MaterialTheme.typography.bodyLarge,
@@ -185,10 +167,8 @@ fun ExerciseSettingsDialog(
             // An empty target is saved as 0, which means no target.
             val targetValueValue = if (targetValue.isEmpty()) 0 else targetValue.toIntOrNull()
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s), modifier = Modifier.fillMaxWidth()) {
-                OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.cancel)) }
-                Button(
-                    modifier = Modifier.weight(1f),
-                    onClick = {
+                KalOutlinedButton(stringResource(R.string.cancel), onDismiss, modifier = Modifier.weight(1f))
+                KalButton(stringResource(R.string.save), {
                         onSave(
                             programExercise.copy(
                                 sets = setsValue!!,
@@ -197,9 +177,7 @@ fun ExerciseSettingsDialog(
                                 loopId = selectedLoopId,
                             )
                         )
-                    },
-                    enabled = setsValue != null && targetValueValue != null,
-                ) { Text(stringResource(R.string.save)) }
+                    }, modifier = Modifier.weight(1f), enabled = setsValue != null && targetValueValue != null)
             }
         }
     }
@@ -218,8 +196,8 @@ fun LoopSettingsDialog(
     var restBetweenRounds by remember(loop) { mutableStateOf(loop?.restBetweenRounds?.toString() ?: "60") }
 
     // A form collects input, so it is a sheet (docs/ux.md).
-    AppSheet(onDismissRequest = onDismiss, title = stringResource(if (superset) R.string.superset_settings else R.string.loop_settings)) {
-        Column(Modifier.padding(horizontal = Spacing.l).keyboardInsets(), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+    KalSheet(onDismiss = onDismiss, title = stringResource(if (superset) R.string.superset_settings else R.string.loop_settings)) {
+        Column(Modifier.keyboardInsets(), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
                 LabelledNumberStepper(
                     label = stringResource(if (superset) R.string.superset_sets_label else R.string.loop_rounds),
                     value = rounds,
@@ -239,8 +217,8 @@ fun LoopSettingsDialog(
 
                 // Delete button (only for existing loops)
                 if (onDelete != null) {
-                    DestructiveButton(
-                        text = stringResource(R.string.delete),
+                    KalDestructiveButton(
+                        label = stringResource(R.string.delete),
                         onClick = onDelete,
                         modifier = Modifier.fillMaxWidth(),
                         icon = AppIcons.Delete,
@@ -249,12 +227,8 @@ fun LoopSettingsDialog(
 
             val roundsValue = rounds.toIntOrNull()
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s), modifier = Modifier.fillMaxWidth()) {
-                OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.cancel)) }
-                Button(
-                    modifier = Modifier.weight(1f),
-                    onClick = { onSave(roundsValue!!, restBetweenRounds.toIntOrNull() ?: 0) },
-                    enabled = roundsValue != null && roundsValue > 0,
-                ) { Text(stringResource(R.string.save)) }
+                KalOutlinedButton(stringResource(R.string.cancel), onDismiss, modifier = Modifier.weight(1f))
+                KalButton(stringResource(R.string.save), { onSave(roundsValue!!, restBetweenRounds.toIntOrNull() ?: 0) }, modifier = Modifier.weight(1f), enabled = roundsValue != null && roundsValue > 0)
             }
         }
     }

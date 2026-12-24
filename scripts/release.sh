@@ -7,8 +7,8 @@
 #   scripts/release.sh             # the same, then tags and pushes
 #
 # Before running, bump versionCode/versionName, date the CHANGELOG entry and add its links, and add
-# fastlane/metadata/android/en-US/changelogs/<versionCode>.txt, then merge to master (AGENTS.md,
-# "Versions and releases"). Needs git and python3; nothing secret is read or printed.
+# fastlane/metadata/android/en-US/changelogs/<versionCode>.txt, then merge to master.
+# Needs git and python3; nothing secret is read or printed.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

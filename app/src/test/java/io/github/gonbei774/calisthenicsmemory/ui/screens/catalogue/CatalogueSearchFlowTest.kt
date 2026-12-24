@@ -14,6 +14,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.SemanticsMatcher
 import io.github.gonbei774.calisthenicsmemory.MainActivity
 import io.github.gonbei774.calisthenicsmemory.data.AppTheme
+import io.github.gonbei774.calisthenicsmemory.data.catalogue.Catalogue
 import io.github.gonbei774.calisthenicsmemory.ui.navigation.PRIMARY_NAVIGATION_BAR_TAG
 import io.github.gonbei774.calisthenicsmemory.ui.screens.MainScreenFixture
 import org.junit.Rule
@@ -46,7 +47,7 @@ class CatalogueSearchFlowTest {
 
         val result = hasText("Diamond push-up") and hasClickAction()
         waitFor(result)
-        val push = io.github.gonbei774.calisthenicsmemory.data.catalogue.Catalogue.chain("push")!!
+        val push = Catalogue.chain("push")!!
         val number = push.steps.indexOfFirst { it.id == "push.diamond" } + 1
         compose.onNode(hasText("Push-up · Step $number of ${push.steps.size}")).assertExists()
         compose.onNode(result).performClick()

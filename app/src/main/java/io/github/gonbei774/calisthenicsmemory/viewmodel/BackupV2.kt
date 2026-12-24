@@ -73,7 +73,7 @@ data class ExportSetEntry(
     val timePrecision: String,
     val comment: String? = null,
     val legacyTrainingRecordId: Long? = null,
-    // Format 12: the user's warm-up mark and effort rating (ADR 0012).
+    // Format 12: the user's warm-up mark and effort rating.
     val isWarmUp: Boolean = false,
     val effortLeft: Int? = null,
 )
