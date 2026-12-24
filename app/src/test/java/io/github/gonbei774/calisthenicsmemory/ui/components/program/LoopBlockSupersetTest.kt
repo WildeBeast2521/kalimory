@@ -10,6 +10,7 @@ import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.ProgramExercise
 import io.github.gonbei774.calisthenicsmemory.data.ProgramLoop
 import io.github.gonbei774.calisthenicsmemory.ui.theme.CalisthenicsMemoryTheme
+import org.junit.Assert
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -58,6 +59,6 @@ class LoopBlockSupersetTest {
         compose.onNodeWithText("Superset, 3 sets").performTouchInput { swipeLeft() }
         compose.mainClock.advanceTimeBy(1_000)
         compose.waitForIdle()
-        org.junit.Assert.assertEquals(1, deleted)
+        Assert.assertEquals(1, deleted)
     }
 }

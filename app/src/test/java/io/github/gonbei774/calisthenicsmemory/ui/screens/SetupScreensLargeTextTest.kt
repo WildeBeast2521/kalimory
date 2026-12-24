@@ -1,10 +1,17 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import android.app.Application
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.test.core.app.ApplicationProvider
 import io.github.gonbei774.calisthenicsmemory.data.AppTheme
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.EmptyCounts
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.LiveSetRow
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.SetFields
 import io.github.gonbei774.calisthenicsmemory.ui.theme.CalisthenicsMemoryTheme
 import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel
 import org.junit.Assert.assertTrue
@@ -79,19 +86,24 @@ class SetupScreensLargeTextTest {
     @Test fun `new interval at normal size`() = audit(scale = 1f) { IntervalEditScreen(it, null, {}, {}) }
 
     // A one-sided set's result row: the side names must not be split inside a word, at either size.
-    private val oneSided = io.github.gonbei774.calisthenicsmemory.data.Exercise(
-        id = 1L, name = "One-arm pull-up", type = "Dynamic", laterality = "Unilateral",
-        weightTrackingEnabled = true, assistanceTrackingEnabled = true,
+    private val oneSidedFields = SetFields(
+        dynamic = true, unilateral = true, weight = true, assistance = true,
     )
     private val rightSet = WorkoutSet(setNumber = 1, side = "Right", targetValue = 4, actualValue = 4, isCompleted = true, weightG = 2_500, assistanceG = 3_500)
     private val leftSet = rightSet.copy(side = "Left", weightG = 5_000, assistanceG = 8_500)
 
     @Test fun `one-sided set row`() = audit {
-        UnilateralSetItem(1, rightSet, leftSet, oneSided, {}, {}, {}, {}, {}, {}, {}, {})
+        // It sits in the confirmation's scrolling list, so what is below the fold is reachable.
+        Column(Modifier.verticalScroll(rememberScrollState())) {
+            LiveSetRow(1, rightSet, leftSet, oneSidedFields, EmptyCounts())
+        }
     }
 
     @Test fun `one-sided set row at normal size`() = audit(scale = 1f) {
-        UnilateralSetItem(1, rightSet, leftSet, oneSided, {}, {}, {}, {}, {}, {}, {}, {})
+        // It sits in the confirmation's scrolling list, so what is below the fold is reachable.
+        Column(Modifier.verticalScroll(rememberScrollState())) {
+            LiveSetRow(1, rightSet, leftSet, oneSidedFields, EmptyCounts())
+        }
     }
 
     // The exercise form with its muscle chips: 34 chips wrap rather than cut text off.

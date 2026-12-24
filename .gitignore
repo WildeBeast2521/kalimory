@@ -43,9 +43,6 @@ share_*.json
 *.db-wal
 
 # Local tooling
-CLAUDE.md
-.claude/
-graphify-out/
 dev-docs/
 
 # Python bytecode from the generator scripts

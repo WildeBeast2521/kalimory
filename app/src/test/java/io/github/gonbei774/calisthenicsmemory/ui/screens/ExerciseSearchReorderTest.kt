@@ -1,5 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
@@ -37,7 +39,10 @@ class ExerciseSearchReorderTest {
     @get:Rule
     val rules: TestRule = RuleChain.outerRule(MainScreenFixture.state(AppTheme.LIGHT)).around(compose)
 
-    private val dragHandle = hasContentDescription("Drag to reorder")
+    // Rows are reordered by long press; the same moves are offered as accessibility actions.
+    private val reorderable = SemanticsMatcher("can be moved") { node ->
+        node.config.getOrNull(SemanticsActions.CustomActions).orEmpty().any { it.label.startsWith("Move ") }
+    }
     private val groupMenu = hasContentDescription("Menu")
 
     @Test fun `search results offer no reordering and no group menu`() {
@@ -51,12 +56,12 @@ class ExerciseSearchReorderTest {
         waitFor(hasText("Push") and hasClickAction())
         val menusBefore = count(groupMenu)
         compose.onNode(hasText("Push") and hasClickAction()).performClick()
-        waitFor(dragHandle)
+        waitFor(reorderable)
 
         // "pike" leaves one of Push's two exercises.
         compose.onNode(hasSetTextAction()).performTextInput("pike")
         waitFor(hasText("Pike push-up"))
-        assertEquals(0, count(dragHandle))
+        assertEquals(0, count(reorderable))
         assertTrue("group menus still shown while searching", count(groupMenu) < menusBefore)
         assertEquals(0, compose.onAllNodes(groupMenu and hasAnyAncestor(hasText("Push")), useUnmergedTree = true).fetchSemanticsNodes().size)
     }

@@ -1,30 +1,30 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.catalogue
 
+import io.github.gonbei774.calisthenicsmemory.ui.theme.enterStagger
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.fadingHorizontalScroll
+import io.github.gonbei774.calisthenicsmemory.ui.navigation.LocalPaneSelection
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalListRow
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalListGroup
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalSheet
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalButton
+
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
+
 import androidx.compose.ui.res.pluralStringResource
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.ListRow
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.EquipmentFit
-import androidx.compose.foundation.relocation.bringIntoViewRequester
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.rungStates
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.Rungs
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.AppSheet
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.RowGroup
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingSwitchRow
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingsCard
 import io.github.gonbei774.calisthenicsmemory.ui.screens.review.label
 import io.github.gonbei774.calisthenicsmemory.data.review.MovementFamily
-import androidx.compose.material3.FilterChip
-import androidx.compose.foundation.horizontalScroll
+import io.github.gonbei774.calisthenicsmemory.data.review.family
 import androidx.compose.ui.semantics.contentDescription
 import io.github.gonbei774.calisthenicsmemory.data.progression.Climb
 import io.github.gonbei774.calisthenicsmemory.util.rememberToday
 import io.github.gonbei774.calisthenicsmemory.ui.components.muscles.muscleLabel
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.CalmTopBar
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.CalmSearchField
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.material3.TopAppBarDefaults
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.recommendedRestSeconds
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -38,24 +38,19 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.rememberModalBottomSheetState
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.LocalSegmentColor
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentGroup
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -64,18 +59,16 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.ui.screens.today.suggestionWhy
 import io.github.gonbei774.calisthenicsmemory.data.progression.Suggestions
-import io.github.gonbei774.calisthenicsmemory.data.progression.Suggestion
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Catalogue
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.CatalogueChain
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.CatalogueSearch
@@ -84,16 +77,24 @@ import io.github.gonbei774.calisthenicsmemory.data.catalogue.Equipment
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Muscle
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Standard
 import io.github.gonbei774.calisthenicsmemory.data.progression.Progressions
-import io.github.gonbei774.calisthenicsmemory.data.progression.StepJourney
 import io.github.gonbei774.calisthenicsmemory.data.v2.ExerciseKind
 import io.github.gonbei774.calisthenicsmemory.ui.components.muscles.MuscleMap
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
 import io.github.gonbei774.calisthenicsmemory.ui.screens.view.formatStoredDate
 import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
 import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalChip
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalLadder
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalLargeTopBar
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalPatternGlyph
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalReadyChip
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalStepline
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalTonalButton
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.LadderRung
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.RungState
 
 /**
- * The built-in catalogue (ADR 0006): every chain, from where to begin to where it leads. Searching finds
+ * The built-in catalogue: every chain, from where to begin to where it leads. Searching finds
  * a step by name, chain, muscle or equipment (#258) and opens the same sheet as its chain does.
  */
 @Composable
@@ -143,14 +144,14 @@ fun CatalogueScreen(viewModel: TrainingViewModel, onNavigateBack: () -> Unit, on
         }
         if (query.isBlank() && !filtering) {
             item {
-                RowGroup {
+                Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                     chains.forEach { chain ->
                         ChainRow(chain, inLibrary = chain.steps.count { it.id in linked }) { onOpenChain(chain.id) }
                     }
                 }
             }
         } else {
-            item { CatalogueSearchResults(results, linked) { open = it } }
+            item { CatalogueSearchResults(results, linked, onClear = { query = ""; families = emptySet(); muscles = emptySet() }) { open = it } }
             if (hidden > 0) item {
                 Text(
                     pluralStringResource(R.plurals.equipment_hidden_steps, hidden, hidden),
@@ -177,12 +178,11 @@ private fun EquipmentProfileRow(owned: Set<Equipment>?, onClick: () -> Unit) {
         owned.isEmpty() -> stringResource(R.string.catalogue_no_equipment)
         else -> Equipment.entries.filter { it in owned }.joinToString(", ") { labels.getValue(it) }
     }
-    RowGroup {
-        ListRow(
-            title = stringResource(R.string.equipment_profile_title),
+    KalListGroup(1) { _, shapes ->
+        KalListRow(
+            stringResource(R.string.equipment_profile_title), shapes, onClick,
             supporting = summary,
             leading = { Icon(AppIcons.Exercise, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
-            onClick = onClick,
         )
     }
 }
@@ -195,20 +195,19 @@ private fun EquipmentSheet(
     onOwned: (Set<Equipment>?) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    AppSheet(
-        onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+    KalSheet(
+        onDismiss = onDismiss,
         title = stringResource(R.string.equipment_profile_title),
     ) {
-        Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = Spacing.l, vertical = Spacing.s)) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(vertical = Spacing.s)) {
             Text(
                 stringResource(R.string.equipment_profile_note),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(bottom = Spacing.s),
             )
-            Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
-                Column(Modifier.padding(vertical = Spacing.s)) {
+            CompositionLocalProvider(LocalSegmentColor provides MaterialTheme.colorScheme.surfaceContainerHigh) {
+                SegmentGroup {
                     Equipment.entries.forEach { item ->
                         SettingSwitchRow(
                             title = equipmentLabel(item),
@@ -218,11 +217,9 @@ private fun EquipmentSheet(
                         )
                     }
                 }
-            }
-            Spacer(Modifier.height(Spacing.l))
-            // Bodyweight only is its own choice, on its own card, not one more piece of equipment.
-            Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
-                Column(Modifier.padding(vertical = Spacing.s)) {
+                Spacer(Modifier.height(Spacing.l))
+                // Bodyweight only is its own choice, on its own, not one more piece of equipment.
+                SegmentGroup {
                     SettingSwitchRow(
                         title = stringResource(R.string.equipment_profile_bodyweight),
                         description = stringResource(R.string.equipment_profile_bodyweight_description),
@@ -245,14 +242,14 @@ private fun FilterChips(
     onMuscle: (Muscle) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        Row(Modifier.fadingHorizontalScroll(rememberScrollState(), MaterialTheme.colorScheme.background), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
             MovementFamily.entries.forEach { family ->
-                FilterChip(selected = family in families, onClick = { onFamily(family) }, label = { Text(stringResource(family.label())) })
+                KalChip(stringResource(family.label()), family in families, { onFamily(family) })
             }
         }
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        Row(Modifier.fadingHorizontalScroll(rememberScrollState(), MaterialTheme.colorScheme.background), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
             Muscle.entries.forEach { muscle ->
-                FilterChip(selected = muscle in muscles, onClick = { onMuscle(muscle) }, label = { Text(muscleLabel(muscle)) })
+                KalChip(muscleLabel(muscle), muscle in muscles, { onMuscle(muscle) })
             }
         }
     }
@@ -285,37 +282,30 @@ internal fun searchEntries(): List<CatalogueSearch.Entry> {
 
 /** Search results: each step with its chain and place in it, so similar names can be told apart. */
 @Composable
-internal fun CatalogueSearchResults(results: List<CatalogueSearch.Entry>, linked: Set<String>, onOpen: (CatalogueSearch.Entry) -> Unit) {
+internal fun CatalogueSearchResults(results: List<CatalogueSearch.Entry>, linked: Set<String>, onClear: (() -> Unit)? = null, onOpen: (CatalogueSearch.Entry) -> Unit) {
     if (results.isEmpty()) {
-        Text(
-            stringResource(R.string.no_results),
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = Spacing.l),
-        )
+        Column(Modifier.padding(horizontal = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+            Text(
+                stringResource(R.string.no_results),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            onClear?.let { KalTonalButton(stringResource(R.string.catalogue_clear_filters), it) }
+        }
         return
     }
-    RowGroup {
-        results.forEach { entry ->
-            Row(
-                Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).clickable { onOpen(entry) }.padding(horizontal = Spacing.l, vertical = Spacing.m),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                LevelBadge(entry.number)
-                Spacer(Modifier.width(Spacing.l))
-                Column(Modifier.weight(1f)) {
-                    Text(entry.name, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
-                    Text(
-                        if (entry.chain.progression) entry.chainName + " · " + stringResource(R.string.progressions_step_of, entry.number, entry.chain.steps.size) else entry.chainName,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                if (entry.step.id in linked) {
-                    Icon(AppIcons.Check, contentDescription = stringResource(R.string.catalogue_in_library), tint = MaterialTheme.colorScheme.primary)
-                }
-            }
-        }
+    KalListGroup(count = results.size) { i, shapes ->
+        val entry = results[i]
+        KalListRow(
+            headline = entry.name,
+            supporting = if (entry.chain.progression) entry.chainName + " · " + stringResource(R.string.progressions_step_of, entry.number, entry.chain.steps.size) else entry.chainName,
+            shapes = shapes,
+            onClick = { onOpen(entry) },
+            leading = { LevelBadge(entry.number) },
+            trailing = {
+                if (entry.step.id in linked) Icon(AppIcons.Check, contentDescription = stringResource(R.string.catalogue_in_library), tint = MaterialTheme.colorScheme.primary)
+            },
+        )
     }
 }
 
@@ -344,8 +334,15 @@ fun CatalogueChainScreen(viewModel: TrainingViewModel, chainId: String, onNaviga
     }
     val today = rememberToday()
     val climb = remember(journeyList, today) { Climb.of(chain, journeyList, today) }
-    CatalogueScaffold(chainName, onNavigateBack) {
-        // Following only matters once a step is in the library (ADR 0007, decision 4).
+    val title = if (chain.progression) stringResource(R.string.chain_title, chainName) else chainName
+    CatalogueScaffold(title, onNavigateBack) {
+        item {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                KalPatternGlyph(chain.pattern.family().glyph(), chain.pattern.family().icon(), size = 56.dp)
+                Text(stringResource(chain.pattern.family().label()), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+        // Following only matters once a step is in the library.
         if (chain.progression && chain.steps.any { it.id in linked }) {
             item { FollowRow(followed = chain.id !in unfollowed) { viewModel.setChainFollowed(chain.id, it) } }
         }
@@ -356,18 +353,63 @@ fun CatalogueChainScreen(viewModel: TrainingViewModel, chainId: String, onNaviga
         val here = if (chain.progression) chain.steps.indexOfLast { it.id in journey } else -1
         if (here >= 0) {
             item {
-                Rungs(
-                    rungStates(chain.steps.size, done = here, now = true),
-                    description = stringResource(R.string.progressions_step_of, here + 1, chain.steps.size),
+                // Standard met: the stone moves to the next rung, which fills with ember.
+                val ready = remember(exercises, history) {
+                    Progressions.chains(exercises, history, emptySet()).firstOrNull { it.chain.id == chainId }?.takeIf { it.mastered && it.next != null }
+                }
+                val current = if (ready != null) chain.steps.indexOf(ready.step) + 1 else here
+                KalStepline(
+                    steps = chain.steps.size, reached = current, current = current,
+                    description = stringResource(R.string.progressions_step_of, here + 1, chain.steps.size) +
+                        if (ready != null) ". " + stringResource(R.string.progressions_ready) else "",
+                    sweep = ready != null,
                 )
+                if (ready != null) KalReadyChip(stringResource(R.string.progressions_ready))
             }
         }
         item {
-            RowGroup {
-                // Numbered by place in the chain, as Progressions counts "Step 3 of 11"; equal difficulty
-                // would repeat a number.
-                chain.steps.forEachIndexed { index, step -> StepRow(index + 1, step, step.id in linked, journey[step.id], here = index == here, suggestion = suggestion?.takeIf { it.step.id == step.id }) { open = step } }
+            val locale = LocalConfiguration.current.locales[0]
+            val inLibraryLabel = stringResource(R.string.catalogue_in_library)
+            val rungs = chain.steps.mapIndexed { index, step ->
+                val j = journey[step.id]
+                val name = stringResource(step.name)
+                val summary = buildString {
+                    append(standardText(step.working, step.kind) + " → " + standardText(step.moveOn, step.kind))
+                    // The user's own climb, from stored dates only.
+                    if (j != null) {
+                        val started = formatStoredDate(j.firstOn, locale)
+                        append("\n" + (j.metOn?.let { stringResource(R.string.catalogue_journey_met, started, formatStoredDate(it, locale)) }
+                            ?: stringResource(R.string.catalogue_journey_started, started)))
+                    }
+                }
+                LadderRung(
+                    name = name,
+                    summary = summary,
+                    state = when {
+                        index == here -> RungState.Current
+                        index < here -> RungState.Reached
+                        else -> RungState.Ahead
+                    },
+                    description = stringResource(R.string.progressions_step_of, index + 1, chain.steps.size) + ", " + name,
+                    inLibrary = step.id in linked,
+                    inLibraryDescription = inLibraryLabel,
+                    open = suggestion?.step == step,
+                )
             }
+            KalLadder(
+                rungs = rungs,
+                onRungClick = { open = chain.steps[it] },
+                expanded = { index ->
+                    Column(Modifier.padding(horizontal = Spacing.l, vertical = Spacing.s)) {
+                        if (index == here) Text(stringResource(R.string.catalogue_you_are_here), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                        // Why this step has the target it has.
+                        suggestion?.takeIf { it.step == chain.steps[index] }?.let {
+                            Text(stringResource(R.string.catalogue_aim_for, standardText(it.target, chain.steps[index].kind)), style = MaterialTheme.typography.bodyMedium)
+                            Text(suggestionWhy(it), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                },
+            )
         }
     }
 
@@ -382,7 +424,7 @@ fun CatalogueChainScreen(viewModel: TrainingViewModel, chainId: String, onNaviga
 private fun StepSheet(viewModel: TrainingViewModel, step: CatalogueStep, number: Int, chainName: String, inLibrary: Boolean, onDismiss: () -> Unit) {
     val name = stringResource(step.name)
     val description = stringResource(step.description)
-    AppSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+    KalSheet(onDismiss = onDismiss) {
         StepDetails(step, number = number, inLibrary = inLibrary) {
             viewModel.addFromCatalogue(step, name, description, chainName)
             onDismiss()
@@ -400,10 +442,11 @@ private fun CatalogueScaffold(
     // The app's header, as on every other screen: a large title that settles into the bar on scroll.
     val topBarScroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).nestedScroll(topBarScroll.nestedScrollConnection)) {
-        CalmTopBar(
+        KalLargeTopBar(
             title = title,
-            onBack = onNavigateBack,
             scrollBehavior = topBarScroll,
+            onBack = onNavigateBack,
+            backDescription = stringResource(R.string.back),
         )
         LazyColumn(
             Modifier.fillMaxSize().navigationBarsPadding(),
@@ -416,52 +459,37 @@ private fun CatalogueScaffold(
 
 @Composable
 private fun ChainRow(chain: CatalogueChain, inLibrary: Int, onClick: () -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).clickable(onClick = onClick).padding(horizontal = Spacing.l, vertical = Spacing.m),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text(
-                stringResource(chain.name),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
-            // Where the chain begins and where it leads; a group says how many exercises it holds.
-            Text(
-                if (chain.progression) stringResource(chain.steps.first().name) + " → " + stringResource(chain.steps.last().name)
-                else pluralStringResource(R.plurals.exercise_count, chain.steps.size, chain.steps.size),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            if (inLibrary > 0) {
-                Text(
-                    stringResource(R.string.catalogue_in_library_count, inLibrary),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.primary,
-                )
-            }
-        }
-        Icon(AppIcons.Forward, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+    val supporting = buildString {
+        // Where the chain begins and where it leads; a group says how many exercises it holds.
+        append(
+            if (chain.progression) stringResource(chain.steps.first().name) + " → " + stringResource(chain.steps.last().name)
+            else pluralStringResource(R.plurals.exercise_count, chain.steps.size, chain.steps.size)
+        )
+        if (inLibrary > 0) append("\n" + stringResource(R.string.catalogue_in_library_count, inLibrary))
     }
+    KalListRow(
+        headline = stringResource(chain.name),
+        supporting = supporting,
+        shapes = androidx.compose.material3.ListItemDefaults.segmentedShapes(0, 1),
+        onClick = onClick,
+        modifier = Modifier.enterStagger(),
+        selected = LocalPaneSelection.current == chain.id,
+        leading = { KalPatternGlyph(chain.pattern.family().glyph(), chain.pattern.family().icon()) },
+        trailing = { Icon(AppIcons.Forward, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
+    )
 }
 
 @Composable
 private fun FollowRow(followed: Boolean, onChange: (Boolean) -> Unit) {
-    SettingsCard {
-        SettingSwitchRow(
-            title = stringResource(R.string.catalogue_follow),
-            description = stringResource(R.string.catalogue_follow_description),
-            checked = followed,
-            onCheckedChange = onChange,
-        )
-    }
+    // A toggle button; the check in it says it is on.
+    KalChip(stringResource(R.string.catalogue_follow), followed, { onChange(!followed) })
 }
 
 @Composable
 private fun LevelBadge(level: Int) {
     val step = stringResource(R.string.catalogue_step_number, level)
     Box(
-        Modifier.semantics { contentDescription = step }.size(40.dp).clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.secondaryContainer),
+        Modifier.semantics { contentDescription = step }.defaultMinSize(minWidth = 40.dp, minHeight = 40.dp).clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.secondaryContainer).padding(horizontal = 6.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text("$level", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSecondaryContainer)
@@ -469,57 +497,9 @@ private fun LevelBadge(level: Int) {
 }
 
 @Composable
-private fun StepRow(number: Int, step: CatalogueStep, inLibrary: Boolean, journey: StepJourney?, here: Boolean = false, suggestion: Suggestion? = null, onClick: () -> Unit) {
-    // On a long ladder the page opens at the step you are on.
-    val requester = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
-    if (here) androidx.compose.runtime.LaunchedEffect(Unit) { requester.bringIntoView() }
-    Row(
-        Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium)
-            .then(if (here) Modifier.bringIntoViewRequester(requester) else Modifier)
-            .then(if (here) Modifier.background(MaterialTheme.colorScheme.tertiaryContainer) else Modifier)
-            .clickable(onClick = onClick).padding(horizontal = Spacing.l, vertical = Spacing.m),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        LevelBadge(number)
-        Spacer(Modifier.width(Spacing.l))
-        Column(Modifier.weight(1f)) {
-            if (here) {
-                Text(stringResource(R.string.catalogue_you_are_here), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onTertiaryContainer)
-            }
-            Text(stringResource(step.name), style = MaterialTheme.typography.titleMedium, color = if (here) MaterialTheme.colorScheme.onTertiaryContainer else MaterialTheme.colorScheme.onSurface)
-            Text(
-                standardText(step.working, step.kind) + " → " + standardText(step.moveOn, step.kind),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            // Why this step has the target it has (ADR 0005, decision 5).
-            if (suggestion != null) {
-                val note = if (here) MaterialTheme.colorScheme.onTertiaryContainer else MaterialTheme.colorScheme.onSurfaceVariant
-                Text(stringResource(R.string.catalogue_aim_for, standardText(suggestion.target, step.kind)), style = MaterialTheme.typography.bodyMedium, color = note)
-                Text(suggestionWhy(suggestion), style = MaterialTheme.typography.bodyMedium, color = note)
-            }
-            // The user's own climb, from stored dates only (phase 6 trends). Spruce once met (ADR 0004).
-            if (journey != null) {
-                val locale = LocalConfiguration.current.locales[0]
-                val started = formatStoredDate(journey.firstOn, locale)
-                Text(
-                    journey.metOn?.let { stringResource(R.string.catalogue_journey_met, started, formatStoredDate(it, locale)) }
-                        ?: stringResource(R.string.catalogue_journey_started, started),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = if (journey.metOn != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.tertiary,
-                )
-            }
-        }
-        if (inLibrary) {
-            Icon(AppIcons.Check, contentDescription = stringResource(R.string.catalogue_in_library), tint = MaterialTheme.colorScheme.primary)
-        }
-    }
-}
-
-@Composable
 private fun StepDetails(step: CatalogueStep, number: Int, inLibrary: Boolean, onAdd: () -> Unit) {
     Column(
-        Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = Spacing.xl).padding(bottom = Spacing.xl),
+        Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(Spacing.l),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -561,7 +541,7 @@ private fun StepDetails(step: CatalogueStep, number: Int, inLibrary: Boolean, on
             )
         }
 
-        // Skills name the steps they build on (ADR 0005, decision 2): a hint, never a lock.
+        // Skills name the steps they build on: a hint, never a lock.
         val buildsOn = step.prerequisites.mapNotNull { Catalogue.step(it) }
         if (buildsOn.isNotEmpty()) {
             Section(stringResource(R.string.catalogue_builds_on)) {
@@ -580,17 +560,9 @@ private fun StepDetails(step: CatalogueStep, number: Int, inLibrary: Boolean, on
         }
 
         if (inLibrary) {
-            OutlinedButton(onClick = {}, enabled = false, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
-                Icon(AppIcons.Check, contentDescription = null)
-                Spacer(Modifier.width(Spacing.s))
-                Text(stringResource(R.string.catalogue_in_library))
-            }
+            KalOutlinedButton(stringResource(R.string.catalogue_in_library), {}, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp), icon = AppIcons.Check, enabled = false)
         } else {
-            Button(onClick = onAdd, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
-                Icon(AppIcons.Add, contentDescription = null)
-                Spacer(Modifier.width(Spacing.s))
-                Text(stringResource(R.string.catalogue_add), style = MaterialTheme.typography.titleMedium)
-            }
+            KalButton(stringResource(R.string.catalogue_add), onAdd, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp), icon = AppIcons.Add)
         }
     }
 }
@@ -611,7 +583,7 @@ private fun Muscles(muscles: Set<Muscle>, strong: Boolean) {
     }
 }
 
-/** The muscles doing the work in red, as the muscle map will show them (ADR 0008); helpers quieter. */
+/** The muscles doing the work in red, as the muscle map will show them; helpers quieter. */
 @Composable
 private fun Chip(label: String, strong: Boolean) {
     Surface(

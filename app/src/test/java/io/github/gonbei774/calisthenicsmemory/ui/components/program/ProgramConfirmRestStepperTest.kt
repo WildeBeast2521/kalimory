@@ -1,10 +1,9 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.program
 
-import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.ProgramExercise
 import io.github.gonbei774.calisthenicsmemory.data.ProgramWorkoutSet
@@ -30,7 +29,7 @@ class ProgramConfirmRestStepperTest {
         compose.setContent {
             CalisthenicsMemoryTheme {
                 ProgramConfirmExerciseCard(
-                    exerciseIndex = 0, displayNumber = 1,
+                    exerciseIndex = 0,
                     exercise = Exercise(id = 1, name = "Push-up", type = "Dynamic"),
                     programExercise = ProgramExercise(id = 1, programId = 1, exerciseId = 1, sortOrder = 0, sets = 1, targetValue = 10, intervalSeconds = rest),
                     sets = sets, allSets = sets, isExpanded = true,
@@ -41,26 +40,28 @@ class ProgramConfirmRestStepperTest {
         }
     }
 
-    @Test fun `rest shows as one label and one value, and the buttons step it by 5 seconds`() {
+    // The stepper is one adjustable node for TalkBack: its two steps are custom actions.
+    private fun step(rest: String, label: String) {
+        val node = compose.onNodeWithContentDescription("$rest ").fetchSemanticsNode()
+        compose.runOnUiThread { node.config[SemanticsActions.CustomActions].first { it.label == label }.action() }
+        compose.waitForIdle()
+    }
+
+    @Test fun `rest reads as minutes and seconds and steps by 15 seconds`() {
         var rest = 30
         show(rest) { rest = it }
-        compose.onNodeWithText("Rest:").assertIsDisplayed()
-        compose.onNodeWithText("30 s").assertIsDisplayed()
-        // Sets has the first pair of buttons and Rest the second.
-        compose.onAllNodesWithContentDescription("One more")[1].performClick()
-        assertEquals(35, rest)
+        compose.onNodeWithText("Rest between sets").assertExists()
+        step("0:30", "Increase")
+        assertEquals(45, rest)
         // The number on screen changes at the tap, although the card is given the same sets again.
-        compose.onNodeWithText("35 s").assertIsDisplayed()
-        compose.onAllNodesWithContentDescription("One fewer")[1].performClick()
+        step("0:45", "Decrease")
         assertEquals(30, rest)
-        compose.onNodeWithText("30 s").assertIsDisplayed()
     }
 
     @Test fun `rest cannot go below zero`() {
         var rest = 3
         show(rest) { rest = it }
-        compose.onAllNodesWithContentDescription("One fewer")[1].performClick()
+        step("0:03", "Decrease")
         assertEquals(0, rest)
-        compose.onNodeWithText("0 s").assertIsDisplayed()
     }
 }

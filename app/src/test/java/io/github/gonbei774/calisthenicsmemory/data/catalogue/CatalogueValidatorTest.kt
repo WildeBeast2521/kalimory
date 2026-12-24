@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.data.catalogue
 
+import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.data.v2.ExerciseKind
 import io.github.gonbei774.calisthenicsmemory.data.v2.Laterality
 import org.junit.Assert.assertEquals
@@ -122,14 +123,14 @@ class CatalogueValidatorTest {
         val ledger = File("../scripts/catalogue/released_ids.txt").let { if (it.exists()) it else File("scripts/catalogue/released_ids.txt") }
         val ids = ledger.readLines().filter { it.isNotBlank() && !it.startsWith("#") }
         assertTrue("ledger has ${ids.size} ids", ids.size > 100)
-        assertEquals("Ids were removed or renamed; an id is never reused (ADR 0006)", emptyList<String>(), ids.filter { Catalogue.step(it) == null })
+        assertEquals("Ids were removed or renamed; an id is never reused", emptyList<String>(), ids.filter { Catalogue.step(it) == null })
     }
 
     /** The resource entry name of a string id, from the English file by its text (names are unique keys). */
     private fun resName(id: Int): String = names.getValue(id)
 
     private val names: Map<Int, String> by lazy {
-        val fields = io.github.gonbei774.calisthenicsmemory.R.string::class.java.fields
+        val fields = R.string::class.java.fields
         fields.filter { it.name.startsWith("cat_") }.associate { it.getInt(null) to it.name }
     }
 }

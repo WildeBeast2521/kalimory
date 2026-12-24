@@ -21,7 +21,7 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/** Adding catalogue steps makes ordinary exercises, links existing ones and never duplicates (ADR 0007). */
+/** Adding catalogue steps makes ordinary exercises, links existing ones and never duplicates. */
 @RunWith(AndroidJUnit4::class)
 class CatalogueLibraryTest {
     private lateinit var database: AppDatabase

@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import io.github.gonbei774.calisthenicsmemory.data.review.MuscleRecent
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasContentDescription
+import io.github.gonbei774.calisthenicsmemory.data.review.TrendBucket
 import io.github.gonbei774.calisthenicsmemory.data.review.TrendSpan
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.MuscleGroup
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Muscle
@@ -164,14 +165,14 @@ class BodyMapContentTest {
         }
     }
 
-    // Over time (ADR 0015).
+    // Over time.
     private fun showTrend(
         group: MuscleGroup? = MuscleGroup.BACK,
         muscle: Muscle? = null,
         direction: LayoutDirection = LayoutDirection.Ltr,
         onGroup: (MuscleGroup) -> Unit = {},
         onMuscle: (Muscle?) -> Unit = {},
-        buckets: List<io.github.gonbei774.calisthenicsmemory.data.review.TrendBucket> = BodyMapSamples.trendBuckets,
+        buckets: List<TrendBucket> = BodyMapSamples.trendBuckets,
     ) = compose.setContent {
         CalisthenicsMemoryTheme {
             CompositionLocalProvider(LocalLayoutDirection provides direction) {

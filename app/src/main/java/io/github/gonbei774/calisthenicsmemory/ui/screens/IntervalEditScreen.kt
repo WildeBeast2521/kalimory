@@ -2,48 +2,46 @@
 
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.section
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentGap
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentRow
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.rowShape
+import io.github.gonbei774.calisthenicsmemory.ui.navigation.GuardLeaving
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.NumberStepper
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.ConfirmDeleteDialog
+import io.github.gonbei774.calisthenicsmemory.ui.design.color.LocalKalColors
+import io.github.gonbei774.calisthenicsmemory.workout.StepKind
+import io.github.gonbei774.calisthenicsmemory.workout.IntervalWorkoutPlan
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalTonalButton
+
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalDestructiveButton
+
+
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.DiscardDialog
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.DestructiveButton
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingsGroup
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingsCard
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.ExercisePicker
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.ExerciseCheckRow
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.ExerciseBadges
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.isLargeFontScale
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.GroupBadge
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SwipeToDeleteBackground
-import io.github.gonbei774.calisthenicsmemory.ui.components.targetText
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.CalmSearchField
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.TopBarAction
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.CalmTopBar
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.NumberStepButton
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.TopBarAction
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.ui.semantics.Role
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.LoadingIndicator
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.gonbei774.calisthenicsmemory.R
@@ -51,12 +49,12 @@ import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.IntervalProgram
 import io.github.gonbei774.calisthenicsmemory.data.IntervalProgramExercise
 import io.github.gonbei774.calisthenicsmemory.ui.theme.*
-import io.github.gonbei774.calisthenicsmemory.util.SearchUtils
 import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel
 import kotlinx.coroutines.launch
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 import io.github.gonbei774.calisthenicsmemory.viewmodel.IntervalProgramDraft
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalTopBar
 
 @Composable
 fun IntervalEditScreen(
@@ -129,8 +127,20 @@ fun IntervalEditScreen(
             programExercises != originalProgramExercises
     }
 
+    // Where a confirmed discard goes: back, or where the rail was tapped.
+    var afterDiscard by remember { mutableStateOf<(() -> Unit)?>(null) }
+    GuardLeaving { go ->
+        if (hasUnsavedChanges) {
+            afterDiscard = go
+            showDiscardConfirmDialog = true
+        } else {
+            go()
+        }
+    }
+
     fun handleBackPress() {
         if (hasUnsavedChanges) {
+            afterDiscard = null
             showDiscardConfirmDialog = true
         } else {
             onNavigateBack()
@@ -172,12 +182,7 @@ fun IntervalEditScreen(
 
     Scaffold(
         topBar = {
-            CalmTopBar(
-                title = stringResource(if (programId == null) R.string.new_interval_program else R.string.edit_interval_program),
-                onBack = { handleBackPress() },
-                scrollBehavior = null,
-                compact = true,
-            ) {
+            KalTopBar(title = stringResource(if (programId == null) R.string.new_interval_program else R.string.edit_interval_program), onBack = { handleBackPress() }) {
                 TopBarAction(stringResource(R.string.save), enabled = isValid && !saving) { saveProgram() }
             }
         }
@@ -216,10 +221,10 @@ fun IntervalEditScreen(
                     .fillMaxSize()
                     .padding(paddingValues)
                     .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
+                verticalArrangement = Arrangement.spacedBy(SegmentGap)
             ) {
                 // Program Name
-                item {
+                section {
                     SettingsCard {
 OutlinedTextField(
                         value = name,
@@ -233,7 +238,7 @@ OutlinedTextField(
                             unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
                             focusedTextColor = MaterialTheme.colorScheme.onSurface,
                             unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                            unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant
+                            unfocusedBorderColor = LocalKalColors.current.border
                         ),
                         singleLine = true
                     )
@@ -241,7 +246,7 @@ OutlinedTextField(
                 }
 
                 // Timer settings: one card of rows (rest between exercises only with two or more)
-                item {
+                section {
                     SettingsGroup(title = stringResource(R.string.interval_timer_settings)) {
                     TimerSettingRow(
                         label = stringResource(R.string.interval_work_seconds),
@@ -274,8 +279,20 @@ OutlinedTextField(
                     }
                 }
 
+                // The shape of the workout before starting: work and rest to scale (docs/ux.md).
+                section {
+                    val work = workSeconds.toIntOrNull() ?: 0
+                    if (work > 0 && programExercises.isNotEmpty()) IntervalTimeline(
+                        work,
+                        restSeconds.toIntOrNull() ?: 0,
+                        rounds.toIntOrNull()?.coerceAtLeast(1) ?: 1,
+                        roundRestSeconds.toIntOrNull() ?: 0,
+                        programExercises.size,
+                    )
+                }
+
                 // Exercises Section
-                item {
+                section {
                     Text(
                         text = stringResource(R.string.interval_exercises),
                         fontSize = 18.sp,
@@ -286,7 +303,7 @@ OutlinedTextField(
 
                 // Exercise list
                 if (programExercises.isEmpty()) {
-                    item {
+                    section {
                         Card(
                             modifier = Modifier.fillMaxWidth(),
                             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
@@ -320,9 +337,10 @@ OutlinedTextField(
                                             .mapIndexed { i, e -> e.copy(sortOrder = i) }
                                     }
                                 }
+                                SegmentRow(index, programExercises.size) {
                                 SwipeToDismissBox(
                                     state = dismissState,
-                                    backgroundContent = { SwipeToDeleteBackground(dismissState, MaterialTheme.shapes.large) },
+                                    backgroundContent = { SwipeToDeleteBackground(dismissState, rowShape()) },
                                     enableDismissFromStartToEnd = false,
                                     enableDismissFromEndToStart = true
                                 ) {
@@ -334,35 +352,25 @@ OutlinedTextField(
                                         dragHandle = { Modifier.longPressDraggableHandle() }
                                     )
                                 }
+                                }
                             }
                         }
                     }
                 }
 
                 // Add exercise button
-                item {
-                    FilledTonalButton(
-                        onClick = { showAddExerciseDialog = true },
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Icon(
-                            AppIcons.Add,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp)
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(stringResource(R.string.interval_add_exercise))
-                    }
+                section {
+                    KalTonalButton(stringResource(R.string.interval_add_exercise), { showAddExerciseDialog = true }, modifier = Modifier.fillMaxWidth(), icon = AppIcons.Add)
                 }
 
                 // Note about no recording
-                item {
+                section {
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainerLow.copy(alpha = 0.5f)
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
                         ),
-                        shape = MaterialTheme.shapes.extraSmall
+                        shape = MaterialTheme.shapes.large
                     ) {
                         Text(
                             text = stringResource(R.string.interval_no_record_note),
@@ -375,10 +383,10 @@ OutlinedTextField(
 
                 // Delete program button (only for existing programs)
                 if (programId != null) {
-                    item {
+                    section {
                         Spacer(modifier = Modifier.height(16.dp))
-                        DestructiveButton(
-                            text = stringResource(R.string.interval_delete_program),
+                        KalDestructiveButton(
+                            label = stringResource(R.string.interval_delete_program),
                             onClick = { showDeleteConfirmDialog = true },
                             modifier = Modifier.fillMaxWidth(),
                             icon = AppIcons.Delete,
@@ -417,36 +425,15 @@ OutlinedTextField(
 
     // Delete Confirmation Dialog
     if (showDeleteConfirmDialog) {
-        AlertDialog(
-            onDismissRequest = { showDeleteConfirmDialog = false },
-            title = {
-                Text(
-                    text = stringResource(R.string.interval_delete_program),
-                    color = MaterialTheme.colorScheme.onSurface,
-                    fontWeight = FontWeight.Bold
-                )
+        ConfirmDeleteDialog(
+            title = stringResource(R.string.interval_delete_program),
+            message = stringResource(R.string.interval_delete_program_warning, name),
+            onConfirm = {
+                programId?.let { viewModel.deleteIntervalProgram(it) }
+                showDeleteConfirmDialog = false
+                onNavigateBack()
             },
-            text = {
-                Text(
-                    text = stringResource(R.string.interval_delete_program_warning, name),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        programId?.let { viewModel.deleteIntervalProgram(it) }
-                        showDeleteConfirmDialog = false
-                        onNavigateBack()
-                    }, colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error, contentColor = MaterialTheme.colorScheme.onError)) {
-                    Text(stringResource(R.string.delete))
-                }
-            },
-            dismissButton = {
-                OutlinedButton(onClick = { showDeleteConfirmDialog = false }) {
-                    Text(stringResource(R.string.cancel))
-                }
-            }
+            onDismiss = { showDeleteConfirmDialog = false },
         )
     }
 
@@ -454,7 +441,7 @@ OutlinedTextField(
         DiscardDialog(
             onDiscard = {
                 showDiscardConfirmDialog = false
-                onNavigateBack()
+                (afterDiscard ?: onNavigateBack)()
             },
             onKeepEditing = { showDiscardConfirmDialog = false },
         )
@@ -470,13 +457,6 @@ private fun TimerSettingRow(
     step: Int = 5,
     min: Int = 0,
 ) {
-    // The app's stepper: − value unit +, with the number still typeable. Fixed widths keep every
-    // row's controls in one column.
-    fun stepped(delta: Int): Boolean {
-        val next = ((value.toIntOrNull() ?: min) + delta).coerceAtLeast(min)
-        onValueChange(next.toString())
-        return next > min || delta > 0
-    }
     val large = isLargeFontScale()
     val labelText: @Composable (Modifier) -> Unit = { modifier ->
         Text(
@@ -486,49 +466,20 @@ private fun TimerSettingRow(
             modifier = modifier
         )
     }
-    val stepper: @Composable () -> Unit = {
-        NumberStepButton(increment = false, contentDescription = null, enabled = (value.toIntOrNull() ?: min) > min) { stepped(-step) }
-        Row(
-            modifier = Modifier.widthIn(min = 112.dp),
-            verticalAlignment = Alignment.Bottom,
-            horizontalArrangement = Arrangement.Center
-        ) {
-            BasicTextField(
-                value = value,
-                onValueChange = onValueChange,
-                // A fixed width that fits four digits: an intrinsic width let the text scroll inside
-                // the field and hid it until scrolled. Wider at large text, where four digits are wider.
-                modifier = Modifier.width(if (large) 96.dp else 52.dp),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                singleLine = true,
-                textStyle = MaterialTheme.typography.titleLarge.copy(
-                    color = MaterialTheme.colorScheme.onSurface,
-                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                ),
-                cursorBrush = androidx.compose.ui.graphics.SolidColor(MaterialTheme.colorScheme.primary),
-            )
-            Spacer(Modifier.width(4.dp))
-            Text(
-                text = suffix,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                softWrap = false,
-                modifier = Modifier.padding(bottom = 2.dp)
-            )
-        }
-        NumberStepButton(increment = true, contentDescription = null) { stepped(step) }
+    val stepper: @Composable (Modifier) -> Unit = { modifier ->
+        NumberStepper(value = value, onValueChange = onValueChange, unit = suffix, modifier = modifier, step = step, min = min)
     }
     // At large text the label goes above the stepper, so neither is squeezed or clipped.
     if (large) {
         Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
             labelText(Modifier.fillMaxWidth())
-            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) { stepper() }
+            stepper(Modifier)
         }
     } else {
         Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             labelText(Modifier.weight(1f))
-            stepper()
+            // One width, so every row's controls sit in one column.
+            stepper(Modifier.widthIn(max = 216.dp))
         }
     }
 }
@@ -544,7 +495,7 @@ private fun IntervalExerciseItem(
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-        shape = MaterialTheme.shapes.large,
+        shape = rowShape(),
         elevation = CardDefaults.cardElevation(defaultElevation = elevation)
     ) {
         Row(
@@ -587,6 +538,29 @@ private fun IntervalExerciseItem(
                     )
                 }
             }
+        }
+    }
+}
+
+/** One round as coloured segments: ember for work, glacier for rest, each as wide as its time. */
+@Composable
+internal fun IntervalTimeline(work: Int, rest: Int, rounds: Int, roundRest: Int, exercises: Int) {
+    val colors = LocalKalColors.current
+    // shortcut: past 12 exercises or 20 rounds the pieces are too thin to read, so the picture stops there.
+    val steps = IntervalWorkoutPlan.build(work, rest, rounds.coerceAtMost(20), roundRest, exercises.coerceAtMost(12)).drop(1)
+    val lengths = steps.map { (it.kind as StepKind.Countdown).durationMillis }
+    val total = lengths.sum()
+    val description = pluralStringResource(R.plurals.exercise_count, exercises, exercises) + " · " + stringResource(R.string.interval_summary_format, work, rest, rounds)
+    androidx.compose.foundation.Canvas(
+        Modifier.fillMaxWidth().height(14.dp).semantics { contentDescription = description }
+    ) {
+        val gap = 2.dp.toPx()
+        var x = 0f
+        steps.zip(lengths).forEach { (step, millis) ->
+            val w = size.width * millis / total
+            val color = if (step.id.startsWith("work")) colors.workNumeral else colors.restNumeral
+            drawRoundRect(color, androidx.compose.ui.geometry.Offset(x, 0f), androidx.compose.ui.geometry.Size((w - gap).coerceAtLeast(1f), size.height), androidx.compose.ui.geometry.CornerRadius(7.dp.toPx()))
+            x += w
         }
     }
 }

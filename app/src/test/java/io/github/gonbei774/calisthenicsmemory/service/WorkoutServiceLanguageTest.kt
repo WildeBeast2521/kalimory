@@ -1,10 +1,12 @@
 package io.github.gonbei774.calisthenicsmemory.service
 
 import android.app.Application
+import android.content.res.Configuration
 import androidx.test.core.app.ApplicationProvider
 import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.data.AppLanguage
 import io.github.gonbei774.calisthenicsmemory.data.LanguagePreferences
+import java.util.Locale
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -26,7 +28,7 @@ class WorkoutServiceLanguageTest {
     fun theServiceUsesTheAppLanguage() {
         LanguagePreferences(application).setLanguage(AppLanguage.GERMAN)
         val german = application.createConfigurationContext(
-            android.content.res.Configuration(application.resources.configuration).apply { setLocale(java.util.Locale.GERMAN) }
+            Configuration(application.resources.configuration).apply { setLocale(Locale.GERMAN) }
         ).getString(R.string.notification_workout_title)
 
         val service = Robolectric.buildService(WorkoutTimerService::class.java).get()

@@ -6,7 +6,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Community share carries the muscles chosen for an own exercise (ADR 0014), without a new format version. */
+/** Community share carries the muscles chosen for an own exercise, without a new format version. */
 class CommunityShareMusclesTest {
     private fun share(vararg exercises: ShareExercise) =
         CommunityShareData(1, "share", "2026-10-01", "synthetic", "test", CommunityShareContent(exercises = exercises.toList()))

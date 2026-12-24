@@ -5,9 +5,13 @@ import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.gonbei774.calisthenicsmemory.data.*
+import io.github.gonbei774.calisthenicsmemory.data.BodyWeight
+import io.github.gonbei774.calisthenicsmemory.data.catalogue.Muscle
+import io.github.gonbei774.calisthenicsmemory.data.v2.CompatibilityHistory
 import io.github.gonbei774.calisthenicsmemory.ui.UiMessage
 import io.github.gonbei774.calisthenicsmemory.viewmodel.CsvImportReport
 import io.github.gonbei774.calisthenicsmemory.viewmodel.CsvTransfer
+import java.time.ZoneId
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Before
@@ -275,9 +279,9 @@ class CsvImportTest {
         val report = importExercisesCsv(csv)
         assertEquals(1, report.successCount)
         val curl = exerciseDao.getExerciseByNameAndType("Biceps curl", "Dynamic")!!
-        assertEquals(setOf(io.github.gonbei774.calisthenicsmemory.data.catalogue.Muscle.BICEPS), curl.primaryMuscles)
+        assertEquals(setOf(Muscle.BICEPS), curl.primaryMuscles)
         assertEquals(
-            setOf(io.github.gonbei774.calisthenicsmemory.data.catalogue.Muscle.FOREARMS, io.github.gonbei774.calisthenicsmemory.data.catalogue.Muscle.LOWER_BACK),
+            setOf(Muscle.FOREARMS, Muscle.LOWER_BACK),
             curl.secondaryMuscles,
         )
     }
@@ -341,8 +345,8 @@ class CsvImportTest {
 
     @Test
     fun exportedExercises_carryTheShare_andComeBackWithIt() = runBlocking {
-        exerciseDao.insertExercise(io.github.gonbei774.calisthenicsmemory.data.Exercise(name = "Shared push-up", type = "Dynamic", bodyWeightPercent = 65))
-        exerciseDao.insertExercise(io.github.gonbei774.calisthenicsmemory.data.Exercise(name = "Plain squat", type = "Dynamic"))
+        exerciseDao.insertExercise(Exercise(name = "Shared push-up", type = "Dynamic", bodyWeightPercent = 65))
+        exerciseDao.insertExercise(Exercise(name = "Plain squat", type = "Dynamic"))
         val csv = transfer().exportExercises()
         assertTrue(csv.lines().first().endsWith("bodyWeightPercent"))
         database.clearAllTables()
@@ -353,8 +357,8 @@ class CsvImportTest {
 
     @Test
     fun exportedBodyWeights_areDateAndExactKilograms() = runBlocking {
-        database.bodyWeightDao().insert(io.github.gonbei774.calisthenicsmemory.data.BodyWeight(date = "2026-11-11", weightG = 62_850))
-        database.bodyWeightDao().insert(io.github.gonbei774.calisthenicsmemory.data.BodyWeight(date = "2026-10-12", weightG = 65_000))
+        database.bodyWeightDao().insert(BodyWeight(date = "2026-11-11", weightG = 62_850))
+        database.bodyWeightDao().insert(BodyWeight(date = "2026-10-12", weightG = 65_000))
         assertEquals("date,weightKg\n2026-10-12,65\n2026-11-11,62.85\n", transfer().exportBodyWeights().replace("\r\n", "\n"))
     }
 
@@ -362,7 +366,7 @@ class CsvImportTest {
     fun importBodyWeights_addsNewDatesOnly_andUndoRemovesOnlyThoseEntries() = runBlocking {
         val dao = database.bodyWeightDao()
         // One entry typed by hand, on a date the file also has: it must stay as it is, and survive an undo.
-        dao.insert(io.github.gonbei774.calisthenicsmemory.data.BodyWeight(date = "2026-11-11", weightG = 70_000))
+        dao.insert(BodyWeight(date = "2026-11-11", weightG = 70_000))
         val csv = "\uFEFFDATE,TIME,WEIGHT\r\n2026-11-11,08:31:43,62.85\r\n2026-08-08,16:27:21.835,64.9\r\n2026-09-09,,x\r\n"
 
         val preview = transfer().previewBodyWeights(csv)
@@ -535,11 +539,11 @@ class CsvImportTest {
     private val recordsHeader = "exerciseName,exerciseType,date,time,setNumber,valueRight,valueLeft,comment,distanceCm,weightG,assistanceG"
 
     private suspend fun seedExercises() {
-        exerciseDao.insertExercise(io.github.gonbei774.calisthenicsmemory.data.Exercise(name = "Push-up", type = "Dynamic", laterality = "Bilateral"))
-        exerciseDao.insertExercise(io.github.gonbei774.calisthenicsmemory.data.Exercise(name = "Lunge", type = "Dynamic", laterality = "Unilateral"))
+        exerciseDao.insertExercise(Exercise(name = "Push-up", type = "Dynamic", laterality = "Bilateral"))
+        exerciseDao.insertExercise(Exercise(name = "Lunge", type = "Dynamic", laterality = "Unilateral"))
     }
 
-    private suspend fun history() = io.github.gonbei774.calisthenicsmemory.data.v2.CompatibilityHistory.read(database, java.time.ZoneId.systemDefault())
+    private suspend fun history() = CompatibilityHistory.read(database, ZoneId.systemDefault())
 
     private suspend fun importGroupsCsv(csvString: String): CsvImportReport = transfer().importGroups(csvString)
 

@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.util
 
+import kotlinx.coroutines.Job
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.ExerciseGroup
 import io.github.gonbei774.calisthenicsmemory.data.ProgramExecutionSession
@@ -14,14 +15,12 @@ import io.github.gonbei774.calisthenicsmemory.data.v2.ProgramRunSet
 import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel
 
 /**
- * プログラム実行結果を保存する: the run is saved as one v2 session (see [toProgramRun]).
+ * The run is saved as one v2 session (see [toProgramRun]).
  */
 fun saveProgramResults(
     viewModel: TrainingViewModel,
     session: ProgramExecutionSession
-) {
-    viewModel.recordProgramWorkout(session.toProgramRun(viewModel.groups.value, System.currentTimeMillis()))
-}
+): Job = viewModel.recordProgramWorkout(session.toProgramRun(viewModel.groups.value, System.currentTimeMillis()))
 
 /**
  * This run as one v2 session. Every exercise occurrence keeps its own sets in execution
@@ -70,28 +69,26 @@ fun ProgramExecutionSession.toProgramRun(groups: List<ExerciseGroup>, savedAtWal
     )
 
 /**
- * セットリストを構築するファクトリ関数
- * プログラム設定の値を使用
- * @param originalSets 元のセットリスト（previousValueとループ情報を引き継ぐため）
+ * Builds the set list.
+ * Use the program's values.
+ * @param originalSets the current list (keeps previousValue and the loops)
  */
 fun buildProgramValueSets(
     exercises: List<Pair<ProgramExercise, Exercise>>,
     originalSets: List<ProgramWorkoutSet> = emptyList()
 ): MutableList<ProgramWorkoutSet> {
     val sets = mutableListOf<ProgramWorkoutSet>()
-    // 実行順の (種目index, ラウンド) ブロック並びを originalSets から取得する。
-    // 種目ごとに全ラウンドを展開すると、ループが「種目優先(A×3, B×3...)」の誤った順になるため、
-    // 元のセット列の出現順(=ラウンド優先)をそのまま生成順として使う。
+    // Take the (exercise, round) block order from originalSets:
+    // expanding all rounds per exercise would turn a loop into exercise-first order (A x3, B x3...),
+    // so the order of the existing sets (rounds first) is kept.
     val blockOrder = originalSets.map { it.exerciseIndex to it.roundNumber }.distinct()
     blockOrder.forEach { (index, round) ->
         val (pe, exercise) = exercises[index]
-        // ループ情報を元のセットから取得
         val exerciseSets = originalSets.filter { it.exerciseIndex == index }
         val firstSet = exerciseSets.firstOrNull()
         val loopId = firstSet?.loopId
         val totalRounds = firstSet?.totalRounds ?: 1
 
-        // このラウンドの既存セットからloopRestAfterSecondsを取得
         val existingRoundSets = exerciseSets.filter { it.roundNumber == round }
         val loopRestAfter = existingRoundSets.lastOrNull()?.loopRestAfterSeconds ?: 0
 
@@ -100,7 +97,7 @@ fun buildProgramValueSets(
             if (exercise.laterality == "Unilateral") {
                 val priorRight = originalSets.find { it.exerciseIndex == index && it.setNumber == setNum && it.side == "Right" && it.roundNumber == round }
                 val priorLeft = originalSets.find { it.exerciseIndex == index && it.setNumber == setNum && it.side == "Left" && it.roundNumber == round }
-                val priorTracking = priorRight ?: priorLeft  // tracking値はR/L共通
+                val priorTracking = priorRight ?: priorLeft  // Tracked values are shared by R and L.
                 sets.add(ProgramWorkoutSet(
                     exerciseIndex = index,
                     setNumber = setNum,
@@ -111,7 +108,7 @@ fun buildProgramValueSets(
                     loopId = loopId,
                     roundNumber = round,
                     totalRounds = totalRounds,
-                    loopRestAfterSeconds = 0,  // Rightの後はLeftが来る
+                    loopRestAfterSeconds = 0,  // Left follows Right.
                     weightG = priorTracking?.weightG,
                     distanceCm = priorTracking?.distanceCm,
                     assistanceG = priorTracking?.assistanceG,
@@ -164,18 +161,18 @@ fun buildProgramValueSets(
 }
 
 /**
- * セットリストを構築するファクトリ関数
- * チャレンジ設定（種目のデフォルト値）を使用、なければプログラム設定
- * @param originalSets 元のセットリスト（previousValueとループ情報を引き継ぐため）
+ * Builds the set list.
+ * Use the exercise's targets, else the program's.
+ * @param originalSets the current list (keeps previousValue and the loops)
  */
 fun buildChallengeValueSets(
     exercises: List<Pair<ProgramExercise, Exercise>>,
     originalSets: List<ProgramWorkoutSet> = emptyList()
 ): MutableList<ProgramWorkoutSet> {
     val sets = mutableListOf<ProgramWorkoutSet>()
-    // 実行順の (種目index, ラウンド) ブロック並びを originalSets から取得する。
-    // 種目ごとに全ラウンドを展開すると、ループが「種目優先(A×3, B×3...)」の誤った順になるため、
-    // 元のセット列の出現順(=ラウンド優先)をそのまま生成順として使う。
+    // Take the (exercise, round) block order from originalSets:
+    // expanding all rounds per exercise would turn a loop into exercise-first order (A x3, B x3...),
+    // so the order of the existing sets (rounds first) is kept.
     val blockOrder = originalSets.map { it.exerciseIndex to it.roundNumber }.distinct()
     blockOrder.forEach { (index, round) ->
         val (pe, exercise) = exercises[index]
@@ -183,13 +180,11 @@ fun buildChallengeValueSets(
         val targetValue = exercise.targetValue ?: pe.targetValue
         val interval = exercise.restInterval ?: pe.intervalSeconds
 
-        // ループ情報を元のセットから取得
         val exerciseSets = originalSets.filter { it.exerciseIndex == index }
         val firstSet = exerciseSets.firstOrNull()
         val loopId = firstSet?.loopId
         val totalRounds = firstSet?.totalRounds ?: 1
 
-        // このラウンドの既存セットからloopRestAfterSecondsを取得
         val existingRoundSets = exerciseSets.filter { it.roundNumber == round }
         val loopRestAfter = existingRoundSets.lastOrNull()?.loopRestAfterSeconds ?: 0
 
@@ -198,7 +193,7 @@ fun buildChallengeValueSets(
             if (exercise.laterality == "Unilateral") {
                 val priorRight = originalSets.find { it.exerciseIndex == index && it.setNumber == setNum && it.side == "Right" && it.roundNumber == round }
                 val priorLeft = originalSets.find { it.exerciseIndex == index && it.setNumber == setNum && it.side == "Left" && it.roundNumber == round }
-                val priorTracking = priorRight ?: priorLeft  // tracking値はR/L共通
+                val priorTracking = priorRight ?: priorLeft  // Tracked values are shared by R and L.
                 sets.add(ProgramWorkoutSet(
                     exerciseIndex = index,
                     setNumber = setNum,
@@ -209,7 +204,7 @@ fun buildChallengeValueSets(
                     loopId = loopId,
                     roundNumber = round,
                     totalRounds = totalRounds,
-                    loopRestAfterSeconds = 0,  // Rightの後はLeftが来る
+                    loopRestAfterSeconds = 0,  // Left follows Right.
                     weightG = priorTracking?.weightG,
                     distanceCm = priorTracking?.distanceCm,
                     assistanceG = priorTracking?.assistanceG,

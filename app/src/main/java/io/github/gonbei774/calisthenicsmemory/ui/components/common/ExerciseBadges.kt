@@ -7,7 +7,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
@@ -23,13 +22,14 @@ import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
  */
 @Composable
 fun ExerciseBadges(exercise: Exercise, showGroup: Boolean = false) {
-    val label = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)
+    // One quiet style for every badge: bold words in three colours read as broken text.
+    val label = MaterialTheme.typography.labelMedium
     if (showGroup) exercise.group?.let { GroupBadge(it) }
     if (exercise.isFavorite) {
         Icon(AppIcons.FavoriteFilled, contentDescription = null, modifier = Modifier.size(12.dp), tint = MaterialTheme.colorScheme.secondary)
     }
     if (exercise.sortOrder in 1..10) {
-        Text(stringResource(R.string.level_format, exercise.sortOrder), style = label, color = MaterialTheme.colorScheme.secondary)
+        Text(stringResource(R.string.level_format, exercise.sortOrder), style = label, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
     Text(
         stringResource(if (exercise.type == "Dynamic") R.string.dynamic_type else R.string.isometric_type),
@@ -37,6 +37,6 @@ fun ExerciseBadges(exercise: Exercise, showGroup: Boolean = false) {
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
     if (exercise.laterality == "Unilateral") {
-        Text(stringResource(R.string.one_sided), style = label, color = MaterialTheme.colorScheme.secondary)
+        Text(stringResource(R.string.one_sided), style = label, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

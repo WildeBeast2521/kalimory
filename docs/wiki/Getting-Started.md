@@ -5,9 +5,9 @@ The first time you open the app, a short welcome guide explains the basics. Its 
 ## The four tabs
 
 - **Today.** What you have done this week, what is due (To Dos, programs planned for the day and the next program in your rotation), suggestions from your progressions, and a Start button. Start opens a sheet to train one exercise, a program or an interval, or to log a workout you already did. Tap a day in the week strip to see that day in Progress. Weekly review, beside the week's summary, shows the days you trained, your sets by movement, new bests and the progression steps you mastered, for this week and every week before it.
-- **Climb.** Your progressions as ladders, one rung per step, and your exercise targets. Open a progression to see which step you are on, and start any step: none is ever locked. Tap a target to open that exercise's page.
+- **Climb.** Your progressions, each drawn as a flight of steps, and your exercise targets. Open a progression to see which step you are on, and start any step: none is ever locked. Tap a target to open that exercise's page.
 - **Progress.** Your history as a calendar, a list and graphs. Buttons at the top open the Weekly review, the Year view, the Body map and your Body weight (see below).
-- **Library.** Your exercises and groups, programs, intervals, the To Do list, the exercise catalogue, and Settings. Tap an exercise to open its page: its best, its sets, its recent days and a Start button; Edit is in the row's ⋮ menu. Settings opens with Your data: when you last backed up, how many sets are kept, and a Back up now button.
+- **Library.** Your exercises and groups, programs, intervals, the To Do list, the exercise catalogue, and Settings. Tap an exercise to open its page: its best, its sets, its recent days and a Start button; Edit is in the row's ⋮ menu. Settings, also behind the gear at the top of Today, opens with Your data: when you last backed up, how many sets are kept, and a Back up now button.
 
 ## Body map, year and body weight
 
@@ -27,7 +27,7 @@ Open them from the buttons at the top of Progress.
 
 1. Add an exercise. Either create your own in Library › Exercises and groups (you can choose the muscles it works and the ones that help, so the body map counts it), or open Library › Exercise catalogue, pick a chain and a step, and tap "Add to my exercises".
 2. On Today, tap Start and choose Exercise.
-3. Do your sets. The app counts, times timed sets and rests, and ticks each set off.
+3. Do your sets and tap Done after each one. The app can count your reps, times your holds and rests, and adds a stone to the pile for every set.
 4. When you finish, the summary shows your totals and any new personal best.
 
 ## Search
@@ -36,8 +36,8 @@ Each list with a search field finds any name it shows. In Library › Exercises 
 
 ## A weekly goal
 
-Settings › Weekly goal sets how many days a week you want to train, from 2 to 6, or Off. Today then shows "This week: 2 of 4" instead of "2 of 7".
+Settings › Weekly goal sets how many days a week you want to train, from 1 to 7, or Off. Today then shows "This week: 2 of 4" instead of "2 of 7".
 
 ## Look and language
 
-Settings › Theme offers Follow system, Light, Dark and AMOLED (true black, for OLED screens). On Android 12 and later, Dynamic colours can take the colours of your wallpaper instead of the app's own. Settings › Language lists every language the app ships in, each in its own name. On Android 13 and later the app also appears under Settings › System › Languages › App languages, and a language chosen there or in the app is the same setting.
+Settings › Theme offers Follow system, Light, Dark and AMOLED (true black, for OLED screens). On Android 12 and later, Dynamic colours can take the colours of your wallpaper instead of the app's own. Contrast raises the contrast of the colours (Standard, Medium or High), and Reduce motion stops the animations. Settings › Language lists every language the app ships in, each in its own name. On Android 13 and later the app also appears under Settings › System › Languages › App languages, and a language chosen there or in the app is the same setting.

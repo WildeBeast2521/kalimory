@@ -1,5 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutPhaseHost
+import io.github.gonbei774.calisthenicsmemory.ui.theme.CalisthenicsMemoryTheme
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -38,11 +40,11 @@ class AutoModeConfirmTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
     private val sound = SoundPlayer(context)
     private val flash = FlashController(context)
-    private val confirmTitle = context.getString(R.string.record_confirm_title)
-    private val save = context.getString(R.string.save)
+    private val confirmTitle = context.getString(R.string.workout_save_set)
+    private val save = context.getString(R.string.workout_save_set)
     private val cancel = context.getString(R.string.cancel)
     private val completeButton = hasClickAction() and
-        hasText(context.getString(R.string.complete_with_time, 0).substringBefore("(").trim(), substring = true)
+        (hasText(context.getString(R.string.summary_done)) or hasText(context.getString(R.string.workout_finish)))
 
     private fun singleSession(type: String, target: Int) = WorkoutSession(
         exercise = Exercise(id = 1, name = "Push-up", type = type),
@@ -63,18 +65,22 @@ class AutoModeConfirmTest {
     private fun showSingle(type: String, target: Int, completed: MutableList<WorkoutSession>): WorkoutSession {
         val session = singleSession(type, target)
         rule.setContent {
-            if (type == "Dynamic") {
-                SingleExecutingStepDynamicAuto(
-                    session = session, currentSetIndex = 0, soundPlayer = sound, flashController = flash,
-                    isFlashEnabled = false, isCountSoundEnabled = false,
-                    onSetComplete = { completed += it }, onSkip = {}, onAbort = {}, onRetry = {},
-                )
-            } else {
-                SingleExecutingStepIsometricAuto(
-                    session = session, currentSetIndex = 0, soundPlayer = sound, flashController = flash,
-                    isFlashEnabled = false, isIntervalSoundEnabled = false, intervalSeconds = 0,
-                    onSetComplete = { completed += it }, onSkip = {}, onAbort = {}, onRetry = {},
-                )
+            CalisthenicsMemoryTheme {
+              WorkoutPhaseHost {
+                if (type == "Dynamic") {
+                    SingleExecutingStepDynamicAuto(
+                        session = session, currentSetIndex = 0, soundPlayer = sound, flashController = flash,
+                        isFlashEnabled = false, isCountSoundEnabled = false,
+                        onSetComplete = { completed += it }, onSkip = {}, onAbort = {}, onRetry = {},
+                    )
+                } else {
+                    SingleExecutingStepIsometricAuto(
+                        session = session, currentSetIndex = 0, soundPlayer = sound, flashController = flash,
+                        isFlashEnabled = false, isIntervalSoundEnabled = false, intervalSeconds = 0,
+                        onSetComplete = { completed += it }, onSkip = {}, onAbort = {}, onRetry = {},
+                    )
+                }
+              }
             }
         }
         return session
@@ -83,18 +89,22 @@ class AutoModeConfirmTest {
     private fun showProgram(type: String, target: Int, completed: MutableList<Int>) {
         val session = programSession(type, target)
         rule.setContent {
-            if (type == "Dynamic") {
-                ProgramExecutingStepDynamicAuto(
-                    session = session, currentSetIndex = 0, soundPlayer = sound, flashController = flash,
-                    isFlashEnabled = false, isCountSoundEnabled = false,
-                    onSetComplete = { completed += it }, onAbort = {}, onRetry = {}, onSkipSet = {}, onSkipExercise = {},
-                )
-            } else {
-                ProgramExecutingStepIsometricAuto(
-                    session = session, currentSetIndex = 0, soundPlayer = sound, flashController = flash,
-                    isFlashEnabled = false, isIntervalSoundEnabled = false, intervalSeconds = 0,
-                    onSetComplete = { completed += it }, onAbort = {}, onRetry = {}, onSkipSet = {}, onSkipExercise = {},
-                )
+            CalisthenicsMemoryTheme {
+              WorkoutPhaseHost {
+                if (type == "Dynamic") {
+                    ProgramExecutingStepDynamicAuto(
+                        session = session, currentSetIndex = 0, soundPlayer = sound, flashController = flash,
+                        isFlashEnabled = false, isCountSoundEnabled = false,
+                        onSetComplete = { completed += it }, onAbort = {}, onRetry = {}, onSkipSet = {}, onSkipExercise = {},
+                    )
+                } else {
+                    ProgramExecutingStepIsometricAuto(
+                        session = session, currentSetIndex = 0, soundPlayer = sound, flashController = flash,
+                        isFlashEnabled = false, isIntervalSoundEnabled = false, intervalSeconds = 0,
+                        onSetComplete = { completed += it }, onAbort = {}, onRetry = {}, onSkipSet = {}, onSkipExercise = {},
+                    )
+                }
+              }
             }
         }
     }

@@ -6,6 +6,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.gonbei774.calisthenicsmemory.data.AppDatabase
 import io.github.gonbei774.calisthenicsmemory.data.BackupSnapshot
+import io.github.gonbei774.calisthenicsmemory.data.BodyWeight
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Muscle
 import io.github.gonbei774.calisthenicsmemory.data.ExerciseGroup
@@ -13,6 +14,17 @@ import io.github.gonbei774.calisthenicsmemory.data.Program
 import io.github.gonbei774.calisthenicsmemory.data.ProgramExercise
 import io.github.gonbei774.calisthenicsmemory.data.ProgramLoop
 import io.github.gonbei774.calisthenicsmemory.data.TodoTask
+import io.github.gonbei774.calisthenicsmemory.data.progression.ChainPlacement
+import io.github.gonbei774.calisthenicsmemory.data.v2.BodySide
+import io.github.gonbei774.calisthenicsmemory.data.v2.ExerciseKind
+import io.github.gonbei774.calisthenicsmemory.data.v2.Laterality
+import io.github.gonbei774.calisthenicsmemory.data.v2.SessionExerciseEntity
+import io.github.gonbei774.calisthenicsmemory.data.v2.SetEntryEntity
+import io.github.gonbei774.calisthenicsmemory.data.v2.SetEntryStatus
+import io.github.gonbei774.calisthenicsmemory.data.v2.TimePrecision
+import io.github.gonbei774.calisthenicsmemory.data.v2.WorkoutSessionEntity
+import io.github.gonbei774.calisthenicsmemory.data.v2.WorkoutSessionStatus
+import io.github.gonbei774.calisthenicsmemory.data.v2.WorkoutSourceType
 import io.github.gonbei774.calisthenicsmemory.viewmodel.BackupAnomalyKind
 import io.github.gonbei774.calisthenicsmemory.viewmodel.BackupResult
 import io.github.gonbei774.calisthenicsmemory.viewmodel.BackupService
@@ -95,46 +107,46 @@ class BackupRoundTripTest {
 
     private val v2History = anomalous.copy(
         workoutSessions = listOf(
-            io.github.gonbei774.calisthenicsmemory.data.v2.WorkoutSessionEntity(
-                id = 5, status = io.github.gonbei774.calisthenicsmemory.data.v2.WorkoutSessionStatus.COMPLETED,
-                sourceType = io.github.gonbei774.calisthenicsmemory.data.v2.WorkoutSourceType.PROGRAM_TEMPLATE,
+            WorkoutSessionEntity(
+                id = 5, status = WorkoutSessionStatus.COMPLETED,
+                sourceType = WorkoutSourceType.PROGRAM_TEMPLATE,
                 sourceTemplateId = 2, sourceNameSnapshot = "B", startedAtEpochMillis = 1_000, endedAtEpochMillis = 9_000,
-                updatedAtEpochMillis = 9_000, timePrecision = io.github.gonbei774.calisthenicsmemory.data.v2.TimePrecision.EXACT, comment = "c",
+                updatedAtEpochMillis = 9_000, timePrecision = TimePrecision.EXACT, comment = "c",
             ),
             // An interval workout keeps its settings (database 24, backup format 10).
-            io.github.gonbei774.calisthenicsmemory.data.v2.WorkoutSessionEntity(
-                id = 6, status = io.github.gonbei774.calisthenicsmemory.data.v2.WorkoutSessionStatus.COMPLETED,
-                sourceType = io.github.gonbei774.calisthenicsmemory.data.v2.WorkoutSourceType.INTERVAL_TEMPLATE,
+            WorkoutSessionEntity(
+                id = 6, status = WorkoutSessionStatus.COMPLETED,
+                sourceType = WorkoutSourceType.INTERVAL_TEMPLATE,
                 sourceTemplateId = 3, sourceNameSnapshot = "Tabata", startedAtEpochMillis = 20_000, endedAtEpochMillis = 260_000,
-                updatedAtEpochMillis = 260_000, timePrecision = io.github.gonbei774.calisthenicsmemory.data.v2.TimePrecision.EXACT,
+                updatedAtEpochMillis = 260_000, timePrecision = TimePrecision.EXACT,
                 intervalWorkSeconds = 20, intervalRestSeconds = 10, intervalRounds = 8, intervalRoundRestSeconds = 60,
             ),
         ),
         sessionExercises = listOf(
-            io.github.gonbei774.calisthenicsmemory.data.v2.SessionExerciseEntity(
+            SessionExerciseEntity(
                 id = 6, workoutSessionId = 5, orderIndex = 0, exerciseId = 2, groupId = 1, sourceProgramExerciseId = 1,
-                exerciseNameSnapshot = "Squat", exerciseKindSnapshot = io.github.gonbei774.calisthenicsmemory.data.v2.ExerciseKind.DYNAMIC,
-                lateralitySnapshot = io.github.gonbei774.calisthenicsmemory.data.v2.Laterality.UNILATERAL, groupNameSnapshot = "Deleted group",
+                exerciseNameSnapshot = "Squat", exerciseKindSnapshot = ExerciseKind.DYNAMIC,
+                lateralitySnapshot = Laterality.UNILATERAL, groupNameSnapshot = "Deleted group",
                 targetSets = 3, targetRepetitions = 10, targetDurationMillis = null,
             )
         ),
         setEntries = listOf(
-            io.github.gonbei774.calisthenicsmemory.data.v2.SetEntryEntity(
+            SetEntryEntity(
                 id = 7, sessionExerciseId = 6, orderIndex = 0, setNumber = 1, roundNumber = 2,
-                status = io.github.gonbei774.calisthenicsmemory.data.v2.SetEntryStatus.COMPLETED,
-                side = io.github.gonbei774.calisthenicsmemory.data.v2.BodySide.RIGHT, repetitions = 9, durationMillis = null, distanceCm = 12,
+                status = SetEntryStatus.COMPLETED,
+                side = BodySide.RIGHT, repetitions = 9, durationMillis = null, distanceCm = 12,
                 addedWeightGrams = 3_000, assistanceGrams = null, targetRepetitions = 10, targetDurationMillis = null,
                 startedAtEpochMillis = 2_000, completedAtEpochMillis = 3_000,
-                timePrecision = io.github.gonbei774.calisthenicsmemory.data.v2.TimePrecision.EXACT, comment = "set",
+                timePrecision = TimePrecision.EXACT, comment = "set",
                 legacyTrainingRecordId = null,
                 // A warm-up mark and an effort rating travel with the set (database 26, backup format 12).
                 isWarmUp = true, effortLeft = 1,
             ),
-            io.github.gonbei774.calisthenicsmemory.data.v2.SetEntryEntity(
+            SetEntryEntity(
                 id = 8, sessionExerciseId = 6, orderIndex = 1, setNumber = 1,
-                status = io.github.gonbei774.calisthenicsmemory.data.v2.SetEntryStatus.SKIPPED,
-                side = io.github.gonbei774.calisthenicsmemory.data.v2.BodySide.LEFT,
-                timePrecision = io.github.gonbei774.calisthenicsmemory.data.v2.TimePrecision.MINUTE,
+                status = SetEntryStatus.SKIPPED,
+                side = BodySide.LEFT,
+                timePrecision = TimePrecision.MINUTE,
             ),
         ),
     )
@@ -158,7 +170,7 @@ class BackupRoundTripTest {
         assertEquals(v2History, target.backupDao().snapshot())
     }
 
-    // Format 11 (ADR 0007): catalogue links and a custom exercise placed in a built-in chain.
+    // Format 11: catalogue links and a custom exercise placed in a built-in chain.
     private val progression = BackupSnapshot(
         groups = listOf(ExerciseGroup(1, "Pull", 0)),
         exercises = listOf(
@@ -167,7 +179,7 @@ class BackupRoundTripTest {
         ),
         records = emptyList(), programs = emptyList(), programExercises = emptyList(), programLoops = emptyList(),
         intervalPrograms = emptyList(), intervalProgramExercises = emptyList(), intervalRecords = emptyList(), todoTasks = emptyList(),
-        chainPlacements = listOf(io.github.gonbei774.calisthenicsmemory.data.progression.ChainPlacement(2, "pull", "pull.full")),
+        chainPlacements = listOf(ChainPlacement(2, "pull", "pull.full")),
     )
 
     @Test
@@ -185,7 +197,7 @@ class BackupRoundTripTest {
         assertEquals(progression, target.backupDao().snapshot())
     }
 
-    // Format 13 (ADR 0014): the muscles chosen for an own exercise.
+    // Format 13: the muscles chosen for an own exercise.
     private val muscles = BackupSnapshot(
         groups = emptyList(),
         exercises = listOf(
@@ -211,16 +223,16 @@ class BackupRoundTripTest {
         assertEquals(muscles, target.backupDao().snapshot())
     }
 
-    // Format 14 (ADR 0016): the body weight list and an exercise's share of body weight.
+    // Format 14: the body weight list and an exercise's share of body weight.
     private val bodyWeights = BackupSnapshot(
         groups = emptyList(),
         exercises = listOf(Exercise(1, "Push-up", "Dynamic", bodyWeightPercent = 65), Exercise(2, "Plank", "Isometric")),
         records = emptyList(), programs = emptyList(), programExercises = emptyList(), programLoops = emptyList(),
         intervalPrograms = emptyList(), intervalProgramExercises = emptyList(), intervalRecords = emptyList(), todoTasks = emptyList(),
         bodyWeights = listOf(
-            io.github.gonbei774.calisthenicsmemory.data.BodyWeight(1, "2026-10-12", 65_000),
+            BodyWeight(1, "2026-10-12", 65_000),
             // An entry added by an import comes back as a typed one: undoing an import never touches restored data.
-            io.github.gonbei774.calisthenicsmemory.data.BodyWeight(2, "2026-11-11", 62_850, importId = null),
+            BodyWeight(2, "2026-11-11", 62_850, importId = null),
         ),
     )
 

@@ -9,6 +9,7 @@ import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.ExerciseGroup
 import io.github.gonbei774.calisthenicsmemory.data.TrainingRecord
 import io.github.gonbei774.calisthenicsmemory.data.progression.Progressions
+import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySet
 import io.github.gonbei774.calisthenicsmemory.data.v2.leftAssistanceG
 import io.github.gonbei774.calisthenicsmemory.data.v2.BodySide
 import io.github.gonbei774.calisthenicsmemory.data.v2.CompatibilityHistory
@@ -53,7 +54,7 @@ import java.time.LocalTime
 import java.time.ZoneId
 import java.time.ZonedDateTime
 
-/** Editing whole saved workouts, v2 and legacy, against a real database (ADR 0009). */
+/** Editing whole saved workouts, v2 and legacy, against a real database. */
 @RunWith(AndroidJUnit4::class)
 class WorkoutEditorTest {
     private lateinit var database: AppDatabase
@@ -324,7 +325,7 @@ class WorkoutEditorTest {
 
     @Test
     fun progressionsAndBestsFollowTheCorrectedHistory() = runBlocking {
-        fun mastered(history: List<io.github.gonbei774.calisthenicsmemory.data.v2.HistorySet>) =
+        fun mastered(history: List<HistorySet>) =
             Progressions.chains(library, history).single { it.chain.id == "push" }.mastered
         assertTrue(mastered(history()))
         val loaded = loadV2()
@@ -381,7 +382,7 @@ class WorkoutEditorTest {
 
     @Test
     fun aMovedWorkoutMovesOnTheCalendarAndInTheWeeklyCount() = runBlocking {
-        fun trainedIn(weekOfDay: LocalDate, history: List<io.github.gonbei774.calisthenicsmemory.data.v2.HistorySet>) =
+        fun trainedIn(weekOfDay: LocalDate, history: List<HistorySet>) =
             weekOf(weekOfDay, DayOfWeek.MONDAY).count { it in trainedDays(history.map { set -> set.date }) }
         val monday = LocalDate.of(2026, 3, 2)
         val nextMonday = LocalDate.of(2026, 3, 9)
@@ -494,7 +495,7 @@ class WorkoutEditorTest {
     fun hiddenV2CopiesOfChangedLegacyRecordsAreDropped() = runBlocking {
         insertLegacyWorkouts()
         val dao = database.workoutSessionDao()
-        // v2 copies of records 101 and 103 (ADR 0003), which History hides behind the records.
+        // v2 copies of records 101 and 103, which History hides behind the records.
         val copy = dao.insertSession(
             WorkoutSessionEntity(
                 status = WorkoutSessionStatus.COMPLETED, sourceType = WorkoutSourceType.LEGACY_IMPORT,

@@ -4,7 +4,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import io.github.gonbei774.calisthenicsmemory.R
-import io.github.gonbei774.calisthenicsmemory.data.catalogue.Standard
 import io.github.gonbei774.calisthenicsmemory.data.progression.Suggestion
 import io.github.gonbei774.calisthenicsmemory.data.progression.SuggestionReason
 import io.github.gonbei774.calisthenicsmemory.data.progression.TargetRule
@@ -30,7 +29,7 @@ internal fun suggestionWhy(s: Suggestion): String {
             val evidence = if (reason.extraSets) {
                 pluralStringResource(R.plurals.suggestion_why_best, reason.counted.size, reason.counted.size, list(reason.counted))
             } else {
-                stringResource(R.string.suggestion_why_last, list(s.lastSession!!.values))
+                stringResource(R.string.suggestion_why_last, list(s.lastSession!!.inOrder))
             }
             val target = value(s.target.value)
             val rule = when (reason.rule) {

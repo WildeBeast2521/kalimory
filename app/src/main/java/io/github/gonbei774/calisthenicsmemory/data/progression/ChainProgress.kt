@@ -22,9 +22,11 @@ data class StepSession(
     val unassisted: List<Int> = values,
     /** The heaviest added weight of the session's sets, in grams; 0 when none carried weight. */
     val weightG: Int = 0,
+    /** The values in the order the sets were done, for showing; [values] is sorted for judging. */
+    val inOrder: List<Int> = values,
 )
 
-/** Where the user stands in one chain they follow (ADR 0005, decision 7). */
+/** Where the user stands in one chain they follow. */
 data class ChainProgress(
     val chain: CatalogueChain,
     /** The step being worked: the hardest one trained, or the easiest one in the library. */
@@ -52,7 +54,7 @@ data class StepJourney(
 )
 
 /**
- * The Progressions view as pure functions of the library, the history and the catalogue (ADR 0005).
+ * The Progressions view as pure functions of the library, the history and the catalogue.
  * A chain is followed when one of its steps is in the library, unless the user stopped following it.
  * Nothing here locks anything: it only describes where the user stands.
  */
@@ -112,7 +114,7 @@ object Progressions {
 
     /**
      * Sessions oldest first. Sets logged at the same date and time from one source are one session.
-     * Warm-up sets are left out (ADR 0012), so a session of warm-ups only is no session.
+     * Warm-up sets are left out, so a session of warm-ups only is no session.
      */
     fun sessions(history: List<HistorySet>, unilateral: Boolean): List<StepSession> =
         history
@@ -128,6 +130,7 @@ object Progressions {
                     sets.map(::value).sortedDescending(),
                     sets.filter { (it.assistanceG ?: 0) == 0 && (it.leftAssistanceG ?: 0) == 0 }.map(::value).sortedDescending(),
                     sets.maxOf { maxOf(it.weightG ?: 0, it.leftWeightG ?: 0) },
+                    inOrder = sets.sortedBy { it.setNumber }.map(::value),
                 )
             }
             .sortedWith(compareBy({ it.date }, { it.time }))

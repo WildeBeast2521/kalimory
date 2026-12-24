@@ -17,23 +17,22 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.data.progression.ChainClimb
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.Chart
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.ChartLine
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.ChartMark
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.ChartPath
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.ChartPoint
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.drawChartMark
 import io.github.gonbei774.calisthenicsmemory.ui.screens.view.formatDate
 import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
 import java.time.LocalDate
@@ -55,7 +54,7 @@ internal fun ClimbChart(climb: ChainClimb, modifier: Modifier = Modifier) {
     }
     val lowest = climb.marks.minOf { it.step }
     val highest = climb.marks.maxOf { it.step }
-    val started = MaterialTheme.colorScheme.tertiary
+    val started = MaterialTheme.colorScheme.outline
     val met = MaterialTheme.colorScheme.primary
     val surface = MaterialTheme.colorScheme.surfaceContainerLow
     Surface(modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large, color = surface) {
@@ -74,7 +73,7 @@ internal fun ClimbChart(climb: ChainClimb, modifier: Modifier = Modifier) {
                     }
                     // The dates sit under the drawing itself, so they line up with its ends.
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                        ClimbCanvas(climb, lowest, highest, started, met, surface, Modifier.fillMaxWidth().height(CHART_HEIGHT))
+                        ClimbCanvas(climb, lowest, highest, started, met, Modifier.fillMaxWidth().height(CHART_HEIGHT))
                         FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                             DateLabel(formatDate(climb.start, locale))
                             if (climb.end != climb.start) DateLabel(formatDate(climb.end, locale))
@@ -82,8 +81,8 @@ internal fun ClimbChart(climb: ChainClimb, modifier: Modifier = Modifier) {
                     }
                 }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                    LegendItem(stringResource(R.string.climb_legend_started)) { Mark(started, filled = false, surface) }
-                    LegendItem(stringResource(R.string.climb_legend_met)) { Mark(met, filled = true, surface) }
+                    LegendItem(stringResource(R.string.climb_legend_started)) { Mark(started, ChartMark.Hollow) }
+                    LegendItem(stringResource(R.string.climb_legend_met)) { Mark(met, ChartMark.Filled) }
                 }
             }
         }
@@ -109,56 +108,31 @@ private fun LegendItem(label: String, swatch: @Composable () -> Unit) {
 }
 
 @Composable
-private fun Mark(color: Color, filled: Boolean, surface: Color) {
-    Canvas(Modifier.size(12.dp)) { drawMark(center, color, filled, surface) }
+private fun Mark(color: Color, mark: ChartMark) {
+    val surface = MaterialTheme.colorScheme.surfaceContainerLow
+    Canvas(Modifier.size(12.dp)) { drawChartMark(center, mark, color, surface, medal = color) }
 }
 
 @Composable
-private fun ClimbCanvas(
-    climb: ChainClimb,
-    lowest: Int,
-    highest: Int,
-    started: Color,
-    met: Color,
-    surface: Color,
-    modifier: Modifier,
-) {
-    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    Canvas(modifier) {
-        val pad = 8.dp.toPx()
-        val span = ChronoUnit.DAYS.between(climb.start, climb.end).coerceAtLeast(1).toFloat()
-        // Time runs from the start edge, so it reads the same way as the dates below in either direction.
-        fun x(date: LocalDate): Float {
-            val fraction = ChronoUnit.DAYS.between(climb.start, date) / span
-            val px = pad + fraction * (size.width - 2 * pad)
-            return if (rtl) size.width - px else px
-        }
-        fun y(step: Int): Float =
-            if (highest == lowest) size.height / 2 else pad + (highest - step).toFloat() / (highest - lowest) * (size.height - 2 * pad)
-
-        val line = Path()
-        climb.levels.forEachIndexed { index, (date, step) ->
-            if (index == 0) {
-                line.moveTo(x(date), y(step))
-            } else {
-                line.lineTo(x(date), y(climb.levels[index - 1].second))
-                line.lineTo(x(date), y(step))
-            }
-        }
-        line.lineTo(x(climb.end), y(climb.highestStep))
-        drawPath(line, met, style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
-        climb.marks.forEach { mark -> drawMark(Offset(x(mark.date), y(mark.step)), if (mark.met) met else started, mark.met, surface) }
-    }
-}
-
-private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawMark(at: Offset, color: Color, filled: Boolean, surface: Color) {
-    val radius = 5.dp.toPx()
-    if (filled) {
-        drawCircle(color, radius, at)
-    } else {
-        drawCircle(surface, radius, at)
-        drawCircle(color, radius - 1.dp.toPx(), at, style = Stroke(width = 2.dp.toPx()))
-    }
+private fun ClimbCanvas(climb: ChainClimb, lowest: Int, highest: Int, started: Color, met: Color, modifier: Modifier) {
+    val locale = LocalConfiguration.current.locales[0]
+    val span = ChronoUnit.DAYS.between(climb.start, climb.end).coerceAtLeast(1).toFloat()
+    fun point(date: LocalDate, step: Int, mark: ChartMark, label: String? = null) = ChartPoint(
+        ChronoUnit.DAYS.between(climb.start, date) / span,
+        if (highest == lowest) 0.5f else (step - lowest).toFloat() / (highest - lowest),
+        label,
+        mark,
+    )
+    Chart(
+        modifier,
+        lines = listOf(
+            // The line runs on to today at the highest step.
+            ChartLine((climb.levels + (climb.end to climb.highestStep)).map { (date, step) -> point(date, step, ChartMark.None) }, met),
+        ) + climb.marks.map {
+            val label = stringResource(R.string.climb_step, it.step) + " · " + formatDate(it.date, locale)
+            ChartLine(listOf(point(it.date, it.step, if (it.met) ChartMark.Filled else ChartMark.Hollow, label)), if (it.met) met else started, ChartPath.None)
+        },
+    )
 }
 
 private val CHART_HEIGHT = 120.dp

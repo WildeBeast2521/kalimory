@@ -5,7 +5,7 @@ import io.github.gonbei774.calisthenicsmemory.data.catalogue.Muscle
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The muscle map can show every muscle the catalogue names (ADR 0008, decision 1). */
+/** The muscle map can show every muscle the catalogue names. */
 class MuscleMapTest {
     private val drawn = (BodyMapData.front + BodyMapData.back).map { it.region }.toSet()
 

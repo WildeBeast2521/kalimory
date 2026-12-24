@@ -2,6 +2,7 @@ package io.github.gonbei774.calisthenicsmemory.ui.screens.year
 
 import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySet
 import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySource
+import org.junit.Assert
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -72,5 +73,13 @@ class YearHeatmapTest {
         val heat = YearHeatmap.of(today, DayOfWeek.MONDAY, emptyList(), emptyList())
         assertEquals(emptyList<MonthTotal>(), heat.months)
         assertEquals(0, heat.daysTrained)
+    }
+
+    @Test
+    fun legendRangesMatchTheShading() {
+        for (busiest in 1..40) for (sets in 1..busiest) {
+            val level = ((sets * 4 + busiest - 1) / busiest).coerceIn(1, 4)
+            Assert.assertTrue("$sets of $busiest", sets in YearHeatmap.setsFor(level, busiest))
+        }
     }
 }

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Fails when a built APK asks for a permission the app does not declare itself.
 #
-# Kalimory is offline and private (AGENTS.md, "Invariants"): no network, Google Play Services,
+# Kalimory is offline and private: no network, Google Play Services,
 # analytics or tracking. A library can merge permissions into the APK through its own manifest
 # (for example an advertising-ID or network-state permission), unnoticed in the app's sources.
 # Every <uses-permission> the APK requests must therefore be one that

@@ -97,3 +97,7 @@ fun rememberStepStopwatch(
     }
     return stopwatch
 }
+
+/** How much of a timed hold is left, 1 to 0, in milliseconds so the ring flows instead of stepping once a second. */
+internal fun holdRingProgress(targetSeconds: Int, elapsedMillis: Long): Float =
+    if (targetSeconds > 0) (1f - elapsedMillis / (targetSeconds * 1_000f)).coerceIn(0f, 1f) else 0f

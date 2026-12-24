@@ -1,5 +1,13 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.program
 
+import androidx.compose.runtime.key
+import sh.calvin.reorderable.ReorderableColumn
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentGap
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentRow
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.rowShape
+import io.github.gonbei774.calisthenicsmemory.ui.design.color.LocalKalColors
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalTonalButton
+
 import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -18,25 +26,18 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.ProgramExercise
 import io.github.gonbei774.calisthenicsmemory.data.ProgramLoop
 import io.github.gonbei774.calisthenicsmemory.data.isSupersetShape
 import io.github.gonbei774.calisthenicsmemory.ui.theme.*
-import sh.calvin.reorderable.ReorderableItem
-import sh.calvin.reorderable.rememberReorderableLazyListState
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.animation.core.animateDpAsState
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -76,7 +77,7 @@ fun LoopBlock(
     }
     SwipeToDismissBox(
         state = dismissState,
-        backgroundContent = { SwipeToDeleteBackground(dismissState, MaterialTheme.shapes.large) },
+        backgroundContent = { SwipeToDeleteBackground(dismissState, rowShape()) },
         enableDismissFromStartToEnd = false,
         enableDismissFromEndToStart = true
     ) {
@@ -85,13 +86,13 @@ fun LoopBlock(
                 .fillMaxWidth()
                 .border(
                     width = 2.dp,
-                    color = if (isDragging) MaterialTheme.colorScheme.primary.copy(alpha = 0.7f) else MaterialTheme.colorScheme.primary,
-                    shape = MaterialTheme.shapes.large
+                    color = MaterialTheme.colorScheme.primary,
+                    shape = rowShape()
                 ),
             colors = CardDefaults.cardColors(
-                containerColor = if (isDragging) MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.9f) else MaterialTheme.colorScheme.surfaceContainerLow
+                containerColor = if (isDragging) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.surfaceContainerLow
             ),
-            shape = MaterialTheme.shapes.large,
+            shape = rowShape(),
             elevation = CardDefaults.cardElevation(defaultElevation = elevation)
         ) {
             Column {
@@ -140,10 +141,10 @@ fun LoopBlock(
                                 },
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.primary,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer,
                                 modifier = Modifier
                                     .background(
-                                        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f),
+                                        color = MaterialTheme.colorScheme.primaryContainer,
                                         shape = RoundedCornerShape(4.dp)
                                     )
                                     .padding(horizontal = 8.dp, vertical = 2.dp)
@@ -214,7 +215,7 @@ fun LoopBlock(
                                     )
                                     .border(
                                         width = 1.dp,
-                                        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.3f),
+                                        color = LocalKalColors.current.border,
                                         shape = MaterialTheme.shapes.extraSmall
                                     )
                                     .padding(16.dp),
@@ -248,21 +249,7 @@ fun LoopBlock(
                         }
 
                         // Add exercise to loop button
-                        FilledTonalButton(
-                            onClick = onAddExercise,
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            Icon(
-                                AppIcons.Add,
-                                contentDescription = null,
-                                modifier = Modifier.size(16.dp)
-                            )
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text(
-                                text = stringResource(R.string.add_exercise_to_loop),
-                                style = MaterialTheme.typography.bodySmall
-                            )
-                        }
+                        KalTonalButton(stringResource(R.string.add_exercise_to_loop), onAddExercise, modifier = Modifier.fillMaxWidth(), icon = AppIcons.Add)
                     }
                 }
             }
@@ -282,42 +269,32 @@ private fun ReorderableLoopExerciseList(
         exercises.associate { it.first.id to it.second }
     }
 
-    val lazyListState = rememberLazyListState()
-    val reorderableState = rememberReorderableLazyListState(lazyListState) { from, to ->
-        onReorder(from.index, to.index)
-    }
-
-    // Calculate height based on item count (each item ~72dp + 8dp spacing)
-    val itemHeight = 72.dp
-    val spacing = 8.dp
-    val totalHeight = (exerciseList.size * (itemHeight.value + spacing.value) - spacing.value).dp
-
-    LazyColumn(
-        state = lazyListState,
-        modifier = Modifier.height(totalHeight.coerceAtLeast(itemHeight)),
-        verticalArrangement = Arrangement.spacedBy(spacing),
-        userScrollEnabled = false
-    ) {
-        items(
-            items = exerciseList,
-            key = { it.id }
-        ) { pe ->
+    // A column, not a lazy list: it sits inside the editor's own list and takes the height its rows need,
+    // whatever the text size.
+    ReorderableColumn(
+        list = exerciseList,
+        onSettle = onReorder,
+        verticalArrangement = Arrangement.spacedBy(SegmentGap),
+    ) { index, pe, isDragging ->
+        key(pe.id) {
             val exercise = exerciseMap[pe.id]
             if (exercise != null) {
-                ReorderableItem(reorderableState, key = pe.id) { isDragging ->
+                ReorderableItem {
                     val elevation by animateDpAsState(
                         targetValue = if (isDragging) 4.dp else 0.dp,
                         label = "elevation"
                     )
-                    LoopExerciseItemWithDrag(
-                        programExercise = pe,
-                        exercise = exercise,
-                        isDragging = isDragging,
-                        elevation = elevation,
-                        onEdit = { onExerciseEdit(pe) },
-                        onDelete = { onExerciseDelete(pe) },
-                        dragHandle = { Modifier.longPressDraggableHandle() }
-                    )
+                    SegmentRow(index, exerciseList.size) {
+                        LoopExerciseItemWithDrag(
+                            programExercise = pe,
+                            exercise = exercise,
+                            isDragging = isDragging,
+                            elevation = elevation,
+                            onEdit = { onExerciseEdit(pe) },
+                            onDelete = { onExerciseDelete(pe) },
+                            dragHandle = { Modifier.longPressDraggableHandle() }
+                        )
+                    }
                 }
             }
         }
@@ -366,12 +343,12 @@ private fun LoopExerciseItemWithDrag(
                 .border(
                     width = 2.dp,
                     color = MaterialTheme.colorScheme.primary,
-                    shape = MaterialTheme.shapes.extraSmall
+                    shape = rowShape()
                 ),
             colors = CardDefaults.cardColors(
-                containerColor = if (isDragging) MaterialTheme.colorScheme.outline.copy(alpha = 0.9f) else MaterialTheme.colorScheme.surfaceContainerHigh
+                containerColor = if (isDragging) MaterialTheme.colorScheme.surfaceContainerHighest else MaterialTheme.colorScheme.surfaceContainerHigh
             ),
-            shape = MaterialTheme.shapes.extraSmall,
+            shape = rowShape(),
             elevation = CardDefaults.cardElevation(defaultElevation = elevation)
         ) {
             Row(

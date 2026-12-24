@@ -1,5 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.muscles
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.hatch
+import io.github.gonbei774.calisthenicsmemory.ui.design.color.LocalKalColors
 import io.github.gonbei774.calisthenicsmemory.ui.theme.TrainingColors
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.aspectRatio
@@ -20,7 +22,7 @@ import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.drawscope.scale
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Muscle
 
-/** Where each catalogue muscle (ADR 0006) sits on the drawn body. */
+/** Where each catalogue muscle sits on the drawn body. */
 internal fun muscleRegions(muscle: Muscle): Set<BodyRegion> = when (muscle) {
     Muscle.ABDOMINALS -> setOf(BodyRegion.ABS, BodyRegion.OBLIQUES)
     Muscle.ABDUCTORS -> setOf(BodyRegion.ABDUCTORS)
@@ -42,7 +44,7 @@ internal fun muscleRegions(muscle: Muscle): Set<BodyRegion> = when (muscle) {
 }
 
 /**
- * The muscle map (ADR 0008, decision 1): the body from the front and the back, with the muscles
+ * The muscle map: the body from the front and the back, with the muscles
  * doing the work in spruce and the ones helping in a lighter spruce. It is decorative: the same muscles
  * are always listed as text next to it.
  */
@@ -50,7 +52,7 @@ internal fun muscleRegions(muscle: Muscle): Set<BodyRegion> = when (muscle) {
 fun MuscleMap(primary: Set<Muscle>, secondary: Set<Muscle>, modifier: Modifier = Modifier) {
     val main = remember(primary) { primary.flatMap(::muscleRegions).toSet() }
     val helping = remember(secondary, main) { secondary.flatMap(::muscleRegions).toSet() - main }
-    // The same spruce ramp as the volume map: crimson means a destructive action, never a muscle.
+    // Spruce, not crimson: crimson means a destructive action, never a muscle.
     val body = TrainingColors.muscle(0)
     val working = TrainingColors.muscle(3)
     val helpingColor = TrainingColors.muscle(2)
@@ -58,19 +60,18 @@ fun MuscleMap(primary: Set<Muscle>, secondary: Set<Muscle>, modifier: Modifier =
 }
 
 /**
- * Sets a week per muscle (ADR 0011) as three shades of the accent, on the same figure. Decorative:
+ * Sets a week per muscle as three steps of the heat ramp, on the same figure. Decorative:
  * the body map lists every muscle and its sets as text.
  */
 @Composable
 fun VolumeMap(
     tiers: Map<Muscle, VolumeTier>,
     modifier: Modifier = Modifier,
-    /** Muscles to outline as not worked; a region is outlined only when no muscle drawn there was worked. */
+    /** Muscles to hatch as not worked; a region is hatched only when no muscle drawn there was worked. */
     notWorked: Set<Muscle> = emptySet(),
 ) {
     val regions = remember(tiers) { regionTiers(tiers) }
-    val outlined = remember(regions, notWorked) { notWorked.flatMap(::muscleRegions).filterTo(mutableSetOf()) { regions[it] == null } }
-    val outline = MaterialTheme.colorScheme.onSurfaceVariant
+    val hatched = remember(regions, notWorked) { notWorked.flatMap(::muscleRegions).filterTo(mutableSetOf()) { regions[it] == null } }
     val none = tierColor(VolumeTier.NONE)
     val low = tierColor(VolumeTier.LOW)
     val mid = tierColor(VolumeTier.MID)
@@ -84,7 +85,7 @@ fun VolumeMap(
                 VolumeTier.HIGH -> high
             }
         },
-        stroke = { region -> if (region in outlined) outline else null },
+        hatched = { it in hatched },
         modifier = modifier,
     )
 }
@@ -98,22 +99,22 @@ internal fun regionTiers(tiers: Map<Muscle, VolumeTier>): Map<BodyRegion, Volume
     return regions
 }
 
-/** The fill for a shade, shared by the figure and the legend; blended over the body colour. */
+/** The fill for a shade, shared by the figure and the legend. */
 @Composable
 internal fun tierColor(tier: VolumeTier): Color {
-    return TrainingColors.muscle(
-        when (tier) {
-            VolumeTier.NONE -> 0
-            VolumeTier.LOW -> 1
-            VolumeTier.MID -> 2
-            VolumeTier.HIGH -> 3
-        },
-    )
+    val heat = LocalKalColors.current.heat
+    return when (tier) {
+        VolumeTier.NONE -> MaterialTheme.colorScheme.surfaceContainerHigh
+        VolumeTier.LOW -> heat[1]
+        VolumeTier.MID -> heat[2]
+        VolumeTier.HIGH -> heat[4]
+    }
 }
 
-/** The body from the front and the back, each region filled by [fill] and outlined by [stroke] where it gives a colour. */
+/** The body from the front and the back, each region filled by [fill] and bordered, with hatching where [hatched]. */
 @Composable
-internal fun BodyFigure(fill: (BodyRegion) -> Color, modifier: Modifier = Modifier, stroke: (BodyRegion) -> Color? = { null }) {
+internal fun BodyFigure(fill: (BodyRegion) -> Color, modifier: Modifier = Modifier, hatched: (BodyRegion) -> Boolean = { false }) {
+    val kal = LocalKalColors.current
     val front = remember { BodyMapData.front.map { it.region to it.toPath() } }
     val back = remember { BodyMapData.back.map { it.region to it.toPath() } }
     Canvas(modifier.aspectRatio((2 * BodyMapData.WIDTH + GAP) / BodyMapData.HEIGHT)) {
@@ -123,8 +124,9 @@ internal fun BodyFigure(fill: (BodyRegion) -> Color, modifier: Modifier = Modifi
                 scale(unit, unit, pivot = Offset.Zero) {
                     shapes.forEach { (region, path) ->
                         drawPath(path, fill(region))
-                        // The scale applies to the stroke too, so its width is divided back to 1.5 dp.
-                        stroke(region)?.let { drawPath(path, it, style = Stroke(width = 1.5.dp.toPx() / unit)) }
+                        // The scale applies to lines too, so their widths are divided back to dp.
+                        if (hatched(region)) hatch(path, kal.hatch, width = 1.dp.toPx() / unit, step = 6.dp.toPx() / unit)
+                        drawPath(path, kal.border, style = Stroke(width = 1.dp.toPx() / unit))
                     }
                 }
             }

@@ -41,7 +41,7 @@ Requires JDK 17 or later and the Android SDK. Instrumented tests run on an emula
 ./gradlew assembleDebug
 
 # The full check that every pull request must pass:
-./gradlew testDebugUnitTest lintDebug assembleDebug :app:connectedDebugAndroidTest
+./gradlew testDebugUnitTest lintDebug :app:detektDebug assembleDebug :app:connectedDebugAndroidTest
 
 # When CHANGELOG.md changes (CI runs it too):
 python3 -I scripts/changelog-links.py --check
@@ -50,10 +50,6 @@ python3 -I scripts/changelog-links.py --check
 `testDebugUnitTest` also compares the shared components, main screens and release tour pictures with the golden images in `app/src/test/screenshots`. After a deliberate visual change, run `./gradlew recordRoborazziDebug` and commit the updated images with the change. The store and README images come from `scripts/screenshots/update-screenshots.sh`; they, the README text and the wiki are updated once a feature's issue is closed, not with each change.
 
 Run `scripts/check-room-schemas.sh` when a Room schema changes, and `scripts/update-dependency-verification.sh` when a dependency changes (Gradle checks the SHA-256 of everything it downloads against `gradle/verification-metadata.xml`). Lint has no baseline and fails on any warning: fix the finding, or suppress it at the line with a comment saying why. Do not add a baseline, weaken validation or skip tests to make the check pass.
-
-## Repository guide
-
-[AGENTS.md](AGENTS.md) explains the invariants, generated content, translations, verification and release rules in more detail, for people and coding agents alike.
 
 ## Where things are
 
@@ -70,7 +66,7 @@ app/src/test/          Unit tests
 app/src/androidTest/   Instrumented tests
 app/schemas/           Exported Room schemas
 baselineprofile/       Baseline Profile generator
-docs/ux.md              Interface rules for screens
+docs/ux.md              How the app behaves and why
 docs/storage-and-backup.md  File formats and the rules for changing them
 docs/wiki/             User guide
 scripts/               Catalogue, muscle map, sound, icon, README image and schema tools
@@ -91,7 +87,7 @@ This writes `Catalogue.kt` and the English `catalogue_strings.xml`. Never edit t
 
 The app ships in ten languages. English strings live in `app/src/main/res/values/`, and each language has its own `values-*` folder.
 
-Translations are made on [Hosted Weblate](https://hosted.weblate.org/engage/kalimory/): the app strings, the exercise catalogue and the store listing. Corrections and reviews from native speakers are especially welcome there; Weblate sends them to this repository as pull requests. Please change existing translations in Weblate rather than by hand, so the two never disagree. A new English string still goes into every `values-*` folder in the same pull request (see [AGENTS.md](AGENTS.md)).
+Translations are made on [Hosted Weblate](https://hosted.weblate.org/engage/kalimory/): the app strings, the exercise catalogue and the store listing. Corrections and reviews from native speakers are especially welcome there; Weblate sends them to this repository as pull requests. Please change existing translations in Weblate rather than by hand, so the two never disagree. A new English string still goes into every `values-*` folder in the same pull request.
 
 The glossary in `glossary/` lists the words each language uses for terms such as "set" and "rep"; it is edited in Weblate too.
 

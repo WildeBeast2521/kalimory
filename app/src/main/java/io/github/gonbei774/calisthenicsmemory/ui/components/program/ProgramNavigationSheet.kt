@@ -1,26 +1,17 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.program
 
-import io.github.gonbei774.calisthenicsmemory.data.isSupersetSet
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalDestructiveButton
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalButton
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.Rungs
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.fractionRungs
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.DestructiveButton
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.rungStates
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.DialogSystemBars
 import androidx.compose.ui.res.pluralStringResource
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.NumberStepButton
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.gestures.waitForUpOrCancellation
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
@@ -29,19 +20,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -52,15 +36,12 @@ import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.ProgramExecutionSession
 import io.github.gonbei774.calisthenicsmemory.data.ProgramWorkoutSet
 import io.github.gonbei774.calisthenicsmemory.ui.theme.*
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.isActive
-import kotlinx.coroutines.launch
+import io.github.gonbei774.calisthenicsmemory.data.ProgramExercise
 
 /**
- * ワークアウトナビゲーション全画面ダイアログ
+ * Full-screen workout overview.
  *
- * プログラム実行中に全体を俯瞰し、セット単位でスキップ・やり直しを可能にする
+ * The whole program run at a glance, with skip and redo per set.
  */
 @Composable
 fun ProgramNavigationSheet(
@@ -82,12 +63,12 @@ fun ProgramNavigationSheet(
 ) {
     val cs = MaterialTheme.colorScheme
 
-    // 編集中セットのインデックス + どのメトリクス（reps / weight / distance / assistance）。
-    // 同じピル再タップで -1 に戻して閉じる。
+    // Index of the edited set and which value (reps, weight, distance, assistance).
+    // Tapping the same pill again closes it (-1).
     var editingSetIndex by remember { mutableIntStateOf(-1) }
     var editingMetric by remember { mutableStateOf(EditingMetric.REPS) }
 
-    // 進捗計算
+    // Progress.
     val completedSets = session.sets.count { it.isCompleted }
     val totalSets = session.sets.size
     val progress = if (totalSets > 0) completedSets.toFloat() / totalSets else 0f
@@ -110,17 +91,15 @@ fun ProgramNavigationSheet(
                     .fillMaxSize()
                     .windowInsetsPadding(WindowInsets.systemBars)
             ) {
-                // ヘッダー
                 NavigationSheetHeader(onDismiss = onDismiss)
 
-                // 進捗セクション
                 NavigationProgressSection(
                     completedSets = completedSets,
                     totalSets = totalSets,
                     progress = progress
                 )
 
-                // セットリスト + フッター（リスト末尾に配置してスクロールで到達）
+                // Set list and footer (the footer is at the end of the list).
                 NavigationSetsList(
                     session = session,
                     currentSetIndex = currentSetIndex,
@@ -157,9 +136,6 @@ fun ProgramNavigationSheet(
     }
 }
 
-/**
- * ヘッダー: タイトル + 閉じるボタン
- */
 @Composable
 private fun NavigationSheetHeader(
     onDismiss: () -> Unit
@@ -200,7 +176,7 @@ private fun NavigationSheetHeader(
 }
 
 /**
- * 進捗セクション: X/Y sets + プログレスバー
+ * Progress: X/Y sets and a bar.
  */
 @Composable
 private fun NavigationProgressSection(
@@ -238,19 +214,21 @@ private fun NavigationProgressSection(
                 fontWeight = FontWeight.SemiBold,
                 color = cs.onSurface
             )
-            Rungs(fractionRungs(progress), description = null, modifier = Modifier.weight(1f))
+            // One rung a set, so the bar agrees with the count beside it; a very long program falls back to tenths.
+            val rungs = if (totalSets in 1..20) rungStates(totalSets, completedSets) else fractionRungs(progress)
+            Rungs(rungs, description = null, modifier = Modifier.weight(1f))
         }
     }
 }
 
 /**
- * 表示用アイテム（ループ外種目 or ラウンド）
+ * What is listed: an exercise outside loops, or a round.
  */
 private sealed class NavigationDisplayItem {
     data class StandaloneExercise(
         val exerciseIndex: Int,
-        val exercise: io.github.gonbei774.calisthenicsmemory.data.Exercise,
-        val programExercise: io.github.gonbei774.calisthenicsmemory.data.ProgramExercise,
+        val exercise: Exercise,
+        val programExercise: ProgramExercise,
         val sets: List<ProgramWorkoutSet>
     ) : NavigationDisplayItem()
 
@@ -263,24 +241,24 @@ private sealed class NavigationDisplayItem {
 }
 
 /**
- * 表示アイテムを構築（表示番号マップも返す）
+ * Build the listed items and their display numbers.
  */
 private fun buildNavigationItems(session: ProgramExecutionSession): Pair<List<NavigationDisplayItem>, Map<Int, Int>> {
     val items = mutableListOf<NavigationDisplayItem>()
     val processedLoopRounds = mutableSetOf<Pair<Long, Int>>() // (loopId, roundNumber)
-    val exerciseDisplayNumbers = mutableMapOf<Int, Int>()  // exerciseIndex → 表示番号
+    val exerciseDisplayNumbers = mutableMapOf<Int, Int>()  // exerciseIndex to display number.
     var nextDisplayNumber = 1
 
-    // セットを実行順にイテレート
+    // Walk the sets in the order done.
     for (set in session.sets) {
-        // 表示番号を割り当て（まだ割り当てられていない場合）
+        // Give a display number if it has none yet.
         if (set.exerciseIndex !in exerciseDisplayNumbers) {
             exerciseDisplayNumbers[set.exerciseIndex] = nextDisplayNumber
             nextDisplayNumber++
         }
 
         if (set.loopId == null) {
-            // ループ外の種目 - 種目ごとにまとめる
+            // Outside loops: one item per exercise.
             val existingItem = items.filterIsInstance<NavigationDisplayItem.StandaloneExercise>()
                 .find { it.exerciseIndex == set.exerciseIndex }
 
@@ -299,7 +277,7 @@ private fun buildNavigationItems(session: ProgramExecutionSession): Pair<List<Na
                 )
             }
         } else {
-            // ループ内の種目 - ラウンドごとにまとめる
+            // Inside loops: one item per round.
             val key = Pair(set.loopId, set.roundNumber)
             if (key !in processedLoopRounds) {
                 processedLoopRounds.add(key)
@@ -322,7 +300,7 @@ private fun buildNavigationItems(session: ProgramExecutionSession): Pair<List<Na
 }
 
 /**
- * セットリスト（ラウンドカード形式）
+ * Set list, as round cards.
  */
 @Composable
 private fun NavigationSetsList(
@@ -348,7 +326,7 @@ private fun NavigationSetsList(
     val lazyListState = rememberLazyListState()
     val (displayItems, exerciseDisplayNumbers) = buildNavigationItems(session)
 
-    // 現在のセットが属するアイテムのインデックスを取得
+    // Index of the item holding the current set.
     val currentItemIndex = if (currentSetIndex in session.sets.indices) {
         val currentSet = session.sets[currentSetIndex]
         displayItems.indexOfFirst { item ->
@@ -361,7 +339,7 @@ private fun NavigationSetsList(
         }
     } else 0
 
-    // シートが開いたときに現在のアイテムへスクロール
+    // Scroll to the current item when the sheet opens.
     LaunchedEffect(currentItemIndex) {
         if (currentItemIndex > 0) {
             lazyListState.animateScrollToItem(currentItemIndex)
@@ -440,1213 +418,7 @@ private fun NavigationSetsList(
 }
 
 /**
- * Round card (one round of a loop)
- */
-@Composable
-private fun NavigationRoundCard(
-    roundNumber: Int,
-    totalRounds: Int,
-    sets: List<ProgramWorkoutSet>,
-    allSets: List<ProgramWorkoutSet>,
-    exercises: List<Pair<io.github.gonbei774.calisthenicsmemory.data.ProgramExercise, Exercise>>,
-    currentSetIndex: Int,
-    editingSetIndex: Int,
-    editingMetric: EditingMetric,
-    onToggleEditing: (Int, EditingMetric) -> Unit,
-    onUpdateTargetValue: (Int, Int) -> Unit,
-    onUpdateActualValue: (Int, Int) -> Unit,
-    onUpdateSetWeightG: (Int, Int?) -> Unit,
-    onUpdateSetDistanceCm: (Int, Int?) -> Unit,
-    onUpdateSetAssistanceG: (Int, Int?) -> Unit,
-    onJumpToSet: (Int) -> Unit,
-    onRedoSet: (Int) -> Unit,
-    onToggleComplete: (Int) -> Unit
-) {
-    val cs = MaterialTheme.colorScheme
-    val roundStatus = when {
-        sets.all { it.isCompleted } -> ExerciseStatus.DONE
-        sets.any { allSets.indexOf(it) == currentSetIndex } -> ExerciseStatus.CURRENT
-        else -> ExerciseStatus.PENDING
-    }
-
-    Card(
-        colors = CardDefaults.cardColors(containerColor = cs.surfaceContainerLow),
-        shape = MaterialTheme.shapes.large,
-        modifier = Modifier.border(
-            width = 2.dp,
-            color = cs.secondary.copy(alpha = 0.5f),
-            shape = MaterialTheme.shapes.large
-        )
-    ) {
-        Column {
-            // Round header
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .drawBehind {
-                        drawLine(
-                            color = cs.surfaceContainerHighest,
-                            start = Offset(0f, size.height),
-                            end = Offset(size.width, size.height),
-                            strokeWidth = 1.dp.toPx()
-                        )
-                    }
-                    .padding(14.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                // Round badge
-                Box(
-                    modifier = Modifier
-                        .background(cs.secondary, MaterialTheme.shapes.extraSmall)
-                        .padding(horizontal = 10.dp, vertical = 4.dp)
-                ) {
-                    Text(
-                        // A superset counts its rounds as sets (Set 2/3), as on the run screens.
-                        text = if (sets.firstOrNull()?.let { allSets.isSupersetSet(it) } == true) {
-                            stringResource(R.string.set_format, roundNumber, totalRounds)
-                        } else {
-                            stringResource(R.string.loop_current_round, roundNumber, totalRounds)
-                        },
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = cs.onSecondary
-                    )
-                }
-
-                Spacer(modifier = Modifier.weight(1f))
-
-                // Status badge
-                when (roundStatus) {
-                    ExerciseStatus.DONE -> {
-                        Box(
-                            modifier = Modifier
-                                .background(cs.primary.copy(alpha = 0.2f), RoundedCornerShape(10.dp))
-                                .padding(horizontal = 8.dp, vertical = 4.dp)
-                        ) {
-                            Text(
-                                text = stringResource(R.string.status_complete),
-                                fontSize = 10.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                color = cs.primary
-                            )
-                        }
-                    }
-                    ExerciseStatus.CURRENT -> {
-                        Box(
-                            modifier = Modifier
-                                .background(cs.tertiary.copy(alpha = 0.2f), RoundedCornerShape(10.dp))
-                                .padding(horizontal = 8.dp, vertical = 4.dp)
-                        ) {
-                            Text(
-                                text = stringResource(R.string.nav_current),
-                                fontSize = 10.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                color = cs.tertiary
-                            )
-                        }
-                    }
-                    ExerciseStatus.PENDING -> { /* no badge */ }
-                }
-            }
-
-            // The round's exercises in running order
-            sets.forEachIndexed { index, set ->
-                val setIndex = allSets.indexOf(set)
-                val isCurrent = setIndex == currentSetIndex
-                val exercise = exercises.getOrNull(set.exerciseIndex)?.second
-                val isIsometric = exercise?.type == "Isometric"
-                val isEditing = editingSetIndex == setIndex
-                val isEditorOpen = isEditing && !set.isSkipped
-
-                NavigationRoundSetRow(
-                    set = set,
-                    setIndex = setIndex,
-                    exercise = exercise,
-                    isCurrent = isCurrent,
-                    isIsometric = isIsometric,
-                    isEditing = isEditing,
-                    editingMetric = editingMetric,
-                    onTogglePillEditing = onToggleEditing,
-                    onJumpToSet = onJumpToSet,
-                    onRedoSet = onRedoSet,
-                    onToggleComplete = onToggleComplete,
-                    isLast = index == sets.lastIndex && !isEditorOpen
-                )
-                if (isEditorOpen) {
-                    InlineBilateralEditor(
-                        set = set,
-                        setIndex = setIndex,
-                        isIsometric = isIsometric,
-                        editingMetric = editingMetric,
-                        onUpdateTargetValue = onUpdateTargetValue,
-                        onUpdateActualValue = onUpdateActualValue,
-                        onUpdateSetWeightG = onUpdateSetWeightG,
-                        onUpdateSetDistanceCm = onUpdateSetDistanceCm,
-                        onUpdateSetAssistanceG = onUpdateSetAssistanceG,
-                        isLast = index == sets.lastIndex
-                    )
-                }
-            }
-        }
-    }
-}
-
-/**
- * ラウンド内のセット行
- */
-@Composable
-private fun NavigationRoundSetRow(
-    set: ProgramWorkoutSet,
-    setIndex: Int,
-    exercise: Exercise?,
-    isCurrent: Boolean,
-    isIsometric: Boolean,
-    isEditing: Boolean,
-    editingMetric: EditingMetric,
-    onTogglePillEditing: (Int, EditingMetric) -> Unit,
-    onJumpToSet: (Int) -> Unit,
-    onRedoSet: (Int) -> Unit,
-    onToggleComplete: (Int) -> Unit,
-    isLast: Boolean
-) {
-    val cs = MaterialTheme.colorScheme
-    val setStatus = when {
-        set.isCompleted -> SetStatus.COMPLETED
-        set.isSkipped -> SetStatus.SKIPPED
-        isCurrent -> SetStatus.CURRENT
-        else -> SetStatus.PENDING
-    }
-
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .then(
-                if (isCurrent) {
-                    Modifier
-                        .background(cs.tertiary.copy(alpha = 0.1f))
-                        .drawBehind {
-                            drawLine(
-                                color = cs.tertiary,
-                                start = Offset(0f, 0f),
-                                end = Offset(0f, size.height),
-                                strokeWidth = 3.dp.toPx()
-                            )
-                        }
-                } else if (set.isSkipped) {
-                    Modifier.background(cs.surfaceContainerHigh)
-                } else {
-                    Modifier
-                }
-            )
-            .then(
-                if (!isLast) {
-                    Modifier.drawBehind {
-                        drawLine(
-                            color = cs.surfaceContainerHighest,
-                            start = Offset(0f, size.height),
-                            end = Offset(size.width, size.height),
-                            strokeWidth = 1.dp.toPx()
-                        )
-                    }
-                } else Modifier
-            )
-            .padding(
-                start = if (isCurrent) 13.dp else 16.dp,
-                end = 16.dp,
-                top = 10.dp,
-                bottom = 10.dp
-            ),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        // ステータスアイコン
-        SetStatusIcon(
-            status = setStatus,
-            onClick = { onToggleComplete(setIndex) }
-        )
-
-        Spacer(modifier = Modifier.width(12.dp))
-
-        // 種目名 + セット情報
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = exercise?.name ?: "",
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = if (isCurrent) FontWeight.SemiBold else FontWeight.Medium,
-                color = when (setStatus) {
-                    SetStatus.COMPLETED -> cs.onSurface
-                    SetStatus.CURRENT -> cs.tertiary
-                    SetStatus.PENDING, SetStatus.SKIPPED -> cs.onSurfaceVariant
-                }
-            )
-            Spacer(modifier = Modifier.height(2.dp))
-            SetValueText(
-                set = set,
-                setIndex = setIndex,
-                exercise = exercise,
-                status = setStatus,
-                isIsometric = isIsometric,
-                isEditing = isEditing,
-                editingMetric = editingMetric,
-                onTogglePillEditing = if (setStatus != SetStatus.SKIPPED) onTogglePillEditing else null
-            )
-        }
-
-        // アクションボタン
-        SetActionButton(
-            setStatus = setStatus,
-            setIndex = setIndex,
-            onJumpToSet = onJumpToSet,
-            onRedoSet = onRedoSet
-        )
-    }
-}
-
-/**
- * 種目カード
- */
-@Composable
-private fun NavigationExerciseCard(
-    displayNumber: Int,  // 表示用番号（ソート順）
-    exercise: Exercise,
-    exerciseStatus: ExerciseStatus,
-    sets: List<ProgramWorkoutSet>,
-    allSets: List<ProgramWorkoutSet>,
-    currentSetIndex: Int,
-    totalSets: Int,
-    editingSetIndex: Int,
-    editingMetric: EditingMetric,
-    onToggleEditing: (Int, EditingMetric) -> Unit,
-    onUpdateTargetValue: (Int, Int) -> Unit,
-    onUpdateActualValue: (Int, Int) -> Unit,
-    onUpdateSetWeightG: (Int, Int?) -> Unit,
-    onUpdateSetDistanceCm: (Int, Int?) -> Unit,
-    onUpdateSetAssistanceG: (Int, Int?) -> Unit,
-    onJumpToSet: (Int) -> Unit,
-    onRedoSet: (Int) -> Unit,
-    onToggleComplete: (Int) -> Unit
-) {
-    val cs = MaterialTheme.colorScheme
-    val isUnilateral = exercise.laterality == "Unilateral"
-    val exerciseType = exercise.type
-    Card(
-        colors = CardDefaults.cardColors(containerColor = cs.surfaceContainerLow),
-        shape = MaterialTheme.shapes.large
-    ) {
-        Column {
-            // 種目ヘッダー
-            NavigationExerciseHeader(
-                displayNumber = displayNumber,
-                exerciseName = exercise.name,
-                exerciseType = exerciseType,
-                exerciseStatus = exerciseStatus
-            )
-
-            // セット行
-            if (isUnilateral) {
-                // Unilateral: セット番号でグループ化
-                val setsByNumber = sets.groupBy { it.setNumber }
-                val groupedEntries = setsByNumber.entries.toList()
-                groupedEntries.forEachIndexed { groupIndex, (setNumber, sideSets) ->
-                    val rightSet = sideSets.find { it.side == "Right" }
-                    val leftSet = sideSets.find { it.side == "Left" }
-                    val rightSetIndex = rightSet?.let { allSets.indexOf(it) } ?: -1
-                    val leftSetIndex = leftSet?.let { allSets.indexOf(it) } ?: -1
-
-                    // どちらかが現在実行中かを判定
-                    val isCurrent = rightSetIndex == currentSetIndex || leftSetIndex == currentSetIndex
-                    val isEditingRight = editingSetIndex == rightSetIndex && rightSetIndex >= 0
-                    val isEditingLeft = editingSetIndex == leftSetIndex && leftSetIndex >= 0
-                    val isEitherEditing = isEditingRight || isEditingLeft
-                    val pairSkipped = (rightSet?.isSkipped == true) || (leftSet?.isSkipped == true)
-                    val isEditorOpen = isEitherEditing && !pairSkipped
-                    val isLastGroup = groupIndex == groupedEntries.lastIndex
-
-                    NavigationUnilateralSetRow(
-                        setNumber = setNumber,
-                        totalSets = totalSets,
-                        superset = (rightSet ?: leftSet)?.let { allSets.isSupersetSet(it) } == true,
-                        rightSet = rightSet,
-                        leftSet = leftSet,
-                        exercise = exercise,
-                        isCurrent = isCurrent,
-                        rightSetIndex = rightSetIndex,
-                        leftSetIndex = leftSetIndex,
-                        currentSetIndex = currentSetIndex,
-                        isIsometric = exerciseType == "Isometric",
-                        editingRight = isEditingRight,
-                        editingLeft = isEditingLeft,
-                        editingMetric = editingMetric,
-                        onTogglePillEditing = onToggleEditing,
-                        onJumpToSet = onJumpToSet,
-                        onRedoSet = onRedoSet,
-                        onToggleComplete = onToggleComplete,
-                        isLast = isLastGroup && !isEditorOpen
-                    )
-                    if (isEditorOpen) {
-                        InlineUnilateralEditor(
-                            rightSet = rightSet,
-                            leftSet = leftSet,
-                            rightSetIndex = rightSetIndex,
-                            leftSetIndex = leftSetIndex,
-                            editingRight = isEditingRight,
-                            editingLeft = isEditingLeft,
-                            editingMetric = editingMetric,
-                            isIsometric = exerciseType == "Isometric",
-                            onUpdateTargetValue = onUpdateTargetValue,
-                            onUpdateActualValue = onUpdateActualValue,
-                            onUpdateSetWeightG = onUpdateSetWeightG,
-                            onUpdateSetDistanceCm = onUpdateSetDistanceCm,
-                            onUpdateSetAssistanceG = onUpdateSetAssistanceG,
-                            isLast = isLastGroup
-                        )
-                    }
-                }
-            } else {
-                // Bilateral: 各セットを個別に表示
-                sets.forEachIndexed { index, set ->
-                    val setIndex = allSets.indexOf(set)
-                    val isCurrent = setIndex == currentSetIndex
-                    val isEditing = editingSetIndex == setIndex
-                    val isEditorOpen = isEditing && !set.isSkipped
-
-                    NavigationBilateralSetRow(
-                        set = set,
-                        setIndex = setIndex,
-                        exercise = exercise,
-                        totalSets = totalSets,
-                        superset = allSets.isSupersetSet(set),
-                        isCurrent = isCurrent,
-                        isIsometric = exerciseType == "Isometric",
-                        isEditing = isEditing,
-                        editingMetric = editingMetric,
-                        onTogglePillEditing = onToggleEditing,
-                        onJumpToSet = onJumpToSet,
-                        onRedoSet = onRedoSet,
-                        onToggleComplete = onToggleComplete,
-                        isLast = index == sets.lastIndex && !isEditorOpen
-                    )
-                    if (isEditorOpen) {
-                        InlineBilateralEditor(
-                            set = set,
-                            setIndex = setIndex,
-                            isIsometric = exerciseType == "Isometric",
-                            editingMetric = editingMetric,
-                            onUpdateTargetValue = onUpdateTargetValue,
-                            onUpdateActualValue = onUpdateActualValue,
-                            onUpdateSetWeightG = onUpdateSetWeightG,
-                            onUpdateSetDistanceCm = onUpdateSetDistanceCm,
-                            onUpdateSetAssistanceG = onUpdateSetAssistanceG,
-                            isLast = index == sets.lastIndex
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
-
-/**
- * 種目ヘッダー
- */
-@Composable
-private fun NavigationExerciseHeader(
-    displayNumber: Int,  // 表示用番号（ソート順）
-    exerciseName: String,
-    exerciseType: String,
-    exerciseStatus: ExerciseStatus
-) {
-    val cs = MaterialTheme.colorScheme
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .drawBehind {
-                drawLine(
-                    color = cs.surfaceContainerHighest,
-                    start = Offset(0f, size.height),
-                    end = Offset(size.width, size.height),
-                    strokeWidth = 1.dp.toPx()
-                )
-            }
-            .padding(14.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        // 番号バッジ
-        Box(
-            modifier = Modifier
-                .size(28.dp)
-                .background(cs.tertiary, MaterialTheme.shapes.extraSmall),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = displayNumber.toString(),
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.Bold,
-                color = cs.onTertiary
-            )
-        }
-
-        // 種目名
-        Text(
-            text = exerciseName,
-            fontSize = 15.sp,
-            fontWeight = FontWeight.SemiBold,
-            color = cs.onSurface,
-            modifier = Modifier.weight(1f)
-        )
-
-        // 種目タイプバッジ (Dyn / Iso)
-        Box(
-            modifier = Modifier
-                .background(cs.surfaceContainerHighest, RoundedCornerShape(4.dp))
-                .padding(horizontal = 6.dp, vertical = 3.dp)
-        ) {
-            Text(
-                text = stringResource(
-                    if (exerciseType == "Isometric") R.string.nav_type_isometric_short
-                    else R.string.nav_type_dynamic_short
-                ),
-                fontSize = 10.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = cs.onSurfaceVariant
-            )
-        }
-
-        // ステータスバッジ
-        when (exerciseStatus) {
-            ExerciseStatus.DONE -> {
-                Box(
-                    modifier = Modifier
-                        .background(cs.primary.copy(alpha = 0.2f), RoundedCornerShape(10.dp))
-                        .padding(horizontal = 8.dp, vertical = 4.dp)
-                ) {
-                    Text(
-                        text = stringResource(R.string.status_complete),
-                        fontSize = 10.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = cs.primary
-                    )
-                }
-            }
-            ExerciseStatus.CURRENT -> {
-                Box(
-                    modifier = Modifier
-                        .background(cs.tertiary.copy(alpha = 0.2f), RoundedCornerShape(10.dp))
-                        .padding(horizontal = 8.dp, vertical = 4.dp)
-                ) {
-                    Text(
-                        text = stringResource(R.string.nav_current),
-                        fontSize = 10.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = cs.tertiary
-                    )
-                }
-            }
-            ExerciseStatus.PENDING -> { /* バッジなし */ }
-        }
-    }
-}
-
-/**
- * Bilateral（両側同時）セット行
- */
-@Composable
-private fun NavigationBilateralSetRow(
-    set: ProgramWorkoutSet,
-    setIndex: Int,
-    exercise: Exercise,
-    totalSets: Int,
-    superset: Boolean,
-    isCurrent: Boolean,
-    isIsometric: Boolean,
-    isEditing: Boolean,
-    editingMetric: EditingMetric,
-    onTogglePillEditing: (Int, EditingMetric) -> Unit,
-    onJumpToSet: (Int) -> Unit,
-    onRedoSet: (Int) -> Unit,
-    onToggleComplete: (Int) -> Unit,
-    isLast: Boolean
-) {
-    val cs = MaterialTheme.colorScheme
-    val setStatus = when {
-        set.isCompleted -> SetStatus.COMPLETED
-        set.isSkipped -> SetStatus.SKIPPED
-        isCurrent -> SetStatus.CURRENT
-        else -> SetStatus.PENDING
-    }
-
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .then(
-                if (isCurrent) {
-                    Modifier
-                        .background(cs.tertiary.copy(alpha = 0.1f))
-                        .drawBehind {
-                            drawLine(
-                                color = cs.tertiary,
-                                start = Offset(0f, 0f),
-                                end = Offset(0f, size.height),
-                                strokeWidth = 3.dp.toPx()
-                            )
-                        }
-                } else if (set.isSkipped) {
-                    Modifier.background(cs.surfaceContainerHigh)
-                } else {
-                    Modifier
-                }
-            )
-            .then(
-                if (!isLast) {
-                    Modifier.drawBehind {
-                        drawLine(
-                            color = cs.surfaceContainerHighest,
-                            start = Offset(0f, size.height),
-                            end = Offset(size.width, size.height),
-                            strokeWidth = 1.dp.toPx()
-                        )
-                    }
-                } else Modifier
-            )
-            .padding(
-                start = if (isCurrent) 13.dp else 16.dp,
-                end = 16.dp,
-                top = 12.dp,
-                bottom = 12.dp
-            ),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        // ステータスアイコン
-        SetStatusIcon(
-            status = setStatus,
-            onClick = { onToggleComplete(setIndex) }
-        )
-
-        Spacer(modifier = Modifier.width(12.dp))
-
-        // セット情報
-        Column(modifier = Modifier.weight(1f)) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                Text(
-                    text = if (superset) stringResource(R.string.set_format, set.roundNumber, set.totalRounds) else stringResource(R.string.set_format, set.setNumber, totalSets),
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = if (isCurrent) FontWeight.SemiBold else FontWeight.Medium,
-                    color = when (setStatus) {
-                        SetStatus.COMPLETED -> cs.onSurface
-                        SetStatus.CURRENT -> cs.tertiary
-                        SetStatus.PENDING, SetStatus.SKIPPED -> cs.onSurfaceVariant
-                    }
-                )
-                // ループ内のセットならラウンドバッジを表示
-                if (set.loopId != null && set.totalRounds > 1 && !superset) {
-                    Box(
-                        modifier = Modifier
-                            .background(cs.secondary.copy(alpha = 0.3f), RoundedCornerShape(4.dp))
-                            .padding(horizontal = 5.dp, vertical = 2.dp)
-                    ) {
-                        Text(
-                            text = stringResource(R.string.round_badge, set.roundNumber),
-                            fontSize = 10.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = cs.secondary
-                        )
-                    }
-                }
-            }
-            Spacer(modifier = Modifier.height(2.dp))
-            SetValueText(
-                set = set,
-                setIndex = setIndex,
-                exercise = exercise,
-                status = setStatus,
-                isIsometric = isIsometric,
-                isEditing = isEditing,
-                editingMetric = editingMetric,
-                onTogglePillEditing = if (setStatus != SetStatus.SKIPPED) onTogglePillEditing else null
-            )
-        }
-
-        // アクションボタン
-        SetActionButton(
-            setStatus = setStatus,
-            setIndex = setIndex,
-            onJumpToSet = onJumpToSet,
-            onRedoSet = onRedoSet
-        )
-    }
-}
-
-/**
- * Unilateral（片側）セット行
- */
-@Composable
-private fun NavigationUnilateralSetRow(
-    setNumber: Int,
-    totalSets: Int,
-    superset: Boolean,
-    rightSet: ProgramWorkoutSet?,
-    leftSet: ProgramWorkoutSet?,
-    exercise: Exercise,
-    isCurrent: Boolean,
-    rightSetIndex: Int,
-    leftSetIndex: Int,
-    currentSetIndex: Int,
-    isIsometric: Boolean,
-    editingRight: Boolean,
-    editingLeft: Boolean,
-    editingMetric: EditingMetric,
-    onTogglePillEditing: (Int, EditingMetric) -> Unit,
-    onJumpToSet: (Int) -> Unit,
-    onRedoSet: (Int) -> Unit,
-    onToggleComplete: (Int) -> Unit,
-    isLast: Boolean
-) {
-    val cs = MaterialTheme.colorScheme
-    // 両方完了していれば COMPLETED、どちらかがスキップなら SKIPPED、現在実行中なら CURRENT
-    val setStatus = when {
-        rightSet?.isCompleted == true && leftSet?.isCompleted == true -> SetStatus.COMPLETED
-        rightSet?.isSkipped == true || leftSet?.isSkipped == true -> SetStatus.SKIPPED
-        isCurrent -> SetStatus.CURRENT
-        else -> SetStatus.PENDING
-    }
-
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .then(
-                if (isCurrent) {
-                    Modifier
-                        .background(cs.tertiary.copy(alpha = 0.1f))
-                        .drawBehind {
-                            drawLine(
-                                color = cs.tertiary,
-                                start = Offset(0f, 0f),
-                                end = Offset(0f, size.height),
-                                strokeWidth = 3.dp.toPx()
-                            )
-                        }
-                } else if (setStatus == SetStatus.SKIPPED) {
-                    Modifier.background(cs.surfaceContainerHigh)
-                } else {
-                    Modifier
-                }
-            )
-            .then(
-                if (!isLast) {
-                    Modifier.drawBehind {
-                        drawLine(
-                            color = cs.surfaceContainerHighest,
-                            start = Offset(0f, size.height),
-                            end = Offset(size.width, size.height),
-                            strokeWidth = 1.dp.toPx()
-                        )
-                    }
-                } else Modifier
-            )
-            .padding(
-                start = if (isCurrent) 13.dp else 16.dp,
-                end = 16.dp,
-                top = 12.dp,
-                bottom = 12.dp
-            ),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        // ステータスアイコン
-        SetStatusIcon(
-            status = setStatus,
-            onClick = {
-                // currentSetIndex に一致する側を優先（CURRENT 判定を呼び出し側で正しく行うため）
-                val targetIdx = when {
-                    rightSetIndex == currentSetIndex -> rightSetIndex
-                    leftSetIndex == currentSetIndex -> leftSetIndex
-                    rightSetIndex >= 0 -> rightSetIndex
-                    else -> leftSetIndex
-                }
-                onToggleComplete(targetIdx)
-            }
-        )
-
-        Spacer(modifier = Modifier.width(12.dp))
-
-        // セット情報
-        Column(modifier = Modifier.weight(1f)) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                Text(
-                    text = if (superset) {
-                        val round = (rightSet ?: leftSet)
-                        stringResource(R.string.set_format, round?.roundNumber ?: setNumber, round?.totalRounds ?: totalSets)
-                    } else {
-                        stringResource(R.string.set_format, setNumber, totalSets)
-                    },
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = if (isCurrent) FontWeight.SemiBold else FontWeight.Medium,
-                    color = when (setStatus) {
-                        SetStatus.COMPLETED -> cs.onSurface
-                        SetStatus.CURRENT -> cs.tertiary
-                        SetStatus.PENDING, SetStatus.SKIPPED -> cs.onSurfaceVariant
-                    }
-                )
-                // ループ内のセットならラウンドバッジを表示（rightSetから取得）
-                val loopSet = rightSet ?: leftSet
-                if (loopSet != null && loopSet.loopId != null && loopSet.totalRounds > 1 && !superset) {
-                    Box(
-                        modifier = Modifier
-                            .background(cs.secondary.copy(alpha = 0.3f), RoundedCornerShape(4.dp))
-                            .padding(horizontal = 5.dp, vertical = 2.dp)
-                    ) {
-                        Text(
-                            text = stringResource(R.string.round_badge, loopSet.roundNumber),
-                            fontSize = 10.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = cs.secondary
-                        )
-                    }
-                }
-            }
-            Spacer(modifier = Modifier.height(2.dp))
-            UnilateralValueText(
-                rightSet = rightSet,
-                leftSet = leftSet,
-                rightSetIndex = rightSetIndex,
-                leftSetIndex = leftSetIndex,
-                exercise = exercise,
-                status = setStatus,
-                isIsometric = isIsometric,
-                rightIsCurrent = rightSetIndex == currentSetIndex,
-                leftIsCurrent = leftSetIndex == currentSetIndex,
-                editingRight = editingRight,
-                editingLeft = editingLeft,
-                editingMetric = editingMetric,
-                onTogglePillEditing = onTogglePillEditing
-            )
-        }
-
-        // アクションボタン（右側のセットインデックスを使用）
-        SetActionButton(
-            setStatus = setStatus,
-            setIndex = if (rightSetIndex >= 0) rightSetIndex else leftSetIndex,
-            onJumpToSet = onJumpToSet,
-            onRedoSet = onRedoSet
-        )
-    }
-}
-
-/**
- * セットステータスアイコン
- *
- * onClick が指定されれば、32dp のタッチターゲット内でタップ可能。
- * COMPLETED の場合は「未実行に戻す」、それ以外は「完了にする」として a11y 描述。
- */
-@Composable
-private fun SetStatusIcon(
-    status: SetStatus,
-    onClick: (() -> Unit)? = null
-) {
-    val cs = MaterialTheme.colorScheme
-    val description = stringResource(
-        if (status == SetStatus.COMPLETED) R.string.nav_uncheck_set
-        else R.string.nav_check_set
-    )
-    Box(
-        modifier = Modifier
-            .size(32.dp)
-            .then(if (onClick != null) Modifier.clickable(onClickLabel = description) { onClick() } else Modifier),
-        contentAlignment = Alignment.Center
-    ) {
-        Box(
-            modifier = Modifier
-                .size(22.dp)
-                .then(
-                    when (status) {
-                        SetStatus.COMPLETED -> Modifier.background(cs.primary, CircleShape)
-                        SetStatus.CURRENT -> Modifier.background(cs.tertiary, CircleShape)
-                        SetStatus.PENDING -> Modifier.border(2.dp, cs.outline, CircleShape)
-                        SetStatus.SKIPPED -> Modifier.background(cs.outline, CircleShape)
-                    }
-                ),
-            contentAlignment = Alignment.Center
-        ) {
-            when (status) {
-                SetStatus.COMPLETED -> {
-                    Icon(
-                        imageVector = AppIcons.Check,
-                        contentDescription = null,
-                        tint = cs.onTertiary,
-                        modifier = Modifier.size(14.dp)
-                    )
-                }
-                SetStatus.CURRENT -> {
-                    Box(
-                        modifier = Modifier
-                            .size(8.dp)
-                            .background(cs.onTertiary, CircleShape)
-                    )
-                }
-                SetStatus.SKIPPED -> {
-                    Text(
-                        text = "−",
-                        style = MaterialTheme.typography.bodySmall,
-                        fontWeight = FontWeight.Bold,
-                        color = cs.onSurfaceVariant
-                    )
-                }
-                SetStatus.PENDING -> { /* 空 */ }
-            }
-        }
-    }
-}
-
-/**
- * セット値テキスト（Bilateral）
- *
- * Reps/Sec ピル + tracking ピル（重量/距離/アシスト、各 *TrackingEnabled が true の場合のみ）
- */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun SetValueText(
-    set: ProgramWorkoutSet,
-    setIndex: Int,
-    exercise: Exercise?,
-    status: SetStatus,
-    isIsometric: Boolean,
-    isEditing: Boolean = false,
-    editingMetric: EditingMetric = EditingMetric.REPS,
-    onTogglePillEditing: ((Int, EditingMetric) -> Unit)? = null
-) {
-    val cs = MaterialTheme.colorScheme
-    val unit = stringResource(if (isIsometric) R.string.unit_seconds else R.string.unit_reps)
-
-    if (status == SetStatus.SKIPPED) {
-        Text(
-            text = stringResource(R.string.nav_skipped),
-            fontSize = 13.sp,
-            fontStyle = FontStyle.Italic,
-            color = cs.onSurfaceVariant
-        )
-        return
-    }
-
-    val (valueText, valueColor) = when (status) {
-        SetStatus.COMPLETED -> "${set.actualValue}" to cs.primary
-        SetStatus.CURRENT -> (if (set.targetValue > 0) "${set.actualValue}/${set.targetValue}" else "${set.actualValue}") to cs.onSurfaceVariant
-        SetStatus.PENDING -> (if (set.targetValue > 0) "${set.targetValue}" else "") to cs.onSurfaceVariant
-        SetStatus.SKIPPED -> "" to cs.onSurfaceVariant
-    }
-    FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp)
-    ) {
-        ValuePill(
-            valueText = valueText,
-            valueColor = valueColor,
-            unit = unit,
-            isEditing = isEditing && editingMetric == EditingMetric.REPS,
-            onClick = onTogglePillEditing?.let { cb -> { cb(setIndex, EditingMetric.REPS) } }
-        )
-        TrackingPills(
-            set = set,
-            setIndex = setIndex,
-            exercise = exercise,
-            isEditing = isEditing,
-            editingMetric = editingMetric,
-            onTogglePillEditing = onTogglePillEditing
-        )
-    }
-}
-
-/**
- * 重量/距離/アシスト ピル（exercise の各 *TrackingEnabled が true のもののみ表示）
- */
-@Composable
-private fun TrackingPills(
-    set: ProgramWorkoutSet,
-    setIndex: Int,
-    exercise: Exercise?,
-    isEditing: Boolean,
-    editingMetric: EditingMetric,
-    onTogglePillEditing: ((Int, EditingMetric) -> Unit)?
-) {
-    val cs = MaterialTheme.colorScheme
-    if (exercise == null) return
-    if (exercise.weightTrackingEnabled) {
-        TrackingPill(
-            prefix = "W:",
-            valueText = set.weightG?.let { "%.1f".format(it / 1000.0) } ?: "—",
-            unit = "kg",
-            accentColor = cs.tertiary,
-            isEditing = isEditing && editingMetric == EditingMetric.WEIGHT,
-            onClick = onTogglePillEditing?.let { cb -> { cb(setIndex, EditingMetric.WEIGHT) } }
-        )
-    }
-    if (exercise.distanceTrackingEnabled) {
-        TrackingPill(
-            prefix = "D:",
-            valueText = set.distanceCm?.toString() ?: "—",
-            unit = "cm",
-            accentColor = cs.secondary,
-            isEditing = isEditing && editingMetric == EditingMetric.DISTANCE,
-            onClick = onTogglePillEditing?.let { cb -> { cb(setIndex, EditingMetric.DISTANCE) } }
-        )
-    }
-    if (exercise.assistanceTrackingEnabled) {
-        TrackingPill(
-            prefix = "A:",
-            valueText = set.assistanceG?.let { "%.1f".format(it / 1000.0) } ?: "—",
-            unit = "kg",
-            accentColor = cs.tertiary,
-            isEditing = isEditing && editingMetric == EditingMetric.ASSISTANCE,
-            onClick = onTogglePillEditing?.let { cb -> { cb(setIndex, EditingMetric.ASSISTANCE) } }
-        )
-    }
-}
-
-/**
- * tracking 値ピル：枠の色でメトリクスを区別
- */
-@Composable
-private fun TrackingPill(
-    prefix: String,
-    valueText: String,
-    unit: String,
-    accentColor: Color,
-    isEditing: Boolean,
-    onClick: (() -> Unit)?
-) {
-    val cs = MaterialTheme.colorScheme
-    val borderColor = if (isEditing) cs.primary else accentColor.copy(alpha = 0.6f)
-    val pillModifier = Modifier
-        .border(1.dp, borderColor, RoundedCornerShape(6.dp))
-        .then(
-            if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier
-        )
-        .padding(horizontal = 8.dp, vertical = 3.dp)
-
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = pillModifier
-    ) {
-        Text(
-            text = prefix,
-            style = MaterialTheme.typography.labelSmall,
-            fontWeight = FontWeight.SemiBold,
-            color = accentColor
-        )
-        Spacer(modifier = Modifier.width(3.dp))
-        Text(text = valueText, fontSize = 13.sp, color = cs.onSurface)
-        Spacer(modifier = Modifier.width(3.dp))
-        Text(text = unit, style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant)
-        if (onClick != null) {
-            Spacer(modifier = Modifier.width(4.dp))
-            Icon(AppIcons.Edit, contentDescription = null, modifier = Modifier.size(11.dp), tint = if (isEditing) cs.primary else cs.outline)
-        }
-    }
-}
-
-/**
- * タップ可能な値ピル（破線風の細枠 + 編集アイコン）
- */
-@Composable
-private fun ValuePill(
-    valueText: String,
-    valueColor: Color,
-    unit: String,
-    isEditing: Boolean,
-    onClick: (() -> Unit)?
-) {
-    val cs = MaterialTheme.colorScheme
-    val borderColor = if (isEditing) cs.primary else cs.outline
-    val pillModifier = Modifier
-        .border(1.dp, borderColor, RoundedCornerShape(6.dp))
-        .then(
-            if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier
-        )
-        .padding(horizontal = 8.dp, vertical = 3.dp)
-
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = pillModifier
-    ) {
-        Text(text = valueText, fontSize = 13.sp, color = valueColor)
-        Spacer(modifier = Modifier.width(4.dp))
-        Text(text = unit, style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant)
-        if (onClick != null) {
-            Spacer(modifier = Modifier.width(6.dp))
-            Icon(AppIcons.Edit, contentDescription = null, modifier = Modifier.size(11.dp), tint = if (isEditing) cs.primary else cs.outline)
-        }
-    }
-}
-
-/**
- * Unilateral用の値表示
- *
- * R/L 各々の reps ピル + 共通の tracking ピル（重量/距離/アシスト）。
- * tracking 値は R/L 共通なので、編集ピルは「Right側」のインデックス経由で発火する。
- */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun UnilateralValueText(
-    rightSet: ProgramWorkoutSet?,
-    leftSet: ProgramWorkoutSet?,
-    rightSetIndex: Int,
-    leftSetIndex: Int,
-    exercise: Exercise,
-    status: SetStatus,
-    isIsometric: Boolean,
-    rightIsCurrent: Boolean,
-    leftIsCurrent: Boolean,
-    editingRight: Boolean,
-    editingLeft: Boolean,
-    editingMetric: EditingMetric,
-    onTogglePillEditing: (Int, EditingMetric) -> Unit
-) {
-    val cs = MaterialTheme.colorScheme
-    val unit = stringResource(if (isIsometric) R.string.unit_seconds else R.string.unit_reps)
-
-    if (status == SetStatus.SKIPPED) {
-        Text(
-            text = stringResource(R.string.nav_skipped),
-            fontSize = 13.sp,
-            fontStyle = FontStyle.Italic,
-            color = cs.onSurfaceVariant
-        )
-        return
-    }
-
-    val onClickRightReps: (() -> Unit)? = if (rightSet != null && !rightSet.isSkipped && rightSetIndex >= 0) {
-        { onTogglePillEditing(rightSetIndex, EditingMetric.REPS) }
-    } else null
-    val onClickLeftReps: (() -> Unit)? = if (leftSet != null && !leftSet.isSkipped && leftSetIndex >= 0) {
-        { onTogglePillEditing(leftSetIndex, EditingMetric.REPS) }
-    } else null
-
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            UnilateralSidePill(
-                sideLabel = "R:",
-                set = rightSet,
-                isCurrent = rightIsCurrent,
-                unit = unit,
-                isEditing = editingRight && editingMetric == EditingMetric.REPS,
-                onClick = onClickRightReps
-            )
-            UnilateralSidePill(
-                sideLabel = "L:",
-                set = leftSet,
-                isCurrent = leftIsCurrent,
-                unit = unit,
-                isEditing = editingLeft && editingMetric == EditingMetric.REPS,
-                onClick = onClickLeftReps
-            )
-        }
-        // tracking 値は R/L 共通。Right を「代表」として編集起点にする
-        // （対応する onUpdateSet*G 側で R/L 両方に同期書き込みする）
-        val representativeSet = rightSet ?: leftSet
-        val representativeIndex = if (rightSetIndex >= 0) rightSetIndex else leftSetIndex
-        val isPairEditing = (editingRight || editingLeft)
-        if (representativeSet != null && representativeIndex >= 0) {
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                TrackingPills(
-                    set = representativeSet,
-                    setIndex = representativeIndex,
-                    exercise = exercise,
-                    isEditing = isPairEditing,
-                    editingMetric = editingMetric,
-                    onTogglePillEditing = onTogglePillEditing
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun UnilateralSidePill(
-    sideLabel: String,
-    set: ProgramWorkoutSet?,
-    isCurrent: Boolean,
-    unit: String,
-    isEditing: Boolean,
-    onClick: (() -> Unit)?
-) {
-    val cs = MaterialTheme.colorScheme
-    val sideStatus = when {
-        set == null -> SetStatus.PENDING
-        set.isCompleted -> SetStatus.COMPLETED
-        set.isSkipped -> SetStatus.SKIPPED
-        isCurrent -> SetStatus.CURRENT
-        else -> SetStatus.PENDING
-    }
-    val (valueText, valueColor) = when (sideStatus) {
-        SetStatus.COMPLETED -> "${set?.actualValue ?: 0}" to cs.primary
-        SetStatus.CURRENT -> "${set?.actualValue ?: 0}/${set?.targetValue ?: 0}" to cs.onSurfaceVariant
-        SetStatus.PENDING -> "${set?.targetValue ?: 0}" to cs.onSurfaceVariant
-        SetStatus.SKIPPED -> "-" to cs.onSurfaceVariant
-    }
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(
-            text = sideLabel,
-            style = MaterialTheme.typography.labelSmall,
-            fontWeight = FontWeight.SemiBold,
-            color = cs.onSurfaceVariant
-        )
-        Spacer(modifier = Modifier.width(4.dp))
-        ValuePill(
-            valueText = valueText,
-            valueColor = valueColor,
-            unit = unit,
-            isEditing = isEditing,
-            onClick = onClick
-        )
-    }
-}
-
-/**
- * アクションボタン（Redo / Jump）
- */
-@Composable
-private fun SetActionButton(
-    setStatus: SetStatus,
-    setIndex: Int,
-    onJumpToSet: (Int) -> Unit,
-    onRedoSet: (Int) -> Unit
-) {
-    val cs = MaterialTheme.colorScheme
-    when (setStatus) {
-        SetStatus.COMPLETED -> {
-            FilledTonalButton(
-                onClick = { onRedoSet(setIndex) },
-                modifier = Modifier.heightIn(min = 48.dp),
-            ) {
-                Text(text = stringResource(R.string.nav_redo))
-            }
-        }
-        SetStatus.PENDING, SetStatus.SKIPPED -> {
-            FilledTonalButton(
-                onClick = { onJumpToSet(setIndex) },
-                modifier = Modifier.heightIn(min = 48.dp),
-            ) {
-                Text(text = stringResource(R.string.nav_jump))
-            }
-        }
-        // The set in progress needs no action: it is already where the workout is.
-        SetStatus.CURRENT -> Unit
-    }
-}
-
-/**
- * フッター: Finish / Save & Exit / Discard (3ボタン構成)
+ * Footer: Finish, Save and exit, Discard.
  */
 @Composable
 private fun NavigationSheetFooter(
@@ -1674,37 +446,21 @@ private fun NavigationSheetFooter(
             .padding(vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        // Finish (Result画面へ)
-        Button(
-            onClick = onFinish,
-            modifier = Modifier
+        KalButton(stringResource(R.string.nav_finish), onFinish, modifier = Modifier
                 .fillMaxWidth()
-                .heightIn(min = 48.dp),
-        ) {
-            Text(
-                text = stringResource(R.string.nav_finish),
-                fontSize = 15.sp,
-                fontWeight = FontWeight.SemiBold
-            )
-        }
+                .heightIn(min = 48.dp))
 
-        // Save & Exit / Discard (横並び)
         Row(
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             // Save & Exit
-            OutlinedButton(
-                onClick = onSaveAndExit,
-                modifier = Modifier
+            KalOutlinedButton(stringResource(R.string.nav_save_and_exit), onSaveAndExit, modifier = Modifier
                     .weight(1f)
-                    .heightIn(min = 48.dp),
-            ) {
-                Text(text = stringResource(R.string.nav_save_and_exit))
-            }
+                    .heightIn(min = 48.dp))
 
             // Discard
-            DestructiveButton(
-                text = stringResource(R.string.nav_discard),
+            KalDestructiveButton(
+                label = stringResource(R.string.nav_discard),
                 onClick = onDiscard,
                 modifier = Modifier.weight(1f),
             )
@@ -1714,24 +470,21 @@ private fun NavigationSheetFooter(
 
 // --- Helper Types ---
 
-private enum class ExerciseStatus {
+internal enum class ExerciseStatus {
     DONE, CURRENT, PENDING
 }
 
-private enum class SetStatus {
+internal enum class SetStatus {
     COMPLETED, CURRENT, PENDING, SKIPPED
 }
 
 /**
- * 編集対象メトリクス。ピルタップで切り替わる。
- * REPS は targetValue/actualValue（種目状態に応じて）、
- * WEIGHT/DISTANCE/ASSISTANCE はそれぞれの tracking 値を編集する。
+ * The value being edited, switched by tapping a pill.
+ * REPS edits targetValue or actualValue (by the set's status);
+ * WEIGHT, DISTANCE and ASSISTANCE edit their tracked value.
  */
-private enum class EditingMetric { REPS, WEIGHT, DISTANCE, ASSISTANCE }
+internal enum class EditingMetric { REPS, WEIGHT, DISTANCE, ASSISTANCE }
 
-/**
- * 種目のステータスを判定
- */
 private fun getExerciseStatus(
     setsForExercise: List<ProgramWorkoutSet>,
     allSets: List<ProgramWorkoutSet>,
@@ -1745,420 +498,4 @@ private fun getExerciseStatus(
         hasCurrent -> ExerciseStatus.CURRENT
         else -> ExerciseStatus.PENDING
     }
-}
-
-/**
- * インライン値エディタ（Bilateral）: `−` 値 `+` の単一行
- *
- * 完了済み (COMPLETED) は actualValue、それ以外は targetValue を編集する。
- */
-@Composable
-private fun InlineBilateralEditor(
-    set: ProgramWorkoutSet,
-    setIndex: Int,
-    isIsometric: Boolean,
-    editingMetric: EditingMetric,
-    onUpdateTargetValue: (Int, Int) -> Unit,
-    onUpdateActualValue: (Int, Int) -> Unit,
-    onUpdateSetWeightG: (Int, Int?) -> Unit,
-    onUpdateSetDistanceCm: (Int, Int?) -> Unit,
-    onUpdateSetAssistanceG: (Int, Int?) -> Unit,
-    isLast: Boolean
-) {
-    val cs = MaterialTheme.colorScheme
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(cs.surfaceContainerHigh.copy(alpha = 0.5f))
-            .then(
-                if (!isLast) {
-                    Modifier.drawBehind {
-                        drawLine(
-                            color = cs.surfaceContainerHighest,
-                            start = Offset(0f, size.height),
-                            end = Offset(size.width, size.height),
-                            strokeWidth = 1.dp.toPx()
-                        )
-                    }
-                } else Modifier
-            )
-            .padding(horizontal = 16.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.Center
-    ) {
-        when (editingMetric) {
-            EditingMetric.REPS -> {
-                val unit = stringResource(if (isIsometric) R.string.unit_seconds else R.string.unit_reps)
-                val isEditingActual = set.isCompleted
-                val currentValue = if (isEditingActual) set.actualValue else set.targetValue
-                InlineValueEditorCore(
-                    value = currentValue,
-                    unit = unit,
-                    onChange = { newValue ->
-                        if (isEditingActual) onUpdateActualValue(setIndex, newValue)
-                        else onUpdateTargetValue(setIndex, newValue)
-                    },
-                    compact = false
-                )
-            }
-            EditingMetric.WEIGHT -> InlineWeightEditor(
-                valueG = set.weightG,
-                onChange = { onUpdateSetWeightG(setIndex, it) }
-            )
-            EditingMetric.DISTANCE -> InlineDistanceEditor(
-                valueCm = set.distanceCm,
-                onChange = { onUpdateSetDistanceCm(setIndex, it) }
-            )
-            EditingMetric.ASSISTANCE -> InlineAssistanceEditor(
-                valueG = set.assistanceG,
-                onChange = { onUpdateSetAssistanceG(setIndex, it) }
-            )
-        }
-    }
-}
-
-/**
- * インライン値エディタ（Unilateral）: R / L を独立して編集可能な2ブロック
- */
-@Composable
-private fun InlineUnilateralEditor(
-    rightSet: ProgramWorkoutSet?,
-    leftSet: ProgramWorkoutSet?,
-    rightSetIndex: Int,
-    leftSetIndex: Int,
-    editingRight: Boolean,
-    editingLeft: Boolean,
-    editingMetric: EditingMetric,
-    isIsometric: Boolean,
-    onUpdateTargetValue: (Int, Int) -> Unit,
-    onUpdateActualValue: (Int, Int) -> Unit,
-    onUpdateSetWeightG: (Int, Int?) -> Unit,
-    onUpdateSetDistanceCm: (Int, Int?) -> Unit,
-    onUpdateSetAssistanceG: (Int, Int?) -> Unit,
-    isLast: Boolean
-) {
-    val cs = MaterialTheme.colorScheme
-    val unit = stringResource(if (isIsometric) R.string.unit_seconds else R.string.unit_reps)
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(cs.surfaceContainerHigh.copy(alpha = 0.5f))
-            .then(
-                if (!isLast) {
-                    Modifier.drawBehind {
-                        drawLine(
-                            color = cs.surfaceContainerHighest,
-                            start = Offset(0f, size.height),
-                            end = Offset(size.width, size.height),
-                            strokeWidth = 1.dp.toPx()
-                        )
-                    }
-                } else Modifier
-            )
-            .padding(horizontal = 16.dp, vertical = 10.dp),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        when (editingMetric) {
-            EditingMetric.REPS -> {
-                if (editingRight && rightSet != null && rightSetIndex >= 0 && !rightSet.isSkipped) {
-                    UnilateralEditorBlock(
-                        sideLabel = "R",
-                        set = rightSet,
-                        setIndex = rightSetIndex,
-                        unit = unit,
-                        onUpdateTargetValue = onUpdateTargetValue,
-                        onUpdateActualValue = onUpdateActualValue,
-                        compact = false
-                    )
-                } else if (editingLeft && leftSet != null && leftSetIndex >= 0 && !leftSet.isSkipped) {
-                    UnilateralEditorBlock(
-                        sideLabel = "L",
-                        set = leftSet,
-                        setIndex = leftSetIndex,
-                        unit = unit,
-                        onUpdateTargetValue = onUpdateTargetValue,
-                        onUpdateActualValue = onUpdateActualValue,
-                        compact = false
-                    )
-                }
-            }
-            EditingMetric.WEIGHT -> {
-                // R/L 共通入力。Right 側のセットを代表とし、callback で R/L 両方に同期書き込み。
-                val repSet = rightSet ?: leftSet
-                val repIndex = if (rightSetIndex >= 0) rightSetIndex else leftSetIndex
-                if (repSet != null && repIndex >= 0) {
-                    InlineWeightEditor(
-                        valueG = repSet.weightG,
-                        onChange = { onUpdateSetWeightG(repIndex, it) }
-                    )
-                }
-            }
-            EditingMetric.DISTANCE -> {
-                val repSet = rightSet ?: leftSet
-                val repIndex = if (rightSetIndex >= 0) rightSetIndex else leftSetIndex
-                if (repSet != null && repIndex >= 0) {
-                    InlineDistanceEditor(
-                        valueCm = repSet.distanceCm,
-                        onChange = { onUpdateSetDistanceCm(repIndex, it) }
-                    )
-                }
-            }
-            EditingMetric.ASSISTANCE -> {
-                val repSet = rightSet ?: leftSet
-                val repIndex = if (rightSetIndex >= 0) rightSetIndex else leftSetIndex
-                if (repSet != null && repIndex >= 0) {
-                    InlineAssistanceEditor(
-                        valueG = repSet.assistanceG,
-                        onChange = { onUpdateSetAssistanceG(repIndex, it) }
-                    )
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun UnilateralEditorBlock(
-    sideLabel: String,
-    set: ProgramWorkoutSet,
-    setIndex: Int,
-    unit: String,
-    onUpdateTargetValue: (Int, Int) -> Unit,
-    onUpdateActualValue: (Int, Int) -> Unit,
-    compact: Boolean = true
-) {
-    val cs = MaterialTheme.colorScheme
-    val isEditingActual = set.isCompleted
-    val currentValue = if (isEditingActual) set.actualValue else set.targetValue
-    val onChange: (Int) -> Unit = { newValue ->
-        if (isEditingActual) onUpdateActualValue(setIndex, newValue)
-        else onUpdateTargetValue(setIndex, newValue)
-    }
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(
-            text = "$sideLabel:",
-            fontSize = if (compact) 12.sp else 14.sp,
-            fontWeight = FontWeight.SemiBold,
-            color = cs.onSurfaceVariant
-        )
-        Spacer(modifier = Modifier.width(if (compact) 6.dp else 10.dp))
-        InlineValueEditorCore(
-            value = currentValue,
-            unit = unit,
-            onChange = onChange,
-            compact = compact
-        )
-    }
-}
-
-/**
- * 共通レイアウト: `−` ボタン / 値 / `+` ボタン
- */
-@Composable
-private fun InlineValueEditorCore(
-    value: Int,
-    unit: String,
-    onChange: (Int) -> Unit,
-    compact: Boolean
-) {
-    val cs = MaterialTheme.colorScheme
-    val buttonSize = if (compact) 32.dp else 36.dp
-    val valueMinWidth = if (compact) 56.dp else 72.dp
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 12.dp)
-    ) {
-        RepeatableStepButton(
-            label = "−",
-            size = buttonSize,
-            enabled = value > 0,
-            contentDescription = stringResource(R.string.nav_step_decrement),
-            onStep = {
-                val next = (value - 1).coerceAtLeast(0)
-                if (next != value) {
-                    onChange(next); true
-                } else false
-            }
-        )
-        Box(
-            modifier = Modifier.widthIn(min = valueMinWidth),
-            contentAlignment = Alignment.Center
-        ) {
-            Row(verticalAlignment = Alignment.Bottom) {
-                Text(
-                    text = value.toString(),
-                    fontSize = if (compact) 16.sp else 18.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = cs.onSurface
-                )
-                Spacer(modifier = Modifier.width(3.dp))
-                Text(
-                    text = unit,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = cs.onSurfaceVariant,
-                    modifier = Modifier.padding(bottom = 2.dp)
-                )
-            }
-        }
-        RepeatableStepButton(
-            label = "+",
-            size = buttonSize,
-            enabled = true,
-            contentDescription = stringResource(R.string.nav_step_increment),
-            onStep = {
-                onChange(value + 1); true
-            }
-        )
-    }
-}
-
-/**
- * 重量エディタ（kg 表示、内部は g、±1000g ステップ）
- */
-@Composable
-private fun InlineWeightEditor(
-    valueG: Int?,
-    onChange: (Int?) -> Unit
-) {
-    val cs = MaterialTheme.colorScheme
-    InlineTrackingEditorCore(
-        valueDisplay = valueG?.let { "%.1f".format(it / 1000.0) } ?: "—",
-        unit = "kg",
-        accentColor = cs.tertiary,
-        decrementEnabled = (valueG ?: 0) > 0,
-        onDecrement = {
-            val next = ((valueG ?: 0) - 1000).coerceAtLeast(0)
-            if (next != (valueG ?: 0)) {
-                onChange(next); true
-            } else false
-        },
-        onIncrement = {
-            onChange(((valueG ?: 0) + 1000).coerceAtLeast(0)); true
-        }
-    )
-}
-
-/**
- * 距離エディタ（cm 表示、±1cm ステップ）
- */
-@Composable
-private fun InlineDistanceEditor(
-    valueCm: Int?,
-    onChange: (Int?) -> Unit
-) {
-    val cs = MaterialTheme.colorScheme
-    InlineTrackingEditorCore(
-        valueDisplay = valueCm?.toString() ?: "—",
-        unit = "cm",
-        accentColor = cs.secondary,
-        decrementEnabled = (valueCm ?: 0) > 0,
-        onDecrement = {
-            val next = ((valueCm ?: 0) - 1).coerceAtLeast(0)
-            if (next != (valueCm ?: 0)) {
-                onChange(next); true
-            } else false
-        },
-        onIncrement = {
-            onChange(((valueCm ?: 0) + 1).coerceAtLeast(0)); true
-        }
-    )
-}
-
-/**
- * アシストエディタ（kg 表示、内部は g、±1000g ステップ）
- */
-@Composable
-private fun InlineAssistanceEditor(
-    valueG: Int?,
-    onChange: (Int?) -> Unit
-) {
-    val cs = MaterialTheme.colorScheme
-    InlineTrackingEditorCore(
-        valueDisplay = valueG?.let { "%.1f".format(it / 1000.0) } ?: "—",
-        unit = "kg",
-        accentColor = cs.tertiary,
-        decrementEnabled = (valueG ?: 0) > 0,
-        onDecrement = {
-            val next = ((valueG ?: 0) - 1000).coerceAtLeast(0)
-            if (next != (valueG ?: 0)) {
-                onChange(next); true
-            } else false
-        },
-        onIncrement = {
-            onChange(((valueG ?: 0) + 1000).coerceAtLeast(0)); true
-        }
-    )
-}
-
-/**
- * tracking 値エディタの共通レイアウト：`−` ボタン / 値+単位 / `+` ボタン
- * accentColor は単位テキストに反映してメトリクスを区別する
- */
-@Composable
-private fun InlineTrackingEditorCore(
-    valueDisplay: String,
-    unit: String,
-    accentColor: Color,
-    decrementEnabled: Boolean,
-    onDecrement: () -> Boolean,
-    onIncrement: () -> Boolean
-) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        RepeatableStepButton(
-            label = "−",
-            size = 36.dp,
-            enabled = decrementEnabled,
-            contentDescription = stringResource(R.string.nav_step_decrement),
-            onStep = onDecrement
-        )
-        Box(
-            modifier = Modifier.widthIn(min = 80.dp),
-            contentAlignment = Alignment.Center
-        ) {
-            Row(verticalAlignment = Alignment.Bottom) {
-                Text(
-                    text = valueDisplay,
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                Spacer(modifier = Modifier.width(4.dp))
-                Text(
-                    text = unit,
-                    style = MaterialTheme.typography.bodySmall,
-                    fontWeight = FontWeight.SemiBold,
-                    color = accentColor,
-                    modifier = Modifier.padding(bottom = 2.dp)
-                )
-            }
-        }
-        RepeatableStepButton(
-            label = "+",
-            size = 36.dp,
-            enabled = true,
-            contentDescription = stringResource(R.string.nav_step_increment),
-            onStep = onIncrement
-        )
-    }
-}
-
-/**
- * 長押しで連続発火する円形ステップボタン。
- * - 単発タップは即座に1回発火（離してもOK）
- * - 350ms 押し続けると連続モード突入、80ms 間隔で発火
- * - onStep が false を返したら連続モード停止（これ以上動かせない場合に使用）
- */
-@Composable
-private fun RepeatableStepButton(
-    label: String,
-    size: androidx.compose.ui.unit.Dp,
-    enabled: Boolean,
-    contentDescription: String,
-    onStep: () -> Boolean
-) {
-    NumberStepButton(increment = label == "+", contentDescription = contentDescription, enabled = enabled, size = size, onStep = onStep)
 }

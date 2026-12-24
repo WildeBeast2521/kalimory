@@ -68,7 +68,7 @@ interface WorkoutSessionDao {
     @Query("DELETE FROM set_entries WHERE id IN (:ids)")
     suspend fun deleteSetEntries(ids: List<Long>)
 
-    /** The v2 copies of legacy records (ADR 0003), which History hides behind the records. */
+    /** The v2 copies of legacy records, which History hides behind the records. */
     @Query("SELECT * FROM set_entries WHERE legacyTrainingRecordId IN (:recordIds)")
     suspend fun setEntriesLinkedTo(recordIds: List<Long>): List<SetEntryEntity>
 

@@ -1,12 +1,19 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.view
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.ConfirmDeleteDialog
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.SetRow
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.SetFields
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalTonalButton
+
+
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
+
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalButton
+
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.DiscardDialog
-import io.github.gonbei774.calisthenicsmemory.util.SearchUtils
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.MetricStepper
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingLinkRow
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingsCard
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.GroupBadge
-import androidx.compose.foundation.clickable
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentGroup
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentSurface
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
@@ -19,15 +26,9 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Button
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DatePicker
@@ -37,14 +38,11 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TimePicker
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
@@ -58,41 +56,36 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import io.github.gonbei774.calisthenicsmemory.R
-import io.github.gonbei774.calisthenicsmemory.data.v2.linkedLeft
 import io.github.gonbei774.calisthenicsmemory.data.WorkoutPreferences
 import androidx.compose.ui.platform.LocalContext
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.v2.WorkoutDraft
 import io.github.gonbei774.calisthenicsmemory.data.v2.WorkoutRef
 import io.github.gonbei774.calisthenicsmemory.data.v2.WorkoutSaveResult
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.CalmSearchField
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.screenBottomInsets
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.DialogSystemBars
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.CalmTopBar
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.NumberStepper
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.SetMarks
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.TopBarAction
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.TopBarAction
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
 import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.ExercisePicker
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalTopBar
 
 /** Tag of the editor's list, for tests that scroll it. */
 const val WORKOUT_EDITOR_LIST_TAG = "workout-editor-list"
 
 /**
- * Edits a whole saved workout (ADR 0009): its date, time and comment, each set, and which sets and
+ * Edits a whole saved workout: its date, time and comment, each set, and which sets and
  * exercises it has. Nothing is written until Save, which saves everything in one transaction.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -149,22 +142,14 @@ fun WorkoutEditorScreen(ref: WorkoutRef, viewModel: TrainingViewModel, onClose: 
     Dialog(onDismissRequest = { close() }, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         DialogSystemBars()
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-            val topBarScroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
             val current = state
             val draft = current?.let(WorkoutEditorModel::toDraft)
             Scaffold(
                 modifier = Modifier
                     .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
-                    .screenBottomInsets()
-                    .nestedScroll(topBarScroll.nestedScrollConnection),
+                    .screenBottomInsets(),
                 topBar = {
-                    CalmTopBar(
-                        title = stringResource(R.string.workout_edit_title),
-                        onBack = { close() },
-                        scrollBehavior = topBarScroll,
-                        backIcon = AppIcons.Close,
-                        backDescription = stringResource(R.string.cancel),
-                    ) {
+                    KalTopBar(title = stringResource(R.string.workout_edit_title), onBack = { close() }, backIcon = AppIcons.Close, backDescription = stringResource(R.string.cancel)) {
                         TopBarAction(stringResource(R.string.save), enabled = draft != null && !saving && !unchanged) {
                             if (draft == null) return@TopBarAction
                             if (draft.exercises.none { it.sets.isNotEmpty() }) confirmDelete = true else save(draft)
@@ -191,7 +176,7 @@ fun WorkoutEditorScreen(ref: WorkoutRef, viewModel: TrainingViewModel, onClose: 
         }
 
         if (pickExercise) {
-            io.github.gonbei774.calisthenicsmemory.ui.components.common.ExercisePicker(
+            ExercisePicker(
                 viewModel = viewModel,
                 exercises = exercises,
                 alreadyAdded = state?.exercises?.map { it.exerciseId }.orEmpty().toSet(),
@@ -208,21 +193,18 @@ fun WorkoutEditorScreen(ref: WorkoutRef, viewModel: TrainingViewModel, onClose: 
             AlertDialog(
                 onDismissRequest = { message = null },
                 text = { Text(stringResource(text)) },
-                confirmButton = { Button(onClick = { message = null }) { Text(stringResource(R.string.ok)) } },
+                confirmButton = { KalButton(stringResource(R.string.ok), { message = null }) },
             )
         }
         if (confirmDelete) {
-            AlertDialog(
-                onDismissRequest = { confirmDelete = false },
-                title = { Text(stringResource(R.string.workout_edit_delete_title)) },
-                text = { Text(stringResource(R.string.workout_edit_delete_message)) },
-                confirmButton = {
-                    Button(onClick = {
-                        confirmDelete = false
-                        state?.let(WorkoutEditorModel::toDraft)?.let(::save)
-                    }, colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error, contentColor = MaterialTheme.colorScheme.onError)) { Text(stringResource(R.string.delete)) }
+            ConfirmDeleteDialog(
+                title = stringResource(R.string.workout_edit_delete_title),
+                message = stringResource(R.string.workout_edit_delete_message),
+                onConfirm = {
+                    confirmDelete = false
+                    state?.let(WorkoutEditorModel::toDraft)?.let(::save)
                 },
-                dismissButton = { OutlinedButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.cancel)) } },
+                onDismiss = { confirmDelete = false },
             )
         }
         if (confirmDiscard) {
@@ -255,7 +237,7 @@ internal fun EditorContent(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            SettingsCard {
+            SegmentGroup {
                 SettingLinkRow(
                     title = stringResource(R.string.date_format, formatDate(state.date, LocalConfiguration.current.locales[0])),
                     onClick = { pickDate = true },
@@ -264,19 +246,21 @@ internal fun EditorContent(
                     title = stringResource(R.string.time_format, state.time.format(TIME)),
                     onClick = { pickTime = true },
                 )
-                OutlinedTextField(
-                    value = state.comment,
-                    onValueChange = { onChange(state.copy(comment = it)) },
-                    label = { Text(stringResource(R.string.comment)) },
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-                    maxLines = 3,
-                )
+                SegmentSurface {
+                    OutlinedTextField(
+                        value = state.comment,
+                        onValueChange = { onChange(state.copy(comment = it)) },
+                        label = { Text(stringResource(R.string.comment)) },
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+                        maxLines = 3,
+                    )
+                }
             }
         }
         itemsIndexed(state.exercises) { exerciseIndex, exercise ->
             ExerciseCard(
                 exercise = exercise,
-                // Old-format workouts cannot hold a warm-up mark (ADR 0012).
+                // Old-format workouts cannot hold a warm-up mark.
                 showWarmUp = !state.legacy && showWarmUp,
                 showEffort = !state.legacy && showEffort,
                 marksAllowed = !state.legacy,
@@ -289,10 +273,7 @@ internal fun EditorContent(
             )
         }
         item {
-            FilledTonalButton(onClick = onAddExercise, modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp)) {
-                Icon(AppIcons.Add, contentDescription = null)
-                Text(stringResource(R.string.workout_edit_add_exercise), modifier = Modifier.padding(start = 8.dp))
-            }
+            KalTonalButton(stringResource(R.string.workout_edit_add_exercise), onAddExercise, modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp), icon = AppIcons.Add)
         }
     }
 
@@ -301,12 +282,12 @@ internal fun EditorContent(
         DatePickerDialog(
             onDismissRequest = { pickDate = false },
             confirmButton = {
-                Button(onClick = {
+                KalButton(stringResource(R.string.ok), {
                     picker.selectedDateMillis?.let { onChange(state.copy(date = LocalDate.ofEpochDay(it / 86_400_000))) }
                     pickDate = false
-                }) { Text(stringResource(R.string.ok)) }
+                })
             },
-            dismissButton = { OutlinedButton(onClick = { pickDate = false }) { Text(stringResource(R.string.cancel)) } },
+            dismissButton = { KalOutlinedButton(stringResource(R.string.cancel), { pickDate = false }) },
         ) { DatePicker(state = picker) }
     }
     if (pickTime) {
@@ -314,12 +295,12 @@ internal fun EditorContent(
         AlertDialog(
             onDismissRequest = { pickTime = false },
             confirmButton = {
-                Button(onClick = {
+                KalButton(stringResource(R.string.ok), {
                     onChange(state.copy(time = LocalTime.of(picker.hour, picker.minute)))
                     pickTime = false
-                }) { Text(stringResource(R.string.ok)) }
+                })
             },
-            dismissButton = { OutlinedButton(onClick = { pickTime = false }) { Text(stringResource(R.string.cancel)) } },
+            dismissButton = { KalOutlinedButton(stringResource(R.string.cancel), { pickTime = false }) },
             text = { TimePicker(state = picker) },
         )
     }
@@ -345,100 +326,18 @@ private fun ExerciseCard(
                     Icon(AppIcons.Delete, contentDescription = stringResource(R.string.workout_edit_remove_exercise, exercise.name))
                 }
             }
-            val unit = stringResource(if (exercise.dynamic) R.string.unit_reps else R.string.unit_seconds)
+            val fields = SetFields(
+                dynamic = exercise.dynamic, unilateral = exercise.unilateral, perSideLoads = perSideAllowed,
+                distance = exercise.showDistance, weight = exercise.showWeight, assistance = exercise.showAssistance,
+                warmUp = showWarmUp, effort = showEffort, marks = marksAllowed,
+            )
             exercise.sets.forEachIndexed { index, set ->
                 if (index > 0) HorizontalDivider()
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            stringResource(R.string.set_number_format, index + 1),
-                            style = MaterialTheme.typography.labelLarge,
-                            modifier = Modifier.weight(1f),
-                        )
-                        IconButton(onClick = { onRemoveSet(index) }) {
-                            Icon(AppIcons.Close, contentDescription = stringResource(R.string.workout_edit_remove_set, index + 1))
-                        }
-                    }
-                    if (exercise.unilateral) {
-                        Text(stringResource(R.string.right_value_label), style = MaterialTheme.typography.bodyMedium)
-                        NumberStepper(value = set.value, onValueChange = { onSetChange(index, set.copy(value = it)) }, unit = unit, placeholder = "–")
-                        Text(stringResource(R.string.left_value_label), style = MaterialTheme.typography.bodyMedium)
-                        NumberStepper(value = set.valueLeft, onValueChange = { onSetChange(index, set.copy(valueLeft = it)) }, unit = unit, placeholder = "–")
-                    } else {
-                        NumberStepper(value = set.value, onValueChange = { onSetChange(index, set.copy(value = it)) }, unit = unit, placeholder = "–")
-                    }
-                    val perSide = exercise.unilateral && perSideAllowed
-                    val right = if (perSide) stringResource(R.string.right_colon) + " " else ""
-                    val left = if (perSide) stringResource(R.string.left_colon) + " " else ""
-                    if (exercise.showDistance) {
-                        MetricField(right + stringResource(R.string.distance_input_label), set.distanceCm, KeyboardType.Number, signed = true) {
-                            onSetChange(index, set.copy(distanceCm = it, distanceLeftCm = linkedLeft(set.distanceCm, it, set.distanceLeftCm)))
-                        }
-                        if (perSide) {
-                            MetricField(left + stringResource(R.string.distance_input_label), set.distanceLeftCm, KeyboardType.Number, signed = true) {
-                                onSetChange(index, set.copy(distanceLeftCm = it))
-                            }
-                        }
-                    }
-                    if (exercise.showWeight) {
-                        MetricField(right + stringResource(R.string.weight_input_label), set.weightKg, KeyboardType.Decimal) {
-                            onSetChange(index, set.copy(weightKg = it, weightLeftKg = linkedLeft(set.weightKg, it, set.weightLeftKg)))
-                        }
-                        if (perSide) {
-                            MetricField(left + stringResource(R.string.weight_input_label), set.weightLeftKg, KeyboardType.Decimal) {
-                                onSetChange(index, set.copy(weightLeftKg = it))
-                            }
-                        }
-                    }
-                    if (exercise.showAssistance) {
-                        MetricField(right + stringResource(R.string.assistance_input_label), set.assistanceKg, KeyboardType.Decimal) {
-                            onSetChange(index, set.copy(assistanceKg = it, assistanceLeftKg = linkedLeft(set.assistanceKg, it, set.assistanceLeftKg)))
-                        }
-                        if (perSide) {
-                            MetricField(left + stringResource(R.string.assistance_input_label), set.assistanceLeftKg, KeyboardType.Decimal) {
-                                onSetChange(index, set.copy(assistanceLeftKg = it))
-                            }
-                        }
-                    }
-                    // Shown while a setting is on, and always for a marked or rated set, so it can be removed.
-                    val warmUpShown = marksAllowed && (showWarmUp || set.warmUp)
-                    val effortShown = marksAllowed && (showEffort || set.effortLeft != null)
-                    if (warmUpShown || effortShown) {
-                        SetMarks(
-                            set.warmUp,
-                            onWarmUp = { onSetChange(index, set.copy(warmUp = it)) },
-                            showWarmUp = warmUpShown,
-                            effortLeft = set.effortLeft,
-                            dynamic = exercise.dynamic,
-                            onEffort = if (effortShown) { rating -> onSetChange(index, set.copy(effortLeft = rating)) } else null,
-                        )
-                    }
-                }
+                SetRow(index + 1, set, fields, onChange = { onSetChange(index, it) }, onRemove = { onRemoveSet(index) })
             }
-            FilledTonalButton(onClick = onAddSet) {
-                Icon(AppIcons.Add, contentDescription = null)
-                Text(stringResource(R.string.workout_edit_add_set), modifier = Modifier.padding(start = 8.dp))
-            }
+            KalTonalButton(stringResource(R.string.workout_edit_add_set), onAddSet, icon = AppIcons.Add)
         }
     }
-}
-
-/** A distance (whole centimetres, may be negative) or a load (kilograms with up to three decimals). */
-@Composable
-private fun MetricField(label: String, value: String, keyboard: KeyboardType, signed: Boolean = false, onValueChange: (String) -> Unit) {
-    MetricStepper(
-        label = label,
-        value = value,
-        onValueChange = { text ->
-            val allowed = if (signed) Regex("""-?\d*""") else Regex("""\d*([.,]\d{0,3})?""")
-            if (text.matches(allowed)) onValueChange(text)
-        },
-        keyboardType = keyboard,
-        decimals = !signed,
-        // A distance may go below zero; a load may not.
-        min = if (signed) null else 0.0,
-        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-    )
 }
 
 private val TIME = DateTimeFormatter.ofPattern("HH:mm")

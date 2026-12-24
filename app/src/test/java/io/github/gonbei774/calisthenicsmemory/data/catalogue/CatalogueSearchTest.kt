@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.data.catalogue
 
+import io.github.gonbei774.calisthenicsmemory.data.review.MovementFamily
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -94,7 +95,7 @@ class CatalogueSearchTest {
     }
 
     @Test fun `a family keeps only the steps of its patterns`() {
-        val legs = CatalogueSearch.filter(all, emptySet(), setOf(io.github.gonbei774.calisthenicsmemory.data.review.MovementFamily.LEGS))
+        val legs = CatalogueSearch.filter(all, emptySet(), setOf(MovementFamily.LEGS))
         assertTrue(legs.isNotEmpty() && legs.size < all.size)
         assertTrue(legs.all { it.chain.pattern in setOf(MovementPattern.SQUAT, MovementPattern.HINGE) })
     }
@@ -107,17 +108,17 @@ class CatalogueSearchTest {
     }
 
     @Test fun `several chips in one group widen it, a second group narrows it`() {
-        val families = setOf(io.github.gonbei774.calisthenicsmemory.data.review.MovementFamily.PUSH, io.github.gonbei774.calisthenicsmemory.data.review.MovementFamily.PULL)
+        val families = setOf(MovementFamily.PUSH, MovementFamily.PULL)
         val either = CatalogueSearch.filter(all, emptySet(), families)
-        val pushOnly = CatalogueSearch.filter(all, emptySet(), setOf(io.github.gonbei774.calisthenicsmemory.data.review.MovementFamily.PUSH))
+        val pushOnly = CatalogueSearch.filter(all, emptySet(), setOf(MovementFamily.PUSH))
         assertTrue(either.size > pushOnly.size)
         val muscle = pushOnly.first().step.primaryMuscles.first()
-        val both = CatalogueSearch.filter(all, setOf(muscle), setOf(io.github.gonbei774.calisthenicsmemory.data.review.MovementFamily.PUSH))
+        val both = CatalogueSearch.filter(all, setOf(muscle), setOf(MovementFamily.PUSH))
         assertTrue(both.size <= pushOnly.size && both.isNotEmpty())
     }
 
     @Test fun `filtering keeps the order of the list`() {
-        val found = CatalogueSearch.filter(all, emptySet(), setOf(io.github.gonbei774.calisthenicsmemory.data.review.MovementFamily.PUSH))
+        val found = CatalogueSearch.filter(all, emptySet(), setOf(MovementFamily.PUSH))
         assertEquals(all.filter { it in found }, found)
     }
 }

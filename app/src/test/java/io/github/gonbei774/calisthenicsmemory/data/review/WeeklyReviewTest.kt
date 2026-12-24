@@ -278,7 +278,7 @@ class WeeklyReviewTest {
         assertEquals(listOf(row.steps[1], row.steps[0]), WeeklyReview.build(monday, history, emptyList(), listOf(first, second)).stepsMet.map { it.step })
     }
 
-    // Warm-ups (ADR 0012)
+    // Warm-ups
 
     @Test fun `a warm-up makes a day trained but is not counted, and Today agrees`() {
         val history = listOf(

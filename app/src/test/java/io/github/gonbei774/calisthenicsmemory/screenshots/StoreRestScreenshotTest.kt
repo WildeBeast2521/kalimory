@@ -27,6 +27,7 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutPhaseHost
 import java.io.File
 import java.time.Duration
 
@@ -37,7 +38,7 @@ import java.time.Duration
  */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w360dp-h640dp-xxhdpi")
+@Config(sdk = [35], qualifiers = "w411dp-h731dp-420dpi")
 class StoreRestScreenshotTest(private val dark: Boolean) {
     private val out: String? = System.getenv("KALIMORY_SCREENSHOTS")
 
@@ -60,8 +61,11 @@ class StoreRestScreenshotTest(private val dark: Boolean) {
         compose.mainClock.autoAdvance = false
         compose.setContent {
             CalisthenicsMemoryTheme(darkTheme = dark) {
-                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                    ProgramIntervalStep(session, 0, SoundPlayer(context), FlashController(context), isFlashEnabled = false, onComplete = {}, onSkip = {})
+                // The host paints the screen the colour of rest, as in the app.
+                WorkoutPhaseHost {
+                    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                        ProgramIntervalStep(session, 0, SoundPlayer(context), FlashController(context), isFlashEnabled = false, onComplete = {}, onSkip = {})
+                    }
                 }
             }
         }

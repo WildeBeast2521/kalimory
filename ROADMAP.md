@@ -144,7 +144,6 @@ Timed sets that follow you, schedules that are not a week, and backups that happ
 | Pain or injury tracking | It edges into medical advice. A note on the exercise or the session holds "left elbow: easy". |
 | A tempo field and metronome | Negatives are steps already and the rep timer sets the pace. A field adds input to every set for a rare need. |
 | Reminders to practise through the day | They need scheduled notifications, which nag. |
-| Landscape and tablet layouts | The app is portrait on purpose, for now. |
 | Health Connect and Wear OS | They add Google components and a large surface. Revisit with a clear reason. |
 
 ## How to propose something

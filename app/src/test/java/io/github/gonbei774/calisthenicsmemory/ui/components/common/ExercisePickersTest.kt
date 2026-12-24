@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.common
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -78,7 +79,7 @@ class ExercisePickersTest {
         try {
             compose.setContent {
                 CalisthenicsMemoryTheme {
-                    androidx.compose.foundation.layout.Column {
+                    Column {
                         ExercisePickRow(pullUp, onClick = {}, showGroup = true)
                         ExerciseCheckRow(pullUp, isSelected = true, onToggle = {}, showGroup = true)
                     }

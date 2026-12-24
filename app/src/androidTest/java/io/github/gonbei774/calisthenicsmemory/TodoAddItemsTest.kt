@@ -2,6 +2,7 @@ package io.github.gonbei774.calisthenicsmemory
 
 import android.app.Application
 import android.content.Context
+import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -95,5 +96,5 @@ class TodoAddItemsTest {
     }
 }
 
-private fun androidx.compose.ui.test.junit4.ComposeContentTestRule.onAllNodesWithTextCount(text: String) =
-    onAllNodes(androidx.compose.ui.test.hasText(text)).fetchSemanticsNodes().size
+private fun ComposeContentTestRule.onAllNodesWithTextCount(text: String) =
+    onAllNodes(hasText(text)).fetchSemanticsNodes().size

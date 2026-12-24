@@ -20,7 +20,7 @@ import java.time.LocalDate
 import java.time.LocalTime
 
 /**
- * Golden images of the workout editor (ADR 0009) in each theme, and in Arabic to check the
+ * Golden images of the workout editor in each theme, and in Arabic to check the
  * right-to-left layout. The workout is synthetic.
  */
 @RunWith(ParameterizedRobolectricTestRunner::class)

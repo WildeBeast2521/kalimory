@@ -1,6 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory
 
 import io.github.gonbei774.calisthenicsmemory.data.TodoTask
+import java.time.LocalDate
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -42,7 +43,7 @@ class TodoTaskTest {
     }
 
     @Test fun `due today follows the schedule and today's completion`() {
-        val wednesday = java.time.LocalDate.of(2026, 9, 23)
+        val wednesday = LocalDate.of(2026, 9, 23)
         assertTrue(task("").isDueOn(wednesday))
         assertTrue(task("").copy(lastCompletedDate = "2026-09-23").isDueOn(wednesday))
         assertTrue(task("1,3").isDueOn(wednesday))
@@ -58,25 +59,25 @@ class TodoTaskTest {
 
     @Test fun `a cycle is due on its days of the cycle and not on weekdays`() {
         val nineDays = cycle("1,4,7", 9, "2026-12-01")
-        val due = (0..17).map { java.time.LocalDate.of(2026, 12, 1).plusDays(it.toLong()) }.filter { nineDays.isDueOn(it) }
+        val due = (0..17).map { LocalDate.of(2026, 12, 1).plusDays(it.toLong()) }.filter { nineDays.isDueOn(it) }
         assertEquals(listOf("2026-12-01", "2026-12-04", "2026-12-07", "2026-12-10", "2026-12-13", "2026-12-16"), due.map { it.toString() })
-        assertEquals(4, nineDays.cycleDayOn(java.time.LocalDate.of(2026, 12, 13)))
+        assertEquals(4, nineDays.cycleDayOn(LocalDate.of(2026, 12, 13)))
     }
 
     @Test fun `dates before the start count back through the cycle`() {
         val t = cycle("9", 9, "2026-12-10")
-        assertEquals(9, t.cycleDayOn(java.time.LocalDate.of(2026, 12, 9)))
-        assertTrue(t.isDueOn(java.time.LocalDate.of(2026, 11, 30)))
+        assertEquals(9, t.cycleDayOn(LocalDate.of(2026, 12, 9)))
+        assertTrue(t.isDueOn(LocalDate.of(2026, 11, 30)))
     }
 
     @Test fun `the cycle does not drift across a daylight saving change`() {
         val t = cycle("1", 14, "2026-03-20")
-        assertTrue(t.isDueOn(java.time.LocalDate.of(2026, 4, 3)))
-        assertFalse(t.isDueOn(java.time.LocalDate.of(2026, 4, 2)))
+        assertTrue(t.isDueOn(LocalDate.of(2026, 4, 3)))
+        assertFalse(t.isDueOn(LocalDate.of(2026, 4, 2)))
     }
 
     @Test fun `a cycle entry done today is not due again today`() {
-        assertFalse(cycle("1", 9, "2026-12-01", done = "2026-12-10").isDueOn(java.time.LocalDate.of(2026, 12, 10)))
+        assertFalse(cycle("1", 9, "2026-12-01", done = "2026-12-10").isDueOn(LocalDate.of(2026, 12, 10)))
     }
 
     @Test fun `cycle days are checked against the cycle length`() {
@@ -92,7 +93,7 @@ class TodoTaskTest {
 
     @Test fun `an entry without a cycle stays weekly`() {
         val weekly = task("4")
-        assertEquals(null, weekly.cycleDayOn(java.time.LocalDate.of(2026, 12, 10)))
-        assertTrue(weekly.isDueOn(java.time.LocalDate.of(2026, 12, 10)))
+        assertEquals(null, weekly.cycleDayOn(LocalDate.of(2026, 12, 10)))
+        assertTrue(weekly.isDueOn(LocalDate.of(2026, 12, 10)))
     }
 }

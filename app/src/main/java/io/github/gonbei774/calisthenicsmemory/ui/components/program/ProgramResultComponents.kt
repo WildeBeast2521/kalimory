@@ -1,28 +1,29 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.program
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.horizontalScroll
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.ReviewCairn
+import androidx.compose.ui.Alignment
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentGap
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentRow
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.SetFields
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.EmptyCounts
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.LiveSetRow
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalButton
+
 import io.github.gonbei774.calisthenicsmemory.data.isSupersetSet
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.gonbei774.calisthenicsmemory.R
-import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.ProgramExecutionSession
-import io.github.gonbei774.calisthenicsmemory.data.ProgramWorkoutSet
 import io.github.gonbei774.calisthenicsmemory.data.WorkoutPreferences
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.MetricStepper
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.SetMarks
 import androidx.compose.ui.platform.LocalContext
 import io.github.gonbei774.calisthenicsmemory.ui.theme.*
 
@@ -36,19 +37,21 @@ internal fun ProgramResultStep(
     val showWarmUp = remember { WorkoutPreferences(context).isWarmUpMarkingEnabled() }
     val showEffort = remember { WorkoutPreferences(context).isEffortRatingEnabled() }
 
-    // 0のセットがあるかチェック
+    val empties = remember { EmptyCounts() }
+
+    // Whether any set is 0.
     val hasZeroSets = remember(session.sets) {
         session.exercises.mapIndexed { exerciseIndex, (_, exercise) ->
             val setsForExercise = session.sets.filter { it.exerciseIndex == exerciseIndex && (it.isCompleted || it.isSkipped) }
             if (exercise.laterality == "Unilateral") {
-                // 片側種目: 両方0のセットがあるか（ラウンドとセット番号でグループ化）
+                // One-sided: any set with 0 on both sides (grouped by round and set number).
                 setsForExercise.groupBy { it.roundNumber to it.setNumber }.any { (_, sets) ->
                     val rightValue = sets.firstOrNull { it.side == "Right" }?.actualValue ?: 0
                     val leftValue = sets.firstOrNull { it.side == "Left" }?.actualValue ?: 0
                     rightValue == 0 && leftValue == 0
                 }
             } else {
-                // 両側種目: 0のセットがあるか
+                // Both sides: any set with 0.
                 setsForExercise.any { it.actualValue == 0 }
             }
         }.any { it }
@@ -65,10 +68,15 @@ internal fun ProgramResultStep(
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface
         )
+        Row(Modifier.horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            session.exercises.forEachIndexed { index, (_, done) ->
+                val mine = session.sets.filter { it.exerciseIndex == index && (it.isCompleted || it.isSkipped) }
+                if (mine.isNotEmpty()) ReviewCairn(done.id, programStones(mine), done.name, session.exercises.take(index).count { it.second.id == done.id })
+            }
+        }
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // コメント入力
         OutlinedTextField(
             value = comment,
             onValueChange = {
@@ -86,18 +94,21 @@ internal fun ProgramResultStep(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // 結果一覧
         LazyColumn(
             modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.spacedBy(SegmentGap)
         ) {
             session.exercises.forEachIndexed { exerciseIndex, (_, exercise) ->
+                val fields = SetFields(
+                    dynamic = exercise.type != "Isometric", unilateral = exercise.laterality == "Unilateral",
+                    distance = exercise.distanceTrackingEnabled, weight = exercise.weightTrackingEnabled,
+                    assistance = exercise.assistanceTrackingEnabled, warmUp = showWarmUp, effort = showEffort,
+                )
                 val setsForExercise = session.sets.filter { it.exerciseIndex == exerciseIndex }
                 val totalRounds = setsForExercise.firstOrNull()?.totalRounds ?: 1
                 // In a superset a round is a set, so the rounds are not shown as headers.
                 val superset = setsForExercise.firstOrNull()?.let { session.sets.isSupersetSet(it) } == true
 
-                // 種目名ヘッダー
                 item(key = "header-$exerciseIndex") {
                     Text(
                         text = exercise.name,
@@ -108,10 +119,9 @@ internal fun ProgramResultStep(
                     )
                 }
 
-                // ラウンドごとにグループ化
                 val groupedByRound = setsForExercise.groupBy { it.roundNumber }
                 groupedByRound.toSortedMap().forEach { (roundNumber, setsInRound) ->
-                    // ラウンドヘッダー（複数ラウンドの場合のみ表示）
+                    // Round header, only with more than one round.
                     if (totalRounds > 1 && !superset) {
                         item(key = "exercise-$exerciseIndex-round-$roundNumber-header") {
                             Text(
@@ -124,34 +134,25 @@ internal fun ProgramResultStep(
                     }
 
                     if (exercise.laterality == "Unilateral") {
-                        // 片側種目: セット番号でグループ化
                         val groupedSets = setsInRound.groupBy { it.setNumber }
                         groupedSets.toSortedMap().forEach { (setNumber, sets) ->
                             val rightSet = sets.firstOrNull { it.side == "Right" }
                             val leftSet = sets.firstOrNull { it.side == "Left" }
 
                             item(key = "exercise-$exerciseIndex-round-$roundNumber-set-$setNumber") {
-                                ProgramUnilateralSetItem(
-                                    setNumber = if (superset) roundNumber else setNumber,
-                                    rightSet = rightSet,
-                                    leftSet = leftSet,
-                                    exercise = exercise,
-                                    showWarmUp = showWarmUp,
-                                    showEffort = showEffort,
-                                )
+                                SegmentRow(groupedSets.keys.sorted().indexOf(setNumber), groupedSets.size) {
+                                val skipped = rightSet?.isSkipped == true && leftSet?.isSkipped == true
+                                LiveSetRow(if (superset) roundNumber else setNumber, rightSet, leftSet, if (skipped) fields.copy(marks = false) else fields, empties)
+                                }
                             }
                         }
                     } else {
-                        // 両側種目
-                        setsInRound.sortedBy { it.setNumber }.forEach { set ->
+                        val ordered = setsInRound.sortedBy { it.setNumber }
+                        ordered.forEachIndexed { row, set ->
                             item(key = "exercise-$exerciseIndex-round-$roundNumber-set-${set.setNumber}") {
-                                ProgramBilateralSetItem(
-                                    set = set,
-                                    number = if (superset) roundNumber else set.setNumber,
-                                    exercise = exercise,
-                                    showWarmUp = showWarmUp,
-                                    showEffort = showEffort,
-                                )
+                                SegmentRow(row, ordered.size) {
+                                    LiveSetRow(if (superset) roundNumber else set.setNumber, set, null, if (set.isSkipped) fields.copy(marks = false) else fields, empties)
+                                }
                             }
                         }
                     }
@@ -161,7 +162,7 @@ internal fun ProgramResultStep(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // 0セット警告
+        // Warn about 0 sets.
         if (hasZeroSets) {
             Card(
                 modifier = Modifier
@@ -178,345 +179,11 @@ internal fun ProgramResultStep(
             }
         }
 
-        // 保存ボタン
-        Button(
-            onClick = onSave,
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 56.dp),
-        ) {
-            Text(
-                text = stringResource(R.string.record_workout),
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Bold
-            )
+        if (!empties.none) {
+            Text(stringResource(R.string.enter_a_number), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
         }
-    }
-}
-
-// Program用 Unilateralセットアイテム（1行表示）
-@Composable
-internal fun ProgramUnilateralSetItem(
-    setNumber: Int,
-    rightSet: ProgramWorkoutSet?,
-    leftSet: ProgramWorkoutSet?,
-    exercise: Exercise,
-    showWarmUp: Boolean = false,
-    showEffort: Boolean = false,
-) {
-    val exerciseType = exercise.type
-    var rightValue by remember(rightSet) { mutableStateOf(rightSet?.actualValue?.toString() ?: "0") }
-    // One warm-up mark for the whole set, both sides (ADR 0012).
-    var warmUp by remember(rightSet, leftSet) { mutableStateOf((rightSet ?: leftSet)?.isWarmUp == true) }
-    var effort by remember(rightSet, leftSet) { mutableStateOf((rightSet ?: leftSet)?.effortLeft) }
-    var leftValue by remember(leftSet) { mutableStateOf(leftSet?.actualValue?.toString() ?: "0") }
-
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = if (rightSet?.isSkipped == true && leftSet?.isSkipped == true) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.surfaceContainerLow
-        ),
-        shape = MaterialTheme.shapes.extraSmall
-    ) {
-        Column(
-            modifier = Modifier
+        KalButton(stringResource(R.string.record_workout), onSave, enabled = empties.none, modifier = Modifier
                 .fillMaxWidth()
-                .padding(12.dp)
-        ) {
-            Text(
-                text = stringResource(R.string.set_label, setNumber),
-                style = MaterialTheme.typography.bodyLarge,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-
-            if (rightSet?.isSkipped == true && leftSet?.isSkipped == true) {
-                Text(
-                    text = stringResource(R.string.skipped_label),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 4.dp)
-                )
-            }
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                MetricStepper(
-                    label = stringResource(R.string.right_colon) + " " + stringResource(if (exerciseType == "Dynamic") R.string.reps_input else R.string.seconds_input),
-                    value = rightValue,
-                    onValueChange = { newValue ->
-                        if (newValue.isEmpty() || newValue.all { it.isDigit() }) {
-                            rightValue = newValue
-                            newValue.toIntOrNull()?.let { rightSet?.actualValue = it }
-                        }
-                    },
-                    keyboardType = KeyboardType.Number,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-
-                MetricStepper(
-                    label = stringResource(R.string.left_colon) + " " + stringResource(if (exerciseType == "Dynamic") R.string.reps_input else R.string.seconds_input),
-                    value = leftValue,
-                    onValueChange = { newValue ->
-                        if (newValue.isEmpty() || newValue.all { it.isDigit() }) {
-                            leftValue = newValue
-                            newValue.toIntOrNull()?.let { leftSet?.actualValue = it }
-                        }
-                    },
-                    keyboardType = KeyboardType.Number,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-
-            // Each side has its own distance, weight and assistance; a change on the right also moves the left while
-            // the two were equal, which re-reads the left fields (leftReset).
-            var leftReset by remember(leftSet) { mutableIntStateOf(0) }
-            ProgramResultTrackingInputs(
-                exercise = exercise,
-                weightG = rightSet?.weightG,
-                distanceCm = rightSet?.distanceCm,
-                assistanceG = rightSet?.assistanceG,
-                labelPrefix = stringResource(R.string.right_colon) + " ",
-                onWeightChange = {
-                    if (leftSet != null && leftSet.weightG == rightSet?.weightG) { leftSet.weightG = it; leftReset++ }
-                    rightSet?.weightG = it
-                },
-                onDistanceChange = {
-                    if (leftSet != null && leftSet.distanceCm == rightSet?.distanceCm) { leftSet.distanceCm = it; leftReset++ }
-                    rightSet?.distanceCm = it
-                },
-                onAssistanceChange = {
-                    if (leftSet != null && leftSet.assistanceG == rightSet?.assistanceG) { leftSet.assistanceG = it; leftReset++ }
-                    rightSet?.assistanceG = it
-                },
-            )
-            if (leftSet != null) {
-                ProgramResultTrackingInputs(
-                    exercise = exercise,
-                    weightG = leftSet.weightG,
-                    distanceCm = leftSet.distanceCm,
-                    assistanceG = leftSet.assistanceG,
-                    labelPrefix = stringResource(R.string.left_colon) + " ",
-                    resetKey = leftReset,
-                    onWeightChange = { leftSet.weightG = it },
-                    onDistanceChange = { leftSet.distanceCm = it },
-                    onAssistanceChange = { leftSet.assistanceG = it },
-                )
-            }
-            if ((showWarmUp || showEffort) && !(rightSet?.isSkipped == true && leftSet?.isSkipped == true)) {
-                SetMarks(
-                    warmUp,
-                    onWarmUp = { marked ->
-                        warmUp = marked
-                        rightSet?.isWarmUp = marked
-                        leftSet?.isWarmUp = marked
-                    },
-                    modifier = Modifier.padding(top = 8.dp),
-                    showWarmUp = showWarmUp,
-                    effortLeft = effort,
-                    dynamic = exerciseType == "Dynamic",
-                    onEffort = if (showEffort) { rating ->
-                        effort = rating
-                        rightSet?.effortLeft = rating
-                        leftSet?.effortLeft = rating
-                    } else null,
-                )
-            }
-        }
+                .heightIn(min = 56.dp))
     }
-}
-
-// Program用 Bilateralセットアイテム
-@Composable
-internal fun ProgramBilateralSetItem(
-    number: Int,
-    set: ProgramWorkoutSet,
-    exercise: Exercise,
-    showWarmUp: Boolean = false,
-    showEffort: Boolean = false,
-) {
-    val exerciseType = exercise.type
-    var value by remember(set) { mutableStateOf(set.actualValue.toString()) }
-    var warmUp by remember(set) { mutableStateOf(set.isWarmUp) }
-    var effort by remember(set) { mutableStateOf(set.effortLeft) }
-
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = if (set.isSkipped) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.surfaceContainerLow
-        ),
-        shape = MaterialTheme.shapes.extraSmall
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(12.dp)
-        ) {
-            Column(modifier = Modifier.fillMaxWidth()) {
-                Column(modifier = Modifier.fillMaxWidth()) {
-                    Text(
-                        text = stringResource(R.string.set_label, number),
-                        style = MaterialTheme.typography.bodyLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    if (set.isSkipped) {
-                        Text(
-                            text = stringResource(R.string.skipped_label),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(4.dp))
-                MetricStepper(
-                    label = stringResource(if (exerciseType == "Dynamic") R.string.reps_input else R.string.seconds_input),
-                    value = value,
-                    onValueChange = { newValue ->
-                        if (newValue.isEmpty() || newValue.all { it.isDigit() }) {
-                            value = newValue
-                            newValue.toIntOrNull()?.let { set.actualValue = it }
-                        }
-                    },
-                    keyboardType = KeyboardType.Number,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-
-            ProgramResultTrackingInputs(
-                exercise = exercise,
-                weightG = set.weightG,
-                distanceCm = set.distanceCm,
-                assistanceG = set.assistanceG,
-                onWeightChange = { set.weightG = it },
-                onDistanceChange = { set.distanceCm = it },
-                onAssistanceChange = { set.assistanceG = it }
-            )
-            if ((showWarmUp || showEffort) && !set.isSkipped) {
-                SetMarks(
-                    warmUp,
-                    onWarmUp = { marked -> warmUp = marked; set.isWarmUp = marked },
-                    modifier = Modifier.padding(top = 8.dp),
-                    showWarmUp = showWarmUp,
-                    effortLeft = effort,
-                    dynamic = exerciseType == "Dynamic",
-                    onEffort = if (showEffort) { rating -> effort = rating; set.effortLeft = rating } else null,
-                )
-            }
-        }
-    }
-}
-
-/**
- * Result画面の各セットカード内に表示する 距離/重量/アシスト 入力欄
- * Exercise の各 *TrackingEnabled が true の項目のみ表示
- */
-@Composable
-private fun ProgramResultTrackingInputs(
-    exercise: Exercise,
-    weightG: Int?,
-    distanceCm: Int?,
-    assistanceG: Int?,
-    onWeightChange: (Int?) -> Unit,
-    onDistanceChange: (Int?) -> Unit,
-    onAssistanceChange: (Int?) -> Unit,
-    // "Right: " or "Left: " before each label for a one-sided set; [resetKey] re-reads the values when it changes.
-    labelPrefix: String = "",
-    resetKey: Int = 0,
-) {
-    if (!exercise.distanceTrackingEnabled &&
-        !exercise.weightTrackingEnabled &&
-        !exercise.assistanceTrackingEnabled) return
-
-    var distanceStr by remember(distanceCm, resetKey) {
-        mutableStateOf(distanceCm?.toString() ?: "")
-    }
-    var weightStr by remember(weightG, resetKey) {
-        mutableStateOf(weightG?.let { "%.1f".format(it / 1000.0) } ?: "")
-    }
-    var assistanceStr by remember(assistanceG, resetKey) {
-        mutableStateOf(assistanceG?.let { "%.1f".format(it / 1000.0) } ?: "")
-    }
-
-    Spacer(modifier = Modifier.height(8.dp))
-
-    if (exercise.distanceTrackingEnabled) {
-        MetricStepper(
-            label = labelPrefix + stringResource(R.string.distance_input_label),
-            value = distanceStr,
-            onValueChange = { value ->
-                val normalized = value
-                    .replace(Regex("[０-９]")) { (it.value[0].code - '０'.code + '0'.code).toChar().toString() }
-                    .replace("．", ".").replace("－", "-")
-                if (normalized.isEmpty() || normalized == "-" || normalized.toIntOrNull() != null) {
-                    distanceStr = normalized
-                    onDistanceChange(parseResultDistanceCmValue(normalized))
-                }
-            },
-            keyboardType = KeyboardType.Number,
-                    modifier = Modifier.fillMaxWidth(),
-        )
-        Spacer(modifier = Modifier.height(4.dp))
-    }
-
-    if (exercise.weightTrackingEnabled) {
-        MetricStepper(
-            label = labelPrefix + stringResource(R.string.weight_input_label),
-            value = weightStr,
-            onValueChange = { value ->
-                val normalized = value
-                    .replace(Regex("[０-９]")) { (it.value[0].code - '０'.code + '0'.code).toChar().toString() }
-                    .replace("．", ".")
-                val isValid = normalized.isEmpty() || normalized == "." ||
-                    normalized.matches(Regex("^\\d*\\.?\\d?$"))
-                if (isValid) {
-                    weightStr = normalized
-                    onWeightChange(parseResultWeightGValue(normalized))
-                }
-            },
-            keyboardType = KeyboardType.Decimal,
-            decimals = true,
-            modifier = Modifier.fillMaxWidth(),
-        )
-        Spacer(modifier = Modifier.height(4.dp))
-    }
-
-    if (exercise.assistanceTrackingEnabled) {
-        MetricStepper(
-            label = labelPrefix + stringResource(R.string.assistance_input_label),
-            value = assistanceStr,
-            onValueChange = { value ->
-                val normalized = value
-                    .replace(Regex("[０-９]")) { (it.value[0].code - '０'.code + '0'.code).toChar().toString() }
-                    .replace("．", ".")
-                val isValid = normalized.isEmpty() || normalized == "." ||
-                    normalized.matches(Regex("^\\d*\\.?\\d?$"))
-                if (isValid) {
-                    assistanceStr = normalized
-                    onAssistanceChange(parseResultWeightGValue(normalized))
-                }
-            },
-            keyboardType = KeyboardType.Decimal,
-            decimals = true,
-            modifier = Modifier.fillMaxWidth(),
-        )
-    }
-}
-
-private fun parseResultDistanceCmValue(input: String): Int? {
-    val trimmed = input.trim()
-    if (trimmed.isEmpty() || trimmed == "-") return null
-    return trimmed.toIntOrNull()
-}
-
-private fun parseResultWeightGValue(input: String): Int? {
-    val trimmed = input.trim()
-    if (trimmed.isEmpty() || trimmed == ".") return null
-    val kg = trimmed.toDoubleOrNull() ?: return null
-    return (kg * 1000).toInt()
 }

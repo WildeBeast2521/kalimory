@@ -3,6 +3,7 @@ package io.github.gonbei774.calisthenicsmemory.ui.screens.view
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySet
 import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySource
+import io.github.gonbei774.calisthenicsmemory.util.AppClock
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.time.DayOfWeek
@@ -35,7 +36,7 @@ class TargetStatusTest {
     }
 
     @Test fun `the day strip clears a day by the same rule`() {
-        val today = io.github.gonbei774.calisthenicsmemory.util.AppClock.today().toString()
+        val today = AppClock.today().toString()
         val oneBigSet = calculateClearDays(pushUp, listOf(set(1, 30, today)), Period.OneWeek, DayOfWeek.MONDAY)
         assertEquals(0, oneBigSet.clearCount)
         val threeSets = calculateClearDays(pushUp, (1..3).map { set(it, 10, today) }, Period.OneWeek, DayOfWeek.MONDAY)

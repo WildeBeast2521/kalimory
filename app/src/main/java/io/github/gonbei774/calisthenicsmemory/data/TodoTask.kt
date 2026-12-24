@@ -2,6 +2,7 @@ package io.github.gonbei774.calisthenicsmemory.data
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import java.time.LocalDate
 
 @Entity(tableName = "todo_tasks")
 data class TodoTask(
@@ -45,7 +46,7 @@ data class TodoTask(
         fun isValidCycle(length: Int?, start: String?): Boolean = when {
             length == null && start == null -> true
             length == null || start == null -> false
-            else -> length in MIN_CYCLE_LENGTH..MAX_CYCLE_LENGTH && runCatching { java.time.LocalDate.parse(start) }.isSuccess
+            else -> length in MIN_CYCLE_LENGTH..MAX_CYCLE_LENGTH && runCatching { LocalDate.parse(start) }.isSuccess
         }
     }
 
@@ -57,18 +58,18 @@ data class TodoTask(
     fun getRepeatDayNumbers(): List<Int> = parseRepeatDays(repeatDays, if (isCycle()) cycleLength!! else 7)
 
     /** The day of the cycle [date] falls on (1..length), or null for a weekly entry. Epoch days, so time zones and DST do not shift it. */
-    fun cycleDayOn(date: java.time.LocalDate): Int? =
-        if (isCycle()) Math.floorMod(date.toEpochDay() - java.time.LocalDate.parse(cycleStart).toEpochDay(), cycleLength!!.toLong()).toInt() + 1 else null
+    fun cycleDayOn(date: LocalDate): Int? =
+        if (isCycle()) Math.floorMod(date.toEpochDay() - LocalDate.parse(cycleStart).toEpochDay(), cycleLength!!.toLong()).toInt() + 1 else null
 
     /** Whether a repeating entry is planned on [date]: its weekday, or its day of the cycle. */
-    fun repeatsOn(date: java.time.LocalDate): Boolean =
+    fun repeatsOn(date: LocalDate): Boolean =
         isRepeating() && (cycleDayOn(date) ?: date.dayOfWeek.value) in getRepeatDayNumbers()
 
     /** The repeat as one value, for the screens and the DAO. */
     val repeat: TodoRepeat get() = TodoRepeat(repeatDays, cycleLength, cycleStart)
 
     /** One-off tasks are always due; a repeating task is due on its days until it is completed that day. */
-    fun isDueOn(date: java.time.LocalDate): Boolean =
+    fun isDueOn(date: LocalDate): Boolean =
         !isRepeating() || (repeatsOn(date) && lastCompletedDate != date.toString())
 
     /** Whether the referenced item exists, or null when [type] is not a known task type. */
@@ -88,3 +89,7 @@ data class TodoTask(
 
 /** How a To Do repeats: [days] are weekdays 1..7, or days of a cycle of [cycleLength] starting on [cycleStart]. Empty [days] is a one-off. */
 data class TodoRepeat(val days: String = "", val cycleLength: Int? = null, val cycleStart: String? = null)
+
+/** Whether a due item can be started: a program with no exercises cannot, so Today and the widget leave it out. */
+fun canStart(type: String, referenceId: Long, exerciseCount: (Long) -> Int): Boolean =
+    type != TodoTask.TYPE_PROGRAM || exerciseCount(referenceId) > 0

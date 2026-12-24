@@ -59,6 +59,8 @@ fun buildWorkoutNotification(
             .build()
     }
     val content = WorkoutNotificationContent.of(progress, AndroidWorkoutNotificationLabels(context))
+    // The phase shows in the shade too: ember while working, glacier while resting (docs/ux.md).
+    builder.setColor(context.getColor(if (progress.phase == WorkoutPhase.REST) R.color.notification_rest else R.color.notification_work))
     builder
         .setContentTitle(content.title)
         .setContentText(content.text)

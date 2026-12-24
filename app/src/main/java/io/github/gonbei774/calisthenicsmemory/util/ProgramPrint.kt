@@ -5,6 +5,7 @@ import android.app.Activity
 import android.content.Context
 import android.content.pm.PackageManager
 import android.print.PrintManager
+import android.text.TextUtils
 import android.text.format.DateUtils
 import android.view.View
 import android.webkit.WebView
@@ -73,7 +74,7 @@ fun printProgram(
         strings = strings,
         estimateMinutes = minutes,
         dateText = dateText,
-        rtl = android.text.TextUtils.getLayoutDirectionFromLocale(locale) == View.LAYOUT_DIRECTION_RTL,
+        rtl = TextUtils.getLayoutDirectionFromLocale(locale) == View.LAYOUT_DIRECTION_RTL,
         languageTag = locale.toLanguageTag(),
     )
     return try {

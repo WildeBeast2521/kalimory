@@ -19,9 +19,9 @@ fun GroupBadge(name: String, modifier: Modifier = Modifier) {
     Text(
         text = name,
         fontSize = 10.sp,
-        color = MaterialTheme.colorScheme.primary,
+        color = MaterialTheme.colorScheme.onPrimaryContainer,
         modifier = modifier
-            .background(color = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f), shape = RoundedCornerShape(4.dp))
+            .background(color = MaterialTheme.colorScheme.primaryContainer, shape = RoundedCornerShape(4.dp))
             .padding(horizontal = 6.dp, vertical = 2.dp)
     )
 }

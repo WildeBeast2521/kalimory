@@ -3,7 +3,6 @@ package io.github.gonbei774.calisthenicsmemory.ui.screens.train
 import io.github.gonbei774.calisthenicsmemory.util.AppClock
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -15,14 +14,23 @@ import androidx.compose.ui.res.stringResource
 import java.time.LocalDate
 import java.time.ZoneId
 import io.github.gonbei774.calisthenicsmemory.R
+import io.github.gonbei774.calisthenicsmemory.data.review.family
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.IntervalProgram
 import io.github.gonbei774.calisthenicsmemory.data.Program
 import io.github.gonbei774.calisthenicsmemory.util.ProgramTimeEstimator
 import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel
+import io.github.gonbei774.calisthenicsmemory.data.WorkoutPreferences
+import io.github.gonbei774.calisthenicsmemory.data.catalogue.Catalogue
+import io.github.gonbei774.calisthenicsmemory.data.review.MovementFamily
 
 /** How many exercises a program has and roughly how long its next run takes, in whole minutes. */
-data class ProgramSummary(val exerciseCount: Int, val minutes: Int)
+data class ProgramSummary(
+    val exerciseCount: Int,
+    val minutes: Int,
+    /** The kinds of movement its exercises are, at most four, for the glyphs on the list row. */
+    val families: List<MovementFamily> = emptyList(),
+)
 
 /** Summaries for [programs], read in the background and updated when programs or exercises change. */
 @Composable
@@ -33,19 +41,20 @@ fun rememberProgramSummaries(
 ): Map<Long, ProgramSummary> {
     var summaries by remember { mutableStateOf(emptyMap<Long, ProgramSummary>()) }
     val context = androidx.compose.ui.platform.LocalContext.current
-    // History feeds the next run's values, so a finished workout updates the estimate.
-    val history by viewModel.history.collectAsState()
-    LaunchedEffect(programs, exercises, history) {
-        val preferences = io.github.gonbei774.calisthenicsmemory.data.WorkoutPreferences(context)
+    LaunchedEffect(programs, exercises) {
+        val preferences = WorkoutPreferences(context)
         val countdown = ProgramTimeEstimator.startCountdownSeconds(preferences)
-        val prefill = preferences.isPrefillPreviousRecordEnabled()
         val byId = exercises.associateBy { it.id }
         summaries = programs.associate { program ->
             val pes = viewModel.getProgramExercisesSync(program.id)
             val loops = viewModel.getProgramLoopsSync(program.id)
-            // The same sets and values the program's start screen will open with.
-            val seconds = ProgramTimeEstimator.estimateNextRunSeconds(pes, loops, byId, countdown, prefill, viewModel::getLatestSession)
-            program.id to ProgramSummary(pes.size, ProgramTimeEstimator.formatMinutes(seconds))
+            // The same sets the program's start screen opens with.
+            val seconds = ProgramTimeEstimator.estimateSeconds(pes, loops, byId, countdown)
+            val families = pes.mapNotNull { pe ->
+                byId[pe.exerciseId]?.catalogId?.let { Catalogue.step(it) }
+                    ?.let { Catalogue.chain(it.chainId) }?.pattern?.family()
+            }.distinct().take(4)
+            program.id to ProgramSummary(pes.size, ProgramTimeEstimator.formatMinutes(seconds), families)
         }
     }
     return summaries

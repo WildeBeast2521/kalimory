@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory
 
+import android.view.KeyEvent
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
@@ -64,7 +65,7 @@ class CrashReportOfferTest {
         crashEarlier()
         launch()
         rule.waitUntil(STARTUP_TIMEOUT_MS) { offerShown() }
-        InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK)
+        InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
         rule.waitUntil(STARTUP_TIMEOUT_MS) { !offerShown() }
         assertEquals(1, reports.pending().size)
     }

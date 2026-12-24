@@ -1,5 +1,13 @@
 package io.github.gonbei774.calisthenicsmemory
 
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.ComposeTimeoutException
+import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.hasClickAction
@@ -11,6 +19,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -160,12 +169,12 @@ class UnifiedWorkoutFlowTest {
                 rule.waitUntil(6_000) { present() }
                 rule.onNode(row).performClick()
                 return
-            } catch (_: androidx.compose.ui.test.ComposeTimeoutException) {
+            } catch (_: ComposeTimeoutException) {
                 // Try the click again.
             }
         }
-        val onScreen = rule.onAllNodes(androidx.compose.ui.test.SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsProperties.Text), useUnmergedTree = true)
-            .fetchSemanticsNodes().flatMap { it.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.Text).orEmpty().map { t -> t.text } }
+        val onScreen = rule.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Text), useUnmergedTree = true)
+            .fetchSemanticsNodes().flatMap { it.config.getOrNull(SemanticsProperties.Text).orEmpty().map { t -> t.text } }
         throw AssertionError("No clickable '$label' after opening the Start sheet. Texts on screen: $onScreen")
     }
 
@@ -176,18 +185,28 @@ class UnifiedWorkoutFlowTest {
         waitForText(exerciseName)
         rule.onNodeWithText(exerciseName).performClick()
         // Sets and targets start blank; this fills them from the exercise (2 sets of 3 reps).
+        waitForText(text(R.string.workout_more_options))
+        rule.onNodeWithText(text(R.string.workout_more_options)).performScrollTo().performClick()
         waitForText(text(R.string.apply_exercise_settings))
         rule.onNodeWithText(text(R.string.apply_exercise_settings)).performScrollTo().performClick()
         rule.onNodeWithText(text(R.string.start_workout)).performClick()
     }
 
+    /** The set's main button reads Done, or Finish on the last set. */
+    private fun doneButton() = hasClickAction() and (hasText(text(R.string.summary_done)) or hasText(text(R.string.workout_finish)))
+
+    private fun waitForDone() = rule.waitUntil(TIMEOUT_MS) { rule.onAllNodes(doneButton()).fetchSemanticsNodes().isNotEmpty() }
+
     /** Finishes the set on screen with the Complete button and saves it at its target value. */
     private fun completeSet() {
-        waitForText(COMPLETE, substring = true)
-        rule.onNodeWithText(COMPLETE, substring = true).performClick()
+        waitForDone()
+        rule.onNode(doneButton()).performClick()
         // The counter may still be at 0; a set saved without a value counts as not done.
-        rule.onNode(hasText(SET_TO_TARGET, substring = true) and hasAnyAncestor(isDialog())).performClick()
-        rule.onNode(hasText(text(R.string.save)) and hasAnyAncestor(isDialog())).performClick()
+        // Every exercise here targets 3 reps; one semantics step moves one rep.
+        repeat(3) { rule.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.SetProgress)).performSemanticsAction(SemanticsActions.SetProgress) { it(3f) } }
+        rule.onNodeWithText(text(R.string.workout_save_set)).performClick()
+        // The main button ignores a second tap within 600 ms of the last, so a scripted run waits as a person would.
+        Thread.sleep(700)
     }
 
     /** Opens the program or interval screen from its due to-do on Today, as a user would. */
@@ -230,8 +249,13 @@ class UnifiedWorkoutFlowTest {
     @Test
     fun aSkippedSetIsSavedAsSkippedAndTheNextOneStillRuns() = runBlocking {
         startSingleWorkout()
+        // Skip is in the workout menu.
+        waitForDone()
+        rule.onNodeWithContentDescription(text(R.string.workout_options)).performClick()
         waitForText(text(R.string.skip_set_button))
         rule.onNodeWithText(text(R.string.skip_set_button)).performClick()
+        // Wait for the second set to be on screen, so the Complete tap cannot land on the set just skipped.
+        waitForText("Set 2/2", substring = true)
         completeSet()
         waitForText(text(R.string.record_button))
         rule.onNodeWithText(text(R.string.record_button)).performClick()
@@ -245,7 +269,7 @@ class UnifiedWorkoutFlowTest {
     fun singleWorkoutSurvivesRecreationThroughTheResumeOffer() = runBlocking {
         startSingleWorkout()
         completeSet()
-        waitForText(COMPLETE, substring = true)
+        waitForDone()
 
         // The activity is recreated mid-workout; the screen state is gone but the checkpoint is not.
         scenario.recreate()
@@ -265,7 +289,10 @@ class UnifiedWorkoutFlowTest {
         startSingleWorkout()
         completeSet()
         pressBack()
-        rule.onNode(hasText(text(R.string.exit_workout_confirm)) and hasAnyAncestor(isDialog())).performClick()
+        // Back asks what to do (the leave sheet); discarding then asks once more.
+        waitForText(text(R.string.workout_discard))
+        rule.onNodeWithText(text(R.string.workout_discard)).performClick()
+        rule.onNode(hasText(text(R.string.workout_discard)) and hasAnyAncestor(isDialog())).performClick()
         // Back on the Train destination, with nothing saved.
         rule.waitUntil(TIMEOUT_MS) { rule.onAllNodes(hasTestTag(PRIMARY_NAVIGATION_BAR_TAG)).fetchSemanticsNodes().isNotEmpty() }
 
@@ -298,7 +325,7 @@ class UnifiedWorkoutFlowTest {
         waitForText(text(R.string.start_workout))
         rule.onNodeWithText(text(R.string.start_workout)).performClick()
         completeSet()
-        waitForText(COMPLETE, substring = true)
+        waitForDone()
 
         scenario.recreate()
         waitForText(text(R.string.interval_resume_title))
@@ -313,16 +340,13 @@ class UnifiedWorkoutFlowTest {
     }
 
     @Test
-    fun pastWorkoutIsRecordedAsEnteredWithoutTickingSets() = runBlocking {
+    fun pastWorkoutIsRecordedAsEntered() = runBlocking {
         launchAndOpenStartSheet()
         clickSheetRow(text(R.string.home_record))
         waitForText(exerciseName)
         rule.onNodeWithText(exerciseName).performClick()
-        // Fills 2 sets of 3 reps from the exercise; no set is ticked as done.
-        waitForText(text(R.string.apply_exercise_settings))
-        rule.onNodeWithText(text(R.string.apply_exercise_settings)).performClick()
-        rule.onNode(hasScrollAction()).performScrollToNode(hasText(text(R.string.record_button)))
-        rule.onNodeWithText(text(R.string.record_button)).performClick()
+        typeTwoSetsOfThree()
+        rule.onNodeWithText(text(R.string.record_save_workout)).performClick()
 
         rule.waitUntil(TIMEOUT_MS) { runBlocking { newSessions().isNotEmpty() } }
         val session = newSessions().single()
@@ -337,15 +361,16 @@ class UnifiedWorkoutFlowTest {
         launchAndOpenStartSheet()
         clickSheetRow(text(R.string.home_record))
         repeat(2) { round ->
+            if (round == 1) {
+                rule.onNode(hasScrollAction()).performScrollToNode(hasText(text(R.string.record_add_exercise)))
+                press(rule.onNodeWithText(text(R.string.record_add_exercise)))
+                waitForText(text(R.string.select_exercise))
+            }
             waitForText(exerciseName)
             rule.onNodeWithText(exerciseName).performClick()
-            waitForText(text(R.string.apply_exercise_settings))
-            rule.onNodeWithText(text(R.string.apply_exercise_settings)).performClick()
-            // The first exercise is set aside; the second records the workout.
-            val action = text(if (round == 0) R.string.record_add_exercise else R.string.record_button)
-            rule.onNode(hasScrollAction()).performScrollToNode(hasText(action))
-            rule.onNodeWithText(action).performClick()
+            typeTwoSetsOfThree()
         }
+        rule.onNodeWithText(text(R.string.record_save_workout)).performClick()
 
         rule.waitUntil(TIMEOUT_MS) { runBlocking { newSessions().isNotEmpty() } }
         val session = newSessions().single()
@@ -353,6 +378,40 @@ class UnifiedWorkoutFlowTest {
         val exercises = database.workoutSessionDao().sessionGraph(session.id)!!.exercises
         assertEquals(listOf(0, 1), exercises.map { it.first.orderIndex })
         assertEquals(listOf(listOf(3, 3), listOf(3, 3)), exercises.map { (_, sets) -> sets.map { it.repetitions } })
+    }
+
+    /** Types 3 into both of the exercise's sets; it plans two, so its entry opens with two. */
+    private fun typeTwoSetsOfThree() {
+        waitForText(text(R.string.record_save_workout))
+        // "Add exercise" closes the list, so the newest entry's two fields are then the last two on screen.
+        rule.onNode(hasScrollAction()).performScrollToNode(hasText(text(R.string.record_add_exercise)))
+        val fields = rule.onAllNodes(hasSetTextAction())
+        val count = fields.fetchSemanticsNodes().size
+        fields[count - 2].performTextInput("3")
+        fields[count - 1].performTextInput("3")
+    }
+
+    /** The button's own action: the keyboard opened by typing may cover where a touch would land. */
+    private fun press(button: SemanticsNodeInteraction) = button.performSemanticsAction(SemanticsActions.OnClick)
+
+    @Test
+    fun aDiscardedIntervalLeavesNothingToResume(): Unit = runBlocking {
+        // Long enough to still be running when it is left.
+        database.intervalProgramDao().update(database.intervalProgramDao().getProgramById(intervalProgramId)!!.copy(workSeconds = 60))
+        openFromToday(TodoTask.TYPE_INTERVAL, intervalProgramId, intervalName())
+        waitForText(text(R.string.start_workout))
+        rule.onNodeWithText(text(R.string.start_workout)).performClick()
+        val saved = File(context.filesDir, INTERVAL_CHECKPOINT_FILE)
+        rule.waitUntil(INTERVAL_TIMEOUT_MS) { saved.exists() }
+
+        pressBack()
+        rule.onNodeWithText(text(R.string.workout_discard)).performClick()
+        rule.onNode(hasText(text(R.string.workout_discard)) and hasClickAction() and hasAnyAncestor(isDialog())).performClick()
+
+        rule.waitForIdle()
+        // Writes are queued on their own thread, so give a late one time to land.
+        Thread.sleep(500)
+        assertEquals(false, saved.exists())
     }
 
     @Test
@@ -376,7 +435,5 @@ class UnifiedWorkoutFlowTest {
     private companion object {
         const val TIMEOUT_MS = 15_000L
         const val INTERVAL_TIMEOUT_MS = 60_000L
-        const val COMPLETE = "Complete ("
-        const val SET_TO_TARGET = "Set to target"
     }
 }

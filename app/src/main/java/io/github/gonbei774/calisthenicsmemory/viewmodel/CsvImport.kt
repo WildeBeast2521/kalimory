@@ -1,14 +1,14 @@
 package io.github.gonbei774.calisthenicsmemory.viewmodel
 
 /**
- * CSVインポートのモード
+ * CSV import mode.
  */
 enum class CsvImportMode {
-    MERGE      // 既存データに追加（マージ）
+    MERGE      // Add to the existing data (merge).
 }
 
 /**
- * CSV種類（型安全なenum）
+ * CSV kind.
  */
 enum class CsvType {
     GROUPS,
@@ -18,7 +18,7 @@ enum class CsvType {
 }
 
 /**
- * CSVインポートレポート用データクラス
+ * CSV import report.
  */
 data class CsvImportReport(
     val type: CsvType,
@@ -27,5 +27,5 @@ data class CsvImportReport(
     val errorCount: Int,
     val skippedItems: List<ImportIssue>,
     val errors: List<ImportIssue>,
-    val groupsCreatedCount: Int = 0  // 種目インポート時に自動作成されたグループ数
+    val groupsCreatedCount: Int = 0  // Groups created while importing exercises.
 )

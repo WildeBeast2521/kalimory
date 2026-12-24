@@ -1,10 +1,10 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.common
 
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalDestructiveButton
+
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
+
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
@@ -28,12 +28,9 @@ fun ConfirmDeleteDialog(
         title = { Text(title) },
         text = { Text(message) },
         confirmButton = {
-            Button(
-                onClick = onConfirm,
-                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error, contentColor = MaterialTheme.colorScheme.onError),
-            ) { Text(confirmLabel) }
+            KalDestructiveButton(confirmLabel, onConfirm)
         },
-        dismissButton = { OutlinedButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+        dismissButton = { KalOutlinedButton(stringResource(R.string.cancel), onDismiss) },
     )
 }
 
@@ -45,11 +42,8 @@ fun DiscardDialog(onDiscard: () -> Unit, onKeepEditing: () -> Unit) {
         title = { Text(stringResource(R.string.discard_changes_title)) },
         text = { Text(stringResource(R.string.discard_changes_message)) },
         confirmButton = {
-            Button(
-                onClick = onDiscard,
-                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error, contentColor = MaterialTheme.colorScheme.onError),
-            ) { Text(stringResource(R.string.discard)) }
+            KalDestructiveButton(stringResource(R.string.discard), onDiscard)
         },
-        dismissButton = { OutlinedButton(onClick = onKeepEditing) { Text(stringResource(R.string.keep_editing)) } },
+        dismissButton = { KalOutlinedButton(stringResource(R.string.keep_editing), onKeepEditing) },
     )
 }

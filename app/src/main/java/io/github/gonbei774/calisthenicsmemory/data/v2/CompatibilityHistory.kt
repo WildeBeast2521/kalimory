@@ -32,7 +32,7 @@ data class HistorySet(
     val sessionExerciseId: Long? = null,
     /** The v2 workout this set belongs to; null for legacy rows. */
     val workoutSessionId: Long? = null,
-    /** The user marked this set as a warm-up (ADR 0012); always false for legacy rows. */
+    /** The user marked this set as a warm-up; always false for legacy rows. */
     val warmUp: Boolean = false,
     /** The user's effort rating, 0..[Effort.MAX_EFFORT_LEFT]; null when not rated, and for legacy rows. */
     val effortLeft: Int? = null,
@@ -80,7 +80,7 @@ data class V2HistoryRow(
 )
 
 /**
- * The compatibility read path (ADR 0003, stage 4): legacy records plus v2-only
+ * The compatibility read path: legacy records plus v2-only
  * workouts, each set shown once. Converted legacy records are shown from the legacy
  * table, and their v2 copies (which carry legacyTrainingRecordId) are excluded, so
  * turning v2 on or off never hides or duplicates history.

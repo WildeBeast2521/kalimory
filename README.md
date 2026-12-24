@@ -8,32 +8,32 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Android-8.0%2B-2F6B5E?style=for-the-badge&logo=android&logoColor=white" alt="Android 8.0 or later">
-  <img src="https://img.shields.io/badge/Internet-none-2F6B5E?style=for-the-badge" alt="No internet permission">
-  <img src="https://img.shields.io/badge/Tracking-zero-2F6B5E?style=for-the-badge" alt="No tracking">
-  <img src="https://img.shields.io/badge/Languages-10-B07A22?style=for-the-badge&logo=googletranslate&logoColor=white" alt="Ten languages">
-  <a href="https://hosted.weblate.org/engage/kalimory/"><img src="https://img.shields.io/weblate/progress/kalimory?server=https%3A%2F%2Fhosted.weblate.org&style=for-the-badge&label=Translated&color=B07A22&logo=weblate&logoColor=white" alt="Translation status on Hosted Weblate"></a>
-  <img src="https://img.shields.io/badge/License-GPL--3.0-B07A22?style=for-the-badge&logo=gnu&logoColor=white" alt="License: GPL-3.0">
+  <img src="https://img.shields.io/badge/Android-8.0%2B-A63B00?style=for-the-badge&logo=android&logoColor=white" alt="Android 8.0 or later">
+  <img src="https://img.shields.io/badge/Internet-none-A63B00?style=for-the-badge" alt="No internet permission">
+  <img src="https://img.shields.io/badge/Tracking-zero-A63B00?style=for-the-badge" alt="No tracking">
+  <img src="https://img.shields.io/badge/Languages-10-006781?style=for-the-badge&logo=googletranslate&logoColor=white" alt="Ten languages">
+  <a href="https://hosted.weblate.org/engage/kalimory/"><img src="https://img.shields.io/weblate/progress/kalimory?server=https%3A%2F%2Fhosted.weblate.org&style=for-the-badge&label=Translated&color=006781&logo=weblate&logoColor=white" alt="Translation status on Hosted Weblate"></a>
+  <img src="https://img.shields.io/badge/License-GPL--3.0-006781?style=for-the-badge&logo=gnu&logoColor=white" alt="License: GPL-3.0">
 </p>
 
 <p align="center">
   <b>Kalimory</b> plans your bodyweight training, runs it with you, and remembers every set.<br>
-  It guides you up 54 progression chains, from the wall push-up to the planche, and never locks a thing.
+  It has 54 progressions, from the wall push-up to the planche, and every step is open from the start.
 </p>
 
 <p align="center">
   <a href="#download">Download</a> ·
+  <a href="#workout">A workout</a> ·
   <a href="#features">Features</a> ·
-  <a href="#screenshots">Screenshots</a> ·
   <a href="#progressions">Progressions</a> ·
+  <a href="#progress">Looking back</a> ·
   <a href="#privacy">Privacy</a> ·
-  <a href="docs/wiki/Home.md">User guide</a> ·
   <a href="#roadmap">Roadmap</a> ·
-  <a href="#building">Building</a>
+  <a href="docs/wiki/Home.md">User guide</a>
 </p>
 
 > [!IMPORTANT]
-> **Your training never leaves your phone.** Kalimory has no account, no ads, no analytics and no internet permission at all. Backups are files you keep.
+> **Kalimory has no internet permission.** There is no account, no ads and no analytics. Backups are files you keep.
 
 <h2 id="download">Download</h2>
 
@@ -42,63 +42,74 @@
   <a href="https://github.com/WildeBeast2521/kalimory/releases/latest"><img src="https://raw.githubusercontent.com/Kunzisoft/Github-badge/main/get-it-on-github.png" height="80" alt="Get it on GitHub"></a>
 </p>
 
-<h3 id="requirements">Requirements</h3>
+<p align="center">Android 8.0 (Oreo) or later.</p>
 
-Android 8.0 (Oreo) or later.
+<h2 id="workout">A workout, from two metres away</h2>
 
-<h2 id="features">Features</h2>
-
-<table>
-  <tr>
-    <td width="50%" valign="top"><img src=".github/readme/icon-today.svg" width="40" align="left" alt="">&nbsp;<b>Today</b><br>&nbsp;This week at a glance with a weekly review, what is due, the next program in your rotation, and a suggestion for what to train next.</td>
-    <td width="50%" valign="top"><img src=".github/readme/icon-timer.svg" width="40" align="left" alt="">&nbsp;<b>Guided workouts</b><br>&nbsp;Rep counting, timers for timed sets and rests, programs, supersets and intervals, with optional spoken cues. Timers keep going with the screen off. Starter programs, weekday or rotation schedules, a home-screen widget, a Quick Settings rest timer and printing a program as a PDF round it out.</td>
-  </tr>
-  <tr>
-    <td valign="top"><img src=".github/readme/icon-stairs.svg" width="40" align="left" alt="">&nbsp;<b>325 steps in 54 chains and 6 warm-up groups</b><br>&nbsp;Form cues, a muscle map, the equipment each needs, and clear standards to start and move on.</td>
-    <td valign="top"><img src=".github/readme/icon-insights.svg" width="40" align="left" alt="">&nbsp;<b>Progressions</b><br>&nbsp;Where you stand in each chain, how close you are to the next step, and when you got there.</td>
-  </tr>
-  <tr>
-    <td valign="top"><img src=".github/readme/icon-history.svg" width="40" align="left" alt="">&nbsp;<b>History that lasts</b><br>&nbsp;A calendar, lists, graphs and personal bests, and a body map of the sets each muscle got. Log past workouts with several exercises at once.</td>
-    <td valign="top"><img src=".github/readme/icon-download.svg" width="40" align="left" alt="">&nbsp;<b>Your data, your files</b><br>&nbsp;Full JSON backups, CSV import and export, imports from Strong, Hevy and FitNotes, and recovery files if the database is ever damaged.</td>
-  </tr>
-  <tr>
-    <td valign="top"><img src=".github/readme/icon-translate.svg" width="40" align="left" alt="">&nbsp;<b>Ten languages</b><br>&nbsp;English, Arabic, Chinese, French, German, Italian, Japanese, Russian, Spanish and Ukrainian.</td>
-    <td valign="top"><img src=".github/readme/icon-palette.svg" width="40" align="left" alt="">&nbsp;<b>Calm by design</b><br>&nbsp;Light, dark and true-black AMOLED themes, and optional wallpaper colours.</td>
-  </tr>
-</table>
-
-<h2 id="screenshots">Screenshots</h2>
+The phone is usually on the floor while you train, so the screen is built to be read from there.
 
 <table>
   <tr>
-    <td width="25%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/screens/today-dark.png"><img src=".github/readme/screens/today-light.png" width="100%" alt="Today: this week, what is due and a start button"></picture><br><sub>Today</sub></td>
-    <td width="25%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/screens/review-dark.png"><img src=".github/readme/screens/review-light.png" width="100%" alt="Weekly review: days trained, sets by movement and new bests"></picture><br><sub>Weekly review</sub></td>
-    <td width="25%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/screens/bodymap-dark.png"><img src=".github/readme/screens/bodymap-light.png" width="100%" alt="Body map: sets per muscle on a front and back figure"></picture><br><sub>Body map</sub></td>
-    <td width="25%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/screens/rest-dark.png"><img src=".github/readme/screens/rest-light.png" width="100%" alt="Workout: the rest timer between sets"></picture><br><sub>Workout</sub></td>
+    <td width="33%" align="center" valign="middle"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/screens/work-dark.png"><img src=".github/readme/screens/work-light.png" width="100%" alt="A set of push-ups: the count inside an orange ring, with a Done button below"></picture></td>
+    <td width="33%" align="center" valign="middle"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/screens/recover-dark.png"><img src=".github/readme/screens/recover-light.png" width="100%" alt="The rest after it: the time left inside a blue ring, with a Skip rest button below"></picture></td>
+    <td width="33%" align="center" valign="middle"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/cairn-dark.png"><img src=".github/readme/cairn-light.png" width="140" alt="A pile of stones: a hollow one at the bottom, four filled ones, and a gold one on top"></picture></td>
   </tr>
   <tr>
-    <td width="25%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/screens/progressions-dark.png"><img src=".github/readme/screens/progressions-light.png" width="100%" alt="Progressions: where you stand in each chain"></picture><br><sub>Progressions</sub></td>
-    <td width="25%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/screens/chain-dark.png"><img src=".github/readme/screens/chain-light.png" width="100%" alt="Chain: every step from easiest to hardest"></picture><br><sub>Chain</sub></td>
-    <td width="25%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/screens/step-dark.png"><img src=".github/readme/screens/step-light.png" width="100%" alt="Step: form cues and the muscles it works"></picture><br><sub>Step</sub></td>
-    <td width="25%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/screens/calendar-dark.png"><img src=".github/readme/screens/calendar-light.png" width="100%" alt="History: the week, its sets and exercises"></picture><br><sub>History</sub></td>
+    <td valign="top"><b>Ember for work.</b> The screen is warm during a set. The number is the biggest thing on it, and Done is at the bottom, where your thumb is.</td>
+    <td valign="top"><b>Glacier for rest.</b> The whole screen turns cool. Add or take off 15 seconds, or skip the rest.</td>
+    <td valign="top"><b>A stone for every set.</b> Each finished set adds a stone to the cairn. A warm-up is hollow and a personal best is gold.</td>
   </tr>
 </table>
 
-<p align="center"><sub>Shown with made-up training data. Light or dark follows your GitHub theme.</sub></p>
+The phase is also written out, and sounds mark it, so you never have to rely on colour. Timers keep going with the screen off.
+
+<h2 id="features">What it does</h2>
+
+<table>
+  <tr>
+    <td width="60" align="center"><img src=".github/readme/icon-today.svg" width="40" alt=""></td>
+    <td><b>Plans your week.</b> Today shows what is due and the next program in your rotation. Repeat a To Do on weekdays or on a cycle of days, or start from the home-screen widget.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src=".github/readme/icon-timer.svg" width="40" alt=""></td>
+    <td><b>Runs the workout.</b> Single exercises, programs, supersets, loops and intervals. Count reps by tapping, let a timer set the pace, or do not count at all. Spoken cues are optional.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src=".github/readme/icon-stairs.svg" width="40" alt=""></td>
+    <td><b>Shows the next step.</b> Suggestions say why they were made, and nothing changes until you choose it.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src=".github/readme/icon-insights.svg" width="40" alt=""></td>
+    <td><b>Keeps your history.</b> A calendar, lists, graphs, personal bests, a weekly review, a year view and a body map. You can log past workouts too.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src=".github/readme/icon-download.svg" width="40" alt=""></td>
+    <td><b>Leaves the data with you.</b> JSON backups by hand or once a day into a folder you choose, CSV import and export, and imports from Strong, Hevy and FitNotes.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src=".github/readme/icon-palette.svg" width="40" alt=""></td>
+    <td><b>Fits your eyes and your phone.</b> Light, dark and true-black themes, wallpaper colours, a contrast setting and reduced motion. Workouts also run in landscape, and wide screens get their own layout.</td>
+  </tr>
+</table>
+
+The app is in English, Arabic, Chinese, French, German, Italian, Japanese, Russian, Spanish and Ukrainian. The [user guide](docs/wiki/Home.md) explains each part.
 
 <h2 id="progressions">Progressions</h2>
 
-Every exercise in the catalogue belongs to a chain of steps, each harder than the last. Train a step until a session meets its move-on standard, and Kalimory suggests the next one. Skills such as the muscle-up and the planche show the steps they build on. Every step is open to you from the start.
+The catalogue has 325 steps in 54 progressions and 6 groups for warming up and stretching. Each step has form cues, a muscle map, the equipment it needs, and a standard to start and to move on.
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/chain-dark.svg">
-    <img src=".github/readme/chain-light.svg" width="100%" alt="The Push-up chain: eight steps from wall push-up to one-arm push-up, with a marker on the current step">
-  </picture>
-</p>
+When a session meets the standard, Kalimory suggests the next step. Skills such as the muscle-up and the planche show the steps they build on. Nothing is locked.
+
+<table>
+  <tr>
+    <td width="33%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/screens/progressions-dark.png"><img src=".github/readme/screens/progressions-light.png" width="100%" alt="Climb: each progression as a line of steps, with a stone on the current one"></picture><br><sub>Climb: where you stand</sub></td>
+    <td width="33%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/screens/chain-dark.png"><img src=".github/readme/screens/chain-light.png" width="100%" alt="The Push-up progression: when each step was reached, and the steps in order"></picture><br><sub>One progression</sub></td>
+    <td width="33%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/screens/step-dark.png"><img src=".github/readme/screens/step-light.png" width="100%" alt="One step: form cues and the muscles it works"></picture><br><sub>One step</sub></td>
+  </tr>
+</table>
 
 <details>
-<summary><b>All 54 chains</b></summary>
+<summary><b>All 54 progressions</b></summary>
 <br>
 
 | Push | Pull | Legs | Core | Conditioning | Mobility | Balance |
@@ -118,24 +129,36 @@ Every exercise in the catalogue belongs to a chain of steps, each harder than th
 |  |  | One-leg squat path |  |  |  |  |
 |  |  | Hamstring curl |  |  |  |  |
 
-**1.5 Your own pace** (released in 1.5.0)
-
-- [x] Timed sets that count up and wait for you to start
-- [x] To Do entries on a cycle of days
-- [x] Automatic backups to a folder you choose
-
 </details>
 
-<h2 id="privacy">Privacy</h2>
+<h2 id="progress">Looking back</h2>
 
 <table>
   <tr>
-    <td width="50%" valign="top"><img src=".github/readme/icon-wifi_off.svg" width="40" align="left" alt="">&nbsp;<b>No internet permission</b><br>&nbsp;The app cannot send anything anywhere. No account, no ads, no analytics and no automatic crash reporting.</td>
-    <td width="50%" valign="top"><img src=".github/readme/icon-lock.svg" width="40" align="left" alt="">&nbsp;<b>Only what workouts need</b><br>&nbsp;<code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_SPECIAL_USE</code> and <code>WAKE_LOCK</code> keep timers running with the screen off; <code>FLASHLIGHT</code> can blink with the workout's sounds; <code>VIBRATE</code> gives a short vibration with the last countdown beeps and when a set is done; <code>POST_NOTIFICATIONS</code> shows the running timer, and is asked for only when your first workout opens.</td>
+    <td width="25%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/screens/today-dark.png"><img src=".github/readme/screens/today-light.png" width="100%" alt="Today: the week with a cairn under each trained day, and the next program"></picture><br><sub>Today</sub></td>
+    <td width="25%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/screens/calendar-dark.png"><img src=".github/readme/screens/calendar-light.png" width="100%" alt="Progress: a month with a cairn and the number of sets on each trained day"></picture><br><sub>Progress</sub></td>
+    <td width="25%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/screens/review-dark.png"><img src=".github/readme/screens/review-light.png" width="100%" alt="Weekly review: days, sets and sets by movement, compared with last week"></picture><br><sub>Weekly review</sub></td>
+    <td width="25%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/screens/bodymap-dark.png"><img src=".github/readme/screens/bodymap-light.png" width="100%" alt="Body map: sets per muscle on a front and back figure"></picture><br><sub>Body map</sub></td>
   </tr>
 </table>
 
-More in the [Privacy](docs/wiki/Privacy.md) and [Backups](docs/wiki/Backups-and-Your-Data.md) pages of the user guide.
+A missed day is shown as a day without training. There are no streaks to break.
+
+<p align="center"><sub>All screenshots use made-up training data. Light or dark follows your GitHub theme.</sub></p>
+
+<h2 id="privacy">Privacy</h2>
+
+The app cannot go online, so it cannot send your training anywhere. A crash report stays on the phone unless you share it. These are all the permissions it asks for:
+
+| Permission | Why |
+|:---|:---|
+| `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE`, `WAKE_LOCK` | Keep workout timers running with the screen off |
+| `POST_NOTIFICATIONS` | Shows the running timer. Android 13 and later asks when your first workout opens, and the app works without it |
+| `VIBRATE` | A short vibration with the last countdown beeps and when a set is done |
+| `FLASHLIGHT` | Blinks the camera light with the workout's sounds, if you turn that on |
+| `RECEIVE_BOOT_COMPLETED` | Sets the daily automatic backup running again after a restart, if you turned it on |
+
+Android's own device backup may include the app's data if you use it. The [Privacy](docs/wiki/Privacy.md) and [Backups](docs/wiki/Backups-and-Your-Data.md) pages have the details.
 
 <h2 id="roadmap">Roadmap</h2>
 
@@ -211,29 +234,37 @@ request that did it.
 - [x] Print or save a program as PDF
 - [x] To Do entries that hold several items
 
-</details>
+**1.5 Your own pace** (released in 1.5.0)
 
-Accounts, sync servers, cloud backup, ads and AI coaching are not planned.
+- [x] Timed sets that count up and wait for you to start
+- [x] To Do entries on a cycle of days
+- [x] Automatic backups to a folder you choose
+
+</details>
 
 <h2 id="building">Building</h2>
 
-Requires JDK 17 or later and the Android SDK.
+You need JDK 17 or later and the Android SDK.
 
 ```bash
 ./gradlew assembleDebug
 ```
 
-The full local check, run before every merge, is in [CONTRIBUTING.md](CONTRIBUTING.md).
+[CONTRIBUTING.md](CONTRIBUTING.md) has the full check that runs before a merge. [docs/ux.md](docs/ux.md) describes how the app behaves and why.
 
 ## Contributing
 
-Bug reports, catalogue corrections and ideas are welcome through the issue templates. Translations are made on [Hosted Weblate](https://hosted.weblate.org/engage/kalimory/), where anyone can correct or review the text in their language without touching Git; Weblate sends the changes here as pull requests. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md), and security problems are reported privately as described in [SECURITY.md](SECURITY.md).
+Bug reports, catalogue corrections and ideas are welcome through the issue templates. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+
+Translations are made on [Hosted Weblate](https://hosted.weblate.org/engage/kalimory/), where anyone can correct the text in their language without using Git.
+
+Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md). Report security problems privately, as described in [SECURITY.md](SECURITY.md).
 
 ## Credits
 
 Kalimory began as a fork of [Calisthenics Memory by Gonbei774](https://codeberg.org/Gonbei774/CalisthenicsMemory), whose work and history are kept in this repository. It has since been substantially redesigned and extended. Thanks also to the original project's translators.
 
-The muscle map outlines come from react-body-highlighter (MIT), and the icons are Material Symbols (Apache-2.0). See [Credits and sources](docs/wiki/Credits.md).
+The muscle map outlines come from react-body-highlighter (MIT), the icons are Material Symbols (Apache-2.0), and the typeface is Roboto Flex (OFL 1.1). See [Credits and sources](docs/wiki/Credits.md).
 
 ## License
 

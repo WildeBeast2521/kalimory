@@ -22,7 +22,7 @@ Not used:
 
 ## Fonts and icons
 
-- **Onest** (SIL Open Font License 1.1) is the app's typeface. The README images draw their text from it.
+- **Roboto Flex** (SIL Open Font License 1.1) is the app's typeface.
 - **Material Symbols Rounded** (Apache-2.0) supply the app's icons and the README's feature icons.
 - The launcher icon, The Climb, was made for this project.
 

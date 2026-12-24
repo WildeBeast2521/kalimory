@@ -10,7 +10,7 @@ import java.time.LocalTime
 import java.time.ZoneId
 import java.time.ZonedDateTime
 
-/** How saved workouts read into the editor (ADR 0009). */
+/** How saved workouts read into the editor. */
 class WorkoutEditorDraftTest {
     private val zone = ZoneId.of("Asia/Kolkata")
     private val start = ZonedDateTime.of(2026, 3, 2, 7, 30, 42, 0, zone).toInstant().toEpochMilli()

@@ -3,7 +3,7 @@ package io.github.gonbei774.calisthenicsmemory.data
 import java.time.LocalDate
 
 /**
- * Body weight and the load it adds to an exercise (ADR 0016). Pure: the same list gives the same
+ * Body weight and the load it adds to an exercise. Pure: the same list gives the same
  * answer every time, so adding a past weight fixes past volume.
  */
 object BodyWeightLoad {

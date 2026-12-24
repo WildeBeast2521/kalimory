@@ -1,146 +1,124 @@
 package io.github.gonbei774.calisthenicsmemory.ui
 
+import io.github.gonbei774.calisthenicsmemory.viewmodel.CommunityShareImportReport
+import io.github.gonbei774.calisthenicsmemory.viewmodel.ImportIssue
+
 /**
- * ViewModel から UI へのメッセージを表現する Sealed Class
+ * A message from the ViewModel to the UI.
  *
- * ViewModelはApplication Contextを使用するため、言語変更に追従しない問題がある。
- * このクラスを使用することで、メッセージの「意図」をViewModelからUIに渡し、
- * UI層（Activity/Compose）で現在の言語に応じた文字列リソースを取得できる。
+ * A ViewModel only has the application Context, which does not follow a language change,
+ * so it passes what it means to say,
+ * and the UI (Activity or Compose) reads the string in the current language.
  *
- * 利点:
- * - タイプセーフ: コンパイル時にエラー検出
- * - 言語追従: UI層で毎回リソースから取得するため、言語変更に即座に対応
- * - テスト容易: モックしやすい
- * - 拡張性: 将来的にアクション付きSnackbarにも対応可能
+ * Benefits:
+ * - type safe: mistakes show at compile time
+ * - follows the language: resources are read in the UI each time
+ * - easy to test
+ * - can grow snackbar actions later
  */
 sealed class UiMessage {
 
-    // ===== Exercise 関連 =====
+    // ===== Exercise =====
 
-    /** 種目が追加された */
     object ExerciseAdded : UiMessage()
 
-    /** 種目が更新された */
     object ExerciseUpdated : UiMessage()
 
-    /** 種目が削除された */
     object ExerciseDeleted : UiMessage()
 
-    /** 種目が既に存在する */
     object ExerciseAlreadyExists : UiMessage()
 
-    /** 種目名とタイプの組み合わせが既に登録されている */
+    /** The name and type pair is already registered. */
     data class AlreadyRegistered(val name: String, val type: String) : UiMessage()
 
-    /** 種目名とタイプの組み合わせが既に使用されている */
+    /** The name and type pair is already in use. */
     data class AlreadyInUse(val name: String, val type: String) : UiMessage()
 
-    // ===== Record 関連 =====
+    // ===== Records =====
 
-    /** セットが記録された */
     data class SetsRecorded(val count: Int) : UiMessage()
 
-    /** 記録が更新された */
     object RecordUpdated : UiMessage()
 
-    /** 記録が削除された */
     object RecordDeleted : UiMessage()
 
-    // ===== Group 関連 =====
+    // ===== Groups =====
 
-    /** グループが作成された */
     object GroupCreated : UiMessage()
 
-    /** グループがリネームされた */
     object GroupRenamed : UiMessage()
 
-    /** グループが削除された */
     object GroupDeleted : UiMessage()
 
-    /** グループが既に存在する */
     object GroupAlreadyExists : UiMessage()
 
-    // ===== Export/Import 関連 =====
+    // ===== Export and import =====
 
-    /** エクスポート完了 */
     data class ExportComplete(
         val groupCount: Int,
         val exerciseCount: Int,
         val setCount: Int
     ) : UiMessage()
 
-    /** インポート完了 */
     data class ImportComplete(
         val groupCount: Int,
         val exerciseCount: Int,
         val setCount: Int
     ) : UiMessage()
 
-    /** エクスポートエラー */
     data class ExportError(val errorMessage: String) : UiMessage()
 
-    /** インポートエラー */
     data class ImportError(val errorMessage: String) : UiMessage()
 
-    // ===== CSV 関連 =====
+    // ===== CSV =====
 
-    /** CSVエクスポート成功（グループ/種目） */
+    /** CSV export of groups and exercises succeeded. */
     data class CsvExportSuccess(val type: String, val count: Int) : UiMessage()
 
-    /** CSVテンプレートがエクスポートされた */
     data class CsvTemplateExported(val exerciseCount: Int) : UiMessage()
 
-    /** CSVが空 */
     object CsvEmpty : UiMessage()
 
-    /** CSVインポート成功 */
     data class CsvImportSuccess(val successCount: Int) : UiMessage()
 
-    /** CSVインポート部分的成功 */
+    /** CSV import partly succeeded. */
     data class CsvImportPartial(val successCount: Int, val errorCount: Int) : UiMessage()
 
-    // ===== バックアップ関連 =====
+    // ===== Backup =====
 
-    /** バックアップ保存成功 */
     object BackupSaved : UiMessage()
 
-    /** バックアップ失敗 */
     object BackupFailed : UiMessage()
 
-    // ===== クリップボード =====
+    // ===== Clipboard =====
 
-    /** クリップボードにコピーされた */
     object CopiedToClipboard : UiMessage()
 
-    // ===== Program 関連 =====
+    // ===== Programs =====
 
-    /** プログラムが複製された */
     object ProgramDuplicated : UiMessage()
     data class StarterAdded(val name: String) : UiMessage()
     object PrintUnavailable : UiMessage()
     object PrintFailed : UiMessage()
 
-    // ===== コミュニティシェア関連 =====
+    // ===== Community share =====
 
-    /** コミュニティシェア エクスポート完了 */
     data class CommunityShareExportComplete(
         val exerciseCount: Int,
         val programCount: Int,
         val intervalProgramCount: Int
     ) : UiMessage()
 
-    /** コミュニティシェア インポート完了 */
     data class CommunityShareImportComplete(
-        val report: io.github.gonbei774.calisthenicsmemory.viewmodel.CommunityShareImportReport
+        val report: CommunityShareImportReport
     ) : UiMessage()
 
-    /** コミュニティシェア インポートエラー */
-    data class CommunityShareImportError(val issue: io.github.gonbei774.calisthenicsmemory.viewmodel.ImportIssue) : UiMessage()
+    data class CommunityShareImportError(val issue: ImportIssue) : UiMessage()
 
-    /** ファイルサイズ超過 */
+    /** The file is too large. */
     data class FileTooLarge(val limitMb: Int) : UiMessage()
 
-    /** ファイル種別の誤り */
+    /** The wrong kind of file. */
     data class WrongFileType(val detected: String, val expected: String) : UiMessage()
 
     // ===== Catalogue =====
@@ -154,8 +132,7 @@ sealed class UiMessage {
     /** An exercise of that name is already linked to another step; nothing changed */
     data class CatalogueNameTaken(val name: String) : UiMessage()
 
-    // ===== エラー =====
+    // ===== Errors =====
 
-    /** 一般的なエラー */
     object ErrorOccurred : UiMessage()
 }

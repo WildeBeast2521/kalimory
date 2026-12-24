@@ -17,6 +17,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -24,7 +25,6 @@ import androidx.compose.ui.unit.dp
 import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.ui.components.targetText
-import io.github.gonbei774.calisthenicsmemory.ui.theme.Pink600
 
 /**
  * An exercise in a list where several are chosen (adding to a program, an interval or the To Do list): a
@@ -40,12 +40,13 @@ fun ExerciseCheckRow(
     showGroup: Boolean = false,
     // Already added where this list is going: shown ticked and not changeable, so it cannot be added twice.
     locked: Boolean = false,
+    shape: Shape = MaterialTheme.shapes.small,
 ) {
     val tag = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold)
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-        shape = MaterialTheme.shapes.small
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        shape = shape
     ) {
         Row(
             modifier = Modifier
@@ -82,7 +83,7 @@ fun ExerciseCheckRow(
                         Text(stringResource(R.string.legend_distance), style = tag, color = MaterialTheme.colorScheme.secondary)
                     }
                     if (exercise.assistanceTrackingEnabled) {
-                        Text(stringResource(R.string.legend_assistance), style = tag, color = Pink600)
+                        Text(stringResource(R.string.legend_assistance), style = tag, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
                 val sets = exercise.targetSets

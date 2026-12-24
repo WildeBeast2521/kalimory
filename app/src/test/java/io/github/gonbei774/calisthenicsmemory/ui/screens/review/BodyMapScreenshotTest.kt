@@ -4,6 +4,8 @@ import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onRoot
 import com.github.takahirom.roborazzi.captureRoboImage
+import io.github.gonbei774.calisthenicsmemory.data.catalogue.MuscleGroup
+import io.github.gonbei774.calisthenicsmemory.data.review.TrendSpan
 import io.github.gonbei774.calisthenicsmemory.ui.components.SharedComponentScreenshotTest.ScreenshotTheme
 import io.github.gonbei774.calisthenicsmemory.ui.screens.view.Period
 import io.github.gonbei774.calisthenicsmemory.ui.theme.CalisthenicsMemoryTheme
@@ -59,8 +61,8 @@ class BodyMapScreenshotTest(private val theme: ScreenshotTheme) {
                 BodyMapContent(
                     BodyMapSamples.week, weeks = 1.0, period = Period.OneWeek, onPeriod = {}, view = BodyMapView.TREND,
                     trend = TrendUi(
-                        io.github.gonbei774.calisthenicsmemory.data.review.TrendSpan.THREE_MONTHS, {}, BodyMapSamples.trendBuckets,
-                        io.github.gonbei774.calisthenicsmemory.data.catalogue.MuscleGroup.BACK, {}, null, {},
+                        TrendSpan.THREE_MONTHS, {}, BodyMapSamples.trendBuckets,
+                        MuscleGroup.BACK, {}, null, {},
                     ),
                     trendSummary = BodyMapSamples.week,
                 )

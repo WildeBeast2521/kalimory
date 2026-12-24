@@ -1,16 +1,15 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.common
 
-import androidx.compose.foundation.clickable
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.middleSegmentShapes
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalInfoRow
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalListRow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentGroup
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentSurface
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -22,13 +21,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import io.github.gonbei774.calisthenicsmemory.ui.design.space.KalSpace
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalTonalButton
+import io.github.gonbei774.calisthenicsmemory.R
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
 import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
 
@@ -36,7 +37,7 @@ import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
  * The rows of a settings screen. A screen is a few groups, each a heading above one card whose rows sit
  * inside it, as on the Library tab, and every row is built the same way: a leading icon, a title with an
  * optional description under it, and a control at the end. A heading sits on the card's left edge, and a
- * row without an icon has no empty icon slot (docs/ux.md, Indentation).
+ * row without an icon has no empty icon slot (docs/ux.md).
  */
 
 /** One card that holds related rows, for a screen whose title already names them. */
@@ -57,7 +58,7 @@ fun SettingsGroup(title: String, modifier: Modifier = Modifier, content: @Compos
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.semantics { heading() },
         )
-        SettingsCard(content = content)
+        SegmentGroup(content = content)
     }
 }
 
@@ -75,15 +76,12 @@ fun SettingRow(
     onClick: (() -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
 ) {
-    ListRow(
-        title = title,
-        modifier = modifier,
-        supporting = description,
-        leading = icon?.let { { Icon(it, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) } },
-        onClick = onClick,
-        enabled = enabled,
-        trailing = trailing,
-    )
+    val leading: (@Composable () -> Unit)? = icon?.let { { Icon(it, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) } }
+    if (onClick != null) {
+        KalListRow(title, middleSegmentShapes(), onClick, modifier, description, leading, trailing, enabled = enabled)
+    } else {
+        KalInfoRow(title, middleSegmentShapes(), modifier, description, leading, trailing, enabled)
+    }
 }
 
 /** A row that opens somewhere: the chevron says so. */
@@ -95,7 +93,10 @@ fun SettingLinkRow(title: String, onClick: () -> Unit, modifier: Modifier = Modi
     )
 }
 
-/** An on/off setting: the whole row toggles, and TalkBack reads one control with its state. */
+/**
+ * An on/off setting: the whole row toggles, and TalkBack reads one control with its state. With [onTest],
+ * a button to try the cue sits on a line of its own under the text, while [testShown].
+ */
 @Composable
 fun SettingSwitchRow(
     title: String,
@@ -105,12 +106,29 @@ fun SettingSwitchRow(
     icon: ImageVector? = null,
     description: String? = null,
     enabled: Boolean = true,
+    onTest: (() -> Unit)? = null,
+    testShown: Boolean = true,
+    testLabel: String? = null,
 ) {
-    SettingRow(
-        title = title, icon = icon, description = description, enabled = enabled,
-        modifier = modifier.toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange),
-        trailing = { Switch(checked = checked, onCheckedChange = null, enabled = enabled) },
-    )
+    val row: @Composable (Modifier) -> Unit = { outer ->
+        SettingRow(
+            title = title, icon = icon, description = description, enabled = enabled,
+            modifier = outer.toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange),
+            trailing = { Switch(checked = checked, onCheckedChange = null, enabled = enabled) },
+        )
+    }
+    if (onTest == null) return row(modifier)
+    SegmentSurface(modifier) {
+        row(Modifier)
+        if (testShown) {
+            // Past the row's padding and icon, so it starts where the title does.
+            val start = if (icon == null) KalSpace.m else KalSpace.m + KalSpace.l + KalSpace.m
+            KalTonalButton(
+                testLabel ?: stringResource(R.string.settings_cue_test), onTest,
+                Modifier.padding(start = start, end = KalSpace.m, bottom = KalSpace.s), icon = AppIcons.Play,
+            )
+        }
+    }
 }
 
 /**
@@ -132,7 +150,7 @@ fun SettingValueRow(
     max: Int = 999,
     step: Int = 1,
 ) {
-    Column(modifier.fillMaxWidth()) {
+    SegmentSurface(modifier) {
         SettingSwitchRow(title = title, checked = checked, onCheckedChange = onCheckedChange, icon = icon, description = description)
         if (checked) {
             var text by remember(value) { mutableStateOf(value.toString()) }
@@ -146,7 +164,7 @@ fun SettingValueRow(
                 step = step,
                 min = min,
                 max = max,
-                modifier = Modifier.padding(bottom = Spacing.s),
+                modifier = Modifier.padding(start = Spacing.l, end = Spacing.l, bottom = Spacing.s),
             )
         }
     }
@@ -161,7 +179,7 @@ fun SettingChoiceRow(
     icon: ImageVector? = null,
     choices: @Composable () -> Unit,
 ) {
-    Column(modifier.fillMaxWidth()) {
+    SegmentSurface(modifier) {
         SettingRow(title = title, icon = icon, description = description)
         Column(Modifier.padding(start = Spacing.l, end = Spacing.l, bottom = Spacing.m)) { choices() }
     }

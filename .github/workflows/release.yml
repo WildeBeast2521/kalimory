@@ -111,7 +111,7 @@ jobs:
 
       - name: Keep the R8 mapping file
         # Turns a reported stack trace back into source names. Download it from this run and keep
-        # it with the release (AGENTS.md, "Versions and releases").
+        # it with the release.
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: mapping-${{ env.VERSION }}

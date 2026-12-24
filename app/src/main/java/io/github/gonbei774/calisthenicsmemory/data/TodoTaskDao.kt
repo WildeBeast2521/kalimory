@@ -123,7 +123,7 @@ interface TodoTaskDao : TodoCleanup {
     }
 
     @Query("UPDATE todo_tasks SET lastCompletedDate = :date WHERE id = :id")
-    suspend fun updateLastCompletedDateById(id: Long, date: String)
+    suspend fun updateLastCompletedDateById(id: Long, date: String?)
 
     @Query("UPDATE todo_items SET lastCompletedDate = :date WHERE id = :id")
     suspend fun updateItemDate(id: Long, date: String?)

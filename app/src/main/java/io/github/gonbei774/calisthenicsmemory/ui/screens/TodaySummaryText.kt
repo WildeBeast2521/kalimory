@@ -13,7 +13,7 @@ import io.github.gonbei774.calisthenicsmemory.data.v2.countsAsWork
  * - Group by exercise
  * - Within each exercise, sort by time + set number
  * - Merge multiple sessions into one
- * - Unilateral: R6 L5/R5 L4 (セット間をスラッシュ)
+ * - One side at a time: R6 L5/R5 L4 (sets separated by a slash).
  * - Isometric: 35s/32s/30s
  */
 fun formatRecordsForClipboard(
@@ -27,7 +27,7 @@ fun formatRecordsForClipboard(
     val exerciseMap = exercises.associateBy { it.id }
 
     // Group by exercise and sort by time + set number
-    // The summary lists the work; warm-ups are left out (ADR 0012).
+    // The summary lists the work; warm-ups are left out.
     val recordsByExercise = records
         .filter { it.countsAsWork }
         .groupBy { it.exerciseId }

@@ -8,7 +8,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** How the body map's shades land on the drawn figure (ADR 0011). */
+/** How the body map's shades land on the drawn figure. */
 class VolumeRegionsTest {
     @Test fun `every muscle a training step names can be shaded`() {
         Catalogue.chains.filter { it.pattern != MovementPattern.MOBILITY }.flatMap { it.steps }

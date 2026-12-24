@@ -1,12 +1,13 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
+
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalButton
+
 import android.content.Context
 import android.content.Intent
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Button
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -48,12 +49,12 @@ fun CrashReportOffer() {
         title = { Text(stringResource(R.string.crash_report_title)) },
         text = { Text(stringResource(R.string.crash_report_message)) },
         confirmButton = {
-            Button(onClick = {
+            KalButton(shareTitle, {
                 shareCrashReports(context, CrashReports.shareText(pending), shareTitle)
                 finish()
-            }) { Text(shareTitle) }
+            })
         },
-        dismissButton = { OutlinedButton(onClick = { finish() }) { Text(stringResource(R.string.delete)) } },
+        dismissButton = { KalOutlinedButton(stringResource(R.string.delete), { finish() }) },
     )
 }
 

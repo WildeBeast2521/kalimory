@@ -14,7 +14,7 @@ import org.robolectric.annotation.GraphicsMode
 import java.time.LocalDate
 import java.time.LocalTime
 
-/** When the editor offers the warm-up mark (ADR 0012). */
+/** When the editor offers the warm-up mark. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w360dp-h2000dp-xhdpi")

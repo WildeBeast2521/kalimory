@@ -4,7 +4,7 @@ import java.time.LocalDate
 import java.time.LocalTime
 
 /**
- * One completed set as the workout editor shows it (ADR 0009). [ids] are the rows behind it:
+ * One completed set as the workout editor shows it. [ids] are the rows behind it:
  * a v2 set's entries, one per side, or one legacy record; empty for a set added in the editor.
  * Values are repetitions, or whole seconds for isometric exercises, as History shows them.
  * [value] is the right side of a unilateral set (or the only value of a bilateral one) and
@@ -17,7 +17,7 @@ data class DraftSet(
     val distanceCm: Int? = null,
     val weightG: Int? = null,
     val assistanceG: Int? = null,
-    /** The user marked the set as a warm-up (ADR 0012). Never set on a legacy workout. */
+    /** The user marked the set as a warm-up. Never set on a legacy workout. */
     val warmUp: Boolean = false,
     /** The user's effort rating, 0..[Effort.MAX_EFFORT_LEFT], or null. Never set on a legacy workout. */
     val effortLeft: Int? = null,
@@ -51,7 +51,7 @@ data class WorkoutDraft(
     val exercises: List<DraftExercise>,
 )
 
-/** The saved workout an editor opens: a v2 session, or the legacy records of one save (ADR 0009). */
+/** The saved workout an editor opens: a v2 session, or the legacy records of one save. */
 sealed interface WorkoutRef {
     data class V2(val sessionId: Long) : WorkoutRef
 
@@ -78,7 +78,7 @@ enum class WorkoutSaveResult {
 
 /**
  * The difference between a loaded workout and its edited draft, as the changes a save makes
- * (ADR 0009, decision 3). It is pure, and it rejects drafts that do not fit what was loaded.
+ *. It is pure, and it rejects drafts that do not fit what was loaded.
  */
 data class WorkoutEditPlan(
     /** No set is left: the whole workout goes. Every other field is then empty or false. */

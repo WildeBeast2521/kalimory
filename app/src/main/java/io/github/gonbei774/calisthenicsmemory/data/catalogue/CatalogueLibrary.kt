@@ -27,7 +27,7 @@ sealed interface CatalogueAddResult {
 }
 
 /**
- * Adds catalogue steps to the user's library (ADR 0007). A step becomes an ordinary exercise: its
+ * Adds catalogue steps to the user's library. A step becomes an ordinary exercise: its
  * chain is the group, its difficulty the level, its move-on standard the target. The user can
  * change all of it afterwards; the link stays.
  */

@@ -16,7 +16,8 @@ fun countText(@PluralsRes id: Int, count: Int): String = pluralStringResource(id
  */
 @Composable
 fun targetText(sets: Int, value: Int, dynamic: Boolean, unilateral: Boolean, display: Boolean = false): String =
-    stringResource(
+    // A timed exercise with no target is only its sets; "× 0 sec" says nothing.
+    if (value <= 0) countText(R.plurals.set_count, sets) else stringResource(
         when {
             display && unilateral -> R.string.target_display_unilateral
             display -> R.string.target_display

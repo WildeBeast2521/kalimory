@@ -6,7 +6,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 
-/** Community share carries the catalogue link (ADR 0007, decision 6). */
+/** Community share carries the catalogue link. */
 class CommunityShareCatalogIdTest {
     private fun share(vararg exercises: ShareExercise) =
         CommunityShareData(1, "share", "2026-10-01", "synthetic", "test", CommunityShareContent(exercises = exercises.toList()))

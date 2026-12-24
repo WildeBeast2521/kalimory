@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.migration
 
+import android.database.Cursor
 import androidx.room.testing.MigrationTestHelper
 import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.sqlite.db.framework.FrameworkSQLiteOpenHelperFactory
@@ -45,7 +46,7 @@ class MigrationDataPreservationTest {
                 add((0 until cursor.columnCount).map { column ->
                     when {
                         cursor.isNull(column) -> null
-                        cursor.getType(column) == android.database.Cursor.FIELD_TYPE_INTEGER -> cursor.getLong(column)
+                        cursor.getType(column) == Cursor.FIELD_TYPE_INTEGER -> cursor.getLong(column)
                         else -> cursor.getString(column)
                     }
                 })

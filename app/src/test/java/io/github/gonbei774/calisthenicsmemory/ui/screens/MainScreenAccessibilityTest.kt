@@ -8,6 +8,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import io.github.gonbei774.calisthenicsmemory.MainActivity
 import io.github.gonbei774.calisthenicsmemory.data.AppTheme
 import io.github.gonbei774.calisthenicsmemory.ui.navigation.PRIMARY_NAVIGATION_BAR_TAG
@@ -50,7 +51,9 @@ class MainScreenAccessibilityTest {
 
     @Test fun progress() {
         open("Progress")
-        audit("Progress", waitFor = "Australian row")
+        // A day with its set count: only there once history has loaded.
+        compose.waitUntil(STARTUP_TIMEOUT_MS) { compose.onAllNodes(hasText("2") and hasText("10")).fetchSemanticsNodes().isNotEmpty() }
+        audit("Progress", waitFor = "Calendar")
         assertHeadings("Progress")
     }
 
@@ -80,7 +83,7 @@ class MainScreenAccessibilityTest {
         // Opened from the line under Today's week.
         val button = hasText("Weekly review") and hasClickAction()
         compose.waitUntil(STARTUP_TIMEOUT_MS) { compose.onAllNodes(button).fetchSemanticsNodes().isNotEmpty() }
-        compose.onNode(button).performClick()
+        compose.onNode(button).performScrollTo().performClick()
         audit("Weekly review", waitFor = "This week")
         assertHeadings("Weekly review", "This week", "Sets by movement")
     }

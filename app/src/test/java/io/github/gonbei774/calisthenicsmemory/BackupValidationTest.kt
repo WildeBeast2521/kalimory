@@ -242,7 +242,7 @@ class BackupValidationTest {
         assertAcceptedWith(detached)
     }
 
-    // Format 11 (ADR 0007): catalogue links and custom exercises placed in built-in chains.
+    // Format 11: catalogue links and custom exercises placed in built-in chains.
     private fun validV11() = validV10().let { base ->
         base.copy(
             version = 11,
@@ -288,7 +288,7 @@ class BackupValidationTest {
         )
     }
 
-    // Format 12 (ADR 0012): a set's warm-up mark and effort rating.
+    // Format 12: a set's warm-up mark and effort rating.
     private fun validV12() = validV11().let { base ->
         base.copy(
             version = 12,

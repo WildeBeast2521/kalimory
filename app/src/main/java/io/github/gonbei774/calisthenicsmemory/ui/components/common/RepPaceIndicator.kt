@@ -1,99 +1,65 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.common
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.setEntryOpen
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.LocalDialSlots
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.DialSlots
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.dialLabelRoom
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.min
 import io.github.gonbei774.calisthenicsmemory.R
-
-/** ドット表示に切り替える上限（これを超える repDuration は横バー表示） */
-private const val DOT_THRESHOLD = 9
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutPausedEffect
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.dialSize
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.DialPhase
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalTimerDial
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.WaveLevel
+import io.github.gonbei774.calisthenicsmemory.ui.theme.motionEnabled
 
 /**
- * ダイナミック種目のレップ内ペース表示。
- * repDuration が小さい場合はドット列、大きい場合は横プログレスバーで「1レップ内のどこまで来たか」を示す。
- *
- * @param repDuration 1レップあたりの秒数。
- * @param secondsInRep レップ内の経過秒（elapsedTime % repDuration、0..repDuration-1）。
- * @param paused 一時停止中は淡色表示にする。
+ * The living ring around the rep count (docs/ux.md): it fills once per rep, in time with
+ * the beat, and lies flat once the target is [reached]. [secondsInRep] is 0..repDuration-1.
  */
 @Composable
-fun RepPaceIndicator(
-    repDuration: Int,
-    secondsInRep: Int,
-    paused: Boolean,
-    modifier: Modifier = Modifier
-) {
-    val ink = MaterialTheme.colorScheme.tertiary
-    val baseAlpha = if (paused) 0.3f else 1f
-
-    Column(
-        modifier = modifier,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        if (repDuration in 1..DOT_THRESHOLD) {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                for (i in 0 until repDuration) {
-                    val isCurrent = i == secondsInRep
-                    val isDone = i < secondsInRep
-                    val alpha = when {
-                        isCurrent -> baseAlpha
-                        isDone -> baseAlpha * 0.55f
-                        else -> baseAlpha * 0.18f
-                    }
-                    Box(
-                        modifier = Modifier
-                            .size(if (isCurrent) 14.dp else 10.dp)
-                            .clip(CircleShape)
-                            .background(ink.copy(alpha = alpha))
-                    )
-                }
-            }
-        } else {
-            val progress = (secondsInRep.toFloat() / repDuration).coerceIn(0f, 1f)
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(10.dp)
-                    .clip(RoundedCornerShape(5.dp))
-                    .background(ink.copy(alpha = baseAlpha * 0.18f))
-            ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth(progress)
-                        .fillMaxHeight()
-                        .clip(RoundedCornerShape(5.dp))
-                        .background(ink.copy(alpha = baseAlpha))
-                )
-            }
-        }
-
-        Spacer(modifier = Modifier.height(8.dp))
-
-        Text(
-            text = stringResource(R.string.rep_pace_format, repDuration),
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+fun RepPaceRing(repDuration: Int, secondsInRep: Int, paused: Boolean, count: Int, reached: Boolean, onToggle: () -> Unit) {
+    if (setEntryOpen()) return
+    val fill = remember { Animatable(0f) }
+    val motion = motionEnabled()
+    LaunchedEffect(secondsInRep, paused) {
+        if (secondsInRep == 0) fill.snapTo(0f)
+        val end = (secondsInRep + 1f) / repDuration
+        if (paused) return@LaunchedEffect
+        if (motion) fill.animateTo(end, tween(1000, easing = LinearEasing)) else fill.snapTo(end)
+    }
+    WorkoutPausedEffect(paused)
+    val spoken = count.toString() + " " + unitFor(count, stringResource(R.string.unit_reps))
+    BoxWithConstraints {
+        // The same room for words as every other dial; on its own, just the pace line under it.
+        val slots = LocalDialSlots.current
+        val words = if (slots == DialSlots.AsNeeded) (if (isLargeFontScale()) 72.dp else 32.dp) else dialLabelRoom(false)
+        KalTimerDial(
+            progress = { if (reached) 1f else fill.value },
+            numeral = count.toString(),
+            numeralSpokenAs = spoken,
+            phaseLabel = null,
+            targetLabel = stringResource(R.string.rep_pace_format, repDuration),
+            spokenState = spoken,
+            phase = DialPhase.Work,
+            // The same size as every other dial.
+            modifier = Modifier.widthIn(max = min(min(maxWidth, dialSize()), (maxHeight - words).coerceAtLeast(96.dp))),
+            level = WaveLevel.Working,
+            paused = paused,
+            overtime = reached,
+            onClick = onToggle,
+            onClickLabel = stringResource(if (paused) R.string.resume_button else R.string.pause_button),
         )
     }
 }

@@ -1,37 +1,30 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.CalmTopBar
+import kotlinx.coroutines.Job
+import io.github.gonbei774.calisthenicsmemory.ui.design.haptics.HapticCue
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.rememberBuzzer
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalResumeDialog
+import io.github.gonbei774.calisthenicsmemory.util.fitsPlan
+import io.github.gonbei774.calisthenicsmemory.util.withSetCount
+
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
+
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalButton
+
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.rememberSetDoneHaptic
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.LocalStoneFlight
 import io.github.gonbei774.calisthenicsmemory.workout.WorkoutProgressBus
 import androidx.compose.material3.LoadingIndicator
-import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
 import android.view.WindowManager
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.background
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.data.withSideChange
 import io.github.gonbei774.calisthenicsmemory.data.raiseLaterTargets
@@ -40,7 +33,6 @@ import io.github.gonbei774.calisthenicsmemory.data.nextPendingIndex
 import io.github.gonbei774.calisthenicsmemory.data.markSkipped
 import io.github.gonbei774.calisthenicsmemory.data.AfterSet
 import io.github.gonbei774.calisthenicsmemory.data.afterSet
-import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.Program
 import io.github.gonbei774.calisthenicsmemory.data.ProgramExercise
 import io.github.gonbei774.calisthenicsmemory.data.ProgramExecutionSession
@@ -52,7 +44,6 @@ import io.github.gonbei774.calisthenicsmemory.data.v2.leftAssistanceG
 import io.github.gonbei774.calisthenicsmemory.data.v2.leftDistanceCm
 import io.github.gonbei774.calisthenicsmemory.data.v2.leftWeightG
 import io.github.gonbei774.calisthenicsmemory.service.WorkoutTimerService
-import io.github.gonbei774.calisthenicsmemory.ui.components.program.ProgramConfirmExerciseCard
 import io.github.gonbei774.calisthenicsmemory.ui.components.program.ProgramConfirmStep
 import io.github.gonbei774.calisthenicsmemory.ui.components.program.ProgramExecutingStepDynamicAuto
 import io.github.gonbei774.calisthenicsmemory.ui.components.program.ProgramExecutingStepDynamicManual
@@ -63,7 +54,6 @@ import io.github.gonbei774.calisthenicsmemory.ui.components.program.ProgramInter
 import io.github.gonbei774.calisthenicsmemory.ui.components.program.ProgramNavigationSheet
 import io.github.gonbei774.calisthenicsmemory.ui.components.program.ProgramResultStep
 import io.github.gonbei774.calisthenicsmemory.ui.components.program.ProgramStartIntervalStep
-import io.github.gonbei774.calisthenicsmemory.ui.components.program.SettingsSection
 import io.github.gonbei774.calisthenicsmemory.ui.theme.*
 import io.github.gonbei774.calisthenicsmemory.util.FlashController
 import io.github.gonbei774.calisthenicsmemory.util.ProgramSetPlanner
@@ -80,6 +70,15 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.concurrent.Executors
+import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySet
+import io.github.gonbei774.calisthenicsmemory.ui.components.program.ProgramChangeStep
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.DiscardWorkoutDialog
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.LocalEffortAsked
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.LocalPauseHost
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.LocalWorkoutToolbar
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutPausedSheet
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutToolbar
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalTopBar
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -88,16 +87,15 @@ fun ProgramExecutionScreen(
     programId: Long,
     resumeSavedState: Boolean = false,
     onNavigateBack: () -> Unit,
-    onComplete: () -> Unit
+    onComplete: (save: Job) -> Unit
 ) {
     val context = LocalContext.current
     val exercises by viewModel.exercises.collectAsState()
     val scope = rememberCoroutineScope()
 
-    // プログラムと種目データをロード
     var program by remember { mutableStateOf<Program?>(null) }
     var programExercises by remember { mutableStateOf<List<ProgramExercise>>(emptyList()) }
-    var programLoops by remember { mutableStateOf<List<io.github.gonbei774.calisthenicsmemory.data.ProgramLoop>>(emptyList()) }
+    var programLoops by remember { mutableStateOf<List<ProgramLoop>>(emptyList()) }
     var isLoading by remember { mutableStateOf(true) }
 
     LaunchedEffect(programId) {
@@ -107,32 +105,37 @@ fun ProgramExecutionScreen(
         isLoading = false
     }
 
-    // セッションの初期化
     var session by remember { mutableStateOf<ProgramExecutionSession?>(null) }
+    val history by viewModel.history.collectAsState()
+    var saving by remember { mutableStateOf(false) }
+    var newBest by remember { mutableStateOf<Pair<Int, Int>?>(null) }
     var currentStep by remember { mutableStateOf<ProgramExecutionStep?>(null) }
+    // The start screen is on Previous: a set added back runs last time's values, not a copy of the one above.
+    var runsPrevious by remember { mutableStateOf(false) }
 
-    // 設定（LaunchedEffect内で使用するため先に宣言）
+    // Declared first because a LaunchedEffect uses them.
     val workoutPreferences = remember { WorkoutPreferences(context) }
 
-    // 自動チェックポイント（プロセス終了後の再開用）。Save & Exit とは別の保存先。
-    // 書き込みは1本のバックグラウンドスレッドで順番に行い、画面の破棄では中断されない。
+    // Automatic checkpoint for resuming after the process dies; kept apart from Save & Exit.
+    // Written in order on one background thread that leaving the screen does not cancel.
     val checkpointStore = remember {
         ProgramSessionCheckpointStore(File(context.filesDir, ProgramSessionCheckpointStore.FILE_NAME))
     }
     val checkpointWriter = remember { Executors.newSingleThreadExecutor() }
     var pendingResume by remember { mutableStateOf<ProgramSessionCheckpoint?>(null) }
 
+    // Last time's sets per exercise, kept so a set added again can show them.
+    val previousRecordsMap = remember { mutableMapOf<Long, List<HistorySet>>() }
+
     fun clearCheckpoint() {
         checkpointWriter.execute { checkpointStore.clear() }
     }
 
-    // プログラムと種目がロードされたらセッションを構築
     LaunchedEffect(program, programExercises, programLoops, exercises) {
         val prog = program ?: return@LaunchedEffect
         if (programExercises.isEmpty() || exercises.isEmpty()) return@LaunchedEffect
-        if (session != null) return@LaunchedEffect // 既に初期化済み
+        if (session != null) return@LaunchedEffect
 
-        // 種目情報をマッピング
         val exercisePairs = programExercises.mapNotNull { pe ->
             val exercise = exercises.find { it.id == pe.exerciseId }
             if (exercise != null) pe to exercise else null
@@ -140,27 +143,21 @@ fun ProgramExecutionScreen(
 
         if (exercisePairs.isEmpty()) return@LaunchedEffect
 
-        // 前回値を取得（表示用に常に取得）
-        val previousRecordsMap = mutableMapOf<Long, List<io.github.gonbei774.calisthenicsmemory.data.v2.HistorySet>>()
+        // Previous values, always read for display.
         exercisePairs.forEach { (_, exercise) ->
             previousRecordsMap[exercise.id] = viewModel.getLatestSession(exercise.id)
         }
 
-        val isPrefillEnabled = workoutPreferences.isPrefillPreviousRecordEnabled()
+        val allSets = ProgramSetPlanner.plan(exercisePairs, programLoops, previousRecordsMap).toMutableList()
 
-        val allSets = ProgramSetPlanner.plan(exercisePairs, programLoops, previousRecordsMap, isPrefillEnabled).toMutableList()
-
-        // 保存状態からの復元チェック
         val savedState = SavedWorkoutState(context)
         if (resumeSavedState && savedState.getSavedProgramId() == programId) {
-            // 保存された状態を復元
             val savedSets = savedState.getSets()
             val savedComment = savedState.getComment()
             val savedSetIndex = savedState.getCurrentSetIndex()
 
             // An empty set list has no index to resume at (coerceIn(0, -1) would throw).
-            if (savedSets != null && savedSets.isNotEmpty() && savedSets.size == allSets.size) {
-                // 保存されたセット状態を適用
+            if (savedSets != null && savedSets.fitsPlan(allSets)) {
                 val newSession = ProgramExecutionSession(
                     program = prog,
                     exercises = exercisePairs,
@@ -171,10 +168,9 @@ fun ProgramExecutionScreen(
                 )
                 session = newSession
 
-                // 保存状態をクリア
                 savedState.clear()
 
-                // 保存されたセットインデックスから再開（準備カウントダウンありの場合）
+                // Resume at the saved set (when there is a start countdown).
                 val resumeIndex = savedSetIndex.coerceIn(0, savedSets.size - 1)
                 if (workoutPreferences.effectiveStartCountdown() > 0) {
                     currentStep = ProgramExecutionStep.StartInterval(newSession, resumeIndex)
@@ -197,14 +193,14 @@ fun ProgramExecutionScreen(
         session = newSession
         currentStep = ProgramExecutionStep.Confirm(newSession)
 
-        // 中断されたワークアウト（同じプログラム・同じセット構成）があれば再開を提案
+        // Offer to resume an interrupted run of the same program and set layout.
         val interrupted = withContext(Dispatchers.IO) { checkpointStore.load() }
-        if (interrupted != null && interrupted.programId == programId && interrupted.sets.size == allSets.size) {
+        if (interrupted != null && interrupted.programId == programId && interrupted.sets.fitsPlan(allSets)) {
             pendingResume = interrupted
         }
     }
 
-    // 開始後のステップが変わるたびにチェックポイントを保存（結果画面では記録前のセットを守る）
+    // Checkpoint on every step after the start (the result screen keeps the unrecorded sets).
     LaunchedEffect(currentStep) {
         val step = currentStep
         val (stepSession, index, atResult) = when (step) {
@@ -236,7 +232,6 @@ fun ProgramExecutionScreen(
         }
     }
 
-    // 効果音・フラッシュ
     val soundPlayer = remember { SoundPlayer(context) }
     val flashController = remember { FlashController(context) }
     val isFlashEnabled = remember { workoutPreferences.isFlashNotificationEnabled() }
@@ -244,14 +239,13 @@ fun ProgramExecutionScreen(
     val isEffortRatingEnabled = remember { workoutPreferences.isEffortRatingEnabled() }
     val isKeepScreenOnEnabled = remember { workoutPreferences.isKeepScreenOnEnabled() }
 
-    // 音声設定（ProgramConfirmStepで変更可能）
+    // Sound settings (changeable on the confirm step).
     var isAutoMode by remember { mutableStateOf(workoutPreferences.isAutoMode()) }
     var startCountdownSeconds by remember { mutableIntStateOf(workoutPreferences.effectiveStartCountdown()) }
     var isDynamicCountSoundEnabled by remember { mutableStateOf(workoutPreferences.isDynamicCountSoundEnabled()) }
     var isIsometricIntervalSoundEnabled by remember { mutableStateOf(workoutPreferences.isIsometricIntervalSoundEnabled()) }
     var isometricIntervalSeconds by remember { mutableIntStateOf(workoutPreferences.getIsometricIntervalSeconds()) }
 
-    // Foreground Service制御
     LaunchedEffect(currentStep) {
         when (currentStep) {
             is ProgramExecutionStep.StartInterval,
@@ -264,7 +258,6 @@ fun ProgramExecutionScreen(
         }
     }
 
-    // 画面オン維持
     val view = LocalView.current
     LaunchedEffect(isKeepScreenOnEnabled, currentStep) {
         val window = (view.context as? android.app.Activity)?.window
@@ -292,30 +285,43 @@ fun ProgramExecutionScreen(
             flashController.turnOff()
             WorkoutProgressBus.clear()
             WorkoutTimerService.stopService(context)
-            // 残っている書き込みは完了させる
+            // Let pending writes finish.
             checkpointWriter.shutdown()
         }
     }
 
-    // 中断確認ダイアログ
     var showExitConfirmDialog by remember { mutableStateOf(false) }
 
-    // Save & Exit上書き確認ダイアログ
     var showSaveOverwriteDialog by remember { mutableStateOf(false) }
     var pendingSaveSession by remember { mutableStateOf<ProgramExecutionSession?>(null) }
     var pendingSaveSetIndex by remember { mutableIntStateOf(0) }
 
-    // ナビゲーションシート表示状態
     var showNavigationSheet by remember { mutableStateOf(false) }
+    // Restart and skip for the running set (docs/ux.md).
+    var showOptionsSheet by remember { mutableStateOf(false) }
+    // Back during a set or rest asks what to do (docs/ux.md).
+    var showLeaveSheet by remember { mutableStateOf(false) }
+    // True when the three dots opened the sheet during a countdown or rest.
+    var leaveAsOptions by remember { mutableStateOf(false) }
 
-    // やり直し用キー（startCountdownSeconds == 0 のときにコンポーネントをリセットするため）
+    // Key that resets the component on redo when there is no start countdown.
     var retryKey by remember { mutableIntStateOf(0) }
 
-    // Redoモード（やり直し後は次の未完了セットへ自動ジャンプ）
+    // Redo mode: afterwards, jump to the next unfinished set.
     var isRedoMode by remember { mutableStateOf(false) }
+    // The exercise whose change screen is waiting for its Start button.
+    var exerciseChange by remember { mutableStateOf<Int?>(null) }
     // Moves to whatever afterSet() decided: a rest, the start countdown, the next set or the result.
     val follow: (ProgramExecutionSession, AfterSet) -> Unit = { session, after ->
         isRedoMode = after.redoMode
+        val finished = when (val cs = currentStep) {
+            is ProgramExecutionStep.Executing -> session.sets.getOrNull(cs.currentSetIndex)
+            is ProgramExecutionStep.Interval -> session.sets.getOrNull(cs.currentSetIndex)
+            else -> null
+        }
+        val upcoming = session.sets.getOrNull(after.index)
+        exerciseChange = if (finished != null && upcoming != null && upcoming.exerciseIndex != finished.exerciseIndex &&
+            (after.kind == AfterSet.Kind.COUNTDOWN || after.kind == AfterSet.Kind.RUN)) upcoming.exerciseIndex else null
         currentStep = when (after.kind) {
             AfterSet.Kind.REST -> ProgramExecutionStep.Interval(session, after.index)
             AfterSet.Kind.COUNTDOWN -> ProgramExecutionStep.StartInterval(session, after.index)
@@ -324,90 +330,69 @@ fun ProgramExecutionScreen(
         }
     }
 
-    // 戻るボタンのハンドリング
     BackHandler {
         when (currentStep) {
             // Nothing has started yet; with no step (e.g. a program without exercises) there is nothing to confirm.
             null, is ProgramExecutionStep.Confirm -> onNavigateBack()
+            is ProgramExecutionStep.StartInterval,
+            is ProgramExecutionStep.Executing,
+            is ProgramExecutionStep.Interval -> { leaveAsOptions = false; showLeaveSheet = true }
             else -> {
-                // 実行中・完了画面は確認ダイアログを表示
+                // Running and finished screens ask before leaving.
                 showExitConfirmDialog = true
             }
         }
     }
 
-    // 中断されたワークアウトの再開ダイアログ
     pendingResume?.let { checkpoint ->
-        AlertDialog(
-            onDismissRequest = {},
-            title = { Text(stringResource(R.string.interval_resume_title)) },
-            text = { Text(stringResource(R.string.program_resume_message)) },
-            confirmButton = {
-                Button(onClick = {
-                    pendingResume = null
-                    val base = session ?: return@Button
-                    val resumed = base.copy(
-                        sets = checkpoint.sets.toMutableList(),
-                        comment = checkpoint.comment,
-                        startedAtWallMillis = checkpoint.startedAtWallMillis
-                    )
-                    session = resumed
-                    val index = checkpoint.currentSetIndex.coerceIn(0, resumed.sets.size - 1)
-                    currentStep = when {
-                        checkpoint.atResult -> ProgramExecutionStep.Result(resumed)
-                        workoutPreferences.effectiveStartCountdown() > 0 -> ProgramExecutionStep.StartInterval(resumed, index)
-                        else -> ProgramExecutionStep.Executing(resumed, index)
-                    }
-                }) {
-                    Text(stringResource(R.string.interval_resume_confirm))
+        KalResumeDialog(
+            title = stringResource(R.string.interval_resume_title),
+            resumeLabel = stringResource(R.string.interval_resume_confirm),
+            discardLabel = stringResource(R.string.interval_resume_discard),
+            onResume = {
+                pendingResume = null
+                val base = session ?: return@KalResumeDialog
+                val resumed = base.copy(
+                    sets = checkpoint.sets.toMutableList(),
+                    comment = checkpoint.comment,
+                    startedAtWallMillis = checkpoint.startedAtWallMillis
+                )
+                session = resumed
+                val index = checkpoint.currentSetIndex.coerceIn(0, resumed.sets.size - 1)
+                currentStep = when {
+                    checkpoint.atResult -> ProgramExecutionStep.Result(resumed)
+                    workoutPreferences.effectiveStartCountdown() > 0 -> ProgramExecutionStep.StartInterval(resumed, index)
+                    else -> ProgramExecutionStep.Executing(resumed, index)
                 }
             },
-            dismissButton = {
-                OutlinedButton(onClick = {
-                    pendingResume = null
-                    clearCheckpoint()
-                }) {
-                    Text(stringResource(R.string.interval_resume_discard))
-                }
-            }
-        )
+            onDiscard = {
+                pendingResume = null
+                clearCheckpoint()
+            },
+        ) {
+            Text(stringResource(R.string.program_resume_message))
+        }
     }
 
-    // 中断確認ダイアログ
     if (showExitConfirmDialog) {
-        AlertDialog(
-            onDismissRequest = { showExitConfirmDialog = false },
-            title = { Text(stringResource(R.string.exit_workout_title)) },
-            text = { Text(stringResource(R.string.exit_workout_message)) },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        showExitConfirmDialog = false
-                        clearCheckpoint()
-                        onNavigateBack()
-                    }, colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error, contentColor = MaterialTheme.colorScheme.onError)) {
-                    Text(stringResource(R.string.exit_workout_confirm))
-                }
+        DiscardWorkoutDialog(
+            onDiscard = {
+                showExitConfirmDialog = false
+                clearCheckpoint()
+                onNavigateBack()
             },
-            dismissButton = {
-                OutlinedButton(onClick = { showExitConfirmDialog = false }) {
-                    Text(stringResource(R.string.cancel))
-                }
-            }
+            onDismiss = { showExitConfirmDialog = false },
         )
     }
 
-    // Save & Exit上書き確認ダイアログ
     if (showSaveOverwriteDialog) {
         AlertDialog(
             onDismissRequest = { showSaveOverwriteDialog = false },
             title = { Text(stringResource(R.string.nav_save_overwrite_title)) },
             text = { Text(stringResource(R.string.nav_save_overwrite_message)) },
             confirmButton = {
-                Button(
-                    onClick = {
+                KalButton(stringResource(R.string.nav_save_and_exit), {
                         showSaveOverwriteDialog = false
-                        // 保存を実行
                         pendingSaveSession?.let { saveSession ->
                             val savedState = SavedWorkoutState(context)
                             savedState.save(
@@ -421,23 +406,17 @@ fun ProgramExecutionScreen(
                         pendingSaveSession = null
                         clearCheckpoint()
                         onNavigateBack()
-                    }
-                ) {
-                    Text(stringResource(R.string.nav_save_and_exit))
-                }
+                    })
             },
             dismissButton = {
-                OutlinedButton(onClick = {
+                KalOutlinedButton(stringResource(R.string.cancel), {
                     showSaveOverwriteDialog = false
                     pendingSaveSession = null
-                }) {
-                    Text(stringResource(R.string.cancel))
-                }
+                })
             }
         )
     }
 
-    // ナビゲーションボタンを表示するかどうか
     val showNavigationButton = when (currentStep) {
         is ProgramExecutionStep.StartInterval,
         is ProgramExecutionStep.Executing,
@@ -446,26 +425,53 @@ fun ProgramExecutionScreen(
         else -> false
     }
 
+    val pauseHost = LocalPauseHost.current
+    // The last saved set can be taken back from the bar.
+    val undoSession = (currentStep as? ProgramExecutionStep.Executing)?.session ?: (currentStep as? ProgramExecutionStep.Interval)?.session
+    val undoIndex = undoSession?.sets?.indexOfLast { it.isCompleted } ?: -1
+    val undoLast: (() -> Unit)? = if (undoSession != null && undoIndex >= 0) {
+        {
+            undoSession.sets[undoIndex].apply {
+                isCompleted = false
+                actualValue = 0
+                completedAtWallMillis = null
+            }
+            pauseHost?.startPausedKey = undoIndex
+            currentStep = ProgramExecutionStep.Executing(undoSession, undoIndex)
+        }
+    } else null
+    val toolbar: (@Composable () -> Unit)? =
+        if (showNavigationButton && currentStep !is ProgramExecutionStep.Result) {
+            {
+                WorkoutToolbar(
+                    paused = pauseHost?.active?.value == true,
+                    canPause = pauseHost?.active != null,
+                    onTogglePause = { pauseHost?.active?.let { it.value = !it.value } },
+                    onMore = {
+                        if (currentStep is ProgramExecutionStep.Executing) showOptionsSheet = true else { leaveAsOptions = true; showLeaveSheet = true }
+                    },
+                    onUndo = undoLast?.let { undo -> { undo() } },
+                    onOverview = { showNavigationSheet = true },
+                )
+            }
+        } else {
+            null
+        }
+    androidx.compose.runtime.CompositionLocalProvider(
+        LocalWorkoutToolbar provides toolbar,
+        LocalEffortAsked provides isEffortRatingEnabled,
+    ) {
     Scaffold(
         topBar = {
-            CalmTopBar(
-                title = program?.name ?: stringResource(R.string.program_list_title),
-                onBack = {
+            KalTopBar(title = program?.name ?: stringResource(R.string.program_list_title), onBack = {
                     when (currentStep) {
                         is ProgramExecutionStep.Confirm -> onNavigateBack()
+                        is ProgramExecutionStep.StartInterval,
+                        is ProgramExecutionStep.Executing,
+                        is ProgramExecutionStep.Interval -> { leaveAsOptions = false; showLeaveSheet = true }
                         else -> showExitConfirmDialog = true
                     }
-                },
-                scrollBehavior = null,
-                compact = true,
-            ) {
-                // The overview shows while a set or a rest is running.
-                if (showNavigationButton) {
-                    IconButton(onClick = { showNavigationSheet = true }) {
-                        Icon(AppIcons.Menu, contentDescription = stringResource(R.string.nav_program_overview))
-                    }
-                }
-            }
+                })
         }
     ) { paddingValues ->
         Box(
@@ -479,15 +485,22 @@ fun ProgramExecutionScreen(
                     color = MaterialTheme.colorScheme.primary
                 )
             } else {
-                when (val step = currentStep) {
+                val change = exerciseChange
+                val changeStep = currentStep
+                if (change != null && (changeStep is ProgramExecutionStep.Executing || changeStep is ProgramExecutionStep.StartInterval)) {
+                    ProgramChangeStep(
+                        session = if (changeStep is ProgramExecutionStep.Executing) changeStep.session else (changeStep as ProgramExecutionStep.StartInterval).session,
+                        nextExerciseIndex = change,
+                        onStart = { exerciseChange = null },
+                    )
+                } else when (val step = currentStep) {
                     is ProgramExecutionStep.Confirm -> {
                         ProgramConfirmStep(
                             session = step.session,
-                            isPrefillEnabled = workoutPreferences.isPrefillPreviousRecordEnabled(),
                             onUpdateTargetValue = { setIndex, newValue ->
                                 if (setIndex !in step.session.sets.indices) return@ProgramConfirmStep
                                 val target = step.session.sets[setIndex]
-                                // 同じ exerciseIndex + setNumber の全行（R/L 両側 + 全ラウンド）に伝播
+                                // Apply to every row with the same exerciseIndex and setNumber (both sides, all rounds).
                                 val newSets = step.session.sets.toMutableList()
                                 newSets.forEachIndexed { i, s ->
                                     if (s.exerciseIndex == target.exerciseIndex && s.setNumber == target.setNumber) {
@@ -497,14 +510,14 @@ fun ProgramExecutionScreen(
                                 currentStep = ProgramExecutionStep.Confirm(step.session.copy(sets = newSets))
                             },
                             onUpdateInterval = { exerciseIndex, newInterval ->
-                                // この種目の全セットのインターバルを更新
+                                // Rest for every set of this exercise.
                                 val sets = step.session.sets
                                 sets.forEachIndexed { index, set ->
                                     if (set.exerciseIndex == exerciseIndex) {
                                         sets[index] = set.copy(intervalSeconds = newInterval)
                                     }
                                 }
-                                // 再構成をトリガー（新しいセッションオブジェクトを作成）
+                                // A new session object triggers recomposition.
                                 currentStep = ProgramExecutionStep.Confirm(step.session.copy())
                             },
                             onUpdateSetWeightG = { setIndex, newValue ->
@@ -528,150 +541,41 @@ fun ProgramExecutionScreen(
                                 currentStep = ProgramExecutionStep.Confirm(step.session.copy(sets = newSets))
                             },
                             onUpdateSetCount = { exerciseIndex, newSetCount ->
-                                // セット数を変更: セットリストを再構築
+                                // Changing the set count rebuilds the set list.
                                 val (pe, exercise) = step.session.exercises[exerciseIndex]
-                                val currentSets = step.session.sets.filter { it.exerciseIndex == exerciseIndex }
-
-                                // ループ内種目の場合、1ラウンド分のセット数を計算
-                                val firstRoundSets = currentSets.filter { it.roundNumber == 1 }
-                                val currentSetCount = if (exercise.laterality == "Unilateral") {
-                                    firstRoundSets.filter { it.side == "Right" }.size
-                                } else {
-                                    firstRoundSets.size
-                                }
-
-                                if (newSetCount == currentSetCount || newSetCount < 1) return@ProgramConfirmStep
-
-                                // ループ情報を取得（最初のセットから）
-                                val firstSet = currentSets.firstOrNull()
-                                val loopId = firstSet?.loopId
-                                val totalRounds = firstSet?.totalRounds ?: 1
-
-                                // 現在のインターバルと目標値を取得（1ラウンド目の最後のセットから）
-                                val lastSetOfFirstRound = firstRoundSets.lastOrNull()
-                                val interval = lastSetOfFirstRound?.intervalSeconds ?: pe.intervalSeconds
-                                val targetValue = lastSetOfFirstRound?.targetValue ?: pe.targetValue
-                                // 新セットの荷重/距離/アシストは最後のセットから転記（無ければ null）
-                                val lastWeightG = lastSetOfFirstRound?.weightG
-                                val lastDistanceCm = lastSetOfFirstRound?.distanceCm
-                                val lastAssistanceG = lastSetOfFirstRound?.assistanceG
-
-                                // 他の種目のセットはそのまま、この種目のセットのみ再構築。
-                                // 実行順 (種目index, ラウンド) のブロック並びで処理し、ループのラウンド優先順を保持する
-                                val blockOrder = step.session.sets.map { it.exerciseIndex to it.roundNumber }.distinct()
-                                val newSets = mutableListOf<ProgramWorkoutSet>()
-                                blockOrder.forEach { (idx, round) ->
-                                    if (idx == exerciseIndex) {
-                                        val ex = step.session.exercises[idx].second
-                                        // この種目のこのラウンドを再構築
-                                        // このラウンドの既存セットからloopRestAfterSecondsを取得
-                                        val existingRoundSets = currentSets.filter { it.roundNumber == round }
-                                        val loopRestAfter = existingRoundSets.lastOrNull()?.loopRestAfterSeconds ?: 0
-
-                                        for (setNum in 1..newSetCount) {
-                                                val isLastSetOfRound = setNum == newSetCount
-                                                // 既存セットから値を取得（あれば、同じラウンドのもの）
-                                                val existingRight = existingRoundSets.find { it.setNumber == setNum && it.side == "Right" }
-                                                val existingLeft = existingRoundSets.find { it.setNumber == setNum && it.side == "Left" }
-                                                val existingBilateral = existingRoundSets.find { it.setNumber == setNum && it.side == null }
-
-                                                if (ex.laterality == "Unilateral") {
-                                                    val existingTracking = existingRight ?: existingLeft
-                                                    val isNewSet = existingTracking == null
-                                                    val carriedWeightG = if (isNewSet) lastWeightG else existingTracking?.weightG
-                                                    val carriedDistanceCm = if (isNewSet) lastDistanceCm else existingTracking?.distanceCm
-                                                    val carriedAssistanceG = if (isNewSet) lastAssistanceG else existingTracking?.assistanceG
-                                                    newSets.add(ProgramWorkoutSet(
-                                                        exerciseIndex = idx,
-                                                        setNumber = setNum,
-                                                        side = "Right",
-                                                        targetValue = existingRight?.targetValue ?: targetValue,
-                                                        intervalSeconds = interval,
-                                                        previousValue = existingRight?.previousValue,
-                                                        loopId = loopId,
-                                                        roundNumber = round,
-                                                        totalRounds = totalRounds,
-                                                        loopRestAfterSeconds = 0,  // Rightの後はLeftが来る
-                                                        weightG = carriedWeightG,
-                                                        distanceCm = carriedDistanceCm,
-                                                        assistanceG = carriedAssistanceG,
-                                                        previousWeightG = existingTracking?.previousWeightG,
-                                                        previousDistanceCm = existingTracking?.previousDistanceCm,
-                                                        previousAssistanceG = existingTracking?.previousAssistanceG
-                                                    ))
-                                                    newSets.add(ProgramWorkoutSet(
-                                                        exerciseIndex = idx,
-                                                        setNumber = setNum,
-                                                        side = "Left",
-                                                        targetValue = existingLeft?.targetValue ?: targetValue,
-                                                        intervalSeconds = interval,
-                                                        previousValue = existingLeft?.previousValue,
-                                                        loopId = loopId,
-                                                        roundNumber = round,
-                                                        totalRounds = totalRounds,
-                                                        loopRestAfterSeconds = if (isLastSetOfRound) loopRestAfter else 0,
-                                                        weightG = carriedWeightG,
-                                                        distanceCm = carriedDistanceCm,
-                                                        assistanceG = carriedAssistanceG,
-                                                        previousWeightG = existingTracking?.previousWeightG,
-                                                        previousDistanceCm = existingTracking?.previousDistanceCm,
-                                                        previousAssistanceG = existingTracking?.previousAssistanceG
-                                                    ))
-                                                } else {
-                                                    val isNewSet = existingBilateral == null
-                                                    newSets.add(ProgramWorkoutSet(
-                                                        exerciseIndex = idx,
-                                                        setNumber = setNum,
-                                                        side = null,
-                                                        targetValue = existingBilateral?.targetValue ?: targetValue,
-                                                        intervalSeconds = interval,
-                                                        previousValue = existingBilateral?.previousValue,
-                                                        loopId = loopId,
-                                                        roundNumber = round,
-                                                        totalRounds = totalRounds,
-                                                        loopRestAfterSeconds = if (isLastSetOfRound) loopRestAfter else 0,
-                                                        weightG = if (isNewSet) lastWeightG else existingBilateral?.weightG,
-                                                        distanceCm = if (isNewSet) lastDistanceCm else existingBilateral?.distanceCm,
-                                                        assistanceG = if (isNewSet) lastAssistanceG else existingBilateral?.assistanceG,
-                                                        previousWeightG = existingBilateral?.previousWeightG,
-                                                        previousDistanceCm = existingBilateral?.previousDistanceCm,
-                                                        previousAssistanceG = existingBilateral?.previousAssistanceG
-                                                    ))
-                                                }
-                                            }
-                                    } else {
-                                        // 他の種目はそのまま（このラウンド分）
-                                        newSets.addAll(step.session.sets.filter { it.exerciseIndex == idx && it.roundNumber == round })
-                                    }
-                                }
-                                // 新しいsessionオブジェクトを作成して強制的に再コンポーズ
+                                val newSets = step.session.sets.withSetCount(
+                                    exerciseIndex, newSetCount, pe, exercise.laterality == "Unilateral", previousRecordsMap[exercise.id].orEmpty(), fromLast = runsPrevious,
+                                )
+                                    ?: return@ProgramConfirmStep
                                 val newSession = step.session.copy(sets = newSets.toMutableList())
                                 currentStep = ProgramExecutionStep.Confirm(newSession)
                             },
                             onUseAllProgramValues = {
-                                // セット一覧を再構築（プログラム設定のセット数・目標値を使用）
+                                runsPrevious = false
+                                // Rebuild the sets with the program's set counts and targets.
                                 val newSets = buildProgramValueSets(step.session.exercises, step.session.sets)
                                 val newSession = step.session.copy(sets = newSets)
                                 currentStep = ProgramExecutionStep.Confirm(newSession)
                             },
                             onUseAllChallengeValues = {
-                                // セット一覧を再構築（種目設定のセット数・目標値・インターバルを使用、なければプログラム設定）
+                                runsPrevious = false
+                                // Rebuild with the exercise's set counts, targets and rest, else the program's.
                                 val newSets = buildChallengeValueSets(step.session.exercises, step.session.sets)
                                 val newSession = step.session.copy(sets = newSets)
                                 currentStep = ProgramExecutionStep.Confirm(newSession)
                             },
-                            onUseAllPreviousRecordValues = {
-                                // 前回記録を取得してセット一覧を再構築（非同期）
+                            onUseAllPreviousRecordValues = { onApplied ->
+                                runsPrevious = true
+                                // Rebuild from the previous record (async).
                                 scope.launch {
                                     val originalSets = step.session.sets
                                     val newSets = mutableListOf<ProgramWorkoutSet>()
-                                    // 実行順 (種目index, ラウンド) のブロック並びで処理し、ループのラウンド優先順を保持する
+                                    // Blocks of (exercise, round) in the order done, so loop rounds stay first.
                                     val blockOrder = originalSets.map { it.exerciseIndex to it.roundNumber }.distinct()
-                                    // 前回記録は種目ごとに1回だけ取得してキャッシュ（同一種目が複数ラウンド出てくるため）
-                                    val latestByIndex = mutableMapOf<Int, List<io.github.gonbei774.calisthenicsmemory.data.v2.HistorySet>>()
+                                    // Read each exercise's previous record once; it can appear in several rounds.
+                                    val latestByIndex = mutableMapOf<Int, List<HistorySet>>()
                                     blockOrder.forEach { (index, round) ->
                                         val (pe, exercise) = step.session.exercises[index]
-                                        // ループ情報を元のセットから取得
                                         val exerciseSets = originalSets.filter { it.exerciseIndex == index }
                                         val firstSet = exerciseSets.firstOrNull()
                                         val loopId = firstSet?.loopId
@@ -679,15 +583,13 @@ fun ProgramExecutionScreen(
 
                                         val latestRecords = latestByIndex.getOrPut(index) { viewModel.getLatestSession(exercise.id) }
 
-                                        // このラウンドの既存セットからloopRestAfterSecondsを取得
                                         val existingRoundSets = exerciseSets.filter { it.roundNumber == round }
                                         val loopRestAfter = existingRoundSets.lastOrNull()?.loopRestAfterSeconds ?: 0
 
-                                            // ループ内種目は前回記録のセット数を使わない: 記録は全ラウンドの
-                                            // 完了セットがフラット化されており、件数をセット数にすると
-                                            // ラウンド数分の掛け算で膨張する (GitHub issue 18)
+                                            // Inside a loop, do not use the record's set count: a record holds every round's sets
+                                            // flattened, so using it as the count
+                                            // would multiply by the number of rounds (GitHub issue 18).
                                             if (latestRecords.isNotEmpty() && loopId == null) {
-                                                // 前回記録のセット数を使用
                                                 latestRecords.forEachIndexed { recordIdx, record ->
                                                     val isLastSetOfRound = recordIdx == latestRecords.size - 1
                                                     if (exercise.laterality == "Unilateral") {
@@ -703,7 +605,7 @@ fun ProgramExecutionScreen(
                                                             loopId = loopId,
                                                             roundNumber = round,
                                                             totalRounds = totalRounds,
-                                                            loopRestAfterSeconds = 0,  // Rightの後はLeftが来る
+                                                            loopRestAfterSeconds = 0,  // Left follows Right.
                                                             weightG = record.weightG,
                                                             distanceCm = record.distanceCm,
                                                             assistanceG = record.assistanceG,
@@ -751,9 +653,9 @@ fun ProgramExecutionScreen(
                                                     }
                                                 }
                                             } else {
-                                                // 前回記録がない場合、およびループ内種目はプログラム設定のセット数を使用。
-                                                // ループ内種目は値のみ前回記録から引き継ぐ。全ラウンドに同じ前回値
-                                                // （＝前回のラウンド1の値）を使い、確認画面（ラウンド1表示）と実行値を一致させる
+                                                // With no record, and inside loops, use the program's set count.
+                                                // Loop exercises take only the values from the record. Every round gets the same previous value
+                                                // (last time's round 1), so the confirm screen (which shows round 1) matches the run.
                                                 for (setNum in 1..pe.sets) {
                                                     val isLastSetOfRound = setNum == pe.sets
                                                     val record = latestRecords.find { it.setNumber == setNum }
@@ -774,7 +676,7 @@ fun ProgramExecutionScreen(
                                                             loopId = loopId,
                                                             roundNumber = round,
                                                             totalRounds = totalRounds,
-                                                            loopRestAfterSeconds = 0,  // Rightの後はLeftが来る
+                                                            loopRestAfterSeconds = 0,  // Left follows Right.
                                                             weightG = if (record != null) record.weightG else priorTracking?.weightG,
                                                             distanceCm = if (record != null) record.distanceCm else priorTracking?.distanceCm,
                                                             assistanceG = if (record != null) record.assistanceG else priorTracking?.assistanceG,
@@ -826,9 +728,10 @@ fun ProgramExecutionScreen(
                                         }
                                     val newSession = step.session.copy(sets = newSets.toMutableList())
                                     currentStep = ProgramExecutionStep.Confirm(newSession)
+                                    onApplied()
                                 }
                             },
-                            // 音声設定
+                            // Sound settings.
                             isAutoMode = isAutoMode,
                             startCountdownSeconds = startCountdownSeconds,
                             isDynamicCountSoundEnabled = isDynamicCountSoundEnabled,
@@ -855,7 +758,7 @@ fun ProgramExecutionScreen(
                                 workoutPreferences.setIsometricIntervalSeconds(value)
                             },
                             onStart = {
-                                // プログラムの開始カウントダウンが0より大きい場合のみ表示
+                                // Only with a start countdown above 0.
                                 if (startCountdownSeconds > 0) {
                                     currentStep = ProgramExecutionStep.StartInterval(step.session, 0)
                                 } else {
@@ -873,7 +776,7 @@ fun ProgramExecutionScreen(
                             soundPlayer = soundPlayer,
                             flashController = flashController,
                             isFlashEnabled = isFlashEnabled,
-                            isNavigationOpen = showNavigationSheet || showExitConfirmDialog,
+                            isNavigationOpen = showNavigationSheet || showOptionsSheet || showExitConfirmDialog || showLeaveSheet,
                             onComplete = {
                                 currentStep = ProgramExecutionStep.Executing(step.session, step.currentSetIndex)
                             },
@@ -884,19 +787,27 @@ fun ProgramExecutionScreen(
                     }
 
                     is ProgramExecutionStep.Executing -> {
-                        // タイマーモードに応じて分岐
                         val currentSet = step.session.sets[step.currentSetIndex]
                         val (_, currentExercise) = step.session.exercises[currentSet.exerciseIndex]
 
-                        // やり直し処理（準備カウントダウンに戻る or 内部リセット）
+                        // Redo: back to the start countdown, or reset in place.
                         // Every timer mode ends a set the same way: record it, then follow afterSet().
                         val setDoneHaptic = rememberSetDoneHaptic()
+                        val flight = LocalStoneFlight.current
+                        val buzzer = rememberBuzzer()
                         val completeSet: (Int) -> Unit = { actualValue ->
-                            setDoneHaptic()
                             val sets = step.session.sets
+                            val done = sets[step.currentSetIndex]
+                            fun ProgramWorkoutSet.plain() = !isWarmUp && weightG == null && distanceCm == null && assistanceG == null
+                            val here = sets.filterIndexed { i, o -> i != step.currentSetIndex && step.session.exercises[o.exerciseIndex].second.id == currentExercise.id && o.isCompleted && o.plain() }.map { it.actualValue }
+                            val beaten = if (done.plain()) beatenBest(history, currentExercise.id, here, actualValue) else null
+                            newBest = beaten?.let { actualValue to it }
+                            if (beaten != null) buzzer.play(HapticCue.PersonalBest) else setDoneHaptic()
+                            flight?.launch(flight.source, personalBest = beaten != null)
                             sets[step.currentSetIndex] = sets[step.currentSetIndex].copy(
                                 actualValue = actualValue,
                                 isCompleted = true,
+                                isPersonalBest = beaten != null,
                                 // A set reached again after a jump may have been skipped: now it is done.
                                 isSkipped = false,
                                 completedAtWallMillis = System.currentTimeMillis()
@@ -925,13 +836,24 @@ fun ProgramExecutionScreen(
                             }
                         }
 
-                        // key() でラップすることで、retryKey が変わったときにコンポーネントが再生成される
+                        if (showOptionsSheet) {
+                            WorkoutPausedSheet(
+                                asOptions = true,
+                                onKeepTraining = { showOptionsSheet = false },
+                                onRestartSet = { showOptionsSheet = false; handleRetry() },
+                                onSkipSet = { showOptionsSheet = false; skipSet() },
+                                onSkipExercise = { showOptionsSheet = false; skipWholeExercise() },
+                                onSave = { showOptionsSheet = false; currentStep = ProgramExecutionStep.Result(step.session) },
+                                onDiscard = { showOptionsSheet = false; showExitConfirmDialog = true },
+                                soundPlayer = soundPlayer,
+                            )
+                        }
+
+                        // key() recreates the component when retryKey changes.
                         key(step.currentSetIndex, retryKey) {
                             // A set with no target has nothing to count down to, so it runs as a manual set.
                             if (isAutoMode && step.session.sets[step.currentSetIndex].targetValue > 0) {
-                                // タイマーON: 自動カウント
                                 if (currentExercise.type == "Isometric") {
-                                    // Isometric種目: 新UIで自動遷移
                                     ProgramExecutingStepIsometricAuto(
                                         session = step.session,
                                         currentSetIndex = step.currentSetIndex,
@@ -940,7 +862,7 @@ fun ProgramExecutionScreen(
                                         isFlashEnabled = isFlashEnabled,
                                         isIntervalSoundEnabled = isIsometricIntervalSoundEnabled,
                                         intervalSeconds = isometricIntervalSeconds,
-                                        isNavigationOpen = showNavigationSheet || showExitConfirmDialog,
+                                        isNavigationOpen = showNavigationSheet || showOptionsSheet || showExitConfirmDialog || showLeaveSheet,
                                         tapToStart = tapToStart,
                                         onSetComplete = completeSet,
                                         onAbort = {
@@ -952,7 +874,6 @@ fun ProgramExecutionScreen(
                                         onOpenNavigation = { showNavigationSheet = true }
                                     )
                                 } else if (!isDynamicCountSoundEnabled) {
-                                // Dynamic種目 + レップ数数え上げOFF: シンプルカウンター
                                 ProgramExecutingStepDynamicSimple(
                                     soundPlayer = soundPlayer,
                                     session = step.session,
@@ -967,7 +888,6 @@ fun ProgramExecutionScreen(
                                     onOpenNavigation = { showNavigationSheet = true }
                                 )
                             } else {
-                                // Dynamic種目: 自動カウント（タイマー付き）
                                 ProgramExecutingStepDynamicAuto(
                                     session = step.session,
                                     currentSetIndex = step.currentSetIndex,
@@ -975,7 +895,7 @@ fun ProgramExecutionScreen(
                                     flashController = flashController,
                                     isFlashEnabled = isFlashEnabled,
                                     isCountSoundEnabled = isDynamicCountSoundEnabled,
-                                    isNavigationOpen = showNavigationSheet || showExitConfirmDialog,
+                                    isNavigationOpen = showNavigationSheet || showOptionsSheet || showExitConfirmDialog || showLeaveSheet,
                                     onSetComplete = completeSet,
                                     onAbort = {
                                         currentStep = ProgramExecutionStep.Result(step.session)
@@ -987,9 +907,7 @@ fun ProgramExecutionScreen(
                                 )
                             }
                             } else {
-                                // タイマーOFF: 手動完了
                                 if (currentExercise.type == "Isometric") {
-                                    // Isometric種目: タイマー付き手動完了
                                     ProgramExecutingStepIsometricManual(
                                         session = step.session,
                                         currentSetIndex = step.currentSetIndex,
@@ -998,7 +916,7 @@ fun ProgramExecutionScreen(
                                         isFlashEnabled = isFlashEnabled,
                                         isIntervalSoundEnabled = isIsometricIntervalSoundEnabled,
                                         intervalSeconds = isometricIntervalSeconds,
-                                        isNavigationOpen = showNavigationSheet || showExitConfirmDialog,
+                                        isNavigationOpen = showNavigationSheet || showOptionsSheet || showExitConfirmDialog || showLeaveSheet,
                                         tapToStart = tapToStart,
                                         onSetComplete = completeSet,
                                         onAbort = {
@@ -1010,7 +928,6 @@ fun ProgramExecutionScreen(
                                         onOpenNavigation = { showNavigationSheet = true }
                                     )
                                 } else if (!isDynamicCountSoundEnabled) {
-                                    // Dynamic種目 + レップ数数え上げOFF: シンプルカウンター
                                     ProgramExecutingStepDynamicSimple(
                                         soundPlayer = soundPlayer,
                                         session = step.session,
@@ -1025,7 +942,6 @@ fun ProgramExecutionScreen(
                                         onOpenNavigation = { showNavigationSheet = true }
                                     )
                                 } else {
-                                    // Dynamic種目: タイマー付き手動完了
                                     ProgramExecutingStepDynamicManual(
                                         session = step.session,
                                         currentSetIndex = step.currentSetIndex,
@@ -1033,7 +949,7 @@ fun ProgramExecutionScreen(
                                         flashController = flashController,
                                         isFlashEnabled = isFlashEnabled,
                                         isCountSoundEnabled = isDynamicCountSoundEnabled,
-                                        isNavigationOpen = showNavigationSheet || showExitConfirmDialog,
+                                        isNavigationOpen = showNavigationSheet || showOptionsSheet || showExitConfirmDialog || showLeaveSheet,
                                         onSetComplete = completeSet,
                                         onAbort = {
                                             currentStep = ProgramExecutionStep.Result(step.session)
@@ -1053,10 +969,11 @@ fun ProgramExecutionScreen(
                             session = step.session,
                             currentSetIndex = step.currentSetIndex,
                             showEffort = isEffortRatingEnabled,
+                            newBest = newBest,
                             soundPlayer = soundPlayer,
                             flashController = flashController,
                             isFlashEnabled = isFlashEnabled,
-                            isNavigationOpen = showNavigationSheet || showExitConfirmDialog,
+                            isNavigationOpen = showNavigationSheet || showOptionsSheet || showExitConfirmDialog || showLeaveSheet,
                             nextSetIndexOverride = nextPendingIndex(step.session.sets, step.currentSetIndex),
                             // Skipping a rest is the rest ending: no countdown between sets.
                             onComplete = {
@@ -1072,10 +989,11 @@ fun ProgramExecutionScreen(
                         ProgramResultStep(
                             session = step.session,
                             onSave = {
-                                scope.launch {
-                                    saveProgramResults(viewModel, step.session)
+                                if (!saving) {
+                                    saving = true
+                                    val save = saveProgramResults(viewModel, step.session)
                                     clearCheckpoint()
-                                    onComplete()
+                                    onComplete(save)
                                 }
                             }
                         )
@@ -1086,8 +1004,31 @@ fun ProgramExecutionScreen(
             }
         }
     }
+    }
 
-    // ナビゲーションシート（Executing, Interval, StartInterval, Result で表示可能）
+    if (showLeaveSheet) {
+        val leaving = currentStep
+        val leaveSession = when (leaving) {
+            is ProgramExecutionStep.Executing -> leaving.session
+            is ProgramExecutionStep.Interval -> leaving.session
+            is ProgramExecutionStep.StartInterval -> leaving.session
+            else -> null
+        }
+        WorkoutPausedSheet(
+            asOptions = leaveAsOptions,
+            onKeepTraining = { showLeaveSheet = false },
+            onSave = {
+                showLeaveSheet = false
+                if (leaveSession != null) currentStep = ProgramExecutionStep.Result(leaveSession)
+            },
+            onDiscard = {
+                showLeaveSheet = false
+                showExitConfirmDialog = true
+            },
+            soundPlayer = soundPlayer,
+        )
+    }
+
     val step = currentStep
     val navSession = when (step) {
         is ProgramExecutionStep.Executing -> step.session
@@ -1098,12 +1039,12 @@ fun ProgramExecutionScreen(
     }
     val baseNavSetIndex = when (step) {
         is ProgramExecutionStep.Executing -> step.currentSetIndex
-        is ProgramExecutionStep.Interval -> step.currentSetIndex + 1  // 次のセット
+        is ProgramExecutionStep.Interval -> step.currentSetIndex + 1
         is ProgramExecutionStep.StartInterval -> step.currentSetIndex
-        is ProgramExecutionStep.Result -> -1  // Result画面では「現在セット」なし
+        is ProgramExecutionStep.Result -> -1  // The result screen has no current set.
         else -> 0
     }
-    // ナビ内で手動チェックされた完了済み/スキップを飛ばして次の有効セットを「現在」として表示
+    // Skip sets already ticked or skipped in the overview when showing the current one.
     val navCurrentSetIndex = if (baseNavSetIndex < 0 || navSession == null) {
         -1
     } else {
@@ -1120,7 +1061,7 @@ fun ProgramExecutionScreen(
             currentSetIndex = if (navCurrentSetIndex >= 0) navCurrentSetIndex.coerceIn(0, navSession.sets.size - 1) else -1,
             isFromResult = isFromResult,
             onDismiss = {
-                // ナビ内のチェック操作で「現在のセット」が完了済みになっていたら次の未完了セットへ進める
+                // If the current set was ticked in the overview, move to the next unfinished one.
                 val sets = navSession.sets
                 val stepIndex = when (val s = currentStep) {
                     is ProgramExecutionStep.Executing -> s.currentSetIndex
@@ -1145,15 +1086,14 @@ fun ProgramExecutionScreen(
                 showNavigationSheet = false
             },
             onJumpToSet = { targetIndex ->
-                // Jumpでも次の未完了セットを探すようにする（完了済みセットをスキップ）
+                // Jump also goes past finished sets.
                 isRedoMode = true
-                // 現在のセットからジャンプ先までのセットをスキップ済みにする（Result画面からの場合はスキップしない）
+                // Mark the sets jumped over as skipped (not from the result screen).
                 if (!isFromResult) {
                     for (i in navCurrentSetIndex until targetIndex) {
                         navSession.sets.markSkipped(i)
                     }
                 }
-                // ジャンプ先に遷移
                 if (startCountdownSeconds > 0) {
                     currentStep = ProgramExecutionStep.StartInterval(navSession, targetIndex)
                 } else {
@@ -1162,15 +1102,15 @@ fun ProgramExecutionScreen(
                 showNavigationSheet = false
             },
             onRedoSet = { targetIndex ->
-                // Redoモードを有効化
+                // Turn on Redo mode.
                 isRedoMode = true
-                // 対象セットをリセット
+                // Reset the set.
                 navSession.sets[targetIndex] = navSession.sets[targetIndex].copy(
                     isCompleted = false,
                     isSkipped = false,
                     actualValue = 0
                 )
-                // 片側種目の場合、ペア（Right/Left）もリセット
+                // One-sided exercises: reset the pair too.
                 val targetSet = navSession.sets[targetIndex]
                 if (targetSet.side != null) {
                     val pairIndex = if (targetSet.side == "Right") targetIndex + 1 else targetIndex - 1
@@ -1185,7 +1125,6 @@ fun ProgramExecutionScreen(
                         }
                     }
                 }
-                // やり直し対象セットに遷移
                 if (startCountdownSeconds > 0) {
                     currentStep = ProgramExecutionStep.StartInterval(navSession, targetIndex)
                 } else {
@@ -1227,7 +1166,7 @@ fun ProgramExecutionScreen(
                 if (setIndex in navSession.sets.indices) {
                     val target = navSession.sets[setIndex]
                     val newSets = navSession.sets.toMutableList()
-                    // 対象セット + Unilateral の R/L ペアのみに反映（ラウンド間は伝播しない）
+                    // Applies to the set and its R/L pair only, not to other rounds.
                     newSets[setIndex] = target.copy(weightG = newValue)
                     if (target.side != null) {
                         val pairIndex = if (target.side == "Right") setIndex + 1 else setIndex - 1
@@ -1319,7 +1258,7 @@ fun ProgramExecutionScreen(
                     val target = navSession.sets[setIndex]
                     val newSets = navSession.sets.toMutableList()
                     if (target.isCompleted) {
-                        // チェック外す → PENDING へ
+                        // Unticking goes back to PENDING.
                         newSets[setIndex] = target.copy(
                             isCompleted = false,
                             isSkipped = false,
@@ -1350,7 +1289,7 @@ fun ProgramExecutionScreen(
                             null -> null
                         }
                     } else {
-                        // チェック入れる → COMPLETED へ
+                        // Ticking goes to COMPLETED.
                         newSets[setIndex] = target.copy(
                             isCompleted = true,
                             isSkipped = false,
@@ -1373,9 +1312,9 @@ fun ProgramExecutionScreen(
                             }
                         }
                         val newSession = navSession.copy(sets = newSets)
-                        // ナビで完了済みにしたセットは自然な進行で飛ばすため Redo モードを有効化
+                        // Redo mode, so sets ticked in the overview are passed over in the normal course.
                         isRedoMode = true
-                        // チェック操作はセッションを書き換えるだけ。画面遷移は X 押下（onDismiss）で行う
+                        // Ticking only rewrites the session; the screen changes on close (onDismiss).
                         currentStep = when (val s = currentStep) {
                             is ProgramExecutionStep.Confirm -> s.copy(session = newSession)
                             is ProgramExecutionStep.StartInterval -> s.copy(session = newSession)
@@ -1388,13 +1327,13 @@ fun ProgramExecutionScreen(
                 }
             },
             onFinish = {
-                // 結果画面に遷移（完了したセットのみ保存される）
+                // To the result screen (only completed sets are saved).
                 isRedoMode = false
                 showNavigationSheet = false
                 currentStep = ProgramExecutionStep.Result(navSession)
             },
             onSaveAndExit = {
-                // 途中状態を保存してホームへ戻る
+                // Save the state and go home.
                 val savedState = SavedWorkoutState(context)
                 val currentIndex = when (val s = currentStep) {
                     is ProgramExecutionStep.StartInterval -> s.currentSetIndex
@@ -1403,15 +1342,12 @@ fun ProgramExecutionScreen(
                     else -> 0
                 }
 
-                // 既に保存された状態があるかチェック
                 if (savedState.hasSavedState()) {
-                    // 確認ダイアログを表示
                     pendingSaveSession = navSession
                     pendingSaveSetIndex = currentIndex
                     showNavigationSheet = false
                     showSaveOverwriteDialog = true
                 } else {
-                    // 直接保存
                     savedState.save(
                         programId = programId,
                         currentSetIndex = currentIndex,
@@ -1425,7 +1361,7 @@ fun ProgramExecutionScreen(
                 }
             },
             onDiscard = {
-                // 確認ダイアログを表示（既存のダイアログを流用）
+                // Show the confirmation (reusing the existing dialog).
                 showNavigationSheet = false
                 showExitConfirmDialog = true
             }

@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.today
 
+import androidx.compose.material3.Text
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.onNodeWithText
@@ -21,7 +22,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** The sentences under a suggested target, in English, for each reason (ADR 0005, decision 5). */
+/** The sentences under a suggested target, in English, for each reason. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "en")
@@ -49,7 +50,7 @@ class SuggestionTextTest {
     }
 
     private fun assertSays(expected: String, s: Suggestion) {
-        compose.setContent { CalisthenicsMemoryTheme { androidx.compose.material3.Text(suggestionWhy(s)) } }
+        compose.setContent { CalisthenicsMemoryTheme { Text(suggestionWhy(s)) } }
         compose.onNodeWithText(expected).assertExists()
     }
 

@@ -9,7 +9,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
 
-/** Reading a body weight CSV: this app's own export and openScale's (ADR 0016). */
+/** Reading a body weight CSV: this app's own export and openScale's. */
 class BodyWeightCsvTest {
     // An openScale export written as it writes it: a byte order mark, CRLF, many empty columns, a time with milliseconds.
     private val openScale = "\uFEFF" +

@@ -14,7 +14,7 @@ data class ManualSet(
     val distanceCm: Int?,
     val weightG: Int?,
     val assistanceG: Int?,
-    /** The user marked the set as a warm-up (ADR 0012). */
+    /** The user marked the set as a warm-up. */
     val warmUp: Boolean = false,
     /** The user's effort rating, 0..[Effort.MAX_EFFORT_LEFT], or null. */
     val effortLeft: Int? = null,

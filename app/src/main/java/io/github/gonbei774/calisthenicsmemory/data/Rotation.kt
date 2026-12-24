@@ -1,5 +1,9 @@
 package io.github.gonbei774.calisthenicsmemory.data
 
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
+
 /**
  * A rotation takes programs in turn: the next one is the one after the member done last, and the
  * first when none has been done. It reads only real runs, never a guess, and compares instants, so
@@ -18,9 +22,9 @@ object Rotation {
      * The program Today offers: the next one, unless a member was already done today, so a finished
      * day is not nagged. [zone] decides which day a run belongs to.
      */
-    fun offer(members: List<Long>, lastRuns: Map<Long, Long>, today: java.time.LocalDate, zone: java.time.ZoneId): Long? {
+    fun offer(members: List<Long>, lastRuns: Map<Long, Long>, today: LocalDate, zone: ZoneId): Long? {
         val doneToday = members.any { id ->
-            lastRuns[id]?.let { java.time.Instant.ofEpochMilli(it).atZone(zone).toLocalDate() == today } == true
+            lastRuns[id]?.let { Instant.ofEpochMilli(it).atZone(zone).toLocalDate() == today } == true
         }
         return if (doneToday) null else next(members, lastRuns)
     }

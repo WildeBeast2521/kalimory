@@ -4,6 +4,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.getBoundsInRoot
@@ -48,7 +49,7 @@ class KeyboardInsetsTest {
         compose.waitForIdle()
     }
 
-    private fun setContent(content: @androidx.compose.runtime.Composable () -> Unit) {
+    private fun setContent(content: @Composable () -> Unit) {
         compose.runOnUiThread { WindowCompat.setDecorFitsSystemWindows(compose.activity.window, false) }
         compose.setContent(content)
     }

@@ -14,7 +14,7 @@ import androidx.room.PrimaryKey
  * Values must not be negative; Room cannot declare CHECK constraints, so the write
  * path enforces this.
  *
- * [isWarmUp] and [effortLeft] are the user's own marks (ADR 0012). Both entries of a unilateral
+ * [isWarmUp] and [effortLeft] are the user's own marks. Both entries of a unilateral
  * set carry the same values; a skipped entry is never a warm-up and never rated. [effortLeft] is
  * 0..[Effort.MAX_EFFORT_LEFT]: reps left in reserve for a rep set, the same five-step scale for a
  * hold; null means not rated. Neither is ever inferred for rows written before they existed.

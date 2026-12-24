@@ -1,5 +1,8 @@
 package io.github.gonbei774.calisthenicsmemory.data
 
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.ZoneOffset
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -38,10 +41,10 @@ class RotationTest {
         assertEquals(listOf(3L, 1L, 4L), Rotation.members(programs))
     }
 
-    private val utc2 = java.time.ZoneOffset.ofHours(2)
-    private val utc5 = java.time.ZoneOffset.ofHours(-5)
-    private val today = java.time.LocalDate.of(2026, 12, 10)
-    private val run = java.time.LocalDateTime.of(2026, 12, 10, 1, 0).toInstant(java.time.ZoneOffset.UTC).toEpochMilli()
+    private val utc2 = ZoneOffset.ofHours(2)
+    private val utc5 = ZoneOffset.ofHours(-5)
+    private val today = LocalDate.of(2026, 12, 10)
+    private val run = LocalDateTime.of(2026, 12, 10, 1, 0).toInstant(ZoneOffset.UTC).toEpochMilli()
 
     @Test fun `nothing is offered after a member was done today, and it depends on the zone`() {
         // 01:00 UTC is 03:00 on the 10th at UTC+2 but 20:00 on the 9th at UTC-5.

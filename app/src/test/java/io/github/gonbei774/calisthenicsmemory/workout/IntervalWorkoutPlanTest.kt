@@ -60,4 +60,10 @@ class IntervalWorkoutPlanTest {
         assertEquals(165_000L, state.results.sumOf { it.elapsedMillis })
         assertEquals(steps.size, state.results.count { it.outcome == StepOutcome.COMPLETED })
     }
+
+    @Test
+    fun oneExerciseStillShowsEveryRoundAndTheRestBetweenThem() {
+        val steps = IntervalWorkoutPlan.build(40, 0, 3, 60, 1).drop(1).map { it.id.substringBefore(':') }
+        assertEquals(listOf("work", "roundRest", "work", "roundRest", "work"), steps)
+    }
 }

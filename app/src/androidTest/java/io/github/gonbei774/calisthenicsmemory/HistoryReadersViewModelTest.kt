@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory
 
+import io.github.gonbei774.calisthenicsmemory.data.v2.CompatibilityHistory
 import io.github.gonbei774.calisthenicsmemory.util.AppClock
 import android.app.Application
 import androidx.test.core.app.ApplicationProvider
@@ -129,8 +130,8 @@ class HistoryReadersViewModelTest {
         // The import writes a workout in the current model, not an older-format record: the seeded legacy
         // record stays alone there, and History shows the imported set once.
         assertEquals(1, database.trainingRecordDao().countByExercise(exerciseId))
-        val imported = io.github.gonbei774.calisthenicsmemory.data.v2.CompatibilityHistory
-            .read(database, java.time.ZoneId.systemDefault())
+        val imported = CompatibilityHistory
+            .read(database, ZoneId.systemDefault())
             .filter { it.exerciseId == exerciseId && it.date == "2020-01-02" && it.time == "07:30" }
         assertEquals(listOf(12), imported.map { it.valueRight })
     }

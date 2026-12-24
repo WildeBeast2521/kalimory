@@ -3,9 +3,10 @@ package io.github.gonbei774.calisthenicsmemory.data
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.core.content.edit
+import java.time.DayOfWeek
 
 /**
- * テーマ設定の保存・読み込みを管理するクラス
+ * Saves and reads the theme setting.
  */
 class ThemePreferences(context: Context) {
     private val prefs: SharedPreferences = context.getSharedPreferences(
@@ -14,7 +15,6 @@ class ThemePreferences(context: Context) {
     )
 
     /**
-     * テーマ設定を取得
      * @return AppTheme (SYSTEM, LIGHT, DARK, AMOLED)
      */
     fun getTheme(): AppTheme {
@@ -23,9 +23,9 @@ class ThemePreferences(context: Context) {
     }
 
     /**
-     * テーマ設定を保存
-     * @param theme 保存するテーマ
+     * @param theme the theme to save
      */
+    // MainActivity also hands the choice to the system, so the launch screen matches it.
     fun setTheme(theme: AppTheme) {
         prefs.edit { putString(KEY_THEME, theme.code) }
     }
@@ -38,14 +38,30 @@ class ThemePreferences(context: Context) {
     }
 
     /** The chosen first day of the week, or null to follow the language and region. */
-    fun getFirstDayOfWeek(): java.time.DayOfWeek? =
-        prefs.getInt(KEY_FIRST_DAY_OF_WEEK, 0).takeIf { it in 1..7 }?.let { java.time.DayOfWeek.of(it) }
+    fun getFirstDayOfWeek(): DayOfWeek? =
+        prefs.getInt(KEY_FIRST_DAY_OF_WEEK, 0).takeIf { it in 1..7 }?.let { DayOfWeek.of(it) }
 
-    fun setFirstDayOfWeek(day: java.time.DayOfWeek?) {
+    fun setFirstDayOfWeek(day: DayOfWeek?) {
         prefs.edit { if (day == null) remove(KEY_FIRST_DAY_OF_WEEK) else putInt(KEY_FIRST_DAY_OF_WEEK, day.value) }
     }
 
+    /** The chosen contrast level: [ContrastSetting.SYSTEM] follows Android 14's system contrast. */
+    fun getContrast(): ContrastSetting = ContrastSetting.fromCode(prefs.getString(KEY_CONTRAST, null))
+
+    fun setContrast(setting: ContrastSetting) {
+        prefs.edit { putString(KEY_CONTRAST, setting.code) }
+    }
+
+    /** True when the person asked the app to hold still whatever the system says; off follows the system. */
+    fun isReduceMotion(): Boolean = prefs.getBoolean(KEY_REDUCE_MOTION, false)
+
+    fun setReduceMotion(enabled: Boolean) {
+        prefs.edit { putBoolean(KEY_REDUCE_MOTION, enabled) }
+    }
+
     companion object {
+        private const val KEY_CONTRAST = "contrast"
+        private const val KEY_REDUCE_MOTION = "reduce_motion"
         private const val KEY_FIRST_DAY_OF_WEEK = "first_day_of_week"
         private const val PREFS_NAME = "theme_preferences"
         private const val KEY_THEME = "app_theme"
@@ -54,7 +70,7 @@ class ThemePreferences(context: Context) {
 }
 
 /**
- * アプリで選択可能なテーマ
+ * The themes the app offers.
  */
 enum class AppTheme(val code: String) {
     SYSTEM("system"),
@@ -67,5 +83,14 @@ enum class AppTheme(val code: String) {
         fun fromCode(code: String): AppTheme {
             return entries.find { it.code == code } ?: SYSTEM
         }
+    }
+}
+
+/** How much contrast the colours carry (docs/ux.md). */
+enum class ContrastSetting(val code: String) {
+    SYSTEM("system"), STANDARD("standard"), MEDIUM("medium"), HIGH("high");
+
+    companion object {
+        fun fromCode(code: String?): ContrastSetting = entries.find { it.code == code } ?: SYSTEM
     }
 }

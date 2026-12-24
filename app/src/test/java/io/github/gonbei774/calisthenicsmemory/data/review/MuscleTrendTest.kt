@@ -12,7 +12,7 @@ import org.junit.Test
 import java.time.DayOfWeek
 import java.time.LocalDate
 
-/** Sets per week or month for each muscle and group (#274, ADR 0015). */
+/** Sets per week or month for each muscle and group (#274). */
 class MuscleTrendTest {
     private val today = LocalDate.of(2026, 11, 25) // a Wednesday
 
