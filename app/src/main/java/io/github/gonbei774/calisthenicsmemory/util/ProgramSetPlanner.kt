@@ -4,6 +4,7 @@ import io.github.gonbei774.calisthenicsmemory.data.v2.leftAssistanceG
 import io.github.gonbei774.calisthenicsmemory.data.v2.leftDistanceCm
 import io.github.gonbei774.calisthenicsmemory.data.v2.leftWeightG
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
+import io.github.gonbei774.calisthenicsmemory.data.ProgramExecutionSession
 import io.github.gonbei774.calisthenicsmemory.data.ProgramExercise
 import io.github.gonbei774.calisthenicsmemory.data.ProgramLoop
 import io.github.gonbei774.calisthenicsmemory.data.ProgramWorkoutSet
@@ -262,6 +263,22 @@ fun List<ProgramWorkoutSet>.withSetCount(
             }
         }
     }
+}
+
+/**
+ * This run with the exercise at [exerciseIndex] replaced by its next step [to], aiming at [target]. The place, loop, sets
+ * and rest are the program's, the loads those of [last], its last session. Every other exercise keeps its sets as they are.
+ */
+fun ProgramExecutionSession.withNextStep(exerciseIndex: Int, to: Exercise, target: Int, last: List<HistorySet>): ProgramExecutionSession {
+    val swapped = exercises.mapIndexed { index, pair -> if (index == exerciseIndex) pair.first.copy(exerciseId = to.id, targetValue = target) to to else pair }
+    val plan = ProgramSetPlanner.plan(swapped, loops, mapOf(to.id to last))
+    val blocks = sets.map { it.exerciseIndex to it.roundNumber }.distinct()
+    return copy(
+        exercises = swapped,
+        sets = blocks.flatMap { (index, round) ->
+            (if (index == exerciseIndex) plan else sets).filter { it.exerciseIndex == index && it.roundNumber == round }
+        }.toMutableList(),
+    )
 }
 
 /**

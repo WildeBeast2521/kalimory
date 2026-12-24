@@ -902,6 +902,10 @@
     <string name="program_use_previous_desc">Utilise les valeurs de votre dernière séance (sinon celles du programme)</string>
     <string name="program_use_suggested">Suggéré</string>
     <string name="program_use_suggested_desc">Fixe les objectifs d’après votre dernière séance et dit pourquoi (sans suggestion, les valeurs du programme). Les boucles gardent leurs séries.</string>
+    <string name="program_next_step_place">Prend la place de %1$s, avec les séries et le repos du programme.</string>
+    <string name="program_next_step_added">S\'ajoute aussi à vos exercices.</string>
+    <string name="program_next_step_today">Juste pour aujourd\'hui</string>
+    <string name="program_next_step_program">Dans le programme désormais</string>
     <string name="program_use_program_desc">Utilise les séries et objectifs définis dans le programme</string>
     <string name="program_validation_missing_sets">Certains exercices n’ont pas de séries</string>
     <string name="rep_pace_format">Rythme : %d s / rép.</string>

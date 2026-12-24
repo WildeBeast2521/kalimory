@@ -128,6 +128,11 @@ It starts on Program, and the choice is for this run only: the program itself do
 suggested reps or time and keeps its own sets and rounds. Suggested is not offered when suggestions are turned off or
 no exercise has one.
 
+An exercise whose standard is met has a row under it, **Ready for the next step**. It opens a sheet with the step, its
+target and the reason, and the choice to take it just for today or in the program from now on. The step takes only that
+place, with its loop, sets and rest. Closing the sheet changes nothing. There is no row when the step is already in the
+program, needs equipment the person does not have and is not among their exercises, or suggestions are turned off.
+
 ### The screen
 
 Three zones, top to bottom: what is being done, the number that matters, and the controls. The controls sit where a

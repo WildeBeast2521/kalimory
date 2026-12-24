@@ -149,6 +149,35 @@ object Suggestions {
         }.associateBy { it.exercise!!.id }
     }
 
+    /**
+     * The step that follows each of [planned] whose standard is met, by exercise id, judged by the exercise's own sessions.
+     * None when that step is in the [program] already, or is not in the library and needs equipment the user does not have.
+     * One whose standard is met as well leads on to the step after it.
+     */
+    fun nextSteps(
+        planned: List<Exercise>,
+        program: Set<Long>,
+        exercises: List<Exercise>,
+        history: List<HistorySet>,
+        unfollowedChains: Set<String> = emptySet(),
+        ownedEquipment: Set<Equipment>? = null,
+    ): Map<Long, Suggestion> {
+        val work = history.filter { it.countsAsWork }
+        val byCatalogId = exercises.filter { it.catalogId != null }.associateBy { it.catalogId!! }
+        val historyByExercise = work.groupBy { it.exerciseId }
+        fun after(exercise: Exercise): Suggestion? {
+            val offer = Progressions.chains(listOf(exercise), work, unfollowedChains).singleOrNull()
+                ?.let { suggest(it, byCatalogId, historyByExercise, ownedEquipment) }
+                ?.takeIf { it.reason is SuggestionReason.StandardMet } ?: return null
+            val next = offer.exercise ?: return offer.takeIf { EquipmentFit.fits(it.step, ownedEquipment) }
+            if (next.id in program) return null
+            // One trained before goes on from its own last session, or stays at its standard once that is met.
+            val target = forProgram(listOf(next), exercises, work, unfollowedChains, ownedEquipment)[next.id]?.target
+            return after(next) ?: offer.copy(target = target ?: Progressions.moveOnFor(next, offer.step))
+        }
+        return planned.distinctBy { it.id }.mapNotNull { exercise -> after(exercise)?.let { exercise.id to it } }.toMap()
+    }
+
     private fun suggest(
         progress: ChainProgress,
         byCatalogId: Map<String, Exercise>,

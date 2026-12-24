@@ -41,6 +41,9 @@ interface ProgramExerciseDao {
     @Query("UPDATE program_exercises SET sortOrder = :sortOrder WHERE id = :id")
     suspend fun updateSortOrder(id: Long, sortOrder: Int)
 
+    @Query("UPDATE program_exercises SET exerciseId = :exerciseId, targetValue = :targetValue WHERE id = :id")
+    suspend fun moveOn(id: Long, exerciseId: Long, targetValue: Int)
+
     @Transaction
     suspend fun reorderExercises(exerciseIds: List<Long>) {
         exerciseIds.forEachIndexed { index, id ->

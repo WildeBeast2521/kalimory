@@ -769,6 +769,10 @@
     <string name="program_use_previous_desc">يستخدم قيم تمرينك السابق (أو قيم البرنامج إن لم يوجد سجل)</string>
     <string name="program_use_suggested">مقترح</string>
     <string name="program_use_suggested_desc">يحدد الهدف من جلستك الأخيرة ويوضح السبب (أو قيم البرنامج إن لم يوجد اقتراح). تحتفظ الحلقات بعدد مجموعاتها.</string>
+    <string name="program_next_step_place">يحل محل %1$s بمجموعات البرنامج وراحته.</string>
+    <string name="program_next_step_added">يُضاف أيضًا إلى تمارينك.</string>
+    <string name="program_next_step_today">لليوم فقط</string>
+    <string name="program_next_step_program">في البرنامج من الآن فصاعدًا</string>
     <string name="auto_fill_target_label">ملء القيم المستهدفة تلقائيًا</string>
     <string name="program_estimated_time">حوالي %d دقيقة</string>
     <string name="previous_value_format">السابق: %s</string>

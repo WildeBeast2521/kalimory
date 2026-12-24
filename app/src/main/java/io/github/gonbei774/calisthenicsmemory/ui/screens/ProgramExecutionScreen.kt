@@ -6,6 +6,7 @@ import io.github.gonbei774.calisthenicsmemory.ui.components.workout.rememberBuzz
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalResumeDialog
 import io.github.gonbei774.calisthenicsmemory.util.exercisesToResume
 import io.github.gonbei774.calisthenicsmemory.util.fitsPlan
+import io.github.gonbei774.calisthenicsmemory.util.withNextStep
 import io.github.gonbei774.calisthenicsmemory.util.withSetCount
 
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
@@ -516,8 +517,32 @@ fun ProgramExecutionScreen(
                                 emptyMap()
                             }
                         }
+                        // Judged against the program as opened, so an exercise it holds twice can move on in each place.
+                        val nextSteps = remember(planned, exercises, history, unfollowed, ownedEquipment, showSuggestions) {
+                            if (showSuggestions) {
+                                Suggestions.nextSteps(planned.map { it.second }, programExercises.map { it.exerciseId }.toSet(), exercises, history, unfollowed, ownedEquipment)
+                            } else {
+                                emptyMap()
+                            }
+                        }
                         ProgramConfirmStep(
                             session = step.session,
+                            nextSteps = nextSteps,
+                            onTakeNextStep = { exerciseIndex, next, text, inProgram, onDone ->
+                                scope.launch {
+                                    val place = planned[exerciseIndex].first.id
+                                    val exercise = viewModel.takeNextStep(next.step, text, next.target.value, place.takeIf { inProgram })
+                                    if (exercise != null) {
+                                        val last = viewModel.getLatestSession(exercise.id)
+                                        previousRecordsMap[exercise.id] = last
+                                        // The start screen as it is by now, unless it was left meanwhile.
+                                        (currentStep as? ProgramExecutionStep.Confirm)?.let {
+                                            currentStep = ProgramExecutionStep.Confirm(it.session.withNextStep(exerciseIndex, exercise, next.target.value, last))
+                                        }
+                                    }
+                                    onDone()
+                                }
+                            },
                             suggestions = suggestions,
                             onUseAllSuggestedValues = {
                                 runsPrevious = false

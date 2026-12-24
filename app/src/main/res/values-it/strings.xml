@@ -907,6 +907,10 @@
     <string name="program_use_previous_desc">Usa i valori del tuo ultimo allenamento (altrimenti quelli del programma)</string>
     <string name="program_use_suggested">Suggerito</string>
     <string name="program_use_suggested_desc">Fissa gli obiettivi in base alla tua ultima sessione e spiega perché (senza suggerimento, i valori del programma). I cicli mantengono le loro serie.</string>
+    <string name="program_next_step_place">Prende il posto di %1$s, con le serie e il recupero del programma.</string>
+    <string name="program_next_step_added">Viene anche aggiunto ai tuoi esercizi.</string>
+    <string name="program_next_step_today">Solo per oggi</string>
+    <string name="program_next_step_program">Nel programma da ora in poi</string>
     <string name="program_use_program_desc">Usa le serie e gli obiettivi definiti nel programma</string>
     <string name="program_validation_missing_sets">Alcuni esercizi non hanno serie</string>
     <string name="rep_pace_format">Ritmo: %d s / rip.</string>

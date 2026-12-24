@@ -617,6 +617,10 @@
     <string name="program_use_previous_desc">Використовує значення з попереднього тренування (якщо записів немає, то значення з програми)</string>
     <string name="program_use_suggested">Порада</string>
     <string name="program_use_suggested_desc">Цілі за минулим тренуванням із поясненням (якщо пропозиції немає, то значення з програми). У циклах кількість підходів не змінюється.</string>
+    <string name="program_next_step_place">Стане на місце «%1$s», підходи й відпочинок залишаться з програми.</string>
+    <string name="program_next_step_added">Вправа також додасться до вашого списку.</string>
+    <string name="program_next_step_today">Лише сьогодні</string>
+    <string name="program_next_step_program">У програмі відтепер</string>
     <string name="import_anomalies_notice">Елементи, що не відповідають формату застосунку: %1$d. Їх буде імпортовано без змін.</string>
     <string name="db_unavailable_title">Не вдалося відкрити дані тренувань</string>
     <string name="db_unavailable_unsupported">Цю базу даних (версія %1$d) створено версією застосунку, яку ця збірка не може оновити. Нічого не змінено й не видалено.</string>

@@ -371,6 +371,49 @@ class UnifiedWorkoutFlowTest {
     }
 
     @Test
+    fun theNextStepJustForTodayIsRecordedAsItselfAfterAResume() = runBlocking {
+        val exercises = database.exerciseDao()
+        val (step, next) = Catalogue.chain("leg_raise")!!.steps
+        val heldBefore = listOf(step.id, next.id).mapNotNull { exercises.getExerciseByCatalogId(it) }
+        heldBefore.forEach { exercises.updateExercise(it.copy(catalogId = null)) }
+        // Its own standard, 2 x 3, was met last time.
+        exercises.updateExercise(exercises.getExerciseById(exerciseId)!!.copy(catalogId = step.id))
+        val date = AppClock.today().minusDays(3).toString()
+        database.trainingRecordDao().insertRecords((1..2).map { TrainingRecord(exerciseId = exerciseId, valueRight = 3, setNumber = it, date = date, time = "08:00") })
+        val before = database.programExerciseDao().getExercisesForProgramSync(programId)
+        try {
+            openFromToday(TodoTask.TYPE_PROGRAM, programId, programName())
+            val offer = hasText(text(R.string.progressions_ready)) and hasClickAction()
+            scrollProgramTo(offer)
+            rule.onNode(offer).performClick()
+            waitForText(text(R.string.program_next_step_today))
+            rule.onNodeWithText(text(R.string.program_next_step_today)).performScrollTo().performClick()
+            rule.waitUntil(TIMEOUT_MS) { rule.onAllNodesWithText(text(R.string.program_next_step_today)).fetchSemanticsNodes().isEmpty() }
+            val nextId = exercises.getExerciseByCatalogId(next.id)!!.id
+
+            rule.onNodeWithText(text(R.string.start_workout)).performClick()
+            completeSet()
+            waitForDone()
+            scenario.recreate()
+            waitForText(text(R.string.interval_resume_title))
+            rule.onNodeWithText(text(R.string.interval_resume_confirm)).performClick()
+            completeSet()
+            waitForText(text(R.string.record_button))
+            rule.onNodeWithText(text(R.string.record_button)).performClick()
+
+            rule.waitUntil(TIMEOUT_MS) { runBlocking { newSessions().isNotEmpty() } }
+            val (recorded, sets) = database.workoutSessionDao().sessionGraph(newSessions().single().id)!!.exercises.single()
+            assertEquals(nextId, recorded.exerciseId)
+            assertEquals(listOf<Int?>(next.working.value, next.working.value), sets.map { it.targetRepetitions })
+            assertEquals(before, database.programExerciseDao().getExercisesForProgramSync(programId))
+        } finally {
+            exercises.getExerciseByCatalogId(next.id)?.takeIf { added -> heldBefore.none { it.id == added.id } }?.let { exercises.deleteExerciseAndTodoTasks(it) }
+            exercises.updateExercise(exercises.getExerciseById(exerciseId)!!.copy(catalogId = null))
+            heldBefore.forEach { exercises.updateExercise(it) }
+        }
+    }
+
+    @Test
     fun programWorkoutSurvivesRecreationThroughTheResumeOffer() = runBlocking {
         openFromToday(TodoTask.TYPE_PROGRAM, programId, programName())
         waitForText(text(R.string.start_workout))
