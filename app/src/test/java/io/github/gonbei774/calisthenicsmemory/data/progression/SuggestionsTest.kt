@@ -260,4 +260,47 @@ class SuggestionsTest {
         // Its standard is met and a harder step follows: nothing more to aim for here.
         assertEquals(emptyMap<Long, Suggestion>(), Suggestions.forProgram(listOf(easier), listOf(easier), session(1, "2026-09-28", 8, 8, 8)))
     }
+
+    private fun nextSteps(
+        planned: List<Exercise>, library: List<Exercise>, history: List<HistorySet>, unfollowed: Set<String> = emptySet(), owned: Set<Equipment>? = null,
+    ) = Suggestions.nextSteps(planned, planned.map { it.id }.toSet(), library, history, unfollowed, owned)
+
+    @Test fun `a program's exercise whose standard is met is offered its next step, added or not`() {
+        val chin = exercise(1, "pull.chin", 3, 8)
+        val full = exercise(2, "pull.full", 3, 8)
+        val met = session(1, "2026-09-28", 8, 8, 8)
+        val working = Catalogue.step("pull.full")!!.working
+
+        assertEquals(emptyMap<Long, Suggestion>(), nextSteps(listOf(chin), listOf(chin), session(1, "2026-09-28", 8, 8, 7)))
+        val toAdd = nextSteps(listOf(chin, chin), listOf(chin), met).getValue(1)
+        assertEquals(listOf("pull.full", null, working), listOf(toAdd.step.id, toAdd.exercise, toAdd.target))
+        assertEquals(full, nextSteps(listOf(chin), listOf(chin, full), met).getValue(1).exercise)
+        assertEquals(emptyMap<Long, Suggestion>(), nextSteps(listOf(chin), listOf(chin), met, unfollowed = setOf("pull")))
+    }
+
+    @Test fun `a next step that needs equipment the user lacks is offered only when it is already theirs`() {
+        val chin = exercise(1, "pull.chin", 3, 8)
+        val met = session(1, "2026-09-28", 8, 8, 8)
+        assertEquals(emptyMap<Long, Suggestion>(), nextSteps(listOf(chin), listOf(chin), met, owned = emptySet()))
+        assertEquals(setOf(1L), nextSteps(listOf(chin), listOf(chin, exercise(2, "pull.full")), met, owned = emptySet()).keys)
+    }
+
+    @Test fun `a next step trained outside the program goes on from its last session, or leads on once met`() {
+        val chin = exercise(1, "pull.chin", 3, 8)
+        val library = listOf(chin, exercise(2, "pull.full", 3, 8))
+        val met = session(1, "2026-09-20", 8, 8, 8)
+
+        assertEquals(Standard(3, 6), nextSteps(listOf(chin), library, met + session(2, "2026-09-28", 5, 5, 5)).getValue(1).target)
+        val further = nextSteps(listOf(chin), library, met + session(2, "2026-09-28", 8, 8, 8)).getValue(1)
+        assertEquals("pull.l_sit_pull", further.step.id)
+        // Met as well, but the step after it cannot be offered: it stays at its standard, not back at its start.
+        val bothMet = met + session(2, "2026-09-28", 8, 8, 8)
+        val lSit = exercise(3, "pull.l_sit_pull")
+        listOf(
+            nextSteps(listOf(chin), library, bothMet, owned = emptySet()),
+            nextSteps(listOf(chin, lSit), library + lSit, bothMet),
+        ).forEach { assertEquals(2L to Standard(3, 8), it.getValue(1).exercise!!.id to it.getValue(1).target) }
+        // Already in the program beside the easier one: nothing to offer.
+        assertEquals(emptyMap<Long, Suggestion>(), nextSteps(library, library, met + session(2, "2026-09-28", 5, 5, 5)))
+    }
 }

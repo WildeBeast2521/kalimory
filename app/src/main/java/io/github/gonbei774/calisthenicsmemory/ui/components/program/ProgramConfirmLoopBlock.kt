@@ -41,6 +41,8 @@ internal fun ProgramConfirmLoopBlock(
     isExpanded: Boolean,
     expandedExercises: Set<Int>,
     suggestions: Map<Long, Suggestion>,
+    nextSteps: Map<Long, Suggestion>,
+    onNextStep: (exerciseIndex: Int, next: Suggestion) -> Unit,
     onToggleLoopExpanded: () -> Unit,
     onToggleExerciseExpanded: (Int) -> Unit,
     onUpdateTargetValue: (Int, Int) -> Unit,
@@ -176,6 +178,8 @@ internal fun ProgramConfirmLoopBlock(
                                 isExpanded = exerciseIndex in expandedExercises,
                                 loopRounds = null,  // Shown in the loop header, so not needed here.
                                 suggestion = suggestions[exercise.id],
+                                nextStep = nextSteps[exercise.id],
+                                onNextStep = { onNextStep(exerciseIndex, it) },
                                 onToggleExpanded = { onToggleExerciseExpanded(exerciseIndex) },
                                 onUpdateValue = onUpdateTargetValue,
                                 onUpdateInterval = { newInterval ->

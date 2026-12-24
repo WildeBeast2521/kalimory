@@ -515,6 +515,10 @@
     <string name="program_use_previous_desc">Uses your previous workout values (program values if no record)</string>
     <string name="program_use_suggested">Suggested</string>
     <string name="program_use_suggested_desc">Builds on your last session and says why (program values if no suggestion). Loops keep their own sets.</string>
+    <string name="program_next_step_place">Takes the place of %1$s, with the program\'s sets and rest.</string>
+    <string name="program_next_step_added">It is also added to your exercises.</string>
+    <string name="program_next_step_today">Just for today</string>
+    <string name="program_next_step_program">In the program from now on</string>
     <string name="auto_fill_target_label">Auto-fill target values</string>
     <string name="program_estimated_time">About %d min</string>
     <!-- Isometric Manual Mode -->

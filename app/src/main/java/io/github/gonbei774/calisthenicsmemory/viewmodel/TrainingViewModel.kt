@@ -516,6 +516,10 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
     fun removeFromRotation(programId: Long) = programMutations.removeFromRotation(programId)
     fun addStarterPrograms(name: String, days: List<ResolvedStarter>, copySuffix: String) = programMutations.addStarterPrograms(name, days, copySuffix)
 
+    /** The exercise for a next step, put in the program's place when one is given; null, with the reason shown, when nothing changed. */
+    suspend fun takeNextStep(step: CatalogueStep, text: CatalogueStepText, target: Int, programExerciseId: Long?): Exercise? =
+        programMutations.takeNextStep(step, text, target, programExerciseId)
+
     /** Saves the program editor in one transaction; false, with the error shown, when it failed. */
     suspend fun saveProgramDraft(programId: Long?, draft: ProgramDraft): Boolean = programMutations.saveProgramDraft(programId, draft)
 

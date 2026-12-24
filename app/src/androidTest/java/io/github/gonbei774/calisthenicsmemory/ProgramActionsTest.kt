@@ -13,6 +13,8 @@ import io.github.gonbei774.calisthenicsmemory.data.Program
 import io.github.gonbei774.calisthenicsmemory.data.ProgramExercise
 import io.github.gonbei774.calisthenicsmemory.data.ProgramLoop
 import io.github.gonbei774.calisthenicsmemory.data.TodoTask
+import io.github.gonbei774.calisthenicsmemory.data.catalogue.Catalogue
+import io.github.gonbei774.calisthenicsmemory.data.catalogue.CatalogueStepText
 import io.github.gonbei774.calisthenicsmemory.viewmodel.ProgramActions
 import io.github.gonbei774.calisthenicsmemory.viewmodel.ProgramDraft
 import kotlinx.coroutines.runBlocking
@@ -228,5 +230,33 @@ class ProgramActionsTest {
         val program = database.programDao().insert(Program(name = "A", rotationOrder = 0))
         val copy = actions.duplicateProgram(program, "(copy)")!!
         assertNull(database.programDao().getProgramById(copy)!!.rotationOrder)
+    }
+
+    @Test
+    fun aNextStepTakesItsPlaceOnlyWhenAskedAndNeverUnderAnotherStepsName() = runBlocking {
+        val step = Catalogue.step("pull.full")!!
+        val text = CatalogueStepText("Pull-up", "", "Pull")
+        val chin = exercise("Chin-up")
+        val program = database.programDao().insert(Program(name = "Pull"))
+        val loop = database.programLoopDao().insert(ProgramLoop(programId = program, sortOrder = 0, rounds = 3, restBetweenRounds = 60))
+        val pes = database.programExerciseDao()
+        val ids = (0..1).map {
+            pes.insert(ProgramExercise(programId = program, exerciseId = chin, sortOrder = it, sets = 2, targetValue = 8, intervalSeconds = 45, loopId = loop))
+        }
+        val before = pes.getExercisesForProgramSync(program)
+
+        // The name belongs to another step: nothing changes.
+        val taken = database.exerciseDao().insertExercise(Exercise(name = "Pull-up", type = "Dynamic", catalogId = "pull.archer"))
+        assertNull(actions.takeNextStep(step, text, 5, ids[1]))
+        assertEquals(before, pes.getExercisesForProgramSync(program))
+        database.exerciseDao().updateExercise(database.exerciseDao().getExerciseById(taken)!!.copy(name = "Archer"))
+
+        val today = actions.takeNextStep(step, text, 5, null)!!
+        assertEquals("pull.full", today.catalogId)
+        assertEquals(before, pes.getExercisesForProgramSync(program))
+
+        // The same exercise is in the other place too, which stays.
+        assertEquals(today, actions.takeNextStep(step, text, 5, ids[1]))
+        assertEquals(listOf(before[0], before[1].copy(exerciseId = today.id, targetValue = 5)), pes.getExercisesForProgramSync(program))
     }
 }

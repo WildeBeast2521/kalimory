@@ -5,7 +5,17 @@ import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalSwitchRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.runtime.key
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import io.github.gonbei774.calisthenicsmemory.data.catalogue.CatalogueStepText
 import io.github.gonbei774.calisthenicsmemory.data.progression.Suggestion
+import io.github.gonbei774.calisthenicsmemory.data.progression.SuggestionReason
+import io.github.gonbei774.calisthenicsmemory.data.v2.ExerciseKind
+import io.github.gonbei774.calisthenicsmemory.data.v2.Laterality
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalButton
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalSheet
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalTonalButton
 import io.github.gonbei774.calisthenicsmemory.data.review.WeeklyReview
 import io.github.gonbei774.calisthenicsmemory.ui.screens.today.suggestionWhy
 import io.github.gonbei774.calisthenicsmemory.ui.screens.view.EditorSet
@@ -89,6 +99,10 @@ internal fun ProgramConfirmStep(
     // By exercise id; the choice is offered when there is any.
     suggestions: Map<Long, Suggestion>,
     onUseAllSuggestedValues: () -> Unit,
+    // The step after an exercise whose standard is met, by exercise id.
+    nextSteps: Map<Long, Suggestion>,
+    // Adds the step when needed, so it calls back once that is over, whatever came of it.
+    onTakeNextStep: (exerciseIndex: Int, next: Suggestion, text: CatalogueStepText, inProgram: Boolean, onDone: () -> Unit) -> Unit,
     // Sound settings.
     isAutoMode: Boolean,
     startCountdownSeconds: Int,
@@ -136,6 +150,17 @@ internal fun ProgramConfirmStep(
     // The selected apply-to-all tab.
     // 0 = Program (selected first), 1 = Challenge, 2 = Previous, 3 = Suggested.
     var selectedBulkTab by remember { mutableIntStateOf(0) }
+
+    // The next step being looked at, with the place in the program it is for.
+    var offered by remember { mutableStateOf<Pair<Int, Suggestion>?>(null) }
+    offered?.let { (exerciseIndex, next) ->
+        NextStepSheet(
+            next = next,
+            place = session.exercises[exerciseIndex],
+            onDismiss = { offered = null },
+            onTake = { text, inProgram -> onTakeNextStep(exerciseIndex, next, text, inProgram) { offered = null; refreshKey++ } },
+        )
+    }
 
     // The plan scrolls; Start stays pinned at the bottom, within thumb reach.
     Column(modifier = Modifier.fillMaxSize()) {
@@ -285,6 +310,8 @@ internal fun ProgramConfirmStep(
                                 isExpanded = exerciseIndex in expandedExercises,
                                 loopRounds = null,
                                 suggestion = suggestions[exercise.id].takeIf { selectedBulkTab == 3 },
+                                nextStep = nextSteps[exercise.id],
+                                onNextStep = { offered = exerciseIndex to it },
                                 onToggleExpanded = {
                                     expandedExercises = if (exerciseIndex in expandedExercises) {
                                         expandedExercises - exerciseIndex
@@ -315,6 +342,8 @@ internal fun ProgramConfirmStep(
                                 isExpanded = isLoopExpanded,
                                 expandedExercises = expandedExercises,
                                 suggestions = if (selectedBulkTab == 3) suggestions else emptyMap(),
+                                nextSteps = nextSteps,
+                                onNextStep = { exerciseIndex, next -> offered = exerciseIndex to next },
                                 onToggleLoopExpanded = {
                                     expandedLoopIds = if (loop.id in expandedLoopIds) {
                                         expandedLoopIds - loop.id
@@ -461,6 +490,8 @@ internal fun ProgramConfirmExerciseCard(
     isExpanded: Boolean,
     loopRounds: Int? = null,  // Inside a loop it is the number of rounds.
     suggestion: Suggestion? = null,  // Set while the suggested targets are chosen.
+    nextStep: Suggestion? = null,  // Set when this one's standard is met.
+    onNextStep: (Suggestion) -> Unit = {},
     onToggleExpanded: () -> Unit,
     onUpdateValue: (Int, Int) -> Unit,
     onUpdateInterval: (Int) -> Unit,
@@ -490,18 +521,28 @@ internal fun ProgramConfirmExerciseCard(
         ?.takeIf { s -> targets.all { it == s.target.value } && (programExercise.loopId != null || count == s.target.sets) }
         ?.let { suggestionWhy(it) }
     val family = WeeklyReview.familyOf(exercise)
+    val segments = 1 + (if (nextStep != null) 1 else 0) + (if (isExpanded) 1 else 0)
 
     Column(verticalArrangement = Arrangement.spacedBy(SegmentGap)) {
         KalListRow(
             headline = exercise.name,
             supporting = listOfNotNull(summary, why).joinToString("\n"),
-            shapes = ListItemDefaults.segmentedShapes(0, if (isExpanded) 2 else 1),
+            shapes = ListItemDefaults.segmentedShapes(0, segments),
             onClick = onToggleExpanded,
             leading = { KalPatternGlyph(family?.glyph() ?: PatternGlyph.Own, family?.icon() ?: AppIcons.Exercise) },
             trailing = { Icon(if (isExpanded) AppIcons.ExpandLess else AppIcons.ExpandMore, contentDescription = null) },
         )
+        if (nextStep != null) {
+            KalListRow(
+                headline = stringResource(R.string.progressions_ready),
+                supporting = nextStep.exercise?.name ?: stringResource(nextStep.step.name),
+                shapes = ListItemDefaults.segmentedShapes(1, segments),
+                onClick = { onNextStep(nextStep) },
+                trailing = { Icon(AppIcons.Forward, contentDescription = null) },
+            )
+        }
         AnimatedVisibility(visible = isExpanded, enter = expandVertically(), exit = shrinkVertically()) {
-            Surface(Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surfaceContainerLow, shape = segmentShape(1, 2)) {
+            Surface(Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surfaceContainerLow, shape = if (nextStep != null) segmentShape(2, 3) else segmentShape(1, 2)) {
                 Column(Modifier.padding(Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
                     LabelledNumberStepper(
                         stringResource(R.string.target_sets_label), count.toString(),
@@ -544,6 +585,43 @@ internal fun ProgramConfirmExerciseCard(
                     }
                 }
             }
+        }
+    }
+}
+
+/** The [next] step for a [place] in the program: why, what it would be, and whether to take it today or for good. Closing it changes nothing. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun NextStepSheet(
+    next: Suggestion,
+    place: Pair<ProgramExercise, Exercise>,
+    onDismiss: () -> Unit,
+    onTake: (text: CatalogueStepText, inProgram: Boolean) -> Unit,
+) {
+    val (planned, current) = place
+    val step = next.step
+    val text = CatalogueStepText(stringResource(step.name), stringResource(step.description), stringResource(next.chain.name))
+    val unilateral = next.exercise?.let { it.laterality == "Unilateral" } ?: (step.laterality == Laterality.UNILATERAL)
+    KalSheet(onDismiss = onDismiss, title = stringResource(R.string.progressions_ready)) {
+        Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+            Column {
+                Text(next.exercise?.name ?: text.name, style = MaterialTheme.typography.titleMedium)
+                Text(targetText(planned.sets, next.target.value, step.kind != ExerciseKind.ISOMETRIC, unilateral), style = MaterialTheme.typography.bodyLarge)
+            }
+            // Taking it here adds it, so the reason does not send the person to the catalogue.
+            val reason = next.reason
+            val why = suggestionWhy(if (reason is SuggestionReason.StandardMet) next.copy(reason = reason.copy(added = true)) else next)
+            Text(why, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(
+                listOfNotNull(
+                    stringResource(R.string.program_next_step_place, current.name),
+                    if (next.exercise == null) stringResource(R.string.program_next_step_added) else null,
+                ).joinToString("\n"),
+                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            KalButton(stringResource(R.string.program_next_step_today), { onTake(text, false) }, modifier = Modifier.fillMaxWidth())
+            KalTonalButton(stringResource(R.string.program_next_step_program), { onTake(text, true) }, modifier = Modifier.fillMaxWidth())
+            KalOutlinedButton(stringResource(R.string.cancel), onDismiss, modifier = Modifier.fillMaxWidth())
         }
     }
 }

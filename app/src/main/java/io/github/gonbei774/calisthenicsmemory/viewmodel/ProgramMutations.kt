@@ -1,7 +1,10 @@
 package io.github.gonbei774.calisthenicsmemory.viewmodel
 
 import io.github.gonbei774.calisthenicsmemory.data.AppDatabase
+import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.ResolvedStarter
+import io.github.gonbei774.calisthenicsmemory.data.catalogue.CatalogueStep
+import io.github.gonbei774.calisthenicsmemory.data.catalogue.CatalogueStepText
 import io.github.gonbei774.calisthenicsmemory.ui.UiMessage
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -57,6 +60,17 @@ internal class ProgramMutations(
                 message.value = UiMessage.ErrorOccurred
             }
         }
+    }
+
+    /** See [ProgramActions.takeNextStep]; null, with the reason shown, when nothing changed. */
+    suspend fun takeNextStep(step: CatalogueStep, text: CatalogueStepText, target: Int, programExerciseId: Long?): Exercise? = try {
+        programActions.takeNextStep(step, text, target, programExerciseId)
+            .also { if (it == null) message.value = UiMessage.CatalogueNameTaken(text.name) }
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        message.value = UiMessage.ErrorOccurred
+        null
     }
 
     /** Saves the program editor in one transaction; false, with the error shown, when it failed. */

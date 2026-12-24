@@ -503,6 +503,10 @@
     <string name="program_use_previous_desc">前回の記録値を使います（記録がない種目はプログラム値）</string>
     <string name="program_use_suggested">おすすめ</string>
     <string name="program_use_suggested_desc">前回の記録から目標を決め、理由も表示します（おすすめがない種目はプログラム値）。ループのセット数は変わりません。</string>
+    <string name="program_next_step_place">%1$sと入れ替わります。セット数と休憩はプログラムのままです。</string>
+    <string name="program_next_step_added">種目一覧にも追加されます。</string>
+    <string name="program_next_step_today">今日だけ</string>
+    <string name="program_next_step_program">今後もプログラムで使う</string>
     <!-- Isometric Manual Mode -->
     <!-- Exit Workout Confirmation -->
     <string name="exit_workout_title">ワークアウトを破棄しますか？</string>

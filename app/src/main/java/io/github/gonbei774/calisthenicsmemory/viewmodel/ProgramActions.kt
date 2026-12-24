@@ -2,13 +2,17 @@ package io.github.gonbei774.calisthenicsmemory.viewmodel
 
 import androidx.room.withTransaction
 import io.github.gonbei774.calisthenicsmemory.data.AppDatabase
+import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.IntervalProgram
 import io.github.gonbei774.calisthenicsmemory.data.IntervalProgramExercise
 import io.github.gonbei774.calisthenicsmemory.data.Program
 import io.github.gonbei774.calisthenicsmemory.data.ProgramExercise
 import io.github.gonbei774.calisthenicsmemory.data.ProgramLoop
 import io.github.gonbei774.calisthenicsmemory.data.ResolvedStarter
+import io.github.gonbei774.calisthenicsmemory.data.catalogue.CatalogueAddResult
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.CatalogueLibrary
+import io.github.gonbei774.calisthenicsmemory.data.catalogue.CatalogueStep
+import io.github.gonbei774.calisthenicsmemory.data.catalogue.CatalogueStepText
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.recommendedRestSeconds
 import io.github.gonbei774.calisthenicsmemory.data.TodoTask
 
@@ -148,6 +152,17 @@ class ProgramActions(private val database: AppDatabase) {
             }
         }
         days.size
+    }
+
+    /**
+     * The library exercise for a next [step], added when it is not there yet. With [programExerciseId] that place in the
+     * program does it from now on, aiming at [target]. Null, with nothing changed, when its name belongs to another step.
+     */
+    suspend fun takeNextStep(step: CatalogueStep, text: CatalogueStepText, target: Int, programExerciseId: Long?): Exercise? = database.withTransaction {
+        val added = CatalogueLibrary.add(database, step, text)
+        if (added is CatalogueAddResult.NameTaken) return@withTransaction null
+        if (programExerciseId != null) programExerciseDao.moveOn(programExerciseId, added.exerciseId, target)
+        database.exerciseDao().getExerciseById(added.exerciseId)
     }
 
     /** Copies an interval program as "<name> [copySuffix]" with its exercises; null when it no longer exists. */

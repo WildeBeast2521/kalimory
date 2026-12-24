@@ -745,6 +745,10 @@
     <string name="program_use_previous_desc">Значения прошлой тренировки (иначе — из программы)</string>
     <string name="program_use_suggested">Совет</string>
     <string name="program_use_suggested_desc">Цели по прошлой тренировке с объяснением (если предложения нет — из программы). В кругах число подходов не меняется.</string>
+    <string name="program_next_step_place">Встанет на место «%1$s», подходы и отдых останутся из программы.</string>
+    <string name="program_next_step_added">Упражнение также добавится в ваш список.</string>
+    <string name="program_next_step_today">Только сегодня</string>
+    <string name="program_next_step_program">В программе с этого момента</string>
     <string name="auto_fill_target_label">Автозаполнение целей</string>
     <string name="program_estimated_time">Около %d мин</string>
     <string name="previous_value_format">Прошлый: %s</string>
