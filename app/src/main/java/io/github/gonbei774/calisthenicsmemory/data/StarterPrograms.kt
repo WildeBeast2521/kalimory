@@ -7,6 +7,7 @@ import io.github.gonbei774.calisthenicsmemory.data.catalogue.CatalogueStep
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.CatalogueStepText
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Equipment
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.EquipmentFit
+import io.github.gonbei774.calisthenicsmemory.data.progression.ChainProgress
 
 /**
  * One place in a day: the catalogue steps that can fill it, the preferred one first. The last needs no
@@ -105,5 +106,34 @@ object StarterPrograms {
         val have = owned ?: emptySet()
         val steps = slot.map { requireNotNull(Catalogue.step(it)) { "unknown catalogue step $it" } }
         return steps.firstOrNull { !it.retired && EquipmentFit.fits(it, have) } ?: steps.last()
+    }
+
+    /**
+     * The steps of [day], in its shape, moved to where the user stands in [progress]. A slot keeps the
+     * starter's own step when none of its chains was trained, or when the day already holds the new step.
+     */
+    fun atYourStep(day: StarterDay, owned: Set<Equipment>?, progress: List<ChainProgress>): List<List<CatalogueStep>> {
+        val trained = progress.filter { it.lastSession != null }.associateBy { it.chain.id }
+        val taken = day.items.flatMap { it.slots }.map { resolve(it, owned) }.toMutableSet()
+        return day.items.map { item ->
+            item.slots.map { slot ->
+                val own = resolve(slot, owned)
+                // Only chains the starter prefers to its own choice, then that one: never a lesser alternative.
+                slot.take(slot.indexOf(own.id) + 1)
+                    .firstNotNullOfOrNull { id -> trained[Catalogue.step(id)!!.chainId]?.let { yourStep(it, owned) } }
+                    ?.takeIf { taken.add(it) } ?: own
+            }
+        }
+    }
+
+    /**
+     * The step being worked, or the next one once its standard is met, as suggestions have it; an easier
+     * one when that needs something not owned. With no profile, what the trained step needs is at hand.
+     */
+    private fun yourStep(progress: ChainProgress, owned: Set<Equipment>?): CatalogueStep? {
+        val have = owned ?: progress.step.equipment
+        val target = progress.next?.takeIf { progress.mastered } ?: progress.step
+        val steps = progress.chain.steps
+        return steps.take(steps.indexOf(target) + 1).lastOrNull { !it.retired && EquipmentFit.fits(it, have) }
     }
 }

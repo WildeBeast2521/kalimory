@@ -439,6 +439,9 @@
     <string name="starter_programs_intro">每个计划都会作为普通计划添加，你可以随时编辑。</string>
     <string name="starter_equipment_none">为无器械训练挑选。</string>
     <string name="starter_equipment_owned">按你拥有的器械挑选。</string>
+    <string name="starter_at_your_steps">从你的步骤开始</string>
+    <string name="starter_at_your_steps_supporting">根据你练过的内容选择。关闭后保留计划原有的步骤。</string>
+    <string name="starter_instead_of">你的步骤，代替“%1$s”</string>
     <string name="starter_add">添加到我的计划</string>
     <string name="starter_added">已将“%1$s”添加到你的计划</string>
     <string name="starter_full_body_name">新手全身训练</string>

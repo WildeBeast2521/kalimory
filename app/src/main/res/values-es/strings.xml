@@ -447,6 +447,9 @@
     <string name="starter_programs_intro">Cada uno se añade como un programa normal que puedes editar.</string>
     <string name="starter_equipment_none">Elegido para entrenar sin equipo.</string>
     <string name="starter_equipment_owned">Elegido para el equipo que tienes.</string>
+    <string name="starter_at_your_steps">Empezar en tus pasos</string>
+    <string name="starter_at_your_steps_supporting">Según lo que has entrenado. Desactívalo para mantener los pasos propios del programa.</string>
+    <string name="starter_instead_of">Tu paso, en lugar de %1$s</string>
     <string name="starter_add">Añadir a mis programas</string>
     <string name="starter_added">%1$s añadido a tus programas</string>
     <string name="starter_full_body_name">Cuerpo completo para principiantes</string>
