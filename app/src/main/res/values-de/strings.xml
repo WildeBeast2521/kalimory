@@ -439,6 +439,9 @@
     <string name="starter_programs_intro">Jedes wird als normales Programm hinzugefügt, das du bearbeiten kannst.</string>
     <string name="starter_equipment_none">Gewählt für Training ohne Geräte.</string>
     <string name="starter_equipment_owned">Gewählt für die Geräte, die du besitzt.</string>
+    <string name="starter_at_your_steps">Bei deinen Stufen beginnen</string>
+    <string name="starter_at_your_steps_supporting">Nach dem, was du trainiert hast. Schalte dies aus, um die Stufen des Startprogramms zu behalten.</string>
+    <string name="starter_instead_of">Deine Stufe statt %1$s</string>
     <string name="starter_add">Zu meinen Programmen hinzufügen</string>
     <string name="starter_added">%1$s zu deinen Programmen hinzugefügt</string>
     <string name="starter_full_body_name">Ganzkörper für Einsteiger</string>

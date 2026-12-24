@@ -480,6 +480,9 @@
     <string name="starter_programs_intro">Each one is added as an ordinary program you can edit.</string>
     <string name="starter_equipment_none">Chosen for training without equipment.</string>
     <string name="starter_equipment_owned">Chosen for the equipment you own.</string>
+    <string name="starter_at_your_steps">Start at your steps</string>
+    <string name="starter_at_your_steps_supporting">Based on what you have trained. Turn this off to keep the starter\'s own steps.</string>
+    <string name="starter_instead_of">Your step, instead of %1$s</string>
     <string name="starter_add">Add to my programs</string>
     <string name="starter_added">%1$s added to your programs</string>
     <string name="starter_full_body_name">Full body for beginners</string>

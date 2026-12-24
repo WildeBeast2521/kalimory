@@ -13,6 +13,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 ### Added
 
 - When you meet a step's standard, its program offers the next step, just for today or from now on. ([#476](https://github.com/WildeBeast2521/kalimory/pull/476))
+- Starter programs start at the step you have reached, show what changed, and can keep their own steps. ([#477](https://github.com/WildeBeast2521/kalimory/pull/477))
 - Persian (فارسی), for the whole app and the exercise catalogue. ([#473](https://github.com/WildeBeast2521/kalimory/pull/473))
 - Replace an exercise in a program without losing its place, sets or rest. ([#474](https://github.com/WildeBeast2521/kalimory/pull/474))
 - Suggested targets in a program: choose Suggested on its start screen to see what to aim for and why. ([#475](https://github.com/WildeBeast2521/kalimory/pull/475))

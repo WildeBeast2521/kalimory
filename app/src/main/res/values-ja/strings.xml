@@ -468,6 +468,9 @@
     <string name="starter_programs_intro">どれも通常のプログラムとして追加されるので、あとから編集できます。</string>
     <string name="starter_equipment_none">器具なしのトレーニング向けに選んでいます。</string>
     <string name="starter_equipment_owned">お持ちの器具に合わせて選んでいます。</string>
+    <string name="starter_at_your_steps">自分のステップから始める</string>
+    <string name="starter_at_your_steps_supporting">これまでのトレーニングをもとにしています。オフにすると、プログラム本来のステップのままになります。</string>
+    <string name="starter_instead_of">%1$sの代わりに、あなたの現在のステップ</string>
     <string name="starter_add">マイプログラムに追加</string>
     <string name="starter_added">%1$sをプログラムに追加しました</string>
     <string name="starter_full_body_name">初心者向け全身</string>

@@ -127,6 +127,9 @@
     <string name="starter_programs_intro">Кожна додається як звичайна програма, яку можна змінити.</string>
     <string name="starter_equipment_none">Підібрано для тренувань без обладнання.</string>
     <string name="starter_equipment_owned">Підібрано під обладнання, яке у вас є.</string>
+    <string name="starter_at_your_steps">Почати з ваших кроків</string>
+    <string name="starter_at_your_steps_supporting">На основі ваших тренувань. Вимкніть, щоб залишити початкові кроки програми.</string>
+    <string name="starter_instead_of">Ваш крок замість «%1$s»</string>
     <string name="starter_add">Додати до моїх програм</string>
     <string name="starter_added">«%1$s» додано до ваших програм</string>
     <string name="starter_full_body_name">Все тіло для початківців</string>

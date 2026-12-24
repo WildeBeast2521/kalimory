@@ -478,6 +478,9 @@
     <string name="starter_programs_intro">هر کدام به شکل یک برنامهٔ معمولی اضافه می‌شود که می‌توانید ویرایشش کنید.</string>
     <string name="starter_equipment_none">برای تمرین بدون وسیله انتخاب شده است.</string>
     <string name="starter_equipment_owned">بر اساس وسایلی که دارید انتخاب شده است.</string>
+    <string name="starter_at_your_steps">شروع از مرحله‌های شما</string>
+    <string name="starter_at_your_steps_supporting">بر اساس آنچه تمرین کرده‌اید. برای نگه داشتن مرحله‌های خود برنامه، این را خاموش کنید.</string>
+    <string name="starter_instead_of">مرحلهٔ شما، به جای %1$s</string>
     <string name="starter_add">افزودن به برنامه‌های من</string>
     <string name="starter_added">%1$s به برنامه‌های شما اضافه شد</string>
     <string name="starter_full_body_name">کل بدن برای مبتدی‌ها</string>

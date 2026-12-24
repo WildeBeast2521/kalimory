@@ -735,6 +735,9 @@
     <string name="starter_programs_intro">يُضاف كل منها كبرنامج عادي يمكنك تعديله.</string>
     <string name="starter_equipment_none">مختار للتمرين دون معدات.</string>
     <string name="starter_equipment_owned">مختار للمعدات التي تملكها.</string>
+    <string name="starter_at_your_steps">ابدأ من خطواتك</string>
+    <string name="starter_at_your_steps_supporting">بناءً على ما تدرّبت عليه. أوقف هذا الخيار للإبقاء على خطوات البرنامج الأصلية.</string>
+    <string name="starter_instead_of">خطوتك، بدلًا من %1$s</string>
     <string name="starter_add">إضافة إلى برامجي</string>
     <string name="starter_added">أُضيف %1$s إلى برامجك</string>
     <string name="starter_full_body_name">الجسم كاملًا للمبتدئين</string>

@@ -230,7 +230,9 @@ and how many records go with it, before anything happens. Leaving an editor with
 A program holds exercises, supersets and loops, can be reordered, duplicated, printed or saved as PDF, and can join
 the rotation or be given plan days. An exercise can be replaced in its place: its loop, sets and rest stay, and its
 target too unless reps and time would be mixed up. A paused workout goes on with the exercises it was started with.
-**Starter programs** are added as ordinary, editable programs.
+**Starter programs** are added as ordinary, editable programs. A starter begins at the person's own step in each
+progression they have trained, or the next one if they have met its standard. The preview names every step it
+changed, and one switch keeps the starter's own steps.
 
 ### To Do
 
