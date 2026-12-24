@@ -5,6 +5,7 @@ package io.github.gonbei774.calisthenicsmemory.ui.components.program
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalDestructiveButton
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalSheet
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalTonalButton
 
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalButton
 
@@ -36,12 +37,15 @@ fun ExerciseSettingsDialog(
     exercise: Exercise,
     availableLoops: List<ProgramLoop>,
     onDismiss: () -> Unit,
+    // Asks for another exercise; the sheet stays open and then shows the step with it.
+    onReplace: () -> Unit,
     onSave: (ProgramExercise) -> Unit
 ) {
     var sets by remember {
         mutableStateOf(if (programExercise.sets == 0) "" else programExercise.sets.toString())
     }
-    var targetValue by remember {
+    // A replacement can bring its own target; what was typed in the other fields stays.
+    var targetValue by remember(exercise.type, programExercise.targetValue) {
         mutableStateOf(if (programExercise.targetValue == 0) "" else programExercise.targetValue.toString())
     }
     var intervalSeconds by remember { mutableStateOf(programExercise.intervalSeconds.toString()) }
@@ -63,6 +67,7 @@ fun ExerciseSettingsDialog(
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+                KalTonalButton(stringResource(R.string.replace_exercise), onReplace, modifier = Modifier.fillMaxWidth())
 
                 LabelledNumberStepper(
                     label = stringResource(R.string.sets_label),

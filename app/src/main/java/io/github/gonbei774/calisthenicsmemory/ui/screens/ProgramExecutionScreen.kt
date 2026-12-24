@@ -4,6 +4,7 @@ import kotlinx.coroutines.Job
 import io.github.gonbei774.calisthenicsmemory.ui.design.haptics.HapticCue
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.rememberBuzzer
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalResumeDialog
+import io.github.gonbei774.calisthenicsmemory.util.exercisesToResume
 import io.github.gonbei774.calisthenicsmemory.util.fitsPlan
 import io.github.gonbei774.calisthenicsmemory.util.withSetCount
 
@@ -157,10 +158,11 @@ fun ProgramExecutionScreen(
             val savedSetIndex = savedState.getCurrentSetIndex()
 
             // An empty set list has no index to resume at (coerceIn(0, -1) would throw).
-            if (savedSets != null && savedSets.fitsPlan(allSets)) {
+            val savedExercises = savedSets?.takeIf { it.fitsPlan(allSets) }?.exercisesToResume(savedState.getExerciseIds(), exercisePairs, exercises)
+            if (savedSets != null && savedExercises != null) {
                 val newSession = ProgramExecutionSession(
                     program = prog,
-                    exercises = exercisePairs,
+                    exercises = savedExercises,
                     sets = savedSets.toMutableList(),
                     comment = savedComment,
                     loops = programLoops,
@@ -195,7 +197,8 @@ fun ProgramExecutionScreen(
 
         // Offer to resume an interrupted run of the same program and set layout.
         val interrupted = withContext(Dispatchers.IO) { checkpointStore.load() }
-        if (interrupted != null && interrupted.programId == programId && interrupted.sets.fitsPlan(allSets)) {
+        if (interrupted != null && interrupted.programId == programId && interrupted.sets.fitsPlan(allSets) &&
+            interrupted.sets.exercisesToResume(interrupted.exerciseIds, exercisePairs, exercises) != null) {
             pendingResume = interrupted
         }
     }
@@ -221,7 +224,8 @@ fun ProgramExecutionScreen(
             sets = stepSession.sets.map { it.copy() },
             comment = stepSession.comment,
             savedAtWallMillis = System.currentTimeMillis(),
-            startedAtWallMillis = stepSession.startedAtWallMillis
+            startedAtWallMillis = stepSession.startedAtWallMillis,
+            exerciseIds = stepSession.exercises.map { it.second.id }
         )
         checkpointWriter.execute {
             try {
@@ -353,6 +357,7 @@ fun ProgramExecutionScreen(
                 pendingResume = null
                 val base = session ?: return@KalResumeDialog
                 val resumed = base.copy(
+                    exercises = checkpoint.sets.exercisesToResume(checkpoint.exerciseIds, base.exercises, exercises) ?: return@KalResumeDialog,
                     sets = checkpoint.sets.toMutableList(),
                     comment = checkpoint.comment,
                     startedAtWallMillis = checkpoint.startedAtWallMillis
@@ -400,7 +405,8 @@ fun ProgramExecutionScreen(
                                 currentSetIndex = pendingSaveSetIndex,
                                 sets = saveSession.sets.toList(),
                                 comment = saveSession.comment,
-                                startedAtWallMillis = saveSession.startedAtWallMillis
+                                startedAtWallMillis = saveSession.startedAtWallMillis,
+                                exerciseIds = saveSession.exercises.map { it.second.id }
                             )
                         }
                         pendingSaveSession = null
@@ -1353,7 +1359,8 @@ fun ProgramExecutionScreen(
                         currentSetIndex = currentIndex,
                         sets = navSession.sets.toList(),
                         comment = navSession.comment,
-                        startedAtWallMillis = navSession.startedAtWallMillis
+                        startedAtWallMillis = navSession.startedAtWallMillis,
+                        exerciseIds = navSession.exercises.map { it.second.id }
                     )
                     showNavigationSheet = false
                     clearCheckpoint()

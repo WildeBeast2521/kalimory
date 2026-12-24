@@ -64,6 +64,7 @@ fun ExercisePicker(
     alreadyAdded: Set<Long> = emptySet(),
     // When set, exactly this many must be chosen (a superset is a pair): no more can be ticked, and Add waits.
     exactly: Int? = null,
+    confirmLabel: String = stringResource(R.string.add),
 ) {
     val groups by viewModel.hierarchicalExercises.collectAsState()
     val collapsed by viewModel.collapsedPickerGroups.collectAsState()
@@ -75,6 +76,8 @@ fun ExercisePicker(
     fun toggle(id: Long) {
         selected = when {
             id in selected -> selected - id
+            // One to choose: another tap moves the choice.
+            exactly == 1 -> listOf(id)
             exactly != null && selected.size >= exactly -> selected
             else -> selected + id
         }
@@ -126,7 +129,7 @@ fun ExercisePicker(
                             }
                         }
                     }
-                    KalButton(if (selected.isEmpty()) stringResource(R.string.add) else stringResource(R.string.add) + " (" + selected.size + ")", { onAdd(selected.mapNotNull { id -> exercises.find { it.id == id } }) }, modifier = Modifier.fillMaxWidth().padding(Spacing.l), enabled = if (exactly != null) selected.size == exactly else selected.isNotEmpty())
+                    KalButton(if (selected.isEmpty() || exactly == 1) confirmLabel else confirmLabel + " (" + selected.size + ")", { onAdd(selected.mapNotNull { id -> exercises.find { it.id == id } }) }, modifier = Modifier.fillMaxWidth().padding(Spacing.l), enabled = if (exactly != null) selected.size == exactly else selected.isNotEmpty())
                 }
             }
         }

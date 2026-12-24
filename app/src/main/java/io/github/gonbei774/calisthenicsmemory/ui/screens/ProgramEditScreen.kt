@@ -39,6 +39,7 @@ import io.github.gonbei774.calisthenicsmemory.data.ProgramExercise
 import io.github.gonbei774.calisthenicsmemory.data.ProgramLoop
 import io.github.gonbei774.calisthenicsmemory.data.isSupersetShape
 import io.github.gonbei774.calisthenicsmemory.data.nextProgramSortOrder
+import io.github.gonbei774.calisthenicsmemory.data.replacedBy
 import io.github.gonbei774.calisthenicsmemory.data.WorkoutPreferences
 import io.github.gonbei774.calisthenicsmemory.ui.theme.*
 import io.github.gonbei774.calisthenicsmemory.util.ProgramTimeEstimator
@@ -86,6 +87,7 @@ fun ProgramEditScreen(
     // Dialog states
     var showAddExerciseDialog by remember { mutableStateOf(false) }
     var showExerciseSettingsDialog by remember { mutableStateOf<ProgramExercise?>(null) }
+    var showReplacePicker by remember { mutableStateOf(false) }
     var showDeleteConfirmDialog by remember { mutableStateOf(false) }
     var showDiscardConfirmDialog by remember { mutableStateOf(false) }
     var showLoopSettingsDialog by remember { mutableStateOf<ProgramLoop?>(null) }
@@ -518,6 +520,7 @@ OutlinedTextField(
                 exercise = exercise,
                 availableLoops = programLoops,
                 onDismiss = { showExerciseSettingsDialog = null },
+                onReplace = { showReplacePicker = true },
                 onSave = { updatedPe ->
                     val finalPe = when {
                         // Moving into a loop (or to a different loop): append to that loop
@@ -546,6 +549,27 @@ OutlinedTextField(
                     showExerciseSettingsDialog = null
                 }
             )
+            // Over the sheet, which then shows the replacement; nothing changes until the sheet is saved.
+            if (showReplacePicker) {
+                ExercisePicker(
+                    viewModel = viewModel,
+                    exercises = exercises,
+                    alreadyAdded = programExercises.filter { it.id != pe.id }.map { it.exerciseId }.toSet() + pe.exerciseId,
+                    title = stringResource(R.string.replace_exercise),
+                    exactly = 1,
+                    confirmLabel = stringResource(R.string.replace_exercise),
+                    onDismiss = { showReplacePicker = false },
+                    onAdd = { picked ->
+                        coroutineScope.launch {
+                            val replacement = picked.single()
+                            // From the step as the program holds it, so choosing twice is the same as choosing once.
+                            val step = programExercises.first { it.id == pe.id }
+                            showExerciseSettingsDialog = step.replacedBy(exerciseMap.getValue(step.exerciseId), replacement, viewModel.getLatestSession(replacement.id))
+                            showReplacePicker = false
+                        }
+                    }
+                )
+            }
         }
     }
 

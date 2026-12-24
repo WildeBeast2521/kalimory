@@ -13,6 +13,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 ### Added
 
 - Persian (فارسی), for the whole app and the exercise catalogue. ([#473](https://github.com/WildeBeast2521/kalimory/pull/473))
+- Replace an exercise in a program without losing its place, sets or rest. ([#474](https://github.com/WildeBeast2521/kalimory/pull/474))
 - Contrast and Reduce motion in Settings › Look. ([#472](https://github.com/WildeBeast2521/kalimory/pull/472))
 - Choose how reps are counted before you start: Tap, Timer, or Simple, which counts nothing. ([#472](https://github.com/WildeBeast2521/kalimory/pull/472))
 - During a workout you can undo the last set, turn the sound off, and see a personal best as you set it. ([#472](https://github.com/WildeBeast2521/kalimory/pull/472))
@@ -38,6 +39,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 ### Fixed
 
 - In Arabic, the hint for a missing To Do item now gives the right swipe direction. ([#473](https://github.com/WildeBeast2521/kalimory/pull/473))
+- A paused program run no longer records its sets under a different exercise if the program changed. ([#474](https://github.com/WildeBeast2521/kalimory/pull/474))
 - The list in Progress no longer crashes when one exercise has two workouts saved in the same minute. ([#472](https://github.com/WildeBeast2521/kalimory/pull/472))
 - Clearing a set's number when you review a workout no longer saves the old number; Save waits for a new one. ([#472](https://github.com/WildeBeast2521/kalimory/pull/472))
 

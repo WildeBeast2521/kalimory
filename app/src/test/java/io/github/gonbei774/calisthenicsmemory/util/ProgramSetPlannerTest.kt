@@ -8,6 +8,7 @@ import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySource
 import io.github.gonbei774.calisthenicsmemory.data.ProgramWorkoutSet
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -84,5 +85,18 @@ class ProgramSetPlannerTest {
         assertEquals(listOf(8, 5), sets.map { it.previousValue })
         assertEquals(listOf(5_000, 2_500), sets.map { it.weightG })
         assertEquals(listOf(5_000, 9_000), sets.map { it.assistanceG })
+    }
+
+    @Test fun `a paused run goes on with the exercise it was started with after a replacement`() {
+        val started = listOf(pe(pushUp, 0, sets = 2, target = 10) to pushUp, pe(lunge, 1, sets = 1, target = 8) to lunge)
+        val paused = ProgramSetPlanner.plan(started, emptyList(), emptyMap())
+        val now = listOf(pe(plank, 0, sets = 3, target = 40) to plank, started[1])
+        val library = listOf(pushUp, plank, lunge)
+        assertTrue(paused.fitsPlan(ProgramSetPlanner.plan(now, emptyList(), emptyMap())))
+
+        assertEquals(started, paused.exercisesToResume(listOf(pushUp.id, lunge.id), now, library))
+        assertEquals("a run saved before the list was kept", now, paused.exercisesToResume(null, now, library))
+        assertNull("the exercise is gone", paused.exercisesToResume(listOf(pushUp.id, lunge.id), now, library - pushUp))
+        assertNull(paused.exercisesToResume(listOf(pushUp.id), now, library))
     }
 }

@@ -17,3 +17,13 @@ fun defaultPlan(targetSets: Int?, targetValue: Int?, last: List<HistorySet>): Pl
         ?: last.filter { it.countsAsWork }.maxOfOrNull { maxOf(it.valueRight, it.valueLeft ?: 0) }?.takeIf { it > 0 }
     return PlanDefault(sets, value)
 }
+
+/**
+ * This program step doing [to] instead of [from], in the same place: its position, loop, sets and rest are the
+ * program's and stay. The target stays while both count the same way; reps never become seconds, so between reps and
+ * timed it is what adding [to] would start from ([last] is its last session), or no target.
+ */
+fun ProgramExercise.replacedBy(from: Exercise, to: Exercise, last: List<HistorySet>): ProgramExercise = copy(
+    exerciseId = to.id,
+    targetValue = if (to.type == from.type) targetValue else defaultPlan(to.targetSets, to.targetValue, last).value ?: 0,
+)

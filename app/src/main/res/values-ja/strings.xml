@@ -489,6 +489,7 @@
     <string name="program_exercises_required">種目を1つ以上追加してください</string>
     <string name="program_validation_missing_sets">セットがない種目があります</string>
     <string name="exercise_settings">種目設定</string>
+    <string name="replace_exercise">種目を置き換え</string>
     <string name="sets_label">セット数</string>
     <string name="target_value_label">目標</string>
     <string name="interval_seconds_label">インターバル（秒）</string>

@@ -22,6 +22,8 @@ data class ProgramSessionCheckpoint(
     val savedAtWallMillis: Long,
     /** When the run began; absent in checkpoints written before it was recorded. */
     val startedAtWallMillis: Long? = null,
+    /** The exercise at each `exerciseIndex` of [sets]; absent in checkpoints written before it was recorded. */
+    val exerciseIds: List<Long>? = null,
 ) {
     companion object {
         const val CURRENT_VERSION = 1

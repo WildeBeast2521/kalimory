@@ -470,6 +470,7 @@
     <string name="interval_seconds_label">Durée du repos (sec.)</string>
     <string name="program_start">Démarrer</string>
     <string name="exercise_settings">Paramètres de l\'exercice</string>
+    <string name="replace_exercise">Remplacer l\'exercice</string>
     <string name="sets_label">Séries</string>
     <string name="program_use_program">Programme</string>
     <string name="program_use_challenge">Exercice</string>

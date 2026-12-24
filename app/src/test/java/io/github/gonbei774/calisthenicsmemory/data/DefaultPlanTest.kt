@@ -40,4 +40,21 @@ class DefaultPlanTest {
         assertEquals(PlanDefault(4, 15), defaultPlan(4, null, listOf(set(15))))
         assertEquals(PlanDefault(1, 8), defaultPlan(null, 8, emptyList()))
     }
+
+    private val pushUp = Exercise(id = 1, name = "Push-up", type = "Dynamic")
+    private val pushUpStep = ProgramExercise(id = 21, programId = 9, exerciseId = 1, sortOrder = 1, sets = 1, targetValue = 10, intervalSeconds = 0, loopId = 4)
+
+    @Test fun `a replacement that counts the same way changes only the exercise`() {
+        val lunge = Exercise(id = 2, name = "Lunge", type = "Dynamic", laterality = "Unilateral", targetSets = 5, targetValue = 6, restInterval = 120)
+        assertEquals(pushUpStep.copy(exerciseId = 2), pushUpStep.replacedBy(pushUp, lunge, listOf(set(20))))
+        val open = pushUpStep.copy(targetValue = 0)
+        assertEquals(open.copy(exerciseId = 2), open.replacedBy(pushUp, lunge, emptyList()))
+    }
+
+    @Test fun `reps never become seconds, so a timed replacement brings its own target`() {
+        val plank = Exercise(id = 3, name = "Plank", type = "Isometric", targetSets = 4, targetValue = 40)
+        assertEquals(pushUpStep.copy(exerciseId = 3, targetValue = 40), pushUpStep.replacedBy(pushUp, plank, listOf(set(55))))
+        assertEquals(55, pushUpStep.replacedBy(pushUp, plank.copy(targetValue = null), listOf(set(55))).targetValue)
+        assertEquals(0, pushUpStep.replacedBy(pushUp, plank.copy(targetValue = null), emptyList()).targetValue)
+    }
 }

@@ -16,6 +16,8 @@ A one-sided exercise can take its own weight, assistance and distance for each s
 
 A program is a list of exercises with their sets, run in order. Create one in Library › Programs. While it runs, the overview lets you jump to another exercise, redo a set or skip one.
 
+To swap an exercise, tap it in the program editor and choose Replace exercise. The new one takes its place, in its loop or superset too, with the same sets and rest. The target stays as well, unless one counts reps and the other time: then it is the new exercise's own target, or its best set last time, or empty when there is neither. Check the values, then save the exercise and the program. Your history keeps the old exercise, and a workout you paused earlier carries on with it.
+
 You can save a program part-way through and finish it later. Only one workout can be saved at a time.
 
 Starter programs are ready-made programs built from the catalogue: full body for beginners, push, pull and legs, full body with supersets, and mobility and stretching. In Library › Programs, tap Starter programs (the button on an empty list, or the last row of a list), pick one and look at its exercises, then add it. It becomes ordinary programs you can edit, and push, pull and legs adds three, one for each day. The steps follow What I own in the exercise catalogue; with nothing set, a starter uses only steps that need no equipment. An exercise you already have is reused as it is, and adding a starter twice makes a second copy of the program.
