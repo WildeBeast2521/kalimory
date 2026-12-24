@@ -48,10 +48,6 @@
     <string name="no_records_for_exercise">此动作暂无记录</string>
     <string name="target_display">目标：%1$s × %2$s</string>
     <string name="target_display_unilateral">目标：%1$s × %2$s（每侧）</string>
-    <string name="right">右侧</string>
-    <string name="left">左侧</string>
-    <string name="right_value_short">右：%1$d%2$s</string>
-    <string name="left_value_short">左：%1$d%2$s</string>
     <string name="side_values_short">右%1$d 左%2$d</string>
     <string name="set_number_format">第%d组</string>
     <string name="date_format">日期：%s</string>
@@ -89,7 +85,6 @@
     <string name="unit_seconds">秒</string>
     <!-- Challenge Screen -->
     <string name="no_exercises_available">没有可用动作</string>
-    <string name="no_exercises_in_period">%s内未进行训练</string>
     <!-- Settings Screen -->
     <string name="data_management">你的数据</string>
     <string name="data_last_backup">上次备份</string>
@@ -98,8 +93,6 @@
     <string name="export_data">导出数据</string>
     <string name="import_data">恢复备份</string>
     <string name="restore_from_backup">从备份恢复</string>
-    <string name="warning_title">警告</string>
-    <string name="import_warning">恢复会替换所有当前数据。</string>
     <string name="import_data_preview_title">恢复备份</string>
     <string name="file_name">文件名</string>
     <string name="data_contents">数据内容</string>
@@ -141,7 +134,6 @@
     <string name="target_reps_label">目标次数</string>
     <string name="target_duration_label">目标时长（秒）</string>
     <string name="start_workout">开始</string>
-    <string name="skip_button">跳过</string>
     <string name="set_format">第%1$d/%2$d组</string>
     <string name="set_format_with_side">第%1$d/%2$d组 - %3$s</string>
     <string name="side_right">右侧</string>
@@ -152,7 +144,6 @@
     <string name="spoken_cue_work">训练，%1$s</string>
     <string name="spoken_cues_setting">语音提示</string>
     <string name="spoken_cues_description">用应用的语言和手机自带的语音，朗读当前组数和休息时间。</string>
-    <string name="spoken_cues_test">测试语音</string>
     <string name="spoken_cues_no_voice">手机上没有此语言的离线语音，因此语音提示保持静音。提示音仍会播放。</string>
     <string name="spoken_cues_voice_settings">语音设置</string>
     <string name="spoken_duration_min_sec">%1$s%2$s</string>
@@ -169,17 +160,13 @@
     <string name="skip_exercise_button">跳过此动作</string>
     <string name="next_set_format">下一组：第%1$d/%2$d组</string>
     <string name="next_set_format_with_side">下一组：第%1$d/%2$d组 - %3$s</string>
-    <string name="minus_10sec">-10秒</string>
-    <string name="plus_10sec">+10秒</string>
+    <string name="minus_15sec">-15秒</string>
+    <string name="plus_15sec">+15秒</string>
     <string name="comment_label">备注</string>
     <string name="record_workout">记录</string>
-    <string name="set_number">第%d组</string>
     <string name="skipped_label">已跳过</string>
-    <string name="set_label">第%d组</string>
     <string name="right_colon">右侧：</string>
     <string name="left_colon">左侧：</string>
-    <string name="reps_input">次数</string>
-    <string name="seconds_input">秒</string>
     <!-- Level display -->
     <string name="level_format">难度 %d</string>
     <string name="difficulty_label">难度</string>
@@ -224,7 +211,7 @@
     <string name="right_short">右侧</string>
     <string name="left_short">左侧</string>
     <string name="best_record">最佳</string>
-    <string name="exercise_recent_days">最近几天</string>
+    <string name="exercise_recent_days">最近的训练</string>
     <string name="exercise_personal_bests">个人最佳</string>
     <!-- CSV Import/Export -->
     <string name="csv_export_success">已导出%1$s：%2$s</string>
@@ -269,7 +256,6 @@
     <string name="add_to_favorites">添加到收藏</string>
     <string name="remove_from_favorites">从收藏移除</string>
     <!-- Language Settings -->
-    <string name="section_language">语言</string>
     <string name="language_setting">语言</string>
     <string name="current_language">当前：%s</string>
     <!-- Open Source Licenses -->
@@ -285,9 +271,8 @@
     <string name="backup_failed">备份失败</string>
     <!-- Auto-fill Settings -->
     <string name="settings_prefill_previous">从上次训练开始</string>
-    <string name="settings_prefill_previous_description">新的训练和记录将以上次的组数和数值开始</string>
+    <string name="settings_prefill_previous_description">单个练习和记录以上次的数值开始；训练计划中可选用上次的数据</string>
     <!-- Workout Settings -->
-    <string name="section_workout_settings">训练</string>
     <string name="start_countdown_setting">开始倒计时</string>
     <string name="set_interval_setting">默认组间休息</string>
     <string name="set_interval_note">当动作没有自己的休息时间时使用。</string>
@@ -307,9 +292,6 @@
     <string name="distance_input_label">距离（厘米）</string>
     <string name="weight_input_label">重量（公斤）</string>
     <string name="assistance_input_label">辅助（公斤）</string>
-    <string name="distance_display_format">%d厘米</string>
-    <string name="weight_display_format">%.1f公斤</string>
-    <string name="assistance_display_format">-%.1f kg</string>
     <!-- Distance Graph -->
     <string name="invert">反转</string>
     <string name="legend_reps">次数</string>
@@ -326,7 +308,6 @@
     <!-- Apply Exercise Settings Button -->
     <string name="apply_exercise_settings">应用动作设置</string>
     <!-- App Info Section -->
-    <string name="section_app_info">关于</string>
     <string name="app_description">自重训练记录应用</string>
     <string name="app_version">版本</string>
     <string name="whats_new_title">新功能</string>
@@ -353,9 +334,7 @@
     <string name="flash_notification_setting">随提示音闪光</string>
     <string name="flash_notification_description">训练中每次播放提示音时手电筒闪烁</string>
     <string name="keep_screen_on_setting">保持屏幕常亮</string>
-    <string name="keep_screen_on_description">训练时保持屏幕常亮以显示倒计时</string>
     <string name="set_done_vibration_setting">完成一组时振动</string>
-    <string name="set_done_vibration_description">每完成一组都会短暂振动确认</string>
     <string name="countdown_vibration_setting">倒计时提示音同时振动</string>
     <string name="countdown_vibration_description">最后三声提示音和开始提示音也会振动。遵循手机的触摸振动设置。</string>
     <!-- To Do Screen -->
@@ -388,7 +367,6 @@
     <string name="body_weight_import_kg_note">体重按千克读取。如果 openScale 使用磅或英石，请在导出前切换为 kg。</string>
     <string name="body_weight_import_undo">撤销上次导入（%1$d）</string>
     <string name="csv_not_recognised">此文件不是分组、动作、记录或体重的 CSV 文件</string>
-    <string name="todo_empty">待办清单是空的</string>
     <string name="todo_deleted">已删除任务</string>
     <string name="todo_drag_to_reorder">拖动以重新排序</string>
     <string name="todo_choose_mode">选择模式</string>
@@ -403,7 +381,6 @@
     <string name="todo_tab_groups">分组</string>
     <string name="todo_add_items">添加项目</string>
     <string name="todo_change_item">更改项目</string>
-    <string name="todo_select">选择</string>
     <string name="todo_select_done">完成</string>
     <string name="todo_no_groups">还没有分组</string>
     <string name="todo_repeat_title">重复</string>
@@ -451,6 +428,8 @@
     <string name="program_rotation_add">加入轮换</string>
     <string name="program_rotation_remove">移出轮换</string>
     <string name="program_rotation_place">轮换中第 %1$d 个，共 %2$d 个</string>
+    <string name="program_rotation_heading">轮换</string>
+    <string name="program_rotation_others">不在轮换中</string>
     <string name="today_rotation_next">轮换中的下一个</string>
     <string name="print_sheet_date">打印日期：%s</string>
     <string name="print_unavailable">此手机没有打印服务</string>
@@ -484,32 +463,23 @@
     <string name="program_start">开始</string>
     <string name="exercise_settings">动作设置</string>
     <string name="sets_label">组数</string>
-    <string name="get_ready">准备</string>
     <string name="program_use_program">计划值</string>
     <string name="program_use_challenge">动作值</string>
     <string name="program_use_previous">上次值</string>
     <!-- Exit Workout Confirmation -->
-    <string name="exit_workout_title">退出训练？</string>
+    <string name="exit_workout_title">放弃训练？</string>
     <string name="exit_workout_message">未保存的组将会丢失。</string>
-    <string name="exit_workout_confirm">退出</string>
-    <string name="workout_paused">训练已暂停</string>
     <string name="keep_training">继续训练</string>
     <!-- Discard Result Confirmation -->
     <!-- Missing keys -->
-    <string name="interval_short">休息:</string>
-    <string name="sets_label_short">组数:</string>
     <string name="unit_seconds_short">秒</string>
     <string name="new_program">新建方案</string>
-    <string name="start_countdown">开始倒计时</string>
     <string name="timer_mode_on_description">达到目标时该组自动结束</string>
     <string name="timer_mode_off_description">每组手动结束</string>
     <string name="record_weight_for_graph">记录此动作的重量</string>
-    <string name="complete_with_time">完成 (%d秒)</string>
     <string name="previous_value_format">上次：%s</string>
     <string name="program_result_zero_warning">值为0的组会记为跳过，不会显示在历史中。</string>
     <!-- Sound Settings (Program Confirm) -->
-    <string name="dynamic_count_sound_label">次数计时</string>
-    <string name="dynamic_count_sound_description">按你的节奏计数，每次一声。关闭：用 − 和 + 计数</string>
     <string name="isometric_interval_sound_label">计时组期间的提示音</string>
     <string name="isometric_interval_sound_description">计时组期间每隔几秒响一声短音</string>
     <!-- Auto Mode -->
@@ -562,8 +532,6 @@
     <string name="description_optional">说明（可选）</string>
 
     <!-- Theme Settings -->
-    <string name="section_theme">外观</string>
-    <string name="section_week">每周与建议</string>
     <string name="theme_setting">主题</string>
     <string name="current_theme">当前：%s</string>
     <string name="theme_system">跟随系统</string>
@@ -602,17 +570,13 @@
     <string name="interval_round_format">第 %1$d / %2$d 轮</string>
     <string name="interval_round_complete_format">第%d轮完成</string>
     <string name="interval_next">下一个</string>
-    <string name="next_exercise_format">下一个：%1$s</string>
     <string name="interval_next_round">下一轮</string>
-    <string name="interval_stop">停止</string>
     <string name="interval_complete_title">已完成</string>
     <string name="interval_ended_title">已结束</string>
     <string name="interval_partial_format">%1$s + %2$s</string>
     <string name="interval_partial_note">（提前结束）</string>
     <string name="interval_exercises_done">动作</string>
     <string name="interval_save_and_finish">保存并结束</string>
-    <string name="interval_exit_confirm_title">停止训练？</string>
-    <string name="interval_exit_confirm_message">停止当前的间歇训练？</string>
     <string name="interval_comment_label">备注</string>
     <string name="interval_comment_placeholder">训练感觉如何？</string>
     <string name="interval_unsaved_title">记录未保存</string>
@@ -740,15 +704,13 @@
     <string name="library_exercises">动作和分组</string>
     <string name="workout_count_decrease">减一</string>
     <string name="workout_count_increase">加一</string>
-    <string name="workout_set_done">第%1$d组完成</string>
     <string name="backup_last">上次备份：%1$s</string>
     <string name="backup_never">尚无备份</string>
     <string name="backup_reminder">你的训练记录只保存在这部手机上，而且最近没有备份。</string>
-    <string name="record_mixed_title">记录哪些组？</string>
-    <string name="record_mixed_message">部分组已勾选完成（有数值的 %2$d 组中 %1$d 组）。记录所有有数值的组，还是只记录已勾选的？</string>
-    <string name="record_all_sets">全部记录（%1$d）</string>
-    <string name="record_only_done_sets">仅已勾选（%1$d）</string>
     <string name="program_no_exercises">尚无动作</string>
+    <plurals name="workout_count">
+        <item quantity="other">%d 次训练</item>
+    </plurals>
     <plurals name="set_count">
         <item quantity="other">%d组</item>
     </plurals>
@@ -760,14 +722,9 @@
     <string name="summary_sets">组数</string>
     <string name="summary_reps">次数</string>
     <string name="summary_hold">时间</string>
-    <string name="summary_time">时长</string>
     <string name="summary_last_time">上次：%1$s</string>
-    <string name="summary_new_best">新纪录：%1$s，%2$s</string>
     <string name="summary_done">完成</string>
     <!-- The label after the week's set count on Today; the number is shown separately. -->
-    <plurals name="today_week_sets">
-        <item quantity="other">组（本周）</item>
-    </plurals>
     <!-- A day in Today's week strip, read by screen readers: the full date, then that it was trained. -->
     <string name="today_day_trained">%1$s：已训练</string>
     <string name="today_day_planned">%1$s：已计划</string>
@@ -776,10 +733,6 @@
     <string name="last_done_today">今天已完成</string>
     <!-- Logging several exercises as one past workout. -->
     <string name="record_add_exercise">再添加一个动作</string>
-    <string name="record_in_this_workout">本次训练</string>
-    <plurals name="record_save_exercises">
-        <item quantity="other">记录 %d 个动作</item>
-    </plurals>
     <!-- Restoring the raw database from a recovery file. -->
     <string name="recovery_restore_button">从恢复文件还原</string>
     <string name="recovery_restore_title">替换你的数据？</string>
@@ -810,7 +763,7 @@
     <string name="placement_confirm">添加我的起始阶段</string>
     <string name="guide_page_position">第 %1$d 页，共 %2$d 页</string>
     <string name="guide_welcome_title">欢迎使用 Kalimory</string>
-    <string name="guide_welcome_body">一个安静的地方，用来计划、进行和记录你的自重训练。无需账户，也不联网：你的训练都保存在这部手机上。</string>
+    <string name="guide_welcome_body">计划、进行并记录你的自重训练。无需账户，也不联网：你的训练都保存在这部手机上。</string>
     <string name="guide_places_title">四个地方</string>
     <string name="guide_place_today">一周概览、接下来做什么，以及开始训练的各种方式。</string>
     <string name="guide_place_climb">你的进阶路线（逐步推进）和动作目录。</string>
@@ -860,7 +813,6 @@
     <string name="catalogue_how_to">动作要领</string>
     <string name="catalogue_builds_on">基础动作</string>
     <string name="catalogue_follow">关注这条进阶</string>
-    <string name="catalogue_follow_description">在“进阶”和“今天”的建议中显示</string>
     <string name="standard_reps">%1$d × %2$d</string>
     <string name="standard_seconds">%1$d × %2$d 秒</string>
     <string name="muscle_abdominals">腹肌</string>
@@ -905,16 +857,11 @@
     <plurals name="exercise_count">
         <item quantity="other">%d个动作</item>
     </plurals>
-    <plurals name="complete_reps">
-        <item quantity="other">完成 (%d次)</item>
-    </plurals>
     <string name="theme_system_short">系统</string>
     <string name="add_exercise_to_group">向分组添加新动作</string>
     <string name="add_extra_set_button">再加一组</string>
     <string name="add_extra_set_confirm">添加</string>
     <string name="add_extra_set_title">添加一组</string>
-    <string name="challenge_best">最佳训练</string>
-    <string name="challenge_target_label">目标</string>
     <string name="delete_exercise_confirm_title">删除“%s”？</string>
     <string name="delete_exercise_in_use">此动作正在使用中：</string>
     <string name="delete_exercise_record_count">将删除的记录：%d</string>
@@ -933,27 +880,11 @@
     <string name="program_use_previous_desc">使用上次训练的数值（没有记录时使用计划中的值）</string>
     <string name="program_use_program_desc">使用计划中设定的组数和目标值</string>
     <string name="program_validation_missing_sets">有些动作没有组数</string>
-    <string name="record_confirm_title">保存此记录？</string>
-    <string name="record_done_count">%1$d/%2$d</string>
-    <string name="record_set_to_target">设为目标值（%1$d %2$s）</string>
     <string name="rep_pace_format">节奏：每次 %d 秒</string>
-    <string name="save_and_exit_button">保存并退出</string>
-    <string name="set_complete_button">完成第 %1$d 组</string>
-    <string name="set_done_label">已完成</string>
     <string name="status_complete">已完成</string>
-    <string name="set_now_badge">当前 (lower-case where a locale has capitals)</string>
-    <string name="set_status_check_desc">该组的完成状态</string>
-    <string name="set_uncheck_desc">将该组标记为未完成</string>
     <string name="stat_previous_label">上次</string>
     <string name="stat_target_label">目标</string>
-    <string name="stats_exercise_count">动作</string>
-    <string name="stats_total_intervals">间歇训练总数</string>
-    <string name="stats_total_min_sec_format">%1$d 分 %2$d 秒</string>
     <string name="stats_total_minutes_format">%d 分钟</string>
-    <string name="stats_total_reps">总次数</string>
-    <string name="stats_total_seconds_format">%d 秒</string>
-    <string name="stats_total_sets">总组数</string>
-    <string name="stats_total_time">总时长</string>
     <string name="unit_cm">厘米</string>
     <string name="unit_kg">千克</string>
     <string name="workout_label_assistance">辅助</string>
@@ -962,10 +893,6 @@
     <string name="workout_label_rep_duration">每次时长</string>
     <string name="workout_label_start_countdown">开始倒计时</string>
     <string name="workout_label_weight">负重</string>
-    <string name="workout_optional_tag">可选</string>
-    <string name="workout_section_load">负重与距离</string>
-    <string name="workout_section_target">目标</string>
-    <string name="workout_section_timer">计时器</string>
     <plurals name="loop_round_count">
         <item quantity="other">%d 回合</item>
     </plurals>
@@ -1003,9 +930,6 @@
     <plurals name="interval_exercises_progress">
         <item quantity="other">%1$d / %2$d 个动作</item>
     </plurals>
-    <plurals name="challenge_clear_days">
-        <item quantity="other">已完成 %1$d/%2$d 天</item>
-    </plurals>
     <plurals name="change_format">
         <item quantity="other">%+d组</item>
     </plurals>
@@ -1027,7 +951,7 @@
     <plurals name="target_reps">
         <item quantity="other">%d次</item>
     </plurals>
-    <!-- Workout editor (ADR 0009) -->
+    <!-- Workout editor -->
     <string name="workout_edit_title">编辑训练</string>
     <string name="workout_edit_add_set">添加一组</string>
     <string name="workout_edit_add_exercise">添加动作</string>
@@ -1069,21 +993,19 @@
     <string name="weekly_review_intervals">间歇</string>
     <string name="weekly_review_intervals_detail">每个训练间歇计为一组</string>
     <string name="weekly_review_reference">标记表示每周 10 组。一项汇总 15 项负重训练研究的分析发现，每周组数越多，肌肉增长越多；每块肌肉每周做 10 组或以上的组别增长最多（Schoenfeld et al., 2017）。</string>
-    <string name="weekly_review_empty">本周没有记录的组</string>
+    <string name="weekly_review_empty">安静的一周。休息也是训练的一部分。</string>
     <string name="weekly_review_bests">新纪录</string>
     <string name="weekly_review_best">%1$s，之前为 %2$s</string>
     <string name="weekly_review_steps">已掌握的步骤</string>
-    <!-- Warm-up sets (ADR 0012) -->
+    <!-- Warm-up sets -->
     <string name="settings_warm_up_sets">热身组</string>
     <string name="settings_warm_up_sets_description">将组标记为热身。热身组保留在记录中，但不计入总计、纪录和进阶。</string>
     <string name="set_warm_up">热身</string>
-    <!-- Effort per set (ADR 0012) -->
+    <!-- Effort per set -->
     <string name="settings_effort">每组余力</string>
     <string name="settings_effort_description">完成一组后，记录还剩多少余力：还能做几次，或还能坚持多久。</string>
     <string name="effort_question_reps">你还能再做几次？</string>
     <string name="effort_question_hold">你还能再坚持多久？</string>
-    <string name="effort_reps_none">无</string>
-    <string name="effort_reps_four_or_more">4 次或更多</string>
     <string name="effort_no_reps_left">没有余力</string>
     <plurals name="effort_reps_left">
         <item quantity="other">还能做 %d 次</item>
@@ -1095,7 +1017,7 @@
     <string name="effort_hold_2">一些</string>
     <string name="effort_hold_3">较多</string>
     <string name="effort_hold_4">很多</string>
-    <!-- Body map (ADR 0011) -->
+    <!-- Body map -->
     <string name="body_map_title">身体图</string>
     <string name="body_map_open">身体图</string>
     <string name="year_title">全年</string>
@@ -1298,4 +1220,96 @@
     <plurals name="todo_cycle_days">
         <item quantity="other">第 %1$s 天（共 %2$d 天）</item>
     </plurals>
+    <string name="settings_tap_number">点按数字来计数</string>
+    <string name="settings_tap_number_description">自己数次数时，点按大数字加一，长按减一</string>
+    <string name="settings_breathing_guide">休息时的呼吸引导</string>
+    <string name="settings_breathing_guide_description">休息计时器里的柔和圆环会扩张再收缩，帮你放慢呼吸</string>
+    <string name="workout_leave_title">要离开训练吗？</string>
+    <string name="workout_options">训练选项</string>
+    <string name="save_and_leave_button">保存并离开</string>
+    <string name="workout_discard">放弃训练</string>
+    <string name="workout_sound">声音</string>
+    <string name="workout_save_set">保存这一组</string>
+    <string name="workout_cue">要点</string>
+    <string name="workout_personal_best">个人最佳 · %1$s（之前 %2$s）</string>
+    <string name="workout_of_target">共 %1$s</string>
+    <string name="workout_skip_countdown">跳过倒计时</string>
+    <string name="workout_skip_rest">跳过休息</string>
+    <string name="workout_finish">完成训练</string>
+    <string name="summary_share">分享</string>
+    <string name="workout_change_next">下一个动作</string>
+    <string name="workout_start_named">开始 %1$s</string>
+    <string name="today_all_done">做得好，好好休息。</string>
+    <string name="library_group_training">我的训练</string>
+    <string name="library_group_discover">发现</string>
+    <string name="library_group_app">应用</string>
+    <string name="exercise_add_to_program">添加到计划</string>
+    <string name="exercise_notes">备注</string>
+    <string name="progressions_ready_heading">可进入下一步（%1$d）</string>
+    <string name="weekly_review_days_label">天数</string>
+    <string name="weekly_review_more" tools:ignore="PluralsCandidate">比上周多%1$d</string>
+    <string name="weekly_review_fewer" tools:ignore="PluralsCandidate">比上周少%1$d</string>
+    <string name="weekly_review_same">与上周相同</string>
+    <string name="contrast_setting">对比度</string>
+    <string name="contrast_setting_description">颜色对比度：标准、中或高</string>
+    <string name="contrast_standard">标准</string>
+    <string name="contrast_medium">中</string>
+    <string name="contrast_high">高</string>
+    <string name="reduce_motion_setting">减少动效</string>
+    <string name="reduce_motion_description">无论系统设置如何，都停止动画</string>
+    <string name="tour_new_look_title">全新外观</string>
+    <string name="tour_new_look_what">Kalimory 焕然一新：训练时是温暖的炭火环，休息时是清凉的冰川环，每完成一组就在石堆上添一块石头。</string>
+    <string name="tour_new_look_how">训练界面、今日、攀登、进度和资料库都已重做，数据和功能保持不变。设置中新增了“对比度”和“减少动效”。</string>
+    <string name="tour_new_look_use">打开一次训练，看环慢慢填满。在设置的主题下可选择“对比度”或“减少动效”。</string>
+    <string name="catalogue_clear_filters">清除筛选</string>
+    <string name="body_weight_chart_latest">最新：%1$s %2$s</string>
+    <string name="body_weight_chart_summary">体重从 %1$s 变为 %2$s %3$s</string>
+    <string name="record_save_workout">保存训练</string>
+    <string name="record_add_set_to_save">添加一组后才能保存</string>
+    <string name="body_weight_step_down">减少 0.1 公斤</string>
+    <string name="body_weight_step_up">增加 0.1 公斤</string>
+    <string name="chart_title_reps">每天次数</string>
+    <string name="chart_title_hold">每天保持时间</string>
+    <string name="chart_title_volume">每天训练量</string>
+    <string name="chart_title_assistance">每天辅助</string>
+    <string name="chart_title_weight">每天最大负重</string>
+    <string name="chart_latest">最新：%1$s，%2$s</string>
+    <string name="picker_recent">最近</string>
+    <string name="challenge_best_of_target">最佳 %1$s，目标 %2$s</string>
+    <string name="new_exercise">新建动作</string>
+    <string name="settings_group_look">外观</string>
+    <string name="settings_group_training">训练</string>
+    <string name="settings_group_cues">提示</string>
+    <string name="settings_group_help">帮助</string>
+    <string name="settings_group_about">关于</string>
+    <string name="unit_rep">次</string>
+    <string name="todo_done_today">今天已完成</string>
+    <string name="todo_next_date">下次：%1$s</string>
+    <string name="year_no_training">未训练</string>
+    <string name="year_week_of">%1$s这一周</string>
+    <plurals name="year_legend_sets">
+        <item quantity="other">%1$s 组</item>
+    </plurals>
+    <string name="calendar_previous_month">上个月</string>
+    <string name="calendar_next_month">下个月</string>
+    <string name="chart_previous_period">上一周期</string>
+    <string name="days_ago_short">%1$s天</string>
+    <string name="workout_reps_in_set">本组次数</string>
+    <string name="workout_seconds_in_set">本组秒数</string>
+    <string name="workout_more_options">更多选项</string>
+    <string name="workout_counting">计数</string>
+    <string name="workout_counting_tap">点按</string>
+    <string name="workout_counting_timer">计时器</string>
+    <string name="workout_counting_simple">简单</string>
+    <string name="move_up">上移</string>
+    <string name="move_down">下移</string>
+    <string name="empty_program_body">训练计划把多个动作组合成一次训练。</string>
+    <string name="empty_interval_body">间歇训练按计时器交替进行运动和休息。</string>
+    <string name="empty_todo_title">暂无安排</string>
+    <string name="empty_todo_body">添加你想训练的内容和时间。</string>
+    <string name="empty_exercise_body">添加你练习的动作，开始记录。</string>
+    <string name="empty_weight_title">还没有体重记录</string>
+    <string name="chain_title">%1$s进阶</string>
+    <string name="record_set_to_target">设为目标值（%1$d %2$s）</string>
+    <string name="reduce_motion_system_off">手机已关闭动画，因此 Kalimory 保持静止。请在手机设置中检查“移除动画”和省电模式。</string>
 </resources>

@@ -1,10 +1,8 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -27,7 +25,6 @@ import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.data.WorkoutPreferences
 import io.github.gonbei774.calisthenicsmemory.service.WorkoutCommands
 import io.github.gonbei774.calisthenicsmemory.service.WorkoutTimerService
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.CalmTopBar
 import io.github.gonbei774.calisthenicsmemory.ui.components.countdownSeconds
 import io.github.gonbei774.calisthenicsmemory.ui.components.rememberStepStopwatch
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.ReportWorkoutProgress
@@ -44,6 +41,19 @@ import io.github.gonbei774.calisthenicsmemory.workout.WorkoutPhase
 import io.github.gonbei774.calisthenicsmemory.workout.restDialProgress
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.isLargeFontScale
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutPhaseEffect
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutPrimaryButton
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutStage
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.formatClock
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.formatCountdown
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.rememberRunning
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalConnectedChoice
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalStepper
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalTopBar
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.StepperSize
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.WorkoutButtonTone
+import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
 
 /**
  * A rest timer on its own, as the Quick Settings tile opens it: the person's usual rest between
@@ -54,7 +64,72 @@ import kotlinx.coroutines.launch
 fun RestTimerScreen(onClose: () -> Unit) {
     val context = LocalContext.current
     val preferences = remember { WorkoutPreferences(context) }
-    val plannedSeconds = remember { preferences.getSetInterval() }
+    // The length is chosen first: the usual rest is already selected, and one tap starts it.
+    var seconds by remember { mutableStateOf<Int?>(null) }
+    val chosen = seconds
+    if (chosen == null) {
+        RestDurationChooser(initial = preferences.getSetInterval().coerceIn(5, 600), onClose = onClose, onStart = { seconds = it })
+    } else {
+        RestTimerRunning(chosen, onClose)
+    }
+}
+
+@Composable
+private fun RestDurationChooser(initial: Int, onClose: () -> Unit, onStart: (Int) -> Unit) {
+    var length by remember { mutableIntStateOf(initial) }
+    val presets = remember { listOf(30, 60, 90, 120, 180) }
+    WorkoutPhaseEffect(io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutPhase.Rest)
+    Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
+        topBar = { KalTopBar(title = stringResource(R.string.rest_timer_title), onBack = onClose) },
+    ) { padding ->
+        Box(Modifier.padding(padding)) {
+            WorkoutStage(
+                context = {},
+                hero = {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
+                        WorkoutStatus(stringResource(R.string.interval_rest_label), WorkoutTone.rest)
+                        val labels = presets.map { formatClock(it) }
+                        val chosenIndex = presets.indexOf(length)
+                        if (isLargeFontScale()) {
+                            // At large text five choices do not fit in a row: two rows keep every label whole.
+                            Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                                KalConnectedChoice(labels.take(3), chosenIndex.takeIf { it in 0..2 } ?: -1, { length = presets[it] })
+                                KalConnectedChoice(labels.drop(3), (chosenIndex - 3).takeIf { it >= 0 } ?: -1, { length = presets[it + 3] })
+                            }
+                        } else {
+                            KalConnectedChoice(labels, chosenIndex, { length = presets[it] })
+                        }
+                        KalStepper(
+                            value = length,
+                            onValueChange = { length = it },
+                            range = 5..600,
+                            valueText = formatClock(length),
+                            unit = "",
+                            decreaseLabel = stringResource(R.string.minus_15sec),
+                            increaseLabel = stringResource(R.string.plus_15sec),
+                            step = 5,
+                            size = StepperSize.Workout,
+                        )
+                    }
+                },
+                actions = {
+                    WorkoutPrimaryButton(
+                        text = stringResource(R.string.start_workout),
+                        onClick = { onStart(length) },
+                        tone = WorkoutButtonTone.Rest,
+                        icon = AppIcons.Play,
+                    )
+                },
+            )
+        }
+    }
+}
+
+@Composable
+private fun RestTimerRunning(plannedSeconds: Int, onClose: () -> Unit) {
+    val context = LocalContext.current
+    val preferences = remember { WorkoutPreferences(context) }
     val soundPlayer = remember { SoundPlayer(context) }
     val flashController = remember { FlashController(context) }
     val isFlashEnabled = remember { preferences.isFlashNotificationEnabled() }
@@ -72,7 +147,7 @@ fun RestTimerScreen(onClose: () -> Unit) {
     // The notification's "Skip rest" ends this rest like the on-screen Skip.
     LaunchedEffect(Unit) { WorkoutCommands.skipRest.collect { currentClose() } }
 
-    var isRunning by remember { mutableStateOf(true) }
+    var isRunning by rememberRunning()
     var extraMillis by remember { mutableLongStateOf(0L) }
     var lastShown by remember { mutableIntStateOf(plannedSeconds) }
     var finished by remember { mutableStateOf(false) }
@@ -106,35 +181,40 @@ fun RestTimerScreen(onClose: () -> Unit) {
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
-        topBar = { CalmTopBar(title = stringResource(R.string.rest_timer_title), onBack = onClose, scrollBehavior = null) },
+        topBar = { KalTopBar(title = stringResource(R.string.rest_timer_title), onBack = onClose) },
     ) { padding ->
-        Column(
-            modifier = Modifier.fillMaxSize().padding(padding).padding(horizontal = Spacing.l, vertical = Spacing.m),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Spacer(Modifier.height(Spacing.s))
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                WorkoutStatus(restLabel, WorkoutTone.rest)
-                Spacer(Modifier.height(Spacing.l))
-                TimerDial(
-                    progress = restDialProgress(plannedSeconds * 1_000L, remainingMillis),
-                    value = "${countdownSeconds(remainingMillis)}",
-                    accent = WorkoutTone.rest,
-                    paused = !isRunning,
-                    onToggle = { isRunning = !isRunning },
-                )
-            }
-            RestToolbar(
-                onMinus = {
-                    extraMillis -= minOf(10_000L, remainingMillis.coerceAtLeast(0))
-                    lastShown = countdownSeconds(plannedSeconds * 1_000L + extraMillis - stopwatch.elapsedMillis)
+        Box(Modifier.padding(padding)) {
+            val breathing = remember { preferences.isBreathingGuideEnabled() }
+            WorkoutStage(
+                context = {},
+                hero = {
+                    val left = countdownSeconds(remainingMillis)
+                    TimerDial(
+                        progress = restDialProgress(plannedSeconds * 1_000L, remainingMillis),
+                        value = formatCountdown(left),
+                        description = androidx.compose.ui.res.pluralStringResource(R.plurals.spoken_seconds, left, left),
+                        accent = WorkoutTone.rest,
+                        paused = !isRunning,
+                        onToggle = { isRunning = !isRunning },
+                        phaseLabel = restLabel,
+                        targetLabel = stringResource(R.string.workout_of_target, formatClock(plannedSeconds + (extraMillis / 1000).toInt())),
+                        ready = left in 1..10,
+                        breathing = breathing,
+                    )
                 },
-                onPlus = {
-                    extraMillis += 10_000L
-                    lastShown = countdownSeconds(plannedSeconds * 1_000L + extraMillis - stopwatch.elapsedMillis)
+                actions = {
+                    RestToolbar(
+                        onMinus = {
+                            extraMillis -= minOf(15_000L, remainingMillis.coerceAtLeast(0))
+                            lastShown = countdownSeconds(plannedSeconds * 1_000L + extraMillis - stopwatch.elapsedMillis)
+                        },
+                        onPlus = {
+                            extraMillis += 15_000L
+                            lastShown = countdownSeconds(plannedSeconds * 1_000L + extraMillis - stopwatch.elapsedMillis)
+                        },
+                        onSkip = onClose,
+                    )
                 },
-                onSkip = onClose,
             )
         }
     }

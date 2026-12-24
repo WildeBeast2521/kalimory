@@ -1,10 +1,14 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.theme.systemAnimationsOn
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentGap
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentRow
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.rowShape
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalConnectedChoice
+import androidx.core.net.toUri
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.Column
-import androidx.compose.material3.FilledTonalButton
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.StatTiles
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.StatTile
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.NoticeKind
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.Notice
 import io.github.gonbei774.calisthenicsmemory.data.backupReminderDue
@@ -15,12 +19,8 @@ import io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingValueR
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingSwitchRow
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingLinkRow
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingsGroup
-import androidx.core.net.toUri
 import androidx.compose.runtime.mutableIntStateOf
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.NumberStepper
-import io.github.gonbei774.calisthenicsmemory.ui.components.countText
 import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.CalmTopBar
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -29,34 +29,21 @@ import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
-import io.github.gonbei774.calisthenicsmemory.service.AndroidCueSpeaker
-import io.github.gonbei774.calisthenicsmemory.service.AndroidSpokenCueLabels
-import io.github.gonbei774.calisthenicsmemory.service.CueSpeaker
-import io.github.gonbei774.calisthenicsmemory.workout.SpokenCue
-import io.github.gonbei774.calisthenicsmemory.workout.SpokenSet
 import io.github.gonbei774.calisthenicsmemory.workout.text
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentSurface
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
 import io.github.gonbei774.calisthenicsmemory.BuildConfig
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.ui.semantics.Role
 import io.github.gonbei774.calisthenicsmemory.R
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.ConnectedChoices
 import io.github.gonbei774.calisthenicsmemory.data.ProgressionPreferences
 import io.github.gonbei774.calisthenicsmemory.data.AppLanguage
 import io.github.gonbei774.calisthenicsmemory.util.syncSystemAppLanguage
@@ -64,11 +51,10 @@ import io.github.gonbei774.calisthenicsmemory.data.AppTheme
 import io.github.gonbei774.calisthenicsmemory.data.LanguagePreferences
 import io.github.gonbei774.calisthenicsmemory.ui.theme.*
 import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel
-import io.github.gonbei774.calisthenicsmemory.viewmodel.CsvImportReport
-import io.github.gonbei774.calisthenicsmemory.viewmodel.CsvType
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
-import java.util.Locale
+import io.github.gonbei774.calisthenicsmemory.data.ContrastSetting
+import io.github.gonbei774.calisthenicsmemory.data.WorkoutPreferences
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalLargeTopBar
+import io.github.gonbei774.calisthenicsmemory.ui.design.theme.LocalDisplaySettings
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -93,13 +79,14 @@ fun SettingsScreenNew(
     val topBarScroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     Scaffold(
         modifier = Modifier.nestedScroll(topBarScroll.nestedScrollConnection),
-        topBar = { CalmTopBar(title = stringResource(R.string.settings), onBack = onNavigateBack, scrollBehavior = topBarScroll) }
+        topBar = { KalLargeTopBar(title = stringResource(R.string.settings), onBack = onNavigateBack, scrollBehavior = topBarScroll) }
     ) { paddingValues ->
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
-                .padding(horizontal = Spacing.l, vertical = Spacing.m),
+                .padding(horizontal = Spacing.l),
+            contentPadding = PaddingValues(vertical = Spacing.m),
             verticalArrangement = Arrangement.spacedBy(Spacing.xl)
         ) {
             // A reminder, never nagging: only when there is history and no backup in 30 days.
@@ -110,7 +97,6 @@ fun SettingsScreenNew(
                     Notice(
                         stringResource(R.string.backup_reminder),
                         kind = NoticeKind.Warning,
-                        action = stringResource(R.string.section_full_backup) to onNavigateToBackup,
                     )
                 }
             }
@@ -119,12 +105,7 @@ fun SettingsScreenNew(
             item {
                 SettingsGroup(stringResource(R.string.data_management)) {
                     DataStatus(viewModel, onBackUp = onNavigateToBackup)
-                    SettingLinkRow(
-                        title = stringResource(R.string.section_full_backup),
-                        description = stringResource(R.string.section_full_backup_description),
-                        icon = AppIcons.Save,
-                        onClick = onNavigateToBackup,
-                    )
+                    SettingLinkRow(title = stringResource(R.string.backup_auto_title), icon = AppIcons.Save, onClick = onNavigateToBackup)
                     SettingLinkRow(
                         title = stringResource(R.string.section_partial_data_management),
                         description = stringResource(R.string.section_partial_data_management_description),
@@ -133,20 +114,28 @@ fun SettingsScreenNew(
                     )
                     SettingLinkRow(
                         title = stringResource(R.string.share_section_title),
-                        description = stringResource(R.string.share_section_description),
                         icon = AppIcons.Share,
                         onClick = onNavigateToShareHub,
                     )
+                    SettingLinkRow(title = stringResource(R.string.recovery_section_title), icon = AppIcons.Download, onClick = onNavigateToBackup)
                 }
             }
 
-            // Language
+            // Look
             item {
                 val languagePrefs = remember { LanguagePreferences(context) }
                 var selectedLanguage by remember { mutableStateOf(languagePrefs.getLanguage()) }
                 var showLanguageDialog by remember { mutableStateOf(false) }
 
-                SettingsGroup(stringResource(R.string.section_language)) {
+                                @Composable
+                fun themeName(theme: AppTheme) = when (theme) {
+                    AppTheme.SYSTEM -> stringResource(R.string.theme_system)
+                    AppTheme.LIGHT -> stringResource(R.string.theme_light)
+                    AppTheme.DARK -> stringResource(R.string.theme_dark)
+                    AppTheme.AMOLED -> stringResource(R.string.theme_amoled)
+                }
+                                SettingsGroup(stringResource(R.string.settings_group_look)) {
+
                     SettingLinkRow(
                         title = stringResource(R.string.language_setting),
                         description = stringResource(
@@ -156,78 +145,13 @@ fun SettingsScreenNew(
                         icon = AppIcons.Language,
                         onClick = { showLanguageDialog = true },
                     )
-                }
 
-                if (showLanguageDialog) {
-                    AlertDialog(
-                        onDismissRequest = { showLanguageDialog = false },
-                        title = {
-                            Text(
-                                text = stringResource(R.string.language_setting),
-                                fontWeight = FontWeight.Bold
-                            )
-                        },
-                        text = {
-                            // Eleven choices outgrow a dialog on small screens, so the list scrolls.
-                            Column(
-                                modifier = Modifier.verticalScroll(rememberScrollState()),
-                                verticalArrangement = Arrangement.spacedBy(8.dp),
-                            ) {
-                                AppLanguage.entries.forEach { language ->
-                                    Card(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        colors = CardDefaults.cardColors(
-                                            containerColor = if (selectedLanguage == language) {
-                                                MaterialTheme.colorScheme.primary.copy(alpha = 0.3f)
-                                            } else {
-                                                MaterialTheme.colorScheme.surfaceContainerHigh
-                                            }
-                                        ),
-                                        onClick = {
-                                            selectedLanguage = language
-                                            languagePrefs.setLanguage(language)
-                                            syncSystemAppLanguage(context, language)
-                                            showLanguageDialog = false
-                                            // The activity is recreated so the language applies.
-                                            (context as? Activity)?.recreate()
-                                        }
-                                    ) {
-                                        Text(
-                                            text = if (language == AppLanguage.SYSTEM) stringResource(R.string.theme_system) else language.nativeName,
-                                            modifier = Modifier.padding(16.dp),
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            style = MaterialTheme.typography.bodyLarge
-                                        )
-                                    }
-                                }
-                            }
-                        },
-                        confirmButton = {},
-                        dismissButton = {
-                            OutlinedButton(onClick = { showLanguageDialog = false }) {
-                                Text(stringResource(R.string.cancel))
-                            }
-                        }
-                    )
-                }
-            }
-
-            // Appearance
-            item {
-                @Composable
-                fun themeName(theme: AppTheme) = when (theme) {
-                    AppTheme.SYSTEM -> stringResource(R.string.theme_system)
-                    AppTheme.LIGHT -> stringResource(R.string.theme_light)
-                    AppTheme.DARK -> stringResource(R.string.theme_dark)
-                    AppTheme.AMOLED -> stringResource(R.string.theme_amoled)
-                }
-                SettingsGroup(stringResource(R.string.section_theme)) {
                     SettingChoiceRow(
                         title = stringResource(R.string.theme_setting),
                         description = stringResource(R.string.current_theme, themeName(currentTheme)),
                         icon = AppIcons.Theme,
                     ) {
-                        ConnectedChoices(
+                        KalConnectedChoice(
                             options = AppTheme.entries,
                             selected = currentTheme,
                             onSelect = { it?.let(onThemeChange) },
@@ -242,13 +166,99 @@ fun SettingsScreenNew(
                             description = stringResource(R.string.dynamic_color_description),
                             checked = dynamicColor,
                             onCheckedChange = onDynamicColorChange,
-                            icon = AppIcons.Theme,
+                            icon = AppIcons.Wallpaper,
                         )
                     }
+                    LocalDisplaySettings.current?.let { display ->
+                        SettingChoiceRow(
+                            title = stringResource(R.string.contrast_setting),
+                            description = stringResource(R.string.contrast_setting_description),
+                            icon = AppIcons.Contrast,
+                        ) {
+                            val options = ContrastSetting.entries
+                            KalConnectedChoice(
+                                options = options,
+                                selected = display.contrast,
+                                onSelect = { it?.let(display::chooseContrast) },
+                                label = {
+                                    stringResource(
+                                        when (it) {
+                                            ContrastSetting.SYSTEM -> R.string.theme_system_short
+                                            ContrastSetting.STANDARD -> R.string.contrast_standard
+                                            ContrastSetting.MEDIUM -> R.string.contrast_medium
+                                            ContrastSetting.HIGH -> R.string.contrast_high
+                                        }
+                                    )
+                                },
+                            )
+                        }
+                        SettingSwitchRow(
+                            title = stringResource(R.string.reduce_motion_setting),
+                            description = stringResource(if (systemAnimationsOn()) R.string.reduce_motion_description else R.string.reduce_motion_system_off),
+                            checked = display.reduceMotion,
+                            onCheckedChange = display::chooseReduceMotion,
+                            icon = AppIcons.Motion,
+                        )
+                    }
+                                }
+
+
+                if (showLanguageDialog) {
+                    AlertDialog(
+                        onDismissRequest = { showLanguageDialog = false },
+                        title = {
+                            Text(
+                                text = stringResource(R.string.language_setting),
+                                fontWeight = FontWeight.Bold
+                            )
+                        },
+                        text = {
+                            // Eleven choices outgrow a dialog on small screens, so the list scrolls.
+                            Column(
+                                modifier = Modifier.verticalScroll(rememberScrollState()),
+                                verticalArrangement = Arrangement.spacedBy(SegmentGap),
+                            ) {
+                                AppLanguage.entries.forEachIndexed { index, language ->
+                                    SegmentRow(index, AppLanguage.entries.size) {
+                                    Card(
+                                        shape = rowShape(),
+                                        modifier = Modifier.fillMaxWidth(),
+                                        colors = CardDefaults.cardColors(
+                                            containerColor = if (selectedLanguage == language) {
+                                                MaterialTheme.colorScheme.primaryContainer
+                                            } else {
+                                                MaterialTheme.colorScheme.surfaceContainerHighest
+                                            }
+                                        ),
+                                        onClick = {
+                                            selectedLanguage = language
+                                            languagePrefs.setLanguage(language)
+                                            syncSystemAppLanguage(context, language)
+                                            showLanguageDialog = false
+                                            // The activity is recreated so the language applies.
+                                            (context as? Activity)?.recreate()
+                                        }
+                                    ) {
+                                        Text(
+                                            text = if (language == AppLanguage.SYSTEM) stringResource(R.string.theme_system) else language.nativeName,
+                                            modifier = Modifier.padding(16.dp),
+                                            color = if (selectedLanguage == language) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
+                                            style = MaterialTheme.typography.bodyLarge
+                                        )
+                                    }
+                                    }
+                                }
+                            }
+                        },
+                        confirmButton = {},
+                        dismissButton = {
+                            KalOutlinedButton(stringResource(R.string.cancel), { showLanguageDialog = false })
+                        }
+                    )
                 }
             }
 
-            // Week and suggestions
+            // Training and cues
             item {
                 val locale = LocalConfiguration.current.locales[0]
                 val automaticDay = java.time.temporal.WeekFields.of(locale).firstDayOfWeek
@@ -264,10 +274,31 @@ fun SettingsScreenNew(
                 fun goalLabel(days: Int?) =
                     if (days == null) stringResource(R.string.weekly_goal_off) else stringResource(R.string.weekly_goal_days, days)
 
-                SettingsGroup(stringResource(R.string.section_week)) {
+                                val workoutPrefs = remember { WorkoutPreferences(context) }
+                var prefillEnabled by remember { mutableStateOf(workoutPrefs.isPrefillPreviousRecordEnabled()) }
+                var warmUpMarking by remember { mutableStateOf(workoutPrefs.isWarmUpMarkingEnabled()) }
+                var effortRating by remember { mutableStateOf(workoutPrefs.isEffortRatingEnabled()) }
+                var tapToStart by remember { mutableStateOf(workoutPrefs.isTapToStartEnabled()) }
+                var tapNumber by remember { mutableStateOf(workoutPrefs.isTapNumberToCountEnabled()) }
+                var breathing by remember { mutableStateOf(workoutPrefs.isBreathingGuideEnabled()) }
+                var startCountdown by remember { mutableIntStateOf(workoutPrefs.getStartCountdown()) }
+                var setInterval by remember { mutableIntStateOf(workoutPrefs.getSetInterval()) }
+                var startCountdownEnabled by remember { mutableStateOf(workoutPrefs.isStartCountdownEnabled()) }
+                var setIntervalEnabled by remember { mutableStateOf(workoutPrefs.isSetIntervalEnabled()) }
+                var flashNotificationEnabled by remember { mutableStateOf(workoutPrefs.isFlashNotificationEnabled()) }
+                var keepScreenOnEnabled by remember { mutableStateOf(workoutPrefs.isKeepScreenOnEnabled()) }
+                var setDoneVibrationEnabled by remember { mutableStateOf(workoutPrefs.isSetDoneVibrationEnabled()) }
+                var countdownVibrationEnabled by remember { mutableStateOf(workoutPrefs.isCountdownVibrationEnabled()) }
+                var holdSoundEnabled by remember { mutableStateOf(workoutPrefs.isIsometricIntervalSoundEnabled()) }
+                var spokenCues by remember { mutableStateOf(workoutPrefs.isSpokenCuesEnabled()) }
+                var spokenProblem by remember { mutableStateOf(workoutPrefs.hasSpokenCuesProblem()) }
+
+                                Column(verticalArrangement = Arrangement.spacedBy(Spacing.xl)) {
+                SettingsGroup(stringResource(R.string.settings_group_training)) {
+
                     // The first day is used by Today's week strip, the Progress calendar and To Do.
                     SettingChoiceRow(title = stringResource(R.string.first_day_of_week), description = current, icon = AppIcons.Today) {
-                        ConnectedChoices(
+                        KalConnectedChoice(
                             options = options,
                             selected = firstDayOfWeek,
                             onSelect = { day -> onFirstDayOfWeekChange(day) },
@@ -276,8 +307,8 @@ fun SettingsScreenNew(
                         )
                     }
                     // Training days a week, which Today counts against.
-                    SettingChoiceRow(title = stringResource(R.string.weekly_goal), description = goalLabel(weeklyGoal), icon = AppIcons.Done) {
-                        ConnectedChoices(
+                    SettingChoiceRow(title = stringResource(R.string.weekly_goal), description = goalLabel(weeklyGoal), icon = AppIcons.Goal) {
+                        KalConnectedChoice(
                             options = listOf<Int?>(null) + ProgressionPreferences.WEEKLY_GOAL_RANGE,
                             selected = weeklyGoal,
                             onSelect = { days -> viewModel.setWeeklyGoal(days) },
@@ -291,33 +322,9 @@ fun SettingsScreenNew(
                         description = stringResource(R.string.settings_suggestions_description),
                         checked = showSuggestions,
                         onCheckedChange = viewModel::setShowSuggestions,
-                        icon = AppIcons.Chart,
+                        icon = AppIcons.Suggestion,
                     )
-                }
-            }
 
-            // Workouts
-            item {
-                val workoutPrefs = remember { io.github.gonbei774.calisthenicsmemory.data.WorkoutPreferences(context) }
-                var prefillEnabled by remember { mutableStateOf(workoutPrefs.isPrefillPreviousRecordEnabled()) }
-                var warmUpMarking by remember { mutableStateOf(workoutPrefs.isWarmUpMarkingEnabled()) }
-                var effortRating by remember { mutableStateOf(workoutPrefs.isEffortRatingEnabled()) }
-                var tapToStart by remember { mutableStateOf(workoutPrefs.isTapToStartEnabled()) }
-                var startCountdown by remember { mutableIntStateOf(workoutPrefs.getStartCountdown()) }
-                var setInterval by remember { mutableIntStateOf(workoutPrefs.getSetInterval()) }
-                var startCountdownEnabled by remember { mutableStateOf(workoutPrefs.isStartCountdownEnabled()) }
-                var setIntervalEnabled by remember { mutableStateOf(workoutPrefs.isSetIntervalEnabled()) }
-                var flashNotificationEnabled by remember { mutableStateOf(workoutPrefs.isFlashNotificationEnabled()) }
-                var keepScreenOnEnabled by remember { mutableStateOf(workoutPrefs.isKeepScreenOnEnabled()) }
-                var setDoneVibrationEnabled by remember { mutableStateOf(workoutPrefs.isSetDoneVibrationEnabled()) }
-                var countdownVibrationEnabled by remember { mutableStateOf(workoutPrefs.isCountdownVibrationEnabled()) }
-                var holdSoundEnabled by remember { mutableStateOf(workoutPrefs.isIsometricIntervalSoundEnabled()) }
-                var spokenCues by remember { mutableStateOf(workoutPrefs.isSpokenCuesEnabled()) }
-                var spokenProblem by remember { mutableStateOf(workoutPrefs.hasSpokenCuesProblem()) }
-                var testSpeaker by remember { mutableStateOf<CueSpeaker?>(null) }
-                DisposableEffect(Unit) { onDispose { testSpeaker?.shutdown() } }
-
-                SettingsGroup(stringResource(R.string.section_workout_settings)) {
                     SettingSwitchRow(
                         title = stringResource(R.string.settings_prefill_previous),
                         description = stringResource(R.string.settings_prefill_previous_description),
@@ -328,7 +335,7 @@ fun SettingsScreenNew(
                         },
                         icon = AppIcons.RecordManually,
                     )
-                    // Warm-up sets and effort (ADR 0012): off by default; turning one off hides its control only.
+                    // Warm-up sets and effort: off by default; turning one off hides its control only.
                     SettingSwitchRow(
                         title = stringResource(R.string.settings_warm_up_sets),
                         description = stringResource(R.string.settings_warm_up_sets_description),
@@ -337,7 +344,7 @@ fun SettingsScreenNew(
                             warmUpMarking = enabled
                             workoutPrefs.setWarmUpMarkingEnabled(enabled)
                         },
-                        icon = AppIcons.Exercise,
+                        icon = AppIcons.WarmUp,
                     )
                     SettingSwitchRow(
                         title = stringResource(R.string.settings_effort),
@@ -347,7 +354,7 @@ fun SettingsScreenNew(
                             effortRating = enabled
                             workoutPrefs.setEffortRatingEnabled(enabled)
                         },
-                        icon = AppIcons.Chart,
+                        icon = AppIcons.Effort,
                     )
                     SettingValueRow(
                         title = stringResource(R.string.start_countdown_setting),
@@ -365,6 +372,26 @@ fun SettingsScreenNew(
                         icon = AppIcons.Timer,
                         max = 60,
                     )
+                    var finishAutomatically by remember { mutableStateOf(workoutPrefs.isAutoMode()) }
+                    val countSound = workoutPrefs.isDynamicCountSoundEnabled()
+                    SettingSwitchRow(
+                        title = stringResource(R.string.auto_mode),
+                        description = stringResource(
+                            when {
+                                !countSound -> R.string.auto_mode_disabled_hint
+                                finishAutomatically -> R.string.timer_mode_on_description
+                                else -> R.string.timer_mode_off_description
+                            }
+                        ),
+                        checked = finishAutomatically && countSound,
+                        onCheckedChange = { enabled ->
+                            if (countSound) {
+                                finishAutomatically = enabled
+                                workoutPrefs.setAutoMode(enabled)
+                            }
+                        },
+                        icon = AppIcons.Done,
+                    )
                     SettingSwitchRow(
                         title = stringResource(R.string.settings_tap_to_start),
                         description = stringResource(R.string.settings_tap_to_start_description),
@@ -374,6 +401,26 @@ fun SettingsScreenNew(
                             workoutPrefs.setTapToStartEnabled(enabled)
                         },
                         icon = AppIcons.Play,
+                    )
+                    SettingSwitchRow(
+                        title = stringResource(R.string.settings_tap_number),
+                        description = stringResource(R.string.settings_tap_number_description),
+                        checked = tapNumber,
+                        onCheckedChange = { enabled ->
+                            tapNumber = enabled
+                            workoutPrefs.setTapNumberToCountEnabled(enabled)
+                        },
+                        icon = AppIcons.Add,
+                    )
+                    SettingSwitchRow(
+                        title = stringResource(R.string.settings_breathing_guide),
+                        description = stringResource(R.string.settings_breathing_guide_description),
+                        checked = breathing,
+                        onCheckedChange = { enabled ->
+                            breathing = enabled
+                            workoutPrefs.setBreathingGuideEnabled(enabled)
+                        },
+                        icon = AppIcons.Breathing,
                     )
                     SettingValueRow(
                         title = stringResource(R.string.set_interval_setting),
@@ -391,8 +438,19 @@ fun SettingsScreenNew(
                         unit = stringResource(R.string.unit_seconds_short),
                         icon = AppIcons.Rest,
                         step = 5,
-                        max = io.github.gonbei774.calisthenicsmemory.data.WorkoutPreferences.MAX_SET_INTERVAL,
+                        max = WorkoutPreferences.MAX_SET_INTERVAL,
                     )
+                    SettingSwitchRow(
+                        title = stringResource(R.string.keep_screen_on_setting),
+                        checked = keepScreenOnEnabled,
+                        onCheckedChange = { enabled ->
+                            keepScreenOnEnabled = enabled
+                            workoutPrefs.setKeepScreenOnEnabled(enabled)
+                        },
+                        icon = AppIcons.Brightness,
+                    )
+                }
+                SettingsGroup(stringResource(R.string.settings_group_cues)) {
                     SettingSwitchRow(
                         title = stringResource(R.string.flash_notification_setting),
                         description = stringResource(R.string.flash_notification_description),
@@ -401,21 +459,10 @@ fun SettingsScreenNew(
                             flashNotificationEnabled = enabled
                             workoutPrefs.setFlashNotificationEnabled(enabled)
                         },
-                        icon = AppIcons.Camera,
-                    )
-                    SettingSwitchRow(
-                        title = stringResource(R.string.keep_screen_on_setting),
-                        description = stringResource(R.string.keep_screen_on_description),
-                        checked = keepScreenOnEnabled,
-                        onCheckedChange = { enabled ->
-                            keepScreenOnEnabled = enabled
-                            workoutPrefs.setKeepScreenOnEnabled(enabled)
-                        },
-                        icon = AppIcons.Brightness,
+                        icon = AppIcons.Flash,
                     )
                     SettingSwitchRow(
                         title = stringResource(R.string.set_done_vibration_setting),
-                        description = stringResource(R.string.set_done_vibration_description),
                         checked = setDoneVibrationEnabled,
                         onCheckedChange = { enabled ->
                             setDoneVibrationEnabled = enabled
@@ -441,7 +488,7 @@ fun SettingsScreenNew(
                             holdSoundEnabled = enabled
                             workoutPrefs.setIsometricIntervalSoundEnabled(enabled)
                         },
-                        icon = AppIcons.Interval,
+                        icon = AppIcons.Sound,
                     )
                     SettingSwitchRow(
                         title = stringResource(R.string.spoken_cues_setting),
@@ -454,20 +501,8 @@ fun SettingsScreenNew(
                         icon = AppIcons.Comment,
                     )
                     if (spokenCues) {
-                        SettingLinkRow(
-                            title = stringResource(R.string.spoken_cues_test),
-                            icon = AppIcons.Play,
-                            onClick = {
-                                testSpeaker?.shutdown()
-                                val labels = AndroidSpokenCueLabels(context)
-                                testSpeaker = AndroidCueSpeaker(context) { problem ->
-                                    workoutPrefs.setSpokenCuesProblem(problem)
-                                    spokenProblem = problem
-                                }.also { it.speak("${SpokenCue.Rest(60).text(labels)}. ${SpokenCue.Set(SpokenSet(2, 3, null)).text(labels)}") }
-                            },
-                        )
                         if (spokenProblem) {
-                            Notice(
+                            SegmentSurface { Notice(
                                 text = stringResource(R.string.spoken_cues_no_voice),
                                 kind = NoticeKind.Warning,
                                 modifier = Modifier.padding(horizontal = Spacing.l, vertical = Spacing.s),
@@ -478,16 +513,27 @@ fun SettingsScreenNew(
                                         // No system page for it on this phone; the notice stays.
                                     }
                                 },
-                            )
+                            ) }
                         }
                     }
+                                }
+                }
+            }
+
+            // Help
+            item {
+                SettingsGroup(stringResource(R.string.settings_group_help)) {
+                    // The welcome guide from the first launch, again.
+                    SettingLinkRow(title = stringResource(R.string.settings_welcome_guide), icon = AppIcons.Guide, onClick = onOpenWelcomeGuide)
+                    SettingLinkRow(title = stringResource(R.string.whats_new_title), icon = AppIcons.WhatsNew, onClick = onOpenWhatsNew)
                 }
             }
 
             // About
             item {
-                SettingsGroup(stringResource(R.string.section_app_info)) {
-                    Column(
+                SettingsGroup(stringResource(R.string.settings_group_about)) {
+
+                    SegmentSurface { Column(
                         modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.l, vertical = Spacing.m),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
@@ -501,109 +547,29 @@ fun SettingsScreenNew(
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
-                    }
+                    } }
                     SettingRow(title = stringResource(R.string.app_version), description = BuildConfig.VERSION_NAME, icon = AppIcons.Info)
-                    SettingLinkRow(title = stringResource(R.string.whats_new_title), icon = AppIcons.History, onClick = onOpenWhatsNew)
                     SettingLinkRow(
                         title = stringResource(R.string.app_source_code),
                         icon = AppIcons.SourceCode,
-                        onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, REPOSITORY_URL.toUri())) },
+                        onClick = { copyLink(context, REPOSITORY_URL) },
                     )
                     SettingLinkRow(title = stringResource(R.string.open_source_licenses), icon = AppIcons.Document, onClick = onNavigateToLicenses)
-                    // The welcome guide from the first launch, again.
-                    SettingLinkRow(title = stringResource(R.string.settings_welcome_guide), icon = AppIcons.Info, onClick = onOpenWelcomeGuide)
                     SettingLinkRow(
                         title = stringResource(R.string.report_issue_github),
-                        icon = AppIcons.RecordManually,
+                        icon = AppIcons.Bug,
                         onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, "$REPOSITORY_URL/issues".toUri())) },
                     )
                     // Kalimory's maintainer, then the original author and project (GPL-3.0 attribution).
-                    SettingRow(title = "WildeBeast2521", description = stringResource(R.string.app_author), icon = AppIcons.Exercise)
-                    SettingRow(title = "Gonbei774", icon = AppIcons.Exercise)
+                    SettingRow(title = "WildeBeast2521", description = stringResource(R.string.app_author), icon = AppIcons.BodyMap)
+                    SettingRow(title = "Gonbei774", icon = AppIcons.BodyMap)
                     SettingLinkRow(
                         title = stringResource(R.string.app_original_project),
                         icon = AppIcons.SourceCode,
                         onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, UPSTREAM_URL.toUri())) },
                     )
-                }
+                                }
             }
         }
-    }
-}
-
-/**
- * CSV種類を多言語化された文字列に変換する関数
- */
-@Composable
-fun getCsvTypeLocalizedString(csvType: CsvType?): String {
-    return when (csvType) {
-        CsvType.GROUPS -> stringResource(R.string.groups)
-        CsvType.EXERCISES -> stringResource(R.string.exercises)
-        CsvType.RECORDS -> stringResource(R.string.records)
-        CsvType.BODY_WEIGHTS -> stringResource(R.string.body_weight_title)
-        null -> stringResource(R.string.unknown_short)
-    }
-}
-
-/**
- * CSV種類を自動判定する関数
- */
-fun detectCsvType(csvString: String): CsvType? {
-    val firstLine = csvString.removePrefix("\uFEFF").lines()
-        .filter { it.isNotBlank() && !it.startsWith("#") }
-        .firstOrNull() ?: return null
-
-    return when {
-        firstLine.trim() == "name" -> CsvType.GROUPS
-        firstLine.startsWith("name,type,group,sortOrder") -> CsvType.EXERCISES
-        firstLine.startsWith("exerciseName,exerciseType") -> CsvType.RECORDS
-        // A Strong or Hevy workout export is read as records.
-        io.github.gonbei774.calisthenicsmemory.viewmodel.ForeignWorkoutCsv.detect(csvString) != null -> CsvType.RECORDS
-        io.github.gonbei774.calisthenicsmemory.viewmodel.BodyWeightCsv.looksLikeBodyWeights(firstLine) -> CsvType.BODY_WEIGHTS
-        else -> null
-    }
-}
-
-/**
- * CSVインポートを実行する関数
- */
-suspend fun executeCsvImport(
-    viewModel: TrainingViewModel,
-    csvData: String,
-    csvImportType: CsvType?
-): CsvImportReport? {
-    return withContext(Dispatchers.IO) {
-        when (csvImportType) {
-            CsvType.GROUPS -> viewModel.importGroups(csvData)
-            CsvType.EXERCISES -> viewModel.importExercises(csvData)
-            CsvType.RECORDS ->
-                if (io.github.gonbei774.calisthenicsmemory.viewmodel.ForeignWorkoutCsv.detect(csvData) != null) viewModel.importForeignWorkouts(csvData)
-                else viewModel.importRecordsFromCsv(csvData)
-            CsvType.BODY_WEIGHTS -> viewModel.importBodyWeights(csvData)
-            else -> null
-        }
-    }
-}
-
-/** This app's own repository: source code and issue reports. */
-private const val REPOSITORY_URL = "https://github.com/WildeBeast2521/kalimory"
-
-/** The upstream project this app is based on. */
-private const val UPSTREAM_URL = "https://codeberg.org/Gonbei774/CalisthenicsMemory"
-
-/** What is kept and when it was last backed up, so the data group opens with the answer people look for. */
-@Composable
-private fun DataStatus(viewModel: TrainingViewModel, onBackUp: () -> Unit) {
-    val context = LocalContext.current
-    val history by viewModel.history.collectAsState()
-    val lastBackup = remember { BackupPreferences(context).getLastBackupAtMillis() }
-    val locale = LocalConfiguration.current.locales[0]
-    val last = lastBackup?.let { java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM, locale).format(java.util.Date(it)) }
-    Column(Modifier.padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-        StatTiles(Modifier.fillMaxWidth()) {
-            StatTile(last ?: stringResource(R.string.data_never_backed_up), stringResource(R.string.data_last_backup))
-            StatTile(history.size.toString(), stringResource(R.string.total_sets))
-        }
-        FilledTonalButton(onClick = onBackUp, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.data_back_up_now)) }
     }
 }

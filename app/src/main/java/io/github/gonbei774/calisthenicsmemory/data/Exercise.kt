@@ -10,7 +10,7 @@ import io.github.gonbei774.calisthenicsmemory.data.catalogue.Muscle
     tableName = "exercises",
     indices = [
         Index(value = ["name", "type"], unique = true),
-        // At most one library exercise per catalogue step (ADR 0007); unlinked exercises are null.
+        // At most one library exercise per catalogue step; unlinked exercises are null.
         Index(value = ["catalogId"], unique = true),
     ]
 )
@@ -19,30 +19,30 @@ data class Exercise(
     val id: Long = 0,
     val name: String,
     val type: String,
-    val group: String? = null,           // グループ名（任意）
-    val sortOrder: Int = 0,              // レベル（0〜10、0はグループなし時のデフォルト）
-    val displayOrder: Int = 0,           // 表示順（0, 1, 2...、並び替え機能用）
-    val laterality: String = "Bilateral", // "Bilateral" or "Unilateral"（デフォルト: Bilateral）
-    val targetSets: Int? = null,         // 目標セット数（任意）
-    val targetValue: Int? = null,        // 目標値（回数or秒数、任意）
-    val isFavorite: Boolean = false,     // お気に入り登録（デフォルト: false）
-    val restInterval: Int? = null,       // 種目固有の休憩時間（秒、任意）
-    val repDuration: Int? = null,        // 種目固有の1レップ時間（秒、任意）
-    val distanceTrackingEnabled: Boolean = false,  // 距離入力を有効化
-    val weightTrackingEnabled: Boolean = false,    // 荷重入力を有効化
-    val assistanceTrackingEnabled: Boolean = false, // アシスト入力を有効化
-    val description: String? = null,              // 種目の説明文（最大120文字）
-    /** The catalogue step this exercise was added from, such as "push.incline" (ADR 0007). */
+    val group: String? = null,           // Group name, optional.
+    val sortOrder: Int = 0,              // Level 0 to 10; 0 is the default with no group.
+    val displayOrder: Int = 0,           // Display order (0, 1, 2...), for reordering.
+    val laterality: String = "Bilateral", // "Bilateral" or "Unilateral" (default Bilateral).
+    val targetSets: Int? = null,         // Target sets, optional.
+    val targetValue: Int? = null,        // Target reps or seconds, optional.
+    val isFavorite: Boolean = false,     // Favourite (default false).
+    val restInterval: Int? = null,       // This exercise's rest in seconds, optional.
+    val repDuration: Int? = null,        // This exercise's seconds per rep, optional.
+    val distanceTrackingEnabled: Boolean = false,  // Whether distance is recorded.
+    val weightTrackingEnabled: Boolean = false,    // Whether weight is recorded.
+    val assistanceTrackingEnabled: Boolean = false, // Whether assistance is recorded.
+    val description: String? = null,              // Description, at most 120 characters.
+    /** The catalogue step this exercise was added from, such as "push.incline". */
     val catalogId: String? = null,
     /**
      * Muscles the owner chose for an exercise of their own: those it works and those that help.
-     * Used only while the exercise has no catalogue step; a step's muscles are fixed (ADR 0014).
+     * Used only while the exercise has no catalogue step; a step's muscles are fixed.
      */
     @ColumnInfo(defaultValue = "") val primaryMuscles: Set<Muscle> = emptySet(),
     @ColumnInfo(defaultValue = "") val secondaryMuscles: Set<Muscle> = emptySet(),
     /**
      * The share of body weight one rep lifts, in whole percent (1 to 100), for a rep exercise such as
-     * push-ups (ADR 0016). Null by default: the app never suggests a number.
+     * push-ups. Null by default: the app never suggests a number.
      */
     val bodyWeightPercent: Int? = null,
 )

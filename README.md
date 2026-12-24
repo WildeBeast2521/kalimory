@@ -8,12 +8,12 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Android-8.0%2B-2F6B5E?style=for-the-badge&logo=android&logoColor=white" alt="Android 8.0 or later">
-  <img src="https://img.shields.io/badge/Internet-none-2F6B5E?style=for-the-badge" alt="No internet permission">
-  <img src="https://img.shields.io/badge/Tracking-zero-2F6B5E?style=for-the-badge" alt="No tracking">
-  <img src="https://img.shields.io/badge/Languages-10-B07A22?style=for-the-badge&logo=googletranslate&logoColor=white" alt="Ten languages">
-  <a href="https://hosted.weblate.org/engage/kalimory/"><img src="https://img.shields.io/weblate/progress/kalimory?server=https%3A%2F%2Fhosted.weblate.org&style=for-the-badge&label=Translated&color=B07A22&logo=weblate&logoColor=white" alt="Translation status on Hosted Weblate"></a>
-  <img src="https://img.shields.io/badge/License-GPL--3.0-B07A22?style=for-the-badge&logo=gnu&logoColor=white" alt="License: GPL-3.0">
+  <img src="https://img.shields.io/badge/Android-8.0%2B-A63B00?style=for-the-badge&logo=android&logoColor=white" alt="Android 8.0 or later">
+  <img src="https://img.shields.io/badge/Internet-none-A63B00?style=for-the-badge" alt="No internet permission">
+  <img src="https://img.shields.io/badge/Tracking-zero-A63B00?style=for-the-badge" alt="No tracking">
+  <img src="https://img.shields.io/badge/Languages-10-7F2B00?style=for-the-badge&logo=googletranslate&logoColor=white" alt="Ten languages">
+  <a href="https://hosted.weblate.org/engage/kalimory/"><img src="https://img.shields.io/weblate/progress/kalimory?server=https%3A%2F%2Fhosted.weblate.org&style=for-the-badge&label=Translated&color=7F2B00&logo=weblate&logoColor=white" alt="Translation status on Hosted Weblate"></a>
+  <img src="https://img.shields.io/badge/License-GPL--3.0-7F2B00?style=for-the-badge&logo=gnu&logoColor=white" alt="License: GPL-3.0">
 </p>
 
 <p align="center">

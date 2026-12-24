@@ -1,5 +1,12 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.onboarding
 
+import io.github.gonbei774.calisthenicsmemory.ui.design.color.LocalKalColors
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalTonalButton
+
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalButton
+
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
+
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.LabelledNumberStepper
 import io.github.gonbei774.calisthenicsmemory.data.v2.ExerciseKind
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Placement
@@ -7,7 +14,6 @@ import io.github.gonbei774.calisthenicsmemory.data.catalogue.CatalogueStepText
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.CatalogueStep
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Catalogue
 import androidx.compose.runtime.mutableStateMapOf
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
@@ -32,14 +38,11 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -63,6 +66,7 @@ import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
 import io.github.gonbei774.calisthenicsmemory.ui.screens.today.ShapeBadge
 import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
 import kotlinx.coroutines.launch
+import io.github.gonbei774.calisthenicsmemory.ui.theme.motionEnabled
 
 private const val BASE_PAGES = 4
 private val Decelerate = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
@@ -103,7 +107,7 @@ fun WelcomeGuide(
             .padding(horizontal = Spacing.l, vertical = Spacing.m),
     ) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-            if (!last) OutlinedButton(onClick = onFinish) { Text(stringResource(R.string.guide_skip)) }
+            if (!last) KalOutlinedButton(stringResource(R.string.guide_skip), onFinish)
             else Spacer(Modifier.height(48.dp))
         }
         HorizontalPager(state = pager, modifier = Modifier.weight(1f)) { page ->
@@ -118,41 +122,26 @@ fun WelcomeGuide(
                 }
             }
         }
+        // The dots keep a row of their own, clear of text scrolling above them.
+        Spacer(Modifier.height(Spacing.m))
         PageDots(pager.currentPage, pageCount)
         Spacer(Modifier.height(Spacing.l))
         if (last) {
             if (onPlace != null) {
-                Button(
-                    onClick = {
+                KalButton(stringResource(R.string.placement_confirm), {
                         onPlace(placed)
                         onFinish()
-                    },
-                    enabled = placed.isNotEmpty(),
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
-                ) {
-                    Text(stringResource(R.string.placement_confirm), style = MaterialTheme.typography.titleMedium)
-                }
+                    }, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp), enabled = placed.isNotEmpty())
             } else {
-                Button(onClick = onAddExercise, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
-                    Text(stringResource(R.string.guide_add_exercise), style = MaterialTheme.typography.titleMedium)
-                }
+                KalButton(stringResource(R.string.guide_add_exercise), onAddExercise, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp))
             }
             Spacer(Modifier.height(Spacing.s))
             // Another way in: pick a progression such as Push-up and follow it, instead of starting from nothing.
-            FilledTonalButton(onClick = onOpenCatalogue, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
-                Text(stringResource(R.string.library_catalogue), style = MaterialTheme.typography.titleMedium)
-            }
+            KalTonalButton(stringResource(R.string.library_catalogue), onOpenCatalogue, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp))
             Spacer(Modifier.height(Spacing.s))
-            OutlinedButton(onClick = onFinish, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
-                Text(stringResource(R.string.guide_go_to_today), style = MaterialTheme.typography.titleMedium)
-            }
+            KalOutlinedButton(stringResource(R.string.guide_go_to_today), onFinish, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp))
         } else {
-            Button(
-                onClick = { scope.launch { pager.animateScrollToPage(pager.currentPage + 1) } },
-                modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
-            ) {
-                Text(stringResource(R.string.guide_next), style = MaterialTheme.typography.titleMedium)
-            }
+            KalButton(stringResource(R.string.guide_next), { scope.launch { pager.animateScrollToPage(pager.currentPage + 1) } }, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp))
         }
     }
 }
@@ -175,6 +164,8 @@ internal fun GuidePage(visible: Boolean, position: String, content: @Composable 
     ) {
         Spacer(Modifier.height(Spacing.s))
         content()
+        // Room at the end, so the last line stops clear of the page dots.
+        Spacer(Modifier.height(Spacing.xl))
     }
 }
 
@@ -216,7 +207,7 @@ private fun Item(icon: ImageVector, name: String, detail: String) {
 
 @Composable
 private fun WelcomePage() {
-    Emblem(AppIcons.Workout)
+    BrandMark()
     Title(stringResource(R.string.guide_welcome_title))
     Body(stringResource(R.string.guide_welcome_body))
 }
@@ -251,7 +242,7 @@ private fun DataPage() {
     Emblem(AppIcons.Save)
     Title(stringResource(R.string.guide_data_title))
     // The path uses the labels the user will actually see there.
-    val backupLabel = stringResource(R.string.section_full_backup).substringBefore(" (").substringBefore("（")
+    val backupLabel = stringResource(R.string.data_back_up_now)
     Body(stringResource(R.string.guide_data_body, stringResource(R.string.settings) + " › " + backupLabel))
 }
 
@@ -300,8 +291,41 @@ internal fun PageDots(current: Int, count: Int) {
                 Modifier
                     .size(width = if (index == current) 24.dp else 8.dp, height = 8.dp)
                     .clip(CircleShape)
-                    .background(if (index == current) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant)
+                    .background(if (index == current) MaterialTheme.colorScheme.primary else LocalKalColors.current.border)
             )
         }
+    }
+}
+
+/**
+ * The brand mark assembling (docs/ux.md): three treads rise one after another, then a stone drops
+ * onto the top one and settles. With animations off it simply shows the finished mark.
+ */
+@Composable
+private fun BrandMark() {
+    val animate = motionEnabled()
+    val treads = remember { List(3) { androidx.compose.animation.core.Animatable(if (animate) 0f else 1f) } }
+    val stone = remember { androidx.compose.animation.core.Animatable(if (animate) 0f else 1f) }
+    androidx.compose.runtime.LaunchedEffect(animate) {
+        if (!animate) return@LaunchedEffect
+        treads.forEachIndexed { i, a ->
+            kotlinx.coroutines.delay(if (i == 0) 0L else 120L)
+            launch { a.animateTo(1f, androidx.compose.animation.core.spring(0.7f, 380f)) }
+        }
+        kotlinx.coroutines.delay(240)
+        stone.animateTo(1f, androidx.compose.animation.core.spring(0.45f, 300f))
+    }
+    val tread = MaterialTheme.colorScheme.primaryContainer
+    val top = MaterialTheme.colorScheme.primary
+    androidx.compose.foundation.Canvas(Modifier.size(width = 168.dp, height = 132.dp).clearAndSetSemantics {}) {
+        val w = size.width / 3
+        repeat(3) { i ->
+            val full = size.height * (0.28f + 0.2f * i)
+            val h = full * treads[i].value
+            drawRoundRect(tread, androidx.compose.ui.geometry.Offset(w * i + 3.dp.toPx(), size.height - h), androidx.compose.ui.geometry.Size(w - 6.dp.toPx(), h), androidx.compose.ui.geometry.CornerRadius(8.dp.toPx()))
+        }
+        val r = 11.dp.toPx()
+        val restY = size.height - size.height * 0.68f - r
+        drawCircle(top, r, androidx.compose.ui.geometry.Offset(w * 2.5f, restY - (1f - stone.value) * 40.dp.toPx()), alpha = stone.value.coerceIn(0f, 1f))
     }
 }

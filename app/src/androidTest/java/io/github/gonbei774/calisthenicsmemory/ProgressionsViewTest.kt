@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory
 
+import io.github.gonbei774.calisthenicsmemory.ui.theme.CalisthenicsMemoryTheme
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -28,7 +29,9 @@ class ProgressionsViewTest {
 
     private fun show(progressions: List<ChainProgress>, onOpenChain: (String) -> Unit = {}, onOpenCatalogue: () -> Unit = {}) {
         rule.setContent {
-            LazyColumn { progressionsSection(progressions, onOpenChain, onOpenCatalogue) }
+            CalisthenicsMemoryTheme {
+                LazyColumn { progressionsSection(progressions, onOpenChain, onOpenCatalogue) }
+            }
         }
     }
 
@@ -74,7 +77,9 @@ class ProgressionsViewTest {
     @Test
     fun withEveryChainUnfollowedItSaysSo() {
         rule.setContent {
-            LazyColumn { progressionsSection(emptyList(), {}, {}, allUnfollowed = true) }
+            CalisthenicsMemoryTheme {
+                LazyColumn { progressionsSection(emptyList(), {}, {}, allUnfollowed = true) }
+            }
         }
         rule.onNodeWithText("You are not following any progression. Open one in the catalogue to follow it again.").assertIsDisplayed()
     }

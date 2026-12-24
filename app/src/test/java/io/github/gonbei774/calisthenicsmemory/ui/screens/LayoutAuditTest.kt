@@ -1,12 +1,15 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Text
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.testTag
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.FAB_TAG
 import androidx.compose.ui.Modifier
@@ -43,13 +46,13 @@ class LayoutAuditTest {
     @Test fun `content that cannot scroll clear of the floating button is reported`() {
         compose.setContent {
             Box(Modifier.size(300.dp, 400.dp)) {
-                androidx.compose.foundation.layout.Column(Modifier.verticalScroll(rememberScrollState())) {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
                     repeat(12) { Text("Row $it", Modifier.size(300.dp, 60.dp)) }
                     Button(onClick = {}, modifier = Modifier.size(300.dp, 48.dp)) { Text("See progress") }
                 }
-                androidx.compose.material3.FloatingActionButton(
+                FloatingActionButton(
                     onClick = {},
-                    modifier = Modifier.align(androidx.compose.ui.Alignment.BottomEnd).testTag(FAB_TAG).size(96.dp),
+                    modifier = Modifier.align(Alignment.BottomEnd).testTag(FAB_TAG).size(96.dp),
                 ) { Text("+") }
             }
         }

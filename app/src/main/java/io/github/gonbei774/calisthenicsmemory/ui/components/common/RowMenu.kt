@@ -1,12 +1,10 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.common
 
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalDropdownMenu
 import androidx.compose.foundation.layout.Box
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -16,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import io.github.gonbei774.calisthenicsmemory.R
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalMenuEntry
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
 
 /** One thing a row's menu can do. A [destructive] action is drawn in the error colour. */
@@ -33,18 +32,10 @@ fun RowMenu(actions: List<RowAction>, modifier: Modifier = Modifier) {
         IconButton(onClick = { open = true }) {
             Icon(AppIcons.More, contentDescription = stringResource(R.string.menu), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            actions.forEach { action ->
-                val color = if (action.destructive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
-                DropdownMenuItem(
-                    text = { Text(action.label, color = color) },
-                    leadingIcon = { Icon(action.icon, contentDescription = null, tint = if (action.destructive) color else MaterialTheme.colorScheme.onSurfaceVariant) },
-                    onClick = {
-                        open = false
-                        action.onClick()
-                    },
-                )
-            }
-        }
+        KalDropdownMenu(
+            expanded = open,
+            onDismissRequest = { open = false },
+            entries = actions.map { KalMenuEntry(it.label, it.icon, it.onClick, it.destructive) },
+        )
     }
 }

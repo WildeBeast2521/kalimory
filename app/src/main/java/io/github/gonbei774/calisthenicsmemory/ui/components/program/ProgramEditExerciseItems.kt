@@ -1,21 +1,17 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.program
 
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.rowShape
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SwipeToDeleteBackground
 import io.github.gonbei774.calisthenicsmemory.ui.components.countText
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.ProgramExercise
@@ -53,7 +49,7 @@ fun ProgramExerciseItem(
 
     SwipeToDismissBox(
         state = dismissState,
-        backgroundContent = { SwipeToDeleteBackground(dismissState, MaterialTheme.shapes.large) },
+        backgroundContent = { SwipeToDeleteBackground(dismissState, rowShape()) },
         enableDismissFromStartToEnd = false,
         enableDismissFromEndToStart = true
     ) {
@@ -61,9 +57,9 @@ fun ProgramExerciseItem(
             onClick = onEdit,
             modifier = Modifier.fillMaxWidth(),
             colors = CardDefaults.cardColors(
-                containerColor = if (isDragging) MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.9f) else MaterialTheme.colorScheme.surfaceContainerLow
+                containerColor = if (isDragging) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.surfaceContainerLow
             ),
-            shape = MaterialTheme.shapes.large,
+            shape = rowShape(),
             elevation = CardDefaults.cardElevation(defaultElevation = elevation)
         ) {
             Row(

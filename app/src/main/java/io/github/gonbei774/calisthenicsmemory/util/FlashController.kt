@@ -45,7 +45,7 @@ class FlashController(context: Context) {
         if (cameraId == null) return
         try {
             cameraManager.setTorchMode(cameraId, true)
-            // ピピピx3の音より長め: 約3.3秒
+            // Longer than the three beeps: about 3.3 s.
             delay(3300L)
             cameraManager.setTorchMode(cameraId, false)
         } catch (e: Exception) {

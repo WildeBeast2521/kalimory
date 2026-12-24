@@ -20,14 +20,14 @@ import androidx.room.Index
 data class TrainingRecord(
     @PrimaryKey(autoGenerate = true)
     val id: Long = 0,
-    val exerciseId: Long,          // 種目ID
-    val valueRight: Int,           // ← リネーム: value → valueRight（右側 or 両側の値）
-    val valueLeft: Int? = null,    // ← 追加: 左側の値（Unilateral種目用、nullはBilateral）
-    val setNumber: Int,            // セット番号
-    val date: String,              // 日付 (YYYY-MM-DD)
-    val time: String,              // 時刻 (HH:mm)
-    val comment: String = "",      // コメント
-    val distanceCm: Int? = null,   // 距離（cm、任意）
-    val weightG: Int? = null,      // 追加ウエイト（g、任意）
-    val assistanceG: Int? = null   // アシスト量（g、任意）
+    val exerciseId: Long,          // Exercise ID.
+    val valueRight: Int,           // Renamed from value to valueRight: the right side, or both.
+    val valueLeft: Int? = null,    // The left side, for one-sided exercises; null when both sides work together.
+    val setNumber: Int,            // Set number.
+    val date: String,              // Date (YYYY-MM-DD).
+    val time: String,              // Time (HH:mm).
+    val comment: String = "",      // Comment.
+    val distanceCm: Int? = null,   // Distance (cm), optional.
+    val weightG: Int? = null,      // Added weight (g), optional.
+    val assistanceG: Int? = null   // Assistance (g), optional.
 )

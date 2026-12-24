@@ -10,7 +10,7 @@ import android.os.Looper
 import io.github.gonbei774.calisthenicsmemory.R
 
 /**
- * The workout sounds ("wood and brass", scripts/sounds): one per moment, so each is recognisable
+ * The workout sounds ("ember and glacier", scripts/sounds): one per moment, so each is recognisable
  * without looking. While a cue plays, other audio such as music is ducked for just that moment.
  */
 class SoundPlayer(context: Context) {
@@ -46,6 +46,7 @@ class SoundPlayer(context: Context) {
 
     /** Each rep, when the count sound is on: too short and frequent to duck other audio for. */
     fun playRep() {
+        if (muted) return
         soundPool.play(repId, 1f, 1f, 1, 0, 1f)
     }
 
@@ -58,7 +59,11 @@ class SoundPlayer(context: Context) {
         soundPool.release()
     }
 
+    /** The workout's sound switch: while true nothing plays (vibration and flash still do). */
+    @Volatile var muted: Boolean = false
+
     private fun play(id: Int, lengthMs: Long) {
+        if (muted) return
         // Ask other audio to duck for the length of this sound; a later cue extends the window.
         audioManager?.requestAudioFocus(focusRequest)
         soundPool.play(id, 1f, 1f, 1, 0, 1f)

@@ -1,18 +1,19 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalDestructiveButton
+
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
+
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalButton
+
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Button
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -66,9 +67,7 @@ fun RecoveryRestoreButton(modifier: Modifier = Modifier) {
         if (uri != null) scope.launch { outcome = restore(context, uri, messages) }
     }
 
-    OutlinedButton(onClick = { confirming = true }, modifier = modifier.fillMaxWidth()) {
-        Text(stringResource(R.string.recovery_restore_button))
-    }
+    KalOutlinedButton(stringResource(R.string.recovery_restore_button), { confirming = true }, modifier = modifier.fillMaxWidth())
 
     if (confirming) {
         AlertDialog(
@@ -76,12 +75,12 @@ fun RecoveryRestoreButton(modifier: Modifier = Modifier) {
             title = { Text(stringResource(R.string.recovery_restore_title)) },
             text = { Text(stringResource(R.string.recovery_restore_message)) },
             confirmButton = {
-                Button(onClick = {
+                KalDestructiveButton(stringResource(R.string.recovery_restore_confirm), {
                     confirming = false
                     picker.launch(arrayOf("application/zip", "application/octet-stream"))
-                }, colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error, contentColor = MaterialTheme.colorScheme.onError)) { Text(stringResource(R.string.recovery_restore_confirm)) }
+                })
             },
-            dismissButton = { OutlinedButton(onClick = { confirming = false }) { Text(stringResource(R.string.cancel)) } },
+            dismissButton = { KalOutlinedButton(stringResource(R.string.cancel), { confirming = false }) },
         )
     }
 
@@ -89,12 +88,12 @@ fun RecoveryRestoreButton(modifier: Modifier = Modifier) {
         is RestoreOutcome.Refused -> AlertDialog(
             onDismissRequest = { outcome = null },
             text = { Text(result.message) },
-            confirmButton = { Button(onClick = { outcome = null }) { Text(stringResource(R.string.ok)) } },
+            confirmButton = { KalButton(stringResource(R.string.ok), { outcome = null }) },
         )
         is RestoreOutcome.Restart -> AlertDialog(
             onDismissRequest = {},
             text = { Text(result.message ?: stringResource(R.string.recovery_restore_done)) },
-            confirmButton = { Button(onClick = { restartApp(context) }) { Text(stringResource(R.string.ok)) } },
+            confirmButton = { KalButton(stringResource(R.string.ok), { restartApp(context) }) },
         )
         null -> Unit
     }

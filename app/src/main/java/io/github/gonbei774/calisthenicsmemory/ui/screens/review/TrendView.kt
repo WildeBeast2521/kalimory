@@ -1,7 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.review
 
-import android.graphics.Paint
-import androidx.compose.foundation.Canvas
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalConnectedChoice
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -16,22 +15,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
-import androidx.compose.ui.graphics.nativeCanvas
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Muscle
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.MuscleGroup
@@ -41,7 +29,12 @@ import io.github.gonbei774.calisthenicsmemory.data.review.SetCounts
 import io.github.gonbei774.calisthenicsmemory.data.review.TrendBucket
 import io.github.gonbei774.calisthenicsmemory.data.review.TrendSpan
 import io.github.gonbei774.calisthenicsmemory.data.review.WeeklyReview
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.ConnectedChoices
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.Chart
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.ChartBar
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.ChartHeight
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.ChartInk
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.ChartLabel
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.ChartSlot
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.RowGroup
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SectionHeading
 import io.github.gonbei774.calisthenicsmemory.ui.components.muscles.muscleLabel
@@ -69,7 +62,7 @@ internal class TrendUi(
 
 @Composable
 internal fun TrendSpanChips(selected: TrendSpan, onSpan: (TrendSpan) -> Unit) {
-    ConnectedChoices(
+    KalConnectedChoice(
         options = TrendSpan.entries,
         selected = selected,
         onSelect = { it?.let(onSpan) },
@@ -87,7 +80,7 @@ internal fun TrendSpanChips(selected: TrendSpan, onSpan: (TrendSpan) -> Unit) {
 }
 
 /**
- * Sets a week for one muscle group or one of its muscles, bucket by bucket (ADR 0015): chips to
+ * Sets a week for one muscle group or one of its muscles, bucket by bucket: chips to
  * choose, a chart with the 10 a week mark, every bucket in words below it, and what is not on the
  * muscles ([notOnMap]). Nothing is stored; the numbers come from [TrendUi.buckets].
  */
@@ -125,6 +118,7 @@ internal fun TrendBody(trend: TrendUi, notOnMap: MuscleVolumeSummary) {
                 SectionHeading(stringResource(R.string.body_map_trend_unit))
                 TrendChart(
                     rates = rates,
+                    names = buckets.map { bucketLabel(it.start, trend.span.byMonth, locale) },
                     description = stringResource(
                         R.string.body_map_trend_summary, name, formatDate(buckets.first().start, locale), formatDate(buckets.last().endInclusive, locale),
                         rates.last().roundToInt(), rates.max().roundToInt(),
@@ -182,59 +176,22 @@ internal fun groupLabel(group: MuscleGroup): String = stringResource(
 
 /**
  * Columns of sets a week, one per bucket, the last still running (drawn lighter, and said "so far"
- * in the rows below). The line marks 10 a week. It has no text of its own beyond axis numerals;
- * [description] is what a screen reader gets, and the rows below carry every number. It runs from
- * the start edge, so it is mirrored in a right-to-left layout.
+ * in the rows below). The line marks 10 a week. [description] is what a screen reader gets, and the
+ * rows below carry every number; [names] are the buckets in words, for touch.
  */
 @Composable
-private fun TrendChart(rates: List<Double>, description: String) {
+private fun TrendChart(rates: List<Double>, names: List<String>, description: String) {
     val bar = MaterialTheme.colorScheme.primary
-    val mark = MaterialTheme.colorScheme.outline
-    val axis = MaterialTheme.colorScheme.onSurfaceVariant
-    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    val density = LocalDensity.current
+    val reference = WeeklyReview.REFERENCE_SETS
+    val top = max(ceil(max(rates.max(), reference.toDouble()) / 5.0) * 5.0, 5.0).toFloat()
     Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
-        Canvas(
-            Modifier
-                .fillMaxWidth()
-                .height(240.dp)
-                .padding(Spacing.l)
-                .clearAndSetSemantics { contentDescription = description },
-        ) {
-            val reference = WeeklyReview.REFERENCE_SETS.toDouble()
-            val top = max(ceil(max(rates.max(), reference) / 5.0) * 5.0, 5.0)
-            val labelWidth = 28.dp.toPx()
-            val plotWidth = size.width - labelWidth
-            val plotLeft = if (rtl) 0f else labelWidth
-            val slot = plotWidth / rates.size
-            val barWidth = slot * 0.7f
-            fun y(value: Double) = (size.height * (1 - value / top)).toFloat()
-            // Slot i runs from the start edge: left to right, or right to left.
-            fun x(i: Int) = if (rtl) plotLeft + plotWidth - (i + 1) * slot + (slot - barWidth) / 2 else plotLeft + i * slot + (slot - barWidth) / 2
-
-            drawLine(mark, Offset(plotLeft, y(reference)), Offset(plotLeft + plotWidth, y(reference)), strokeWidth = 2.dp.toPx())
-            rates.forEachIndexed { i, rate ->
-                if (rate <= 0.0) return@forEachIndexed
-                drawRoundRect(
-                    color = bar,
-                    topLeft = Offset(x(i), y(rate)),
-                    size = Size(barWidth, size.height - y(rate)),
-                    cornerRadius = CornerRadius(3.dp.toPx()),
-                    alpha = if (i == rates.lastIndex) 0.5f else 1f,
-                )
-            }
-            val paint = Paint().apply {
-                isAntiAlias = true
-                color = axis.toArgb()
-                textSize = with(density) { 12.sp.toPx() }
-                textAlign = if (rtl) Paint.Align.LEFT else Paint.Align.RIGHT
-            }
-            val labelX = if (rtl) plotLeft + plotWidth + 4.dp.toPx() else labelWidth - 4.dp.toPx()
-            drawIntoCanvas { canvas ->
-                canvas.nativeCanvas.drawText("0", labelX, size.height, paint)
-                canvas.nativeCanvas.drawText(reference.roundToInt().toString(), labelX, y(reference) - 3.dp.toPx(), paint)
-                if (top > reference) canvas.nativeCanvas.drawText(top.roundToInt().toString(), labelX, paint.textSize, paint)
-            }
-        }
+        Chart(
+            Modifier.fillMaxWidth().height(ChartHeight).padding(Spacing.l).clearAndSetSemantics { contentDescription = description },
+            slots = rates.mapIndexed { i, rate ->
+                ChartSlot(listOf(ChartBar(rate.toFloat() / top, bar, if (i == rates.lastIndex) ChartInk.Faded else ChartInk.Solid)), "${rate.roundToInt()} · ${names[i]}")
+            },
+            yLabels = listOf(0, reference, top.roundToInt()).distinct().map { ChartLabel(it / top, "$it") },
+            reference = reference / top,
+        )
     }
 }

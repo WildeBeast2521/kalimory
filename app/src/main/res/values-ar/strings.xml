@@ -97,15 +97,18 @@
     <string name="library_exercises">التمارين والمجموعات</string>
     <string name="workout_count_decrease">واحد أقل</string>
     <string name="workout_count_increase">واحد أكثر</string>
-    <string name="workout_set_done">اكتملت المجموعة %1$d</string>
     <string name="backup_last">آخر نسخة احتياطية: %1$s</string>
     <string name="backup_never">لا توجد نسخة احتياطية بعد</string>
     <string name="backup_reminder">تدريبك محفوظ على هذا الهاتف فقط، ولا توجد نسخة احتياطية حديثة.</string>
-    <string name="record_mixed_title">أي المجموعات تُسجَّل؟</string>
-    <string name="record_mixed_message">بعض المجموعات مُعلَّمة كمكتملة (%1$d من %2$d لها قيم). هل تسجّل كل مجموعة لها قيمة، أم المُعلَّمة فقط؟</string>
-    <string name="record_all_sets">تسجيل الكل (%1$d)</string>
-    <string name="record_only_done_sets">المُعلَّمة فقط (%1$d)</string>
     <string name="program_no_exercises">لا توجد تمارين بعد</string>
+    <plurals name="workout_count">
+        <item quantity="zero">%d تمرين</item>
+        <item quantity="one">تمرين واحد (%d)</item>
+        <item quantity="two">تمرينان (%d)</item>
+        <item quantity="few">%d تمارين</item>
+        <item quantity="many">%d تمرينًا</item>
+        <item quantity="other">%d تمرين</item>
+    </plurals>
     <plurals name="set_count">
         <item quantity="zero">%d مجموعات</item>
         <item quantity="one">مجموعة واحدة</item>
@@ -118,7 +121,6 @@
     <string name="app_original_project">المشروع الأصلي</string>
     <string name="graph_latest_exercise">الأحدث: %1$s</string>
     <string name="set_done_vibration_setting">الاهتزاز عند اكتمال مجموعة</string>
-    <string name="set_done_vibration_description">اهتزاز قصير يؤكد كل مجموعة منتهية</string>
     <string name="countdown_vibration_setting">اهتزاز مع أصوات العد التنازلي</string>
     <string name="countdown_vibration_description">كل صوت من الأصوات الثلاثة الأخيرة وإشارة البدء يهتز أيضًا. يتبع إعداد اهتزاز اللمس في هاتفك.</string>
     <!-- Workout summary -->
@@ -126,19 +128,9 @@
     <string name="summary_sets">المجموعات</string>
     <string name="summary_reps">التكرارات</string>
     <string name="summary_hold">الوقت</string>
-    <string name="summary_time">الوقت</string>
     <string name="summary_last_time">المرة الماضية: %1$s</string>
-    <string name="summary_new_best">رقم قياسي جديد: %1$s، %2$s</string>
     <string name="summary_done">تم</string>
     <!-- The label after the week's set count on Today; the number is shown separately. -->
-    <plurals name="today_week_sets">
-        <item quantity="zero">مجموعة هذا الأسبوع</item>
-        <item quantity="one">مجموعة هذا الأسبوع</item>
-        <item quantity="two">مجموعتان هذا الأسبوع</item>
-        <item quantity="few">مجموعات هذا الأسبوع</item>
-        <item quantity="many">مجموعة هذا الأسبوع</item>
-        <item quantity="other">مجموعة هذا الأسبوع</item>
-    </plurals>
     <!-- A day in Today's week strip, read by screen readers: the full date, then that it was trained. -->
     <string name="today_day_trained">%1$s: تم التمرين</string>
     <string name="today_day_planned">%1$s: مخطّط</string>
@@ -147,15 +139,6 @@
     <string name="last_done_today">تم اليوم</string>
     <!-- Logging several exercises as one past workout. -->
     <string name="record_add_exercise">إضافة تمرين آخر</string>
-    <string name="record_in_this_workout">في هذا التمرين</string>
-    <plurals name="record_save_exercises">
-        <item quantity="zero">تسجيل %d تمارين</item>
-        <item quantity="one">تسجيل تمرين واحد</item>
-        <item quantity="two">تسجيل تمرينين</item>
-        <item quantity="few">تسجيل %d تمارين</item>
-        <item quantity="many">تسجيل %d تمرينًا</item>
-        <item quantity="other">تسجيل %d تمرين</item>
-    </plurals>
     <!-- Restoring the raw database from a recovery file. -->
     <string name="recovery_restore_button">الاستعادة من ملف استرداد</string>
     <string name="recovery_restore_title">استبدال بياناتك؟</string>
@@ -187,7 +170,7 @@
     <string name="placement_confirm">أضف خطواتي الأولى</string>
     <string name="guide_page_position">الصفحة %1$d من %2$d</string>
     <string name="guide_welcome_title">مرحبًا بك في Kalimory</string>
-    <string name="guide_welcome_body">مكان هادئ لتخطيط تمارين وزن الجسم وأدائها وتذكّرها. لا حساب ولا اتصال بالإنترنت: تبقى تمارينك على هذا الهاتف.</string>
+    <string name="guide_welcome_body">خطّط لتمارين وزن الجسم وأدِّها وتذكّرها. لا حساب ولا اتصال بالإنترنت: تبقى تمارينك على هذا الهاتف.</string>
     <string name="guide_places_title">أربعة أقسام</string>
     <string name="guide_place_today">أسبوعك في لمحة، وما التالي، وكل طرق بدء تمرين.</string>
     <string name="guide_place_climb">تقدّمك خطوة بخطوة، وفهرس التمارين.</string>
@@ -247,7 +230,6 @@
     <string name="catalogue_how_to">طريقة الأداء</string>
     <string name="catalogue_builds_on">يُبنى على</string>
     <string name="catalogue_follow">متابعة هذا التدرّج</string>
-    <string name="catalogue_follow_description">عرضه في «التدرّجات» وفي اقتراحات «اليوم»</string>
     <string name="standard_reps">%1$d × %2$d</string>
     <string name="standard_seconds">%1$d × %2$d ث</string>
     <string name="muscle_abdominals">عضلات البطن</string>
@@ -296,14 +278,6 @@
         <item quantity="few">%d تمارين</item>
         <item quantity="many">%d تمرينًا</item>
         <item quantity="other">%d تمرين</item>
-    </plurals>
-    <plurals name="complete_reps">
-        <item quantity="zero">إكمال (%d تكرار)</item>
-        <item quantity="one">إكمال (تكرار واحد)</item>
-        <item quantity="two">إكمال (تكراران)</item>
-        <item quantity="few">إكمال (%d تكرارات)</item>
-        <item quantity="many">إكمال (%d تكرارًا)</item>
-        <item quantity="other">إكمال (%d تكرار)</item>
     </plurals>
     <string name="exit_workout_message">ستُفقد المجموعات غير المحفوظة.</string>
     <string name="new_interval_program">فاصل جديد</string>
@@ -354,23 +328,13 @@
     <string name="no_records_for_exercise">لا توجد سجلات لهذا التمرين</string>
     <string name="target_display">الهدف: %1$s × %2$s</string>
     <string name="target_display_unilateral">الهدف: %1$s × %2$s (لكل جانب)</string>
-    <string name="right">اليمين</string>
-    <string name="left">اليسار</string>
-    <string name="right_value_short">ي: %1$d %2$s</string>
-    <string name="left_value_short">س: %1$d %2$s</string>
     <string name="side_values_short">ي%1$d س%2$d</string>
     <string name="set_number_format">المجموعة %d</string>
     <string name="date_format">التاريخ: %s</string>
     <string name="time_format">الوقت: %s</string>
     <string name="record_button">تسجيل</string>
-    <string name="set_now_badge">الآن</string>
-    <string name="set_done_label">مكتملة</string>
     <string name="status_complete">مكتمل</string>
-    <string name="set_complete_button">إنهاء المجموعة %1$d</string>
     <string name="previous_value_label">السابق</string>
-    <string name="set_status_check_desc">حالة إكمال المجموعة</string>
-    <string name="set_uncheck_desc">تعليم المجموعة كغير مكتملة</string>
-    <string name="record_done_count">%1$d/%2$d</string>
     <string name="reps_label">التكرارات</string>
     <string name="time_label">الوقت</string>
     <string name="dynamic_type">تكرارات</string>
@@ -401,12 +365,7 @@
     <string name="unit_reps">تكرار</string>
     <string name="unit_seconds">ث</string>
     <string name="unit_seconds_short">ث</string>
-    <string name="sets_label_short">المجموعات:</string>
-    <string name="interval_short">الراحة:</string>
-    <string name="challenge_best">أفضل تمرين</string>
-    <string name="challenge_target_label">الهدف</string>
     <string name="no_exercises_available">لا توجد تمارين متاحة</string>
-    <string name="no_exercises_in_period">لا تمارين خلال %s</string>
     <string name="data_management">بياناتك</string>
     <string name="data_last_backup">آخر نسخة احتياطية</string>
     <string name="data_never_backed_up">لا توجد نسخة بعد</string>
@@ -414,8 +373,6 @@
     <string name="export_data">تصدير البيانات</string>
     <string name="import_data">استعادة نسخة احتياطية</string>
     <string name="restore_from_backup">الاستعادة من نسخة احتياطية</string>
-    <string name="warning_title">تحذير</string>
-    <string name="import_warning">الاستعادة تستبدل كل البيانات الحالية.</string>
     <string name="import_data_preview_title">استعادة نسخة احتياطية</string>
     <string name="file_name">اسم الملف</string>
     <string name="data_contents">المحتوى</string>
@@ -454,10 +411,6 @@
     <string name="target_sets_label">المجموعات المستهدفة</string>
     <string name="target_reps_label">التكرارات المستهدفة</string>
     <string name="target_duration_label">المدة المستهدفة (ث)</string>
-    <string name="workout_section_target">الهدف</string>
-    <string name="workout_section_timer">المؤقت</string>
-    <string name="workout_section_load">الحمل والمسافة</string>
-    <string name="workout_optional_tag">اختياري</string>
     <string name="workout_label_rep_duration">مدة التكرار</string>
     <string name="workout_label_start_countdown">العد التنازلي للبدء</string>
     <string name="workout_label_interval">الراحة بين المجموعات</string>
@@ -467,7 +420,6 @@
     <string name="unit_cm">سم</string>
     <string name="unit_kg">كغ</string>
     <string name="start_workout">ابدأ</string>
-    <string name="skip_button">تخطٍّ</string>
     <string name="set_format">المجموعة %1$d/%2$d</string>
     <string name="set_format_with_side">المجموعة %1$d/%2$d - %3$s</string>
     <string name="side_right">اليمين</string>
@@ -478,7 +430,6 @@
     <string name="spoken_cue_work">تمرين، %1$s</string>
     <string name="spoken_cues_setting">التنبيهات الصوتية</string>
     <string name="spoken_cues_description">تنطق المجموعة ووقت الراحة بصوت عالٍ، بلغة التطبيق، بصوت هاتفك.</string>
-    <string name="spoken_cues_test">اختبار الصوت</string>
     <string name="spoken_cues_no_voice">ليس في هاتفك صوت دون اتصال لهذه اللغة، لذا تبقى التنبيهات صامتة. تستمر الصفارات بالعمل.</string>
     <string name="spoken_cues_voice_settings">إعدادات الصوت</string>
     <string name="spoken_duration_min_sec">%1$s و%2$s</string>
@@ -500,7 +451,6 @@
     </plurals>
     <string name="pause_button">إيقاف مؤقت</string>
     <string name="resume_button">متابعة</string>
-    <string name="save_and_exit_button">حفظ وخروج</string>
     <string name="retry_set_button">إعادة المجموعة</string>
     <string name="skip_set_button">تخطي المجموعة</string>
     <string name="skip_exercise_button">تخطي التمرين</string>
@@ -509,20 +459,16 @@
     <string name="round_badge">ج%1$d</string>
     <string name="next_set_format">التالي: المجموعة %1$d/%2$d</string>
     <string name="next_set_format_with_side">التالي: المجموعة %1$d/%2$d - %3$s</string>
-    <string name="minus_10sec">−10 ث</string>
-    <string name="plus_10sec">+10 ث</string>
+    <string name="minus_15sec">−15 ث</string>
+    <string name="plus_15sec">+15 ث</string>
     <string name="comment_label">ملاحظة</string>
     <string name="record_workout">تسجيل</string>
     <string name="add_extra_set_button">إضافة مجموعة أخرى</string>
     <string name="add_extra_set_title">إضافة مجموعة</string>
     <string name="add_extra_set_confirm">إضافة</string>
-    <string name="set_number">المجموعة %d</string>
     <string name="skipped_label">تم تخطيها</string>
-    <string name="set_label">المجموعة %d</string>
     <string name="right_colon">اليمين:</string>
     <string name="left_colon">اليسار:</string>
-    <string name="reps_input">التكرارات</string>
-    <string name="seconds_input">الثواني</string>
     <string name="level_format">الصعوبة %d</string>
     <string name="difficulty_label">الصعوبة</string>
     <string name="difficulty_hint">من 1 (الأسهل) إلى 10 (الأصعب)، أو بدون تحديد</string>
@@ -530,14 +476,7 @@
     <string name="tab_list">القائمة</string>
     <string name="tab_graph">الرسم البياني</string>
     <string name="tab_calendar">التقويم</string>
-    <string name="stats_total_sets">إجمالي المجموعات</string>
-    <string name="stats_exercise_count">التمارين</string>
-    <string name="stats_total_intervals">إجمالي الفترات</string>
-    <string name="stats_total_time">إجمالي الوقت</string>
-    <string name="stats_total_reps">إجمالي التكرارات</string>
-    <string name="stats_total_seconds_format">%d ث</string>
     <string name="stats_total_minutes_format">%d د</string>
-    <string name="stats_total_min_sec_format">%1$d د %2$d ث</string>
     <string name="search_placeholder">بحث</string>
     <string name="clear">مسح</string>
     <string name="no_results">لا توجد نتائج</string>
@@ -586,7 +525,7 @@
     <string name="right_short">يمين</string>
     <string name="left_short">يسار</string>
     <string name="best_record">الأفضل</string>
-    <string name="exercise_recent_days">آخر الأيام</string>
+    <string name="exercise_recent_days">التمارين الأخيرة</string>
     <string name="exercise_personal_bests">الأرقام القياسية الشخصية</string>
     <string name="csv_export_success">صُدِّر %1$s: %2$s</string>
     <string name="csv_template_exported">صُدِّر قالب CSV: %s</string>
@@ -623,11 +562,8 @@
     <string name="favorite">المفضلة</string>
     <string name="add_to_favorites">إضافة إلى المفضلة</string>
     <string name="remove_from_favorites">إزالة من المفضلة</string>
-    <string name="section_language">اللغة</string>
     <string name="language_setting">اللغة</string>
     <string name="current_language">الحالية: %s</string>
-    <string name="section_theme">المظهر</string>
-    <string name="section_week">الأسبوع والاقتراحات</string>
     <string name="theme_setting">المظهر</string>
     <string name="current_theme">الحالي: %s</string>
     <string name="theme_light">فاتح</string>
@@ -641,15 +577,13 @@
     <string name="backup_saved_successfully">حُفظت النسخة الاحتياطية</string>
     <string name="backup_failed">فشل النسخ الاحتياطي</string>
     <string name="settings_prefill_previous">البدء من آخر جلسة</string>
-    <string name="settings_prefill_previous_description">تبدأ التمارين والسجلات الجديدة بالمجموعات والقيم التي أديتها آخر مرة</string>
-    <string name="section_workout_settings">التمارين</string>
+    <string name="settings_prefill_previous_description">تبدأ التمارين المفردة والسجلات بقيم المرة السابقة، وتعرضها البرامج كخيار</string>
     <string name="start_countdown_setting">العد التنازلي للبدء</string>
     <string name="set_interval_setting">الراحة الافتراضية بين المجموعات</string>
     <string name="set_interval_note">يُستخدم عندما لا يكون للتمرين وقت راحة خاص به.</string>
     <string name="flash_notification_setting">وميض مع الأصوات</string>
     <string name="flash_notification_description">يومض المصباح كلما شغّل التمرين صوتًا</string>
     <string name="keep_screen_on_setting">إبقاء الشاشة مضاءة</string>
-    <string name="keep_screen_on_description">تبقى الشاشة مضاءة أثناء التمرين لرؤية العد</string>
     <string name="timer_settings_optional">إعدادات المؤقت (اختيارية)</string>
     <string name="timer_settings_description">اضبط المؤقتات لهذا التمرين. اتركها فارغة لاستخدام الإعدادات العامة.</string>
     <string name="rep_duration_seconds">ثوانٍ لكل تكرار (سرعة العدّ)</string>
@@ -662,14 +596,10 @@
     <string name="track_assistance">تتبّع المساعدة</string>
     <string name="track_assistance_description">سجّل مساعدة الشريط أو الجهاز (كغ) لكل جلسة</string>
     <string name="assistance_input_label">المساعدة (كغ)</string>
-    <string name="assistance_display_format">-%.1f كغ</string>
     <string name="distance_input_label">المسافة (سم)</string>
     <string name="weight_input_label">الوزن (كغ)</string>
-    <string name="distance_display_format">%d سم</string>
-    <string name="weight_display_format">%.1f كغ</string>
     <string name="apply_exercise_settings">تطبيق إعدادات التمرين</string>
-    <string name="section_app_info">حول التطبيق</string>
-    <string name="app_description">تمارين وزن الجسم بهدوء ومن دون إنترنت</string>
+    <string name="app_description">تمارين وزن الجسم من دون إنترنت</string>
     <string name="app_version">الإصدار</string>
     <string name="whats_new_title">ما الجديد</string>
     <string name="whats_new_earlier">الإصدارات السابقة</string>
@@ -720,7 +650,6 @@
     <string name="body_weight_import_kg_note">تُقرأ الأوزان بالكيلوغرام. إذا كان openScale يستخدم الرطل أو الستون، فبدّله إلى كغ قبل التصدير.</string>
     <string name="body_weight_import_undo">التراجع عن آخر استيراد (%1$d)</string>
     <string name="csv_not_recognised">هذا الملف ليس ملف CSV للمجموعات أو التمارين أو السجلات أو وزن الجسم</string>
-    <string name="todo_empty">قائمة المهام فارغة</string>
     <string name="todo_deleted">تم حذف المهمة</string>
     <string name="todo_drag_to_reorder">اسحب لإعادة الترتيب</string>
     <string name="todo_choose_mode">اختر الوضع</string>
@@ -740,7 +669,6 @@
     <string name="todo_tab_intervals">الفترات</string>
     <string name="todo_add_items">إضافة عناصر</string>
     <string name="todo_change_item">تغيير العنصر</string>
-    <string name="todo_select">تحديد</string>
     <string name="todo_select_done">تم</string>
     <string name="todo_no_groups">لا توجد مجموعات بعد</string>
     <string name="todo_repeat_title">التكرار</string>
@@ -778,7 +706,6 @@
     <string name="auto_mode_disabled_hint">يتطلب مؤقت التكرارات</string>
     <string name="timer_mode_on_description">تنتهي المجموعة عند بلوغ الهدف</string>
     <string name="timer_mode_off_description">أنهِ كل مجموعة بنفسك</string>
-    <string name="start_countdown">العد التنازلي للبدء</string>
     <string name="program_exercises">التمارين</string>
     <string name="add_exercise_to_program">إضافة تمرين</string>
     <string name="program_target_format">%1$d %2$s</string>
@@ -797,6 +724,8 @@
     <string name="program_rotation_add">إضافة إلى التناوب</string>
     <string name="program_rotation_remove">إزالة من التناوب</string>
     <string name="program_rotation_place">%1$d من %2$d في التناوب</string>
+    <string name="program_rotation_heading">التناوب</string>
+    <string name="program_rotation_others">خارج التناوب</string>
     <string name="today_rotation_next">التالي في تناوبك</string>
     <string name="print_sheet_date">طُبع في %s</string>
     <string name="print_unavailable">لا توجد خدمة طباعة على هذا الهاتف</string>
@@ -831,7 +760,6 @@
     <string name="target_value_label">الهدف</string>
     <string name="interval_seconds_label">الراحة بين المجموعات (ث)</string>
     <string name="program_start">ابدأ</string>
-    <string name="get_ready">استعد</string>
     <string name="program_use_program">البرنامج</string>
     <string name="program_use_challenge">التمرين</string>
     <string name="program_use_previous">السابق</string>
@@ -840,19 +768,12 @@
     <string name="program_use_previous_desc">يستخدم قيم تمرينك السابق (أو قيم البرنامج إن لم يوجد سجل)</string>
     <string name="auto_fill_target_label">ملء القيم المستهدفة تلقائيًا</string>
     <string name="program_estimated_time">حوالي %d دقيقة</string>
-    <string name="complete_with_time">تم (%d ث)</string>
     <string name="previous_value_format">السابق: %s</string>
     <string name="stat_previous_label">السابق</string>
     <string name="stat_target_label">الهدف</string>
     <string name="rep_pace_format">الإيقاع: %d ث / تكرار</string>
-    <string name="record_confirm_title">حفظ هذا السجل؟</string>
-    <string name="record_set_to_target">تعيين إلى الهدف (%1$d %2$s)</string>
-    <string name="exit_workout_title">الخروج من التمرين؟</string>
-    <string name="exit_workout_confirm">خروج</string>
-    <string name="workout_paused">التمرين متوقف مؤقتًا</string>
+    <string name="exit_workout_title">تجاهل التمرين؟</string>
     <string name="keep_training">متابعة التمرين</string>
-    <string name="dynamic_count_sound_label">مؤقت التكرارات</string>
-    <string name="dynamic_count_sound_description">يعدّ التكرارات بسرعتك مع صوت لكل تكرار. عند الإيقاف: العدّ بـ − و +</string>
     <string name="isometric_interval_sound_label">صوت أثناء المجموعات المحسوبة بالوقت</string>
     <string name="isometric_interval_sound_description">صفير قصير كل بضع ثوانٍ أثناء المجموعة المحسوبة بالوقت</string>
     <string name="nav_program_overview">نظرة على البرنامج</string>
@@ -925,10 +846,8 @@
     <string name="interval_round_format">الجولة %1$d / %2$d</string>
     <string name="interval_exercise_format">التمرين %1$d / %2$d</string>
     <string name="interval_next">التالي</string>
-    <string name="next_exercise_format">التالي: %1$s</string>
     <string name="interval_next_round">الجولة التالية</string>
     <string name="interval_round_complete_format">اكتملت الجولة %d</string>
-    <string name="interval_stop">إيقاف</string>
     <string name="interval_complete_title">اكتمل</string>
     <string name="interval_ended_title">انتهى</string>
     <string name="interval_partial_format">%1$s + %2$s</string>
@@ -937,8 +856,6 @@
     <string name="interval_comment_label">ملاحظة</string>
     <string name="interval_comment_placeholder">كيف كان تمرينك؟</string>
     <string name="interval_save_and_finish">حفظ وإنهاء</string>
-    <string name="interval_exit_confirm_title">إيقاف التمرين؟</string>
-    <string name="interval_exit_confirm_message">إيقاف تمرين الفترات الحالي؟</string>
     <string name="interval_unsaved_title">لم يُحفظ السجل</string>
     <string name="interval_unsaved_message">لم يُحفظ سجل التمرين. هل تريد المغادرة دون حفظ؟</string>
     <string name="interval_unsaved_leave">مغادرة</string>
@@ -1072,14 +989,6 @@
         <item quantity="many">%1$d / %2$d تمرين</item>
         <item quantity="other">%1$d / %2$d تمرين</item>
     </plurals>
-    <plurals name="challenge_clear_days">
-        <item quantity="zero">أُنجز %1$d/%2$d يوم</item>
-        <item quantity="one">أُنجز %1$d/%2$d يوم</item>
-        <item quantity="two">أُنجز %1$d/%2$d يوم</item>
-        <item quantity="few">أُنجز %1$d/%2$d أيام</item>
-        <item quantity="many">أُنجز %1$d/%2$d يوم</item>
-        <item quantity="other">أُنجز %1$d/%2$d يوم</item>
-    </plurals>
     <plurals name="change_format">
         <item quantity="zero">%+d مجموعات</item>
         <item quantity="one">%+d مجموعة</item>
@@ -1136,7 +1045,7 @@
         <item quantity="many">%d تكرارًا</item>
         <item quantity="other">%d تكرار</item>
     </plurals>
-    <!-- Workout editor (ADR 0009) -->
+    <!-- Workout editor -->
     <string name="workout_edit_title">تعديل التمرين</string>
     <string name="workout_edit_add_set">إضافة مجموعة</string>
     <string name="workout_edit_add_exercise">إضافة تمرين</string>
@@ -1193,21 +1102,19 @@
     <string name="weekly_review_intervals">الفترات</string>
     <string name="weekly_review_intervals_detail">تُحسب كل فترة عمل مجموعةً واحدة</string>
     <string name="weekly_review_reference">تشير العلامة إلى 10 مجموعات أسبوعيًا. في مراجعة لـ15 دراسة عن التدريب بالأثقال، ارتبط عدد أكبر من المجموعات أسبوعيًا بنمو عضلي أكبر، وحقق المشاركون الذين أدّوا 10 مجموعات أو أكثر لكل عضلة أكبر نمو (Schoenfeld et al., 2017).</string>
-    <string name="weekly_review_empty">لم تُسجَّل أي مجموعات في هذا الأسبوع</string>
+    <string name="weekly_review_empty">أسبوع هادئ. الراحة جزء من التدريب.</string>
     <string name="weekly_review_bests">أرقام قياسية جديدة</string>
     <string name="weekly_review_best">%1$s، وكان %2$s</string>
     <string name="weekly_review_steps">الخطوات المتقنة</string>
-    <!-- Warm-up sets (ADR 0012) -->
+    <!-- Warm-up sets -->
     <string name="settings_warm_up_sets">مجموعات الإحماء</string>
     <string name="settings_warm_up_sets_description">علّم المجموعات كإحماء. تبقى في سجلك ولا تُحتسب في المجاميع والأرقام القياسية والتدرّجات.</string>
     <string name="set_warm_up">إحماء</string>
-    <!-- Effort per set (ADR 0012) -->
+    <!-- Effort per set -->
     <string name="settings_effort">الجهد في كل مجموعة</string>
     <string name="settings_effort_description">بعد المجموعة، سجّل ما تبقّى لديك: كم تكرارًا كان بإمكانك أداؤه أو كم من الوقت كان بإمكانك الاستمرار أكثر.</string>
     <string name="effort_question_reps">كم تكرارًا إضافيًا كان بإمكانك أداؤه؟</string>
     <string name="effort_question_hold">كم من الوقت كان بإمكانك الاستمرار أكثر؟</string>
-    <string name="effort_reps_none">لا شيء</string>
-    <string name="effort_reps_four_or_more">4 أو أكثر</string>
     <string name="effort_no_reps_left">لم يبقَ أي تكرار</string>
     <plurals name="effort_reps_left">
         <item quantity="zero">لم يبقَ أي تكرار</item>
@@ -1224,7 +1131,7 @@
     <string name="effort_hold_2">بعض الشيء</string>
     <string name="effort_hold_3">كثير نوعًا ما</string>
     <string name="effort_hold_4">كثير</string>
-    <!-- Body map (ADR 0011) -->
+    <!-- Body map -->
     <string name="body_map_title">خريطة الجسم</string>
     <string name="body_map_open">خريطة الجسم</string>
     <string name="year_title">السنة</string>
@@ -1452,4 +1359,101 @@
         <item quantity="many">الأيام %1$s من %2$d</item>
         <item quantity="other">الأيام %1$s من %2$d</item>
     </plurals>
+    <string name="settings_tap_number">اضغط على الرقم للعد</string>
+    <string name="settings_tap_number_description">عندما تعدّ التكرارات بنفسك، يزيد الضغط على الرقم الكبير واحدًا ويُنقص الضغط المطوّل واحدًا</string>
+    <string name="settings_breathing_guide">دليل التنفس أثناء الراحة</string>
+    <string name="settings_breathing_guide_description">حلقة ناعمة في مؤقّت الراحة تتسع وتنكمش لتساعدك على التنفس بهدوء</string>
+    <string name="workout_leave_title">هل تريد مغادرة التمرين؟</string>
+    <string name="workout_options">خيارات التمرين</string>
+    <string name="save_and_leave_button">احفظ وغادر</string>
+    <string name="workout_discard">تجاهل التمرين</string>
+    <string name="workout_sound">الصوت</string>
+    <string name="workout_save_set">حفظ المجموعة</string>
+    <string name="workout_cue">تلميح</string>
+    <string name="workout_personal_best">رقم قياسي شخصي · %1$s (كان %2$s)</string>
+    <string name="workout_of_target">من %1$s</string>
+    <string name="workout_skip_countdown">تخطي العد التنازلي</string>
+    <string name="workout_skip_rest">تخطي الراحة</string>
+    <string name="workout_finish">إنهاء</string>
+    <string name="summary_share">مشاركة</string>
+    <string name="workout_change_next">التالي</string>
+    <string name="workout_start_named">ابدأ %1$s</string>
+    <string name="today_all_done">عمل رائع. استرح جيدًا.</string>
+    <string name="library_group_training">تدريبك</string>
+    <string name="library_group_discover">اكتشف</string>
+    <string name="library_group_app">التطبيق</string>
+    <string name="exercise_add_to_program">أضف إلى برنامج</string>
+    <string name="exercise_notes">ملاحظات</string>
+    <string name="progressions_ready_heading">جاهز للخطوة التالية (%1$d)</string>
+    <string name="weekly_review_days_label">الأيام</string>
+    <string name="weekly_review_more" tools:ignore="PluralsCandidate">%1$d أكثر من الأسبوع الماضي</string>
+    <string name="weekly_review_fewer" tools:ignore="PluralsCandidate">%1$d أقل من الأسبوع الماضي</string>
+    <string name="weekly_review_same">مثل الأسبوع الماضي</string>
+    <string name="contrast_setting">التباين</string>
+    <string name="contrast_setting_description">تباين الألوان: عادي أو متوسط أو عالٍ</string>
+    <string name="contrast_standard">عادي</string>
+    <string name="contrast_medium">متوسط</string>
+    <string name="contrast_high">عالٍ</string>
+    <string name="reduce_motion_setting">تقليل الحركة</string>
+    <string name="reduce_motion_description">إيقاف الحركات مهما كان إعداد النظام</string>
+    <string name="tour_new_look_title">مظهر جديد</string>
+    <string name="tour_new_look_what">لكاليموري مظهر جديد: حلقة جمرية دافئة للعمل، وحلقة جليدية باردة للراحة، وحجر يُضاف إلى الركام مع كل مجموعة.</string>
+    <string name="tour_new_look_how">أُعيد بناء شاشة التمرين واليوم والتسلق والتقدم والمكتبة بالبيانات والميزات نفسها. في الإعدادات خياران جديدان: التباين وتقليل الحركة.</string>
+    <string name="tour_new_look_use">افتح تمرينًا وراقب امتلاء الحلقة. اختر التباين أو تقليل الحركة من الإعدادات ضمن المظهر.</string>
+    <string name="catalogue_clear_filters">مسح عوامل التصفية</string>
+    <string name="body_weight_chart_latest">الأحدث: %1$s %2$s</string>
+    <string name="body_weight_chart_summary">تغيّر وزن الجسم من %1$s إلى %2$s %3$s</string>
+    <string name="record_save_workout">حفظ التمرين</string>
+    <string name="record_add_set_to_save">أضف مجموعة لتتمكن من الحفظ</string>
+    <string name="body_weight_step_down">إنقاص 0.1 كجم</string>
+    <string name="body_weight_step_up">زيادة 0.1 كجم</string>
+    <string name="chart_title_reps">التكرارات في اليوم</string>
+    <string name="chart_title_hold">مدة الثبات في اليوم</string>
+    <string name="chart_title_volume">الحجم في اليوم</string>
+    <string name="chart_title_assistance">المساعدة في اليوم</string>
+    <string name="chart_title_weight">أثقل حمل في اليوم</string>
+    <string name="chart_latest">الأحدث: %1$s، %2$s</string>
+    <string name="picker_recent">الأحدث</string>
+    <string name="challenge_best_of_target">الأفضل %1$s من %2$s</string>
+    <string name="new_exercise">تمرين جديد</string>
+    <string name="settings_group_look">المظهر</string>
+    <string name="settings_group_training">التدريب</string>
+    <string name="settings_group_cues">التنبيهات</string>
+    <string name="settings_group_help">المساعدة</string>
+    <string name="settings_group_about">حول</string>
+    <string name="unit_rep">تكرار</string>
+    <string name="todo_done_today">تم اليوم</string>
+    <string name="todo_next_date">التالي: %1$s</string>
+    <string name="year_no_training">لا تدريب</string>
+    <string name="year_week_of">أسبوع %1$s</string>
+    <plurals name="year_legend_sets">
+        <item quantity="zero">%1$s مجموعة</item>
+        <item quantity="one">%1$s مجموعة</item>
+        <item quantity="two">%1$s مجموعة</item>
+        <item quantity="few">%1$s مجموعة</item>
+        <item quantity="many">%1$s مجموعة</item>
+        <item quantity="other">%1$s مجموعة</item>
+    </plurals>
+    <string name="calendar_previous_month">الشهر السابق</string>
+    <string name="calendar_next_month">الشهر التالي</string>
+    <string name="chart_previous_period">الفترة السابقة</string>
+    <string name="days_ago_short">%1$s ي</string>
+    <string name="workout_reps_in_set">التكرارات في هذه المجموعة</string>
+    <string name="workout_seconds_in_set">الثواني في هذه المجموعة</string>
+    <string name="workout_more_options">خيارات أخرى</string>
+    <string name="workout_counting">العدّ</string>
+    <string name="workout_counting_tap">اللمس</string>
+    <string name="workout_counting_timer">المؤقت</string>
+    <string name="workout_counting_simple">بسيط</string>
+    <string name="move_up">نقل لأعلى</string>
+    <string name="move_down">نقل لأسفل</string>
+    <string name="empty_program_body">يجمع البرنامج عدة تمارين في جلسة واحدة.</string>
+    <string name="empty_interval_body">تتناوب الفترات بين العمل والراحة على مؤقّت.</string>
+    <string name="empty_todo_title">لا شيء مخطّط</string>
+    <string name="empty_todo_body">أضف ما تريد التمرّن عليه ومتى.</string>
+    <string name="empty_exercise_body">أضف التمارين التي تؤدّيها لتبدأ بتسجيلها.</string>
+    <string name="empty_weight_title">لا يوجد وزن للجسم بعد</string>
+    <string name="chain_title">تدرّج %1$s</string>
+    <string name="record_set_to_target">تعيين إلى الهدف (%1$d %2$s)</string>
+    <string name="reduce_motion_system_off">الرسوم المتحركة متوقفة في هاتفك، لذا يبقى Kalimory ثابتًا. تحقّق من خيار إزالة الرسوم المتحركة وموفّر البطارية في إعدادات الهاتف.</string>
 </resources>

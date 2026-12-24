@@ -11,9 +11,9 @@ import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySet
 
 /**
  * The sets a program run will contain, in the order they are done: standalone exercises and
- * loops by their sort order, each loop repeated for its rounds. With [prefill] on, an exercise
- * outside a loop takes its set count and values from its last session, and an exercise in a loop
- * keeps the program's set count with the last session's values.
+ * loops by their sort order, each loop repeated for its rounds. The set counts and targets are the
+ * program's own; the last session gives the "previous" values and the loads. Applying its sets is the
+ * start screen's Previous button.
  *
  * The program start screen runs exactly these sets, and the Train and To Do lists estimate the
  * time from them, so every screen shows the same estimate for the same run.
@@ -43,19 +43,18 @@ object ProgramSetPlanner {
         exercisePairs: List<Pair<ProgramExercise, Exercise>>,
         programLoops: List<ProgramLoop>,
         previousRecords: Map<Long, List<HistorySet>>,
-        prefill: Boolean,
     ): List<ProgramWorkoutSet> {
-        // スタンドアロン種目とループを sortOrder でソートして実行順に並べる
+        // Order single exercises and loops by sortOrder.
         val executionItems = mutableListOf<ExecutionItem>()
 
-        // スタンドアロン種目を追加
+        // Add the single exercises.
         exercisePairs.forEachIndexed { index, (pe, exercise) ->
             if (pe.loopId == null) {
                 executionItems.add(ExecutionItem.StandaloneExercise(index, pe, exercise, pe.sortOrder))
             }
         }
 
-        // ループを追加（ループ内の種目も含む）
+        // Add the loops (with their exercises).
         programLoops.forEach { loop ->
             val loopExercises = exercisePairs
                 .mapIndexedNotNull { index, (pe, exercise) ->
@@ -67,7 +66,7 @@ object ProgramSetPlanner {
             }
         }
 
-        // sortOrder でソート（スタンドアロンはpe.sortOrder、ループはloop.sortOrder）
+        // Sort by sortOrder (pe.sortOrder for single ones, loop.sortOrder for loops).
         val sortedItems = executionItems.sortedBy { item ->
             when (item) {
                 is ExecutionItem.StandaloneExercise -> item.sortOrder
@@ -75,10 +74,10 @@ object ProgramSetPlanner {
             }
         }
 
-        // 実行順のセットリストを構築（前回値を含む）
+        // Build the sets in the order done (with previous values).
         val allSets = mutableListOf<ProgramWorkoutSet>()
 
-        // ヘルパー関数: 種目のセットを追加
+        // Helper: add an exercise's sets.
         fun addExerciseSets(
             exerciseIndex: Int,
             pe: ProgramExercise,
@@ -90,92 +89,13 @@ object ProgramSetPlanner {
             isLastExerciseInRound: Boolean = false
         ) {
             val latestRecords = previousRecords[exercise.id] ?: emptyList()
-            // プリフィルON かつ 前回記録あり →「前回」タブと同じく前回記録のセット数・値で構築する。
-            // （従来はプログラム設定のセット数 pe.sets を使っており、前回タブと食い違っていた）
-            // ただしループ内種目は対象外: 前回記録は全ラウンドの完了セットがフラット化されて
-            // 保存されているため、記録件数をセット数にするとラウンド数分の掛け算で膨張する
-            // (GitHub issue 18)。ループはセット数を pe.sets に固定し、値のみ前回から引き継ぐ。
-            val usePreviousLayout = prefill && latestRecords.isNotEmpty() && loopId == null
-
-            if (usePreviousLayout) {
-                latestRecords.forEachIndexed { recordIdx, record ->
-                    val isLastSetOfExercise = recordIdx == latestRecords.size - 1
-                    val actualLoopRestAfter = if (isLastExerciseInRound && isLastSetOfExercise) loopRestAfterSeconds else 0
-
-                    if (exercise.laterality == "Unilateral") {
-                        val valueRight = record.valueRight
-                        val valueLeft = record.valueLeft ?: record.valueRight
-                        allSets.add(
-                            ProgramWorkoutSet(
-                                exerciseIndex = exerciseIndex,
-                                setNumber = record.setNumber,
-                                side = "Right",
-                                targetValue = valueRight,
-                                intervalSeconds = pe.intervalSeconds,
-                                previousValue = valueRight,
-                                loopId = loopId,
-                                roundNumber = roundNumber,
-                                totalRounds = totalRounds,
-                                loopRestAfterSeconds = 0,  // Rightの後はLeftが来るので0
-                                weightG = record.weightG,
-                                distanceCm = record.distanceCm,
-                                assistanceG = record.assistanceG,
-                                previousWeightG = record.weightG,
-                                previousDistanceCm = record.distanceCm,
-                                previousAssistanceG = record.assistanceG
-                            )
-                        )
-                        allSets.add(
-                            ProgramWorkoutSet(
-                                exerciseIndex = exerciseIndex,
-                                setNumber = record.setNumber,
-                                side = "Left",
-                                targetValue = valueLeft,
-                                intervalSeconds = pe.intervalSeconds,
-                                previousValue = valueLeft,
-                                loopId = loopId,
-                                roundNumber = roundNumber,
-                                totalRounds = totalRounds,
-                                loopRestAfterSeconds = actualLoopRestAfter,
-                                weightG = record.leftWeightG,
-                                distanceCm = record.leftDistanceCm,
-                                assistanceG = record.leftAssistanceG,
-                                previousWeightG = record.leftWeightG,
-                                previousDistanceCm = record.leftDistanceCm,
-                                previousAssistanceG = record.leftAssistanceG
-                            )
-                        )
-                    } else {
-                        allSets.add(
-                            ProgramWorkoutSet(
-                                exerciseIndex = exerciseIndex,
-                                setNumber = record.setNumber,
-                                side = null,
-                                targetValue = record.valueRight,
-                                intervalSeconds = pe.intervalSeconds,
-                                previousValue = record.valueRight,
-                                loopId = loopId,
-                                roundNumber = roundNumber,
-                                totalRounds = totalRounds,
-                                loopRestAfterSeconds = actualLoopRestAfter,
-                                weightG = record.weightG,
-                                distanceCm = record.distanceCm,
-                                assistanceG = record.assistanceG,
-                                previousWeightG = record.weightG,
-                                previousDistanceCm = record.distanceCm,
-                                previousAssistanceG = record.assistanceG
-                            )
-                        )
-                    }
-                }
-            } else {
             for (setNum in 1..pe.sets) {
-                // ループ内種目は全ラウンドに同じ前回値（＝前回のラウンド1の値）を使う。
-                // 確認画面はラウンド1しか表示しないため、見えない値で実行しないようにする
+                // Loop exercises use the same previous value (last time's round 1) in every round,
+                // because the confirm screen shows round 1 only and no unseen value should run.
                 val matchingRecord = latestRecords.find { it.setNumber == setNum }
                 val isLastSetOfExercise = setNum == pe.sets
 
-                // ラウンド間休憩は最後のラウンド以外で、ループの最後の種目の最後のセットに追加
+                // The rest between rounds goes after the last set of the loop's last exercise, except in the last round.
                 val actualLoopRestAfter = if (isLastExerciseInRound && isLastSetOfExercise) loopRestAfterSeconds else 0
 
                 if (exercise.laterality == "Unilateral") {
@@ -186,13 +106,13 @@ object ProgramSetPlanner {
                             exerciseIndex = exerciseIndex,
                             setNumber = setNum,
                             side = "Right",
-                            targetValue = if (prefill && prevRight != null) prevRight else pe.targetValue,
+                            targetValue = pe.targetValue,
                             intervalSeconds = pe.intervalSeconds,
                             previousValue = prevRight,
                             loopId = loopId,
                             roundNumber = roundNumber,
                             totalRounds = totalRounds,
-                            loopRestAfterSeconds = 0,  // Rightの後はLeftが来るので0
+                            loopRestAfterSeconds = 0,  // 0, because Left follows Right.
                             weightG = matchingRecord?.weightG,
                             distanceCm = matchingRecord?.distanceCm,
                             assistanceG = matchingRecord?.assistanceG,
@@ -206,7 +126,7 @@ object ProgramSetPlanner {
                             exerciseIndex = exerciseIndex,
                             setNumber = setNum,
                             side = "Left",
-                            targetValue = if (prefill && prevLeft != null) prevLeft else pe.targetValue,
+                            targetValue = pe.targetValue,
                             intervalSeconds = pe.intervalSeconds,
                             previousValue = prevLeft,
                             loopId = loopId,
@@ -229,7 +149,7 @@ object ProgramSetPlanner {
                             exerciseIndex = exerciseIndex,
                             setNumber = setNum,
                             side = null,
-                            targetValue = if (prefill && prevValue != null) prevValue else pe.targetValue,
+                            targetValue = pe.targetValue,
                             intervalSeconds = pe.intervalSeconds,
                             previousValue = prevValue,
                             loopId = loopId,
@@ -246,10 +166,9 @@ object ProgramSetPlanner {
                     )
                 }
             }
-            }
         }
 
-        // 実行アイテムを順に処理
+        // Process the items in order.
         sortedItems.forEach { item ->
             when (item) {
                 is ExecutionItem.StandaloneExercise -> {
@@ -259,9 +178,9 @@ object ProgramSetPlanner {
                     val loop = item.loop
                     val loopExercises = item.exercises
 
-                    // 各ラウンドを処理
+                    // Process each round.
                     for (round in 1..loop.rounds) {
-                        // 全ラウンド終了後も休憩を入れる（次の種目/ループへの準備時間として）
+                        // Rest after the last round too (time to get ready for what follows).
                         val loopRestAfter = loop.restBetweenRounds
 
                         loopExercises.forEachIndexed { loopExIdx, (exerciseIndex, pe, exercise) ->
@@ -284,4 +203,72 @@ object ProgramSetPlanner {
 
         return allSets
     }
+}
+
+/**
+ * These sets with exercise [exerciseIndex] given [count] sets in each of its rounds; null when nothing
+ * would change. A set that stays keeps its values, each side its own; a new set starts from the last
+ * one of that side. A set taken away and added again shows [last] time's values for it again, and
+ * with [fromLast], which is the start screen on Previous, it runs them too.
+ */
+fun List<ProgramWorkoutSet>.withSetCount(
+    exerciseIndex: Int,
+    count: Int,
+    programExercise: ProgramExercise,
+    unilateral: Boolean,
+    last: List<HistorySet> = emptyList(),
+    fromLast: Boolean = false,
+): List<ProgramWorkoutSet>? {
+    val own = filter { it.exerciseIndex == exerciseIndex }
+    val firstRound = own.filter { it.roundNumber == 1 }
+    val current = if (unilateral) firstRound.count { it.side == "Right" } else firstRound.size
+    if (count == current || count < 1) return null
+    val sides = if (unilateral) listOf("Right", "Left") else listOf(null)
+    val template = firstRound.lastOrNull()
+    return map { it.exerciseIndex to it.roundNumber }.distinct().flatMap { (index, round) ->
+        val inRound = filter { it.exerciseIndex == index && it.roundNumber == round }
+        if (index != exerciseIndex) return@flatMap inRound
+        val restAfterRound = inRound.lastOrNull()?.loopRestAfterSeconds ?: 0
+        (1..count).flatMap { number ->
+            sides.map { side ->
+                val existing = inRound.find { it.setNumber == number && it.side == side }
+                // A new set takes the load of the last set on its own side.
+                val from = existing ?: firstRound.lastOrNull { it.side == side }
+                val record = last.find { it.setNumber == number }
+                val left = side == "Left"
+                val lastValue = record?.let { if (left) it.valueLeft ?: it.valueRight else it.valueRight }
+                val lastWeight = record?.let { if (left) it.leftWeightG else it.weightG }
+                val lastDistance = record?.let { if (left) it.leftDistanceCm else it.distanceCm }
+                val lastAssistance = record?.let { if (left) it.leftAssistanceG else it.assistanceG }
+                val refill = fromLast && existing == null && record != null
+                ProgramWorkoutSet(
+                    exerciseIndex = index,
+                    setNumber = number,
+                    side = side,
+                    targetValue = existing?.targetValue ?: lastValue.takeIf { refill } ?: template?.targetValue ?: programExercise.targetValue,
+                    intervalSeconds = template?.intervalSeconds ?: programExercise.intervalSeconds,
+                    previousValue = existing?.previousValue ?: lastValue,
+                    loopId = own.firstOrNull()?.loopId,
+                    roundNumber = round,
+                    totalRounds = own.firstOrNull()?.totalRounds ?: 1,
+                    loopRestAfterSeconds = if (number == count && side == sides.last()) restAfterRound else 0,
+                    weightG = if (refill) lastWeight else from?.weightG,
+                    distanceCm = if (refill) lastDistance else from?.distanceCm,
+                    assistanceG = if (refill) lastAssistance else from?.assistanceG,
+                    previousWeightG = existing?.previousWeightG ?: lastWeight,
+                    previousDistanceCm = existing?.previousDistanceCm ?: lastDistance,
+                    previousAssistanceG = existing?.previousAssistanceG ?: lastAssistance,
+                )
+            }
+        }
+    }
+}
+
+/**
+ * Whether saved sets can resume this plan: the same exercises in the same loops and rounds. Set counts
+ * may differ, because Previous and the set stepper change them before a run starts.
+ */
+fun List<ProgramWorkoutSet>.fitsPlan(plan: List<ProgramWorkoutSet>): Boolean {
+    fun blocks(sets: List<ProgramWorkoutSet>) = sets.map { Triple(it.exerciseIndex, it.loopId, it.roundNumber) }.toSet()
+    return isNotEmpty() && blocks(this) == blocks(plan)
 }

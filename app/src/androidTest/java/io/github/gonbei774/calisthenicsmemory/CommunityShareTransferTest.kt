@@ -5,6 +5,7 @@ import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.gonbei774.calisthenicsmemory.data.AppDatabase
+import io.github.gonbei774.calisthenicsmemory.data.BodyWeight
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Muscle
 import io.github.gonbei774.calisthenicsmemory.data.ExerciseGroup
@@ -92,7 +93,7 @@ class CommunityShareTransferTest {
     @Test
     fun aSharedExerciseCarriesItsShareOfBodyWeightButNeverAnyBodyWeight() = runBlocking {
         val pushUp = source.exerciseDao().insertExercise(Exercise(name = "Push-up", type = "Dynamic", bodyWeightPercent = 65))
-        source.bodyWeightDao().insert(io.github.gonbei774.calisthenicsmemory.data.BodyWeight(date = "2026-11-11", weightG = 62_850))
+        source.bodyWeightDao().insert(BodyWeight(date = "2026-11-11", weightG = 62_850))
         val program = source.programDao().insert(Program(name = "Upper body"))
         source.programExerciseDao().insert(ProgramExercise(programId = program, exerciseId = pushUp, sortOrder = 0, sets = 3, targetValue = 10, intervalSeconds = 60))
 

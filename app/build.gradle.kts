@@ -10,6 +10,7 @@ plugins {
     id("com.mikepenz.aboutlibraries.plugin.android")
     alias(libs.plugins.androidx.baselineprofile)
     alias(libs.plugins.roborazzi)
+    alias(libs.plugins.detekt)
 }
 
 // AboutLibraries: exclude timestamp for reproducible builds
@@ -45,6 +46,8 @@ android {
         versionName = "1.5.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // With the orchestrator below, each instrumented test starts from cleared app data.
+        testInstrumentationRunnerArguments["clearPackageData"] = "true"
     }
 
     // Keystore設定を読み込み
@@ -116,6 +119,7 @@ android {
     testOptions {
         // Robolectric screenshot tests render with the app's real resources and fonts.
         unitTests.isIncludeAndroidResources = true
+        execution = "ANDROIDX_TEST_ORCHESTRATOR"
     }
 
     sourceSets {
@@ -162,6 +166,16 @@ kotlin {
     }
 }
 
+// Static analysis for unused and unsafe code (config/detekt/detekt.yml), without a baseline.
+detekt {
+    buildUponDefaultConfig = false
+    config.setFrom(rootProject.file("config/detekt/detekt.yml"))
+}
+tasks.withType<dev.detekt.gradle.Detekt>().configureEach {
+    // Generated sources (Room, resources) are not ours to fix.
+    exclude { "/build/" in it.file.invariantSeparatorsPath }
+}
+
 // Screenshot tests (Roborazzi on Robolectric). Golden images live in the repository and
 // testDebugUnitTest compares against them (roborazzi.test.verify in gradle.properties);
 // ./gradlew recordRoborazziDebug rewrites them after a deliberate visual change.
@@ -198,6 +212,11 @@ dependencies {
 
     // Activity Compose
     implementation(libs.androidx.activity.compose)
+    // For the tabletop workout layout (fold posture). Compose already pulls it in at runtime.
+    implementation(libs.androidx.window)
+    // The router: a back stack with saved state per screen and predictive back (docs/ux.md).
+    implementation(libs.androidx.navigation3.runtime)
+    implementation(libs.androidx.navigation3.ui)
 
     // ViewModel
     implementation(libs.androidx.lifecycle.viewmodel.compose)
@@ -253,4 +272,5 @@ dependencies {
     androidTestImplementation(libs.kotlinx.coroutines.test)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+    androidTestUtil(libs.androidx.test.orchestrator)
 }

@@ -84,6 +84,8 @@ class ConsistencyRegressionTest {
     @Test
     fun climbHasNoRecordFilters() {
         tab(PrimaryDestination.PROGRESS).performClick()
+        // The calendar has no picker; the list does.
+        rule.onNodeWithText(text(R.string.tab_list)).performClick()
         rule.onNodeWithText(text(R.string.select_exercise_filter)).assertExists()
         tab(PrimaryDestination.CLIMB).performClick()
         rule.waitUntil(5_000) {
@@ -112,7 +114,8 @@ class ConsistencyRegressionTest {
     fun newIntervalIsCalledAnInterval() {
         tab(PrimaryDestination.LIBRARY).performClick()
         libraryRow(R.string.interval_list_title).performClick()
-        rule.onNode(hasContentDescription(text(R.string.new_interval_program))).performClick()
+        // An empty list carries the one action itself; the floating button appears once there is an interval.
+        rule.onNode(hasText(text(R.string.new_interval_program)) and hasClickAction()).performClick()
         rule.onNode(hasText(text(R.string.new_interval_program)) and isHeading()).assertExists()
     }
 

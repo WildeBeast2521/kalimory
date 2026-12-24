@@ -71,9 +71,9 @@ jobs:
           fi
           scripts/check-room-schemas.sh --stacktrace
 
-      - name: Run unit tests, lint, debug build, and androidTest compilation
+      - name: Run unit tests, lint, detekt, debug build, and androidTest compilation
         timeout-minutes: 20
-        run: ./gradlew testDebugUnitTest lintDebug assembleDebug compileDebugAndroidTestKotlin --stacktrace
+        run: ./gradlew testDebugUnitTest lintDebug :app:detektDebug assembleDebug compileDebugAndroidTestKotlin --stacktrace
 
       # Kalimory is offline by design. Inspect the built APK so a transitive manifest contribution
       # cannot add network access unnoticed between the source review and a release.
@@ -120,6 +120,7 @@ jobs:
             app/build/reports/tests/testDebugUnitTest/**
             app/build/test-results/testDebugUnitTest/**
             app/build/reports/lint-results-debug.*
+            app/build/reports/detekt/**
             app/build/outputs/roborazzi/**
           if-no-files-found: ignore
           retention-days: 7
@@ -127,7 +128,8 @@ jobs:
   instrumentation:
     name: Instrumentation tests (API 29 emulator)
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    # Each test runs on its own with cleared app data, which is slower.
+    timeout-minutes: 75
 
     steps:
       - name: Check out repository
@@ -157,7 +159,7 @@ jobs:
         run: ./gradlew assembleDebug assembleDebugAndroidTest --stacktrace
 
       - name: Run instrumentation tests
-        timeout-minutes: 30
+        timeout-minutes: 60
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: 29

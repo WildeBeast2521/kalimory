@@ -42,10 +42,6 @@
     <string name="no_records_for_exercise">Нет записей для этого упражнения</string>
     <string name="target_display">Цель: %1$s × %2$s</string>
     <string name="target_display_unilateral">Цель: %1$s × %2$s (на сторону)</string>
-    <string name="right">Правый</string>
-    <string name="left">Левый</string>
-    <string name="right_value_short">П: %1$d %2$s</string>
-    <string name="left_value_short">Л: %1$d %2$s</string>
     <string name="side_values_short">П%1$d Л%2$d</string>
     <string name="set_number_format">Подход %d</string>
     <string name="date_format">Дата: %s</string>
@@ -154,15 +150,16 @@
     <string name="library_exercises">Упражнения и группы</string>
     <string name="workout_count_decrease">На один меньше</string>
     <string name="workout_count_increase">На один больше</string>
-    <string name="workout_set_done">Подход %1$d выполнен</string>
     <string name="backup_last">Последняя резервная копия: %1$s</string>
     <string name="backup_never">Резервных копий пока нет</string>
     <string name="backup_reminder">Ваши тренировки хранятся только на этом телефоне, а свежей резервной копии нет.</string>
-    <string name="record_mixed_title">Какие подходы записать?</string>
-    <string name="record_mixed_message">Часть подходов отмечена как выполненные (%1$d из %2$d со значениями). Записать все подходы со значениями или только отмеченные?</string>
-    <string name="record_all_sets">Записать все (%1$d)</string>
-    <string name="record_only_done_sets">Только отмеченные (%1$d)</string>
     <string name="program_no_exercises">Упражнений пока нет</string>
+    <plurals name="workout_count">
+        <item quantity="one">%d тренировка</item>
+        <item quantity="few">%d тренировки</item>
+        <item quantity="many">%d тренировок</item>
+        <item quantity="other">%d тренировок</item>
+    </plurals>
     <plurals name="set_count">
         <item quantity="one">%d подход</item>
         <item quantity="few">%d подхода</item>
@@ -173,7 +170,6 @@
     <string name="app_original_project">Исходный проект</string>
     <string name="graph_latest_exercise">Последнее: %1$s</string>
     <string name="set_done_vibration_setting">Вибрация по завершении подхода</string>
-    <string name="set_done_vibration_description">Короткая вибрация подтверждает каждый завершённый подход</string>
     <string name="countdown_vibration_setting">Вибрация с сигналами отсчёта</string>
     <string name="countdown_vibration_description">Каждый из последних трёх сигналов и сигнал старта тоже сопровождаются вибрацией. Зависит от настройки вибрации при касании на телефоне.</string>
     <!-- Workout summary -->
@@ -181,17 +177,9 @@
     <string name="summary_sets">Подходы</string>
     <string name="summary_reps">Повторы</string>
     <string name="summary_hold">Время</string>
-    <string name="summary_time">Время</string>
     <string name="summary_last_time">В прошлый раз: %1$s</string>
-    <string name="summary_new_best">Новый рекорд: %1$s, %2$s</string>
     <string name="summary_done">Готово</string>
     <!-- The label after the week's set count on Today; the number is shown separately. -->
-    <plurals name="today_week_sets" tools:ignore="ImpliedQuantity">
-        <item quantity="one">подход за неделю</item>
-        <item quantity="few">подхода за неделю</item>
-        <item quantity="many">подходов за неделю</item>
-        <item quantity="other">подходов за неделю</item>
-    </plurals>
     <!-- A day in Today's week strip, read by screen readers: the full date, then that it was trained. -->
     <string name="today_day_trained">%1$s: была тренировка</string>
     <string name="today_day_planned">%1$s: запланировано</string>
@@ -200,13 +188,6 @@
     <string name="last_done_today">Сделано сегодня</string>
     <!-- Logging several exercises as one past workout. -->
     <string name="record_add_exercise">Добавить упражнение</string>
-    <string name="record_in_this_workout">В этой тренировке</string>
-    <plurals name="record_save_exercises">
-        <item quantity="one">Записать %d упражнение</item>
-        <item quantity="few">Записать %d упражнения</item>
-        <item quantity="many">Записать %d упражнений</item>
-        <item quantity="other">Записать %d упражнений</item>
-    </plurals>
     <!-- Restoring the raw database from a recovery file. -->
     <string name="recovery_restore_button">Восстановить из файла восстановления</string>
     <string name="recovery_restore_title">Заменить ваши данные?</string>
@@ -238,7 +219,7 @@
     <string name="placement_confirm">Добавить мои начальные ступени</string>
     <string name="guide_page_position">Страница %1$d из %2$d</string>
     <string name="guide_welcome_title">Добро пожаловать в Kalimory</string>
-    <string name="guide_welcome_body">Спокойное место, чтобы планировать, выполнять и запоминать тренировки с собственным весом. Без аккаунта и без интернета: ваши тренировки остаются на этом телефоне.</string>
+    <string name="guide_welcome_body">Планируйте, выполняйте и запоминайте тренировки с собственным весом. Без аккаунта и без интернета: ваши тренировки остаются на этом телефоне.</string>
     <string name="guide_places_title">Четыре раздела</string>
     <string name="guide_place_today">Неделя с первого взгляда, что дальше и любой способ начать тренировку.</string>
     <string name="guide_place_climb">Ваши прогрессии шаг за шагом и каталог упражнений.</string>
@@ -294,7 +275,6 @@
     <string name="catalogue_how_to">Как выполнять</string>
     <string name="catalogue_builds_on">Опирается на</string>
     <string name="catalogue_follow">Следить за этой прогрессией</string>
-    <string name="catalogue_follow_description">Показывать её в «Прогрессиях» и в предложениях на экране «Сегодня»</string>
     <string name="standard_reps">%1$d × %2$d</string>
     <string name="standard_seconds">%1$d × %2$d с</string>
     <string name="muscle_abdominals">Пресс</string>
@@ -342,12 +322,6 @@
         <item quantity="many">%d упражнений</item>
         <item quantity="other">%d упражнений</item>
     </plurals>
-    <plurals name="complete_reps">
-        <item quantity="one">Завершить (%d повторение)</item>
-        <item quantity="few">Завершить (%d повторения)</item>
-        <item quantity="many">Завершить (%d повторений)</item>
-        <item quantity="other">Завершить (%d повторений)</item>
-    </plurals>
     <string name="exit_workout_message">Несохранённые подходы будут потеряны.</string>
     <string name="new_interval_program">Новый интервал</string>
     <string name="edit_interval_program">Изменить интервал</string>
@@ -355,14 +329,8 @@
     <string name="theme_system">Как в системе</string>
     <string name="theme_system_short">Системная</string>
     <string name="add_exercise_to_group">Добавить упражнение в группу</string>
-    <string name="set_now_badge">Сейчас</string>
-    <string name="set_done_label">Выполнен</string>
     <string name="status_complete">Выполнено</string>
-    <string name="set_complete_button">Завершить подход %1$d</string>
     <string name="previous_value_label">Прошлый</string>
-    <string name="set_status_check_desc">Отметка о выполнении подхода</string>
-    <string name="set_uncheck_desc">Отметить подход как невыполненный</string>
-    <string name="record_done_count">%1$d/%2$d</string>
     <string name="right_value_label">Правая сторона</string>
     <string name="left_value_label">Левая сторона</string>
     <string name="show_all">Показать все</string>
@@ -381,12 +349,7 @@
     <string name="unit_reps">повт.</string>
     <string name="unit_seconds">сек</string>
     <string name="unit_seconds_short">с</string>
-    <string name="sets_label_short">Подходы:</string>
-    <string name="interval_short">Отдых:</string>
-    <string name="challenge_best">Лучшая тренировка</string>
-    <string name="challenge_target_label">Цель</string>
     <string name="no_exercises_available">Нет доступных упражнений</string>
-    <string name="no_exercises_in_period">Нет упражнений за период: %s</string>
     <string name="data_management">Ваши данные</string>
     <string name="data_last_backup">Последняя копия</string>
     <string name="data_never_backed_up">Копий ещё не было</string>
@@ -394,8 +357,6 @@
     <string name="export_data">Экспорт данных</string>
     <string name="import_data">Восстановить из копии</string>
     <string name="restore_from_backup">Восстановить из резервной копии</string>
-    <string name="warning_title">Внимание</string>
-    <string name="import_warning">Восстановление заменит все текущие данные.</string>
     <string name="import_data_preview_title">Восстановить из копии</string>
     <string name="file_name">Имя файла</string>
     <string name="data_contents">Содержимое</string>
@@ -434,10 +395,6 @@
     <string name="target_sets_label">Подходов в цели</string>
     <string name="target_reps_label">Повторений в цели</string>
     <string name="target_duration_label">Целевое время (сек)</string>
-    <string name="workout_section_target">Цель</string>
-    <string name="workout_section_timer">Таймер</string>
-    <string name="workout_section_load">Нагрузка и дистанция</string>
-    <string name="workout_optional_tag">Необязательно</string>
     <string name="workout_label_rep_duration">Длительность повторения</string>
     <string name="workout_label_start_countdown">Обратный отсчёт</string>
     <string name="workout_label_interval">Отдых между подходами</string>
@@ -447,7 +404,6 @@
     <string name="unit_cm">см</string>
     <string name="unit_kg">кг</string>
     <string name="start_workout">Начать</string>
-    <string name="skip_button">Пропустить</string>
     <string name="set_format">Подход %1$d/%2$d</string>
     <string name="set_format_with_side">Подход %1$d/%2$d — %3$s</string>
     <string name="side_right">Правая</string>
@@ -458,7 +414,6 @@
     <string name="spoken_cue_work">Работа, %1$s</string>
     <string name="spoken_cues_setting">Голосовые подсказки</string>
     <string name="spoken_cues_description">Произносит подход и время отдыха на языке приложения голосом вашего телефона.</string>
-    <string name="spoken_cues_test">Проверить голос</string>
     <string name="spoken_cues_no_voice">На телефоне нет офлайн-голоса для этого языка, поэтому подсказки не звучат. Звуковые сигналы работают.</string>
     <string name="spoken_cues_voice_settings">Настройки голоса</string>
     <string name="spoken_duration_min_sec">%1$s %2$s</string>
@@ -476,7 +431,6 @@
     </plurals>
     <string name="pause_button">Пауза</string>
     <string name="resume_button">Продолжить</string>
-    <string name="save_and_exit_button">Сохранить и выйти</string>
     <string name="retry_set_button">Повторить подход</string>
     <string name="skip_set_button">Пропустить подход</string>
     <string name="skip_exercise_button">Пропустить упражнение</string>
@@ -485,20 +439,16 @@
     <string name="round_badge">К%1$d</string>
     <string name="next_set_format">Далее: подход %1$d/%2$d</string>
     <string name="next_set_format_with_side">Далее: подход %1$d/%2$d — %3$s</string>
-    <string name="minus_10sec">−10 с</string>
-    <string name="plus_10sec">+10 с</string>
+    <string name="minus_15sec">−15 с</string>
+    <string name="plus_15sec">+15 с</string>
     <string name="comment_label">Комментарий</string>
     <string name="record_workout">Записать</string>
     <string name="add_extra_set_button">Добавить подход</string>
     <string name="add_extra_set_title">Добавить подход</string>
     <string name="add_extra_set_confirm">Добавить</string>
-    <string name="set_number">Подход %d</string>
     <string name="skipped_label">Пропущено</string>
-    <string name="set_label">Подход %d</string>
     <string name="right_colon">Правая:</string>
     <string name="left_colon">Левая:</string>
-    <string name="reps_input">Повторения</string>
-    <string name="seconds_input">Секунды</string>
     <string name="level_format">Сложность %d</string>
     <string name="difficulty_label">Сложность</string>
     <string name="difficulty_hint">От 1 (легче всего) до 10 (труднее всего) или не задана</string>
@@ -506,14 +456,7 @@
     <string name="tab_list">Список</string>
     <string name="tab_graph">График</string>
     <string name="tab_calendar">Календарь</string>
-    <string name="stats_total_sets">Всего подходов</string>
-    <string name="stats_exercise_count">Упражнения</string>
-    <string name="stats_total_intervals">Всего интервалов</string>
-    <string name="stats_total_time">Общее время</string>
-    <string name="stats_total_reps">Всего повторений</string>
-    <string name="stats_total_seconds_format">%d с</string>
     <string name="stats_total_minutes_format">%d мин</string>
-    <string name="stats_total_min_sec_format">%1$d мин %2$d с</string>
     <string name="search_placeholder">Поиск</string>
     <string name="clear">Очистить</string>
     <string name="no_results">Ничего не найдено</string>
@@ -562,7 +505,7 @@
     <string name="right_short">Прав.</string>
     <string name="left_short">Лев.</string>
     <string name="best_record">Лучший</string>
-    <string name="exercise_recent_days">Последние дни</string>
+    <string name="exercise_recent_days">Недавние тренировки</string>
     <string name="exercise_personal_bests">Личные рекорды</string>
     <string name="csv_export_success">%1$s: экспортировано %2$s</string>
     <string name="csv_template_exported">Шаблон CSV экспортирован: %s</string>
@@ -599,11 +542,8 @@
     <string name="favorite">Избранное</string>
     <string name="add_to_favorites">В избранное</string>
     <string name="remove_from_favorites">Убрать из избранного</string>
-    <string name="section_language">Язык</string>
     <string name="language_setting">Язык</string>
     <string name="current_language">Сейчас: %s</string>
-    <string name="section_theme">Оформление</string>
-    <string name="section_week">Неделя и подсказки</string>
     <string name="theme_setting">Тема</string>
     <string name="current_theme">Сейчас: %s</string>
     <string name="theme_light">Светлая</string>
@@ -617,15 +557,13 @@
     <string name="backup_saved_successfully">Резервная копия сохранена</string>
     <string name="backup_failed">Не удалось сохранить копию</string>
     <string name="settings_prefill_previous">Начинать с прошлой тренировки</string>
-    <string name="settings_prefill_previous_description">Новые тренировки и записи начинаются с подходов и значений прошлого раза</string>
-    <string name="section_workout_settings">Тренировки</string>
+    <string name="settings_prefill_previous_description">Отдельные упражнения и записи начинаются со значений прошлого раза; программы предлагают их на выбор</string>
     <string name="start_countdown_setting">Обратный отсчёт</string>
     <string name="set_interval_setting">Отдых между подходами по умолчанию</string>
     <string name="set_interval_note">Используется, если у упражнения нет своего времени отдыха.</string>
     <string name="flash_notification_setting">Вспышка вместе со звуками</string>
     <string name="flash_notification_description">Фонарик мигает при каждом звуке тренировки</string>
     <string name="keep_screen_on_setting">Не выключать экран</string>
-    <string name="keep_screen_on_description">Экран не гаснет во время тренировки, чтобы видеть отсчёт</string>
     <string name="timer_settings_optional">Таймеры (необязательно)</string>
     <string name="timer_settings_description">Таймеры для этого упражнения. Оставьте пустым — будут общие настройки.</string>
     <string name="rep_duration_seconds">Секунд на повт. (темп счёта)</string>
@@ -638,14 +576,10 @@
     <string name="track_assistance">Учитывать помощь</string>
     <string name="track_assistance_description">Записывать помощь резинки или тренажёра (кг)</string>
     <string name="assistance_input_label">Помощь (кг)</string>
-    <string name="assistance_display_format">−%.1f кг</string>
     <string name="distance_input_label">Дистанция (см)</string>
     <string name="weight_input_label">Вес (кг)</string>
-    <string name="distance_display_format">%d см</string>
-    <string name="weight_display_format">%.1f кг</string>
     <string name="apply_exercise_settings">Применить настройки упражнения</string>
-    <string name="section_app_info">О приложении</string>
-    <string name="app_description">Спокойные офлайн-тренировки с собственным весом</string>
+    <string name="app_description">Офлайн-тренировки с собственным весом</string>
     <string name="app_version">Версия</string>
     <string name="whats_new_title">Что нового</string>
     <string name="whats_new_earlier">Предыдущие версии</string>
@@ -696,7 +630,6 @@
     <string name="body_weight_import_kg_note">Вес читается в килограммах. Если в openScale используются фунты или стоуны, переключите на кг перед экспортом.</string>
     <string name="body_weight_import_undo">Отменить последний импорт (%1$d)</string>
     <string name="csv_not_recognised">Этот файл не является CSV групп, упражнений, записей или веса тела</string>
-    <string name="todo_empty">Список дел пока пуст</string>
     <string name="todo_deleted">Задача удалена</string>
     <string name="todo_drag_to_reorder">Перетащите, чтобы изменить порядок</string>
     <string name="todo_choose_mode">Выберите режим</string>
@@ -714,7 +647,6 @@
     <string name="todo_tab_intervals">Интервалы</string>
     <string name="todo_add_items">Добавить</string>
     <string name="todo_change_item">Сменить элемент</string>
-    <string name="todo_select">Выбрать</string>
     <string name="todo_select_done">Готово</string>
     <string name="todo_no_groups">Групп пока нет</string>
     <string name="todo_repeat_title">Повтор</string>
@@ -750,7 +682,6 @@
     <string name="auto_mode_disabled_hint">Нужен таймер повторений</string>
     <string name="timer_mode_on_description">Подход завершается, когда вы достигаете цели</string>
     <string name="timer_mode_off_description">Завершайте каждый подход сами</string>
-    <string name="start_countdown">Обратный отсчёт</string>
     <string name="program_exercises">Упражнения</string>
     <string name="add_exercise_to_program">Добавить упражнение</string>
     <string name="program_target_format">%1$d %2$s</string>
@@ -769,6 +700,8 @@
     <string name="program_rotation_add">Добавить в ротацию</string>
     <string name="program_rotation_remove">Убрать из ротации</string>
     <string name="program_rotation_place">%1$d из %2$d в ротации</string>
+    <string name="program_rotation_heading">Ротация</string>
+    <string name="program_rotation_others">Вне ротации</string>
     <string name="today_rotation_next">Следующая в вашей ротации</string>
     <string name="print_sheet_date">Распечатано: %s</string>
     <string name="print_unavailable">На этом телефоне нет службы печати</string>
@@ -803,7 +736,6 @@
     <string name="target_value_label">Цель</string>
     <string name="interval_seconds_label">Отдых между подходами (с)</string>
     <string name="program_start">Начать</string>
-    <string name="get_ready">Приготовьтесь</string>
     <string name="program_use_program">Программа</string>
     <string name="program_use_challenge">Упражнение</string>
     <string name="program_use_previous">Прошлые</string>
@@ -812,19 +744,12 @@
     <string name="program_use_previous_desc">Значения прошлой тренировки (иначе — из программы)</string>
     <string name="auto_fill_target_label">Автозаполнение целей</string>
     <string name="program_estimated_time">Около %d мин</string>
-    <string name="complete_with_time">Готово (%d с)</string>
     <string name="previous_value_format">Прошлый: %s</string>
     <string name="stat_previous_label">Прошлый</string>
     <string name="stat_target_label">Цель</string>
     <string name="rep_pace_format">Темп: %d с / повт.</string>
-    <string name="record_confirm_title">Сохранить запись?</string>
-    <string name="record_set_to_target">По цели (%1$d %2$s)</string>
-    <string name="exit_workout_title">Выйти из тренировки?</string>
-    <string name="exit_workout_confirm">Выйти</string>
-    <string name="workout_paused">Тренировка на паузе</string>
+    <string name="exit_workout_title">Отменить тренировку?</string>
     <string name="keep_training">Продолжить тренировку</string>
-    <string name="dynamic_count_sound_label">Таймер повторений</string>
-    <string name="dynamic_count_sound_description">Считает повторения в вашем темпе со звуком на каждое. Выкл.: счёт кнопками − и +</string>
     <string name="isometric_interval_sound_label">Звук во время подходов по времени</string>
     <string name="isometric_interval_sound_description">Короткий сигнал каждые несколько секунд во время подхода по времени</string>
     <string name="nav_program_overview">Обзор программы</string>
@@ -895,10 +820,8 @@
     <string name="interval_round_format">Круг %1$d / %2$d</string>
     <string name="interval_exercise_format">Упражнение %1$d / %2$d</string>
     <string name="interval_next">Далее</string>
-    <string name="next_exercise_format">Далее: %1$s</string>
     <string name="interval_next_round">Следующий круг</string>
     <string name="interval_round_complete_format">Круг %d завершён</string>
-    <string name="interval_stop">Стоп</string>
     <string name="interval_complete_title">Готово</string>
     <string name="interval_ended_title">Завершено</string>
     <string name="interval_partial_format">%1$s + %2$s</string>
@@ -907,8 +830,6 @@
     <string name="interval_comment_label">Комментарий</string>
     <string name="interval_comment_placeholder">Как прошла тренировка?</string>
     <string name="interval_save_and_finish">Сохранить и завершить</string>
-    <string name="interval_exit_confirm_title">Остановить тренировку?</string>
-    <string name="interval_exit_confirm_message">Остановить текущую интервальную тренировку?</string>
     <string name="interval_unsaved_title">Запись не сохранена</string>
     <string name="interval_unsaved_message">Тренировка не сохранена. Выйти без сохранения?</string>
     <string name="interval_unsaved_leave">Выйти</string>
@@ -1020,12 +941,6 @@
         <item quantity="many">упражнений %1$d / %2$d</item>
         <item quantity="other">упражнений %1$d / %2$d</item>
     </plurals>
-    <plurals name="challenge_clear_days">
-        <item quantity="one">Выполнено %1$d/%2$d дн.</item>
-        <item quantity="few">Выполнено %1$d/%2$d дн.</item>
-        <item quantity="many">Выполнено %1$d/%2$d дн.</item>
-        <item quantity="other">Выполнено %1$d/%2$d дн.</item>
-    </plurals>
     <plurals name="change_format">
         <item quantity="one">%+d подх.</item>
         <item quantity="few">%+d подх.</item>
@@ -1068,7 +983,7 @@
         <item quantity="many">%d повт.</item>
         <item quantity="other">%d повт.</item>
     </plurals>
-    <!-- Workout editor (ADR 0009) -->
+    <!-- Workout editor -->
     <string name="workout_edit_title">Изменить тренировку</string>
     <string name="workout_edit_add_set">Добавить подход</string>
     <string name="workout_edit_add_exercise">Добавить упражнение</string>
@@ -1119,21 +1034,19 @@
     <string name="weekly_review_intervals">Интервалы</string>
     <string name="weekly_review_intervals_detail">Каждый рабочий интервал считается подходом</string>
     <string name="weekly_review_reference">Отметка — 10 подходов в неделю. В обзоре 15 исследований тренировок с отягощениями больше подходов в неделю сопровождалось большим ростом мышц, а группы с 10 и более подходами на мышцу выросли сильнее всех (Schoenfeld et al., 2017).</string>
-    <string name="weekly_review_empty">За эту неделю подходов нет</string>
+    <string name="weekly_review_empty">Спокойная неделя. Отдых — часть тренировок.</string>
     <string name="weekly_review_bests">Новые рекорды</string>
     <string name="weekly_review_best">%1$s, было %2$s</string>
     <string name="weekly_review_steps">Освоенные шаги</string>
-    <!-- Warm-up sets (ADR 0012) -->
+    <!-- Warm-up sets -->
     <string name="settings_warm_up_sets">Разминочные подходы</string>
     <string name="settings_warm_up_sets_description">Отмечайте подходы как разминку. Они остаются в истории, но не учитываются в итогах, рекордах и прогрессиях.</string>
     <string name="set_warm_up">Разминка</string>
-    <!-- Effort per set (ADR 0012) -->
+    <!-- Effort per set -->
     <string name="settings_effort">Усилие в подходе</string>
     <string name="settings_effort_description">После подхода отмечайте, сколько ещё оставалось: сколько повторов вы могли бы сделать или сколько ещё продержаться.</string>
     <string name="effort_question_reps">Сколько ещё повторов вы могли бы сделать?</string>
     <string name="effort_question_hold">Сколько ещё вы могли бы продержаться?</string>
-    <string name="effort_reps_none">Ни одного</string>
-    <string name="effort_reps_four_or_more">4 или больше</string>
     <string name="effort_no_reps_left">В запасе нет повторов</string>
     <plurals name="effort_reps_left">
         <item quantity="one">В запасе %d повтор</item>
@@ -1148,7 +1061,7 @@
     <string name="effort_hold_2">Немного</string>
     <string name="effort_hold_3">Прилично</string>
     <string name="effort_hold_4">Много</string>
-    <!-- Body map (ADR 0011) -->
+    <!-- Body map -->
     <string name="body_map_title">Карта тела</string>
     <string name="body_map_open">Карта тела</string>
     <string name="year_title">Год</string>
@@ -1366,4 +1279,99 @@
         <item quantity="many">Дни %1$s из %2$d</item>
         <item quantity="other">Дни %1$s из %2$d</item>
     </plurals>
+    <string name="settings_tap_number">Касание числа считает повторения</string>
+    <string name="settings_tap_number_description">Когда вы считаете повторения сами, касание большого числа добавляет одно, долгое нажатие убирает одно</string>
+    <string name="settings_breathing_guide">Дыхательный ориентир во время отдыха</string>
+    <string name="settings_breathing_guide_description">Мягкое кольцо в таймере отдыха расширяется и сжимается, помогая дышать спокойнее</string>
+    <string name="workout_leave_title">Выйти из тренировки?</string>
+    <string name="workout_options">Параметры тренировки</string>
+    <string name="save_and_leave_button">Сохранить и выйти</string>
+    <string name="workout_discard">Отменить тренировку</string>
+    <string name="workout_sound">Звук</string>
+    <string name="workout_save_set">Сохранить подход</string>
+    <string name="workout_cue">Подсказка</string>
+    <string name="workout_personal_best">Личный рекорд · %1$s (было %2$s)</string>
+    <string name="workout_of_target">из %1$s</string>
+    <string name="workout_skip_countdown">Пропустить отсчёт</string>
+    <string name="workout_skip_rest">Пропустить отдых</string>
+    <string name="workout_finish">Завершить</string>
+    <string name="summary_share">Поделиться</string>
+    <string name="workout_change_next">Дальше</string>
+    <string name="workout_start_named">Начать: %1$s</string>
+    <string name="today_all_done">Отличная работа. Хорошо отдохните.</string>
+    <string name="library_group_training">Ваши тренировки</string>
+    <string name="library_group_discover">Обзор</string>
+    <string name="library_group_app">Приложение</string>
+    <string name="exercise_add_to_program">Добавить в программу</string>
+    <string name="exercise_notes">Заметки</string>
+    <string name="progressions_ready_heading">Готово к следующему шагу (%1$d)</string>
+    <string name="weekly_review_days_label">Дни</string>
+    <string name="weekly_review_more" tools:ignore="PluralsCandidate">На %1$d больше, чем на прошлой неделе</string>
+    <string name="weekly_review_fewer" tools:ignore="PluralsCandidate">На %1$d меньше, чем на прошлой неделе</string>
+    <string name="weekly_review_same">Столько же, сколько на прошлой неделе</string>
+    <string name="contrast_setting">Контрастность</string>
+    <string name="contrast_setting_description">Контрастность цветов: обычная, средняя или высокая</string>
+    <string name="contrast_standard">Обычная</string>
+    <string name="contrast_medium">Средняя</string>
+    <string name="contrast_high">Высокая</string>
+    <string name="reduce_motion_setting">Меньше движения</string>
+    <string name="reduce_motion_description">Отключает анимации независимо от настроек системы</string>
+    <string name="tour_new_look_title">Новый облик</string>
+    <string name="tour_new_look_what">У Kalimory новый облик: тёплое янтарное кольцо для работы, прохладное ледниковое для отдыха и камень на пирамиде за каждый подход.</string>
+    <string name="tour_new_look_how">Экран тренировки, «Сегодня», «Восхождение», «Прогресс» и «Библиотека» собраны заново с теми же данными и функциями. В настройках появились «Контрастность» и «Меньше движения».</string>
+    <string name="tour_new_look_use">Откройте тренировку и посмотрите, как заполняется кольцо. «Контрастность» и «Меньше движения» есть в настройках, в разделе «Тема».</string>
+    <string name="catalogue_clear_filters">Сбросить фильтры</string>
+    <string name="body_weight_chart_latest">Последнее: %1$s %2$s</string>
+    <string name="body_weight_chart_summary">Вес тела изменился с %1$s до %2$s %3$s</string>
+    <string name="record_save_workout">Сохранить тренировку</string>
+    <string name="record_add_set_to_save">Добавьте подход, чтобы сохранить</string>
+    <string name="body_weight_step_down">Уменьшить на 0,1 кг</string>
+    <string name="body_weight_step_up">Увеличить на 0,1 кг</string>
+    <string name="chart_title_reps">Повторения за день</string>
+    <string name="chart_title_hold">Время удержания за день</string>
+    <string name="chart_title_volume">Объём за день</string>
+    <string name="chart_title_assistance">Помощь за день</string>
+    <string name="chart_title_weight">Самая тяжёлая нагрузка за день</string>
+    <string name="chart_latest">Последнее: %1$s, %2$s</string>
+    <string name="picker_recent">Недавние</string>
+    <string name="challenge_best_of_target">Лучший результат %1$s из %2$s</string>
+    <string name="new_exercise">Новое упражнение</string>
+    <string name="settings_group_look">Внешний вид</string>
+    <string name="settings_group_training">Тренировка</string>
+    <string name="settings_group_cues">Сигналы</string>
+    <string name="settings_group_help">Помощь</string>
+    <string name="settings_group_about">О приложении</string>
+    <string name="unit_rep">повт.</string>
+    <string name="todo_done_today">Выполнено сегодня</string>
+    <string name="todo_next_date">Следующий раз: %1$s</string>
+    <string name="year_no_training">Без тренировок</string>
+    <string name="year_week_of">Неделя с %1$s</string>
+    <plurals name="year_legend_sets">
+        <item quantity="one">%1$s подход</item>
+        <item quantity="few">%1$s подхода</item>
+        <item quantity="many">%1$s подходов</item>
+        <item quantity="other">%1$s подходов</item>
+    </plurals>
+    <string name="calendar_previous_month">Предыдущий месяц</string>
+    <string name="calendar_next_month">Следующий месяц</string>
+    <string name="chart_previous_period">Предыдущий период</string>
+    <string name="days_ago_short">%1$s д</string>
+    <string name="workout_reps_in_set">Повторения в этом подходе</string>
+    <string name="workout_seconds_in_set">Секунды в этом подходе</string>
+    <string name="workout_more_options">Ещё параметры</string>
+    <string name="workout_counting">Счёт</string>
+    <string name="workout_counting_tap">Нажатия</string>
+    <string name="workout_counting_timer">Таймер</string>
+    <string name="workout_counting_simple">Простой</string>
+    <string name="move_up">Переместить вверх</string>
+    <string name="move_down">Переместить вниз</string>
+    <string name="empty_program_body">Программа объединяет упражнения в одну тренировку.</string>
+    <string name="empty_interval_body">Интервалы чередуют работу и отдых по таймеру.</string>
+    <string name="empty_todo_title">Ничего не запланировано</string>
+    <string name="empty_todo_body">Добавьте, что и когда тренировать.</string>
+    <string name="empty_exercise_body">Добавьте свои упражнения, чтобы начать записывать их.</string>
+    <string name="empty_weight_title">Вес тела пока не записан</string>
+    <string name="chain_title">Прогрессия: %1$s</string>
+    <string name="record_set_to_target">По цели (%1$d %2$s)</string>
+    <string name="reduce_motion_system_off">На телефоне отключена анимация, поэтому Kalimory ничего не двигает. Проверьте в настройках телефона «Удалить анимацию» и режим энергосбережения.</string>
 </resources>

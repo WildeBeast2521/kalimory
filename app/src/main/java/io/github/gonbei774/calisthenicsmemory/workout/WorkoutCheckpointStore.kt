@@ -1,7 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.workout
 
 import kotlinx.serialization.SerializationException
-import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.int
 import kotlinx.serialization.json.jsonObject

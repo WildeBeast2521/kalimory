@@ -4,9 +4,11 @@ Every way of training saves the same kind of workout, so your history, graphs an
 
 ## Single exercise
 
-Start one exercise from Today › Start › Exercise. An exercise's description (Library › Exercises and groups › the exercise) shows under the set label at every set, so use it for a cue such as "slower negatives". For reps, the Rep timer counts at your pace with a sound for each rep; turn it off to count with − and +. For timed sets, the dial counts down your target and keeps counting past it (+12 means 12 seconds over), so a hold that goes longer still shows how long you held. With Tap to start turned on in Settings, a timed set waits until you tap Start, so you can get into position first. Between sets it counts down your rest.
+Start one exercise from Today › Start › Exercise. An exercise's description (Library › Exercises and groups › the exercise) shows under the set label at every set, so use it for a cue such as "slower negatives". For reps, choose how to count before you start: Tap (you count with − and +), Timer (the app counts at your pace, with a sound for each rep) or Simple (nothing is counted: a single exercise asks for the number when you tap Done, with the target filled in, and a program saves the target, which you can correct on its results). For timed sets, the dial counts down your target and keeps counting past it (+12 means 12 seconds over), so a hold that goes longer still shows how long you held. With Start timed sets yourself turned on in Settings, a timed set waits until you tap Start, so you can get into position first. Between sets it counts down your rest.
 
-With Finish sets automatically on, a set ends by itself when it reaches its target, in single exercises and programs alike. To end a set earlier, tap Complete: the set pauses and the app asks for the value to save, as it does when that switch is off. Cancel to carry on with the set.
+Tap Done when a set is over (Finish on the last one). Pause, undo and the menu sit just above that button. Going back asks whether to keep training, save and leave, or discard the workout.
+
+With Finish sets automatically on, a set ends by itself when it reaches its target, in single exercises and programs alike. It needs the Timer way of counting for reps. To end a set earlier, tap Done: the app asks for the value to save, as it does when that switch is off. Cancel to carry on with the set.
 
 A one-sided exercise can take its own weight, assistance and distance for each side, in a single exercise, a program, a past workout and when you correct a workout. The left side follows the right until you change it, so one value for both sides takes the same taps as before.
 
@@ -38,11 +40,11 @@ To put several items in one To Do, pick them in the add dialog and choose "Add a
 
 ## Widget and Quick Settings
 
-Add the Next workout widget to your home screen: it shows the first To Do due today, or else the next program in your rotation, and starts it in one tap. With nothing to offer it shows an Open Today button. The Rest timer tile, added from your phone's Quick Settings editor, opens a rest of your Default rest between sets (Settings, in the Workouts group). Neither needs a permission, and both stay on the phone.
+Add the Next workout widget to your home screen: it shows the first To Do due today, or else the next program in your rotation, and starts it in one tap. With nothing to offer it shows an Open Today button. The Rest timer tile, added from your phone's Quick Settings editor, opens a rest of your Default rest between sets (Settings, in the Training group). Neither needs a permission, and both stay on the phone.
 
 ## Warm-up sets and effort
 
-Two settings in Settings, in the Workouts group, both off by default:
+Two settings in Settings, in the Training group, both off by default:
 
 - **Warm-up sets** adds a Warm-up mark to each set when you review a workout before saving, on a program's results, when you log a past workout and when you correct one. A warm-up stays in your history, labelled "Warm-up", and still makes the day a training day, but it is left out of totals, bests, targets and progressions.
 - **Effort per set** asks how much you had left after a set: how many more reps you could have done (None, 1, 2, 3, 4 or more), or for a timed set how much longer you could have held it (Limit reached, Little, Some, Fair, Plenty). It is asked while you rest after the set, and in the same places as the warm-up mark. Answering is never needed, and tapping your answer again clears it. History shows the rating after the set, for example "2 reps left". A rating changes no count, best or target.
@@ -65,6 +67,6 @@ Timers keep running in a notification. It shows where you are: the exercise or r
 
 ## Sounds and vibration
 
-Settings, in the Workouts group, has the sound options (Rep timer, Sound during timed sets, Flash with sounds, the countdown beeps), Vibrate when a set is complete and Tap to start for timed sets.
+Settings, in the Cues group, has Flash with sounds, Vibrate when a set is complete, Vibrate with countdown beeps, Sound during timed sets and Spoken cues. Start countdown, Start timed sets yourself and Tap the number to count are in the Training group. During a workout, the menu can turn the sound off.
 
-Spoken cues are off until you turn them on in Settings, in the Workouts group. Your phone's own voice then says each set when it starts ("Set 2 of 3", with the side for a one-sided set), each rest ("Rest, 1 minute 30 seconds") and each work step of an interval ("Work, 30 seconds"). The words and the voice follow the app's language. A cue comes after the beep and lowers other audio while it speaks. It works with the screen off, and it says nothing when you pause. Tap Test voice to hear it. If the phone has no offline voice for the language, cues stay silent, the beeps still play and Settings shows a notice with a link to the phone's voice settings. If TalkBack is on, the cues repeat what it reads, so you may prefer to leave them off.
+Spoken cues are off until you turn them on. Your phone's own voice then says each set when it starts ("Set 2 of 3", with the side for a one-sided set), each rest ("Rest, 1 minute 30 seconds") and each work step of an interval ("Work, 30 seconds"). The words and the voice follow the app's language. A cue comes after the beep and lowers other audio while it speaks. It works with the screen off, and it says nothing when you pause. If the phone has no offline voice for the language, cues stay silent, the beeps still play and Settings shows a notice with a link to the phone's voice settings. If TalkBack is on, the cues repeat what it reads, so you may prefer to leave them off.

@@ -1,10 +1,28 @@
 package io.github.gonbei774.calisthenicsmemory.ui.theme
 
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.animation.core.FiniteAnimationSpec
+import kotlinx.coroutines.delay
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.LinearOutSlowInEasing
+import androidx.compose.animation.core.Animatable
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
 import android.provider.Settings
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
+import io.github.gonbei774.calisthenicsmemory.ui.design.theme.LocalDisplaySettings
 
 /**
  * The app's motion, in one place. Motion has a job: a press answers a touch, a state change shows
@@ -41,6 +59,56 @@ object Motion {
  */
 @Composable
 fun motionEnabled(): Boolean {
-    val resolver = LocalContext.current.contentResolver
-    return remember { Settings.Global.getFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) != 0f }
+    val systemOn = systemAnimationsOn()
+    // The app's own "Reduce motion" holds everything still too, whatever the system says.
+    return systemOn && LocalDisplaySettings.current?.reduceMotion != true
 }
+
+/** False when the phone itself has animations off (Remove animations, or a battery saver that does the same). */
+@Composable
+fun systemAnimationsOn(): Boolean =
+    Settings.Global.getFloat(LocalContext.current.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) != 0f
+
+/** A screen's list entrance: its first eight rows fade up 8 dp, 30 ms apart, once. */
+class ListEntrance(var open: Boolean) {
+    private var rows = 0
+
+    /** This row's place in the entrance, or null when it arrives without one. */
+    fun claim(): Int? = if (open && rows < 8) rows++ else null
+}
+
+val LocalListEntrance = staticCompositionLocalOf<ListEntrance?> { null }
+
+/** Provides [LocalListEntrance] to one screen; a screen returned to does not play it again. */
+@Composable
+fun ProvideListEntrance(content: @Composable () -> Unit) {
+    var played by rememberSaveable { mutableStateOf(false) }
+    val entrance = remember { ListEntrance(open = !played) }
+    LaunchedEffect(Unit) {
+        delay(500)
+        entrance.open = false
+        played = true
+    }
+    CompositionLocalProvider(LocalListEntrance provides entrance, content = content)
+}
+
+@Composable
+fun Modifier.enterStagger(): Modifier {
+    val entrance = LocalListEntrance.current
+    val place = remember { entrance?.claim() } ?: return this
+    if (!motionEnabled()) return this
+    val shown = remember { Animatable(0f) }
+    LaunchedEffect(Unit) {
+        delay(place * 30L)
+        shown.animateTo(1f, tween(200, easing = LinearOutSlowInEasing))
+    }
+    return graphicsLayer {
+        alpha = shown.value
+        translationY = (1f - shown.value) * 8.dp.toPx()
+    }
+}
+
+/** The scheme's spring for full-screen movement. */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+fun <T> slowSpatial(): FiniteAnimationSpec<T> = MaterialTheme.motionScheme.slowSpatialSpec()

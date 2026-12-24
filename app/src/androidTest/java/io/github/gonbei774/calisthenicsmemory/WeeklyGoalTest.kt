@@ -21,7 +21,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/** The weekly goal is set in Settings and Today counts the week against it (ADR 0005, decision 6). */
+/** The weekly goal is set in Settings and Today counts the week against it. */
 @RunWith(AndroidJUnit4::class)
 class WeeklyGoalTest {
     @get:Rule(order = 0)
@@ -51,8 +51,8 @@ class WeeklyGoalTest {
     }
 
     @Test
-    fun onlyTwoToSixDaysAreKept() {
-        prefs.setWeeklyGoal(7)
+    fun onlyOneToSevenDaysAreKept() {
+        prefs.setWeeklyGoal(8)
         assertNull(prefs.weeklyGoal())
         prefs.setWeeklyGoal(6)
         assertEquals(6, prefs.weeklyGoal())

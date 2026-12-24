@@ -1,9 +1,11 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.program
 
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onNodeWithText
-import io.github.gonbei774.calisthenicsmemory.data.Exercise
+import androidx.compose.ui.test.onNodeWithContentDescription
 import io.github.gonbei774.calisthenicsmemory.data.ProgramWorkoutSet
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.EmptyCounts
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.LiveSetRow
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.SetFields
 import io.github.gonbei774.calisthenicsmemory.ui.theme.CalisthenicsMemoryTheme
 import org.junit.Rule
 import org.junit.Test
@@ -24,9 +26,9 @@ class ProgramResultSetNumberTest {
         val set = ProgramWorkoutSet(exerciseIndex = 0, setNumber = 1, side = null, targetValue = 8, intervalSeconds = 0, roundNumber = 2, totalRounds = 3)
         compose.setContent {
             CalisthenicsMemoryTheme {
-                ProgramBilateralSetItem(number = set.roundNumber, set = set, exercise = Exercise(id = 1, name = "Pull-up", type = "Dynamic"))
+                LiveSetRow(set.roundNumber, set, null, SetFields(dynamic = true), EmptyCounts())
             }
         }
-        compose.onNodeWithText("Set 2").assertExists()
+        compose.onNodeWithContentDescription("Set 2").assertExists()
     }
 }

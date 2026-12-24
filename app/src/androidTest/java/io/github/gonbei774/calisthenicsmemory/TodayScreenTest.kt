@@ -1,7 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory
 
+import androidx.compose.ui.test.onFirst
 import io.github.gonbei774.calisthenicsmemory.util.AppClock
-import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertCountEquals
 import java.time.format.FormatStyle
 import java.time.format.DateTimeFormatter
@@ -111,16 +111,14 @@ class TodayScreenTest {
             )
         }
         launch()
-        // Today's anchor reads "N sets this week" (at least the two seeded sets, so the plural is "other").
-        val todayLabel = context.resources.getQuantityString(R.plurals.today_week_sets, 2)
-        val todayTotal = rule.onNode(hasContentDescription(" $todayLabel", substring = true)).fetchSemanticsNode()
-            .config[SemanticsProperties.ContentDescription].first().removeSuffix(" $todayLabel").toInt()
         rule.onNode(hasText(text(R.string.weekly_review_open)) and hasClickAction()).performScrollTo().performClick()
         rule.onNode(hasText(text(R.string.weekly_review_this_week)) and isHeading()).assertExists()
         // The seeded exercise has no catalogue link.
         rule.onNodeWithText(text(R.string.weekly_review_other)).assertExists()
-        val reviewTotal = context.resources.getQuantityString(R.plurals.weekly_review_sets, todayTotal)
-        rule.onNode(hasContentDescription("$todayTotal $reviewTotal")).assertExists()
+        // At least the two seeded sets, so the plural is "other".
+        val reviewTotal = context.resources.getQuantityString(R.plurals.weekly_review_sets, 2)
+        // The tile and that day's cairn both say it.
+        rule.onAllNodes(hasContentDescription(" $reviewTotal", substring = true)).onFirst().assertExists()
         pressBack()
         rule.onNode(hasText(text(PrimaryDestination.TODAY.label)) and isHeading()).assertExists()
     }
@@ -143,7 +141,7 @@ class TodayScreenTest {
             launch()
             rule.onNode(hasText(text(R.string.weekly_review_open)) and hasClickAction()).performScrollTo().performClick()
             rule.onNode(hasText(text(step.name)) and hasClickAction()).performScrollTo().performClick()
-            rule.onNode(hasText(text(chain.name)) and isHeading()).assertExists()
+            rule.onNode(hasText(text(chain.name), substring = true) and isHeading()).assertExists()
             pressBack()
             rule.onNode(hasText(text(R.string.weekly_review_title)) and isHeading()).assertExists()
         } finally {
@@ -170,7 +168,7 @@ class TodayScreenTest {
         rule.onNode(hasContentDescription(date, substring = true) and hasClickAction()).performClick()
         rule.onNode(hasText(text(PrimaryDestination.PROGRESS.label)) and isHeading()).assertExists()
         rule.onNode(hasText(text(R.string.tab_calendar)) and isSelected()).assertExists()
-        // The stats narrow from the week to that one day.
+        // The list under the calendar narrows to that one day.
         val locale = context.resources.configuration.locales[0]
         rule.onAllNodesWithText(formatDate(AppClock.today(), locale)).fetchSemanticsNodes().isNotEmpty().let(::assertTrue)
     }

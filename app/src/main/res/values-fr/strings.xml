@@ -48,10 +48,6 @@
     <string name="no_records_for_exercise">Aucun enregistrement pour cet exercice</string>
     <string name="target_display">Objectif : %1$s × %2$s</string>
     <string name="target_display_unilateral">Objectif : %1$s × %2$s (par côté)</string>
-    <string name="right">Droit</string>
-    <string name="left">Gauche</string>
-    <string name="right_value_short">D : %1$d %2$s</string>
-    <string name="left_value_short">G : %1$d %2$s</string>
     <string name="side_values_short">D%1$d G%2$d</string>
     <string name="set_number_format">Série %d</string>
     <string name="date_format">Date : %s</string>
@@ -89,7 +85,6 @@
     <string name="unit_seconds">sec.</string>
     <!-- Challenge Screen -->
     <string name="no_exercises_available">Aucun exercice disponible</string>
-    <string name="no_exercises_in_period">Aucun exercice effectué dans %s</string>
     <!-- Settings Screen -->
     <string name="data_management">Vos données</string>
     <string name="data_last_backup">Dernière sauvegarde</string>
@@ -98,8 +93,6 @@
     <string name="export_data">Exporter les Données</string>
     <string name="import_data">Restaurer une sauvegarde</string>
     <string name="restore_from_backup">Restaurer depuis une Sauvegarde</string>
-    <string name="warning_title">Avertissement</string>
-    <string name="import_warning">La restauration remplace toutes les données actuelles.</string>
     <string name="import_data_preview_title">Restaurer une sauvegarde</string>
     <string name="file_name">Nom du Fichier</string>
     <string name="data_contents">Contenu des Données</string>
@@ -141,7 +134,6 @@
     <string name="target_reps_label">Répétitions Objectif</string>
     <string name="target_duration_label">Durée Objectif (sec.)</string>
     <string name="start_workout">Démarrer</string>
-    <string name="skip_button">Passer</string>
     <string name="set_format">Série %1$d/%2$d</string>
     <string name="set_format_with_side">Série %1$d/%2$d - %3$s</string>
     <string name="side_right">Droit</string>
@@ -152,7 +144,6 @@
     <string name="spoken_cue_work">Effort, %1$s</string>
     <string name="spoken_cues_setting">Annonces vocales</string>
     <string name="spoken_cues_description">Annonce à voix haute la série et le temps de repos, dans la langue de l\'appli, avec la voix de votre téléphone.</string>
-    <string name="spoken_cues_test">Tester la voix</string>
     <string name="spoken_cues_no_voice">Votre téléphone n\'a pas de voix hors ligne pour cette langue, les annonces restent donc muettes. Les bips continuent.</string>
     <string name="spoken_cues_voice_settings">Réglages vocaux</string>
     <string name="spoken_duration_min_sec">%1$s %2$s</string>
@@ -173,17 +164,13 @@
     <string name="skip_exercise_button">Passer l\'exercice</string>
     <string name="next_set_format">Suivant : Série %1$d/%2$d</string>
     <string name="next_set_format_with_side">Suivant : Série %1$d/%2$d - %3$s</string>
-    <string name="minus_10sec">-10 sec.</string>
-    <string name="plus_10sec">+10 sec.</string>
+    <string name="minus_15sec">-15 sec.</string>
+    <string name="plus_15sec">+15 sec.</string>
     <string name="comment_label">Commentaire</string>
     <string name="record_workout">Enregistrer</string>
-    <string name="set_number">Série %d</string>
     <string name="skipped_label">Passé</string>
-    <string name="set_label">Série %d</string>
     <string name="right_colon">Droit :</string>
     <string name="left_colon">Gauche :</string>
-    <string name="reps_input">Répétitions</string>
-    <string name="seconds_input">Secondes</string>
     <!-- Level display -->
     <string name="level_format">Difficulté %d</string>
     <string name="difficulty_label">Difficulté</string>
@@ -228,7 +215,7 @@
     <string name="right_short">Droit</string>
     <string name="left_short">Gauche</string>
     <string name="best_record">Meilleur</string>
-    <string name="exercise_recent_days">Derniers jours</string>
+    <string name="exercise_recent_days">Séances récentes</string>
     <string name="exercise_personal_bests">Records personnels</string>
     <!-- CSV Import/Export -->
     <string name="csv_export_success">%1$s exporté : %2$s</string>
@@ -273,7 +260,6 @@
     <string name="add_to_favorites">Ajouter aux favoris</string>
     <string name="remove_from_favorites">Retirer des favoris</string>
     <!-- Language Settings -->
-    <string name="section_language">Langue</string>
     <string name="language_setting">Langue</string>
     <string name="current_language">Actuelle : %s</string>
     <!-- Open Source Licenses -->
@@ -289,9 +275,8 @@
     <string name="backup_failed">Échec de la sauvegarde</string>
     <!-- Auto-fill Settings -->
     <string name="settings_prefill_previous">Partir de la dernière séance</string>
-    <string name="settings_prefill_previous_description">Les nouveaux entraînements et saisies reprennent les séries et valeurs de la dernière fois</string>
+    <string name="settings_prefill_previous_description">Les exercices seuls et les saisies reprennent les valeurs de la dernière fois ; les programmes les proposent à la demande</string>
     <!-- Workout Settings -->
-    <string name="section_workout_settings">Entraînement</string>
     <string name="start_countdown_setting">Compte à Rebours de Départ</string>
     <string name="set_interval_setting">Repos par défaut entre les séries</string>
     <string name="set_interval_note">Utilisé quand un exercice n’a pas son propre temps de repos.</string>
@@ -311,9 +296,6 @@
     <string name="distance_input_label">Distance (cm)</string>
     <string name="weight_input_label">Poids (kg)</string>
     <string name="assistance_input_label">Assistance (kg)</string>
-    <string name="distance_display_format">%d cm</string>
-    <string name="weight_display_format">%.1f kg</string>
-    <string name="assistance_display_format">-%.1f kg</string>
     <!-- Distance Graph -->
     <string name="invert">Inverser</string>
     <string name="legend_reps">Rép.</string>
@@ -330,7 +312,6 @@
     <!-- Apply Exercise Settings Button -->
     <string name="apply_exercise_settings">Appliquer les Paramètres de l\'Exercice</string>
     <!-- App Info Section -->
-    <string name="section_app_info">À propos</string>
     <string name="app_description">Application d\'enregistrement d\'entraînement au poids du corps</string>
     <string name="app_version">Version</string>
     <string name="whats_new_title">Nouveautés</string>
@@ -357,9 +338,7 @@
     <string name="flash_notification_setting">Flash avec les sons</string>
     <string name="flash_notification_description">La lampe torche clignote à chaque son de l’entraînement</string>
     <string name="keep_screen_on_setting">Garder l\'écran allumé</string>
-    <string name="keep_screen_on_description">Garder l\'écran allumé pendant l\'entraînement pour voir le compte à rebours</string>
     <string name="set_done_vibration_setting">Vibrer quand une série est terminée</string>
-    <string name="set_done_vibration_description">Une courte vibration confirme chaque série terminée</string>
     <string name="countdown_vibration_setting">Vibrer avec les bips du compte à rebours</string>
     <string name="countdown_vibration_description">Chacun des trois derniers bips et le signal de départ vibrent aussi. Suit le réglage de vibration tactile du téléphone.</string>
     <!-- To Do Screen -->
@@ -392,7 +371,6 @@
     <string name="body_weight_import_kg_note">Les poids sont lus en kilogrammes. Si openScale utilise les lb ou les st, passez-le en kg avant d\'exporter.</string>
     <string name="body_weight_import_undo">Annuler le dernier import (%1$d)</string>
     <string name="csv_not_recognised">Ce fichier n\'est pas un CSV de groupes, d\'exercices, d\'enregistrements ou de poids de corps</string>
-    <string name="todo_empty">Votre liste à faire est vide</string>
     <string name="todo_deleted">Tâche supprimée</string>
     <string name="todo_drag_to_reorder">Glisser pour réorganiser</string>
     <string name="todo_choose_mode">Choisir le mode</string>
@@ -409,7 +387,6 @@
     <string name="todo_tab_groups">Groupes</string>
     <string name="todo_add_items">Ajouter des éléments</string>
     <string name="todo_change_item">Changer d’élément</string>
-    <string name="todo_select">Sélectionner</string>
     <string name="todo_select_done">Terminé</string>
     <string name="todo_no_groups">Aucun groupe pour l’instant</string>
     <string name="todo_repeat_title">Répéter</string>
@@ -459,6 +436,8 @@
     <string name="program_rotation_add">Ajouter à la rotation</string>
     <string name="program_rotation_remove">Retirer de la rotation</string>
     <string name="program_rotation_place">%1$d sur %2$d dans la rotation</string>
+    <string name="program_rotation_heading">Rotation</string>
+    <string name="program_rotation_others">Hors de la rotation</string>
     <string name="today_rotation_next">Prochain dans votre rotation</string>
     <string name="print_sheet_date">Imprimé le %s</string>
     <string name="print_unavailable">Ce téléphone n\'a pas de service d\'impression</string>
@@ -492,32 +471,23 @@
     <string name="program_start">Démarrer</string>
     <string name="exercise_settings">Paramètres de l\'exercice</string>
     <string name="sets_label">Séries</string>
-    <string name="get_ready">Préparez-vous</string>
     <string name="program_use_program">Programme</string>
     <string name="program_use_challenge">Exercice</string>
     <string name="program_use_previous">Précédent</string>
     <!-- Exit Workout Confirmation -->
-    <string name="exit_workout_title">Quitter l\'entraînement ?</string>
+    <string name="exit_workout_title">Abandonner l’entraînement ?</string>
     <string name="exit_workout_message">Les séries non enregistrées seront perdues.</string>
-    <string name="exit_workout_confirm">Quitter</string>
-    <string name="workout_paused">Entraînement en pause</string>
     <string name="keep_training">Continuer l’entraînement</string>
     <!-- Discard Result Confirmation -->
     <!-- Missing keys -->
-    <string name="interval_short">Repos :</string>
-    <string name="sets_label_short">Séries :</string>
     <string name="unit_seconds_short">s</string>
     <string name="new_program">Nouveau programme</string>
-    <string name="start_countdown">Compte à rebours de départ</string>
     <string name="timer_mode_on_description">Une série se termine quand vous atteignez l’objectif</string>
     <string name="timer_mode_off_description">Terminez chaque série vous-même</string>
     <string name="record_weight_for_graph">Enregistrer le poids pour cet exercice</string>
-    <string name="complete_with_time">Terminer (%ds)</string>
     <string name="previous_value_format">Précédent : %s</string>
     <string name="program_result_zero_warning">Les séries à 0 sont enregistrées comme passées et n\'apparaissent pas dans l\'historique.</string>
     <!-- Sound Settings (Program Confirm) -->
-    <string name="dynamic_count_sound_label">Minuteur de rép.</string>
-    <string name="dynamic_count_sound_description">Compte les rép. à votre rythme, avec un son à chacune. Désactivé : comptez avec − et +</string>
     <string name="isometric_interval_sound_label">Son pendant les séries chronométrées</string>
     <string name="isometric_interval_sound_description">Un bip court toutes les quelques secondes pendant une série chronométrée</string>
     <!-- Auto Mode -->
@@ -570,8 +540,6 @@
     <!-- Exercise Description -->
     <string name="description_optional">Description (Optionnel)</string>
     <!-- Theme Settings -->
-    <string name="section_theme">Apparence</string>
-    <string name="section_week">Semaine et suggestions</string>
     <string name="theme_setting">Thème</string>
     <string name="current_theme">Actuel : %s</string>
     <string name="theme_system">Suivre le système</string>
@@ -609,17 +577,13 @@
     <string name="interval_round_format">Tour %1$d / %2$d</string>
     <string name="interval_round_complete_format">Tour %d terminé</string>
     <string name="interval_next">Suivant</string>
-    <string name="next_exercise_format">Suivant : %1$s</string>
     <string name="interval_next_round">Tour suivant</string>
-    <string name="interval_stop">Arrêter</string>
     <string name="interval_complete_title">Terminé</string>
     <string name="interval_ended_title">Terminé</string>
     <string name="interval_partial_format">%1$s + %2$s</string>
     <string name="interval_partial_note">(Arrêté en avance)</string>
     <string name="interval_exercises_done">Exercices</string>
     <string name="interval_save_and_finish">Enregistrer et terminer</string>
-    <string name="interval_exit_confirm_title">Arrêter l\'entraînement ?</string>
-    <string name="interval_exit_confirm_message">Arrêter l\'entraînement d\'intervalle en cours ?</string>
     <string name="interval_comment_label">Commentaire</string>
     <string name="interval_comment_placeholder">Comment s\'est passé votre entraînement ?</string>
     <string name="interval_unsaved_title">Enregistrement non sauvegardé</string>
@@ -753,15 +717,15 @@
     <string name="library_exercises">Exercices et groupes</string>
     <string name="workout_count_decrease">Un de moins</string>
     <string name="workout_count_increase">Un de plus</string>
-    <string name="workout_set_done">Série %1$d terminée</string>
     <string name="backup_last">Dernière sauvegarde : %1$s</string>
     <string name="backup_never">Aucune sauvegarde pour l’instant</string>
     <string name="backup_reminder">Votre entraînement n’est que sur ce téléphone, et il n’y a pas de sauvegarde récente.</string>
-    <string name="record_mixed_title">Quelles séries enregistrer ?</string>
-    <string name="record_mixed_message">Certaines séries sont cochées comme faites (%1$d sur %2$d avec des valeurs). Enregistrer toutes les séries renseignées, ou seulement celles cochées ?</string>
-    <string name="record_all_sets">Tout enregistrer (%1$d)</string>
-    <string name="record_only_done_sets">Cochées seulement (%1$d)</string>
     <string name="program_no_exercises">Aucun exercice pour l’instant</string>
+    <plurals name="workout_count">
+        <item quantity="one">%d séance</item>
+        <item quantity="many">%d séances</item>
+        <item quantity="other">%d séances</item>
+    </plurals>
     <plurals name="set_count">
         <item quantity="one">%d série</item>
         <item quantity="many">%d de séries</item>
@@ -775,16 +739,9 @@
     <string name="summary_sets">Séries</string>
     <string name="summary_reps">Répétitions</string>
     <string name="summary_hold">Temps</string>
-    <string name="summary_time">Durée</string>
     <string name="summary_last_time">La dernière fois : %1$s</string>
-    <string name="summary_new_best">Nouveau record : %1$s, %2$s</string>
     <string name="summary_done">Terminé</string>
     <!-- The label after the week's set count on Today; the number is shown separately. -->
-    <plurals name="today_week_sets" tools:ignore="ImpliedQuantity">
-        <item quantity="one">série cette semaine</item>
-        <item quantity="many">de séries cette semaine</item>
-        <item quantity="other">séries cette semaine</item>
-    </plurals>
     <!-- A day in Today's week strip, read by screen readers: the full date, then that it was trained. -->
     <string name="today_day_trained">%1$s : entraînement fait</string>
     <string name="today_day_planned">%1$s : prévu</string>
@@ -793,12 +750,6 @@
     <string name="last_done_today">Fait aujourd\'hui</string>
     <!-- Logging several exercises as one past workout. -->
     <string name="record_add_exercise">Ajouter un autre exercice</string>
-    <string name="record_in_this_workout">Dans cet entraînement</string>
-    <plurals name="record_save_exercises">
-        <item quantity="one">Enregistrer %d exercice</item>
-        <item quantity="many">Enregistrer %d d\'exercices</item>
-        <item quantity="other">Enregistrer %d exercices</item>
-    </plurals>
     <!-- Restoring the raw database from a recovery file. -->
     <string name="recovery_restore_button">Restaurer depuis un fichier de récupération</string>
     <string name="recovery_restore_title">Remplacer vos données ?</string>
@@ -829,7 +780,7 @@
     <string name="placement_confirm">Ajouter mes étapes de départ</string>
     <string name="guide_page_position">Page %1$d sur %2$d</string>
     <string name="guide_welcome_title">Bienvenue dans Kalimory</string>
-    <string name="guide_welcome_body">Un endroit calme pour planifier, réaliser et garder la trace de vos entraînements au poids du corps. Pas de compte, rien en ligne : vos séances restent sur ce téléphone.</string>
+    <string name="guide_welcome_body">Planifiez, réalisez et gardez la trace de vos entraînements au poids du corps. Pas de compte, rien en ligne : vos séances restent sur ce téléphone.</string>
     <string name="guide_places_title">Quatre espaces</string>
     <string name="guide_place_today">Votre semaine en un coup d’œil, la suite, et tous les moyens de lancer une séance.</string>
     <string name="guide_place_climb">Vos progressions, étape par étape, et le catalogue d’exercices.</string>
@@ -883,7 +834,6 @@
     <string name="catalogue_how_to">Comment le faire</string>
     <string name="catalogue_builds_on">S\'appuie sur</string>
     <string name="catalogue_follow">Suivre cette progression</string>
-    <string name="catalogue_follow_description">L\'afficher dans Progressions et dans les suggestions d\'Aujourd\'hui</string>
     <string name="standard_reps">%1$d × %2$d</string>
     <string name="standard_seconds">%1$d × %2$d s</string>
     <string name="muscle_abdominals">Abdos</string>
@@ -930,18 +880,11 @@
         <item quantity="other">%d exercices</item>
         <item quantity="many">%d exercices</item>
     </plurals>
-    <plurals name="complete_reps">
-        <item quantity="one">Terminer (%d rép.)</item>
-        <item quantity="other">Terminer (%d rép.)</item>
-        <item quantity="many">Terminer (%d rép.)</item>
-    </plurals>
     <string name="theme_system_short">Système</string>
     <string name="add_exercise_to_group">Ajouter un exercice au groupe</string>
     <string name="add_extra_set_button">Ajouter une série</string>
     <string name="add_extra_set_confirm">Ajouter</string>
     <string name="add_extra_set_title">Ajouter une série</string>
-    <string name="challenge_best">Meilleure séance</string>
-    <string name="challenge_target_label">Objectif</string>
     <string name="delete_exercise_confirm_title">Supprimer « %s » ?</string>
     <string name="delete_exercise_in_use">Cet exercice est utilisé :</string>
     <string name="delete_exercise_record_count">Enregistrements supprimés : %d</string>
@@ -958,27 +901,11 @@
     <string name="program_use_previous_desc">Utilise les valeurs de votre dernière séance (sinon celles du programme)</string>
     <string name="program_use_program_desc">Utilise les séries et objectifs définis dans le programme</string>
     <string name="program_validation_missing_sets">Certains exercices n’ont pas de séries</string>
-    <string name="record_confirm_title">Enregistrer cette série ?</string>
-    <string name="record_done_count">%1$d/%2$d</string>
-    <string name="record_set_to_target">Mettre à l\'objectif (%1$d %2$s)</string>
     <string name="rep_pace_format">Rythme : %d s / rép.</string>
-    <string name="save_and_exit_button">Enregistrer et quitter</string>
-    <string name="set_complete_button">Terminer la série %1$d</string>
-    <string name="set_done_label">Terminée</string>
     <string name="status_complete">Terminé</string>
-    <string name="set_now_badge">Maintenant</string>
-    <string name="set_status_check_desc">État de la série</string>
-    <string name="set_uncheck_desc">Marquer la série comme non faite</string>
     <string name="stat_previous_label">Précédent</string>
     <string name="stat_target_label">Objectif</string>
-    <string name="stats_exercise_count">Exercices</string>
-    <string name="stats_total_intervals">Total des intervalles</string>
-    <string name="stats_total_min_sec_format">%1$d min %2$d s</string>
     <string name="stats_total_minutes_format">%d min</string>
-    <string name="stats_total_reps">Total des répétitions</string>
-    <string name="stats_total_seconds_format">%d s</string>
-    <string name="stats_total_sets">Total des séries</string>
-    <string name="stats_total_time">Durée totale</string>
     <string name="unit_cm">cm</string>
     <string name="unit_kg">kg</string>
     <string name="workout_label_assistance">Assistance</string>
@@ -987,10 +914,6 @@
     <string name="workout_label_rep_duration">Durée par répétition</string>
     <string name="workout_label_start_countdown">Compte à rebours</string>
     <string name="workout_label_weight">Charge</string>
-    <string name="workout_optional_tag">Facultatif</string>
-    <string name="workout_section_load">Charge et distance</string>
-    <string name="workout_section_target">Objectif</string>
-    <string name="workout_section_timer">Minuteur</string>
     <plurals name="loop_round_count">
         <item quantity="one">%d tour</item>
         <item quantity="many">%d tours</item>
@@ -1050,11 +973,6 @@
         <item quantity="many">%1$d / %2$d d’exercices</item>
         <item quantity="other">%1$d / %2$d exercices</item>
     </plurals>
-    <plurals name="challenge_clear_days">
-        <item quantity="one">%1$d/%2$d jour réussi</item>
-        <item quantity="many">%1$d/%2$d de jours réussis</item>
-        <item quantity="other">%1$d/%2$d jours réussis</item>
-    </plurals>
     <plurals name="change_format">
         <item quantity="one">%+d série</item>
         <item quantity="many">%+d de séries</item>
@@ -1090,7 +1008,7 @@
         <item quantity="many">%d rép.</item>
         <item quantity="other">%d rép.</item>
     </plurals>
-    <!-- Workout editor (ADR 0009) -->
+    <!-- Workout editor -->
     <string name="workout_edit_title">Modifier l’entraînement</string>
     <string name="workout_edit_add_set">Ajouter une série</string>
     <string name="workout_edit_add_exercise">Ajouter un exercice</string>
@@ -1138,21 +1056,19 @@
     <string name="weekly_review_intervals">Intervalles</string>
     <string name="weekly_review_intervals_detail">Chaque intervalle de travail compte comme une série</string>
     <string name="weekly_review_reference">Le repère indique 10 séries par semaine. Dans une revue de 15 études sur l\'entraînement avec charges, plus de séries par semaine allaient de pair avec une croissance musculaire plus importante, et les groupes faisant 10 séries ou plus par muscle ont le plus progressé (Schoenfeld et al., 2017).</string>
-    <string name="weekly_review_empty">Aucune série enregistrée cette semaine</string>
+    <string name="weekly_review_empty">Une semaine calme. Le repos fait partie de l’entraînement.</string>
     <string name="weekly_review_bests">Nouveaux records</string>
     <string name="weekly_review_best">%1$s, avant %2$s</string>
     <string name="weekly_review_steps">Étapes maîtrisées</string>
-    <!-- Warm-up sets (ADR 0012) -->
+    <!-- Warm-up sets -->
     <string name="settings_warm_up_sets">Séries d\'échauffement</string>
     <string name="settings_warm_up_sets_description">Marquez des séries comme échauffement. Elles restent dans votre historique et ne comptent pas dans les totaux, les records ni les progressions.</string>
     <string name="set_warm_up">Échauffement</string>
-    <!-- Effort per set (ADR 0012) -->
+    <!-- Effort per set -->
     <string name="settings_effort">Effort par série</string>
     <string name="settings_effort_description">Après une série, notez ce qu\'il vous restait : les répétitions encore possibles, ou combien de temps de plus vous auriez pu continuer.</string>
     <string name="effort_question_reps">Combien de répétitions de plus auriez-vous pu faire ?</string>
     <string name="effort_question_hold">Combien de temps de plus auriez-vous pu continuer ?</string>
-    <string name="effort_reps_none">Aucune</string>
-    <string name="effort_reps_four_or_more">4 ou plus</string>
     <string name="effort_no_reps_left">Aucune répétition en réserve</string>
     <plurals name="effort_reps_left">
         <item quantity="one">%d répétition en réserve</item>
@@ -1166,7 +1082,7 @@
     <string name="effort_hold_2">Un peu</string>
     <string name="effort_hold_3">Assez</string>
     <string name="effort_hold_4">Beaucoup</string>
-    <!-- Body map (ADR 0011) -->
+    <!-- Body map -->
     <string name="body_map_title">Carte du corps</string>
     <string name="body_map_open">Carte du corps</string>
     <string name="year_title">Année</string>
@@ -1379,4 +1295,98 @@
         <item quantity="many">Jours %1$s sur %2$d</item>
         <item quantity="other">Jours %1$s sur %2$d</item>
     </plurals>
+    <string name="settings_tap_number">Toucher le nombre pour compter</string>
+    <string name="settings_tap_number_description">Quand vous comptez les répétitions vous-même, un appui sur le grand nombre en ajoute une et un appui long en retire une</string>
+    <string name="settings_breathing_guide">Guide de respiration pendant le repos</string>
+    <string name="settings_breathing_guide_description">Un anneau doux du minuteur de repos se gonfle et se relâche pour ralentir votre souffle</string>
+    <string name="workout_leave_title">Quitter l’entraînement ?</string>
+    <string name="workout_options">Options de l’entraînement</string>
+    <string name="save_and_leave_button">Enregistrer et quitter</string>
+    <string name="workout_discard">Abandonner l’entraînement</string>
+    <string name="workout_sound">Son</string>
+    <string name="workout_save_set">Enregistrer la série</string>
+    <string name="workout_cue">Consigne</string>
+    <string name="workout_personal_best">Record personnel · %1$s (avant %2$s)</string>
+    <string name="workout_of_target">sur %1$s</string>
+    <string name="workout_skip_countdown">Passer le compte à rebours</string>
+    <string name="workout_skip_rest">Passer le repos</string>
+    <string name="workout_finish">Terminer</string>
+    <string name="summary_share">Partager</string>
+    <string name="workout_change_next">Ensuite</string>
+    <string name="workout_start_named">Commencer %1$s</string>
+    <string name="today_all_done">Beau travail. Reposez-vous bien.</string>
+    <string name="library_group_training">Votre entraînement</string>
+    <string name="library_group_discover">Découvrir</string>
+    <string name="library_group_app">Application</string>
+    <string name="exercise_add_to_program">Ajouter à un programme</string>
+    <string name="exercise_notes">Notes</string>
+    <string name="progressions_ready_heading">Prêt pour l\'étape suivante (%1$d)</string>
+    <string name="weekly_review_days_label">Jours</string>
+    <string name="weekly_review_more" tools:ignore="PluralsCandidate">%1$d de plus que la semaine dernière</string>
+    <string name="weekly_review_fewer" tools:ignore="PluralsCandidate">%1$d de moins que la semaine dernière</string>
+    <string name="weekly_review_same">Comme la semaine dernière</string>
+    <string name="contrast_setting">Contraste</string>
+    <string name="contrast_setting_description">Contraste des couleurs : standard, moyen ou élevé</string>
+    <string name="contrast_standard">Standard</string>
+    <string name="contrast_medium">Moyen</string>
+    <string name="contrast_high">Élevé</string>
+    <string name="reduce_motion_setting">Réduire les animations</string>
+    <string name="reduce_motion_description">Fige les animations, quel que soit le réglage du système</string>
+    <string name="tour_new_look_title">Un nouveau look</string>
+    <string name="tour_new_look_what">Kalimory a un nouveau look : un anneau de braise chaud pour l\'effort, un anneau glacier froid pour le repos et une pierre de plus sur le cairn à chaque série.</string>
+    <string name="tour_new_look_how">L\'écran d\'entraînement, Aujourd\'hui, Progression, Suivi et Bibliothèque ont été refaits avec les mêmes données et les mêmes fonctions. Les réglages ont de nouvelles options Contraste et Réduire les animations.</string>
+    <string name="tour_new_look_use">Ouvrez un entraînement et regardez l\'anneau se remplir. Choisissez Contraste ou Réduire les animations dans les réglages, sous Thème.</string>
+    <string name="catalogue_clear_filters">Effacer les filtres</string>
+    <string name="body_weight_chart_latest">Dernier : %1$s %2$s</string>
+    <string name="body_weight_chart_summary">Le poids est passé de %1$s à %2$s %3$s</string>
+    <string name="record_save_workout">Enregistrer la séance</string>
+    <string name="record_add_set_to_save">Ajoutez une série pour enregistrer</string>
+    <string name="body_weight_step_down">Diminuer de 0,1 kg</string>
+    <string name="body_weight_step_up">Augmenter de 0,1 kg</string>
+    <string name="chart_title_reps">Répétitions par jour</string>
+    <string name="chart_title_hold">Durée de maintien par jour</string>
+    <string name="chart_title_volume">Volume par jour</string>
+    <string name="chart_title_assistance">Assistance par jour</string>
+    <string name="chart_title_weight">Charge la plus lourde par jour</string>
+    <string name="chart_latest">Dernier : %1$s, %2$s</string>
+    <string name="picker_recent">Récents</string>
+    <string name="challenge_best_of_target">Meilleur %1$s sur %2$s</string>
+    <string name="new_exercise">Nouvel exercice</string>
+    <string name="settings_group_look">Apparence</string>
+    <string name="settings_group_training">Entraînement</string>
+    <string name="settings_group_cues">Signaux</string>
+    <string name="settings_group_help">Aide</string>
+    <string name="settings_group_about">À propos</string>
+    <string name="unit_rep">rép.</string>
+    <string name="todo_done_today">Fait aujourd’hui</string>
+    <string name="todo_next_date">Prochaine fois : %1$s</string>
+    <string name="year_no_training">Aucun entraînement</string>
+    <string name="year_week_of">Semaine du %1$s</string>
+    <plurals name="year_legend_sets">
+        <item quantity="one">%1$s série</item>
+        <item quantity="many">%1$s séries</item>
+        <item quantity="other">%1$s séries</item>
+    </plurals>
+    <string name="calendar_previous_month">Mois précédent</string>
+    <string name="calendar_next_month">Mois suivant</string>
+    <string name="chart_previous_period">Période précédente</string>
+    <string name="days_ago_short">%1$s j</string>
+    <string name="workout_reps_in_set">Répétitions de cette série</string>
+    <string name="workout_seconds_in_set">Secondes de cette série</string>
+    <string name="workout_more_options">Plus d’options</string>
+    <string name="workout_counting">Comptage</string>
+    <string name="workout_counting_tap">Toucher</string>
+    <string name="workout_counting_timer">Minuteur</string>
+    <string name="workout_counting_simple">Simple</string>
+    <string name="move_up">Monter</string>
+    <string name="move_down">Descendre</string>
+    <string name="empty_program_body">Un programme enchaîne des exercices en une seule séance.</string>
+    <string name="empty_interval_body">Les intervalles alternent effort et repos avec un minuteur.</string>
+    <string name="empty_todo_title">Rien de prévu</string>
+    <string name="empty_todo_body">Ajoutez ce que vous voulez travailler, et quand.</string>
+    <string name="empty_exercise_body">Ajoutez vos exercices pour commencer à les noter.</string>
+    <string name="empty_weight_title">Pas encore de poids corporel</string>
+    <string name="chain_title">Progression : %1$s</string>
+    <string name="record_set_to_target">Mettre à l\'objectif (%1$d %2$s)</string>
+    <string name="reduce_motion_system_off">Les animations sont désactivées sur votre téléphone, Kalimory reste donc immobile. Vérifiez « Supprimer les animations » et l’économiseur de batterie dans les paramètres du téléphone.</string>
 </resources>

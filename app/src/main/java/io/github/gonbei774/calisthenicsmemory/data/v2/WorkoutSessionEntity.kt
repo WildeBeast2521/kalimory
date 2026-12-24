@@ -5,7 +5,7 @@ import androidx.room.Index
 import androidx.room.PrimaryKey
 
 /**
- * One workout (ADR 0002). [sourceTemplateId] names the program or interval program it
+ * One workout. [sourceTemplateId] names the program or interval program it
  * came from, interpreted by [sourceType]; it is deliberately not a foreign key, so
  * deleting a template never deletes history. [sourceNameSnapshot] keeps what was run.
  */

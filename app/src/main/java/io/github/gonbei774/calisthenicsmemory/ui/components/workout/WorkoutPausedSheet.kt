@@ -1,51 +1,71 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.workout
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.ConfirmDeleteDialog
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import io.github.gonbei774.calisthenicsmemory.R
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.AppSheet
-import io.github.gonbei774.calisthenicsmemory.ui.theme.Sizes
-import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalButton
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalDestructiveButton
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalSheet
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalSwitchRow
+import io.github.gonbei774.calisthenicsmemory.ui.design.space.KalSpace
+import io.github.gonbei774.calisthenicsmemory.util.SoundPlayer
 
 /**
- * What the workout's menu button opens: a paused workout with its choices. Keeping on training comes
- * first and is the filled button, since leaving is never the main action; restarting the set (when
- * there is a set to restart) and saving what was done are the quiet ones.
+ * "Leave workout?" and the toolbar's more menu in one sheet (docs/ux.md). Keeping on
+ * training is first and filled, nearest the thumb; the set actions, the sound switch and saving follow, and
+ * discarding is last and destructive. Back opens it too, so the workout is never left silently.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WorkoutPausedSheet(
     onKeepTraining: () -> Unit,
     onSave: () -> Unit,
     onRestartSet: (() -> Unit)? = null,
+    onSkipSet: (() -> Unit)? = null,
+    onSkipExercise: (() -> Unit)? = null,
+    onDiscard: (() -> Unit)? = null,
+    soundPlayer: SoundPlayer? = null,
+    // The top bar's menu opens it as the options; Back opens it as the question about leaving.
+    asOptions: Boolean = false,
 ) {
-    AppSheet(onDismissRequest = onKeepTraining, title = stringResource(R.string.workout_paused)) {
-        Column(
-            Modifier.fillMaxWidth().padding(horizontal = Spacing.l),
-            verticalArrangement = Arrangement.spacedBy(Spacing.m),
-        ) {
-            Button(onClick = onKeepTraining, modifier = Modifier.fillMaxWidth().heightIn(min = Sizes.touch)) {
-                Text(stringResource(R.string.keep_training), style = androidx.compose.material3.MaterialTheme.typography.bodyLarge)
+    KalSheet(onDismiss = onKeepTraining) {
+        Text(stringResource(if (asOptions) R.string.workout_options else R.string.workout_leave_title), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(KalSpace.xs)) {
+            KalButton(stringResource(R.string.keep_training), onKeepTraining, Modifier.fillMaxWidth())
+            if (onRestartSet != null) KalOutlinedButton(stringResource(R.string.retry_set_button), onRestartSet, Modifier.fillMaxWidth())
+            if (onSkipSet != null) KalOutlinedButton(stringResource(R.string.skip_set_button), onSkipSet, Modifier.fillMaxWidth())
+            if (onSkipExercise != null) KalOutlinedButton(stringResource(R.string.skip_exercise_button), onSkipExercise, Modifier.fillMaxWidth())
+            if (soundPlayer != null) {
+                var sound by remember { mutableStateOf(!soundPlayer.muted) }
+                KalSwitchRow(stringResource(R.string.workout_sound), null, sound, { sound = it; soundPlayer.muted = !it })
             }
-            if (onRestartSet != null) {
-                OutlinedButton(onClick = onRestartSet, modifier = Modifier.fillMaxWidth().heightIn(min = Sizes.touch)) {
-                    Text(stringResource(R.string.retry_set_button), style = androidx.compose.material3.MaterialTheme.typography.bodyLarge)
-                }
-            }
-            OutlinedButton(onClick = onSave, modifier = Modifier.fillMaxWidth().heightIn(min = Sizes.touch)) {
-                Text(stringResource(R.string.save_and_exit_button), style = androidx.compose.material3.MaterialTheme.typography.bodyLarge)
-            }
+            KalOutlinedButton(stringResource(R.string.save_and_leave_button), onSave, Modifier.fillMaxWidth())
+            if (onDiscard != null) KalDestructiveButton(stringResource(R.string.workout_discard), onDiscard, Modifier.fillMaxWidth())
         }
-        androidx.compose.foundation.layout.Spacer(Modifier.padding(bottom = Spacing.xl))
     }
+}
+
+/** The question before a workout's sets are thrown away; the same for every kind of workout. */
+@Composable
+fun DiscardWorkoutDialog(onDiscard: () -> Unit, onDismiss: () -> Unit) {
+    ConfirmDeleteDialog(
+        title = stringResource(R.string.exit_workout_title),
+        message = stringResource(R.string.exit_workout_message),
+        onConfirm = { onDiscard() },
+        onDismiss = onDismiss,
+        confirmLabel = stringResource(R.string.workout_discard),
+    )
 }

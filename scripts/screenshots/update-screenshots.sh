@@ -33,7 +33,7 @@ for i in "${!order[@]}"; do
     for theme in light dark; do
         [ -f "$shots/${order[$i]}-$theme.png" ] || { echo "update-screenshots: ${order[$i]}-$theme.png was not drawn" >&2; exit 1; }
     done
-    magick "$shots/${order[$i]}-light.png" -strip "$store/$((i + 1)).png"
+    magick "$shots/${order[$i]}-light.png" -resize '1080x1920!' -strip "$store/$((i + 1)).png"
     for theme in light dark; do
         magick "$shots/${order[$i]}-$theme.png" -resize 540x960 -strip ".github/readme/screens/${order[$i]}-$theme.png"
     done

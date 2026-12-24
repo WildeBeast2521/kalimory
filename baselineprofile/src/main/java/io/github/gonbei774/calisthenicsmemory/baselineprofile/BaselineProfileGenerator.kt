@@ -20,6 +20,7 @@ class BaselineProfileGenerator {
         pressHome()
         startActivityAndWait()
         waitForToday()
+        openStartMenu()
         visitDestinations()
     }
 }

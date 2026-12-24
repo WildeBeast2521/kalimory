@@ -1,54 +1,46 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.section
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentGap
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentRow
+import io.github.gonbei774.calisthenicsmemory.ui.navigation.GuardLeaving
+import io.github.gonbei774.calisthenicsmemory.ui.design.color.LocalKalColors
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalTonalButton
+
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalDestructiveButton
+
+
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.ConfirmDeleteDialog
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.DestructiveButton
 import io.github.gonbei774.calisthenicsmemory.data.defaultPlan
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.recommendedRestSeconds
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingsCard
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.ExercisePicker
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.TopBarAction
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.CalmTopBar
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.TopBarAction
 import androidx.compose.material3.LoadingIndicator
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.gonbei774.calisthenicsmemory.R
-import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.Program
 import io.github.gonbei774.calisthenicsmemory.data.ProgramExercise
 import io.github.gonbei774.calisthenicsmemory.data.ProgramLoop
-import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
 import io.github.gonbei774.calisthenicsmemory.data.isSupersetShape
 import io.github.gonbei774.calisthenicsmemory.data.nextProgramSortOrder
 import io.github.gonbei774.calisthenicsmemory.data.WorkoutPreferences
 import io.github.gonbei774.calisthenicsmemory.ui.theme.*
 import io.github.gonbei774.calisthenicsmemory.util.ProgramTimeEstimator
-import io.github.gonbei774.calisthenicsmemory.util.SearchUtils
 import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel
 import kotlinx.coroutines.launch
 import sh.calvin.reorderable.ReorderableItem
@@ -59,6 +51,7 @@ import io.github.gonbei774.calisthenicsmemory.ui.components.program.LoopSettings
 import io.github.gonbei774.calisthenicsmemory.ui.components.program.ProgramExerciseItem
 import io.github.gonbei774.calisthenicsmemory.ui.components.program.ProgramListItem
 import io.github.gonbei774.calisthenicsmemory.viewmodel.ProgramDraft
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalTopBar
 
 @Composable
 fun ProgramEditScreen(
@@ -93,7 +86,6 @@ fun ProgramEditScreen(
     var showLoopSettingsDialog by remember { mutableStateOf<ProgramLoop?>(null) }
     var showAddLoopDialog by remember { mutableStateOf(false) }
     var showAddSupersetPicker by remember { mutableStateOf(false) }
-    var showDeleteLoopConfirmDialog by remember { mutableStateOf<ProgramLoop?>(null) }
     var showAddExerciseToLoopDialog by remember { mutableStateOf<ProgramLoop?>(null) }
 
     // Track original values for existing programs (to detect changes)
@@ -136,9 +128,21 @@ fun ProgramEditScreen(
         settingsChanged || exercisesChanged || loopsChanged
     }
 
+    // Where a confirmed discard goes: back, or where the rail was tapped.
+    var afterDiscard by remember { mutableStateOf<(() -> Unit)?>(null) }
+    GuardLeaving { go ->
+        if (hasUnsavedChanges) {
+            afterDiscard = go
+            showDiscardConfirmDialog = true
+        } else {
+            go()
+        }
+    }
+
     // Handle back button press
     fun handleBackPress() {
         if (hasUnsavedChanges) {
+            afterDiscard = null
             showDiscardConfirmDialog = true
         } else {
             onNavigateBack()
@@ -186,12 +190,7 @@ fun ProgramEditScreen(
 
     Scaffold(
         topBar = {
-            CalmTopBar(
-                title = stringResource(if (programId == null) R.string.new_program else R.string.edit_program),
-                onBack = { handleBackPress() },
-                scrollBehavior = null,
-                compact = true,
-            ) {
+            KalTopBar(title = stringResource(if (programId == null) R.string.new_program else R.string.edit_program), onBack = { handleBackPress() }) {
                 TopBarAction(stringResource(R.string.save), enabled = isValid && !saving) { saveProgram() }
             }
         }
@@ -277,10 +276,10 @@ fun ProgramEditScreen(
                         .weight(1f)
                         .fillMaxWidth()
                         .padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                    verticalArrangement = Arrangement.spacedBy(SegmentGap)
                 ) {
                     // Program Name
-                    item {
+                    section {
                         SettingsCard {
 OutlinedTextField(
                             value = name,
@@ -295,7 +294,7 @@ OutlinedTextField(
                             unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
                             focusedTextColor = MaterialTheme.colorScheme.onSurface,
                             unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                            unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant
+                            unfocusedBorderColor = LocalKalColors.current.border
                         ),
                         singleLine = true
                     )
@@ -303,7 +302,7 @@ OutlinedTextField(
                 }
 
                 // Exercises Section
-                item {
+                section {
                     Column {
                         Text(
                             text = stringResource(R.string.program_exercises),
@@ -329,7 +328,7 @@ OutlinedTextField(
 
                 // Combined list with exercises and loops
                 if (programListItems.isEmpty()) {
-                    item {
+                    section {
                         Card(
                             modifier = Modifier.fillMaxWidth(),
                             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
@@ -363,6 +362,7 @@ OutlinedTextField(
                                             targetValue = if (isDragging) 4.dp else 0.dp,
                                             label = "elevation"
                                         )
+                                        SegmentRow(index, programListItems.size) {
                                         ProgramExerciseItem(
                                             programExercise = pe,
                                             exercise = exercise,
@@ -374,6 +374,7 @@ OutlinedTextField(
                                             },
                                             dragHandle = { Modifier.longPressDraggableHandle() }
                                         )
+                                        }
                                     }
                                 }
                             }
@@ -392,6 +393,7 @@ OutlinedTextField(
                                         targetValue = if (isDragging) 4.dp else 0.dp,
                                         label = "elevation"
                                     )
+                                    SegmentRow(index, programListItems.size) {
                                     LoopBlock(
                                         loop = loop,
                                         exercises = loopExercises,
@@ -423,6 +425,7 @@ OutlinedTextField(
                                         },
                                         dragHandle = { Modifier.longPressDraggableHandle() }
                                     )
+                                    }
                                 }
                             }
                         }
@@ -430,51 +433,26 @@ OutlinedTextField(
                 }
 
                 // Add exercise button
-                item {
-                    FilledTonalButton(
-                        onClick = { showAddExerciseDialog = true },
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Icon(
-                            AppIcons.Add,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp)
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(stringResource(R.string.add_exercise_to_program))
-                    }
+                section {
+                    KalTonalButton(stringResource(R.string.add_exercise_to_program), { showAddExerciseDialog = true }, modifier = Modifier.fillMaxWidth(), icon = AppIcons.Add)
                 }
 
                 // Add loop button
-                item {
-                    FilledTonalButton(
-                        onClick = { showAddLoopDialog = true },
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Icon(AppIcons.Repeat, contentDescription = null, modifier = Modifier.size(16.dp))
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(stringResource(R.string.add_loop))
-                    }
+                section {
+                    KalTonalButton(stringResource(R.string.add_loop), { showAddLoopDialog = true }, modifier = Modifier.fillMaxWidth(), icon = AppIcons.Repeat)
                 }
 
                 // Add superset button
-                item {
-                    FilledTonalButton(
-                        onClick = { showAddSupersetPicker = true },
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Icon(AppIcons.Invert, contentDescription = null, modifier = Modifier.size(16.dp))
-                        Spacer(modifier = Modifier.width(Spacing.s))
-                        Text(stringResource(R.string.add_superset))
-                    }
+                section {
+                    KalTonalButton(stringResource(R.string.add_superset), { showAddSupersetPicker = true }, modifier = Modifier.fillMaxWidth(), icon = AppIcons.Invert)
                 }
 
                 // Delete program button (only for existing programs)
                 if (programId != null) {
-                    item {
+                    section {
                         Spacer(modifier = Modifier.height(16.dp))
-                        DestructiveButton(
-                            text = stringResource(R.string.delete_program),
+                        KalDestructiveButton(
+                            label = stringResource(R.string.delete_program),
                             onClick = { showDeleteConfirmDialog = true },
                             modifier = Modifier.fillMaxWidth(),
                             icon = AppIcons.Delete,
@@ -514,7 +492,7 @@ OutlinedTextField(
                         )
                     }
                     programExercises = programExercises + newPes
-                    // 追加後に最下部へスクロール
+                    // Scroll to the bottom after adding.
                     lazyListState.animateScrollToItem(lazyListState.layoutInfo.totalItemsCount - 1)
                 }
             }
@@ -662,35 +640,15 @@ OutlinedTextField(
 
     // Discard Changes Confirmation Dialog
     if (showDiscardConfirmDialog) {
-        AlertDialog(
-            onDismissRequest = { showDiscardConfirmDialog = false },
-            title = {
-                Text(
-                    text = stringResource(R.string.discard_changes_title),
-                    color = MaterialTheme.colorScheme.onSurface,
-                    fontWeight = FontWeight.Bold
-                )
+        ConfirmDeleteDialog(
+            title = stringResource(R.string.discard_changes_title),
+            message = stringResource(R.string.discard_changes_message),
+            onConfirm = {
+                showDiscardConfirmDialog = false
+                (afterDiscard ?: onNavigateBack)()
             },
-            text = {
-                Text(
-                    text = stringResource(R.string.discard_changes_message),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        showDiscardConfirmDialog = false
-                        onNavigateBack()
-                    }, colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error, contentColor = MaterialTheme.colorScheme.onError)) {
-                    Text(stringResource(R.string.discard))
-                }
-            },
-            dismissButton = {
-                OutlinedButton(onClick = { showDiscardConfirmDialog = false }) {
-                    Text(stringResource(R.string.cancel))
-                }
-            }
+            onDismiss = { showDiscardConfirmDialog = false },
+            confirmLabel = stringResource(R.string.discard),
         )
     }
 

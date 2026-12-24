@@ -1,12 +1,14 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalButton
+
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
+
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingLinkRow
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingsCard
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentGroup
 import io.github.gonbei774.calisthenicsmemory.viewmodel.setCount
 import androidx.compose.runtime.mutableIntStateOf
-import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
 import io.github.gonbei774.calisthenicsmemory.ui.components.countText
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.CalmTopBar
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.LoadingIndicator
@@ -18,12 +20,10 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -46,6 +46,7 @@ import kotlinx.coroutines.withContext
 import java.io.IOException
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalLargeTopBar
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -106,7 +107,6 @@ fun BackupScreen(
         autoResult = null
     }
 
-    // JSONエクスポート用ランチャー
     val exportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("application/json")
     ) { uri: Uri? ->
@@ -137,7 +137,7 @@ fun BackupScreen(
         }
     }
 
-    // インポート前バックアップ用ランチャー（SAFでユーザーが保存先を選択）
+    // The backup made before an import, saved where the user picks.
     val backupBeforeImportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("application/json")
     ) { uri: Uri? ->
@@ -181,7 +181,7 @@ fun BackupScreen(
         }
     }
 
-    // JSONインポート用ランチャー. The selected URI is read exactly once.
+    // The selected URI is read exactly once.
     val importLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
     ) { uri: Uri? ->
@@ -235,7 +235,7 @@ fun BackupScreen(
     val topBarScroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     Scaffold(
         modifier = Modifier.nestedScroll(topBarScroll.nestedScrollConnection),
-        topBar = { CalmTopBar(title = stringResource(R.string.section_full_backup), onBack = onNavigateBack, scrollBehavior = topBarScroll) }
+        topBar = { KalLargeTopBar(title = stringResource(R.string.section_full_backup), onBack = onNavigateBack, scrollBehavior = topBarScroll) }
     ) { paddingValues ->
         LazyColumn(
             modifier = Modifier
@@ -253,7 +253,7 @@ fun BackupScreen(
             }
 
             item {
-                SettingsCard {
+                SegmentGroup {
                     SettingLinkRow(
                         title = stringResource(R.string.export_data),
                         description = lastBackupAt?.let { stringResource(R.string.backup_last, formatBackupTime(it)) }
@@ -277,7 +277,7 @@ fun BackupScreen(
             }
 
             item {
-                SettingsCard {
+                SegmentGroup {
                     SettingSwitchRow(
                         title = stringResource(R.string.backup_auto_title),
                         description = stringResource(R.string.backup_auto_description),
@@ -301,39 +301,6 @@ fun BackupScreen(
                 }
             }
 
-            // 注意書き
-            item {
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.errorContainer
-                    ),
-                    shape = MaterialTheme.shapes.large
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(16.dp),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        Icon(AppIcons.Warning, contentDescription = null, tint = MaterialTheme.colorScheme.onErrorContainer, modifier = Modifier.size(24.dp))
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = stringResource(R.string.warning_title),
-                                style = MaterialTheme.typography.titleMedium,
-                                color = MaterialTheme.colorScheme.onErrorContainer,
-                                modifier = Modifier.padding(bottom = 4.dp)
-                            )
-                            Text(
-                                text = stringResource(R.string.import_warning),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onErrorContainer
-                            )
-                        }
-                    }
-                }
-            }
-
             // Raw database restore, for recovery files the app exports when it cannot open its data.
             item {
                 Column(modifier = Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -351,7 +318,6 @@ fun BackupScreen(
                 }
             }
 
-            // ローディング表示
             if (isLoading) {
                 item {
                     Box(
@@ -369,7 +335,7 @@ fun BackupScreen(
         }
     }
 
-    // 第1段階: データ確認ダイアログ
+    // Step 1: show what the file holds.
     if (showDataPreview) {
         AlertDialog(
             onDismissRequest = {
@@ -390,7 +356,6 @@ fun BackupScreen(
                         .padding(horizontal = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-                    // ファイル名
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         colors = CardDefaults.cardColors(
@@ -418,7 +383,6 @@ fun BackupScreen(
                         }
                     }
 
-                    // データ件数
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         colors = CardDefaults.cardColors(
@@ -525,32 +489,21 @@ fun BackupScreen(
                 }
             },
             confirmButton = {
-                Button(
-                    onClick = {
+                KalButton(stringResource(R.string.next), {
                         showDataPreview = false
                         showImportWarning = true
-                    },
-                ) {
-                    Text(
-                        text = stringResource(R.string.next),
-                        fontWeight = FontWeight.Bold
-                    )
-                }
+                    })
             },
             dismissButton = {
-                OutlinedButton(
-                    onClick = {
+                KalOutlinedButton(stringResource(R.string.cancel), {
                         showDataPreview = false
                         pendingImportData = null
-                    }
-                ) {
-                    Text(stringResource(R.string.cancel))
-                }
+                    })
             }
         )
     }
 
-    // 第2段階: インポート警告ダイアログ
+    // Step 2: the import warning.
     if (showImportWarning) {
         AlertDialog(
             onDismissRequest = {
@@ -578,22 +531,16 @@ fun BackupScreen(
                     if (restoreBackupVerified) Text(stringResource(R.string.import_backup_verified), style = MaterialTheme.typography.bodyLarge)
                     // The backup offer lives here, so an import asks twice (preview, then this)
                     // rather than three times.
-                    OutlinedButton(
-                        onClick = {
+                    KalOutlinedButton(stringResource(R.string.backup_and_continue), {
                             showImportWarning = false
                             val dateTime = LocalDateTime.now()
                             val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss")
                             backupBeforeImportLauncher.launch("kalimory_backup_${dateTime.format(formatter)}.json")
-                        },
-                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-                    ) {
-                        Text(stringResource(R.string.backup_and_continue))
-                    }
+                        }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp))
                 }
             },
             confirmButton = {
-                Button(
-                    onClick = {
+                KalButton(stringResource(R.string.import_confirm), {
                         pendingImportData?.let { backupData ->
                             scope.launch {
                                 isLoading = true
@@ -617,24 +564,13 @@ fun BackupScreen(
                                 }
                             }
                         }
-                    },
-                    enabled = !isLoading,
-                ) {
-                    Text(
-                        text = stringResource(R.string.import_confirm),
-                        fontWeight = FontWeight.Bold
-                    )
-                }
+                    }, enabled = !isLoading)
             },
             dismissButton = {
-                OutlinedButton(
-                    onClick = {
+                KalOutlinedButton(stringResource(R.string.cancel), {
                         showImportWarning = false
                         pendingImportData = null
-                    }
-                ) {
-                    Text(stringResource(R.string.cancel))
-                }
+                    })
             }
         )
     }

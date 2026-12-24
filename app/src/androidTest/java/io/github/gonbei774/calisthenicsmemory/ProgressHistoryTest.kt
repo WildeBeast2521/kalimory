@@ -1,12 +1,13 @@
 package io.github.gonbei774.calisthenicsmemory
 
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
 import io.github.gonbei774.calisthenicsmemory.util.AppClock
 import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onFirst
-import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
@@ -16,6 +17,8 @@ import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -115,14 +118,15 @@ class ProgressHistoryTest {
         }
         rule.onNode(hasText(progress) and hasAnyAncestor(hasTestTag(PRIMARY_NAVIGATION_BAR_TAG))).performClick()
         rule.onNodeWithText(context.getString(R.string.tab_list)).performClick()
+        collapseTitle()
         rule.waitUntil(STARTUP_TIMEOUT_MS) {
             rule.onAllNodesWithText(exerciseName).fetchSemanticsNodes().size == 2
         }
 
         // Dates are shown in the device's locale, followed by the stored minute.
         val today = formatStoredDate(AppClock.today().toString(), context.resources.configuration.locales[0])
-        rule.onNodeWithText("$today 06:00").assertExists()
-        rule.onNodeWithText("$today 20:00").assertExists()
+        rule.onNodeWithText("$today 06:00", substring = true).assertExists()
+        rule.onNodeWithText("$today 20:00", substring = true).assertExists()
         // Both sessions can be edited and deleted.
         rule.onAllNodesWithContentDescription(context.getString(R.string.menu)).assertCountEquals(2)
     }
@@ -136,13 +140,14 @@ class ProgressHistoryTest {
         }
         rule.onNode(hasText(progress) and hasAnyAncestor(hasTestTag(PRIMARY_NAVIGATION_BAR_TAG))).performClick()
         rule.onNodeWithText(context.getString(R.string.tab_list)).performClick()
+        collapseTitle()
         rule.waitUntil(STARTUP_TIMEOUT_MS) {
             rule.onAllNodesWithText(exerciseName).fetchSemanticsNodes().size == 2
         }
 
-        // A set of the newest workout (the v2 one) opens the whole workout in the editor; back returns to the list.
+        // The newest workout's row (the v2 one) opens the whole workout in the editor; back returns to the list.
         // The legacy workout's editor is covered by WorkoutEditorTest.
-        rule.onAllNodesWithText(context.getString(R.string.set_number, 1))[0].performClick()
+        rule.onAllNodesWithText(exerciseName)[0].performClick()
         rule.waitUntil(STARTUP_TIMEOUT_MS) {
             rule.onAllNodesWithText(context.getString(R.string.workout_edit_title)).fetchSemanticsNodes().isNotEmpty()
         }
@@ -150,6 +155,13 @@ class ProgressHistoryTest {
         rule.waitUntil(STARTUP_TIMEOUT_MS) {
             rule.onAllNodesWithText(context.getString(R.string.workout_edit_title)).fetchSemanticsNodes().isEmpty()
         }
+    }
+
+    // The large title takes room the list needs on a short screen; scrolling collapses it.
+    private fun collapseTitle() {
+        rule.waitUntil(STARTUP_TIMEOUT_MS) { rule.onAllNodesWithText(exerciseName).fetchSemanticsNodes().isNotEmpty() }
+        rule.onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange) and hasAnyDescendant(hasText(exerciseName))).performTouchInput { swipeUp(startY = height * 0.8f, endY = height * 0.3f) }
+        rule.waitForIdle()
     }
 
     private fun pressBack() {
@@ -167,6 +179,7 @@ class ProgressHistoryTest {
         }
         rule.onNode(hasText(progress) and hasAnyAncestor(hasTestTag(PRIMARY_NAVIGATION_BAR_TAG))).performClick()
         rule.onNodeWithText(context.getString(R.string.tab_list)).performClick()
+        collapseTitle()
         rule.waitUntil(STARTUP_TIMEOUT_MS) {
             rule.onAllNodesWithText(exerciseName).fetchSemanticsNodes().size == 2
         }
@@ -179,7 +192,7 @@ class ProgressHistoryTest {
         rule.waitUntil(STARTUP_TIMEOUT_MS) {
             rule.onAllNodesWithText(exerciseName).fetchSemanticsNodes().size == 1
         }
-        rule.onNodeWithText("${formatStoredDate(AppClock.today().toString(), context.resources.configuration.locales[0])} 06:00").assertExists()
+        rule.onNodeWithText("${formatStoredDate(AppClock.today().toString(), context.resources.configuration.locales[0])} 06:00", substring = true).assertExists()
         runBlocking { assertNull(database.workoutSessionDao().session(sessionId)) }
     }
 

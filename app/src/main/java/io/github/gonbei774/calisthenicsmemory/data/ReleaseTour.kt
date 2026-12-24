@@ -4,7 +4,7 @@ import androidx.annotation.StringRes
 import io.github.gonbei774.calisthenicsmemory.R
 
 /** The picture a tour page draws. Each value has one small scene in `ReleaseTourScenes.kt`. */
-enum class TourVisual { SUPERSET, TARGET_WHY, CLIMB, EXERCISE_PAGE, WEEKLY_REVIEW, BODY_MAP, YEAR, EQUIPMENT, BODY_WEIGHT, EFFORT }
+enum class TourVisual { SUPERSET, TARGET_WHY, CLIMB, EXERCISE_PAGE, WEEKLY_REVIEW, BODY_MAP, YEAR, EQUIPMENT, BODY_WEIGHT, EFFORT, NEW_LOOK }
 
 /**
  * One page of the release tour: what a feature is, how it works and how to use it.
@@ -29,6 +29,7 @@ data class TourEntry(
 object ReleaseTour {
     // Newest milestone first, so the tour opened from the What's new sheet starts with what the update brought.
     val entries = listOf(
+        TourEntry("new_look", "1.6", emptySet(), TourVisual.NEW_LOOK, R.string.tour_new_look_title, R.string.tour_new_look_what, R.string.tour_new_look_how, R.string.tour_new_look_use),
         TourEntry("day_cycles", "1.5", setOf(457), TourVisual.YEAR, R.string.tour_day_cycles_title, R.string.tour_day_cycles_what, R.string.tour_day_cycles_how, R.string.tour_day_cycles_use),
         TourEntry("schedules", "1.4", setOf(172), TourVisual.YEAR, R.string.tour_schedules_title, R.string.tour_schedules_what, R.string.tour_schedules_how, R.string.tour_schedules_use),
         TourEntry("widget", "1.4", setOf(173), TourVisual.EXERCISE_PAGE, R.string.tour_widget_title, R.string.tour_widget_what, R.string.tour_widget_how, R.string.tour_widget_use),
@@ -49,7 +50,7 @@ object ReleaseTour {
     /** ROADMAP issues that are done but need no page, each with the reason. */
     val notToured: Map<Int, String> = mapOf(
         171 to "starter programs are offered where programs are made, with nothing else to learn",
-        174 to "one switch in Settings, with a Test voice button beside it",
+        174 to "one switch in Settings",
         176 to "one action in a program's menu",
         167 to "the design behind the other 1.3 pages, with nothing of its own to use",
         166 to "more catalogue steps, found where the catalogue already is",

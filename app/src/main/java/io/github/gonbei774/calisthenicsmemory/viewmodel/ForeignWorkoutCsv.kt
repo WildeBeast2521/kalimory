@@ -1,6 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.viewmodel
 
 import io.github.gonbei774.calisthenicsmemory.R
+import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
@@ -38,7 +39,7 @@ data class ForeignFile(val app: ForeignApp, val sets: List<ForeignSet>, val unre
 object ForeignWorkoutCsv {
     private const val GRAMS_PER_POUND = 453.59237
     private val STRONG_DATE = DateTimeFormatter.ofPattern("uuuu-MM-dd HH:mm:ss")
-    private val FITNOTES_DATE = java.time.format.DateTimeFormatter.ISO_LOCAL_DATE
+    private val FITNOTES_DATE = DateTimeFormatter.ISO_LOCAL_DATE
     private val HEVY_DATE = DateTimeFormatter.ofPattern("d MMM uuuu, HH:mm", Locale.ENGLISH)
     private val OUT_DATE = DateTimeFormatter.ofPattern("uuuu-MM-dd")
     private val OUT_TIME = DateTimeFormatter.ofPattern("HH:mm")
@@ -93,7 +94,7 @@ object ForeignWorkoutCsv {
                 when (app) {
                     ForeignApp.STRONG -> LocalDateTime.parse(cell(dateCol), STRONG_DATE)
                     ForeignApp.HEVY -> LocalDateTime.parse(cell(dateCol), HEVY_DATE)
-                    ForeignApp.FITNOTES -> java.time.LocalDate.parse(cell(dateCol), FITNOTES_DATE).atStartOfDay()
+                    ForeignApp.FITNOTES -> LocalDate.parse(cell(dateCol), FITNOTES_DATE).atStartOfDay()
                 }
             } catch (e: DateTimeParseException) {
                 bad += ImportIssue(R.string.csv_issue_foreign_date, listOf(cell(dateCol))).atLine(line); return@forEachIndexed

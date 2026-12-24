@@ -39,8 +39,6 @@
     <string name="record_deleted">Запис видалено</string>
     <string name="group_deleted">Групу видалено</string>
     <string name="delete_program">Видалити програму</string>
-    <string name="right_value_short">П: %1$d %2$s</string>
-    <string name="left_value_short">Л: %1$d %2$s</string>
     <string name="side_values_short">П%1$d Л%2$d</string>
     <string name="date_format">Дата: %s</string>
     <string name="time_format">Час: %s</string>
@@ -79,12 +77,9 @@
     <string name="csv_file">Файл</string>
     <string name="csv_type">Тип</string>
     <string name="csv_import_completed">Імпорт завершено</string>
-    <string name="section_language">Мова</string>
     <string name="language_setting">Мова</string>
     <string name="distance_input_label">Відстань (см)</string>
     <string name="weight_input_label">Вага (кг)</string>
-    <string name="distance_display_format">%d см</string>
-    <string name="weight_display_format">%.1f кг</string>
     <string name="app_version">Версія</string>
     <string name="whats_new_title">Що нового</string>
     <string name="whats_new_earlier">Попередні версії</string>
@@ -110,7 +105,6 @@
     <string name="program_use_challenge">Вправа</string>
     <string name="program_use_previous">Попередня</string>
     <string name="program_estimated_time">Близько %d хв</string>
-    <string name="dynamic_count_sound_description">Рахує повторення у вашому темпі зі звуком на кожне. Вимк.: рахунок кнопками − і +</string>
     <string name="isometric_interval_sound_description">Короткий сигнал кожні кілька секунд під час підходу за часом</string>
     <string name="program_copy_suffix">(копія)</string>
     <string name="print_program">Друк або збереження як PDF</string>
@@ -122,6 +116,8 @@
     <string name="program_rotation_add">Додати до ротації</string>
     <string name="program_rotation_remove">Прибрати з ротації</string>
     <string name="program_rotation_place">%1$d з %2$d у ротації</string>
+    <string name="program_rotation_heading">Ротація</string>
+    <string name="program_rotation_others">Поза ротацією</string>
     <string name="today_rotation_next">Наступна у вашій ротації</string>
     <string name="print_sheet_date">Надруковано: %s</string>
     <string name="print_unavailable">На цьому телефоні немає служби друку</string>
@@ -175,7 +171,6 @@
     <string name="tab_graph">Графік</string>
     <string name="backup_and_continue">Створити копію і продовжити</string>
     <string name="skip_and_continue">Пропустити і продовжити</string>
-    <string name="skip_button">Пропустити</string>
     <string name="duplicate_program">Дублювати</string>
     <string name="program_duplicated">Програму продублювано</string>
     <string name="exercise_settings">Налаштування вправи</string>
@@ -200,16 +195,13 @@
     <string name="csv_import_partial">Імпортовано %1$s, %2$s</string>
     <string name="csv_import_error_label">Помилки</string>
     <string name="tab_calendar">Календар</string>
-    <string name="no_exercises_in_period">Жодних вправ не виконано за %s</string>
     <string name="export_data">Експортувати дані</string>
     <string name="import_data">Відновити з копії</string>
     <string name="unknown_short">Невідомо</string>
     <string name="csv_import_success">Успішно імпортовано %s</string>
     <string name="import_action">Імпортувати</string>
     <string name="record_training_for_exercise">Запишіть тренування для цієї вправи</string>
-    <string name="keep_screen_on_description">Тримати екран увімкненим під час тренування, щоб бачити відлік часу</string>
     <string name="set_done_vibration_setting">Вібрація після завершення підходу</string>
-    <string name="set_done_vibration_description">Коротка вібрація підтверджує кожен завершений підхід</string>
     <string name="countdown_vibration_setting">Вібрація із сигналами відліку</string>
     <string name="countdown_vibration_description">Кожен з останніх трьох сигналів і сигнал старту також супроводжуються вібрацією. Залежить від налаштування вібрації дотику на телефоні.</string>
     <string name="keep_screen_on_setting">Тримати екран увімкненим</string>
@@ -222,7 +214,6 @@
     <string name="open_source_licenses">Ліцензії з відкритим кодом</string>
     <string name="section_full_backup">Повна резервна копія</string>
     <string name="start_countdown_setting">Почати відлік</string>
-    <string name="start_countdown">Почати відлік</string>
     <string name="app_source_code">Вихідний код</string>
     <string name="training_record">Запис тренування</string>
     <string name="favorite">Обране</string>
@@ -231,7 +222,6 @@
     <string name="backup_before_import_message">Зробити резервну копію поточних даних?</string>
     <string name="backup_before_import_title">Резервне копіювання перед імпортом</string>
     <string name="backup_saved_successfully">Резервну копію збережено в папці «Завантаження»</string>
-    <string name="section_workout_settings">Тренування</string>
     <string name="set_interval_setting">Відпочинок між підходами за замовчуванням</string>
     <string name="set_interval_note">Використовується, коли вправа не має власного часу відпочинку.</string>
     <string name="flash_notification_description">Ліхтарик блимає з кожним звуком тренування</string>
@@ -245,7 +235,6 @@
     <string name="next">Далі</string>
     <string name="cannot_undo">Цю дію неможливо скасувати.</string>
     <string name="import_backup_verified">Резервну копію збережено й перевірено.</string>
-    <string name="dynamic_count_sound_label">Таймер повторень</string>
     <string name="isometric_interval_sound_label">Звук під час підходів за часом</string>
     <string name="program_name_hint">напр., Ранкова зарядка</string>
     <string name="example_unilateral">напр., присідання на одній нозі, віджимання на одній руці</string>
@@ -262,7 +251,6 @@
         <item quantity="other">%1$d / %2$d разів</item>
     </plurals>
     <string name="notification_workout_title">Триває тренування</string>
-    <string name="todo_empty">Список справ поки порожній</string>
     <string name="todo_deleted">Завдання видалено</string>
     <string name="timer_settings_description">Налаштуйте таймери для цієї вправи. Залиште порожнім, щоб використовувати значення за замовчуванням.</string>
     <string name="nav_save_and_exit">Зберегти і вийти</string>
@@ -282,25 +270,18 @@
     <string name="target_display_unilateral">Мета: %1$s × %2$s (на сторону)</string>
     <string name="per_side_parenthesis">(на сторону)</string>
     <string name="target_value_label">Мета</string>
-    <string name="right">Права</string>
-    <string name="left">Ліва</string>
     <string name="set_number_format">Підхід %d</string>
     <string name="record_button">Записати</string>
     <string name="sets_label">Підходи</string>
     <string name="set_format">Підхід %1$d/%2$d</string>
     <string name="set_format_with_side">Підхід %1$d/%2$d – %3$s</string>
-    <string name="set_number">Підхід %d</string>
-    <string name="set_label">Підхід %d</string>
-    <string name="sets_label_short">Підходи:</string>
     <string name="next_set_format">Наступна: Підхід %1$d/%2$d</string>
     <string name="next_set_format_with_side">Наступна: Підхід %1$d/%2$d – %3$s</string>
-    <string name="seconds_input">Секунди</string>
     <string name="total_sets">Усього підходів</string>
     <string name="reps_label">Повторення</string>
     <string name="dynamic_type">Повторення</string>
     <string name="unit_reps">разів</string>
     <string name="dynamic_label">Повторення</string>
-    <string name="reps_input">Повторення</string>
     <string name="legend_reps">Повторення</string>
     <string name="side_right">Права</string>
     <string name="side_left">Ліва</string>
@@ -310,7 +291,6 @@
     <string name="spoken_cue_work">Робота, %1$s</string>
     <string name="spoken_cues_setting">Голосові підказки</string>
     <string name="spoken_cues_description">Промовляє підхід і час відпочинку мовою застосунку голосом вашого телефона.</string>
-    <string name="spoken_cues_test">Перевірити голос</string>
     <string name="spoken_cues_no_voice">На телефоні немає офлайн-голосу для цієї мови, тому підказки не звучать. Звукові сигнали працюють.</string>
     <string name="spoken_cues_voice_settings">Налаштування голосу</string>
     <string name="spoken_duration_min_sec">%1$s %2$s</string>
@@ -360,12 +340,11 @@
     <string name="body_weight_import_undo">Скасувати останній імпорт (%1$d)</string>
     <string name="csv_not_recognised">Цей файл не є CSV груп, вправ, записів або ваги тіла</string>
     <string name="unit_seconds">с</string>
-    <string name="minus_10sec">-10\u00A0с</string>
-    <string name="plus_10sec">+10\u00A0с</string>
+    <string name="minus_15sec">-15\u00A0с</string>
+    <string name="plus_15sec">+15\u00A0с</string>
     <string name="skipped_label">Пропущено</string>
     <string name="nav_skipped">Пропущено</string>
     <string name="record_workout">Записати</string>
-    <string name="complete_with_time">Завершити (%d\u00A0с)</string>
     <string name="statistics_summary">Статистика</string>
     <string name="import_data_preview_title">Відновити з копії</string>
     <string name="data_management">Ваші дані</string>
@@ -391,7 +370,6 @@
     <string name="nav_save_overwrite_message">Одночасно можна зберегти лише одне тренування. Попереднє збережене тренування буде перезаписано.</string>
     <string name="nav_save_overwrite_title">Перезаписати збережене тренування?</string>
     <string name="apply_exercise_settings">Застосувати налаштування вправи</string>
-    <string name="section_app_info">Про додаток</string>
     <string name="import_data_preview_message">Відновити цю резервну копію?</string>
     <string name="pause_button">Пауза</string>
     <string name="retry_set_button">Повторити підхід</string>
@@ -401,14 +379,12 @@
     <string name="bilateral_with_parenthesis">Обидві сторони</string>
     <string name="unilateral_with_parenthesis">По одній стороні</string>
     <string name="best_record">Рекорд</string>
-    <string name="exercise_recent_days">Останні дні</string>
+    <string name="exercise_recent_days">Останні тренування</string>
     <string name="exercise_personal_bests">Особисті рекорди</string>
     <string name="program_start">Почати</string>
     <string name="start_workout">Почати</string>
     <string name="record_weight_for_graph">Записувати вагу для цієї вправи</string>
     <string name="show_all">Показати всі</string>
-    <string name="exit_workout_confirm">Вийти</string>
-    <string name="workout_paused">Тренування призупинено</string>
     <string name="keep_training">Продовжити тренування</string>
     <string name="nav_jump">Перейти</string>
     <string name="nav_redo">Повторити</string>
@@ -422,7 +398,7 @@
     <string name="invert">Обернути</string>
     <string name="program_result_zero_warning">Підходи з 0 зберігаються як пропущені й не показуються в історії.</string>
     <string name="exit_workout_message">Незбережені підходи буде втрачено.</string>
-    <string name="exit_workout_title">Закрити тренування?</string>
+    <string name="exit_workout_title">Скасувати тренування?</string>
     <string name="current_language">Поточна: %s</string>
     <string name="nav_current">Поточна</string>
     <string name="nav_program_overview">Огляд програми</string>
@@ -445,7 +421,6 @@
     <string name="loop_rest_between_rounds">Відпочинок між раундами (с)</string>
     <string name="loop_current_round">Раунд %1$d/%2$d</string>
     <string name="loop_rest_format">Відпочинок: %d с</string>
-    <string name="interval_short">Відпочинок:</string>
     <string name="add_superset">Додати суперсет</string>
     <string name="superset_pick_title">Виберіть дві вправи</string>
     <string name="superset_label">Суперсет</string>
@@ -463,10 +438,8 @@
     <string name="round_badge">Р%1$d</string>
     <string name="loop_empty">Вправ ще немає</string>
     <string name="loop_round_rest">Відпочинок раунду</string>
-    <string name="warning_title">Попередження</string>
     <string name="csv_import_description">Імпорт груп, вправ або записів (автоматично виявлених)</string>
     <string name="auto_fill_target_label">Автозаповнення цільових значень</string>
-    <string name="import_warning">Відновлення замінить усі поточні дані.</string>
     <string name="target_sets_label">Мета (підходів)</string>
     <string name="target_reps_label">Мета (разів)</string>
     <string name="todo_choose_mode">Виберіть режим</string>
@@ -484,7 +457,6 @@
     <string name="todo_tab_groups">Групи</string>
     <string name="todo_add_items">Додати елементи</string>
     <string name="todo_change_item">Змінити елемент</string>
-    <string name="todo_select">Вибрати</string>
     <string name="todo_select_done">Готово</string>
     <string name="todo_no_groups">Груп поки немає</string>
     <string name="todo_repeat_title">Повтор</string>
@@ -496,13 +468,12 @@
     <string name="todo_repeat_today_is">Сьогодні день</string>
     <string name="todo_repeat_today_of">із %1$d</string>
     <string name="unit_days">дн.</string>
-    <string name="get_ready">Приготуйтеся</string>
     <string name="data_contents">Містить такі дані</string>
     <string name="right_value_label">Значення для правої</string>
     <string name="left_value_label">Значення для лівої</string>
     <string name="target_duration_label">Цільова тривалість (с)</string>
     <string name="settings_prefill_previous">Починати з минулого тренування</string>
-    <string name="settings_prefill_previous_description">Нові тренування й записи починаються з підходів і значень минулого разу</string>
+    <string name="settings_prefill_previous_description">Окремі вправи й записи починаються зі значень минулого разу; програми пропонують їх на вибір</string>
     <string name="rep_duration_seconds">Секунд на раз (темп рахунку)</string>
     <string name="rest_interval_seconds">Тривалість відпочинку (секунди)</string>
     <string name="interval_seconds_label">Тривалість інтервалу (с)</string>
@@ -513,7 +484,6 @@
     <string name="last_record_short">Останній: %s</string>
     <string name="exercise_type_isometric">За часом</string>
     <string name="exercise_type_dynamic">Повторення</string>
-    <string name="assistance_display_format">-%.1f кг</string>
     <string name="legend_assistance">Допомога</string>
     <string name="record_assistance_for_graph">Записувати допомогу для цієї вправи</string>
     <string name="track_assistance">Відстежувати допомогу</string>
@@ -525,8 +495,6 @@
     <string name="current_theme">Поточна: %s</string>
     <string name="theme_light">Світла</string>
     <string name="theme_dark">Темна</string>
-    <string name="section_theme">Оформлення</string>
-    <string name="section_week">Тиждень і поради</string>
     <string name="theme_system">Як у системі</string>
     <!-- Exercise Description -->
     <string name="description_optional">Опис (необов’язково)</string>
@@ -553,14 +521,11 @@
     <string name="interval_round_format">Раунд %1$d / %2$d</string>
     <string name="interval_exercise_format">Вправа %1$d / %2$d</string>
     <string name="interval_round_complete_format">Раунд %d завершено</string>
-    <string name="interval_stop">Стоп</string>
     <string name="interval_complete_title">Завершено</string>
     <string name="interval_partial_format">%1$s + %2$s</string>
     <string name="interval_exercises_done">Вправи</string>
     <string name="interval_settings_format">%1$ds × %2$s × %3$s</string>
     <string name="interval_total_time">Приблизний час</string>
-    <string name="interval_exit_confirm_message">Припинити поточне інтервальне тренування?</string>
-    <string name="interval_exit_confirm_title">Припинити тренування?</string>
     <string name="interval_partial_note">(Припинено раніше)</string>
     <string name="interval_save_and_finish">Зберегти і завершити</string>
     <string name="interval_no_record_note">У цьому режимі час і повторення не реєструються</string>
@@ -569,7 +534,6 @@
     <string name="interval_work_label">Тренування</string>
     <string name="interval_rest_label">Відпочинок</string>
     <string name="interval_next">Наступний</string>
-    <string name="next_exercise_format">Далі: %1$s</string>
     <string name="interval_next_round">Наступний раунд</string>
     <string name="interval_ended_title">Завершено</string>
     <string name="interval_comment_label">Коментар</string>
@@ -625,50 +589,28 @@
     <string name="nav_step_increment">Збільшити</string>
     <string name="nav_check_set">Позначити як завершений</string>
     <string name="nav_uncheck_set">Позначити як незавершений</string>
-    <string name="stats_total_seconds_format">%d с</string>
     <string name="stats_total_minutes_format">%d хв</string>
-    <string name="stats_total_min_sec_format">%1$d хв %2$d с</string>
-    <string name="stats_total_sets">Усього підходів</string>
-    <string name="stats_total_time">Усього часу</string>
-    <string name="stats_total_reps">Усього повторень</string>
-    <string name="stats_exercise_count">Вправи</string>
-    <string name="stats_total_intervals">Усього інтервалів</string>
-    <string name="record_done_count">%1$d/%2$d</string>
-    <string name="set_complete_button">Завершити підхід %1$d</string>
-    <string name="set_done_label">Виконано</string>
     <string name="status_complete">Виконано</string>
-    <string name="set_now_badge">Зараз</string>
-    <string name="set_uncheck_desc">Позначити підхід як незавершений</string>
     <string name="previous_value_label">Попереднє</string>
-    <string name="set_status_check_desc">Стан завершення підходу</string>
     <string name="delete_exercise_confirm_title">Видалити «%s»?</string>
     <string name="delete_exercise_used_in_programs">• Програми: %s</string>
     <string name="delete_exercise_used_in_intervals">• Інтервали: %s</string>
     <string name="stat_target_label">Мета</string>
     <string name="rep_pace_format">Темп: %d с/раз</string>
-    <string name="record_confirm_title">Зберегти цей запис?</string>
     <string name="delete_exercise_in_use">Ця вправа використовується:</string>
     <string name="stat_previous_label">Попереднє</string>
     <string name="delete_exercise_record_count">Буде видалено записів: %d</string>
     <string name="delete_exercise_removed_note">звідки її також буде видалено.</string>
     <string name="add_exercise_to_group">Додати нову вправу до групи</string>
     <string name="legend_weight">Вага</string>
-    <string name="save_and_exit_button">Зберегти і вийти</string>
-    <string name="record_set_to_target">Встановити цільове значення (%1$d %2$s)</string>
-    <string name="challenge_best">Найкраще тренування</string>
-    <string name="challenge_target_label">Мета</string>
     <string name="workout_label_weight">Вага</string>
-    <string name="workout_section_target">Мета</string>
-    <string name="workout_section_timer">Таймер</string>
     <string name="unit_cm">см</string>
     <string name="unit_kg">кг</string>
-    <string name="workout_optional_tag">Необов’язково</string>
     <string name="workout_label_rep_duration">Тривалість повторень</string>
     <string name="workout_label_start_countdown">Почати відлік</string>
     <string name="workout_label_interval">Встановити інтервал</string>
     <string name="workout_label_distance">Відстань</string>
     <string name="workout_label_assistance">Допомога</string>
-    <string name="workout_section_load">Навантаження і відстань</string>
     <string name="program_use_program_desc">Використовує підходи і цільові значення, визначені в програмі</string>
     <string name="program_use_challenge_desc">Використовує ціль кожної вправи (якщо її немає — ціль програми)</string>
     <string name="program_use_previous_desc">Використовує значення з попереднього тренування (якщо записів немає, то значення з програми)</string>
@@ -763,15 +705,16 @@
     <string name="library_exercises">Вправи та групи</string>
     <string name="workout_count_decrease">На один менше</string>
     <string name="workout_count_increase">На один більше</string>
-    <string name="workout_set_done">Підхід %1$d виконано</string>
     <string name="backup_last">Остання резервна копія: %1$s</string>
     <string name="backup_never">Резервних копій ще немає</string>
     <string name="backup_reminder">Ваші тренування зберігаються лише на цьому телефоні, а свіжої резервної копії немає.</string>
-    <string name="record_mixed_title">Які підходи записати?</string>
-    <string name="record_mixed_message">Частину підходів позначено як виконані (%1$d з %2$d зі значеннями). Записати всі підходи зі значеннями чи лише позначені?</string>
-    <string name="record_all_sets">Записати всі (%1$d)</string>
-    <string name="record_only_done_sets">Лише позначені (%1$d)</string>
     <string name="program_no_exercises">Вправ ще немає</string>
+    <plurals name="workout_count">
+        <item quantity="one">%d тренування</item>
+        <item quantity="few">%d тренування</item>
+        <item quantity="many">%d тренувань</item>
+        <item quantity="other">%d тренувань</item>
+    </plurals>
     <plurals name="set_count">
         <item quantity="one">%d підхід</item>
         <item quantity="few">%d підходи</item>
@@ -786,17 +729,9 @@
     <string name="summary_sets">Підходи</string>
     <string name="summary_reps">Повтори</string>
     <string name="summary_hold">Час</string>
-    <string name="summary_time">Час</string>
     <string name="summary_last_time">Минулого разу: %1$s</string>
-    <string name="summary_new_best">Новий рекорд: %1$s, %2$s</string>
     <string name="summary_done">Готово</string>
     <!-- The label after the week's set count on Today; the number is shown separately. -->
-    <plurals name="today_week_sets" tools:ignore="ImpliedQuantity">
-        <item quantity="one">підхід за тиждень</item>
-        <item quantity="few">підходи за тиждень</item>
-        <item quantity="many">підходів за тиждень</item>
-        <item quantity="other">підходів за тиждень</item>
-    </plurals>
     <!-- A day in Today's week strip, read by screen readers: the full date, then that it was trained. -->
     <string name="today_day_trained">%1$s: було тренування</string>
     <string name="today_day_planned">%1$s: заплановано</string>
@@ -805,13 +740,6 @@
     <string name="last_done_today">Зроблено сьогодні</string>
     <!-- Logging several exercises as one past workout. -->
     <string name="record_add_exercise">Додати вправу</string>
-    <string name="record_in_this_workout">У цьому тренуванні</string>
-    <plurals name="record_save_exercises">
-        <item quantity="one">Записати %d вправу</item>
-        <item quantity="few">Записати %d вправи</item>
-        <item quantity="many">Записати %d вправ</item>
-        <item quantity="other">Записати %d вправ</item>
-    </plurals>
     <!-- Restoring the raw database from a recovery file. -->
     <string name="recovery_restore_button">Відновити з файлу відновлення</string>
     <string name="recovery_restore_title">Замінити ваші дані?</string>
@@ -842,7 +770,7 @@
     <string name="placement_confirm">Додати мої початкові щаблі</string>
     <string name="guide_page_position">Сторінка %1$d з %2$d</string>
     <string name="guide_welcome_title">Ласкаво просимо до Kalimory</string>
-    <string name="guide_welcome_body">Спокійне місце, щоб планувати, виконувати й запам’ятовувати тренування з власною вагою. Без облікового запису й без інтернету: ваші тренування залишаються на цьому телефоні.</string>
+    <string name="guide_welcome_body">Плануйте, виконуйте й запам’ятовуйте тренування з власною вагою. Без облікового запису й без інтернету: ваші тренування залишаються на цьому телефоні.</string>
     <string name="guide_places_title">Чотири розділи</string>
     <string name="guide_place_today">Тиждень одним поглядом, що далі і будь-який спосіб почати тренування.</string>
     <string name="guide_place_climb">Ваші прогресії крок за кроком і каталог вправ.</string>
@@ -898,7 +826,6 @@
     <string name="catalogue_how_to">Як виконувати</string>
     <string name="catalogue_builds_on">Спирається на</string>
     <string name="catalogue_follow">Стежити за цією прогресією</string>
-    <string name="catalogue_follow_description">Показувати її в «Прогресіях» і в пропозиціях на екрані «Сьогодні»</string>
     <string name="standard_reps">%1$d × %2$d</string>
     <string name="standard_seconds">%1$d × %2$d с</string>
     <string name="muscle_abdominals">Прес</string>
@@ -945,12 +872,6 @@
         <item quantity="few">%d вправи</item>
         <item quantity="many">%d вправ</item>
         <item quantity="other">%d вправ</item>
-    </plurals>
-    <plurals name="complete_reps">
-        <item quantity="one">Завершити (%d раз)</item>
-        <item quantity="few">Завершити (%d рази)</item>
-        <item quantity="many">Завершити (%d разів)</item>
-        <item quantity="other">Завершити (%d разів)</item>
     </plurals>
     <string name="theme_system_short">Системна</string>
     <plurals name="loop_round_count">
@@ -1023,12 +944,6 @@
         <item quantity="many">%1$d / %2$d вправ</item>
         <item quantity="other">%1$d / %2$d вправ</item>
     </plurals>
-    <plurals name="challenge_clear_days">
-        <item quantity="one">Виконано %1$d/%2$d день</item>
-        <item quantity="few">Виконано %1$d/%2$d дні</item>
-        <item quantity="many">Виконано %1$d/%2$d днів</item>
-        <item quantity="other">Виконано %1$d/%2$d днів</item>
-    </plurals>
     <plurals name="change_format">
         <item quantity="one">%+d підхід</item>
         <item quantity="few">%+d підходи</item>
@@ -1071,7 +986,7 @@
         <item quantity="many">%d разів</item>
         <item quantity="other">%d разів</item>
     </plurals>
-    <!-- Workout editor (ADR 0009) -->
+    <!-- Workout editor -->
     <string name="workout_edit_title">Редагувати тренування</string>
     <string name="workout_edit_add_set">Додати підхід</string>
     <string name="workout_edit_add_exercise">Додати вправу</string>
@@ -1122,21 +1037,19 @@
     <string name="weekly_review_intervals">Інтервали</string>
     <string name="weekly_review_intervals_detail">Кожен робочий інтервал рахується як підхід</string>
     <string name="weekly_review_reference">Позначка — 10 підходів на тиждень. В огляді 15 досліджень тренувань з обтяженнями більше підходів на тиждень супроводжувалося більшим ростом м\'язів, а групи з 10 і більше підходами на м\'яз виросли найбільше (Schoenfeld et al., 2017).</string>
-    <string name="weekly_review_empty">За цей тиждень підходів немає</string>
+    <string name="weekly_review_empty">Спокійний тиждень. Відпочинок — частина тренувань.</string>
     <string name="weekly_review_bests">Нові рекорди</string>
     <string name="weekly_review_best">%1$s, було %2$s</string>
     <string name="weekly_review_steps">Опановані кроки</string>
-    <!-- Warm-up sets (ADR 0012) -->
+    <!-- Warm-up sets -->
     <string name="settings_warm_up_sets">Розминкові підходи</string>
     <string name="settings_warm_up_sets_description">Позначайте підходи як розминку. Вони залишаються в історії, але не враховуються в підсумках, рекордах і прогресіях.</string>
     <string name="set_warm_up">Розминка</string>
-    <!-- Effort per set (ADR 0012) -->
+    <!-- Effort per set -->
     <string name="settings_effort">Зусилля в підході</string>
     <string name="settings_effort_description">Після підходу позначайте, скільки ще лишалося: скільки повторів ви могли б зробити або скільки ще протриматися.</string>
     <string name="effort_question_reps">Скільки ще повторів ви могли б зробити?</string>
     <string name="effort_question_hold">Скільки ще ви могли б протриматися?</string>
-    <string name="effort_reps_none">Жодного</string>
-    <string name="effort_reps_four_or_more">4 або більше</string>
     <string name="effort_no_reps_left">У запасі немає повторів</string>
     <plurals name="effort_reps_left">
         <item quantity="one">У запасі %d повтор</item>
@@ -1151,7 +1064,7 @@
     <string name="effort_hold_2">Трохи</string>
     <string name="effort_hold_3">Чимало</string>
     <string name="effort_hold_4">Багато</string>
-    <!-- Body map (ADR 0011) -->
+    <!-- Body map -->
     <string name="body_map_title">Карта тіла</string>
     <string name="body_map_open">Карта тіла</string>
     <string name="year_title">Рік</string>
@@ -1369,4 +1282,99 @@
         <item quantity="many">Дні %1$s із %2$d</item>
         <item quantity="other">Дні %1$s із %2$d</item>
     </plurals>
+    <string name="settings_tap_number">Дотик до числа рахує повторення</string>
+    <string name="settings_tap_number_description">Коли ви рахуєте повторення самі, дотик до великого числа додає одне, довге натискання прибирає одне</string>
+    <string name="settings_breathing_guide">Дихальний орієнтир під час відпочинку</string>
+    <string name="settings_breathing_guide_description">М’яке кільце в таймері відпочинку розширюється і стискається, допомагаючи дихати спокійніше</string>
+    <string name="workout_leave_title">Вийти з тренування?</string>
+    <string name="workout_options">Параметри тренування</string>
+    <string name="save_and_leave_button">Зберегти й вийти</string>
+    <string name="workout_discard">Скасувати тренування</string>
+    <string name="workout_sound">Звук</string>
+    <string name="workout_save_set">Зберегти підхід</string>
+    <string name="workout_cue">Підказка</string>
+    <string name="workout_personal_best">Особистий рекорд · %1$s (було %2$s)</string>
+    <string name="workout_of_target">з %1$s</string>
+    <string name="workout_skip_countdown">Пропустити відлік</string>
+    <string name="workout_skip_rest">Пропустити відпочинок</string>
+    <string name="workout_finish">Завершити</string>
+    <string name="summary_share">Поділитися</string>
+    <string name="workout_change_next">Далі</string>
+    <string name="workout_start_named">Почати: %1$s</string>
+    <string name="today_all_done">Чудова робота. Добре відпочиньте.</string>
+    <string name="library_group_training">Ваші тренування</string>
+    <string name="library_group_discover">Огляд</string>
+    <string name="library_group_app">Застосунок</string>
+    <string name="exercise_add_to_program">Додати до програми</string>
+    <string name="exercise_notes">Нотатки</string>
+    <string name="progressions_ready_heading">Готово до наступного кроку (%1$d)</string>
+    <string name="weekly_review_days_label">Дні</string>
+    <string name="weekly_review_more" tools:ignore="PluralsCandidate">На %1$d більше, ніж минулого тижня</string>
+    <string name="weekly_review_fewer" tools:ignore="PluralsCandidate">На %1$d менше, ніж минулого тижня</string>
+    <string name="weekly_review_same">Стільки ж, як минулого тижня</string>
+    <string name="contrast_setting">Контрастність</string>
+    <string name="contrast_setting_description">Контрастність кольорів: звичайна, середня або висока</string>
+    <string name="contrast_standard">Звичайна</string>
+    <string name="contrast_medium">Середня</string>
+    <string name="contrast_high">Висока</string>
+    <string name="reduce_motion_setting">Менше руху</string>
+    <string name="reduce_motion_description">Вимикає анімації незалежно від налаштувань системи</string>
+    <string name="tour_new_look_title">Новий вигляд</string>
+    <string name="tour_new_look_what">Kalimory має новий вигляд: тепле жарове кільце для роботи, прохолодне льодовикове для відпочинку і камінь на пірамідці за кожен підхід.</string>
+    <string name="tour_new_look_how">Екран тренування, «Сьогодні», «Сходження», «Прогрес» і «Бібліотеку» зібрано заново з тими самими даними й функціями. У налаштуваннях з\'явилися «Контрастність» і «Менше руху».</string>
+    <string name="tour_new_look_use">Відкрийте тренування й подивіться, як заповнюється кільце. «Контрастність» і «Менше руху» є в налаштуваннях, у розділі «Тема».</string>
+    <string name="catalogue_clear_filters">Скинути фільтри</string>
+    <string name="body_weight_chart_latest">Останнє: %1$s %2$s</string>
+    <string name="body_weight_chart_summary">Вага тіла змінилася з %1$s до %2$s %3$s</string>
+    <string name="record_save_workout">Зберегти тренування</string>
+    <string name="record_add_set_to_save">Додайте підхід, щоб зберегти</string>
+    <string name="body_weight_step_down">Зменшити на 0,1 кг</string>
+    <string name="body_weight_step_up">Збільшити на 0,1 кг</string>
+    <string name="chart_title_reps">Повторення за день</string>
+    <string name="chart_title_hold">Час утримання за день</string>
+    <string name="chart_title_volume">Обсяг за день</string>
+    <string name="chart_title_assistance">Допомога за день</string>
+    <string name="chart_title_weight">Найважче навантаження за день</string>
+    <string name="chart_latest">Останнє: %1$s, %2$s</string>
+    <string name="picker_recent">Нещодавні</string>
+    <string name="challenge_best_of_target">Найкращий результат %1$s з %2$s</string>
+    <string name="new_exercise">Нова вправа</string>
+    <string name="settings_group_look">Вигляд</string>
+    <string name="settings_group_training">Тренування</string>
+    <string name="settings_group_cues">Сигнали</string>
+    <string name="settings_group_help">Довідка</string>
+    <string name="settings_group_about">Про застосунок</string>
+    <string name="unit_rep">раз</string>
+    <string name="todo_done_today">Виконано сьогодні</string>
+    <string name="todo_next_date">Наступний раз: %1$s</string>
+    <string name="year_no_training">Без тренувань</string>
+    <string name="year_week_of">Тиждень з %1$s</string>
+    <plurals name="year_legend_sets">
+        <item quantity="one">%1$s підхід</item>
+        <item quantity="few">%1$s підходи</item>
+        <item quantity="many">%1$s підходів</item>
+        <item quantity="other">%1$s підходів</item>
+    </plurals>
+    <string name="calendar_previous_month">Попередній місяць</string>
+    <string name="calendar_next_month">Наступний місяць</string>
+    <string name="chart_previous_period">Попередній період</string>
+    <string name="days_ago_short">%1$s д</string>
+    <string name="workout_reps_in_set">Повторення в цьому підході</string>
+    <string name="workout_seconds_in_set">Секунди в цьому підході</string>
+    <string name="workout_more_options">Інші параметри</string>
+    <string name="workout_counting">Лічба</string>
+    <string name="workout_counting_tap">Дотики</string>
+    <string name="workout_counting_timer">Таймер</string>
+    <string name="workout_counting_simple">Простий</string>
+    <string name="move_up">Перемістити вгору</string>
+    <string name="move_down">Перемістити вниз</string>
+    <string name="empty_program_body">Програма об’єднує вправи в одне тренування.</string>
+    <string name="empty_interval_body">Інтервали чергують роботу й відпочинок за таймером.</string>
+    <string name="empty_todo_title">Нічого не заплановано</string>
+    <string name="empty_todo_body">Додайте, що й коли тренувати.</string>
+    <string name="empty_exercise_body">Додайте свої вправи, щоб почати їх записувати.</string>
+    <string name="empty_weight_title">Ваги тіла ще немає</string>
+    <string name="chain_title">Прогресія: %1$s</string>
+    <string name="record_set_to_target">Встановити цільове значення (%1$d %2$s)</string>
+    <string name="reduce_motion_system_off">На телефоні вимкнено анімацію, тому Kalimory нічого не рухає. Перевірте в налаштуваннях телефона «Видалити анімацію» та режим енергозбереження.</string>
 </resources>

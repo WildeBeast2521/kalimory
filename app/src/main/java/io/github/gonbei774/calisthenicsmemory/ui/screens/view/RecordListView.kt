@@ -1,56 +1,91 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.view
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.AnimatedVisibility
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalSheet
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalListGroup
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalMenuEntry
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.StoneSpec
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.StoneKind
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.CairnSize
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalCairn
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalListRow
+import androidx.compose.material3.Icon
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalDropdownMenu
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
+
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalButton
+
 import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.keyboardInsets
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.AppSheet
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.warmUpLabel
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.effortText
 import io.github.gonbei774.calisthenicsmemory.util.AppClock
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
+import io.github.gonbei774.calisthenicsmemory.data.v2.countsAsWork
 import androidx.compose.ui.Modifier
+import androidx.compose.runtime.remember
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import io.github.gonbei774.calisthenicsmemory.R
-import io.github.gonbei774.calisthenicsmemory.data.v2.leftWeightG
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.IntervalRecord
-import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySet
 import io.github.gonbei774.calisthenicsmemory.ui.theme.*
 import org.json.JSONArray
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
+import io.github.gonbei774.calisthenicsmemory.ui.theme.firstDayOfWeek
+import io.github.gonbei774.calisthenicsmemory.util.rememberToday
 
-// 一覧表示コンポーネント
 @Composable
 fun RecordListView(
     items: List<RecordItem>,
     exercises: List<Exercise>,
     selectedExerciseFilter: Exercise?,
     onExerciseClick: (Exercise) -> Unit,
-    onRecordClick: (HistorySet) -> Unit,
     onSessionLongPress: (SessionInfo) -> Unit,
     onDeleteClick: (SessionInfo) -> Unit,
     onIntervalEditClick: (RecordItem.Interval) -> Unit,
     onIntervalDeleteClick: (RecordItem.Interval) -> Unit
 ) {
+    val firstDay = firstDayOfWeek()
+    val today = rememberToday()
+    val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
+    val rows = remember(items, firstDay) {
+        // Newest first, so the weeks come in order; one header opens each week.
+        val weeks = items.groupBy { item ->
+            runCatching { java.time.LocalDate.parse(item.date) }.getOrNull()?.let { d ->
+                d.minusDays(((d.dayOfWeek.value - firstDay.value + 7) % 7).toLong())
+            }
+        }
+        buildList<Any> {
+            weeks.forEach { (start, inWeek) ->
+                val workouts = inWeek.groupBy { item ->
+                    if (item is RecordItem.Session) Triple(item.date, item.session.records.firstOrNull()?.workoutSessionId, item.time) else item
+                }
+                add(WeekHeader(start, workouts.size, daySets(inWeek)))
+                workouts.values.forEach { group ->
+                    val first = group.first()
+                    if (first is RecordItem.Session) add(Workout(group.map { (it as RecordItem.Session).session })) else add(first)
+                }
+            }
+        }
+    }
+
     if (items.isEmpty() && selectedExerciseFilter == null) {
         Box(
             modifier = Modifier.fillMaxSize(),
@@ -86,240 +121,33 @@ fun RecordListView(
                 }
             } else {
                 items(
-                    items = items,
-                    key = { item ->
-                        when (item) {
-                            is RecordItem.Session -> "s-${item.session.exerciseId}-${item.session.date}-${item.session.time}"
-                            is RecordItem.Interval -> item.v2SessionId?.let { "iv-$it" } ?: "i-${item.record.id}"
+                    items = rows,
+                    key = { row ->
+                        when (row) {
+                            is WeekHeader -> "w-${row.start}"
+                            is Workout -> row.sessions.first().let { "s-${it.exerciseId}-${it.date}-${it.time}-${it.records.first().workoutSessionId}" }
+                            is RecordItem.Interval -> row.v2SessionId?.let { "iv-$it" } ?: "i-${row.record.id}"
+                            else -> row.hashCode()
                         }
                     }
-                ) { item ->
-                    when (item) {
-                        is RecordItem.Session -> {
-                            SessionCard(
-                                session = item.session,
-                                exercise = exercises.find { it.id == item.session.exerciseId },
-                                isSelected = selectedExerciseFilter?.id == item.session.exerciseId,
-                                onExerciseClick = { exercise ->
-                                    onExerciseClick(exercise)
-                                },
-                                onRecordClick = onRecordClick,
-                                onSessionLongPress = { onSessionLongPress(item.session) },
-                                onDeleteClick = { onDeleteClick(item.session) }
-                            )
+                ) { row ->
+                    Column(Modifier.animateItem().enterStagger()) {
+                        if (row is WeekHeader) {
+                            WeekHeading(row, today, firstDay, locale)
+                            return@Column
                         }
-                        is RecordItem.Interval -> {
-                            IntervalRecordCard(
-                                record = item.record,
-                                onEditClick = { onIntervalEditClick(item) },
-                                onDeleteClick = { onIntervalDeleteClick(item) }
-                            )
+                        if (row is Workout) {
+                            WorkoutEntry(row.sessions, exercises, selectedExerciseFilter, onExerciseClick, onSessionLongPress, onDeleteClick)
+                            return@Column
                         }
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-fun SessionCard(
-    session: SessionInfo,
-    exercise: Exercise?,
-    isSelected: Boolean,
-    onExerciseClick: (Exercise) -> Unit,
-    onRecordClick: (HistorySet) -> Unit,
-    onSessionLongPress: () -> Unit,
-    onDeleteClick: () -> Unit
-) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = if (isSelected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerLow
-        ),
-        shape = MaterialTheme.shapes.large
-    ) {
-        Column(
-            modifier = Modifier.padding(16.dp)
-        ) {
-            // Header
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = 12.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = exercise?.name ?: stringResource(R.string.unknown_exercise),
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
-                    Text(
-                        text = displayDateTime(session.date, session.time),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-
-                Box {
-                    var menuExpanded by remember { mutableStateOf(false) }
-                    IconButton(onClick = { menuExpanded = true }) {
-                        Icon(
-                            AppIcons.More,
-                            contentDescription = stringResource(R.string.menu),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    DropdownMenu(
-                        expanded = menuExpanded,
-                        onDismissRequest = { menuExpanded = false }
-                    ) {
-                        if (exercise != null) {
-                            DropdownMenuItem(
-                                text = { Text(stringResource(R.string.show_only_this_exercise)) },
-                                onClick = {
-                                    menuExpanded = false
-                                    onExerciseClick(exercise)
-                                }
-                            )
-                        }
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.edit)) },
-                            onClick = {
-                                menuExpanded = false
-                                onSessionLongPress()
-                            }
-                        )
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error) },
-                            onClick = {
-                                menuExpanded = false
-                                onDeleteClick()
-                            }
-                        )
-                    }
-                }
-            }
-
-            // Comment
-            if (session.comment.isNotBlank()) {
-                Row(
-                    modifier = Modifier.padding(bottom = 12.dp),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    Icon(AppIcons.Comment, contentDescription = null, modifier = Modifier.size(14.dp))
-                    Text(
-                        text = session.comment,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontStyle = FontStyle.Italic
-                    )
-                }
-            }
-
-            // Sets（各セットにセット別の距離/荷重/アシストを表示）
-            Column(
-                verticalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                session.records.forEach { record ->
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
-                        ),
-                        shape = MaterialTheme.shapes.extraSmall,
-                        onClick = { onRecordClick(record) }
-                    ) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(12.dp),
-                            verticalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                // A warm-up says so in words, not by colour alone (ADR 0012).
-                                val setText = stringResource(R.string.set_number, record.setNumber)
-                                val effort = record.effortLeft?.let { effortText(it, exercise?.type == "Dynamic") }
-                                Text(
-                                    text = listOfNotNull(setText, warmUpLabel().takeIf { record.warmUp }, effort).joinToString(" · "),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                        when (val item = row as RecordItem) {
+                            is RecordItem.Session -> Unit // grouped into a Workout above
+                            is RecordItem.Interval -> {
+                                IntervalRecordCard(
+                                    record = item.record,
+                                    onEditClick = { onIntervalEditClick(item) },
+                                    onDeleteClick = { onIntervalDeleteClick(item) }
                                 )
-
-                                // Unilateral/Bilateral 対応
-                                if (record.valueLeft != null) {
-                                    // Unilateral: 左右表示
-                                    Column(
-                                        horizontalAlignment = Alignment.End,
-                                        verticalArrangement = Arrangement.spacedBy(2.dp)
-                                    ) {
-                                        Text(
-                                            text = stringResource(R.string.right_value_short, record.valueRight, if (exercise?.type == "Dynamic") stringResource(R.string.unit_reps) else stringResource(R.string.unit_seconds)),
-                                            style = MaterialTheme.typography.bodyLarge,
-                                            fontWeight = FontWeight.Bold,
-                                            color = MaterialTheme.colorScheme.primary
-                                        )
-                                        Text(
-                                            text = stringResource(R.string.left_value_short, record.valueLeft!!, if (exercise?.type == "Dynamic") stringResource(R.string.unit_reps) else stringResource(R.string.unit_seconds)),
-                                            style = MaterialTheme.typography.bodyLarge,
-                                            fontWeight = FontWeight.Bold,
-                                            color = MaterialTheme.colorScheme.primary
-                                        )
-                                    }
-                                } else {
-                                    // Bilateral: 従来通り
-                                    Text(
-                                        text = stringResource(R.string.value_with_unit, record.valueRight, if (exercise?.type == "Dynamic") stringResource(R.string.unit_reps) else stringResource(R.string.unit_seconds)),
-                                        fontSize = 18.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.primary
-                                    )
-                                }
-                            }
-
-                            // セット別 距離/荷重/アシスト（有効な値のみ表示）
-                            val hasDistance = record.distanceCm != null
-                            val hasWeight = record.weightG != null
-                            val hasAssistance = record.assistanceG != null
-                            if (hasDistance || hasWeight || hasAssistance) {
-                                Row(
-                                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                                ) {
-                                    if (hasDistance) {
-                                        Text(
-                                            text = stringResource(R.string.distance_display_format, record.distanceCm!!),
-                                            fontSize = 13.sp,
-                                            color = MaterialTheme.colorScheme.secondary,
-                                            fontWeight = FontWeight.Bold
-                                        )
-                                    }
-                                    if (hasWeight) {
-                                        Text(
-                                            text = stringResource(R.string.weight_display_format, record.weightG!! / 1000.0f) +
-                                                // A one-sided set loaded differently on its two sides shows both.
-                                                (record.leftWeightG?.takeIf { record.valueLeft != null && it != record.weightG }
-                                                    ?.let { " / " + stringResource(R.string.weight_display_format, it / 1000.0f) } ?: ""),
-                                            fontSize = 13.sp,
-                                            color = MaterialTheme.colorScheme.primary,
-                                            fontWeight = FontWeight.Bold
-                                        )
-                                    }
-                                    if (hasAssistance) {
-                                        Text(
-                                            text = stringResource(R.string.assistance_display_format, record.assistanceG!! / 1000.0f),
-                                            fontSize = 13.sp,
-                                            color = MaterialTheme.colorScheme.primary,
-                                            fontWeight = FontWeight.Bold
-                                        )
-                                    }
-                                }
                             }
                         }
                     }
@@ -329,9 +157,53 @@ fun SessionCard(
     }
 }
 
-// ========================================
-// Interval Record Card
-// ========================================
+private data class Workout(val sessions: List<SessionInfo>)
+
+/** One workout: its cairn, exercises, when, and set count. A tap opens the whole workout in the editor. */
+@Composable
+private fun WorkoutEntry(
+    sessions: List<SessionInfo>,
+    exercises: List<Exercise>,
+    selected: Exercise?,
+    onExerciseClick: (Exercise) -> Unit,
+    onEdit: (SessionInfo) -> Unit,
+    onDelete: (SessionInfo) -> Unit,
+) {
+    val unknown = stringResource(R.string.unknown_exercise)
+    val named = sessions.map { session -> session to exercises.find { it.id == session.exerciseId } }
+    val records = sessions.flatMap { it.records }
+    val sets = records.count { it.countsAsWork }
+    // Warm-ups and skipped sets keep their own stones.
+    val stones = records.take(8).mapIndexed { i, r ->
+        StoneSpec(i + 1L, if (r.countsAsWork) StoneKind.Work else StoneKind.WarmUp)
+    }
+    val comments = sessions.map { it.comment }.filter { it.isNotBlank() }.distinct()
+    var menuExpanded by remember { mutableStateOf(false) }
+    KalListGroup(count = 1) { _, shapes -> KalListRow(
+        headline = named.joinToString(", ") { it.second?.name ?: unknown },
+        supporting = (listOf(displayDateTime(sessions.first().date, sessions.first().time) + " · " + pluralStringResource(R.plurals.set_count, sets, sets)) + comments).joinToString("\n"),
+        shapes = shapes,
+        onClick = { onEdit(sessions.first()) },
+        leading = { KalCairn(stones, description = "", cairnSize = CairnSize.Small, maxHeight = 56.dp) },
+        trailing = {
+            Box {
+                IconButton(onClick = { menuExpanded = true }) { Icon(AppIcons.More, contentDescription = stringResource(R.string.menu)) }
+                val only = stringResource(R.string.show_only_this_exercise)
+                val delete = stringResource(R.string.delete)
+                KalDropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }, entries = buildList {
+                    val alone = named.singleOrNull()?.second
+                    if (alone != null && selected == null) add(KalMenuEntry(only, AppIcons.Search, { onExerciseClick(alone) }))
+                    add(KalMenuEntry(stringResource(R.string.edit), AppIcons.Edit, { onEdit(sessions.first()) }))
+                    // Each exercise is still deleted by itself, so the menu names which one.
+                    named.forEach { (session, exercise) ->
+                        val label = if (named.size == 1) delete else "$delete: ${exercise?.name ?: unknown}"
+                        add(KalMenuEntry(label, AppIcons.Delete, { onDelete(session) }, destructive = true))
+                    }
+                })
+            }
+        },
+    ) }
+}
 
 @Composable
 fun IntervalRecordCard(
@@ -386,25 +258,10 @@ fun IntervalRecordCard(
                             tint = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
-                    DropdownMenu(
-                        expanded = menuExpanded,
-                        onDismissRequest = { menuExpanded = false }
-                    ) {
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.edit)) },
-                            onClick = {
-                                menuExpanded = false
-                                onEditClick()
-                            }
-                        )
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error) },
-                            onClick = {
-                                menuExpanded = false
-                                onDeleteClick()
-                            }
-                        )
-                    }
+                    KalDropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }, entries = listOf(
+                            KalMenuEntry(stringResource(R.string.edit), AppIcons.Edit, { onEditClick() }),
+                            KalMenuEntry(stringResource(R.string.delete), AppIcons.Delete, { onDeleteClick() }, destructive = true),
+                        ))
                 }
             }
 
@@ -450,14 +307,14 @@ fun IntervalRecordCard(
                             ),
                             style = MaterialTheme.typography.bodyLarge,
                             fontWeight = FontWeight.Bold,
-                            color = if (isFullCompletion) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant
+                            color = if (isFullCompletion) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         if (isFullCompletion) {
                             Text(
                                 text = stringResource(R.string.interval_record_complete),
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.tertiary
+                                color = MaterialTheme.colorScheme.primary
                             )
                         } else {
                             Text(
@@ -511,39 +368,41 @@ fun IntervalRecordCard(
                     }
                 }
 
-                if (exercisesExpanded) {
-                    Column(
-                        modifier = Modifier.padding(start = 12.dp, top = 4.dp),
-                        verticalArrangement = Arrangement.spacedBy(2.dp)
-                    ) {
-                        exercises.forEachIndexed { index, name ->
-                            val doneRounds = if (isFullCompletion) {
-                                record.rounds
-                            } else if (index < record.completedExercisesInLastRound) {
-                                record.completedRounds + 1
-                            } else {
-                                record.completedRounds
-                            }
-                            val isExerciseComplete = doneRounds == record.rounds
+                AnimatedVisibility(exercisesExpanded, enter = expandVertically(), exit = shrinkVertically()) {
+                    Column {
+                        Column(
+                            modifier = Modifier.padding(start = 12.dp, top = 4.dp),
+                            verticalArrangement = Arrangement.spacedBy(2.dp)
+                        ) {
+                            exercises.forEachIndexed { index, name ->
+                                val doneRounds = if (isFullCompletion) {
+                                    record.rounds
+                                } else if (index < record.completedExercisesInLastRound) {
+                                    record.completedRounds + 1
+                                } else {
+                                    record.completedRounds
+                                }
+                                val isExerciseComplete = doneRounds == record.rounds
 
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(
-                                    text = name,
-                                    fontSize = 13.sp,
-                                    color = if (isExerciseComplete) MaterialTheme.colorScheme.onSurface
-                                    else MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.weight(1f)
-                                )
-                                Text(
-                                    text = "$doneRounds/${record.rounds}",
-                                    fontSize = 13.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = if (isExerciseComplete) MaterialTheme.colorScheme.tertiary
-                                    else MaterialTheme.colorScheme.onSurfaceVariant
-                                )
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text(
+                                        text = name,
+                                        fontSize = 13.sp,
+                                        color = if (isExerciseComplete) MaterialTheme.colorScheme.onSurface
+                                        else MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                    Text(
+                                        text = "$doneRounds/${record.rounds}",
+                                        fontSize = 13.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = if (isExerciseComplete) MaterialTheme.colorScheme.primary
+                                        else MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
                             }
                         }
                     }
@@ -574,21 +433,11 @@ fun IntervalRecordEditDialog(
     val timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
 
     // A form collects input, so it is a sheet (docs/ux.md); the pickers stay dialogs.
-    AppSheet(onDismissRequest = onDismiss, title = stringResource(R.string.edit_session_info)) {
-        Column(Modifier.padding(horizontal = Spacing.l).keyboardInsets(), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-                OutlinedButton(
-                    onClick = { showDatePicker = true },
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text(stringResource(R.string.date_format, displayDate(editDate)))
-                }
+    KalSheet(onDismiss = onDismiss, title = stringResource(R.string.edit_session_info)) {
+        Column(Modifier.keyboardInsets(), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                KalOutlinedButton(stringResource(R.string.date_format, formatStoredDate(editDate, androidx.compose.ui.platform.LocalConfiguration.current.locales[0])), { showDatePicker = true }, modifier = Modifier.fillMaxWidth())
 
-                OutlinedButton(
-                    onClick = { showTimePicker = true },
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text(stringResource(R.string.time_format, editTime))
-                }
+                KalOutlinedButton(stringResource(R.string.time_format, editTime), { showTimePicker = true }, modifier = Modifier.fillMaxWidth())
 
                 OutlinedTextField(
                     value = editComment,
@@ -607,13 +456,10 @@ fun IntervalRecordEditDialog(
                     )
                 )
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s), modifier = Modifier.fillMaxWidth()) {
-                OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.cancel)) }
-                Button(
-                    modifier = Modifier.weight(1f),
-                    onClick = {
+                KalOutlinedButton(stringResource(R.string.cancel), onDismiss, modifier = Modifier.weight(1f))
+                KalButton(stringResource(R.string.save), {
                         onConfirm(record.copy(date = editDate, time = editTime, comment = editComment.ifBlank { null }))
-                    },
-                ) { Text(stringResource(R.string.save)) }
+                    }, modifier = Modifier.weight(1f))
             }
         }
     }
@@ -633,20 +479,16 @@ fun IntervalRecordEditDialog(
         DatePickerDialog(
             onDismissRequest = { showDatePicker = false },
             confirmButton = {
-                Button(onClick = {
+                KalButton(stringResource(R.string.ok), {
                     datePickerState.selectedDateMillis?.let { millis ->
                         val newDate = LocalDate.ofEpochDay(millis / 86400000)
                         editDate = newDate.format(dateFormatter)
                     }
                     showDatePicker = false
-                }) {
-                    Text(stringResource(R.string.ok))
-                }
+                })
             },
             dismissButton = {
-                OutlinedButton(onClick = { showDatePicker = false }) {
-                    Text(stringResource(R.string.cancel))
-                }
+                KalOutlinedButton(stringResource(R.string.cancel), { showDatePicker = false })
             }
         ) {
             DatePicker(state = datePickerState)
@@ -670,18 +512,14 @@ fun IntervalRecordEditDialog(
         AlertDialog(
             onDismissRequest = { showTimePicker = false },
             confirmButton = {
-                Button(onClick = {
+                KalButton(stringResource(R.string.ok), {
                     val newTime = LocalTime.of(timePickerState.hour, timePickerState.minute)
                     editTime = newTime.format(timeFormatter)
                     showTimePicker = false
-                }) {
-                    Text(stringResource(R.string.ok))
-                }
+                })
             },
             dismissButton = {
-                OutlinedButton(onClick = { showTimePicker = false }) {
-                    Text(stringResource(R.string.cancel))
-                }
+                KalOutlinedButton(stringResource(R.string.cancel), { showTimePicker = false })
             },
             text = {
                 TimePicker(state = timePickerState)
@@ -690,7 +528,22 @@ fun IntervalRecordEditDialog(
     }
 }
 
-/** "3 Oct 2026" in the user's locale, as the record form shows it; the stored ISO date otherwise. */
-private fun displayDate(isoDate: String): String = runCatching {
-    java.time.LocalDate.parse(isoDate).format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM))
-}.getOrDefault(isoDate)
+private data class WeekHeader(val start: java.time.LocalDate?, val workouts: Int, val sets: Int)
+
+/** "This week · 52 sets": a week's heading in the list, with what was trained in it. */
+@Composable
+private fun WeekHeading(week: WeekHeader, today: java.time.LocalDate, firstDay: java.time.DayOfWeek, locale: java.util.Locale) {
+    val start = week.start ?: return
+    val thisWeek = today.minusDays(((today.dayOfWeek.value - firstDay.value + 7) % 7).toLong())
+    val name = when (start) {
+        thisWeek -> stringResource(R.string.weekly_review_this_week)
+        thisWeek.minusWeeks(1) -> stringResource(R.string.weekly_review_last_week)
+        else -> stringResource(R.string.weekly_review_range, formatDate(start, locale), formatDate(start.plusDays(6), locale))
+    }
+    Text(
+        name + " · " + androidx.compose.ui.res.pluralStringResource(R.plurals.workout_count, week.workouts, week.workouts) + " · " + androidx.compose.ui.res.pluralStringResource(R.plurals.set_count, week.sets, week.sets),
+        style = MaterialTheme.typography.titleMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(top = 8.dp).semantics { heading() },
+    )
+}

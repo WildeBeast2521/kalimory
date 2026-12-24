@@ -32,13 +32,15 @@ data class ExerciseResult(
      * Shown as a plain fact rather than a difference: a shorter workout is not a worse one.
      */
     val lastTimeTotal: Int?,
+    /** The exercise in the library, for its glyph and stone shapes; null when it was since removed. */
+    val exerciseId: Long? = null,
 ) {
-    /** Reps or seconds of the sets of work: warm-ups are shown but not counted (ADR 0012). */
+    /** Reps or seconds of the sets of work: warm-ups are shown but not counted. */
     val total: Int get() = sets.filterNot { it.warmUp }.sumOf { it.right + (it.left ?: 0) }
 }
 
 /** One set as done; [warmUp] when the user marked it as a warm-up (every side marked). */
-data class SetResult(val right: Int, val left: Int?, val warmUp: Boolean = false)
+data class SetResult(val right: Int, val left: Int?, val warmUp: Boolean = false, val target: Int? = null)
 
 data class PersonalBest(val exerciseName: String, val kind: ExerciseKind, val value: Int, val previousBest: Int)
 
@@ -67,6 +69,7 @@ object WorkoutSummaryBuilder {
                         right?.let { value(it, exercise.exerciseKindSnapshot) } ?: 0,
                         left?.let { value(it, exercise.exerciseKindSnapshot) },
                         warmUp = sides.all { it.isWarmUp },
+                        target = (right ?: left)?.let { target(it, exercise.exerciseKindSnapshot) },
                     )
                 }
             val planned = entries
@@ -83,6 +86,7 @@ object WorkoutSummaryBuilder {
                 sets = sets,
                 plannedSets = planned,
                 lastTimeTotal = lastTimeTotal(previous),
+                exerciseId = exercise.exerciseId,
             )
             results += result
             personalBest(exercise, completed.filterNot { it.isWarmUp }, previous)?.let { bests += it }
@@ -110,6 +114,11 @@ object WorkoutSummaryBuilder {
     private fun value(entry: SetEntryEntity, kind: ExerciseKind): Int = when (kind) {
         ExerciseKind.DYNAMIC -> entry.repetitions ?: 0
         ExerciseKind.ISOMETRIC -> ((entry.durationMillis ?: 0) / 1_000).toInt()
+    }
+
+    private fun target(entry: SetEntryEntity, kind: ExerciseKind): Int? = when (kind) {
+        ExerciseKind.DYNAMIC -> entry.targetRepetitions
+        ExerciseKind.ISOMETRIC -> entry.targetDurationMillis?.let { (it / 1_000).toInt() }
     }
 
     /** The total of the most recent earlier workout of this exercise, grouped as history shows it. */

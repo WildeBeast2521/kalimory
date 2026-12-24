@@ -105,7 +105,7 @@ class CompatibilityHistoryTest {
         assertEquals(listOf(1 to 5, 2 to 4), merged.map { it.setNumber to it.valueRight })
     }
 
-    // Warm-up marks and effort (ADR 0012)
+    // Warm-up marks and effort
 
     @Test fun `a v2 set carries its warm-up mark and rating, and legacy sets have neither`() {
         val legacy = TrainingRecord(7, 1, 12, null, 1, "2024-12-31", "18:00", "")

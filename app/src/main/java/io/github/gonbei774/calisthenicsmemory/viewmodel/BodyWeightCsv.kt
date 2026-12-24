@@ -26,7 +26,7 @@ internal class BodyWeightFile(
 /**
  * Reads this app's own body weight export (`date,weightKg`) and openScale's export (a `DATE`, a `TIME`
  * and a `WEIGHT` among many columns): columns are found by header name, whatever else the file holds
- * (ADR 0016). Weights are read as kilograms. Dates must be ISO ("2026-11-11"): a form such as 11/10
+ *. Weights are read as kilograms. Dates must be ISO ("2026-11-11"): a form such as 11/10
  * is never guessed. Several readings on one date keep the latest time, or the last one in the file.
  */
 internal object BodyWeightCsv {

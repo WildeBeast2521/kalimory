@@ -1,5 +1,13 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import android.app.Application
+import androidx.compose.ui.semantics.SemanticsActions
+import kotlinx.coroutines.runBlocking
+import io.github.gonbei774.calisthenicsmemory.data.TrainingRecord
+import io.github.gonbei774.calisthenicsmemory.data.Exercise
+import io.github.gonbei774.calisthenicsmemory.data.AppDatabase
+import androidx.test.core.app.ApplicationProvider
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -7,6 +15,7 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import io.github.gonbei774.calisthenicsmemory.MainActivity
 import io.github.gonbei774.calisthenicsmemory.data.AppTheme
 import io.github.gonbei774.calisthenicsmemory.ui.navigation.PRIMARY_NAVIGATION_BAR_TAG
@@ -68,7 +77,9 @@ class LargeTextTest {
     @Test fun weeklyReview() {
         val button = hasText("Weekly review") and hasClickAction()
         compose.waitUntil(STARTUP_TIMEOUT_MS) { compose.onAllNodes(button).fetchSemanticsNodes().isNotEmpty() }
-        compose.onNode(button).performClick()
+        // By its action: in full runs a touch here was sometimes lost, cause not found. The row can be
+        // scrolled clear of the Start button (fabClearanceProblems checks the end of each list).
+        compose.onNode(button).performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
         show(null, "This week", label = "Weekly review")
     }
 
@@ -76,6 +87,16 @@ class LargeTextTest {
 
     @Test fun `today at 100 percent`() { RuntimeEnvironment.setFontScale(1f); show(null, MainScreenFixture.PROGRAM) }
     @Test fun climb() = show("Climb", "Your progressions")
+    /** A chain card with a last session and a target (the standard fixture has no catalogue exercise). */
+    @Test fun `climb with a trained chain`() {
+        val db = AppDatabase.getDatabase(ApplicationProvider.getApplicationContext<Application>())
+        runBlocking {
+            val id = db.exerciseDao().insertExercise(Exercise(name = "Wall push-up", type = "Dynamic", catalogId = "push.wall"))
+            db.trainingRecordDao().insertRecord(TrainingRecord(exerciseId = id, valueRight = 9, setNumber = 1, date = MainScreenFixture.TODAY.toString(), time = "08:00"))
+        }
+        show("Climb", "Wall push-up", label = "Climb, trained")
+    }
+
     @Test fun progress() = show("Progress", "Progress")
     @Test fun library() = show("Library", "4")
 }

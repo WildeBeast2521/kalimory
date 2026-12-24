@@ -1,43 +1,45 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.navigation.startsWorkout
+import androidx.compose.foundation.lazy.itemsIndexed
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentGap
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentRow
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.rowShape
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.ConfirmDeleteDialog
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalEmptyState
+
+
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.RowAction
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.RowMenu
 import androidx.compose.foundation.clickable
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.EmptyState
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.InfoActionRow
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.StartButton
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SwipeToDeleteBackground
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.AppFab
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.CalmSearchField
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.CalmTopBar
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.material3.TopAppBarDefaults
 import io.github.gonbei774.calisthenicsmemory.ui.screens.train.intervalSummary
 import io.github.gonbei774.calisthenicsmemory.ui.screens.train.lastDoneText
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.background
-import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.data.IntervalProgram
 import io.github.gonbei774.calisthenicsmemory.ui.theme.*
 import io.github.gonbei774.calisthenicsmemory.util.SearchUtils
 import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalIconButton
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalLargeTopBar
 
 @Composable
 fun IntervalListScreen(
@@ -65,14 +67,15 @@ fun IntervalListScreen(
     val topBarScroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     Scaffold(
         modifier = Modifier.nestedScroll(topBarScroll.nestedScrollConnection),
-        topBar = { CalmTopBar(title = stringResource(R.string.interval_list_title), onBack = onNavigateBack, scrollBehavior = topBarScroll) },
+        topBar = { KalLargeTopBar(title = stringResource(R.string.interval_list_title), onBack = onNavigateBack, scrollBehavior = topBarScroll) },
         floatingActionButton = {
-            AppFab(onClick = { onNavigateToEdit(null) }, contentDescription = stringResource(R.string.new_interval_program))
+            if (programs.isNotEmpty()) AppFab(onClick = { onNavigateToEdit(null) }, contentDescription = stringResource(R.string.new_interval_program), label = stringResource(R.string.new_interval_program))
         }
     ) { paddingValues ->
         if (programs.isEmpty()) {
-            EmptyState(
-                text = stringResource(R.string.interval_empty),
+            KalEmptyState(
+                title = stringResource(R.string.interval_empty),
+                body = stringResource(R.string.empty_interval_body),
                 actionLabel = stringResource(R.string.new_interval_program),
                 onAction = { onNavigateToEdit(null) },
                 modifier = Modifier.padding(paddingValues),
@@ -112,23 +115,27 @@ fun IntervalListScreen(
                 } else {
                     LazyColumn(
                         modifier = Modifier.fillMaxSize(),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                        verticalArrangement = Arrangement.spacedBy(SegmentGap)
                     ) {
-                        items(
+                        itemsIndexed(
                             items = filteredPrograms,
-                            key = { it.item.id }
-                        ) { found ->
-                            val program = found.item
-                            IntervalProgramListItem(
-                                program = program,
-                                includes = found.includes,
-                                exerciseCount = exerciseCounts[program.id] ?: 0,
-                                lastDone = lastDoneText(lastDone.intervals[program.id]),
-                                onEdit = { onNavigateToEdit(program.id) },
-                                onExecute = { onNavigateToExecute(program.id) },
-                                onDelete = { viewModel.deleteIntervalProgram(program.id) },
-                                onDuplicate = { viewModel.duplicateIntervalProgram(program.id, copySuffix) }
-                            )
+                            key = { _, it -> it.item.id }
+                        ) { index, found ->
+                            Column(Modifier.animateItem().enterStagger()) {
+                                val program = found.item
+                                SegmentRow(index, filteredPrograms.size) {
+                                IntervalProgramListItem(
+                                    program = program,
+                                    includes = found.includes,
+                                    exerciseCount = exerciseCounts[program.id] ?: 0,
+                                    lastDone = lastDoneText(lastDone.intervals[program.id]),
+                                    onEdit = { onNavigateToEdit(program.id) },
+                                    onExecute = { onNavigateToExecute(program.id) },
+                                    onDelete = { viewModel.deleteIntervalProgram(program.id) },
+                                    onDuplicate = { viewModel.duplicateIntervalProgram(program.id, copySuffix) }
+                                )
+                                }
+                            }
                         }
                     }
                 }
@@ -163,41 +170,20 @@ private fun IntervalProgramListItem(
 
     // Delete confirmation dialog
     if (showDeleteConfirmDialog) {
-        AlertDialog(
-            onDismissRequest = { showDeleteConfirmDialog = false },
-            title = {
-                Text(
-                    text = stringResource(R.string.interval_delete_program),
-                    color = MaterialTheme.colorScheme.onSurface,
-                    fontWeight = FontWeight.Bold
-                )
+        ConfirmDeleteDialog(
+            title = stringResource(R.string.interval_delete_program),
+            message = stringResource(R.string.interval_delete_program_warning, program.name),
+            onConfirm = {
+                showDeleteConfirmDialog = false
+                onDelete()
             },
-            text = {
-                Text(
-                    text = stringResource(R.string.interval_delete_program_warning, program.name),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        showDeleteConfirmDialog = false
-                        onDelete()
-                    }, colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error, contentColor = MaterialTheme.colorScheme.onError)) {
-                    Text(stringResource(R.string.delete))
-                }
-            },
-            dismissButton = {
-                OutlinedButton(onClick = { showDeleteConfirmDialog = false }) {
-                    Text(stringResource(R.string.cancel))
-                }
-            }
+            onDismiss = { showDeleteConfirmDialog = false },
         )
     }
 
     SwipeToDismissBox(
         state = dismissState,
-        backgroundContent = { SwipeToDeleteBackground(dismissState, MaterialTheme.shapes.large) },
+        backgroundContent = { SwipeToDeleteBackground(dismissState, rowShape()) },
         enableDismissFromStartToEnd = false,
         enableDismissFromEndToStart = true
     ) {
@@ -207,7 +193,7 @@ private fun IntervalProgramListItem(
                     .fillMaxWidth()
                     .clickable(onClick = onEdit),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-                shape = MaterialTheme.shapes.large
+                shape = rowShape()
             ) {
                 InfoActionRow(
                     modifier = Modifier.padding(12.dp),
@@ -232,6 +218,10 @@ private fun IntervalProgramListItem(
                                 color = MaterialTheme.colorScheme.primary,
                             )
                         }
+                        // The shape of the interval, to scale: ember work, glacier rest.
+                        if (program.workSeconds > 0 && exerciseCount > 0) androidx.compose.foundation.layout.Box(Modifier.padding(vertical = Spacing.xs).clearAndSetSemantics {}) {
+                            IntervalTimeline(program.workSeconds, program.restSeconds, program.rounds, program.roundRestSeconds, exerciseCount)
+                        }
                         if (lastDone != null) {
                             Text(lastDone, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
@@ -246,8 +236,7 @@ private fun IntervalProgramListItem(
                         )
                     )
 
-                    // Execute button
-                    StartButton(onClick = onExecute)
+                    KalIconButton(AppIcons.Play, stringResource(R.string.start_workout), onExecute, Modifier.startsWorkout())
                 }
                 )
             }

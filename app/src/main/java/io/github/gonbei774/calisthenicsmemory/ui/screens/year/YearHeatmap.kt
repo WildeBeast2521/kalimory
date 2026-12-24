@@ -58,6 +58,9 @@ object YearHeatmap {
         return YearHeat(weeks, months, monthStarts, trained.size)
     }
 
+    /** The set counts that shade a day at [level] (1 to 4) when the busiest day has [busiest] sets. */
+    fun setsFor(level: Int, busiest: Int): IntRange = ((level - 1) * busiest / 4 + 1)..(level * busiest / 4)
+
     private operator fun LocalDate.rangeTo(end: LocalDate): Sequence<LocalDate> =
         generateSequence(this) { if (it < end) it.plusDays(1) else null }
 }

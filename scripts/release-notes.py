@@ -8,8 +8,7 @@
 The text is the version's block exactly as CHANGELOG.md has it: the `## [x.y.z] - YYYY-MM-DD`
 heading, its sections and its link definition, so the heading links to the comparison with the
 version before it. Then comes .github/release-notes-template.md's footer: how to verify the APK,
-with the certificate from .github/release-certificate.sha256. Nothing else goes on the release page
-(AGENTS.md, "Changelog and release notes").
+with the certificate from .github/release-certificate.sha256. Nothing else goes on the release page.
 
 The two release modes use the gh CLI (GH_TOKEN in CI). Drafts are left alone; the release workflow
 writes theirs.

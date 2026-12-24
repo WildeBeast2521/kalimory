@@ -15,14 +15,20 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import io.github.gonbei774.calisthenicsmemory.R
+import io.github.gonbei774.calisthenicsmemory.data.catalogue.Catalogue
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalPatternGlyph
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.PatternGlyph
+import io.github.gonbei774.calisthenicsmemory.ui.screens.catalogue.icon
+import io.github.gonbei774.calisthenicsmemory.ui.screens.catalogue.glyph
+import io.github.gonbei774.calisthenicsmemory.data.review.family
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.ui.components.targetText
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
-import io.github.gonbei774.calisthenicsmemory.ui.theme.Pink600
 import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
 
 /**
@@ -32,12 +38,12 @@ import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun ExercisePickRow(exercise: Exercise, onClick: () -> Unit, showGroup: Boolean = false, lastDone: String? = null) {
+fun ExercisePickRow(exercise: Exercise, onClick: () -> Unit, showGroup: Boolean = false, lastDone: String? = null, shape: Shape = MaterialTheme.shapes.large) {
     val tag = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-        shape = MaterialTheme.shapes.large,
+        shape = shape,
         onClick = onClick,
     ) {
         Row(
@@ -45,6 +51,14 @@ fun ExercisePickRow(exercise: Exercise, onClick: () -> Unit, showGroup: Boolean 
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.s),
         ) {
+            val family = exercise.catalogId?.let { id ->
+                Catalogue.step(id)
+                    ?.let { Catalogue.chain(it.chainId) }?.pattern?.family()
+            }
+            KalPatternGlyph(
+                family?.glyph() ?: PatternGlyph.Own,
+                family?.icon() ?: AppIcons.Exercise,
+            )
             Column(Modifier.weight(1f)) {
                 Text(exercise.name, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
                 FlowRow(
@@ -55,7 +69,7 @@ fun ExercisePickRow(exercise: Exercise, onClick: () -> Unit, showGroup: Boolean 
                     ExerciseBadges(exercise, showGroup = showGroup)
                     if (exercise.weightTrackingEnabled) Text(stringResource(R.string.legend_weight), style = tag, color = MaterialTheme.colorScheme.primary)
                     if (exercise.distanceTrackingEnabled) Text(stringResource(R.string.legend_distance), style = tag, color = MaterialTheme.colorScheme.secondary)
-                    if (exercise.assistanceTrackingEnabled) Text(stringResource(R.string.legend_assistance), style = tag, color = Pink600)
+                    if (exercise.assistanceTrackingEnabled) Text(stringResource(R.string.legend_assistance), style = tag, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 val sets = exercise.targetSets
                 val value = exercise.targetValue

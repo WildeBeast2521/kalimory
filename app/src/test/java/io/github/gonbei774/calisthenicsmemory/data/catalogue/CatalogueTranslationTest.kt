@@ -7,7 +7,7 @@ import org.w3c.dom.Element
 import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
 
-/** Every locale carries the whole catalogue, with the same cues, line for line (ADR 0006). */
+/** Every locale carries the whole catalogue, with the same cues, line for line. */
 class CatalogueTranslationTest {
     private val res = File("src/main/res")
     private val locales = listOf("ar", "de", "es", "fr", "it", "ja", "ru", "uk", "zh-rCN")

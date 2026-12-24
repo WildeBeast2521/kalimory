@@ -75,7 +75,7 @@ class PluralsFormatTest {
     }
 
     @Test fun `escaped special spaces and Chinese quotes reach the app`() {
-        assertEquals("-10\u00A0с", context("uk").resources.getString(R.string.minus_10sec))
+        assertEquals("-15\u00A0с", context("uk").resources.getString(R.string.minus_15sec))
         assertTrue(context("fr").resources.getString(R.string.exercise_type_dynamic_description).startsWith("Par exemple\u202F:"))
         assertEquals("第 3 行：体重“abc”无法读取", context("zh-CN").resources.getString(R.string.body_weight_issue_weight, 3, "abc"))
     }

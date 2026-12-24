@@ -1,10 +1,12 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
+
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalButton
+
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingLinkRow
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingsCard
-import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentGroup
 import io.github.gonbei774.calisthenicsmemory.ui.components.countText
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.CalmTopBar
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.LoadingIndicator
@@ -14,12 +16,10 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -40,6 +40,7 @@ import kotlinx.serialization.json.Json
 import java.io.IOException
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalLargeTopBar
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -62,7 +63,6 @@ fun ShareHubScreen(
     var isLoading by remember { mutableStateOf(false) }
     var showBackupConfirmation by remember { mutableStateOf(false) }
 
-    // Share インポート用ランチャー
     val shareImportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
     ) { uri: Uri? ->
@@ -118,7 +118,7 @@ fun ShareHubScreen(
         }
     }
 
-    // インポート前バックアップ用ランチャー（SAFでユーザーが保存先を選択）
+    // The backup made before an import, saved where the user picks.
     val backupBeforeImportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("application/json")
     ) { uri: Uri? ->
@@ -173,7 +173,7 @@ fun ShareHubScreen(
     val topBarScroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     Scaffold(
         modifier = Modifier.nestedScroll(topBarScroll.nestedScrollConnection),
-        topBar = { CalmTopBar(title = stringResource(R.string.share_section_title), onBack = onNavigateBack, scrollBehavior = topBarScroll) }
+        topBar = { KalLargeTopBar(title = stringResource(R.string.share_section_title), onBack = onNavigateBack, scrollBehavior = topBarScroll) }
     ) { paddingValues ->
         LazyColumn(
             modifier = Modifier
@@ -191,7 +191,7 @@ fun ShareHubScreen(
             }
 
             item {
-                SettingsCard {
+                SegmentGroup {
                     SettingLinkRow(
                         title = stringResource(R.string.share_export_title),
                         description = stringResource(R.string.share_export_description),
@@ -207,7 +207,6 @@ fun ShareHubScreen(
                 }
             }
 
-            // ローディング表示
             if (isLoading) {
                 item {
                     Box(
@@ -225,7 +224,6 @@ fun ShareHubScreen(
         }
     }
 
-    // Share インポートプレビューダイアログ
     if (showShareImportPreview && shareImportPreviewReport != null) {
         val preview = shareImportPreviewReport!!
         AlertDialog(
@@ -249,7 +247,6 @@ fun ShareHubScreen(
                         .padding(horizontal = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-                    // ファイル名
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         colors = CardDefaults.cardColors(
@@ -277,14 +274,13 @@ fun ShareHubScreen(
                         }
                     }
 
-                    // 新規追加
                     val hasNewItems = preview.groupsAdded > 0 || preview.exercisesAdded > 0 ||
                             preview.programsAdded > 0 || preview.intervalProgramsAdded > 0
                     if (hasNewItems) {
                         Card(
                             modifier = Modifier.fillMaxWidth(),
                             colors = CardDefaults.cardColors(
-                                containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.1f)
+                                containerColor = MaterialTheme.colorScheme.primaryContainer
                             ),
                             shape = MaterialTheme.shapes.extraSmall
                         ) {
@@ -297,7 +293,7 @@ fun ShareHubScreen(
                                 Text(
                                     text = stringResource(R.string.share_import_preview_new),
                                     style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.primary,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
                                     fontWeight = FontWeight.Bold,
                                     modifier = Modifier.padding(bottom = 4.dp)
                                 )
@@ -306,8 +302,8 @@ fun ShareHubScreen(
                                         modifier = Modifier.fillMaxWidth(),
                                         horizontalArrangement = Arrangement.SpaceBetween
                                     ) {
-                                        Text(text = stringResource(R.string.groups), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                        Text(text = "${preview.groupsAdded}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.Bold)
+                                        Text(text = stringResource(R.string.groups), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                                        Text(text = "${preview.groupsAdded}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onPrimaryContainer, fontWeight = FontWeight.Bold)
                                     }
                                 }
                                 if (preview.exercisesAdded > 0) {
@@ -315,8 +311,8 @@ fun ShareHubScreen(
                                         modifier = Modifier.fillMaxWidth(),
                                         horizontalArrangement = Arrangement.SpaceBetween
                                     ) {
-                                        Text(text = stringResource(R.string.exercises), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                        Text(text = "${preview.exercisesAdded}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.Bold)
+                                        Text(text = stringResource(R.string.exercises), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                                        Text(text = "${preview.exercisesAdded}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onPrimaryContainer, fontWeight = FontWeight.Bold)
                                     }
                                 }
                                 if (preview.programsAdded > 0) {
@@ -324,8 +320,8 @@ fun ShareHubScreen(
                                         modifier = Modifier.fillMaxWidth(),
                                         horizontalArrangement = Arrangement.SpaceBetween
                                     ) {
-                                        Text(text = stringResource(R.string.share_tab_programs), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                        Text(text = "${preview.programsAdded}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.Bold)
+                                        Text(text = stringResource(R.string.share_tab_programs), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                                        Text(text = "${preview.programsAdded}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onPrimaryContainer, fontWeight = FontWeight.Bold)
                                     }
                                 }
                                 if (preview.intervalProgramsAdded > 0) {
@@ -333,15 +329,15 @@ fun ShareHubScreen(
                                         modifier = Modifier.fillMaxWidth(),
                                         horizontalArrangement = Arrangement.SpaceBetween
                                     ) {
-                                        Text(text = stringResource(R.string.share_tab_intervals), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                        Text(text = "${preview.intervalProgramsAdded}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.Bold)
+                                        Text(text = stringResource(R.string.share_tab_intervals), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                                        Text(text = "${preview.intervalProgramsAdded}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onPrimaryContainer, fontWeight = FontWeight.Bold)
                                     }
                                 }
                             }
                         }
                     }
 
-                    // スキップ/再利用
+                    // Skipped or reused.
                     val hasSkippedItems = preview.groupsReused > 0 || preview.exercisesSkipped > 0 ||
                             preview.programsSkipped > 0 || preview.intervalProgramsSkipped > 0
                     if (hasSkippedItems) {
@@ -405,7 +401,7 @@ fun ShareHubScreen(
                         }
                     }
 
-                    // すべて既存の場合
+                    // When everything already exists.
                     if (!hasNewItems) {
                         Text(
                             text = stringResource(R.string.share_import_preview_nothing),
@@ -417,36 +413,24 @@ fun ShareHubScreen(
                 }
             },
             confirmButton = {
-                Button(
-                    onClick = {
+                KalButton(stringResource(R.string.import_action), {
                         showShareImportPreview = false
                         shareImportPreviewData = null
                         shareImportPreviewReport = null
                         showBackupConfirmation = true
-                    },
-                ) {
-                    Text(
-                        text = stringResource(R.string.import_action),
-                        fontWeight = FontWeight.Bold
-                    )
-                }
+                    })
             },
             dismissButton = {
-                OutlinedButton(
-                    onClick = {
+                KalOutlinedButton(stringResource(R.string.cancel), {
                         showShareImportPreview = false
                         pendingShareImportJson = null
                         shareImportPreviewData = null
                         shareImportPreviewReport = null
-                    }
-                ) {
-                    Text(stringResource(R.string.cancel))
-                }
+                    })
             }
         )
     }
 
-    // Share インポート結果ダイアログ
     if (showShareImportResult && shareImportReport != null) {
         val report = shareImportReport!!
         AlertDialog(
@@ -468,7 +452,6 @@ fun ShareHubScreen(
                         .padding(horizontal = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    // サマリー
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         colors = CardDefaults.cardColors(
@@ -569,12 +552,11 @@ fun ShareHubScreen(
                         }
                     }
 
-                    // エラーがあれば表示
                     if (report.errors.isNotEmpty()) {
                         Card(
                             modifier = Modifier.fillMaxWidth(),
                             colors = CardDefaults.cardColors(
-                                containerColor = MaterialTheme.colorScheme.error.copy(alpha = 0.1f)
+                                containerColor = MaterialTheme.colorScheme.errorContainer
                             ),
                             shape = MaterialTheme.shapes.extraSmall
                         ) {
@@ -587,7 +569,7 @@ fun ShareHubScreen(
                                 Text(
                                     text = stringResource(R.string.share_import_errors, report.errors.size),
                                     style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.error,
+                                    color = MaterialTheme.colorScheme.onErrorContainer,
                                     fontWeight = FontWeight.Medium,
                                     modifier = Modifier.padding(bottom = 4.dp)
                                 )
@@ -595,7 +577,7 @@ fun ShareHubScreen(
                                     Text(
                                         text = "\u2022 ${error.text(context)}",
                                         fontSize = 12.sp,
-                                        color = MaterialTheme.colorScheme.error.copy(alpha = 0.8f),
+                                        color = MaterialTheme.colorScheme.onErrorContainer,
                                         lineHeight = 16.sp
                                     )
                                 }
@@ -603,7 +585,7 @@ fun ShareHubScreen(
                                     Text(
                                         text = (report.errors.size - 10).let { countText(R.plurals.csv_import_more_items, it) },
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.error.copy(alpha = 0.8f)
+                                        color = MaterialTheme.colorScheme.onErrorContainer
                                     )
                                 }
                             }
@@ -612,19 +594,14 @@ fun ShareHubScreen(
                 }
             },
             confirmButton = {
-                Button(
-                    onClick = {
+                KalButton(stringResource(R.string.ok), {
                         showShareImportResult = false
                         shareImportReport = null
-                    },
-                ) {
-                    Text(stringResource(R.string.ok))
-                }
+                    })
             }
         )
     }
 
-    // バックアップ確認ダイアログ
     if (showBackupConfirmation) {
         AlertDialog(
             onDismissRequest = {
@@ -647,27 +624,17 @@ fun ShareHubScreen(
                         lineHeight = 22.sp
                     )
 
-                    Button(
-                        onClick = {
+                    KalButton(stringResource(R.string.backup_and_continue), {
                             showBackupConfirmation = false
                             val dateTime = LocalDateTime.now()
                             val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss")
                             val fileName = "kalimory_backup_${dateTime.format(formatter)}.json"
                             backupBeforeImportLauncher.launch(fileName)
-                        },
-                        modifier = Modifier
+                        }, modifier = Modifier
                             .fillMaxWidth()
-                            .heightIn(min = 56.dp),
-                    ) {
-                        Text(
-                            text = stringResource(R.string.backup_and_continue),
-                            fontWeight = FontWeight.Bold,
-                            style = MaterialTheme.typography.bodyLarge
-                        )
-                    }
+                            .heightIn(min = 56.dp))
 
-                    OutlinedButton(
-                        onClick = {
+                    KalOutlinedButton(stringResource(R.string.skip_and_continue), {
                             showBackupConfirmation = false
                             pendingShareImportJson?.let { jsonData ->
                                 scope.launch {
@@ -686,28 +653,17 @@ fun ShareHubScreen(
                                     }
                                 }
                             }
-                        },
-                        modifier = Modifier
+                        }, modifier = Modifier
                             .fillMaxWidth()
-                            .heightIn(min = 56.dp),
-                    ) {
-                        Text(
-                            text = stringResource(R.string.skip_and_continue),
-                            style = MaterialTheme.typography.bodyLarge
-                        )
-                    }
+                            .heightIn(min = 56.dp))
                 }
             },
             confirmButton = {},
             dismissButton = {
-                OutlinedButton(
-                    onClick = {
+                KalOutlinedButton(stringResource(R.string.cancel), {
                         showBackupConfirmation = false
                         pendingShareImportJson = null
-                    }
-                ) {
-                    Text(stringResource(R.string.cancel))
-                }
+                    })
             }
         )
     }

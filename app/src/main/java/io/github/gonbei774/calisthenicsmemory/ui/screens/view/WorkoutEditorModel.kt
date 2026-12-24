@@ -1,16 +1,16 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.view
 
+import io.github.gonbei774.calisthenicsmemory.util.kgText
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.v2.linkedLeft
 import io.github.gonbei774.calisthenicsmemory.data.v2.DraftExercise
 import io.github.gonbei774.calisthenicsmemory.data.v2.DraftSet
 import io.github.gonbei774.calisthenicsmemory.data.v2.WorkoutDraft
-import java.math.BigDecimal
 import java.time.LocalDate
 import java.time.LocalTime
 
 /**
- * One set as the workout editor's fields hold it (ADR 0009). The values are text, so a field can be
+ * One set as the workout editor's fields hold it. The values are text, so a field can be
  * empty while it is typed; [ids] are the saved rows behind the set, empty for a set added here.
  * Weight and assistance are kilograms, written exactly ("2.5", "2.55"), so an untouched value saves
  * back to the same grams.
@@ -22,7 +22,7 @@ data class EditorSet(
     val distanceCm: String = "",
     val weightKg: String = "",
     val assistanceKg: String = "",
-    /** The warm-up mark and effort rating (ADR 0012), carried unchanged unless the user changes them. */
+    /** The warm-up mark and effort rating, carried unchanged unless the user changes them. */
     val warmUp: Boolean = false,
     val effortLeft: Int? = null,
     /**
@@ -172,7 +172,7 @@ object WorkoutEditorModel {
     private fun optionalGrams(text: String): Field? = if (text.isBlank()) Field(null) else grams(text)?.let(::Field)
 
     /** Grams as kilograms, exactly: 2500 is "2.5", 2550 is "2.55", 10000 is "10". */
-    fun kilograms(grams: Int): String = BigDecimal(grams).movePointLeft(3).stripTrailingZeros().toPlainString()
+    fun kilograms(grams: Int): String = kgText(grams)
 
     /** Kilograms typed with a point or a comma, to whole grams; null when it is not that. */
     fun grams(kilograms: String): Int? {

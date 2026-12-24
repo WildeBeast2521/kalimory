@@ -1,5 +1,14 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.review
 
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalListGroup
+import androidx.compose.foundation.clickable
+import io.github.gonbei774.calisthenicsmemory.ui.components.muscles.VolumeMap
+import io.github.gonbei774.calisthenicsmemory.data.catalogue.Muscle
+import io.github.gonbei774.calisthenicsmemory.data.review.VolumeTier
+import io.github.gonbei774.calisthenicsmemory.data.review.MuscleVolume
+import io.github.gonbei774.calisthenicsmemory.data.progression.Progressions
+import io.github.gonbei774.calisthenicsmemory.data.progression.ChainProgress
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.unitFor
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.RowGroup
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SectionHeading
 import androidx.annotation.StringRes
@@ -35,20 +44,20 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import io.github.gonbei774.calisthenicsmemory.data.v2.countsAsWork
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.data.review.MovementFamily
 import io.github.gonbei774.calisthenicsmemory.data.review.WeekBest
@@ -56,12 +65,9 @@ import io.github.gonbei774.calisthenicsmemory.data.review.WeekReview
 import io.github.gonbei774.calisthenicsmemory.data.review.WeekStep
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Catalogue
 import io.github.gonbei774.calisthenicsmemory.data.review.WeeklyReview
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.CalmTopBar
-import io.github.gonbei774.calisthenicsmemory.ui.components.workout.RollingNumber
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
 import io.github.gonbei774.calisthenicsmemory.ui.screens.today.weekOf
 import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
-import io.github.gonbei774.calisthenicsmemory.ui.theme.WorkoutNumerals
 import io.github.gonbei774.calisthenicsmemory.ui.theme.firstDayOfWeek
 import io.github.gonbei774.calisthenicsmemory.util.rememberToday
 import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel
@@ -69,14 +75,22 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.time.format.TextStyle
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.CairnSize
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalCairn
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalLargeTopBar
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalSettingLink
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalStatTile
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalStepDivider
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.StoneKind
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.StoneSpec
 
 /**
- * The weekly review (ADR 0010): one week's days and sets by movement, from history only. Opens
+ * The weekly review: one week's days and sets by movement, from history only. Opens
  * on the current week; previous and next move a week at a time, back to the first trained week.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun WeeklyReviewScreen(viewModel: TrainingViewModel, onNavigateBack: () -> Unit, onOpenChain: (String) -> Unit = {}) {
+fun WeeklyReviewScreen(viewModel: TrainingViewModel, onNavigateBack: () -> Unit, onOpenChain: (String) -> Unit = {}, onOpenBodyMap: (() -> Unit)? = null) {
     val history by viewModel.history.collectAsState()
     val intervalHistory by viewModel.intervalHistory.collectAsState()
     val exercises by viewModel.exercises.collectAsState()
@@ -94,8 +108,25 @@ fun WeeklyReviewScreen(viewModel: TrainingViewModel, onNavigateBack: () -> Unit,
     val review = remember(weekStart, history, intervalHistory, exercises) {
         WeeklyReview.build(weekStart, history, intervalHistory, exercises)
     }
+    val previous = remember(weekStart, history, intervalHistory, exercises) {
+        WeeklyReview.build(weekStart.minusWeeks(1), history, intervalHistory, exercises)
+    }
+    // Sets of work per day of the shown week, for the row of cairns.
+    val daySets = remember(weekStart, history) {
+        val byDay = history.filter { it.countsAsWork }.groupingBy { it.date }.eachCount()
+        List(7) { byDay[weekStart.plusDays(it.toLong()).toString()] ?: 0 }
+    }
     val firstTrained = remember(history, intervalHistory) { WeeklyReview.firstTrainedDay(history, intervalHistory) }
     val dates = remember(locale) { DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale) }
+    // Ready climbs are how things stand now, so only the current week lists them.
+    val unfollowed by viewModel.unfollowedChains.collectAsState()
+    val ready = remember(weekStart, history, exercises, unfollowed) {
+        if (weekStart != currentStart) emptyList()
+        else Progressions.chains(exercises, history, unfollowed).filter { it.mastered && it.next != null }
+    }
+    val tiers = remember(weekStart, history, intervalHistory, exercises) {
+        MuscleVolume.tiers(MuscleVolume.build(weekStart, weekStart.plusDays(6), history, intervalHistory, exercises), 1.0)
+    }
     val heading = when (weekStart) {
         currentStart -> stringResource(R.string.weekly_review_this_week)
         currentStart.minusWeeks(1) -> stringResource(R.string.weekly_review_last_week)
@@ -105,7 +136,7 @@ fun WeeklyReviewScreen(viewModel: TrainingViewModel, onNavigateBack: () -> Unit,
     val topBarScroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     Scaffold(
         modifier = Modifier.nestedScroll(topBarScroll.nestedScrollConnection),
-        topBar = { CalmTopBar(title = stringResource(R.string.weekly_review_title), onBack = onNavigateBack, scrollBehavior = topBarScroll) },
+        topBar = { KalLargeTopBar(stringResource(R.string.weekly_review_title), topBarScroll, onBack = onNavigateBack, backDescription = stringResource(R.string.back)) },
     ) { padding ->
         WeeklyReviewContent(
             review = review,
@@ -117,7 +148,13 @@ fun WeeklyReviewScreen(viewModel: TrainingViewModel, onNavigateBack: () -> Unit,
             onPrevious = { anchor = weekStart.minusWeeks(1).toString() },
             onNext = { anchor = weekStart.plusWeeks(1).toString() },
             onOpenChain = onOpenChain,
+            previous = previous,
+            daySets = daySets,
+            weekStart = weekStart,
+            onOpenBodyMap = onOpenBodyMap,
             modifier = Modifier.padding(padding),
+            ready = ready,
+            tiers = tiers,
         )
     }
 }
@@ -137,6 +174,12 @@ internal fun WeeklyReviewContent(
     onNext: () -> Unit,
     onOpenChain: (String) -> Unit,
     modifier: Modifier = Modifier,
+    previous: WeekReview? = null,
+    daySets: List<Int> = emptyList(),
+    weekStart: LocalDate? = null,
+    onOpenBodyMap: (() -> Unit)? = null,
+    ready: List<ChainProgress> = emptyList(),
+    tiers: Map<Muscle, VolumeTier> = emptyMap(),
 ) {
     // A surface, not a plain background, so the buttons get the matching content colour.
     Surface(modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
@@ -154,10 +197,21 @@ internal fun WeeklyReviewContent(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             } else {
-                Totals(review, goal)
+                Totals(review, goal, previous)
+                if (daySets.size == 7 && weekStart != null) WeekCairns(daySets, weekStart)
                 SetsByMovement(review)
                 if (review.bests.isNotEmpty()) NewBests(review.bests)
                 if (review.stepsMet.isNotEmpty()) StepsMet(review.stepsMet, onOpenChain)
+                if (ready.isNotEmpty()) ReadyClimbs(ready, onOpenChain)
+                if (tiers.values.any { it != VolumeTier.NONE }) {
+                    // Decorative: the row under it opens the full map, and the sets by movement say it in words.
+                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                        VolumeMap(tiers, Modifier.fillMaxWidth(0.6f).clickable(enabled = onOpenBodyMap != null) { onOpenBodyMap?.invoke() }.clearAndSetSemantics {})
+                    }
+                }
+                onOpenBodyMap?.let { open ->
+                    KalListGroup(count = 1) { _, shapes -> KalSettingLink(stringResource(R.string.body_map_open), shapes, open) }
+                }
             }
         }
     }
@@ -196,28 +250,50 @@ private fun WeekHeader(
 }
 
 @Composable
-private fun Totals(review: WeekReview, goal: Int?) {
-    Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-        val setsLabel = pluralStringResource(R.plurals.weekly_review_sets, review.totalSets)
-        // The same number Today shows for the current week.
-        Row(
-            verticalAlignment = Alignment.Bottom,
-            modifier = Modifier.clearAndSetSemantics { contentDescription = "${review.totalSets} $setsLabel" },
-        ) {
-            RollingNumber("${review.totalSets}", style = WorkoutNumerals.copy(fontSize = 64.sp, lineHeight = 68.sp), color = MaterialTheme.colorScheme.onBackground)
-            Text(
-                setsLabel,
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(start = Spacing.s, bottom = Spacing.m),
-            )
+private fun Totals(review: WeekReview, goal: Int?, previous: WeekReview?) {
+    // Three headline numbers, each with its change from the week before in words, never in red or green.
+    @Composable fun change(now: Int, before: Int?): String? = before?.let {
+        when {
+            now > it -> stringResource(R.string.weekly_review_more, now - it)
+            now < it -> stringResource(R.string.weekly_review_fewer, it - now)
+            else -> stringResource(R.string.weekly_review_same)
         }
-        Text(
-            if (goal == null) pluralStringResource(R.plurals.weekly_review_days, review.daysTrained, review.daysTrained)
-            else pluralStringResource(R.plurals.weekly_review_days_goal, goal, review.daysTrained, goal),
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+    }
+    val setsLabel = pluralStringResource(R.plurals.weekly_review_sets, review.totalSets)
+    val daysSpoken = if (goal == null) pluralStringResource(R.plurals.weekly_review_days, review.daysTrained, review.daysTrained)
+        else pluralStringResource(R.plurals.weekly_review_days_goal, goal, review.daysTrained, goal)
+    KalStepDivider()
+    Text(daysSpoken, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        KalStatTile(
+            stringResource(R.string.weekly_review_days_label), if (goal == null) "${review.daysTrained}" else "${review.daysTrained}/$goal",
+            daysSpoken, Modifier.weight(1f).fillMaxHeight(), delta = change(review.daysTrained, previous?.daysTrained),
         )
+        KalStatTile(
+            setsLabel.replaceFirstChar { it.uppercase() }, "${review.totalSets}", "${review.totalSets} $setsLabel",
+            Modifier.weight(1f).fillMaxHeight(), delta = change(review.totalSets, previous?.totalSets),
+        )
+    }
+}
+
+/** The seven days of the week, each with a small cairn of that day's sets. */
+@Composable
+private fun WeekCairns(daySets: List<Int>, weekStart: LocalDate) {
+    val locale = LocalConfiguration.current.locales[0]
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        daySets.forEachIndexed { i, sets ->
+            val day = weekStart.plusDays(i.toLong())
+            Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.weight(1f)) {
+                Text(day.dayOfWeek.getDisplayName(java.time.format.TextStyle.NARROW, locale), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Box(Modifier.height(28.dp), contentAlignment = Alignment.BottomCenter) {
+                    if (sets > 0) KalCairn(
+                        List(sets.coerceAtMost(3)) { StoneSpec(it + 1L, StoneKind.Work) },
+                        description = day.dayOfWeek.getDisplayName(java.time.format.TextStyle.FULL, locale) + ": " + pluralStringResource(R.plurals.weekly_review_sets, sets, sets).let { "$sets $it" },
+                        cairnSize = CairnSize.Mini,
+                    )
+                }
+            }
+        }
     }
 }
 
@@ -268,8 +344,8 @@ private fun NewBests(bests: List<WeekBest>) {
                     value = best.date.dayOfWeek.getDisplayName(TextStyle.FULL_STANDALONE, locale),
                     detail = stringResource(
                         R.string.weekly_review_best,
-                        stringResource(R.string.value_with_unit, best.value, unit),
-                        stringResource(R.string.value_with_unit, best.previousBest, unit),
+                        stringResource(R.string.value_with_unit, best.value, unitFor(best.value, unit)),
+                        stringResource(R.string.value_with_unit, best.previousBest, unitFor(best.previousBest, unit)),
                     ),
                 )
             }
@@ -313,6 +389,23 @@ private fun StepsMet(steps: List<WeekStep>, onOpenChain: (String) -> Unit) {
                     value = met.date.dayOfWeek.getDisplayName(TextStyle.FULL_STANDALONE, locale),
                     detail = Catalogue.chain(met.chainId)?.let { stringResource(it.name) },
                     onClick = { onOpenChain(met.chainId) },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ReadyClimbs(ready: List<ChainProgress>, onOpenChain: (String) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        SectionHeading(stringResource(R.string.progressions_ready))
+        RowGroup {
+            ready.forEach { progress ->
+                ReviewRow(
+                    name = stringResource(progress.next!!.name),
+                    value = "",
+                    detail = stringResource(progress.chain.name),
+                    onClick = { onOpenChain(progress.chain.id) },
                 )
             }
         }

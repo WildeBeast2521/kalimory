@@ -1,5 +1,10 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.common
 
+import io.github.gonbei774.calisthenicsmemory.ui.theme.enterStagger
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.foundation.layout.PaddingValues
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalButton
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -10,10 +15,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.background
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -31,10 +37,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import io.github.gonbei774.calisthenicsmemory.R
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.segmentShape
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentGap
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
 import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
@@ -93,15 +100,15 @@ fun ExercisePicker(
                     LazyColumn(
                         state = listState,
                         modifier = Modifier.weight(1f).fillMaxWidth(),
-                        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = Spacing.l, vertical = Spacing.s),
-                        verticalArrangement = Arrangement.spacedBy(Spacing.s),
+                        contentPadding = PaddingValues(horizontal = Spacing.l, vertical = Spacing.s),
+                        verticalArrangement = Arrangement.spacedBy(SegmentGap),
                     ) {
                         if (query.isNotBlank()) {
                             if (results.isEmpty()) {
                                 item { Text(stringResource(R.string.no_results), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(Spacing.l)) }
                             } else {
-                                items(results, key = { it.id }) { exercise ->
-                                    ExerciseCheckRow(exercise, isSelected = exercise.id in selected, onToggle = ::toggle, showGroup = true, locked = exercise.id in alreadyAdded)
+                                itemsIndexed(results, key = { _, e -> e.id }) { i, exercise ->
+                                    ExerciseCheckRow(exercise, shape = segmentShape(i, results.size), isSelected = exercise.id in selected, onToggle = ::toggle, showGroup = true, locked = exercise.id in alreadyAdded)
                                 }
                             }
                         } else {
@@ -109,23 +116,17 @@ fun ExercisePicker(
                                 val key = group.groupName ?: "ungrouped"
                                 val open = key !in collapsed
                                 item(key = "header-$key") {
-                                    PickerGroupHeader(group.groupName ?: stringResource(R.string.no_group), group.exercises.size, open) { viewModel.togglePickerGroup(key) }
+                                    Column(Modifier.animateItem().enterStagger()) { PickerGroupHeader(group.groupName ?: stringResource(R.string.no_group), group.exercises.size, open, segmentShape(0, if (open) 1 + group.exercises.size else 1)) { viewModel.togglePickerGroup(key) } }
                                 }
                                 if (open) {
-                                    items(group.exercises, key = { "ex-${it.id}" }) { exercise ->
-                                        ExerciseCheckRow(exercise, isSelected = exercise.id in selected, onToggle = ::toggle, locked = exercise.id in alreadyAdded)
+                                    itemsIndexed(group.exercises, key = { _, e -> "ex-${e.id}" }) { i, exercise ->
+                                        Column(Modifier.animateItem().enterStagger()) { ExerciseCheckRow(exercise, shape = segmentShape(i + 1, 1 + group.exercises.size), isSelected = exercise.id in selected, onToggle = ::toggle, locked = exercise.id in alreadyAdded) }
                                     }
                                 }
                             }
                         }
                     }
-                    Button(
-                        onClick = { onAdd(selected.mapNotNull { id -> exercises.find { it.id == id } }) },
-                        enabled = if (exactly != null) selected.size == exactly else selected.isNotEmpty(),
-                        modifier = Modifier.fillMaxWidth().padding(Spacing.l),
-                    ) {
-                        Text(if (selected.isEmpty()) stringResource(R.string.add) else stringResource(R.string.add) + " (" + selected.size + ")")
-                    }
+                    KalButton(if (selected.isEmpty()) stringResource(R.string.add) else stringResource(R.string.add) + " (" + selected.size + ")", { onAdd(selected.mapNotNull { id -> exercises.find { it.id == id } }) }, modifier = Modifier.fillMaxWidth().padding(Spacing.l), enabled = if (exactly != null) selected.size == exactly else selected.isNotEmpty())
                 }
             }
         }
@@ -133,9 +134,9 @@ fun ExercisePicker(
 }
 
 @Composable
-private fun PickerGroupHeader(name: String, count: Int, open: Boolean, onToggle: () -> Unit) {
+private fun PickerGroupHeader(name: String, count: Int, open: Boolean, shape: Shape, onToggle: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clickable(onClick = onToggle).padding(vertical = Spacing.s),
+        Modifier.fillMaxWidth().clip(shape).background(MaterialTheme.colorScheme.surfaceContainerLow).clickable(onClick = onToggle).padding(Spacing.m),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {

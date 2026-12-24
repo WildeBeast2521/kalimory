@@ -14,6 +14,10 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import io.github.gonbei774.calisthenicsmemory.data.AppDatabase
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
+import io.github.gonbei774.calisthenicsmemory.data.Program
+import io.github.gonbei774.calisthenicsmemory.data.ProgramExercise
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.onNodeWithContentDescription
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Catalogue
 import io.github.gonbei774.calisthenicsmemory.ui.screens.exercise.ExerciseScreen
 import io.github.gonbei774.calisthenicsmemory.ui.theme.CalisthenicsMemoryTheme
@@ -47,6 +51,38 @@ class ExercisePageTest {
     @After
     fun cleanUp(): Unit = runBlocking {
         database.exerciseDao().deleteExerciseAndTodoTasks(database.exerciseDao().getExerciseById(exerciseId)!!)
+    }
+
+    @Test
+    fun deletingSaysHowManySetsGoAndWhichProgramsUseTheExercise() {
+        val programName = "Uses it ${System.nanoTime()}"
+        val programId = runBlocking {
+            listOf(1, 2, 3).forEach { set ->
+                database.trainingRecordDao().insertRecord(TrainingRecord(exerciseId = exerciseId, valueRight = 5, setNumber = set, date = "2026-03-09", time = "07:00"))
+            }
+            val id = database.programDao().insert(Program(name = programName))
+            database.programExerciseDao().insert(ProgramExercise(programId = id, exerciseId = exerciseId, sortOrder = 0, targetValue = 5))
+            id
+        }
+        try {
+            lateinit var viewModel: TrainingViewModel
+            InstrumentationRegistry.getInstrumentation().runOnMainSync {
+                viewModel = TrainingViewModel(context.applicationContext as Application)
+            }
+            rule.setContent {
+                CalisthenicsMemoryTheme {
+                    ExerciseScreen(viewModel, exerciseId, onNavigateBack = {}, onStart = {}, onOpenGraph = {})
+                }
+            }
+            rule.waitUntil(10_000) { rule.onAllNodes(hasContentDescription(text(R.string.menu))).fetchSemanticsNodes().isNotEmpty() }
+            rule.onNodeWithContentDescription(text(R.string.menu)).performClick()
+            rule.onNodeWithText(text(R.string.delete)).performClick()
+            val count = context.getString(R.string.delete_exercise_record_count, 3)
+            rule.waitUntil(10_000) { rule.onAllNodesWithText(count).fetchSemanticsNodes().isNotEmpty() }
+            rule.onNodeWithText(context.getString(R.string.delete_exercise_used_in_programs, programName)).assertExists()
+        } finally {
+            runBlocking { database.programDao().delete(database.programDao().getProgramById(programId)!!) }
+        }
     }
 
     @Test

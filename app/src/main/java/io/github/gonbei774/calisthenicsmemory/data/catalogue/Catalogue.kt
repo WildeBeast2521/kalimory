@@ -7,7 +7,7 @@ import io.github.gonbei774.calisthenicsmemory.data.v2.Laterality.BILATERAL
 import io.github.gonbei774.calisthenicsmemory.data.v2.Laterality.UNILATERAL
 
 /**
- * Catalogue v1: the core chains (ADR 0006). Names, descriptions, cues and standards are written
+ * Catalogue v1: the core chains. Names, descriptions, cues and standards are written
  * for this project; see docs/wiki/Credits.md. Text lives in res/values/catalogue_strings.xml.
  * CatalogueTest checks the rules every entry must follow.
  *

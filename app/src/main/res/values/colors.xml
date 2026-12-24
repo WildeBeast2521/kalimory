@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The widget's colours: the app's calm palette (CalmPalette), light; values-night holds the dark ones. -->
 <resources>
-    <color name="widget_surface">#EDF0EC</color>
-    <color name="widget_on_surface">#1F2A27</color>
-    <color name="widget_on_surface_variant">#4A5551</color>
-    <color name="widget_primary">#2F6B5E</color>
+    <color name="window_surface">#FFF8F5</color>
+    <!-- The Next workout widget: Ember surface and button (docs/ux.md); wallpaper colours on Android 12+. -->
+    <color name="widget_surface">#FFDBCE</color>
+    <color name="widget_on_surface">#7F2B00</color>
+    <color name="widget_on_surface_variant">#5F3F33</color>
+    <color name="widget_primary">#A63B00</color>
     <color name="widget_on_primary">#FFFFFF</color>
+    <color name="widget_stone">#A63B00</color>
+    <color name="notification_work">#A63B00</color>
+    <color name="notification_rest">#006781</color>
 </resources>

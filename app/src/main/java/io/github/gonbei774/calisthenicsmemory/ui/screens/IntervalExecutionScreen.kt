@@ -1,52 +1,26 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.DestructiveButton
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.ConfirmDeleteDialog
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalResumeDialog
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.rememberCountdownHaptics
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.ReportWorkoutProgress
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.countdownProgress
 import io.github.gonbei774.calisthenicsmemory.workout.WorkoutPhase
 import io.github.gonbei774.calisthenicsmemory.workout.WorkoutProgressBus
 import androidx.compose.material3.LoadingIndicator
-import androidx.compose.ui.res.pluralStringResource
-import io.github.gonbei774.calisthenicsmemory.ui.components.countText
-import io.github.gonbei774.calisthenicsmemory.util.ProgramTimeEstimator
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.CalmTopBar
-import io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutPrimaryButton
-import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.material3.OutlinedButton
-import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutTone
-import io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutStatus
-import io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutSkipButton
-import io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutHeader
-import io.github.gonbei774.calisthenicsmemory.ui.components.workout.TimerDial
+import io.github.gonbei774.calisthenicsmemory.workout.restDialProgress
 import androidx.activity.compose.BackHandler
 import android.view.WindowManager
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.data.IntervalProgram
 import io.github.gonbei774.calisthenicsmemory.data.v2.Laterality
@@ -83,11 +57,16 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.concurrent.Executors
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.DiscardWorkoutDialog
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.LocalWorkoutToolbar
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutPausedSheet
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutToolbar
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalTopBar
 
 /**
  * Exercise info resolved from IntervalProgramExercise + Exercise
  */
-private data class IntervalExerciseInfo(
+internal data class IntervalExerciseInfo(
     val exerciseId: Long,
     val name: String,
     val description: String?
@@ -151,6 +130,9 @@ fun IntervalExecutionScreen(
     var nowMillis by remember { mutableLongStateOf(0L) }
     var observedResultCount by remember { mutableIntStateOf(0) }
     var showExitDialog by remember { mutableStateOf(false) }
+    var showLeaveSheet by remember { mutableStateOf(false) }
+    // The three dots open the sheet as the options; Back opens it as the question about leaving.
+    var sheetFromMenu by remember { mutableStateOf(false) }
     var showUnsavedDialog by remember { mutableStateOf(false) }
 
     // Checkpoint: survives process death. Writes run in order on one background thread,
@@ -268,157 +250,120 @@ fun IntervalExecutionScreen(
         if (isCompletePhase) {
             showUnsavedDialog = true
         } else {
-            showExitDialog = true
+            sheetFromMenu = false
+            showLeaveSheet = true
         }
     }
 
-    // Exit dialog
-    if (showExitDialog) {
-        AlertDialog(
-            onDismissRequest = { showExitDialog = false },
-            title = {
-                Text(
-                    stringResource(R.string.interval_exit_confirm_title),
-                    color = cs.onSurface,
-                    fontWeight = FontWeight.Bold
+    if (showLeaveSheet) {
+        WorkoutPausedSheet(
+            asOptions = sheetFromMenu,
+            onKeepTraining = { showLeaveSheet = false },
+            onSave = save@{
+                showLeaveSheet = false
+                val current = workout ?: return@save
+                // Catch up first, so a countdown that already ended counts as done.
+                val now = clock.nowMillis()
+                val caughtUp = WorkoutReducer.reduce(current, WorkoutEvent.Tick(now)).state
+                val step = IntervalWorkoutPlan.describe(caughtUp.currentStep, exercises.size)
+                val (completedRounds, completedExInLast) = IntervalWorkoutPlan.normalized(
+                    IntervalWorkoutPlan.progressWhenStopped(step, exercises.size), exercises.size,
                 )
-            },
-            text = {
-                Text(
-                    stringResource(R.string.interval_exit_confirm_message),
-                    color = cs.onSurfaceVariant
-                )
-            },
-            confirmButton = {
-                Button(onClick = {
-                    showExitDialog = false
-                    val current = workout ?: return@Button
-                    // Catch up first, so a countdown that already ended counts as done.
-                    val now = clock.nowMillis()
-                    val caughtUp = WorkoutReducer.reduce(current, WorkoutEvent.Tick(now)).state
-                    val step = IntervalWorkoutPlan.describe(caughtUp.currentStep, exercises.size)
-                    val (completedRounds, completedExInLast) = IntervalWorkoutPlan.normalized(
-                        IntervalWorkoutPlan.progressWhenStopped(step, exercises.size), exercises.size,
-                    )
-                    workout = WorkoutReducer.reduce(caughtUp, WorkoutEvent.Abandon(now)).state
-                    clearCheckpoint()
+                workout = WorkoutReducer.reduce(caughtUp, WorkoutEvent.Abandon(now)).state
+                clearCheckpoint()
 
-                    phase = IntervalPhase.Complete(
-                        completedRounds = completedRounds,
-                        completedExercisesInLastRound = completedExInLast,
-                        isFullCompletion = false
-                    )
-                }, colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error, contentColor = MaterialTheme.colorScheme.onError)) {
-                    Text(stringResource(R.string.interval_stop))
-                }
+                phase = IntervalPhase.Complete(
+                    completedRounds = completedRounds,
+                    completedExercisesInLastRound = completedExInLast,
+                    isFullCompletion = false
+                )
             },
-            dismissButton = {
-                OutlinedButton(onClick = { showExitDialog = false }) {
-                    Text(stringResource(R.string.cancel))
-                }
-            }
+            onDiscard = {
+                showLeaveSheet = false
+                showExitDialog = true
+            },
+            soundPlayer = soundPlayer,
+        )
+    }
+
+    if (showExitDialog) {
+        DiscardWorkoutDialog(
+            onDiscard = {
+                // End it first: closing the question would otherwise resume the clock and save it again.
+                workout = workout?.let { WorkoutReducer.reduce(it, WorkoutEvent.Abandon(clock.nowMillis())).state }
+                showExitDialog = false
+                clearCheckpoint()
+                onNavigateBack()
+            },
+            onDismiss = { showExitDialog = false },
         )
     }
 
     // Resume dialog for a workout the system interrupted
     pendingResume?.let { (checkpoint, timing) ->
         val interval = checkpoint.interval ?: return@let
-        AlertDialog(
-            onDismissRequest = {},
-            title = {
-                Text(
-                    stringResource(R.string.interval_resume_title),
-                    color = cs.onSurface,
-                    fontWeight = FontWeight.Bold
+        KalResumeDialog(
+            title = stringResource(R.string.interval_resume_title),
+            resumeLabel = stringResource(R.string.interval_resume_confirm),
+            discardLabel = stringResource(R.string.interval_resume_discard),
+            onResume = {
+                pendingResume = null
+                program = IntervalProgram(
+                    id = interval.programId,
+                    name = interval.programName,
+                    workSeconds = interval.workSeconds,
+                    restSeconds = interval.restSeconds,
+                    rounds = interval.rounds,
+                    roundRestSeconds = interval.roundRestSeconds
                 )
-            },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(stringResource(R.string.interval_resume_message), color = cs.onSurfaceVariant)
-                    if (timing != RecoveryTiming.EXACT) {
-                        Text(stringResource(R.string.interval_resume_approximate), color = cs.onSurfaceVariant)
-                    }
+                exercises = interval.exercises.map { IntervalExerciseInfo(it.exerciseId, it.name, it.description) }
+                sessionContext = interval
+                val now = clock.nowMillis()
+                val recovered = WorkoutRecovery.recover(
+                    checkpoint, now, System.currentTimeMillis(), currentBootCount(context)
+                )
+                val resumed = WorkoutReducer.reduce(recovered.state, WorkoutEvent.Tick(now)).state
+                workout = resumed
+                nowMillis = now
+                // Countdowns that ended while the app was gone get no sound now.
+                observedResultCount = resumed.results.size
+                if (resumed.status == WorkoutStatus.FINISHED) {
+                    clearCheckpoint()
+                    phase = IntervalPhase.Complete(
+                        completedRounds = interval.rounds,
+                        completedExercisesInLastRound = interval.exercises.size,
+                        isFullCompletion = true
+                    )
+                } else {
+                    saveCheckpoint(resumed)
+                    phase = IntervalPhase.Running
                 }
             },
-            confirmButton = {
-                Button(onClick = {
-                    pendingResume = null
-                    program = IntervalProgram(
-                        id = interval.programId,
-                        name = interval.programName,
-                        workSeconds = interval.workSeconds,
-                        restSeconds = interval.restSeconds,
-                        rounds = interval.rounds,
-                        roundRestSeconds = interval.roundRestSeconds
-                    )
-                    exercises = interval.exercises.map { IntervalExerciseInfo(it.exerciseId, it.name, it.description) }
-                    sessionContext = interval
-                    val now = clock.nowMillis()
-                    val recovered = WorkoutRecovery.recover(
-                        checkpoint, now, System.currentTimeMillis(), currentBootCount(context)
-                    )
-                    val resumed = WorkoutReducer.reduce(recovered.state, WorkoutEvent.Tick(now)).state
-                    workout = resumed
-                    nowMillis = now
-                    // Countdowns that ended while the app was gone get no sound now.
-                    observedResultCount = resumed.results.size
-                    if (resumed.status == WorkoutStatus.FINISHED) {
-                        clearCheckpoint()
-                        phase = IntervalPhase.Complete(
-                            completedRounds = interval.rounds,
-                            completedExercisesInLastRound = interval.exercises.size,
-                            isFullCompletion = true
-                        )
-                    } else {
-                        saveCheckpoint(resumed)
-                        phase = IntervalPhase.Running
-                    }
-                }) {
-                    Text(stringResource(R.string.interval_resume_confirm))
-                }
+            onDiscard = {
+                pendingResume = null
+                clearCheckpoint()
             },
-            dismissButton = {
-                DestructiveButton(
-                    text = stringResource(R.string.interval_resume_discard),
-                    onClick = {
-                        pendingResume = null
-                        clearCheckpoint()
-                    },
-                )
+        ) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(R.string.interval_resume_message), color = cs.onSurfaceVariant)
+                if (timing != RecoveryTiming.EXACT) {
+                    Text(stringResource(R.string.interval_resume_approximate), color = cs.onSurfaceVariant)
+                }
             }
-        )
+        }
     }
 
     // Unsaved record dialog (back gesture on complete screen)
     if (showUnsavedDialog) {
-        AlertDialog(
-            onDismissRequest = { showUnsavedDialog = false },
-            title = {
-                Text(
-                    stringResource(R.string.interval_unsaved_title),
-                    color = cs.onSurface,
-                    fontWeight = FontWeight.Bold
-                )
+        ConfirmDeleteDialog(
+            title = stringResource(R.string.interval_unsaved_title),
+            message = stringResource(R.string.interval_unsaved_message),
+            onConfirm = {
+                showUnsavedDialog = false
+                onComplete()
             },
-            text = {
-                Text(
-                    stringResource(R.string.interval_unsaved_message),
-                    color = cs.onSurfaceVariant
-                )
-            },
-            confirmButton = {
-                Button(onClick = {
-                    showUnsavedDialog = false
-                    onComplete()
-                }, colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error, contentColor = MaterialTheme.colorScheme.onError)) {
-                    Text(stringResource(R.string.interval_unsaved_leave))
-                }
-            },
-            dismissButton = {
-                OutlinedButton(onClick = { showUnsavedDialog = false }) {
-                    Text(stringResource(R.string.cancel))
-                }
-            }
+            onDismiss = { showUnsavedDialog = false },
+            confirmLabel = stringResource(R.string.interval_unsaved_leave),
         )
     }
 
@@ -482,6 +427,14 @@ fun IntervalExecutionScreen(
         if (transition is Transition.Accepted) saveCheckpoint(transition.state)
     }
 
+    // As on every other workout screen: paused while a question is open over it, running again after.
+    val asking = showLeaveSheet || showExitDialog
+    androidx.compose.runtime.DisposableEffect(asking) {
+        val pauseForIt = asking && workout?.timer.let { it != null && it !is StepTimer.Paused }
+        if (pauseForIt) togglePause()
+        onDispose { if (pauseForIt && workout?.timer is StepTimer.Paused) togglePause() }
+    }
+
     fun skipCurrentStep() {
         val current = workout ?: return
         val now = clock.nowMillis()
@@ -499,7 +452,7 @@ fun IntervalExecutionScreen(
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center
             ) {
-                LoadingIndicator(color = cs.tertiary)
+                LoadingIndicator(color = cs.primary)
             }
         }
 
@@ -541,6 +494,8 @@ fun IntervalExecutionScreen(
             val step = IntervalWorkoutPlan.describe(state.currentStep, exercises.size)
             val remainingSeconds = displaySeconds(state.remainingInStep(nowMillis) ?: 0)
             val totalSeconds = displaySeconds((state.currentStep.kind as StepKind.Countdown).durationMillis)
+            // The dial follows the clock continuously; only the numeral counts whole seconds.
+            val dialProgress = restDialProgress((state.currentStep.kind as StepKind.Countdown).durationMillis, state.remainingInStep(nowMillis) ?: 0)
             val isPaused = state.timer is StepTimer.Paused
             val roundLabel = stringResource(R.string.interval_round_format, step.round, program!!.rounds)
             val progressDetail = when (step.type) {
@@ -559,11 +514,27 @@ fun IntervalExecutionScreen(
                     state.remainingInStep(clock.nowMillis()) ?: 0L, isPaused, state.stepIndex, state.steps.size,
                 )
             }
+            val toolbar: @Composable () -> Unit = {
+                WorkoutToolbar(
+                    paused = isPaused,
+                    onTogglePause = ::togglePause,
+                    onMore = { sheetFromMenu = true; showLeaveSheet = true },
+                    undo = false,
+                )
+            }
+            androidx.compose.runtime.CompositionLocalProvider(LocalWorkoutToolbar provides toolbar) {
+            Scaffold(
+                topBar = {
+                    KalTopBar(title = program!!.name, onBack = { sheetFromMenu = false; showLeaveSheet = true })
+                },
+            ) { padding ->
+                Box(Modifier.padding(padding)) {
             when (step.type) {
                 IntervalStepType.PREPARE -> IntervalPrepareContent(
                     exercises = exercises,
                     remainingSeconds = remainingSeconds,
                     totalSeconds = totalSeconds,
+                    dialProgress = dialProgress,
                     isPaused = isPaused,
                     onPauseToggle = ::togglePause,
                     onSkip = ::skipCurrentStep,
@@ -575,13 +546,13 @@ fun IntervalExecutionScreen(
                     exerciseIndex = step.exerciseIndex,
                     remainingSeconds = remainingSeconds,
                     totalSeconds = totalSeconds,
-                    phaseColor = cs.tertiary,
+                    dialProgress = dialProgress,
+                    phaseColor = WorkoutTone.work,
                     phaseLabel = stringResource(R.string.interval_work_label),
                     exerciseName = exercises[step.exerciseIndex].name,
                     nextPreview = null,
                     isPaused = isPaused,
                     onPauseToggle = ::togglePause,
-                    onStop = { showExitDialog = true },
                     onSkip = null
                 )
                 IntervalStepType.REST -> {
@@ -593,7 +564,8 @@ fun IntervalExecutionScreen(
                         exerciseIndex = step.exerciseIndex,
                         remainingSeconds = remainingSeconds,
                         totalSeconds = totalSeconds,
-                        phaseColor = cs.secondary,
+                        dialProgress = dialProgress,
+                        phaseColor = WorkoutTone.rest,
                         phaseLabel = stringResource(R.string.interval_rest_label),
                         exerciseName = null,
                         nextPreview = nextExercise?.let {
@@ -605,7 +577,6 @@ fun IntervalExecutionScreen(
                         },
                         isPaused = isPaused,
                         onPauseToggle = ::togglePause,
-                        onStop = null,
                         onSkip = ::skipCurrentStep
                     )
                 }
@@ -618,7 +589,8 @@ fun IntervalExecutionScreen(
                         exerciseIndex = step.exerciseIndex,
                         remainingSeconds = remainingSeconds,
                         totalSeconds = totalSeconds,
-                        phaseColor = cs.secondary,
+                        dialProgress = dialProgress,
+                        phaseColor = WorkoutTone.rest,
                         phaseLabel = stringResource(R.string.interval_round_rest_label),
                         exerciseName = null,
                         nextPreview = firstExercise?.let {
@@ -631,11 +603,13 @@ fun IntervalExecutionScreen(
                         roundCompleteMessage = stringResource(R.string.interval_round_complete_format, step.round),
                         isPaused = isPaused,
                         onPauseToggle = ::togglePause,
-                        onStop = null,
                         onSkip = ::skipCurrentStep
                     )
                 }
             }
+                }
+            }
+    }
         }
 
         is IntervalPhase.Complete -> {
@@ -686,618 +660,6 @@ fun IntervalExecutionScreen(
                     }
                 }
             )
-        }
-    }
-}
-
-// ========================================
-// Confirm Screen
-// ========================================
-
-@Composable
-private fun IntervalConfirmContent(
-    program: IntervalProgram,
-    exercises: List<IntervalExerciseInfo>,
-    onStart: () -> Unit,
-    onBack: () -> Unit
-) {
-    val cs = MaterialTheme.colorScheme
-    val exerciseCount = exercises.size
-    // Rounded like every other estimate in the app ("~4 min").
-    val estimatedMinutes = ProgramTimeEstimator.formatMinutes(ProgramTimeEstimator.estimateIntervalSeconds(program, exerciseCount))
-
-    Scaffold(
-        topBar = { CalmTopBar(title = program.name, onBack = onBack, scrollBehavior = null) }
-    ) { paddingValues ->
-        // The plan scrolls; Start stays pinned at the bottom, within thumb reach (as in a program).
-        Column(Modifier.fillMaxSize().padding(paddingValues)) {
-            LazyColumn(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth()
-                    .padding(horizontal = Spacing.l),
-                contentPadding = PaddingValues(vertical = Spacing.l),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                // Program name
-                // Settings summary
-                item {
-                    Card(
-                        colors = CardDefaults.cardColors(containerColor = cs.surfaceContainerLow),
-                        shape = MaterialTheme.shapes.large
-                    ) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(16.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            ConfirmSettingRow(
-                                label = stringResource(R.string.interval_work_seconds),
-                                value = stringResource(R.string.value_with_unit, program.workSeconds, stringResource(R.string.interval_seconds_suffix))
-                            )
-                            // Rest between exercises only exists with two or more, as in the editor.
-                            if (exerciseCount > 1) {
-                                ConfirmSettingRow(
-                                    label = stringResource(R.string.interval_rest_seconds),
-                                    value = stringResource(R.string.value_with_unit, program.restSeconds, stringResource(R.string.interval_seconds_suffix))
-                                )
-                            }
-                            ConfirmSettingRow(
-                                label = stringResource(R.string.interval_rounds),
-                                value = stringResource(R.string.value_with_unit, program.rounds, stringResource(R.string.interval_rounds_suffix))
-                            )
-                            if (program.roundRestSeconds > 0) {
-                                ConfirmSettingRow(
-                                    label = stringResource(R.string.interval_round_rest_seconds),
-                                    value = stringResource(R.string.value_with_unit, program.roundRestSeconds, stringResource(R.string.interval_seconds_suffix))
-                                )
-                            }
-                            HorizontalDivider(
-                                color = cs.onSurfaceVariant.copy(alpha = 0.3f),
-                                modifier = Modifier.padding(vertical = 4.dp)
-                            )
-                            ConfirmSettingRow(
-                                label = stringResource(R.string.interval_total_time),
-                                value = stringResource(R.string.program_estimated_time, estimatedMinutes),
-                                isBold = true
-                            )
-                        }
-                    }
-                }
-
-                // Exercise list
-                item {
-                    Text(
-                        text = stringResource(R.string.interval_exercises),
-                        style = MaterialTheme.typography.bodyLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = cs.onSurface,
-                        modifier = Modifier.padding(top = 4.dp)
-                    )
-                }
-
-                itemsIndexed(exercises) { index, exercise ->
-                    Card(
-                        colors = CardDefaults.cardColors(containerColor = cs.surfaceContainerLow),
-                        shape = MaterialTheme.shapes.large
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(12.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(
-                                text = "${index + 1}",
-                                style = MaterialTheme.typography.bodyLarge,
-                                fontWeight = FontWeight.Bold,
-                                color = cs.tertiary,
-                                modifier = Modifier.width(28.dp),
-                                textAlign = TextAlign.Center
-                            )
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = exercise.name,
-                                    fontSize = 15.sp,
-                                    color = cs.onSurface
-                                )
-                                if (!exercise.description.isNullOrBlank()) {
-                                    Text(
-                                        text = exercise.description,
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = cs.onSurfaceVariant,
-                                        modifier = Modifier.padding(top = 2.dp)
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            WorkoutPrimaryButton(
-                text = stringResource(R.string.start_workout),
-                onClick = onStart,
-                icon = AppIcons.Play,
-                modifier = Modifier.padding(horizontal = Spacing.l, vertical = Spacing.m),
-            )
-        }
-    }
-}
-
-@Composable
-private fun ConfirmSettingRow(
-    label: String,
-    value: String,
-    isBold: Boolean = false
-) {
-    val cs = MaterialTheme.colorScheme
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween
-    ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.bodyMedium,
-            color = cs.onSurfaceVariant
-        )
-        Text(
-            text = value,
-            style = MaterialTheme.typography.bodyMedium,
-            fontWeight = if (isBold) FontWeight.Bold else FontWeight.Normal,
-            color = cs.onSurface
-        )
-    }
-}
-
-// ========================================
-// Prepare Countdown Screen
-// ========================================
-
-@Composable
-private fun IntervalPrepareContent(
-    exercises: List<IntervalExerciseInfo>,
-    remainingSeconds: Int,
-    totalSeconds: Int,
-    isPaused: Boolean,
-    onPauseToggle: () -> Unit,
-    onSkip: () -> Unit,
-) {
-    val cs = MaterialTheme.colorScheme
-    val progress = remainingSeconds.toFloat() / totalSeconds
-    val firstExercise = exercises.firstOrNull()
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Spacer(modifier = Modifier.weight(1f))
-
-        // The same parts as single and program runs: status, then the dial (tap to pause).
-        WorkoutStatus(stringResource(R.string.interval_get_ready), WorkoutTone.prepare)
-        Spacer(modifier = Modifier.height(Spacing.xl))
-        TimerDial(
-            progress = progress,
-            value = "$remainingSeconds",
-            accent = WorkoutTone.prepare,
-            paused = isPaused,
-            onToggle = onPauseToggle,
-        )
-        Spacer(modifier = Modifier.height(Spacing.l))
-        // Skip, as on every other "Get ready".
-        WorkoutSkipButton(onSkip)
-
-        Spacer(modifier = Modifier.weight(1f))
-
-        // Bottom: first exercise preview
-        if (firstExercise != null) {
-            Card(
-                colors = CardDefaults.cardColors(containerColor = cs.surfaceContainerLow),
-                shape = MaterialTheme.shapes.large,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(modifier = Modifier.padding(12.dp)) {
-                    Text(
-                        text = stringResource(R.string.interval_next),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = cs.secondary
-                    )
-                    Text(
-                        text = firstExercise.name,
-                        style = MaterialTheme.typography.bodyLarge,
-                        fontWeight = FontWeight.Medium,
-                        color = cs.onSurface,
-                        modifier = Modifier.padding(top = 4.dp)
-                    )
-                    if (!firstExercise.description.isNullOrBlank()) {
-                        Text(
-                            text = firstExercise.description,
-                            fontSize = 13.sp,
-                            color = cs.onSurfaceVariant,
-                            modifier = Modifier.padding(top = 2.dp)
-                        )
-                    }
-                }
-            }
-            Spacer(modifier = Modifier.height(16.dp))
-        }
-    }
-}
-
-// ========================================
-// Timer Screen (Work / Rest / RoundRest)
-// ========================================
-
-private data class NextPreviewInfo(
-    val label: String,
-    val exerciseName: String,
-    val description: String?
-)
-
-@Composable
-private fun IntervalTimerContent(
-    program: IntervalProgram,
-    exercises: List<IntervalExerciseInfo>,
-    round: Int,
-    exerciseIndex: Int,
-    remainingSeconds: Int,
-    totalSeconds: Int,
-    phaseColor: Color,
-    phaseLabel: String,
-    exerciseName: String?,
-    nextPreview: NextPreviewInfo?,
-    isPaused: Boolean,
-    onPauseToggle: () -> Unit,
-    onStop: (() -> Unit)?,
-    onSkip: (() -> Unit)?,
-    roundCompleteMessage: String? = null
-) {
-    val cs = MaterialTheme.colorScheme
-    val progress = if (totalSeconds > 0) remainingSeconds.toFloat() / totalSeconds else 0f
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        // The exercise and where the run is, with one segment per round.
-        val position = if (exerciseName != null) {
-            stringResource(R.string.interval_exercise_format, exerciseIndex + 1, exercises.size) +
-                " · " + stringResource(R.string.interval_round_format, round, program.rounds)
-        } else {
-            roundCompleteMessage ?: stringResource(R.string.interval_round_format, round, program.rounds)
-        }
-        WorkoutHeader(
-            exerciseName = exerciseName ?: phaseLabel,
-            setLabel = position,
-            setNumber = round,
-            totalSets = program.rounds,
-            accent = phaseColor,
-        )
-
-        Spacer(modifier = Modifier.weight(1f))
-
-        WorkoutStatus(phaseLabel, phaseColor)
-        Spacer(modifier = Modifier.height(Spacing.l))
-        TimerDial(
-            progress = progress,
-            value = "$remainingSeconds",
-            accent = phaseColor,
-            paused = isPaused,
-            onToggle = onPauseToggle,
-        )
-
-        Spacer(modifier = Modifier.weight(1f))
-
-        // Next exercise info
-        val nextExIndex = exerciseIndex + 1
-        val nextEx = if (exerciseName != null) {
-            if (nextExIndex < exercises.size) exercises[nextExIndex]
-            else if (round < program.rounds) exercises.firstOrNull()
-            else null
-        } else null
-
-        if (nextPreview != null) {
-            Card(
-                colors = CardDefaults.cardColors(containerColor = cs.surfaceContainerLow),
-                shape = MaterialTheme.shapes.large,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(
-                    modifier = Modifier.padding(12.dp)
-                ) {
-                    Text(
-                        text = "${nextPreview.label}",
-                        style = MaterialTheme.typography.bodySmall,
-                        fontWeight = FontWeight.Bold,
-                        color = phaseColor
-                    )
-                    Text(
-                        text = nextPreview.exerciseName,
-                        style = MaterialTheme.typography.bodyLarge,
-                        fontWeight = FontWeight.Medium,
-                        color = cs.onSurface,
-                        modifier = Modifier.padding(top = 4.dp)
-                    )
-                    if (!nextPreview.description.isNullOrBlank()) {
-                        Text(
-                            text = nextPreview.description,
-                            fontSize = 13.sp,
-                            color = cs.onSurfaceVariant,
-                            modifier = Modifier.padding(top = 2.dp)
-                        )
-                    }
-                }
-            }
-        } else if (nextEx != null) {
-            Text(
-                text = "${stringResource(R.string.interval_next)}: ${nextEx.name}",
-                style = MaterialTheme.typography.bodyMedium,
-                color = cs.onSurfaceVariant
-            )
-        }
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        // Control buttons - 2 rows
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(bottom = 32.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            // Stop
-            if (onStop != null) {
-                // Stopping ends the run early and it is saved, so this is a quiet button, not a destructive one.
-                OutlinedButton(
-                    onClick = onStop,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 48.dp)
-                ) {
-                    Text(text = stringResource(R.string.interval_stop), style = MaterialTheme.typography.titleMedium)
-                }
-            }
-
-            // Skip is the quiet action, as in the other runs.
-            if (onSkip != null) {
-                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { WorkoutSkipButton(onSkip) }
-            }
-        }
-    }
-}
-
-// ========================================
-// Complete Screen
-// ========================================
-
-@Composable
-private fun IntervalCompleteContent(
-    program: IntervalProgram,
-    exercises: List<IntervalExerciseInfo>,
-    completedRounds: Int,
-    completedExercisesInLastRound: Int,
-    isFullCompletion: Boolean,
-    onSave: (String) -> Unit
-) {
-    val cs = MaterialTheme.colorScheme
-    val statusColor = cs.tertiary
-    var comment by remember { mutableStateOf("") }
-
-    Scaffold(
-        topBar = {
-            Surface(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(56.dp),
-                color = cs.background
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(horizontal = 16.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = if (isFullCompletion) stringResource(R.string.interval_complete_title)
-                        else stringResource(R.string.interval_ended_title),
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = cs.onSurface
-                    )
-                }
-            }
-        }
-    ) { paddingValues ->
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-                .padding(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            // Status icon
-            item {
-                Spacer(modifier = Modifier.height(16.dp))
-                Icon(
-                    imageVector = if (isFullCompletion) AppIcons.Check else AppIcons.Close,
-                    contentDescription = null,
-                    tint = statusColor,
-                    modifier = Modifier.size(64.dp)
-                )
-            }
-
-            // Program name
-            item {
-                Text(
-                    text = program.name,
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = cs.onSurface,
-                    textAlign = TextAlign.Center
-                )
-            }
-
-            // Completion stats
-            item {
-                Card(
-                    colors = CardDefaults.cardColors(containerColor = cs.surfaceContainerLow),
-                    shape = MaterialTheme.shapes.large
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(16.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        if (isFullCompletion) {
-                            Text(
-                                text = pluralStringResource(
-                                    R.plurals.interval_full_complete_format,
-                                    program.rounds,
-                                    completedRounds,
-                                    program.rounds
-                                ),
-                                fontSize = 20.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = statusColor
-                            )
-                        } else {
-                            Text(
-                                // Whole rounds read like history ("2/3 rounds"); a part round adds its exercises.
-                                text = if (completedExercisesInLastRound == 0) {
-                                    stringResource(R.string.interval_record_rounds_format, completedRounds, program.rounds)
-                                } else stringResource(
-                                    R.string.interval_partial_format,
-                                    pluralStringResource(R.plurals.interval_rounds_progress, program.rounds, completedRounds, program.rounds),
-                                    pluralStringResource(
-                                        R.plurals.interval_exercises_progress, exercises.size, completedExercisesInLastRound, exercises.size
-                                    )
-                                ),
-                                fontSize = 18.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = statusColor
-                            )
-                            Text(
-                                text = stringResource(R.string.interval_partial_note),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = cs.onSurfaceVariant
-                            )
-                        }
-
-                        HorizontalDivider(
-                            color = cs.onSurfaceVariant.copy(alpha = 0.3f),
-                            modifier = Modifier.padding(vertical = 4.dp)
-                        )
-
-                        Text(
-                            text = stringResource(
-                                R.string.interval_settings_format,
-                                program.workSeconds,
-                                countText(R.plurals.exercise_count, exercises.size),
-                                countText(R.plurals.loop_round_count, program.rounds)
-                            ),
-                            fontSize = 13.sp,
-                            color = cs.onSurfaceVariant
-                        )
-
-                    }
-                }
-            }
-
-            // Exercise list with per-exercise round count
-            item {
-                Text(
-                    text = stringResource(R.string.interval_exercises_done),
-                    style = MaterialTheme.typography.bodyLarge,
-                    fontWeight = FontWeight.Bold,
-                    color = cs.onSurface,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 4.dp)
-                )
-            }
-
-            itemsIndexed(exercises) { index, exercise ->
-                val doneRounds = if (isFullCompletion) {
-                    program.rounds
-                } else if (index < completedExercisesInLastRound) {
-                    completedRounds + 1
-                } else {
-                    completedRounds
-                }
-                val isComplete = doneRounds == program.rounds
-
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(start = 12.dp, top = 2.dp, bottom = 2.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = exercise.name,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = if (isComplete) cs.onSurface
-                        else cs.onSurfaceVariant,
-                        modifier = Modifier.weight(1f)
-                    )
-                    Text(
-                        text = "$doneRounds/${program.rounds}",
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = if (isComplete) cs.tertiary
-                        else cs.onSurfaceVariant
-                    )
-                }
-            }
-
-            // Comment input
-            item {
-                OutlinedTextField(
-                    value = comment,
-                    onValueChange = { comment = it },
-                    label = { Text(stringResource(R.string.interval_comment_label)) },
-                    placeholder = { Text(stringResource(R.string.interval_comment_placeholder)) },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 8.dp),
-                    singleLine = true,
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedTextColor = cs.onSurface,
-                        unfocusedTextColor = cs.onSurface,
-                        focusedBorderColor = cs.tertiary,
-                        unfocusedBorderColor = cs.onSurfaceVariant,
-                        focusedLabelColor = cs.tertiary,
-                        unfocusedLabelColor = cs.onSurfaceVariant,
-                        cursorColor = cs.tertiary
-                    ),
-                    shape = MaterialTheme.shapes.small
-                )
-            }
-
-            // Buttons
-            item {
-                Spacer(modifier = Modifier.height(8.dp))
-                Button(
-                    onClick = { onSave(comment) },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 48.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.interval_save_and_finish),
-                        style = MaterialTheme.typography.bodyLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = contentColorFor(statusColor)
-                    )
-                }
-            }
-
         }
     }
 }

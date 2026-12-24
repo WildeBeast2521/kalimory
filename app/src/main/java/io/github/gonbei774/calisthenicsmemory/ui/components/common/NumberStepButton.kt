@@ -1,5 +1,13 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.common
 
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Text
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import io.github.gonbei774.calisthenicsmemory.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.material3.minimumInteractiveComponentSize
@@ -11,7 +19,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -30,10 +37,11 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.StepperPill
+import io.github.gonbei774.calisthenicsmemory.ui.design.space.KalSpace
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
-import kotlinx.coroutines.Job
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
 /**
@@ -68,28 +76,7 @@ fun NumberStepButton(
                 if (!enabled) disabled()
                 onClick { currentOnStep(); true }
             }
-            .pointerInput(enabled) {
-                if (!enabled) return@pointerInput
-                awaitEachGesture {
-                    awaitFirstDown(requireUnconsumed = false)
-                    val first = currentOnStep()
-                    var repeatJob: Job? = null
-                    try {
-                        if (first) {
-                            repeatJob = scope.launch {
-                                delay(350)
-                                while (isActive) {
-                                    if (!currentOnStep()) break
-                                    delay(80)
-                                }
-                            }
-                        }
-                        waitForUpOrCancellation()
-                    } finally {
-                        repeatJob?.cancel()
-                    }
-                }
-            },
+            .stepPresses(enabled, scope) { currentOnStep() },
         contentAlignment = Alignment.Center,
     ) {
         Icon(
@@ -98,6 +85,31 @@ fun NumberStepButton(
             tint = content,
             modifier = Modifier.size(size * 0.5f),
         )
+    }
+}
+
+/**
+ * A tap steps once, on release; holding repeats, faster after two seconds, while [step] returns true. A
+ * scroll that starts on the button cancels the press, so it changes nothing.
+ */
+internal fun Modifier.stepPresses(enabled: Boolean, scope: CoroutineScope, step: () -> Boolean): Modifier = pointerInput(enabled) {
+    if (!enabled) return@pointerInput
+    awaitEachGesture {
+        awaitFirstDown(requireUnconsumed = false)
+        var held = false
+        val repeat = scope.launch {
+            delay(400)
+            held = true
+            var elapsed = 0L
+            while (step()) {
+                val interval = if (elapsed > 2000) 50L else 125L
+                delay(interval)
+                elapsed += interval
+            }
+        }
+        val up = waitForUpOrCancellation()
+        repeat.cancel()
+        if (up != null && !held) step()
     }
 }
 
@@ -123,34 +135,28 @@ fun NumberStepper(
         onValueChange(next.toString())
         return next in (min + 1) until max
     }
-    androidx.compose.foundation.layout.Row(
-        modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically,
+    StepperPill(
+        minHeight = KalSpace.barHeight,
+        modifier = modifier,
+        minus = { NumberStepButton(increment = false, contentDescription = null, enabled = current > min, size = 48.dp) { stepped(-step) } },
+        plus = { NumberStepButton(increment = true, contentDescription = null, enabled = current < max, size = 48.dp) { stepped(step) } },
     ) {
-        NumberStepButton(increment = false, contentDescription = null, enabled = current > min, size = 48.dp) { stepped(-step) }
-        androidx.compose.foundation.layout.Row(
-            // As wide as the number and unit need, at least 96dp, and less in a narrow column; it does not stretch, so on
-            // a wide card the buttons stay beside the number instead of pushing out to the card's edges.
-            modifier = Modifier.weight(1f, fill = false).widthIn(min = 96.dp).padding(horizontal = io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing.s),
-            horizontalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
-            verticalAlignment = Alignment.Bottom,
-        ) {
-            androidx.compose.foundation.text.BasicTextField(
+            BasicTextField(
                 value = value,
                 onValueChange = { text -> if (text.all { it.isDigit() } && (text.toIntOrNull() ?: 0) <= max) onValueChange(text) },
-                modifier = Modifier.weight(1f, fill = false).widthIn(max = 72.dp),
+                // As wide as what it holds, so the unit sits beside the number.
+                modifier = Modifier.weight(1f, fill = false).widthIn(min = 24.dp, max = 72.dp).width(IntrinsicSize.Min),
                 singleLine = true,
-                keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Number),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 textStyle = MaterialTheme.typography.headlineMedium.copy(
                     color = MaterialTheme.colorScheme.onSurface,
-                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                    textAlign = TextAlign.Center,
                 ),
-                cursorBrush = androidx.compose.ui.graphics.SolidColor(MaterialTheme.colorScheme.primary),
+                cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
                 decorationBox = { field ->
-                    androidx.compose.foundation.layout.Box(contentAlignment = Alignment.Center) {
+                    Box(contentAlignment = Alignment.Center) {
                         if (value.isEmpty() && placeholder != null) {
-                            androidx.compose.material3.Text(
+                            Text(
                                 placeholder,
                                 style = MaterialTheme.typography.headlineMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -160,13 +166,11 @@ fun NumberStepper(
                     }
                 },
             )
-            androidx.compose.material3.Text(
-                unit,
+            Text(
+                unitFor(current, unit),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(bottom = 4.dp),
             )
-        }
-        NumberStepButton(increment = true, contentDescription = null, enabled = current < max, size = 48.dp) { stepped(step) }
     }
 }

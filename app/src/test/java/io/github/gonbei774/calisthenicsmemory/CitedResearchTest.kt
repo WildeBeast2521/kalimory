@@ -6,8 +6,7 @@ import java.io.File
 
 /**
  * Every English string that cites research ("et al.") is recorded word for word in
- * docs/wiki/Credits.md, with its source and what the source does and does not show (AGENTS.md,
- * "Strings and translations"). Rewording a claim in the app without updating the record fails here.
+ * docs/wiki/Credits.md, with its source and what the source does and does not show. Rewording a claim in the app without updating the record fails here.
  */
 class CitedResearchTest {
     private val strings = File("src/main/res/values/strings.xml").let { if (it.exists()) it else File("app/src/main/res/values/strings.xml") }

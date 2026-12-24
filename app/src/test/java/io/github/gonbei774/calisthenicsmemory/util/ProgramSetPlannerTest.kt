@@ -5,7 +5,10 @@ import io.github.gonbei774.calisthenicsmemory.data.ProgramExercise
 import io.github.gonbei774.calisthenicsmemory.data.ProgramLoop
 import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySet
 import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySource
+import io.github.gonbei774.calisthenicsmemory.data.ProgramWorkoutSet
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ProgramSetPlannerTest {
@@ -25,27 +28,21 @@ class ProgramSetPlannerTest {
         )
     }
 
-    @Test fun `without prefill each exercise runs the program's sets and targets`() {
+    @Test fun `an exercise runs the program's sets and targets, with last time's values beside them`() {
         val sets = ProgramSetPlanner.plan(
             listOf(pe(pushUp, 0, sets = 3, target = 10) to pushUp),
-            emptyList(), mapOf(pushUp.id to last(pushUp, 12, 11)), prefill = false,
+            emptyList(), mapOf(pushUp.id to last(pushUp, 12, 11)),
         )
-        assertEquals(3, sets.size)
         assertEquals(listOf(10, 10, 10), sets.map { it.targetValue })
         assertEquals(listOf(12, 11, null), sets.map { it.previousValue })
     }
 
-    @Test fun `with prefill a standalone exercise repeats its last session`() {
-        val sets = ProgramSetPlanner.plan(
-            listOf(pe(pushUp, 0, sets = 3, target = 10) to pushUp),
-            emptyList(), mapOf(pushUp.id to last(pushUp, 12, 11)), prefill = true,
-        )
-        assertEquals(listOf(12, 11), sets.map { it.targetValue })
-    }
-
-    @Test fun `with prefill but no history the program's targets are used`() {
-        val sets = ProgramSetPlanner.plan(listOf(pe(plank, 0, sets = 2, target = 30) to plank), emptyList(), emptyMap(), prefill = true)
-        assertEquals(listOf(30, 30), sets.map { it.targetValue })
+    @Test fun `saved sets fit the plan with another set count but not another program`() {
+        val plan = ProgramSetPlanner.plan(listOf(pe(pushUp, 0, sets = 2, target = 10) to pushUp), emptyList(), emptyMap())
+        val other = ProgramSetPlanner.plan(listOf(pe(pushUp, 0, sets = 2, target = 10) to pushUp, pe(plank, 1, sets = 1, target = 30) to plank), emptyList(), emptyMap())
+        assertTrue(plan.take(1).fitsPlan(plan))
+        assertFalse(plan.fitsPlan(other))
+        assertFalse(emptyList<ProgramWorkoutSet>().fitsPlan(plan))
     }
 
     @Test fun `a loop repeats its exercises for every round and rests after the last one`() {
@@ -56,7 +53,7 @@ class ProgramSetPlannerTest {
                 pe(plank, 0, sets = 1, target = 30, loopId = 7) to plank,
                 pe(pushUp, 1, sets = 1, target = 8, loopId = 7) to pushUp,
             ),
-            listOf(loop), emptyMap(), prefill = false,
+            listOf(loop), emptyMap(),
         )
         // Standalone push-up (sort 0) first, then the loop (sort 1): plank, push-up, plank, push-up.
         assertEquals(listOf(0, 1, 2, 1, 2), sets.map { it.exerciseIndex })
@@ -68,36 +65,24 @@ class ProgramSetPlannerTest {
         val loop = ProgramLoop(id = 7, programId = 1, sortOrder = 0, rounds = 3, restBetweenRounds = 60)
         val sets = ProgramSetPlanner.plan(
             listOf(pe(pushUp, 0, sets = 1, target = 10, loopId = 7) to pushUp),
-            listOf(loop), mapOf(pushUp.id to last(pushUp, 9, 9, 9)), prefill = true,
+            listOf(loop), mapOf(pushUp.id to last(pushUp, 9, 9, 9)),
         )
-        assertEquals(3, sets.size)
-        assertEquals(listOf(9, 9, 9), sets.map { it.targetValue })
+        assertEquals(listOf(10, 10, 10), sets.map { it.targetValue })
+        assertEquals(listOf(9, 9, 9), sets.map { it.previousValue })
     }
 
     @Test fun `a one-sided exercise has a right and a left set for each set`() {
-        val sets = ProgramSetPlanner.plan(listOf(pe(lunge, 0, sets = 2, target = 8) to lunge), emptyList(), emptyMap(), prefill = false)
+        val sets = ProgramSetPlanner.plan(listOf(pe(lunge, 0, sets = 2, target = 8) to lunge), emptyList(), emptyMap())
         assertEquals(listOf("Right", "Left", "Right", "Left"), sets.map { it.side })
     }
 
-    @Test fun `with prefill, a one-sided exercise's left set starts from the left side of the last session`() {
-        val history = last(lunge, 5, left = 5).map { it.copy(assistanceG = 5_000, assistanceLeftG = 9_000, distanceLeftCm = null) }
-        val sets = ProgramSetPlanner.plan(listOf(pe(lunge, 0, sets = 1, target = 5) to lunge), emptyList(), mapOf(lunge.id to history), prefill = true)
-        assertEquals(listOf("Right" to 5_000, "Left" to 9_000), sets.map { it.side to it.assistanceG })
-    }
-
-    @Test fun `with prefill, each side of a one-sided exercise repeats its own reps and weight`() {
-        val history = last(lunge, 8, left = 5).map { it.copy(weightG = 5_000, weightLeftG = 2_500) }
-        val sets = ProgramSetPlanner.plan(listOf(pe(lunge, 0, sets = 1, target = 5) to lunge), emptyList(), mapOf(lunge.id to history), prefill = true)
+    @Test fun `each side of a one-sided exercise carries its own previous reps, weight and assistance`() {
+        val history = last(lunge, 8, left = 5).map { it.copy(weightG = 5_000, weightLeftG = 2_500, assistanceG = 5_000, assistanceLeftG = 9_000) }
+        val sets = ProgramSetPlanner.plan(listOf(pe(lunge, 0, sets = 1, target = 5) to lunge), emptyList(), mapOf(lunge.id to history))
         assertEquals(listOf("Right", "Left"), sets.map { it.side })
-        assertEquals(listOf(8, 5), sets.map { it.targetValue })
+        assertEquals(listOf(5, 5), sets.map { it.targetValue })
         assertEquals(listOf(8, 5), sets.map { it.previousValue })
         assertEquals(listOf(5_000, 2_500), sets.map { it.weightG })
-    }
-
-    @Test fun `with prefill and a fixed layout, each side's previous value is its own`() {
-        val history = last(lunge, 8, left = 5)
-        val loop = ProgramLoop(id = 9, programId = 1, sortOrder = 0, rounds = 2, restBetweenRounds = 0)
-        val sets = ProgramSetPlanner.plan(listOf(pe(lunge, 0, sets = 1, target = 5, loopId = 9) to lunge), listOf(loop), mapOf(lunge.id to history), prefill = true)
-        assertEquals(listOf(8, 5, 8, 5), sets.map { it.previousValue })
+        assertEquals(listOf(5_000, 9_000), sets.map { it.assistanceG })
     }
 }

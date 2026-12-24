@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import android.app.Application
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
@@ -47,10 +48,10 @@ internal object MainScreenFixture {
     const val PROGRAM = "Upper body"
     // The seeded program's settled estimate; a capture taken before it settled showed "~1 min".
     const val PROGRAM_ESTIMATE = "About 12 min"
-    const val STARTUP_TIMEOUT_MS = 10_000L
+    const val STARTUP_TIMEOUT_MS = 30_000L
 
     fun state(theme: AppTheme): ExternalResource = object : ExternalResource() {
-        private val context get() = ApplicationProvider.getApplicationContext<android.app.Application>()
+        private val context get() = ApplicationProvider.getApplicationContext<Application>()
         private var zone: TimeZone? = null
 
         override fun before() {

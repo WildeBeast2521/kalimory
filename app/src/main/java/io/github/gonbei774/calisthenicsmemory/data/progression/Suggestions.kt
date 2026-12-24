@@ -24,7 +24,7 @@ enum class TargetRule {
     WITHOUT_ASSISTANCE,
 }
 
-/** Why a target was suggested, with the numbers behind it (ADR 0005, decision 5). */
+/** Why a target was suggested, with the numbers behind it. */
 sealed interface SuggestionReason {
     /** The step has not been trained yet: start at its working standard. */
     data object FirstSession : SuggestionReason
@@ -51,7 +51,7 @@ sealed interface SuggestionReason {
     data class Stalled(val since: List<Int>, val lighter: Standard) : SuggestionReason
 }
 
-/** One suggestion for today (ADR 0005, decision 5). It only suggests; starting it is up to the user. */
+/** One suggestion for today. It only suggests; starting it is up to the user. */
 data class Suggestion(
     val chain: CatalogueChain,
     val step: CatalogueStep,
@@ -83,7 +83,7 @@ object Suggestions {
         unfollowedChains: Set<String> = emptySet(),
         ownedEquipment: Set<Equipment>? = null,
     ): List<Suggestion> {
-        // Warm-ups neither rest a movement nor count toward a target (ADR 0012).
+        // Warm-ups neither rest a movement nor count toward a target.
         val work = history.filter { it.countsAsWork }
         val progressions = Progressions.chains(exercises, work)
         val byCatalogId = exercises.filter { it.catalogId != null }.associateBy { it.catalogId!! }
@@ -208,7 +208,7 @@ object Suggestions {
     }
 
     /**
-     * Double progression (ADR 0005, decision 4): the weakest of the sets that count, plus one rep
+     * Double progression: the weakest of the sets that count, plus one rep
      * or a few seconds, up to the move-on standard. Every set aims at the same value.
      */
     fun nextTarget(last: StepSession, moveOn: Standard, kind: ExerciseKind): Standard {

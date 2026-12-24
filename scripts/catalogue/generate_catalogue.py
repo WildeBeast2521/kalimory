@@ -45,7 +45,7 @@ import io.github.gonbei774.calisthenicsmemory.data.v2.Laterality.BILATERAL
 import io.github.gonbei774.calisthenicsmemory.data.v2.Laterality.UNILATERAL
 
 /**
- * Catalogue v1: the core chains (ADR 0006). Names, descriptions, cues and standards are written
+ * Catalogue v1: the core chains. Names, descriptions, cues and standards are written
  * for this project; see docs/wiki/Credits.md. Text lives in res/values/catalogue_strings.xml.
  * CatalogueTest checks the rules every entry must follow.
  *
@@ -91,7 +91,7 @@ out.append('''    )
 generated = {kt: "\n".join(out)}
 generated[xml] = ('''<?xml version="1.0" encoding="utf-8"?>
 <!--
-    The built-in exercise catalogue (ADR 0006), written for this project. Each step has a name, a
+    The built-in exercise catalogue, written for this project. Each step has a name, a
     description (_desc) and form cues, one per line (_cues). Generated with Catalogue.kt by scripts/catalogue/generate_catalogue.py.
     Translations are written by hand in res/values-*/catalogue_strings.xml. When an entry here is
     added or changed, update every translation too; CatalogueTranslationTest checks they match.

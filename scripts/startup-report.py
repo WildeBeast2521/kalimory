@@ -6,9 +6,33 @@
 It reads StartupBenchmark's coldStartWithoutProfile and coldStartWithProfile runs (time to initial
 display) and prints the median, fastest and slowest, and what the Baseline Profile saves. Emulator
 numbers vary from run to run and are only comparable with each other; read them as a trend.
+
+Frame times are added when the result has them (API 31+), and the APK's size when the
+benchmarkRelease APK has been built.
 """
 import json
+import pathlib
+import subprocess
 import sys
+
+
+def frame_times(data: dict) -> None:
+    rows = [(f"{b['name']}", key, value) for b in data.get("benchmarks", [])
+            for key, value in b.get("sampledMetrics", {}).items() if key.startswith("frame")]
+    if not rows:
+        return
+    print("\n### Frame times\n")
+    print("| Journey | Metric | P50 | P90 | P95 | P99 |")
+    print("|---|---|---:|---:|---:|---:|")
+    for name, key, value in rows:
+        print(f"| {name} | {key} | " + " | ".join(f"{value[p]:.1f}" for p in ("P50", "P90", "P95", "P99")) + " |")
+
+
+def apk_size() -> None:
+    root = pathlib.Path(__file__).resolve().parent.parent
+    for apk in sorted(root.glob("app/build/outputs/apk/benchmarkRelease/*.apk")):
+        print(flush=True)
+        subprocess.run([sys.executable, "-I", str(root / "scripts/apk-size-report.py"), str(apk)], check=True)
 
 
 def main() -> None:
@@ -42,6 +66,8 @@ def main() -> None:
             print(f"\nThe Baseline Profile saves {saved:.0f} ms ({share:.0%}) at the median.")
         else:
             print(f"\nWith the Baseline Profile the median is {-saved:.0f} ms ({share:.0%}) slower in this run.")
+    frame_times(data)
+    apk_size()
 
 
 if __name__ == "__main__":

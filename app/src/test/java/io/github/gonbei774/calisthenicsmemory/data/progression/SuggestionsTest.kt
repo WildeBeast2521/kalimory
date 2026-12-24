@@ -14,7 +14,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
 
-/** Today's suggestions (ADR 0005, decisions 4 and 5), from the library and history alone. */
+/** Today's suggestions, from the library and history alone. */
 class SuggestionsTest {
     private val today = LocalDate.of(2026, 10, 1)
 

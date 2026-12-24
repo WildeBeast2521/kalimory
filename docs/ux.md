@@ -1,212 +1,312 @@
-# Interface rules
+# UX specification
 
-How Kalimory screens are built, so a new screen looks and behaves like the rest. The rules are
-short; the shared components named here already follow them, so using them is usually all it takes.
-`ConsistencyGuardTest` fails when a screen builds its own version of the ones it checks.
+How Kalimory behaves and why. It covers what each part of the app does and the rules a change has to keep.
+Exact colours, sizes and timings live in the code, in `ui/design` and `ui/theme`.
 
-## Text
+---
 
-Pick text by its role and take the style from `MaterialTheme.typography`, not from a size.
+## 1. Context of use
 
-| Role | Style |
-| --- | --- |
-| Screen title | `CalmTopBar`; it may wrap to two lines |
-| Section heading | `titleMedium`, `onSurfaceVariant` |
-| Row title | `titleMedium` (`titleSmall` in a dense picker) |
-| Row detail, description | `bodyMedium`, `onSurfaceVariant` |
-| Tags, badges, meta text | `labelMedium`; `labelSmall` is the smallest |
-| Number in a stepper | `Numerals.stepper` (tabular digits) |
-| Workout counts and times | `Numerals.timer` (`WorkoutNumerals`) |
-| The one big number of a screen | `Numerals.hero`; its unit is `titleMedium` in `onSurfaceVariant` |
-| A statistic in a tile | `Numerals.stat` |
-| A number inside a line or row | `Numerals.inline` |
+The rule: **training wins.** Kalimory is used in four situations, and when their needs conflict the screen is built
+for the one where the person is out of breath and two metres away.
 
-A bare `fontSize = 14.sp` inherits a line height meant for larger text. Where the size matches a
-style, use the style.
+| Situation | Where the phone is | What the screen has to do |
+|---|---|---|
+| Planning | In the hand | Clear structure and quick edits |
+| Training | On the floor or a bench | Huge numbers, one obvious next action, big targets, sound and vibration |
+| Looking back | In the hand, afterwards | Show progress and honest numbers |
+| Glancing | Home screen or notification shade | One fact and one action |
 
-## Layout
+What follows from it:
 
-- **Sizes** with a name (touch target, row height, step button, badge, floating-button clearance) come
-  from `Sizes`; **motion** comes from `Motion`, and `motionEnabled()` is the one read of the system's
-  animation setting. Nothing loops except a running clock, no list staggers, and nothing bounces.
-- **Spacing** comes from `Spacing`, on a 4 dp grid. Screen sides and card padding are 16 dp. Keep the
-  bottom of a scrolling list clear of the floating button.
-- **Group related rows in one card** (`surfaceContainerLow`, large corners), as the Library tab does.
-  One card per section, not one per row. Rows are separated by space, not dividers.
-  `SettingsGroup` and `SettingRow` build this for settings screens.
-- **Rows keep one shape:** an optional leading icon or badge, a text column that takes the remaining
-  width, and a trailing control. `InfoActionRow` and `SettingRow` do this.
-- **Shapes** come from the theme: `MaterialTheme.shapes`. Chips and tags are small, text fields and
-  inner rows medium, cards large, and every button is a pill. Do not write `RoundedCornerShape(12.dp)`
-  where a theme shape has that radius.
+- **The next action is the biggest thing on the screen.**
+- **One thing at a time.** A set asks for nothing but the set. Ratings and corrections wait for rest or review.
+- **Function is never traded for looks.** Expressive motion and shape belong to moments such as a finished set or a
+  personal best. Lists, settings and forms stay quiet and familiar.
+- **Progressions guide and never stop anyone.** Every step of every ladder can be started. A suggestion never
+  changes a program or a target by itself.
+- **Honest numbers, warm words.** A missed day is shown neutrally. There are no streak alarms and no shaming.
+- **Nothing is invented.** A time, weight or grouping that the data does not hold is left empty, not guessed.
 
-## Indentation
+---
 
-One rule decides where text starts, so no screen has its own.
+## 2. Information architecture
 
-- **The page gutter is 16 dp.** The screen title, intro text, section headings, search fields, cards and
-  full-width buttons all start on it. Nothing is indented "a little" from it.
-- **A heading sits on the left edge of the card it names**, never inside it (`SectionHeading`,
-  `SettingsGroup`). An empty-state card sits on the gutter too.
-- **Inside a card, text is 16 dp from the card's edge.** That is the only inset a row has.
-- **A row with an icon or badge puts its text after it; a row without one has no empty slot.** The
-  titles of one card are either all after an icon or all at the card inset. A card that mixes them gives
-  every row the icon slot with `leadingSize`, so the titles line up.
-- **A sheet's content starts where its title does.** A note under a heading is as far in as the heading.
+Four destinations sit in a bottom bar on a phone and a side rail on wider screens.
 
-`IndentationTest` checks these on the shared parts. A screen that needs another inset says why in a
-comment and is listed in the test, never silently.
+| Destination | Question it answers | Holds |
+|---|---|---|
+| **Today** | What do I do now? | The week, what is due, suggestions, what was done |
+| **Climb** | Where am I, and what is next? | Followed progressions, targets |
+| **Progress** | What did I do, and am I improving? | History, charts, weekly review, year, body map, body weight |
+| **Library** | What is mine? | Exercises and groups, programs, intervals, To Do, the catalogue, Settings |
 
-## Colour
+A workout takes the whole screen, with no navigation bar, and back never leaves it silently. Elsewhere, back goes
+one level up, and from any tab to Today.
 
-- **Primary** marks the one main action on a screen, filled, and things that are done.
-- **Tertiary** is only for what is happening now: the current set, a countdown.
-- **Rest** is a cool stone (`TrainingColors.rest`), apart from spruce (done) and brass (now).
-  `TrainingColors` names these meanings once; use it instead of picking a colour role per screen.
-- **Error** is only for destructive actions and warnings, never for a muscle or a state. The muscle
-  figure and volume map use the spruce ramp (`TrainingColors.muscle`).
-- Numbers and emphasis use `onSurface` and weight, not the primary colour. A plan's sets, reps and rest
-  share one muted colour.
-- In dark themes, unselected choices must still stand apart from the card behind them.
+### Today
 
-## Buttons
+The week runs along the top with a small pile of stones under each trained day, the planned days marked and the
+weekly goal. Below it, one card offers the single most useful thing, the first that applies:
 
-Every tappable word is a button, and each role has one look. A screen has one filled button.
+1. A workout that was interrupted or saved for later.
+2. The first To Do due today.
+3. The next program in the rotation.
+4. After training, when nothing else is waiting: that the day is done, with nothing new pushed.
+5. A button to start anything.
 
-| Role | Look | Used for |
-| --- | --- | --- |
-| Primary | Filled (`WorkoutPrimaryButton` on a workout, `StartButton` on a list row, `TopBarAction` in an editor) | The one main action |
-| Helper | Tonal (`FilledTonalButton`) | Add set, Add exercise, See all, Weekly review, Browse, Redo, Jump, Set to target |
-| Quiet | Outlined (`OutlinedButton`) | Restart set, Skip set, Skip exercise, Save and exit, Stop, -10 s and +10 s |
-| Destructive | `DestructiveButton` | Delete or discard something |
-| Dialog action | Confirm is a filled `Button` (error colour when it deletes or discards), dismiss is an `OutlinedButton` | Cancel, OK, Exit, Delete |
-| Icon action | `IconButton` with a label, or the `RowMenu` | A row's other actions |
+Then come the other things due, suggestions, what was done today and the weekly review. A section with nothing in it
+does not appear. The floating button starts an **exercise**, a **program** or an **interval**, or logs a **past
+workout**.
 
-A waiting screen (get ready, rest) has no main button, so its Skip is tonal. Buttons keep the theme's
-colours and shape and a 48 dp minimum height, and two buttons never touch: leave a gap of at least 4 dp
-(`tapTargetProblems` fails a screen test when they do). There is no text button anywhere.
-`ConsistencyGuardTest` fails on a text button, on tappable text, on a dialog whose confirm is not a filled
-button or whose dismiss is not outlined, and on a button with colours or a border set by hand.
+A **rotation** takes programs in turn: the next one follows the one done last. It reads only workouts that really
+happened, so it needs no calendar and cannot fall behind.
 
-## Text size and touch targets
+---
 
-The app is checked at 200 % font size on a 360 dp phone.
+## 3. Visual system
 
-- Anything that holds text uses `heightIn(min = 48.dp)`, never a fixed `height`.
-- No fixed label widths. A label that does not fit wraps or the row changes layout
-  (`isLargeFontScale()`); it is not shrunk out of reach. One-line labels in a fixed width use `FitText`.
-- Controls at the end of a row take about 40 % of it at most. Beyond that they move under the text.
-- Every tappable thing is at least 48 × 48 dp and says what it is, by its text or a
-  `contentDescription`.
+The design language is built from three things bodyweight training already has.
 
-## Shared components
+- **Stones.** Every finished set adds a stone to a small pile, so progress can be counted at a glance. A warm-up is
+  hollow and a personal best is gold. Gold is used for achievements and nothing else.
+- **Steps.** A progression is drawn as a rising stepped line. Steps still ahead are drawn in full, never greyed,
+  because nothing is locked.
+- **Ember and glacier.** Work is warm and rest is cool across the whole screen, so the phase reads from across a
+  room. It is also written, so colour is never the only signal.
 
-Use these instead of a local version. `ComponentAdoptionTest` fails when a component in `ui/components/common`
-is called from no other file, so a component is either used on a screen or deleted.
+The components are Material 3 Expressive. The theme is Light, Dark, AMOLED or the system's choice, with a contrast
+setting. Wallpaper colours are optional and off by default. They never change the work, rest and achievement
+colours, and a wallpaper scheme that would be hard to read is replaced by the app's own.
 
-| For | Use |
-| --- | --- |
-| Screen header | `CalmTopBar` |
-| Floating add button | `AppFab` |
-| Start a workout | `StartButton` |
-| One number | `NumberStepper`, with `NumberStepButton` for the buttons |
-| On/off setting | `SwitchRow`, `SettingSwitchRow`, `SettingValueRow` |
-| Pick one of a few | `ConnectedChoices` |
-| Line under an exercise name | `ExerciseBadges` |
-| Choose one exercise | `ExercisePickRow` |
-| Tick several exercises | `ExerciseCheckRow` |
-| Nothing here yet | `EmptyState` (ghost, sentence and a required action) |
-| A list row (title, detail, leading and trailing parts) | `ListRow`; `SettingRow` is built on it |
-| Text and the buttons that act on it | `InfoActionRow` (new rows use `ListRow` with `stackTrailing`) |
-| How far work has come (sets, days, steps) | `Rungs` with `rungStates`, never a progress bar or a percentage (a chart of quantities, such as sets by movement, is a chart) |
-| A statistic | `StatTile`, in `StatTiles` so it wraps at large text |
-| Swipe to delete | `SwipeToDeleteBackground` |
-| Delete or discard something | `DestructiveButton` |
-| A bottom sheet | `AppSheet`, never `ModalBottomSheet` directly |
-| A message that stays on its screen | `Notice` (info, warning or error, each with an icon) |
-| Ask before deleting something that is not cheap to get back | `ConfirmDeleteDialog` |
-| Leave an editor with changes | `DiscardDialog` |
-| Take back a small delete | `showUndo` on a `SnackbarHostState` |
-| The workout menu | `WorkoutPausedSheet` |
-| Group name on a row | `GroupBadge` |
-| One exercise: best, sets, recent days and Start | `ExerciseScreen`, opened from a Library row and from a target on Climb |
+Type is one family, with tall, heavy digits for anything read from the floor. Each movement pattern (push, pull,
+legs, core and so on) has its own shape, so an exercise is recognisable in a list before it is read.
 
-## Dialog, sheet or screen
+**One behaviour everywhere.** The same kind of thing uses the same shared component on every screen: one set of
+charts, sheets, lists, buttons, steppers and switches.
 
-- A **dialog** asks yes or no and holds no form: at most two actions, no text field, stepper or radio
-  button. `DesignRulesGuardTest` fails on a dialog with a form control, and no exceptions are left.
-- A **sheet** (`AppSheet`) collects input, offers choices or previews something.
-- A **screen** edits an object, or is a picker with search.
+### The ring
 
-Deleting something small (a to-do, one body weight) does not ask: it leaves the list at once and shows
-"Deleted" with Undo; the delete is final only when the snackbar goes. Something that is not cheap to get
-back (a program, an exercise with history) asks first with `ConfirmDeleteDialog`, which says what goes
-with it.
+Holds, rest, countdowns, intervals and rep counts share one thick ring. While a clock runs its edge ripples, and the
+pace tells the phase: slow while resting, quicker when the next set is near or a hold is close to its target, flat
+when paused or finished. In dark themes a soft glow sits behind it while the clock runs.
 
-## Screen anatomy
+### Motion
 
-`CalmTopBar`, an optional one-line intro in `bodyMedium`, then groups of rows (one card per group), then
-room under the last item when there is a floating button (`Sizes.fabClearance`). One main action per
-screen, one hero at most, one loud number. Every list has an empty state with an action, and every
-state that can happen is designed: empty, long text, large text, right to left, dark and AMOLED.
+Movement shows what changed: a set's stone drops into the pile, a section opens, a button grows into the workout,
+changed digits roll. **Reduce motion** and the system's animation setting both stop it, and colour changes and the
+written state carry the meaning. When the phone has animations off, Settings says so, so that a still screen is not
+taken for a fault.
 
-## Voice
+### Sound, touch and light
 
-Say what happened and what it means, in the person's words: "Save this workout?", not "Overwrite?".
-Never name a button to tap ("Tap +"). A number comes with its unit ("2 of 7 days"). Say which thing:
-"Upper body saved from Tuesday", not "the previous workout". Errors do not apologise and are never vague.
+Each event has one cue, so training works without looking. Warm notes mark the work cues and a falling chime, like
+ice, marks a finished set, so the ear can tell them apart. A short cue marks each of the last three seconds before a set and
+before rest ends. Ticks for counted reps and timed sets are optional, as are vibration, the torch
+flash and spoken cues in the phone's own offline voice. Sounds follow the media volume, which the app never raises.
 
-## Empty screens
+---
 
-Say what is missing and give the action: a short sentence and a button, near the top under the
-title. Do not centre it in an otherwise empty screen, and do not say "tap + to create one".
+## 4. The workout
 
-## Entering numbers
+### Setting up
 
-Use `NumberStepper`: buttons that step, a number that can also be typed, and the unit beside it.
-Steppers use the same button size and value width everywhere, so neighbouring ones line up. An empty
-value shows a dash, not a gap.
-A measurement with a unit or decimals (weight, distance, seconds, rest) uses `MetricStepper`, the same
-buttons with a label above; a one-line setting inside a card uses a labelled stepper line. A bare text box
-is not used for a number.
+One screen, not a wizard: sets, a target in reps or time, rest, and how reps are counted, filled in from last time.
+Rarer fields (weight, assistance, distance, sides) wait under More options. An exercise without a rest time of its
+own uses the default.
 
-## Lists and gestures
+A program starts in one of three ways:
 
-Tapping a row opens it (its editor, or its details). A row's other actions, such as duplicate, share or
-delete, sit behind the ⋮ button at its end (`RowMenu`), so every action can be found and none depends on a
-gesture. A long press does not open a menu; where a list can be reordered, a long press on the drag
-handle moves the row. Swipe-to-delete uses `SwipeToDeleteBackground`. `ConsistencyGuardTest` fails when a long press opens a menu again.
+| Choice | Takes set values from |
+|---|---|
+| Program | What the program defines |
+| Exercise | Each exercise's own target, or the program's where it has none |
+| Previous | The last workout, or the program where there is no record |
 
-Titles of delete dialogs say what is deleted ("Delete this exercise?"), and the dialog's text says what
-else goes with it.
+### The screen
 
-## Forms
+Three zones, top to bottom: what is being done, the number that matters, and the controls. The controls sit where a
+thumb reaches, at the foot of the screen: a full-width button that is always the next step, with pause, undo and the
+menu just above it. The screen stays on.
 
-A form's save button stays enabled. When something is missing, tapping it marks the field and says
-what to enter, so the person is never left with a grey button and no reason.
+| Phase | Shows | The person does |
+|---|---|---|
+| Countdown | A large count inside the ring | Nothing, or skips it |
+| Reps | The count and the target | Counts, then presses Done |
+| Hold | The time against the target | Holds, then presses Done |
+| Rest | Time left and what is next | Waits, adds or removes 15 seconds, or skips |
+| Change of exercise | The next exercise and its cue | Starts it |
 
-## Words
+**Counting.** Reps are counted by hand, paced by a timer, or not counted at all. A setting makes the big number
+itself the button: a tap adds one and a long press takes one off. It is off by default, because a phone brushed
+while getting into position would count.
 
-Sentence case. Keep one word for one thing across a flow: a button and the message it leads to use the
-same verb. Strings are resources in every language the app ships; counts use plurals.
+**Timed sets** can wait for the person to start the clock, to leave time to get into position. They can also finish
+by themselves at the target; otherwise the time runs on and counts as done.
 
-## Definition of done
+**Saving a set.** Done asks for the number where the button was, already filled in, and saving is off while it is
+empty. A second tap straight after a save is ignored, so one tap with a sweaty thumb cannot log two sets.
 
-A change to a screen, dialog or sheet is done when:
+**Rest** asks how much was left in the last set, if that setting is on. It is optional, and it is asked here so that
+it never interrupts a set. A breathing guide, off by default, lets the ring's glow swell and settle.
 
-- it uses the tokens (`Spacing`, `Sizes`, `Numerals`, `TrainingColors`, `Motion`) and shared components, and
-  `DesignRulesGuardTest` and `DesignLiteralsRatchetTest` pass without new exceptions;
-- a new screen is in `ScreenCatalogue`, which audits it at 200 % text in English, German, Russian and
-  Arabic and in the two pseudo-locales;
-- any golden image that changed was looked at before it was re-recorded;
-- new strings are in all ten languages, and any workaround has a comment that names the bug;
-- it was seen on the emulator or a phone in Light, Dark and AMOLED.
+**Pausing** works by the button or by tapping the ring. The play symbol sits over the number and leaves it readable.
 
-## Review checklist
+**Leaving** asks: save and leave, discard, or keep training. A saved or interrupted workout is the first thing Today
+shows, and continuing it starts the unfinished set again.
 
-- Is there only one filled button, and is brass used only for "now"?
-- Are there new literals (sizes, weights, alpha, radii)?
-- Do the rows line up with their neighbours?
-- Does every empty state have an action?
-- Does it hold at 200 % text and right to left?
-- Do animations stop when the system's animations are off?
+### Programs
+
+A program moves from exercise to exercise, and the overview can jump to one, redo a set or skip it. A superset
+alternates two exercises and counts in pairs. A loop repeats a block and shows its round. Before saving, the sets
+are listed to check; a set left at zero is saved as skipped and does not appear in history.
+
+### Intervals
+
+Work and rest alternate for a set number of rounds, and the screen turns warm and cool with them. An interval
+records that it was done and how far it got, not reps or time, and the app says so before it starts.
+
+### Summary
+
+Every workout ends on what was done: a pile of stones for each exercise, totals, and any personal best with the
+value it beat. Warm-ups never count towards totals or bests. Saving opens the summary directly, it asks for nothing
+more, and the totals can be shared as text.
+
+---
+
+## 5. Progressions and suggestions
+
+**Climb** shows each followed progression as a ladder, with the current step and the progress to its standard. A
+progression's page lists every step with its standards, muscles, form cues and what it builds on, and charts when
+each step was reached. Meeting a standard marks the next step as ready. Moving on is the person's decision.
+
+**Suggestions** always say why: what was done last time and what to aim for. Each can be dismissed for the day, a
+lighter session is offered when progress has stalled, and all of them can be turned off.
+
+The **exercise catalogue** is searched and filtered. **What I own** records the person's equipment, and the list,
+search and suggestions then leave out steps that need anything else; switching everything off shows them all again.
+Adding a step makes it an ordinary exercise. If the person already has one of that name, the two are linked and
+nothing is duplicated.
+
+---
+
+## 6. Looking back
+
+**Progress** shows one history three ways: a calendar, a list grouped by week, and graphs per exercise (reps, hold
+time, volume, load or assistance per day). It leads to:
+
+- **Weekly review**: days trained and sets, compared with the week before in words and never in red or green; new
+  bests, steps mastered and sets by movement. An empty week says rest is part of training.
+- **Year**: one square a day, stronger for more sets.
+- **Body map**: sets a week per muscle, what was worked recently and is still recovering, what was not worked, and
+  change over time. A helping muscle counts half a set.
+- **Body weight**: entries and their trend. It also feeds the volume of exercises that lift a share of body weight;
+  days before the first entry are not counted.
+
+A figure that rests on research names it on the screen and in the wiki's Credits.
+
+Every chart answers one question, states its latest value as text and shows a value when tapped. No chart depends on
+colour alone.
+
+---
+
+## 7. Library and editing
+
+### Exercises, programs and intervals
+
+Each has a list and an editor, and Library shows how many there are. Deleting something that is in use lists where,
+and how many records go with it, before anything happens. Leaving an editor with unsaved changes asks first.
+
+A program holds exercises, supersets and loops, can be reordered, duplicated, printed or saved as PDF, and can join
+the rotation or be given plan days. **Starter programs** are added as ordinary, editable programs.
+
+### To Do
+
+A To Do is an exercise, group, program or interval to train. It can repeat on chosen weekdays or on a cycle of days,
+and several items can be added as one. One whose target has been deleted says so and can be swiped away.
+
+### Past and saved workouts
+
+A past workout is logged with several exercises, each with its own date and time, and Save explains what is missing
+until it can be pressed. A saved workout can be corrected. If it changed while the editor was open, it is reloaded
+rather than overwritten, and removing its last set deletes the workout after asking.
+
+---
+
+## 8. Your data
+
+The app has no account and no network permission. A file leaves only when the person picks where it goes.
+
+| File | What importing it does |
+|---|---|
+| Backup | Replaces all data. It shows what the file holds, warns, and offers to save the current data first |
+| CSV | Adds what is new and never replaces; also reads exports from some other training apps |
+| Shared programs | Adds what is new, after a preview. It never carries history |
+| Recovery file | Restores the database itself, after checking that it opens and is undamaged |
+
+- A backup holds everything except settings, and the screen says so.
+- **Automatic backup** writes into a folder the person chooses about once a day and keeps the last seven. It is not
+  encrypted, and the screen says so. A lost folder or a failed run is reported there.
+- A file is checked as a whole before anything is written. A bad one is refused with the reason, line by line for
+  CSV, and existing data is untouched.
+- If the database cannot be opened, a recovery screen offers to export it or restore a recovery file.
+- After a crash, the next launch offers the report, which can be read before sending. It is never sent on its own.
+
+Formats and their rules are in [storage-and-backup.md](storage-and-backup.md).
+
+---
+
+## 9. Accessibility (release-blocking)
+
+- Everything that can be tapped has a name, and a number is never read without its unit.
+- Touch targets are at least 48 dp. The main workout button is far larger.
+- At 200 % text nothing is cut off or split inside a word; crowded rows rearrange.
+- Text meets 4.5:1 and borders 3:1 in every theme.
+- Arabic lays out right to left, with Western digits. Ladders rise toward the end edge. The body map does not mirror.
+- TalkBack announces each new phase once, not every second, and lands on the main button. Change notes, which are in
+  English, are read with an English voice.
+- Hardware keyboards can run a workout.
+- Every string is translatable, with plurals as resources and dates in the reader's locale.
+
+---
+
+## 10. Responsive layout
+
+| Width | Layout |
+|---|---|
+| Under 600 dp | Bottom bar, one column |
+| 600 to 840 dp | Side rail, one centred column |
+| 840 dp and up | Side rail; Today in two columns |
+
+Phones stay in portrait except during a workout; tablets rotate everywhere. In a short, wide window the workout puts
+the number on one side and the controls on the other, and a half-open foldable puts the number above the hinge and
+the controls below. Rotation never loses a workout.
+
+---
+
+## 11. Outside the app
+
+**Widget.** One widget: the next thing to do and a button that starts it, with today's sets as a few stones. It
+offers the first To Do due today, else the next program in the rotation, else a way into Today. It reads a small
+copy that the app saves, never the database, and redraws when the app changes it and every half hour, which also
+carries it past midnight.
+
+**Quick Settings tile.** A rest timer at the person's usual rest. A tap opens the app, which runs the timer.
+
+**Notification.** During a workout one notification shows the exercise, set and time left, warm while working and
+cool while resting. It alerts once and then updates silently.
+
+---
+
+## 12. First run, What's new and the tour
+
+The **welcome guide** shows the four destinations, how a workout runs and that the data stays on the phone, then
+asks for best single sets of four movements to suggest where to start. "Not yet" is an accepted answer. It ends on
+adding an exercise, opening the catalogue or going to Today. Skip is on every page, and Settings opens it again.
+
+**What's new** is a sheet that appears once after an update, with the versions since the last one seen marked new and
+older ones folded. It reads the changelog built into the app, so it needs no network. It waits behind a crash report
+and never opens over a workout or the welcome guide. Settings opens it at any time.
+
+A release with new features offers a **tour** from that sheet: one page a feature, saying what it is, how it works
+and how to use it, drawn with the app's own components. A first install shows neither.

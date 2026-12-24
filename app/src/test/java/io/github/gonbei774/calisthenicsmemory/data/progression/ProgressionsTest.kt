@@ -5,13 +5,14 @@ import io.github.gonbei774.calisthenicsmemory.data.catalogue.Catalogue
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Standard
 import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySet
 import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySource
+import org.junit.Assert
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Where the user stands in each chain, from the library and history alone (ADR 0005). */
+/** Where the user stands in each chain, from the library and history alone. */
 class ProgressionsTest {
     private val pull = Catalogue.chain("pull")!!
     private val negative = Catalogue.step("pull.negative")!!
@@ -141,5 +142,12 @@ class ProgressionsTest {
         assertNull(Progressions.journey(pull, exercises, banded).single().metOn)
         // A 0 kg assistance is none, and an unassisted set the same day still counts.
         assertTrue(Progressions.chains(exercises, banded + set(1, "2026-09-01", 6).copy(assistanceG = 0)).single().mastered)
+    }
+
+    @Test fun `the last session is listed in the order it was done`() {
+        val sets = listOf(2, 1, 4).mapIndexed { i, v -> set(1, "2026-09-01", v).copy(setNumber = i + 1) }
+        val session = Progressions.sessions(sets, unilateral = false).single()
+        Assert.assertEquals(listOf(2, 1, 4), session.inOrder)
+        Assert.assertEquals(listOf(4, 2, 1), session.values)
     }
 }

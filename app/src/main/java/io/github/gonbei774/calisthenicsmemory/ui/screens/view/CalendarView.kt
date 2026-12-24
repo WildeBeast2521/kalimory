@@ -1,68 +1,79 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.view
 
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.lazy.LazyListScope
+import io.github.gonbei774.calisthenicsmemory.ui.navigation.ListPaneWidth
+import java.util.Locale
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalInfoRow
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalListRow
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalListGroup
+import androidx.compose.foundation.selection.selectable
+import kotlinx.coroutines.flow.drop
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.foundation.layout.Row
+import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.pager.HorizontalPager
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.FitText
-import android.text.format.DateUtils
-import androidx.compose.ui.draw.alpha
-import io.github.gonbei774.calisthenicsmemory.ui.screens.today.weekOf
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.isLargeFontScale
 import io.github.gonbei774.calisthenicsmemory.ui.theme.firstDayOfWeek
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.IntervalRecord
 import io.github.gonbei774.calisthenicsmemory.data.v2.workIntervalsDone
-import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySet
 import io.github.gonbei774.calisthenicsmemory.data.v2.countsAsWork
 import io.github.gonbei774.calisthenicsmemory.ui.theme.*
 import org.json.JSONArray
-import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.YearMonth
-import java.time.ZoneId
 import java.time.format.TextStyle
-import java.util.Locale
 import io.github.gonbei774.calisthenicsmemory.util.rememberToday
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.SectionHeading
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.CairnSize
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalCairn
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.StoneKind
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.StoneSpec
+import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
 
 @Composable
 fun CalendarView(
     items: List<RecordItem>,
     exercises: List<Exercise>,
-    selectedExerciseFilter: Exercise?,
-    selectedPeriod: Period?,
     onExerciseClick: (Exercise) -> Unit,
     focusDate: LocalDate? = null,
     onFocusShown: () -> Unit = {},
 ) {
-    val firstDay = firstDayOfWeek()
 
     // Each day's sets (warm-ups left out, interval work counted) and what kinds of record it holds.
     val dayInfoMap = remember(items) {
         items.groupBy { it.date }.mapValues { (_, dayItems) ->
             DayInfo(
-                hasSession = dayItems.any { it is RecordItem.Session },
-                hasInterval = dayItems.any { it is RecordItem.Interval },
                 sets = daySets(dayItems),
                 items = dayItems
             )
@@ -72,8 +83,12 @@ fun CalendarView(
     var selectedDate by remember { mutableStateOf<LocalDate?>(null) }
     // The month a tap elsewhere (the year view, a week strip) asked for; the list scrolls to it.
     var scrollTarget by remember { mutableStateOf<LocalDate?>(null) }
+    val listState = androidx.compose.foundation.lazy.rememberLazyListState()
+    // A day asked for elsewhere is scrolled into view, past the header and the month grid.
+    var dayRequested by remember { mutableStateOf(false) }
     LaunchedEffect(focusDate) {
         if (focusDate != null) {
+            dayRequested = true
             selectedDate = focusDate
             scrollTarget = focusDate
             onFocusShown()
@@ -82,221 +97,106 @@ fun CalendarView(
     val today = rememberToday()
     val exerciseMap = remember(exercises) { exercises.associateBy { it.id } }
 
-    val statsRange = remember(items, selectedPeriod, selectedDate, today) {
-        when {
-            selectedDate != null -> selectedDate!! to selectedDate!!
-            selectedPeriod != null -> selectedPeriod.startDate(today, firstDay) to today
-            else -> {
-                val earliest = items.mapNotNull {
-                    try { LocalDate.parse(it.date) } catch (_: Exception) { null }
-                }.minOrNull() ?: today
-                earliest to today
-            }
+    // One month at a time, from the first month with a record to the current one.
+    val months = remember(items, today) {
+        val now = YearMonth.from(today)
+        val data = items.mapNotNull { runCatching { YearMonth.from(LocalDate.parse(it.date)) }.getOrNull() }
+        val latest = maxOf(data.maxOrNull() ?: now, now)
+        generateSequence(minOf(data.minOrNull() ?: now, now)) { it.plusMonths(1) }.takeWhile { it <= latest }.toList()
+    }
+    val pager = rememberPagerState(initialPage = months.lastIndex) { months.size }
+    val scope = rememberCoroutineScope()
+    // A day asked for elsewhere (the year view, Today's week) turns to its month.
+    LaunchedEffect(months, scrollTarget) {
+        val target = scrollTarget?.let { months.indexOf(YearMonth.from(it)) }?.takeIf { it >= 0 } ?: return@LaunchedEffect
+        pager.scrollToPage(target)
+        scrollTarget = null
+    }
+    // History loads after the first frame: stay on the newest month until the person turns the page.
+    LaunchedEffect(months.size) { if (selectedDate == null) pager.scrollToPage(months.lastIndex) }
+    LaunchedEffect(months) {
+        snapshotFlow { pager.settledPage }.drop(1).collect { page ->
+            val day = selectedDate
+            if (scrollTarget == null && day != null && YearMonth.from(day) != months.getOrNull(page)) selectedDate = null
         }
     }
+    val shown = months[pager.currentPage.coerceIn(months.indices)]
+    val inShown = remember(items, shown) { items.filter { it.date.startsWith(shown.toString()) } }
 
-    val stats = remember(items, selectedExerciseFilter, selectedDate) {
-        val targetItems = selectedDate?.let { d ->
-            val key = d.toString()
-            items.filter { it.date == key }
-        } ?: items
-        val sessions = targetItems.filterIsInstance<RecordItem.Session>()
-        // Warm-ups are listed but not counted (ADR 0012).
-        val totalSets = daySets(targetItems)
-        val exerciseCount = sessions.map { it.session.exerciseId }.distinct().size
-        val intervalCount = targetItems.count { it is RecordItem.Interval }
-        val totalValue = if (selectedExerciseFilter != null) {
-            sessions.sumOf { s ->
-                s.session.records.filter { it.countsAsWork }.sumOf { r -> r.valueRight + (r.valueLeft ?: 0) }
-            }
-        } else 0
-        StatsSummary(
-            totalSets = totalSets,
-            exerciseCount = exerciseCount,
-            intervalCount = intervalCount,
-            totalValue = totalValue
-        )
-    }
+    // Narrow sides keep seven day cells at 48 dp on a 360 dp phone.
+    val listPadding = PaddingValues(horizontal = Spacing.m, vertical = Spacing.l)
+    val listSpacing = Arrangement.spacedBy(Spacing.m)
 
-    if (selectedPeriod == Period.OneWeek) {
-        // 週間表示（1週間フィルター時）
-        // The calendar week, as on Today, so later days show as still to come.
-        val weekDays = remember(today, firstDay) { weekOf(today, firstDay) }
-
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            // 曜日 + 日付の大きなセル行
-            item(key = "week-grid") {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    weekDays.forEach { date ->
-                        val dateKey = date.toString()
-                        val dayInfo = dayInfoMap[dateKey]
-                        val isToday = date == today
-                        val isSelected = date == selectedDate
-
-                        WeekDayCell(
-                            date = date,
-                            isToday = isToday,
-                            isSelected = isSelected,
-                            level = shadeLevel(dayInfo?.sets ?: 0),
-                            hasInterval = dayInfo?.hasInterval == true,
-                            onClick = {
-                                selectedDate = if (selectedDate == date) null else date
-                            },
-                            modifier = Modifier.weight(1f),
-                            future = date.isAfter(today)
-                        )
-                    }
+    val month: LazyListScope.() -> Unit = {
+        item(key = "month-header") {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onClick = { selectedDate = null; scope.launch { pager.animateScrollToPage(pager.currentPage - 1) } }, enabled = pager.currentPage > 0) {
+                    Icon(AppIcons.Previous, contentDescription = stringResource(R.string.calendar_previous_month))
                 }
-            }
-
-            item(key = "week-stats") {
-                StatsCard(
-                    stats = stats,
-                    selectedExercise = selectedExerciseFilter,
-                    rangeStart = statsRange.first,
-                    rangeEnd = statsRange.second
+                Text(
+                    text = formatYearMonth(shown, LocalConfiguration.current.locales[0]),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.weight(1f).semantics { heading() },
                 )
-            }
-
-            // 選択日の記録サマリー
-            val selected = selectedDate
-            if (selected != null) {
-                val dayItems = dayInfoMap[selected.toString()]?.items
-                if (!dayItems.isNullOrEmpty()) {
-                    item(key = "week-summary") {
-                        DayRecordSummary(
-                            date = selected,
-                            items = dayItems,
-                            exerciseMap = exerciseMap,
-                            onExerciseClick = onExerciseClick
-                        )
-                    }
-                }
-            } else {
-                // 日付未タップ → 1週間内の全記録を日付ごとに表示
-                weekDays.forEach { date ->
-                    val dayItems = dayInfoMap[date.toString()]?.items
-                    if (!dayItems.isNullOrEmpty()) {
-                        item(key = "week-all-${date}") {
-                            DayRecordSummary(
-                                date = date,
-                                items = dayItems,
-                                exerciseMap = exerciseMap,
-                                onExerciseClick = onExerciseClick
-                            )
-                        }
-                    }
+                IconButton(onClick = { selectedDate = null; scope.launch { pager.animateScrollToPage(pager.currentPage + 1) } }, enabled = pager.currentPage < months.lastIndex) {
+                    Icon(AppIcons.Forward, contentDescription = stringResource(R.string.calendar_next_month))
                 }
             }
         }
-    } else {
-        // 月間表示（通常・1ヶ月・3ヶ月）
-        val months = remember(items, selectedPeriod, today) {
-            val now = YearMonth.from(today)
-            val dataDates = items.mapNotNull { item ->
-                try {
-                    LocalDate.parse(item.date)
-                } catch (e: Exception) {
-                    null
-                }
-            }
-            val periodStart = selectedPeriod?.let {
-                YearMonth.from(it.startDate(today, firstDay))
-            }
-            val earliest = when {
-                periodStart != null -> periodStart
-                dataDates.isNotEmpty() -> YearMonth.from(dataDates.min())
-                else -> now
-            }
-            val latest = maxOf(
-                dataDates.maxOfOrNull { YearMonth.from(it) } ?: now,
-                now
-            )
-            generateSequence(earliest) { it.plusMonths(1) }
-                .takeWhile { it <= latest }
-                .toList()
-        }
-
-        val listState = rememberLazyListState()
-        LaunchedEffect(months.size, scrollTarget) {
-            val target = scrollTarget?.let { months.indexOf(YearMonth.from(it)) }?.takeIf { it >= 0 }
-            if (months.isNotEmpty()) listState.scrollToItem(target ?: (months.size - 1))
-        }
-
-        LazyColumn(
-            state = listState,
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(24.dp)
-        ) {
-            items(months, key = { it.toString() }) { yearMonth ->
+        item(key = "month-grid") {
+            HorizontalPager(state = pager, verticalAlignment = Alignment.Top) { page ->
                 MonthGrid(
-                    yearMonth = yearMonth,
+                    yearMonth = months[page],
                     today = today,
                     selectedDate = selectedDate,
                     dayInfoMap = dayInfoMap,
-                    selectedPeriod = selectedPeriod,
-                    onDateClick = { date ->
-                        selectedDate = if (selectedDate == date) null else date
-                    }
+                    onDateClick = { date -> selectedDate = if (selectedDate == date) null else date },
                 )
             }
-
-            item(key = "month-stats") {
-                StatsCard(
-                    stats = stats,
-                    selectedExercise = selectedExerciseFilter,
-                    rangeStart = statsRange.first,
-                    rangeEnd = statsRange.second
-                )
+        }
+    }
+    // The tapped day's workouts, else the whole month's, newest first.
+    val dayList: LazyListScope.() -> Unit = {
+        val days = selectedDate?.let { listOf(it.toString()) } ?: inShown.map { it.date }.distinct().sortedDescending()
+        items(days, key = { "day-$it" }) { key ->
+            val dayItems = dayInfoMap[key]?.items
+            val date = runCatching { LocalDate.parse(key) }.getOrNull()
+            // A chosen day with nothing on it still says which day it is.
+            if (date != null && dayItems.isNullOrEmpty()) {
+                SectionHeading(formatDate(date, LocalConfiguration.current.locales[0]))
+            } else if (date != null && dayItems != null) {
+                DayRecordSummary(date = date, items = dayItems, exerciseMap = exerciseMap, onExerciseClick = onExerciseClick)
             }
+        }
+    }
 
-            // 選択日の記録サマリー
-            val selected = selectedDate
-            if (selected != null) {
-                val dayItems = dayInfoMap[selected.toString()]?.items
-                if (!dayItems.isNullOrEmpty()) {
-                    item(key = "month-selected-summary") {
-                        DayRecordSummary(
-                            date = selected,
-                            items = dayItems,
-                            exerciseMap = exerciseMap,
-                            onExerciseClick = onExerciseClick
-                        )
-                    }
-                }
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        // On a wide window the days stand beside the month (docs/ux.md).
+        val sideBySide = maxWidth >= SideBySideMinWidth
+        LaunchedEffect(dayRequested) {
+            if (dayRequested) {
+                // Beside the month the day already shows; in one column it is below the grid.
+                listState.scrollToItem(if (sideBySide) 0 else 1)
+                dayRequested = false
             }
-
-            // 期間フィルターあり + 日付未タップ → 期間内の全記録を日付ごとに表示
-            if (selectedPeriod != null && selectedDate == null) {
-                val sortedDates = dayInfoMap.keys.sorted()
-                sortedDates.forEach { dateKey ->
-                    val dayItems = dayInfoMap[dateKey]?.items
-                    if (!dayItems.isNullOrEmpty()) {
-                        val date = try { LocalDate.parse(dateKey) } catch (e: Exception) { null }
-                        if (date != null) {
-                            item(key = "period-summary-$dateKey") {
-                                DayRecordSummary(
-                                    date = date,
-                                    items = dayItems,
-                                    exerciseMap = exerciseMap,
-                                    onExerciseClick = onExerciseClick
-                                )
-                            }
-                        }
-                    }
-                }
+        }
+        if (sideBySide) {
+            Row(Modifier.fillMaxSize()) {
+                LazyColumn(Modifier.width(ListPaneWidth).fillMaxHeight(), contentPadding = listPadding, verticalArrangement = listSpacing, content = month)
+                LazyColumn(Modifier.weight(1f).fillMaxHeight(), state = listState, contentPadding = listPadding, verticalArrangement = listSpacing, content = dayList)
+            }
+        } else {
+            LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = listPadding, verticalArrangement = listSpacing) {
+                month()
+                dayList()
             }
         }
     }
 }
+
+private val SideBySideMinWidth = 600.dp
 
 @Composable
 private fun MonthGrid(
@@ -304,30 +204,16 @@ private fun MonthGrid(
     today: LocalDate,
     selectedDate: LocalDate?,
     dayInfoMap: Map<String, DayInfo>,
-    selectedPeriod: Period? = null,
     onDateClick: (LocalDate) -> Unit
 ) {
     val firstDay = firstDayOfWeek()
-    val cutoffDate = remember(selectedPeriod, today) {
-        selectedPeriod?.let { it.startDate(today, firstDay) }
-    }
-
     Column {
-        // 月ヘッダー
-        Text(
-            text = formatYearMonth(yearMonth),
-            fontSize = 18.sp,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.padding(bottom = 8.dp)
-        )
-
-        // 曜日ヘッダー
+        // Weekday header.
         val locale = LocalConfiguration.current.locales[0]
         Row(modifier = Modifier.fillMaxWidth()) {
             weekDaysFrom(firstDay).forEach { day ->
                 FitText(
-                    text = day.getDisplayName(TextStyle.SHORT, locale),
+                    text = day.getDisplayName(if (isLargeFontScale()) TextStyle.NARROW_STANDALONE else TextStyle.SHORT, locale),
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
@@ -338,7 +224,7 @@ private fun MonthGrid(
 
         Spacer(modifier = Modifier.height(4.dp))
 
-        // 日付グリッド
+        // Day grid.
         val firstDayOfMonth = yearMonth.atDay(1)
         // Columns start on the chosen first day of the week.
         val startOffset = (firstDayOfMonth.dayOfWeek.value - firstDay.value + 7) % 7
@@ -359,25 +245,16 @@ private fun MonthGrid(
                         val isToday = date == today
                         val isSelected = date == selectedDate
 
-                        val isOutOfRange = cutoffDate != null && (date < cutoffDate || date > today)
-
                         DayCell(
                             dayOfMonth = dayOfMonth,
                             isToday = isToday,
                             isSelected = isSelected,
-                            isOutOfRange = isOutOfRange,
-                            level = shadeLevel(dayInfo?.sets ?: 0),
-                            hasInterval = dayInfo?.hasInterval == true,
+                            sets = dayInfo?.sets ?: 0,
                             onClick = { onDateClick(date) },
                             modifier = Modifier.weight(1f)
                         )
                     } else {
-                        Spacer(
-                            modifier = Modifier
-                                .weight(1f)
-                                .aspectRatio(1f)
-                                .border(0.5.dp, MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.2f))
-                        )
+                        Spacer(Modifier.weight(1f).aspectRatio(1f))
                     }
                 }
             }
@@ -386,229 +263,37 @@ private fun MonthGrid(
 }
 
 private data class DayInfo(
-    val hasSession: Boolean,
-    val hasInterval: Boolean,
     val sets: Int,
     val items: List<RecordItem>
 )
-
-private data class StatsSummary(
-    val totalSets: Int,
-    val exerciseCount: Int,
-    val intervalCount: Int,
-    val totalValue: Int
-)
-
-@Composable
-private fun StatsCard(
-    stats: StatsSummary,
-    selectedExercise: Exercise?,
-    rangeStart: LocalDate,
-    rangeEnd: LocalDate
-) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-        shape = MaterialTheme.shapes.large
-    ) {
-        Column(
-            modifier = Modifier.padding(12.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Text(
-                text = formatStatsRange(rangeStart, rangeEnd),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            StatsRow(label = stringResource(R.string.stats_total_sets), value = stats.totalSets.toString())
-            if (selectedExercise == null) {
-                StatsRow(label = stringResource(R.string.stats_exercise_count), value = stats.exerciseCount.toString())
-                StatsRow(label = stringResource(R.string.stats_total_intervals), value = stats.intervalCount.toString())
-            } else {
-                if (selectedExercise.type == "Isometric") {
-                    StatsRow(label = stringResource(R.string.stats_total_time), value = formatTotalSeconds(stats.totalValue))
-                } else {
-                    StatsRow(label = stringResource(R.string.stats_total_reps), value = stats.totalValue.toString())
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun StatsRow(
-    label: String,
-    value: String
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(MaterialTheme.shapes.extraSmall)
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-            .padding(horizontal = 12.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Text(
-            text = value,
-            fontSize = 18.sp,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onSurface
-        )
-    }
-}
-
-@Composable
-private fun formatStatsRange(start: LocalDate, end: LocalDate): String {
-    val context = LocalContext.current
-    val zone = ZoneId.systemDefault()
-    val startMillis = start.atStartOfDay(zone).toInstant().toEpochMilli()
-    // formatDateRange treats the end as exclusive, so the last day is included by ending after it.
-    val endMillis = end.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli()
-    return DateUtils.formatDateRange(
-        context,
-        startMillis,
-        endMillis,
-        DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH or DateUtils.FORMAT_SHOW_YEAR
-    )
-}
-
-@Composable
-private fun formatTotalSeconds(totalSeconds: Int): String {
-    if (totalSeconds < 60) return stringResource(R.string.stats_total_seconds_format, totalSeconds)
-    val minutes = totalSeconds / 60
-    val seconds = totalSeconds % 60
-    return if (seconds == 0) {
-        stringResource(R.string.stats_total_minutes_format, minutes)
-    } else {
-        stringResource(R.string.stats_total_min_sec_format, minutes, seconds)
-    }
-}
 
 @Composable
 private fun DayCell(
     dayOfMonth: Int,
     isToday: Boolean,
     isSelected: Boolean,
-    level: Int,
-    hasInterval: Boolean,
+    sets: Int,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    isOutOfRange: Boolean = false,
 ) {
-    val showHeatmap = level > 0 && !isOutOfRange
-    val textColor = when {
-        isOutOfRange -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f)
-        isToday && !showHeatmap -> MaterialTheme.colorScheme.primary
-        showHeatmap -> heatContent(level)
-        else -> MaterialTheme.colorScheme.onSurface
-    }
-
     Box(
         modifier = modifier
             .aspectRatio(1f)
-            .background(
-                if (showHeatmap) heatBackground(level) else Color.Transparent
-            )
-            .border(0.5.dp, MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.2f))
-            .then(
-                if (isSelected) Modifier.border(2.dp, MaterialTheme.colorScheme.onSurface) else Modifier
-            )
-            .clickable(onClick = onClick)
+            .clip(MaterialTheme.shapes.medium)
+            .then(if (isSelected) Modifier.background(MaterialTheme.colorScheme.surfaceContainerHighest) else Modifier)
+            .then(if (isToday) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, MaterialTheme.shapes.medium) else Modifier)
+            .selectable(selected = isSelected, onClick = onClick)
     ) {
-        // 日付テキスト（中央）
         Text(
             text = dayOfMonth.toString(),
             style = MaterialTheme.typography.bodyMedium,
             fontWeight = if (isToday) FontWeight.Bold else FontWeight.Normal,
-            color = textColor,
+            color = if (isToday) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center,
-            modifier = Modifier.align(Alignment.Center)
+            modifier = Modifier.align(Alignment.TopCenter).padding(top = 6.dp)
         )
-        // インターバルマーカー（右上）
-        if (hasInterval) {
-            Box(
-                modifier = Modifier
-                    .size(6.dp)
-                    .align(Alignment.TopEnd)
-                    .offset(x = (-3).dp, y = 3.dp)
-                    .background(MaterialTheme.colorScheme.secondary, CircleShape)
-            )
-        }
-    }
-}
-
-@Composable
-private fun WeekDayCell(
-    date: LocalDate,
-    isToday: Boolean,
-    isSelected: Boolean,
-    level: Int,
-    hasInterval: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    future: Boolean = false,
-) {
-    val locale = LocalConfiguration.current.locales[0]
-    val dayOfWeekText = date.dayOfWeek.getDisplayName(TextStyle.SHORT, locale)
-    val shape = MaterialTheme.shapes.extraSmall
-
-    Box(
-        modifier = modifier
-            .background(
-                if (level > 0) heatBackground(level) else Color.Transparent,
-                shape
-            )
-            .border(0.5.dp, MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.2f), shape)
-            .then(
-                if (isSelected) Modifier.border(2.dp, MaterialTheme.colorScheme.onSurface, shape) else Modifier
-            )
-            // Days still to come are faint and hold nothing to select, as on Today.
-            .clickable(enabled = !future, onClick = onClick)
-            .alpha(if (future) 0.4f else 1f)
-            .padding(vertical = 8.dp)
-    ) {
-        // 曜日 + 日付（中央）
-        Column(
-            modifier = Modifier.align(Alignment.Center),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            FitText(
-                text = dayOfWeekText,
-                fontSize = 11.sp,
-                // On a filled (trained) day the label takes the fill's own text colour; grey on a
-                // light fill was unreadable.
-                color = if (level > 0) heatContent(level) else MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center
-            )
-            Text(
-                text = date.dayOfMonth.toString(),
-                fontSize = 20.sp,
-                fontWeight = if (isToday) FontWeight.Bold else FontWeight.Normal,
-                color = when {
-                    isToday && level == 0 -> MaterialTheme.colorScheme.primary
-                    level > 0 -> heatContent(level)
-                    else -> MaterialTheme.colorScheme.onSurface
-                },
-                textAlign = TextAlign.Center
-            )
-        }
-        // インターバルマーカー（右上）
-        if (hasInterval) {
-            Box(
-                modifier = Modifier
-                    .size(6.dp)
-                    .align(Alignment.TopEnd)
-                    .offset(x = (-4).dp, y = 4.dp)
-                    .background(MaterialTheme.colorScheme.secondary, CircleShape)
-            )
-        }
+        // Up to three stones for the day's sets, and the count when there are more.
+        if (sets > 0) DayStones(sets, Modifier.align(Alignment.BottomCenter).padding(bottom = 4.dp))
     }
 }
 
@@ -619,159 +304,33 @@ private fun DayRecordSummary(
     exerciseMap: Map<Long, Exercise>,
     onExerciseClick: (Exercise) -> Unit
 ) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-        shape = MaterialTheme.shapes.large
-    ) {
-        Column(
-            modifier = Modifier.padding(12.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            // 日付ヘッダー
-            Text(
-                text = formatDate(date, LocalConfiguration.current.locales[0]),
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+    // One row per exercise with its sets together, then one per interval workout.
+    val exercises = items.filterIsInstance<RecordItem.Session>()
+        .groupBy { it.session.exerciseId }
+        .map { (id, sessions) -> id to sessions.sumOf { item -> item.session.records.count { it.countsAsWork } } }
+    val intervals = items.filterIsInstance<RecordItem.Interval>()
+    KalListGroup(count = exercises.size + intervals.size, header = formatDate(date, LocalConfiguration.current.locales[0])) { i, shapes ->
+        if (i < exercises.size) {
+            val (id, sets) = exercises[i]
+            val exercise = exerciseMap[id]
+            KalListRow(
+                headline = exercise?.name ?: "?",
+                supporting = pluralStringResource(R.plurals.set_count, sets, sets),
+                shapes = shapes,
+                onClick = { exercise?.let(onExerciseClick) },
             )
-
-            // 同じ種目のセッションは1行に集約し、合計set数を表示する
-            // （種目の初出順を維持。groupBy は LinkedHashMap で挿入順を保つ）
-            val aggregatedSessions = items
-                .filterIsInstance<RecordItem.Session>()
-                .groupBy { it.session.exerciseId }
-                .map { (exerciseId, sessionItems) ->
-                    exerciseId to sessionItems.sumOf { item -> item.session.records.count { it.countsAsWork } }
-                }
-            aggregatedSessions.forEach { (exerciseId, setCount) ->
-                SessionSummaryRow(
-                    exerciseId = exerciseId,
-                    setCount = setCount,
-                    exerciseMap = exerciseMap,
-                    onExerciseClick = onExerciseClick
-                )
+        } else {
+            val record = intervals[i - exercises.size].record
+            val names = remember(record.exercisesJson) {
+                runCatching { JSONArray(record.exercisesJson).let { arr -> List(arr.length()) { arr.getString(it) } } }.getOrDefault(emptyList())
             }
-
-            items.filterIsInstance<RecordItem.Interval>().forEach { item ->
-                IntervalSummaryRow(
-                    record = item.record
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun SessionSummaryRow(
-    exerciseId: Long,
-    setCount: Int,
-    exerciseMap: Map<Long, Exercise>,
-    onExerciseClick: (Exercise) -> Unit
-) {
-    val exercise = exerciseMap[exerciseId]
-    val exerciseName = exercise?.name ?: "?"
-
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(MaterialTheme.shapes.extraSmall)
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-            .then(
-                if (exercise != null) {
-                    Modifier.clickable { onExerciseClick(exercise) }
-                } else {
-                    Modifier
-                }
-            )
-            .padding(horizontal = 12.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.weight(1f)
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(8.dp)
-                    .background(MaterialTheme.colorScheme.primary, CircleShape)
-            )
-            Text(
-                text = exerciseName,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+            KalInfoRow(
+                headline = record.programName,
+                supporting = names.joinToString(", ").ifEmpty { null },
+                shapes = shapes,
+                trailing = { Text("${record.completedRounds}/${record.rounds}", style = MaterialTheme.typography.labelLarge) },
             )
         }
-        Text(
-            text = pluralStringResource(R.plurals.set_count, setCount, setCount),
-            fontSize = 13.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-    }
-}
-
-@Composable
-private fun IntervalSummaryRow(
-    record: IntervalRecord
-) {
-    val isFullCompletion = record.completedRounds == record.rounds
-
-    val exerciseNames = remember(record.exercisesJson) {
-        try {
-            val arr = JSONArray(record.exercisesJson)
-            (0 until arr.length()).map { arr.getString(it) }
-        } catch (e: Exception) { emptyList() }
-    }
-
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(MaterialTheme.shapes.extraSmall)
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-            .padding(horizontal = 12.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.weight(1f)
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(8.dp)
-                    .background(MaterialTheme.colorScheme.secondary, CircleShape)
-            )
-            Column {
-                Text(
-                    text = record.programName,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.secondary,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                if (exerciseNames.isNotEmpty()) {
-                    Text(
-                        text = exerciseNames.joinToString(", "),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-            }
-        }
-        Text(
-            text = "${record.completedRounds}/${record.rounds}",
-            fontSize = 13.sp,
-            color = if (isFullCompletion) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant,
-            fontWeight = if (isFullCompletion) FontWeight.Bold else FontWeight.Normal
-        )
     }
 }
 
@@ -793,30 +352,18 @@ private fun intervalWorkSets(record: IntervalRecord): Int {
     return record.workIntervalsDone(exerciseCount)
 }
 
-/** How much a day shows on the calendar, 0 to 4, from its number of sets: none, 1-3, 4-9, 10-19, 20 or more. */
-internal fun shadeLevel(sets: Int): Int = when {
-    sets <= 0 -> 0
-    sets <= 3 -> 1
-    sets <= 9 -> 2
-    sets <= 19 -> 3
-    else -> 4
-}
-
-/**
- * How much was trained on a day, from light to full spruce. Levels 1 and 2 use the container
- * colour and levels 3 and 4 the primary colour, each with its own readable text colour.
- */
+/** A day's sets as a small cairn: three stones at most, then the count beside it. */
 @Composable
-private fun heatBackground(level: Int): Color = when (level) {
-    1 -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
-    2 -> MaterialTheme.colorScheme.primaryContainer
-    3 -> MaterialTheme.colorScheme.primary.copy(alpha = 0.8f)
-    else -> MaterialTheme.colorScheme.primary
+private fun DayStones(sets: Int, modifier: Modifier = Modifier) {
+    Row(modifier, verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+        KalCairn(
+            List(sets.coerceAtMost(3)) { StoneSpec(it + 1L, StoneKind.Work) },
+            description = "",
+            cairnSize = CairnSize.Mini,
+        )
+        if (sets > 3) Text(sets.toString(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
 }
-
-@Composable
-private fun heatContent(level: Int): Color =
-    if (level >= 3) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onPrimaryContainer
 
 /** "November 2026", "2026年11月", "novembre 2026": the locale's own year and month order. */
 internal fun formatYearMonth(yearMonth: YearMonth, locale: Locale = Locale.getDefault()): String {

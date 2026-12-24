@@ -1,7 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.data.v2
 
 /**
- * A set's effort as the app records it (ADR 0012): how much was left at the end of the set, on a
+ * A set's effort as the app records it: how much was left at the end of the set, on a
  * five-step scale from 0 to [MAX_EFFORT_LEFT]. For a rep set it is reps in reserve (4 means "4 or
  * more"); for a hold it is the same scale in words, from "none, I was at my limit" to "plenty".
  * Null means the set was not rated. Nothing is ever inferred for a set the user did not rate.

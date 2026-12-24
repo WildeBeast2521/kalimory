@@ -10,8 +10,8 @@ import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import kotlinx.coroutines.flow.Flow
 
 /**
- * Places one of the user's own exercises in a built-in chain (ADR 0007), after [afterStepId], or
- * first when that is null. Chain and step ids are catalogue ids (ADR 0006). An exercise sits in
+ * Places one of the user's own exercises in a built-in chain, after [afterStepId], or
+ * first when that is null. Chain and step ids are catalogue ids. An exercise sits in
  * at most one built-in chain; deleting the exercise removes its placement.
  */
 @Entity(

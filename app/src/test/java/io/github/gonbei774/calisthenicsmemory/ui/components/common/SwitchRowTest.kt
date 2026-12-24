@@ -1,5 +1,8 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.common
 
+import androidx.compose.ui.test.isToggleable
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalSwitchRow
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -36,13 +39,20 @@ class SwitchRowTest {
         compose.setContent {
             CalisthenicsMemoryTheme {
                 var on by remember { mutableStateOf(false) }
-                SwitchRow(title = "Count sound", description = "Assists counting", checked = on, onCheckedChange = { on = it })
+                KalSwitchRow("Count sound", "Assists counting", on, { on = it })
             }
         }
         // The title and description are merged into the one toggleable control.
         compose.onNodeWithText("Count sound").assertIsToggleable().assertIsOff()
         compose.onNodeWithText("Count sound").performClick()
         compose.onNodeWithText("Count sound").assertIsOn()
+    }
+
+    @Test fun `a disabled row does not toggle`() {
+        var changes = 0
+        compose.setContent { CalisthenicsMemoryTheme { KalSwitchRow("Count sound", null, false, { changes++ }, enabled = false) } }
+        compose.onNodeWithText("Count sound").assertIsNotEnabled().performClick()
+        assertEquals(0, changes)
     }
 
     @Test fun `the stepper shows under the setting only while it is on`() {
@@ -66,15 +76,15 @@ class SwitchRowTest {
         try {
             compose.setContent {
                 CalisthenicsMemoryTheme {
-                    SwitchRow(
-                        title = "Interval notification", description = "A short sound every few seconds while you hold",
+                    KalSwitchRow(
+                        label = "Interval notification", supporting = "A short sound every few seconds while you hold",
                         checked = true, onCheckedChange = {},
                     )
                 }
             }
             val problems = textFitProblems(compose) + tapTargetProblems(compose, compose.density)
             assertTrue(problems.joinToString("\n"), problems.isEmpty())
-            assertEquals(1, compose.onAllNodes(androidx.compose.ui.test.isToggleable()).fetchSemanticsNodes().size)
+            assertEquals(1, compose.onAllNodes(isToggleable()).fetchSemanticsNodes().size)
         } finally {
             RuntimeEnvironment.setFontScale(1f)
         }

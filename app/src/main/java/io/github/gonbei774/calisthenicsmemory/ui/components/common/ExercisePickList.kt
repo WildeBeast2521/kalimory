@@ -12,9 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -22,10 +20,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import io.github.gonbei774.calisthenicsmemory.R
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.segmentShape
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentGap
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
 import io.github.gonbei774.calisthenicsmemory.ui.screens.train.lastDoneText
@@ -61,7 +60,7 @@ fun ExercisePickList(
             modifier = Modifier.fillMaxWidth(),
         )
         Spacer(Modifier.height(Spacing.m))
-        LazyColumn(state = listState, modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+        LazyColumn(state = listState, modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(SegmentGap)) {
             if (searchQuery.isNotBlank()) {
                 if (searchResults.isEmpty()) {
                     item {
@@ -72,14 +71,25 @@ fun ExercisePickList(
                         )
                     }
                 } else {
-                    items(searchResults, key = { it.id }) { exercise ->
-                        ExercisePickRow(exercise, onClick = { onPick(exercise) }, showGroup = true)
+                    itemsIndexed(searchResults, key = { _, e -> e.id }) { i, exercise ->
+                        ExercisePickRow(exercise, shape = segmentShape(i, searchResults.size), onClick = { onPick(exercise) }, showGroup = true, lastDone = lastDoneText(lastDone[exercise.id]))
                     }
                 }
             } else {
-                items(hierarchicalData, key = { it.groupName ?: "ungrouped" }) { group ->
+                // The last five exercises done come first, so the usual choice is one tap away (docs/ux.md).
+                val recent = hierarchicalData.flatMap { it.exercises }.distinctBy { it.id }
+                    .filter { lastDone[it.id] != null }.sortedByDescending { lastDone[it.id] }.take(5)
+                if (recent.isNotEmpty()) {
+                    item(key = "recent-heading") {
+                        Text(stringResource(R.string.picker_recent), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = Spacing.s))
+                    }
+                    itemsIndexed(recent, key = { _, e -> "recent-" + e.id }) { i, exercise ->
+                        ExercisePickRow(exercise, shape = segmentShape(i, recent.size), onClick = { onPick(exercise) }, showGroup = true, lastDone = lastDoneText(lastDone[exercise.id]))
+                    }
+                }
+                itemsIndexed(hierarchicalData, key = { _, g -> g.groupName ?: "ungrouped" }) { gi, group ->
                     val key = group.groupName ?: "ungrouped"
-                    ExercisePickGroup(group, expanded = key !in collapsedGroups, onToggle = { onToggleGroup(key) }, onPick = onPick, lastDone = lastDone, noGroupLabel = noGroupLabel)
+                    ExercisePickGroup(group, position = gi, total = hierarchicalData.size, expanded = key !in collapsedGroups, onToggle = { onToggleGroup(key) }, onPick = onPick, lastDone = lastDone, noGroupLabel = noGroupLabel)
                 }
             }
         }
@@ -89,15 +99,17 @@ fun ExercisePickList(
 @Composable
 private fun ExercisePickGroup(
     group: TrainingViewModel.GroupWithExercises,
+    position: Int,
+    total: Int,
     expanded: Boolean,
     onToggle: () -> Unit,
     onPick: (Exercise) -> Unit,
     lastDone: Map<Long, LocalDate>,
     noGroupLabel: String,
 ) {
-    Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow), shape = MaterialTheme.shapes.large) {
-        Column {
-            Surface(onClick = onToggle, modifier = Modifier.fillMaxWidth(), color = Color.Transparent) {
+    Column(verticalArrangement = Arrangement.spacedBy(SegmentGap)) {
+        run {
+            Surface(onClick = onToggle, modifier = Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surfaceContainerLow, shape = if (expanded) segmentShape(0, 1 + group.exercises.size) else segmentShape(position, total)) {
                 Row(Modifier.fillMaxWidth().padding(Spacing.l), horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalAlignment = Alignment.CenterVertically) {
                     Icon(if (expanded) AppIcons.ExpandMore else AppIcons.Forward, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface)
                     Text(
@@ -117,9 +129,9 @@ private fun ExercisePickGroup(
                 }
             }
             AnimatedVisibility(visible = expanded, enter = expandVertically(), exit = shrinkVertically()) {
-                Column(Modifier.padding(start = Spacing.xxl + Spacing.s, end = Spacing.l, bottom = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                    group.exercises.forEach { exercise ->
-                        ExercisePickRow(exercise, onClick = { onPick(exercise) }, lastDone = lastDoneText(lastDone[exercise.id]))
+                Column(verticalArrangement = Arrangement.spacedBy(SegmentGap)) {
+                    group.exercises.forEachIndexed { i, exercise ->
+                        ExercisePickRow(exercise, shape = segmentShape(i + 1, 1 + group.exercises.size), onClick = { onPick(exercise) }, lastDone = lastDoneText(lastDone[exercise.id]))
                     }
                 }
             }

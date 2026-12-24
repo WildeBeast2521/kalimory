@@ -5,7 +5,7 @@ import android.content.Context
 import android.content.SharedPreferences
 
 /**
- * 言語設定の保存・読み込みを管理するクラス
+ * Saves and reads the language setting.
  */
 class LanguagePreferences(context: Context) {
     private val prefs: SharedPreferences = context.getSharedPreferences(
@@ -14,7 +14,6 @@ class LanguagePreferences(context: Context) {
     )
 
     /**
-     * 言語設定を取得
      * @return AppLanguage (SYSTEM, JAPANESE, ENGLISH)
      */
     fun getLanguage(): AppLanguage {
@@ -23,8 +22,7 @@ class LanguagePreferences(context: Context) {
     }
 
     /**
-     * 言語設定を保存
-     * @param language 保存する言語
+     * @param language the language to save
      */
     fun setLanguage(language: AppLanguage) {
         prefs.edit { putString(KEY_LANGUAGE, language.code) }
@@ -37,7 +35,7 @@ class LanguagePreferences(context: Context) {
 }
 
 /**
- * アプリで選択可能な言語
+ * The languages the app offers.
  */
 enum class AppLanguage(val code: String, val nativeName: String) {
     // Each language is listed in its own name, so a reader finds theirs whatever is showing.

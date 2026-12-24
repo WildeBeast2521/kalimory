@@ -6,17 +6,17 @@ import org.junit.Assert.*
 import org.junit.Test
 
 /**
- * エクスポート（csvRow）→ インポート（parseCsvRecords）の round-trip テスト。
- * Issue #93: カンマ・クォート・改行を含むフィールドが正しく復元されることを保証する。
+ * Round trip: export (csvRow) then import (parseCsvRecords).
+ * Issue #93: fields with commas, quotes and line breaks come back unchanged.
  *
- * 実際の export/import 関数は ViewModel/DAO 依存のため、ここでは export 側が使う csvRow と
- * import 側が使う parseCsvRecords を直接組み合わせて round-trip を検証する。
+ * The real export and import need the ViewModel and DAO, so this joins
+ * csvRow and parseCsvRecords directly.
  */
 class CsvRoundTripTest {
 
     @Test
     fun roundTrip_exerciseNameWithComma() {
-        // Issue #93 の再現ケース
+        // The Issue #93 case.
         val name = "Feet-Assisted Hang (18mm, Half-Crimp)"
         val header = "name,type,group,sortOrder,laterality,targetSets,targetValue,isFavorite"
         val row = csvRow(name, "Dynamic", "", "0", "Bilateral", "", "", "false")
@@ -26,7 +26,7 @@ class CsvRoundTripTest {
 
         assertEquals(2, records.size) // header + 1 data record
         val data = records[1]
-        // 1列目がカンマで分割されず元の名前のまま復元される
+        // The first column is not split at the comma.
         assertEquals(name, data[0])
         assertEquals("Dynamic", data[1])
     }
@@ -57,7 +57,7 @@ class CsvRoundTripTest {
         val csv = "$header\n$row"
         val records = parseCsvRecords(csv)
 
-        assertEquals(2, records.size) // 改行を含んでも 1 データレコード
+        assertEquals(2, records.size) // A line break still makes one data record.
         assertEquals(comment, records[1][7])
     }
 
@@ -73,10 +73,10 @@ class CsvRoundTripTest {
 
     @Test
     fun roundTrip_plainValuesUnaffected() {
-        // 特殊文字なしのフィールドはクォートされず、従来フォーマットと同一
+        // Plain fields are not quoted, the same as before.
         val header = "name"
         val row = csvRow("Step 1 Pushups")
-        assertEquals("Step 1 Pushups", row) // クォートされない
+        assertEquals("Step 1 Pushups", row) // Not quoted.
 
         val records = parseCsvRecords("$header\n$row")
         assertEquals("Step 1 Pushups", records[1][0])

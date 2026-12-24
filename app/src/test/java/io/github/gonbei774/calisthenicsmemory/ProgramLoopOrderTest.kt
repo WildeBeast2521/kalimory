@@ -9,17 +9,17 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 /**
- * ループ実行順の回帰テスト（GitHub Issue #18）。
+ * Regression tests of the loop order (GitHub Issue #18).
  *
- * Loop×3 に A,B,C 各1セットを入れた場合、実行順は「ラウンド優先」でなければならない:
+ * A loop of 3 rounds with one set each of A, B, C runs round by round:
  *   round1: A,B,C / round2: A,B,C / round3: A,B,C
- * 過去のバグでは再構築時に「種目優先」(A×3, B×3, C×3) になっていた。
+ * a past bug rebuilt it exercise by exercise (A x3, B x3, C x3).
  */
 class ProgramLoopOrderTest {
 
     private val loopId = 10L
 
-    /** 種目A,B,C（すべて両側種目）と、3ラウンドのループを表す originalSets を構築する。 */
+    /** originalSets for exercises A, B, C (both sides) in a 3-round loop. */
     private fun buildFixture(): Pair<List<Pair<ProgramExercise, Exercise>>, List<ProgramWorkoutSet>> {
         val exercises = (0..2).map { i ->
             val exId = (i + 1).toLong()
@@ -36,7 +36,7 @@ class ProgramLoopOrderTest {
             pe to ex
         }
 
-        // 初期構築と同じ「ラウンド優先」順で originalSets を組む
+        // Built round by round, like the first build.
         val originalSets = mutableListOf<ProgramWorkoutSet>()
         for (round in 1..3) {
             for (index in 0..2) {

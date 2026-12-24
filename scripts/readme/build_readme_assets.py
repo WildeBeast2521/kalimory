@@ -1,6 +1,6 @@
 """Builds the README's images into .github/readme/ as self-contained SVG.
 
-Text is converted to outlines from the app's own font (Onest, OFL), so the images look the same on
+Text is converted to outlines from the app's own font (Roboto Flex, OFL), so the images look the same on
 every machine. Feature icons are Material Symbols Rounded (Apache-2.0), pinned to the commit the app
 uses. Animations are CSS inside each SVG; they stop for readers who ask for reduced motion, and the
 still frame is the finished picture.
@@ -20,13 +20,13 @@ from fontTools.varLib.instancer import instantiateVariableFont
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT, ".github", "readme")
-FONT = os.path.join(ROOT, "app/src/main/res/font/onest_variable.ttf")
+FONT = os.path.join(ROOT, "app/src/main/res/font/roboto_flex.ttf")
 SYMBOLS = "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/symbols/web"
 
-# The app's palette (ui/theme/CalmPalette.kt).
-LIGHT = dict(bg="#F2F4F1", card="#FAFBF9", ink="#1F2A27", muted="#4A5551", line="#C4CCC7", spruce="#2F6B5E", soft="#CFE6DE", brass="#B07A22", chalk="#F2F4F1")
-DARK = dict(bg="#141B19", card="#1B2422", ink="#E3EAE6", muted="#A9B5B0", line="#34413D", spruce="#7DB8A9", soft="#1E4F45", brass="#E2B96B", chalk="#F2F4F1")
-ICON_BG, ICON_FG, ICON_MARK = "#2F6B5E", "#F2F4F1", "#E2B96B"
+# The app's palette (ui/design/color/BrandSchemes.kt and KalColors.kt).
+LIGHT = dict(bg="#FFF8F5", card="#FFF1EA", ink="#211A16", muted="#554339", line="#DBC2B4", primary="#A63B00", soft="#FFDBCE", accent="#006781", on_primary="#FFFFFF")
+DARK = dict(bg="#19120E", card="#211A16", ink="#EEE0D9", muted="#DBC2B4", line="#554339", primary="#FFB599", soft="#7F2B00", accent="#59B7D8", on_primary="#19120E")
+ICON_BG, ICON_FG = "#FFDBCE", "#7F2B00"
 
 _fonts = {}
 
@@ -62,36 +62,35 @@ def write(name, svg):
 
 REDUCED = "@media (prefers-reduced-motion: reduce){*{animation:none!important}}"
 
-# The Climb, on the launcher icon's 108-unit grid: four columns and the marker's seat on each.
-COLUMNS = [(34, 67), (44, 58), (54, 49), (64, 40)]
-SEATS = [(x + 5, top - 6.5) for x, top in COLUMNS]
+# The brand mark (docs/ux.md) on the launcher icon's 108-unit grid: three treads and the stone's seat on each.
+TREADS = [(30.9, 60.8), (46.9, 53.3), (62.9, 45.8)]
+SEATS = [(x + 7.1, top - 4.6) for x, top in TREADS]
 
 
 def climb_icon(px, x, y):
     """The animated launcher icon, px wide, with its top-left corner at (x, y)."""
     s = px / 72
     cols = "".join(
-        f'<rect class="col c{i}" x="{cx}" y="{top}" width="{11 if i < 3 else 10}" height="{76 - top}" fill="{ICON_FG}"/>'
-        for i, (cx, top) in enumerate(COLUMNS))
+        f'<rect class="col c{i}" x="{cx}" y="{top}" width="14.2" height="{71.4 - top:.1f}" rx="2.3" fill="{ICON_FG}"/>'
+        for i, (cx, top) in enumerate(TREADS))
     top_x, top_y = SEATS[-1]
     return (f'<g transform="translate({x} {y}) scale({s:.4f}) translate(-18 -18)">'
-            f'<rect x="18" y="18" width="72" height="72" rx="20" fill="{ICON_BG}"/>'
-            f'<g transform="translate(54 54) scale(1.1) translate(-54 -54)">{cols}'
-            f'<circle class="glow" cx="{top_x}" cy="{top_y}" r="4.6" fill="{ICON_MARK}"/>'
-            f'<circle class="mark" cx="{top_x}" cy="{top_y}" r="4.6" fill="{ICON_MARK}"/></g></g>')
+            f'<rect x="18" y="18" width="72" height="72" rx="20" fill="{ICON_BG}"/>{cols}'
+            f'<circle class="glow" cx="{top_x:.1f}" cy="{top_y:.1f}" r="4.6" fill="{ICON_FG}"/>'
+            f'<circle class="mark" cx="{top_x:.1f}" cy="{top_y:.1f}" r="4.6" fill="{ICON_FG}"/></g>')
 
 
 def climb_css():
-    # Columns rise once. The marker then hops up the steps on a loop, rests on top, and starts again.
-    rise = "".join(f".c{i}{{animation:rise .7s cubic-bezier(.34,1.56,.64,1) {0.15 * i:.2f}s both}}" for i in range(4))
+    # Treads rise once. The stone then hops up the steps on a loop, rests on top, and starts again.
+    rise = "".join(f".c{i}{{animation:rise .7s cubic-bezier(.34,1.56,.64,1) {0.15 * i:.2f}s both}}" for i in range(len(TREADS)))
     tx, ty = SEATS[-1]
     frames, t = [], 0.0
     stops = [(0, 0), (9, 0)]
-    for i in range(1, 4):
+    for i in range(1, len(SEATS)):
         stops += [(9 + 10 * i - 5, i - 0.5), (9 + 10 * i, i)]
     keys = []
     for pct, pos in stops:
-        lo, hi = int(pos), min(int(pos) + 1, 3)
+        lo, hi = int(pos), min(int(pos) + 1, len(SEATS) - 1)
         if pos == int(pos):
             sx, sy = SEATS[int(pos)]
             lift = 0
@@ -123,7 +122,7 @@ def banner(theme, name):
            f'<clipPath id="card"><rect width="{w}" height="{h}" rx="36"/></clipPath>'
            f'<path clip-path="url(#card)" d="M960 400V336H1040V272H1120V208H1200V144H1280V400Z" fill="{c["line"]}" opacity=".35"/>'
            f'{climb_icon(240, 96, 80)}'
-           f'<path d="{word}" fill="{c["ink"]}"/><path d="{tag}" fill="{c["muted"]}"/><path d="{note}" fill="{c["brass"]}"/>'
+           f'<path d="{word}" fill="{c["ink"]}"/><path d="{tag}" fill="{c["muted"]}"/><path d="{note}" fill="{c["primary"]}"/>'
            f'</svg>')
     write(name, svg)
 
@@ -146,20 +145,20 @@ def chain(theme, name):
         x = left + i * (colw + gap)
         top = base - level * unit - 16
         done, here = i < CURRENT, i == CURRENT
-        fill = c["spruce"] if done else c["soft"] if here else "none"
-        stroke = c["brass"] if here else c["spruce"] if done else c["line"]
+        fill = c["primary"] if done else c["soft"] if here else "none"
+        stroke = c["primary"] if here else c["primary"] if done else c["line"]
         parts.append(f'<rect class="bar b{i}" x="{x}" y="{top}" width="{colw}" height="{base - top}" rx="14" fill="{fill}" stroke="{stroke}" stroke-width="{3 if here else 2}"/>')
         num, _ = text_path(str(level), x + colw / 2, top + 30, 20, 700, anchor="middle")
-        numfill = (c["chalk"] if theme == "light" else c["bg"]) if done else c["ink"]
+        numfill = c["on_primary"] if done else c["ink"]
         parts.append(f'<path class="lab b{i}" d="{num}" fill="{numfill}"/>')
         lab, _ = text_path(label, x + colw / 2, base + 36, 20, 600 if here else 500, anchor="middle")
         parts.append(f'<path d="{lab}" fill="{c["ink"] if here else c["muted"]}"/>')
         seats.append((x + colw / 2, top - 22))
         css.append(f".b{i}{{animation:grow {CYCLE}s cubic-bezier(.34,1.4,.64,1) {0.1 * i:.1f}s infinite both}}")
     sx, sy = seats[CURRENT]
-    parts.append(f'<circle class="mark" cx="{sx}" cy="{sy}" r="12" fill="{c["brass"]}"/>')
+    parts.append(f'<circle class="mark" cx="{sx}" cy="{sy}" r="12" fill="{c["primary"]}"/>')
     hint, _ = text_path("You are here. Move on at 3 × 12.", sx, sy - 26, 20, 500, anchor="middle")
-    parts.append(f'<path class="hint" d="{hint}" fill="{c["brass"]}"/>')
+    parts.append(f'<path class="hint" d="{hint}" fill="{c["primary"]}"/>')
     # One loop: the bars rise, the marker hops up to the current step, the hint shows, all rest,
     # then fade and start again. The still frame (reduced motion) is the finished picture.
     first_x, first_y = seats[0][0] - sx, seats[0][1] - sy

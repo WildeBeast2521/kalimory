@@ -18,7 +18,7 @@ class DesignRulesGuardTest {
     private fun rel(file: File) = file.relativeTo(main.resolve("java/io/github/gonbei774/calisthenicsmemory")).path
 
     private fun offenders(rule: (String) -> Boolean, exceptTheme: Boolean = true) =
-        kotlin.filter { !(exceptTheme && rel(it).startsWith("ui/theme/")) && rule(it.readText()) }.map { rel(it) }.toSet()
+        kotlin.filter { !(exceptTheme && (rel(it).startsWith("ui/theme/") || rel(it).startsWith("ui/design/"))) && rule(it.readText()) }.map { rel(it) }.toSet()
 
     /** Fails on a new offender and on a stale entry; [allowed] maps file to reason. */
     private fun ratchet(rule: String, found: Set<String>, allowed: Map<String, String>) {
@@ -31,20 +31,28 @@ class DesignRulesGuardTest {
         "RoundedCornerShape(",
         offenders({ "RoundedCornerShape(" in it }),
         listOf(
-            "ui/screens/RecordScreen.kt", "ui/screens/WorkoutScreen.kt", "ui/screens/WorkoutSetCard.kt", "ui/screens/view/ViewScreen.kt",
-            "ui/components/program/ProgramEditLoopComponents.kt", "ui/components/program/ProgramNavigationSheet.kt",
-            "ui/components/common/GroupBadge.kt", "ui/components/common/RepPaceIndicator.kt",
-        ).associateWith { "Literal radii, moved to the theme's shape roles when this screen's slice lands (Phase 3)" },
+            "ui/screens/view/ChallengeView.kt",
+            "ui/components/program/ProgramEditLoopComponents.kt", "ui/components/program/ProgramNavigationSetParts.kt",
+            "ui/components/program/ProgramNavigationRoundCard.kt", "ui/components/program/ProgramNavigationExerciseCard.kt",
+            "ui/components/common/GroupBadge.kt",
+        ).associateWith { "Literal radii, still to move to the theme's shape roles" },
     )
 
-    @Test fun `a top bar is only CalmTopBar`() {
+    @Test fun `a top bar is only from KalTopBar`() {
         val found = offenders({ Regex("""\b\w*TopAppBar\(""").containsMatchIn(it) })
-        assertEquals(setOf("ui/components/common/CalmTopBar.kt"), found)
+        // The guard does not scan ui/design, where that file is.
+        assertEquals(emptySet<String>(), found)
     }
 
-    @Test fun `connected choices are only ConnectedChoices`() {
+    @Test fun `connected choices are only KalConnectedChoice`() {
         val found = offenders({ Regex("""\bToggleButton\(""").containsMatchIn(it) })
-        assertEquals(setOf("ui/components/common/ConnectedChoices.kt"), found)
+        assertEquals(emptySet<String>(), found) // the design folder is not scanned
+    }
+
+    @Test fun `blue means rest, so screens use no tertiary colour`() {
+        // The tour draws a picture of a rest screen.
+        val found = offenders({ Regex("""\b(cs|colorScheme|scheme)\.\w*[tT]ertiary""").containsMatchIn(it) }) - "ui/screens/onboarding/ReleaseTourScenes.kt"
+        assertEquals(emptySet<String>(), found)
     }
 
     @Test fun `the animator scale is read in one place`() {
@@ -54,16 +62,13 @@ class DesignRulesGuardTest {
 
     @Test fun `no colour is a hex literal outside the theme`() {
         val found = offenders({ Regex("""\bColor\(0x""").containsMatchIn(it) })
-        assertEquals("Colours live in ui/theme", emptySet<String>(), found)
+        assertEquals("Colours live in ui/theme and ui/design", emptySet<String>(), found)
     }
 
     @Test fun `chart text is drawn through one helper`() = ratchet(
         "nativeCanvas",
         offenders({ "nativeCanvas" in it }),
-        mapOf(
-            "ui/screens/review/TrendView.kt" to "Android Paint at a fixed size, off the type scale; moves to the chart text helper (Phase 2)",
-            "ui/screens/view/GraphView.kt" to "Android Paint at a fixed size, off the type scale; moves to the chart text helper (Phase 2)",
-        ),
+        emptyMap(),
     )
 
     @Test fun `the wave means a clock is running`() {
@@ -73,11 +78,11 @@ class DesignRulesGuardTest {
 
     @Test fun `bottom sheets share one wrapper`() {
         val found = offenders({ Regex("""\bModalBottomSheet\(""").containsMatchIn(it) })
-        assertEquals(setOf("ui/components/common/AppSheet.kt"), found)
+        assertEquals("Use KalSheet", emptySet<String>(), found) // the design folder is not scanned
     }
 
     @Test fun `a dialog asks and a sheet collects input`() {
-        val form = Regex("""\b(OutlinedTextField|TextField|BasicTextField|NumberStepper|MetricStepper|RadioButton|NumberStepButton|ConnectedChoices)\(""")
+        val form = Regex("""\b(OutlinedTextField|TextField|BasicTextField|NumberStepper|MetricStepper|RadioButton|NumberStepButton|KalConnectedChoice)\(""")
         val found = kotlin.filter { file ->
             val text = file.readText()
             Regex("""\bAlertDialog\(""").findAll(text).any { m ->

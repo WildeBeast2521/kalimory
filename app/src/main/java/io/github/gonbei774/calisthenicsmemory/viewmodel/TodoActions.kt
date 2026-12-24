@@ -56,6 +56,13 @@ class TodoActions(private val database: AppDatabase) {
         if (type == TodoTask.TYPE_EXERCISE) completeGroupIfDone(referenceId, today, zone)
     }
 
+    /** Ticks or unticks a repeating entry, and every item in it, for [today]. */
+    suspend fun setDone(taskId: Long, done: Boolean, today: LocalDate) {
+        val date = today.toString().takeIf { done }
+        todoTaskDao.updateLastCompletedDateById(taskId, date)
+        todoTaskDao.getItems(taskId).forEach { todoTaskDao.updateItemDate(it.id, date) }
+    }
+
     /**
      * Completes every entry that holds the item. The same item can be listed more than once, for example
      * on different days: each entry is completed on its own terms. An entry with several items ticks this

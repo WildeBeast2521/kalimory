@@ -4,6 +4,8 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.hasScrollToNodeAction
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
@@ -59,13 +61,15 @@ class ChainPageTest {
     }
 
     @Test
-    fun theMarkedStepIsOnScreenWhenThePageOpens() {
+    fun theMarkedStepIsReachableFromThePageTop() {
         scenario = ActivityScenario.launch(MainActivity::class.java)
         rule.waitUntil(TIMEOUT_MS) { rule.onAllNodesWithText(text(PrimaryDestination.CLIMB.label)).fetchSemanticsNodes().isNotEmpty() }
         rule.onNode(hasText(text(PrimaryDestination.CLIMB.label)) and hasAnyAncestor(hasTestTag(PRIMARY_NAVIGATION_BAR_TAG))).performClick()
         rule.waitUntil(TIMEOUT_MS) { rule.onAllNodesWithText(name).fetchSemanticsNodes().isNotEmpty() }
         rule.onNodeWithText(name).performClick()
-        rule.waitUntil(TIMEOUT_MS) { rule.onAllNodesWithText(text(R.string.catalogue_you_are_here)).fetchSemanticsNodes().isNotEmpty() }
+        // The page opens at its header; the marked step is further down the ladder.
+        rule.waitUntil(TIMEOUT_MS) { rule.onAllNodes(hasScrollToNodeAction()).fetchSemanticsNodes().isNotEmpty() }
+        rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(text(R.string.catalogue_you_are_here)))
         rule.onNodeWithText(text(R.string.catalogue_you_are_here)).assertIsDisplayed()
     }
 

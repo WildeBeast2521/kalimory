@@ -7,10 +7,10 @@ import io.github.gonbei774.calisthenicsmemory.data.BodyWeight
 import androidx.room.withTransaction
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.ExerciseGroup
-import io.github.gonbei774.calisthenicsmemory.data.TrainingRecord
 import io.github.gonbei774.calisthenicsmemory.data.v2.CsvWorkoutImport
 import io.github.gonbei774.calisthenicsmemory.data.v2.CompatibilityHistory
 import io.github.gonbei774.calisthenicsmemory.ui.UiMessage
+import java.math.BigDecimal
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
@@ -26,14 +26,13 @@ class CsvTransfer(
 ) {
     private val exerciseDao = database.exerciseDao()
     private val groupDao = database.exerciseGroupDao()
-    private val recordDao = database.trainingRecordDao()
 
     // ========================================
-    // CSV エクスポート・インポート機能
+    // CSV export and import.
     // ========================================
 
     /**
-     * グループCSVをエクスポート
+     * Exports the groups CSV.
      */
     suspend fun exportGroups(): String = withContext(Dispatchers.IO) {
         try {
@@ -56,7 +55,7 @@ class CsvTransfer(
     }
 
     /**
-     * 種目CSVをエクスポート
+     * Exports the exercises CSV.
      */
     suspend fun exportExercises(): String = withContext(Dispatchers.IO) {
         try {
@@ -101,14 +100,14 @@ class CsvTransfer(
     }
 
     /**
-     * 記録入力用テンプレートCSVをエクスポート
-     * 種目リスト + コメント例
+     * Exports a template for entering records.
+     * Exercise list and example comments.
      */
     /** The body weight list as "date,weightKg": the date as stored and the weight exactly, without trailing zeros. */
     suspend fun exportBodyWeights(): String = withContext(Dispatchers.IO) {
         val rows = database.bodyWeightDao().observeAll().first()
         val builder = StringBuilder("date,weightKg\n")
-        rows.forEach { builder.appendLine(csvRow(it.date, java.math.BigDecimal(it.weightG).movePointLeft(3).stripTrailingZeros().toPlainString())) }
+        rows.forEach { builder.appendLine(csvRow(it.date, BigDecimal(it.weightG).movePointLeft(3).stripTrailingZeros().toPlainString())) }
         onMessage(UiMessage.CsvExportSuccess("Body weight", rows.size))
         builder.toString()
     }
@@ -156,7 +155,7 @@ class CsvTransfer(
             // Header: 16 columns, the last five (warmUp, effortLeft and the left side's weight, assistance and distance) optional on import
             csvBuilder.appendLine(RECORDS_CSV_HEADER)
 
-            // 入力例（コメント - 英語のみ）
+            // Example input (comment, English only).
             csvBuilder.appendLine("# Example: Multiple sets with same date/time (one session)")
             csvBuilder.appendLine("# Wall Push-up,Dynamic,2025-11-09,10:00,1,20,,Morning session,,,")
             csvBuilder.appendLine("# Wall Push-up,Dynamic,2025-11-09,10:00,2,19,,Morning session,,,")
@@ -174,7 +173,7 @@ class CsvTransfer(
             csvBuilder.appendLine("# Wall Push-up,Dynamic,2025-11-09,09:55,1,12,,Warm-up,,,,true,4")
             csvBuilder.appendLine("#")
 
-            // 種目リスト（空欄テンプレート）
+            // Exercise list (blank template).
             currentExercises.forEach { exercise ->
                 csvBuilder.appendLine(csvRow(exercise.name, exercise.type) + ",,,,,,,,,,,")
             }
@@ -189,7 +188,7 @@ class CsvTransfer(
     }
 
     /**
-     * 実際の記録データをCSV形式でエクスポート (v12: 11列)
+     * Exports the records as CSV (v12: 11 columns).
      */
     suspend fun exportRecords(): String = withContext(Dispatchers.IO) {
         try {
@@ -207,7 +206,7 @@ class CsvTransfer(
     }
 
     /**
-     * グループCSVをインポート（マージモード）
+     * Imports the groups CSV (merge).
      */
     suspend fun importGroups(csvString: String): CsvImportReport = withContext(Dispatchers.IO) {
         var successCount = 0
@@ -224,7 +223,7 @@ class CsvTransfer(
                 return@withContext CsvImportReport(CsvType.GROUPS, 0, 0, 0, emptyList(), emptyList())
             }
 
-            // ヘッダー行をスキップ
+            // Skip the header.
             val dataRecords = records.drop(1)
 
             dataRecords.forEachIndexed { index, record ->
@@ -237,7 +236,7 @@ class CsvTransfer(
                         return@forEachIndexed
                     }
 
-                    // 重複チェック
+                    // Duplicate check.
                     val existing = groupDao.getGroupByName(name)
                     if (existing != null) {
                         skippedItems.add(ImportIssue(R.string.csv_skip_exists, listOf(name)))
@@ -263,9 +262,9 @@ class CsvTransfer(
     }
 
     /**
-     * 種目CSVをインポート（マージモード）
-     * - 8列（旧フォーマット）と11列（新フォーマット）の両方に対応
-     * - グループが存在しない場合は自動作成
+     * Imports the exercises CSV (merge).
+     * - reads both 8 columns (old) and 11 (new)
+     * - creates a missing group
      */
     suspend fun importExercises(csvString: String): CsvImportReport = withContext(Dispatchers.IO) {
         var successCount = 0
@@ -284,12 +283,12 @@ class CsvTransfer(
                 return@withContext CsvImportReport(CsvType.EXERCISES, 0, 0, 0, emptyList(), emptyList())
             }
 
-            // ヘッダー行をスキップ
+            // Skip the header.
             val dataRecords = records.drop(1)
 
             dataRecords.forEachIndexed { index, columns ->
                 try {
-                    // 8列（旧フォーマット）または11列（新フォーマット）を許容
+                    // 8 columns (old) or 11 (new).
                     if (columns.size < 8) {
                         errors.add(ImportIssue(R.string.csv_issue_columns, listOf(8, columns.size)).atLine(index + 2))
                         errorCount++
@@ -305,7 +304,7 @@ class CsvTransfer(
                     val targetValueStr = columns[6].trim()
                     val isFavoriteStr = columns[7].trim()
 
-                    // 新フィールド（9列目以降、オプション）
+                    // New fields (from column 9, optional).
                     val displayOrderStr = columns.getOrNull(8)?.trim() ?: ""
                     val restIntervalStr = columns.getOrNull(9)?.trim() ?: ""
                     val repDurationStr = columns.getOrNull(10)?.trim() ?: ""
@@ -318,14 +317,14 @@ class CsvTransfer(
                     val secondaryMusclesStr = columns.getOrNull(17)?.trim() ?: ""
                     val bodyWeightPercentStr = columns.getOrNull(18)?.trim() ?: ""
 
-                    // 必須フィールドチェック
+                    // Required fields.
                     if (name.isEmpty() || type.isEmpty() || laterality.isEmpty()) {
                         errors.add(ImportIssue(R.string.csv_issue_required).atLine(index + 2))
                         errorCount++
                         return@forEachIndexed
                     }
 
-                    // バリデーション
+                    // Validation.
                     if (type !in listOf("Dynamic", "Isometric")) {
                         errors.add(ImportIssue(R.string.csv_issue_type, listOf(type)).atLine(index + 2))
                         errorCount++
@@ -345,18 +344,17 @@ class CsvTransfer(
                         return@forEachIndexed
                     }
 
-                    // グループの存在チェック（なければ自動作成）
+                    // Create the group if it does not exist.
                     if (group != null) {
                         val groupExists = groupDao.getGroupByName(group) != null
                         if (!groupExists) {
-                            // グループを自動作成
                             val newGroup = ExerciseGroup(name = group, displayOrder = groupDao.nextGroupDisplayOrder())
                             groupDao.insertGroup(newGroup)
                             groupsCreatedCount++
                         }
                     }
 
-                    // 数値変換
+                    // Number conversion.
                     val sortOrder = sortOrderStr.toIntOrNull() ?: 0
                     val targetSets = targetSetsStr.toIntOrNull()
                     val targetValue = targetValueStr.toIntOrNull()
@@ -369,16 +367,16 @@ class CsvTransfer(
                     val assistanceTrackingEnabled = assistanceTrackingEnabledStr.toBooleanStrictOrNull() ?: false
                     val description = descriptionStr.ifEmpty { null }
 
-                    // 重複チェック
+                    // Duplicate check.
                     val existing = exerciseDao.getExerciseByNameAndType(name, type)
                     if (existing != null) {
-                        // laterality不一致の場合はスキップ
+                        // Skip when laterality differs.
                         if (existing.laterality != laterality) {
                             skippedItems.add(ImportIssue(R.string.csv_skip_mismatch, listOf("$name, $type", existing.laterality, laterality)))
                             skippedCount++
                             return@forEachIndexed
                         }
-                        // 完全一致の場合もスキップ。The existing exercise's catalogue link is never changed.
+                        // Also skip an exact match. The existing exercise's catalogue link is never changed.
                         val linkKept = catalogIdStr.isNotEmpty() && catalogIdStr != existing.catalogId
                         skippedItems.add(ImportIssue(if (linkKept) R.string.csv_skip_exists_link else R.string.csv_skip_exists, listOf("$name, $type")))
                         skippedCount++

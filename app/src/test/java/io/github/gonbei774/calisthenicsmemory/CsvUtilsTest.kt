@@ -8,8 +8,8 @@ import org.junit.Assert.*
 import org.junit.Test
 
 /**
- * RFC 4180 準拠 CSV ヘルパー（CsvUtils.kt）の単体テスト。
- * Issue #93: カンマ・クォート・改行を含むフィールドの round-trip を保証する。
+ * Unit tests of the RFC 4180 CSV helpers (CsvUtils.kt).
+ * Issue #93: round trips of fields with commas, quotes and line breaks.
  */
 class CsvUtilsTest {
 
@@ -135,14 +135,14 @@ class CsvUtilsTest {
 
     @Test
     fun parseCsv_unquotedRow_matchesPlainSplit() {
-        // 旧バージョンが吐いたクォートなし行は従来の split(",") と同じ結果になる
+        // Unquoted lines from older versions split as split(",") did.
         val line = "Wall Push-up,Dynamic,Step 1 Pushups,1,Bilateral,3,50,false"
         assertEquals(line.split(","), parseCsv(line)[0])
     }
 
     @Test
     fun parseCsv_literalQuoteMidField_treatedAsLiteral() {
-        // フィールド途中の " はリテラル（旧データのコメント中の " を誤読しない）
+        // A " inside a field is literal (old comments with " are read correctly).
         val result = parseCsv("5'10\" reach,x")
         assertEquals(listOf("5'10\" reach", "x"), result[0])
     }
@@ -171,7 +171,7 @@ class CsvUtilsTest {
 
     @Test
     fun parseCsvRecords_embeddedNewlineInComment_notSplit() {
-        // コメント(8列目)にクォートされた改行 → 1レコードのまま保持
+        // A quoted line break in the comment (column 8) stays one record.
         val csv = "exerciseName,exerciseType,date,time,setNumber,valueRight,valueLeft,comment\n" +
             "Pull-up,Dynamic,2025-11-09,10:00,1,5,,\"multi\nline note\""
         val records = parseCsvRecords(csv)

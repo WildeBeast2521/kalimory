@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Keeps CHANGELOG.md in the Keep a Changelog 1.1.0 format, and writes its link definitions.
 
-Adapted from Beanbook's tools/changelog-links.py. A heading such as `## [1.0.1] - 2026-10-05` is a
+A heading such as `## [1.0.1] - 2026-10-05` is a
 link only when the file ends with a definition for it. This script writes the definitions from the
 headings alone:
 

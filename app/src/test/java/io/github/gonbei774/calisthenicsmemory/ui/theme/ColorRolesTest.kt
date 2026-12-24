@@ -10,8 +10,8 @@ import org.junit.Test
 
 /**
  * Every role of the app's palettes is set on purpose. A role left unset falls back to Material's
- * baseline (purple), which leaks into Expressive components. Beanbook found the same and added a
- * test; this one reads every role through reflection so a role added by a Material update is covered.
+ * baseline (purple), which leaks into Expressive components. This test reads
+ * every role through reflection, so a role added by a Material update is covered.
  */
 class ColorRolesTest {
     private fun roles(scheme: ColorScheme): Map<String, Long> =
