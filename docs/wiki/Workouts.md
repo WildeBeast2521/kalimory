@@ -20,6 +20,8 @@ To swap an exercise, tap it in the program editor and choose Replace exercise. T
 
 You can save a program part-way through and finish it later. Only one workout can be saved at a time.
 
+Before it starts, Auto-fill target values sets what to aim for: the program's own values, each exercise's own target, your previous workout, or Suggested. Suggested aims a little past your last session where it can and says why under each exercise; one without a suggestion keeps the program's values, and a loop or superset keeps its own sets. You can still change every number, and the program itself stays as it is. See [Suggestions](Progressions-and-the-Catalogue.md#suggestions-on-today).
+
 Starter programs are ready-made programs built from the catalogue: full body for beginners, push, pull and legs, full body with supersets, and mobility and stretching. In Library › Programs, tap Starter programs (the button on an empty list, or the last row of a list), pick one and look at its exercises, then add it. It becomes ordinary programs you can edit, and push, pull and legs adds three, one for each day. The steps follow What I own in the exercise catalogue; with nothing set, a starter uses only steps that need no equipment. An exercise you already have is reused as it is, and adding a starter twice makes a second copy of the program.
 
 A superset is two exercises done one after the other, one set each, with a rest after each pair. In the program editor, tap Add superset and pick exactly two exercises; you set how many sets it has and the rest after each. Swipe a superset or a loop away to delete it. While it runs, the app counts it by set (Set 2/3), including in the program overview.

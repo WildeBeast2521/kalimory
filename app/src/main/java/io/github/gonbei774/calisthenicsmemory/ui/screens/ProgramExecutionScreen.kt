@@ -41,6 +41,7 @@ import io.github.gonbei774.calisthenicsmemory.data.ProgramExecutionStep
 import io.github.gonbei774.calisthenicsmemory.data.ProgramWorkoutSet
 import io.github.gonbei774.calisthenicsmemory.data.SavedWorkoutState
 import io.github.gonbei774.calisthenicsmemory.data.WorkoutPreferences
+import io.github.gonbei774.calisthenicsmemory.data.progression.Suggestions
 import io.github.gonbei774.calisthenicsmemory.data.v2.leftAssistanceG
 import io.github.gonbei774.calisthenicsmemory.data.v2.leftDistanceCm
 import io.github.gonbei774.calisthenicsmemory.data.v2.leftWeightG
@@ -61,6 +62,7 @@ import io.github.gonbei774.calisthenicsmemory.util.ProgramSetPlanner
 import io.github.gonbei774.calisthenicsmemory.util.SoundPlayer
 import io.github.gonbei774.calisthenicsmemory.util.buildChallengeValueSets
 import io.github.gonbei774.calisthenicsmemory.util.buildProgramValueSets
+import io.github.gonbei774.calisthenicsmemory.util.buildSuggestedValueSets
 import io.github.gonbei774.calisthenicsmemory.util.saveProgramResults
 import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel
 import kotlinx.coroutines.launch
@@ -501,8 +503,27 @@ fun ProgramExecutionScreen(
                     )
                 } else when (val step = currentStep) {
                     is ProgramExecutionStep.Confirm -> {
+                        val showSuggestions by viewModel.showSuggestions.collectAsState()
+                        val unfollowed by viewModel.unfollowedChains.collectAsState()
+                        val ownedEquipment by viewModel.ownedEquipment.collectAsState()
+                        val planned = step.session.exercises
+                        // History starts empty while it loads: a trained exercise must not read as a first session.
+                        val historyLoaded = history.isNotEmpty() || previousRecordsMap.values.all { it.isEmpty() }
+                        val suggestions = remember(planned, exercises, history, unfollowed, ownedEquipment, showSuggestions) {
+                            if (showSuggestions && historyLoaded) {
+                                Suggestions.forProgram(planned.map { it.second }, exercises, history, unfollowed, ownedEquipment)
+                            } else {
+                                emptyMap()
+                            }
+                        }
                         ProgramConfirmStep(
                             session = step.session,
+                            suggestions = suggestions,
+                            onUseAllSuggestedValues = {
+                                runsPrevious = false
+                                val newSets = buildSuggestedValueSets(planned, step.session.sets, suggestions.mapValues { it.value.target }, previousRecordsMap)
+                                currentStep = ProgramExecutionStep.Confirm(step.session.copy(sets = newSets))
+                            },
                             onUpdateTargetValue = { setIndex, newValue ->
                                 if (setIndex !in step.session.sets.indices) return@ProgramConfirmStep
                                 val target = step.session.sets[setIndex]

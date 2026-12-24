@@ -615,6 +615,8 @@
     <string name="program_use_program_desc">Використовує підходи і цільові значення, визначені в програмі</string>
     <string name="program_use_challenge_desc">Використовує ціль кожної вправи (якщо її немає — ціль програми)</string>
     <string name="program_use_previous_desc">Використовує значення з попереднього тренування (якщо записів немає, то значення з програми)</string>
+    <string name="program_use_suggested">Порада</string>
+    <string name="program_use_suggested_desc">Цілі за минулим тренуванням із поясненням (якщо пропозиції немає, то значення з програми). У циклах кількість підходів не змінюється.</string>
     <string name="import_anomalies_notice">Елементи, що не відповідають формату застосунку: %1$d. Їх буде імпортовано без змін.</string>
     <string name="db_unavailable_title">Не вдалося відкрити дані тренувань</string>
     <string name="db_unavailable_unsupported">Цю базу даних (версія %1$d) створено версією застосунку, яку ця збірка не може оновити. Нічого не змінено й не видалено.</string>

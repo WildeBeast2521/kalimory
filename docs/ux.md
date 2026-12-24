@@ -115,13 +115,18 @@ One screen, not a wizard: sets, a target in reps or time, rest, and how reps are
 Rarer fields (weight, assistance, distance, sides) wait under More options. An exercise without a rest time of its
 own uses the default.
 
-A program starts in one of three ways:
+A program starts in one of four ways:
 
 | Choice | Takes set values from |
 |---|---|
 | Program | What the program defines |
 | Exercise | Each exercise's own target, or the program's where it has none |
 | Previous | The last workout, or the program where there is no record |
+| Suggested | The suggested target of each exercise, with its reason under it, or the program where there is none |
+
+It starts on Program, and the choice is for this run only: the program itself does not change. A loop takes only the
+suggested reps or time and keeps its own sets and rounds. Suggested is not offered when suggestions are turned off or
+no exercise has one.
 
 ### The screen
 

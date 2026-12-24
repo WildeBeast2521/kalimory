@@ -905,6 +905,8 @@
     <string name="previous_value_label">Ultimo</string>
     <string name="program_use_challenge_desc">Usa l’obiettivo di ogni esercizio (quello del programma se manca)</string>
     <string name="program_use_previous_desc">Usa i valori del tuo ultimo allenamento (altrimenti quelli del programma)</string>
+    <string name="program_use_suggested">Suggerito</string>
+    <string name="program_use_suggested_desc">Fissa gli obiettivi in base alla tua ultima sessione e spiega perché (senza suggerimento, i valori del programma). I cicli mantengono le loro serie.</string>
     <string name="program_use_program_desc">Usa le serie e gli obiettivi definiti nel programma</string>
     <string name="program_validation_missing_sets">Alcuni esercizi non hanno serie</string>
     <string name="rep_pace_format">Ritmo: %d s / rip.</string>

@@ -767,6 +767,8 @@
     <string name="program_use_program_desc">يستخدم المجموعات والقيم المستهدفة المحددة في البرنامج</string>
     <string name="program_use_challenge_desc">يستخدم هدف كل تمرين (أو هدف البرنامج إن لم يوجد)</string>
     <string name="program_use_previous_desc">يستخدم قيم تمرينك السابق (أو قيم البرنامج إن لم يوجد سجل)</string>
+    <string name="program_use_suggested">مقترح</string>
+    <string name="program_use_suggested_desc">يحدد الهدف من جلستك الأخيرة ويوضح السبب (أو قيم البرنامج إن لم يوجد اقتراح). تحتفظ الحلقات بعدد مجموعاتها.</string>
     <string name="auto_fill_target_label">ملء القيم المستهدفة تلقائيًا</string>
     <string name="program_estimated_time">حوالي %d دقيقة</string>
     <string name="previous_value_format">السابق: %s</string>

@@ -1354,4 +1354,6 @@
     <string name="spoken_cues_test">آزمایش صدا</string>
     <string name="settings_cue_test">آزمایش</string>
     <string name="replace_exercise">جایگزینی حرکت</string>
+    <string name="program_use_suggested">پیشنهادی</string>
+    <string name="program_use_suggested_desc">بر پایهٔ جلسهٔ قبلی هدف می‌دهد و دلیلش را می‌گوید (اگر پیشنهادی نباشد، مقدارهای برنامه). حلقه‌ها تعداد ست‌های خودشان را نگه می‌دارند.</string>
 </resources>

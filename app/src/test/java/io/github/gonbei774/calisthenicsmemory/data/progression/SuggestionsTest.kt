@@ -244,4 +244,20 @@ class SuggestionsTest {
         assertEquals(emptyList<Suggestion>(), Suggestions.forDay(today, exercises.take(1), history))
         assertEquals(listOf("push"), Suggestions.all(exercises, history, unfollowedChains = setOf("pull")).map { it.chain.id })
     }
+
+    @Test fun `a program's exercises are each suggested a target, the easier one kept beside a harder one too`() {
+        val easier = exercise(1, "pull.chin", 3, 8)
+        val current = exercise(2, "pull.full", 3, 8)
+        val own = Exercise(id = 3, name = "Own", type = "Dynamic")
+        val history = session(1, "2026-09-28", 6, 6, 6) + session(2, "2026-09-28", 4, 4, 4) + session(3, "2026-09-28", 5)
+        val library = listOf(easier, current, own)
+
+        val suggestions = Suggestions.forProgram(listOf(easier, current, own, easier), library, history)
+
+        assertEquals(mapOf(1L to Standard(3, 7), 2L to Standard(3, 5)), suggestions.mapValues { it.value.target })
+        assertEquals(Suggestions.all(library, history).single(), suggestions[2L])
+        assertEquals(emptyMap<Long, Suggestion>(), Suggestions.forProgram(listOf(easier), library, history, unfollowedChains = setOf("pull")))
+        // Its standard is met and a harder step follows: nothing more to aim for here.
+        assertEquals(emptyMap<Long, Suggestion>(), Suggestions.forProgram(listOf(easier), listOf(easier), session(1, "2026-09-28", 8, 8, 8)))
+    }
 }

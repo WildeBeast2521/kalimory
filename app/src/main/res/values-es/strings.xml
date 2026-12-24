@@ -663,6 +663,8 @@
     <string name="program_use_program_desc">Hace uso de los conjuntos y los valores previstos en el programa</string>
     <string name="program_use_challenge_desc">Usa el objetivo de cada ejercicio (o el del programa si no tiene)</string>
     <string name="program_use_previous_desc">Aplica los valores de tu última sesión (si no hay historial, usa los del programa)</string>
+    <string name="program_use_suggested">Sugerido</string>
+    <string name="program_use_suggested_desc">Fija objetivos según tu última sesión y dice por qué (sin sugerencia, los valores del programa). Los bucles conservan sus series.</string>
     <string name="import_anomalies_notice">Elementos que no coinciden con el formato de la app: %1$d. Se importarán sin cambios.</string>
     <string name="db_unavailable_title">No se pudieron abrir tus datos de entrenamiento</string>
     <string name="db_unavailable_unsupported">Esta base de datos (versión %1$d) se creó con una versión de la app que esta compilación no puede actualizar. No se cambió ni se eliminó nada.</string>
