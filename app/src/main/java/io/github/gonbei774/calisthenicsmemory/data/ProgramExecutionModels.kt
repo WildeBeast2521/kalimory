@@ -76,10 +76,6 @@ fun isOtherSide(a: ProgramWorkoutSet, b: ProgramWorkoutSet): Boolean =
         a.exerciseIndex == b.exerciseIndex && a.setNumber == b.setNumber && a.roundNumber == b.roundNumber
 
 /**
- * After the set at [index] was done: the sets still to do for the same exercise and side aim for at least what
- * was just done. It only raises, never lowers, and a skipped set or a warm-up changes nothing.
- */
-/**
  * A distance, weight or assistance change on [target], given to its own side of the set in every round. A change on the
  * Right side also moves the Left side while that still held the old right value, so one value for both sides takes the
  * same taps as before, and a left value that was set apart is never overwritten.
@@ -104,15 +100,41 @@ fun <T> List<ProgramWorkoutSet>.withSideChange(
 /** True when [value] has reached [target]. A set with no target (0) never reaches it. */
 fun reached(value: Int, target: Int): Boolean = target > 0 && value >= target
 
-fun MutableList<ProgramWorkoutSet>.raiseLaterTargets(index: Int) {
+/**
+ * After the set at [index] was done: the sets still to do for the same exercise and side aim for at least what
+ * was just done. It only raises, never lowers, and a skipped set or a warm-up changes nothing.
+ * Returns the targets it raised, by index, as they were.
+ */
+fun MutableList<ProgramWorkoutSet>.raiseLaterTargets(index: Int): Map<Int, Int> {
     val done = this[index]
-    if (!done.isCompleted || done.isWarmUp || done.actualValue <= 0) return
+    if (!done.isCompleted || done.isWarmUp || done.actualValue <= 0) return emptyMap()
+    val before = mutableMapOf<Int, Int>()
     for (i in index + 1..lastIndex) {
         val later = this[i]
         if (later.isPending && later.exerciseIndex == done.exerciseIndex && later.side == done.side && later.targetValue > 0 && later.targetValue < done.actualValue) {
+            before[i] = later.targetValue
             this[i] = later.copy(targetValue = done.actualValue)
         }
     }
+    return before
+}
+
+/** Takes the set at [index] back: open again, and the later targets it raised go back to [raised]. */
+fun MutableList<ProgramWorkoutSet>.takeBack(index: Int, raised: Map<Int, Int>) {
+    val reached = this[index].actualValue
+    this[index] = this[index].copy(actualValue = 0, isCompleted = false, isPersonalBest = false, completedAtWallMillis = null)
+    // A target changed by hand since is left alone.
+    raised.forEach { (i, target) -> if (this[i].isPending && this[i].targetValue == reached) this[i] = this[i].copy(targetValue = target) }
+}
+
+/** The set saved last, which Undo takes back: after a redo or a jump that is not the last one in the list. */
+fun lastSavedIndex(sets: List<ProgramWorkoutSet>): Int =
+    sets.indices.filter { sets[it].isCompleted }.maxWithOrNull(compareBy({ sets[it].completedAtWallMillis ?: 0L }, { it })) ?: -1
+
+/** Where a workout saved at [index] goes on: that set, the next open one when it is already done, or null when none is left. */
+fun resumeIndex(sets: List<ProgramWorkoutSet>, index: Int): Int? {
+    val saved = index.coerceIn(0, sets.lastIndex)
+    return if (sets[saved].isCompleted) nextPendingIndex(sets, saved) else saved
 }
 
 /** The first set after [after] that is still to do, or null when nothing is left. */
@@ -124,6 +146,11 @@ fun MutableList<ProgramWorkoutSet>.markSkipped(index: Int) {
     val set = this[index]
     if (set.isCompleted) return
     this[index] = set.copy(isSkipped = true, actualValue = 0, completedAtWallMillis = null)
+}
+
+/** Going from the set at [from] to the one at [to] skips the sets between. There is no [from] (-1) once every set is done or skipped. */
+fun MutableList<ProgramWorkoutSet>.skipBetween(from: Int, to: Int) {
+    if (from >= 0) for (i in from until to) markSkipped(i)
 }
 
 /**

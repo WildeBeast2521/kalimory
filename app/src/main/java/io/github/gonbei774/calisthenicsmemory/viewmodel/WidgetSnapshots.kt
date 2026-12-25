@@ -1,5 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.viewmodel
 
+import io.github.gonbei774.calisthenicsmemory.data.v2.IntervalHistoryItem
+import io.github.gonbei774.calisthenicsmemory.data.v2.setsPerDate
 import io.github.gonbei774.calisthenicsmemory.data.canStart
 import io.github.gonbei774.calisthenicsmemory.util.AppClock
 import android.app.Application
@@ -17,7 +19,6 @@ import io.github.gonbei774.calisthenicsmemory.widget.WidgetRotationEntry
 import io.github.gonbei774.calisthenicsmemory.widget.WidgetSnapshot
 import io.github.gonbei774.calisthenicsmemory.widget.WidgetTodo
 import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySet
-import io.github.gonbei774.calisthenicsmemory.data.v2.countsAsWork
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -26,7 +27,7 @@ import kotlinx.coroutines.Dispatchers
 // The widget reads this snapshot instead of the database; it is rewritten whenever what it shows can change.
 internal fun TrainingViewModel.publishWidgetSnapshots() {
     viewModelScope.launch(Dispatchers.Default) {
-        combine(todoTasks, exercises, groups, programs, intervalPrograms, lastDone, todoItems, history) { values ->
+        combine(todoTasks, exercises, groups, programs, intervalPrograms, lastDone, todoItems, history, intervalHistory) { values ->
             @Suppress("UNCHECKED_CAST")
             val tasks = values[0] as List<TodoTask>
             val exerciseNames = (values[1] as List<Exercise>).associate { it.id to it.name }
@@ -37,7 +38,7 @@ internal fun TrainingViewModel.publishWidgetSnapshots() {
             val itemsByTask = values[6] as Map<Long, List<TodoItem>>
             val programNames = programList.associate { it.id to it.name }
             val todayKey = AppClock.today().toString()
-            val setsToday = (values[7] as List<HistorySet>).count { it.date == todayKey && it.countsAsWork }
+            val setsToday = setsPerDate(values[7] as List<HistorySet>, values[8] as List<IntervalHistoryItem>)[todayKey] ?: 0
             val startable = programList.filter { getProgramExercisesSync(it.id).isNotEmpty() }.map { it.id }.toSet()
             fun startableName(type: String, ref: Long, name: String?) = name?.takeIf { canStart(type, ref) { id -> if (id in startable) 1 else 0 } }
             WidgetSnapshot(

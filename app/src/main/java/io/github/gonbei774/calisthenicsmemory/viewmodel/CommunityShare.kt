@@ -115,6 +115,9 @@ data class CommunityShareImportReport(
 private const val CURRENT_FORMAT_VERSION = 1
 private const val MAX_NAME_LENGTH = 100
 private const val MAX_NUMERIC_VALUE = 999
+// Targets and rests go as far as the app lets them be set.
+private const val MAX_TARGET_VALUE = 9999
+private const val MAX_REST_SECONDS = 3600
 private val VALID_EXERCISE_TYPES = setOf("Dynamic", "Isometric")
 private val VALID_LATERALITY = setOf("Bilateral", "Unilateral")
 internal const val MAX_CATALOG_ID_LENGTH = 64
@@ -169,13 +172,13 @@ fun validateCommunityShareContent(data: CommunityShareData): List<ImportIssue> {
             }
         }
         exercise.targetValue?.let {
-            if (it <= 0 || it > MAX_NUMERIC_VALUE) {
-                errors.add(ImportIssue(R.string.share_issue_range, listOf("exercises[$index]", "targetValue", 1, MAX_NUMERIC_VALUE)))
+            if (it <= 0 || it > MAX_TARGET_VALUE) {
+                errors.add(ImportIssue(R.string.share_issue_range, listOf("exercises[$index]", "targetValue", 1, MAX_TARGET_VALUE)))
             }
         }
         exercise.restInterval?.let {
-            if (it < 0 || it > MAX_NUMERIC_VALUE) {
-                errors.add(ImportIssue(R.string.share_issue_range, listOf("exercises[$index]", "restInterval", 0, MAX_NUMERIC_VALUE)))
+            if (it < 0 || it > MAX_REST_SECONDS) {
+                errors.add(ImportIssue(R.string.share_issue_range, listOf("exercises[$index]", "restInterval", 0, MAX_REST_SECONDS)))
             }
         }
         exercise.repDuration?.let {
@@ -232,8 +235,8 @@ fun validateCommunityShareContent(data: CommunityShareData): List<ImportIssue> {
             if (loop.rounds <= 0 || loop.rounds > MAX_NUMERIC_VALUE) {
                 errors.add(ImportIssue(R.string.share_issue_range, listOf("programs[$pIndex].loops[$lIndex]", "rounds", 1, MAX_NUMERIC_VALUE)))
             }
-            if (loop.restBetweenRounds < 0 || loop.restBetweenRounds > MAX_NUMERIC_VALUE) {
-                errors.add(ImportIssue(R.string.share_issue_range, listOf("programs[$pIndex].loops[$lIndex]", "restBetweenRounds", 0, MAX_NUMERIC_VALUE)))
+            if (loop.restBetweenRounds < 0 || loop.restBetweenRounds > MAX_REST_SECONDS) {
+                errors.add(ImportIssue(R.string.share_issue_range, listOf("programs[$pIndex].loops[$lIndex]", "restBetweenRounds", 0, MAX_REST_SECONDS)))
             }
         }
 
@@ -246,11 +249,11 @@ fun validateCommunityShareContent(data: CommunityShareData): List<ImportIssue> {
             if (pe.sets <= 0 || pe.sets > MAX_NUMERIC_VALUE) {
                 errors.add(ImportIssue(R.string.share_issue_range, listOf("programs[$pIndex].exercises[$eIndex]", "sets", 1, MAX_NUMERIC_VALUE)))
             }
-            if (pe.targetValue < 0 || pe.targetValue > MAX_NUMERIC_VALUE) {
-                errors.add(ImportIssue(R.string.share_issue_range, listOf("programs[$pIndex].exercises[$eIndex]", "targetValue", 0, MAX_NUMERIC_VALUE)))
+            if (pe.targetValue < 0 || pe.targetValue > MAX_TARGET_VALUE) {
+                errors.add(ImportIssue(R.string.share_issue_range, listOf("programs[$pIndex].exercises[$eIndex]", "targetValue", 0, MAX_TARGET_VALUE)))
             }
-            if (pe.intervalSeconds < 0 || pe.intervalSeconds > MAX_NUMERIC_VALUE) {
-                errors.add(ImportIssue(R.string.share_issue_range, listOf("programs[$pIndex].exercises[$eIndex]", "intervalSeconds", 0, MAX_NUMERIC_VALUE)))
+            if (pe.intervalSeconds < 0 || pe.intervalSeconds > MAX_REST_SECONDS) {
+                errors.add(ImportIssue(R.string.share_issue_range, listOf("programs[$pIndex].exercises[$eIndex]", "intervalSeconds", 0, MAX_REST_SECONDS)))
             }
             pe.loopId?.let { lid ->
                 if (lid !in loopIds) {

@@ -47,13 +47,13 @@
     <string name="select_exercise_please">یک حرکت انتخاب کنید</string>
     <string name="select_from_top">از «انتخاب حرکت» در بالا انتخاب کنید</string>
     <string name="no_records_for_exercise">برای این حرکت چیزی ثبت نشده است</string>
+    <string name="no_records_in_period">در این بازه چیزی ثبت نشده است</string>
     <string name="target_display">هدف: %1$s × %2$s</string>
     <string name="target_display_unilateral">هدف: %1$s × %2$s (هر سمت)</string>
     <string name="side_values_short">ر%1$d چ%2$d</string>
     <string name="set_number_format">ست %d</string>
     <string name="date_format">تاریخ: %s</string>
     <string name="time_format">ساعت: %s</string>
-    <string name="record_button">ثبت</string>
     <!-- Set indicator (current / done / pending) -->
     <string name="status_complete">کامل</string>
     <string name="previous_value_label">قبلی</string>
@@ -130,7 +130,7 @@
     <string name="group_renamed">نام گروه تغییر کرد</string>
     <string name="group_deleted">گروه حذف شد</string>
     <string name="export_complete">خروجی گرفته شد: %1$s، %2$s، %3$s</string>
-    <string name="export_error">خطا در خروجی گرفتن: %s</string>
+    <string name="export_error">فایل نوشته نشد. فضای خالی را بررسی کنید یا جای دیگری را انتخاب کنید.</string>
     <string name="import_complete">وارد شد: %1$s، %2$s، %3$s</string>
     <string name="import_error">خطا در وارد کردن: %s</string>
     <string name="workout_title">تمرین</string>
@@ -148,6 +148,7 @@
     <string name="workout_label_assistance">کمک</string>
     <string name="unit_cm">سانتی‌متر</string>
     <string name="unit_kg">کیلوگرم</string>
+    <string name="unit_tonnes">تن</string>
     <string name="start_workout">شروع</string>
     <string name="set_format">ست %1$d/%2$d</string>
     <string name="set_format_with_side">ست %1$d/%2$d - %3$s</string>
@@ -225,6 +226,7 @@
     <string name="delete_group_confirm_message">«%s» حذف شود؟\nحرکت‌های این گروه به «بدون گروه» منتقل می‌شوند.</string>
     <string name="delete_exercise_confirm_title">«%s» حذف شود؟</string>
     <string name="delete_exercise_record_count">سوابقی که حذف می‌شوند: %d</string>
+    <string name="delete_exercise_kept_sets">ست‌هایی که در پیشرفت می‌مانند: %d</string>
     <string name="delete_exercise_in_use">این حرکت در حال استفاده است:</string>
     <string name="delete_exercise_used_in_programs">• برنامه‌ها: %s</string>
     <string name="delete_exercise_used_in_intervals">• اینتروال‌ها: %s</string>
@@ -379,6 +381,7 @@
     <string name="body_weight_kg_label">وزن (کیلوگرم)</string>
     <string name="body_weight_date_label">تاریخ</string>
     <string name="body_weight_date_exists">برای این تاریخ وزنی ثبت شده است؛ با ذخیره، تغییر می‌کند</string>
+    <string name="body_weight_range">وزنی از ۱ تا ۵۰۰ کیلوگرم وارد کنید</string>
     <string name="body_weight_share">سهم وزن بدن</string>
     <string name="body_weight_share_description">هر تکرار این سهم از وزن بدن شما در آن روز را، به‌علاوهٔ وزنهٔ اضافه، در حجم حساب می‌کند. برای حساب کردن فقط وزنهٔ اضافه، خالی بگذارید.</string>
     <string name="body_weight_not_counted">روزهای پیش از اولین وزن بدن شما که حساب نمی‌شوند: %1$d</string>
@@ -422,6 +425,7 @@
     <string name="todo_repeat_cycle">چرخهٔ روزانه</string>
     <string name="todo_repeat_cycle_length">طول چرخه</string>
     <string name="todo_repeat_cycle_days">روزهای چرخه</string>
+    <string name="todo_repeat_needs_day">دست‌کم یک روز را انتخاب کنید</string>
     <string name="todo_repeat_today_is">امروز روز</string>
     <string name="todo_repeat_today_of">از %1$d</string>
     <string name="unit_days">روز</string>
@@ -498,6 +502,7 @@
     <string name="discard_changes_message">تغییرات شما از بین می‌رود.</string>
     <string name="discard">صرف‌نظر</string>
     <string name="undo">واگرد</string>
+    <string name="item_removed">برداشته شد</string>
     <string name="keep_editing">ادامهٔ ویرایش</string>
     <string name="program_exercises_required">دست‌کم یک حرکت اضافه کنید</string>
     <string name="program_validation_missing_sets">بعضی حرکت‌ها ست ندارند</string>
@@ -578,7 +583,7 @@
     <string name="interval_list_title">اینتروال‌ها</string>
     <string name="interval_kind">اینتروال</string>
     <string name="interval_empty">هنوز اینتروالی نیست</string>
-    <string name="interval_summary_format" tools:ignore="PluralsCandidate">%1$d ث/%2$d ث · %3$d دور</string>
+    <string name="interval_summary_format">%1$d ث/%2$d ث · %3$s</string>
     <string name="new_interval_program">اینتروال جدید</string>
     <string name="edit_interval_program">ویرایش اینتروال</string>
     <string name="interval_program_name">نام</string>
@@ -620,7 +625,6 @@
     <string name="interval_unsaved_message">سابقهٔ تمرین ذخیره نشده است. بدون ذخیره خارج می‌شوید؟</string>
     <string name="interval_unsaved_leave">خروج</string>
     <string name="interval_settings_format">%1$d ث × %2$s × %3$s</string>
-    <string name="interval_record_rounds_format" tools:ignore="PluralsCandidate">%1$d/%2$d دور</string>
     <string name="interval_record_complete">کامل</string>
     <string name="interval_record_partial">زودتر متوقف شد</string>
     <string name="interval_record_settings_format">فعالیت %1$d ث / استراحت %2$d ث / استراحت دور %3$d ث</string>
@@ -1185,8 +1189,8 @@
     <string name="tour_body_map_how">رنگ هر عضله به حجم ست‌های اخیر شما بستگی دارد. حرکت‌هایی که خودتان می‌سازید پس از انتخاب عضلاتشان حساب می‌شوند.</string>
     <string name="tour_body_map_use">آن را از دکمه‌های بالای «پیشرفت» باز کنید.</string>
     <string name="tour_year_title">نمای سال</string>
-    <string name="tour_year_what">یک خانه برای هر روز سال که در روزهای با ست بیشتر، تیره‌تر است.</string>
-    <string name="tour_year_how">روز بدون ست روشن می‌ماند تا فاصله‌ها و روزهای پیاپی در یک نگاه دیده شوند.</string>
+    <string name="tour_year_what">یک خانه برای هر روز سال که در روزهای با ست بیشتر، پررنگ‌تر است.</string>
+    <string name="tour_year_how">روز بدون ست خالی می‌ماند تا فاصله‌ها و روزهای پیاپی در یک نگاه دیده شوند.</string>
     <string name="tour_year_use">آن را از «پیشرفت» باز کنید. روی یک روز یا ماه بزنید تا آن را در تقویم ببینید.</string>
     <string name="tour_equipment_title">وسایل من</string>
     <string name="tour_equipment_what">فهرستی از وسایل شما، تا برنامه فقط مراحلی را پیشنهاد دهد که می‌توانید انجام دهید.</string>
@@ -1293,6 +1297,7 @@
     <string name="weekly_review_same">مثل هفتهٔ گذشته</string>
     <string name="contrast_setting">کنتراست</string>
     <string name="contrast_setting_description">کنتراست رنگ: معمولی، متوسط یا زیاد</string>
+    <string name="contrast_setting_wallpaper">رنگ‌های کاغذدیواری از تنظیم کنتراست خود گوشی پیروی می‌کنند</string>
     <string name="contrast_standard">معمولی</string>
     <string name="contrast_medium">متوسط</string>
     <string name="contrast_high">زیاد</string>

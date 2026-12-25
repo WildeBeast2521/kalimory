@@ -143,6 +143,10 @@ fun GraphView(
                 )
             }
 
+            val allGraphData = remember(selectedExerciseFilter, records, selectedGraphType, unit) {
+                prepareGraphData(selectedExerciseFilter!!, records, null, selectedGraphType, unit, firstDay)
+            }
+
             // Distance min and max over all time, so the scale stays put whatever the period.
             val allTimeDistanceRange = remember(selectedExerciseFilter, records) {
                 if (selectedExerciseFilter!!.distanceTrackingEnabled) {
@@ -159,6 +163,7 @@ fun GraphView(
             DayChart(
                 title = stringResource(if (holds) R.string.chart_title_hold else R.string.chart_title_reps),
                 data = graphData,
+                all = allGraphData,
                 period = selectedPeriod,
                 scale = { calculateYAxisLabels(0f, yAxisTop(it)) },
                 format = { "${it.roundToInt()}$unit" },
@@ -199,6 +204,9 @@ fun GraphView(
             // What the body weight leaves out, and the heaviest load per body weight.
             if (selectedExerciseFilter.bodyWeightPercent != null && selectedExerciseFilter.type == "Dynamic") {
                 item {
+                    val allLoadPercent = remember(selectedExerciseFilter, records, bodyWeights) {
+                        prepareLoadPercentData(selectedExerciseFilter, records, null, firstDay, bodyWeights)
+                    }
                     val loadPercent = remember(selectedExerciseFilter, records, selectedPeriod, bodyWeights) {
                         prepareLoadPercentData(selectedExerciseFilter, records, selectedPeriod, firstDay, bodyWeights)
                     }
@@ -211,6 +219,7 @@ fun GraphView(
                             DayChart(
                                 title = stringResource(R.string.heaviest_load_per_body_weight),
                                 data = loadPercent.map { GraphDataPoint(it.date, it.maxWeightKg) },
+                                all = allLoadPercent.map { GraphDataPoint(it.date, it.maxWeightKg) },
                                 period = selectedPeriod,
                                 scale = { calculateWeightYAxisLabels(0f, it) },
                                 format = { String.format(numberLocale, "%.0f%%", it) },
@@ -232,14 +241,13 @@ fun GraphView(
                     )
                 }
 
-                val allTimeWeight = remember(selectedExerciseFilter, records) {
-                    val allWeightData = prepareWeightData(
+                val allWeightData = remember(selectedExerciseFilter, records) {
+                    prepareWeightData(
                         exercise = selectedExerciseFilter,
                         records = records,
                         period = null,
                         firstDay = firstDay
                     )
-                    allWeightData.maxOfOrNull { it.maxWeightKg } ?: 0f
                 }
 
                 // Date range of all records, to share the main chart's x axis.
@@ -258,11 +266,12 @@ fun GraphView(
                 DayChart(
                     title = stringResource(R.string.chart_title_weight),
                     data = weightData.map { GraphDataPoint(it.date, it.maxWeightKg) },
+                    all = allWeightData.map { GraphDataPoint(it.date, it.maxWeightKg) },
                     period = selectedPeriod,
                     scale = { calculateWeightYAxisLabels(0f, it) },
                     format = { "${kgRoundedText(it, numberLocale)} $kg" },
                     emptyHint = stringResource(R.string.record_weight_for_graph),
-                    allTimeMax = allTimeWeight,
+                    allTimeMax = allWeightData.maxOfOrNull { it.maxWeightKg } ?: 0f,
                     allRecordsDateRange = allRecordsDateRange,
                 )
             }

@@ -1,5 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -65,7 +67,7 @@ fun RestTimerScreen(onClose: () -> Unit) {
     val context = LocalContext.current
     val preferences = remember { WorkoutPreferences(context) }
     // The length is chosen first: the usual rest is already selected, and one tap starts it.
-    var seconds by remember { mutableStateOf<Int?>(null) }
+    var seconds by rememberSaveable { mutableStateOf<Int?>(null) }
     val chosen = seconds
     if (chosen == null) {
         RestDurationChooser(initial = preferences.getSetInterval().coerceIn(5, 600), onClose = onClose, onStart = { seconds = it })
@@ -76,7 +78,7 @@ fun RestTimerScreen(onClose: () -> Unit) {
 
 @Composable
 private fun RestDurationChooser(initial: Int, onClose: () -> Unit, onStart: (Int) -> Unit) {
-    var length by remember { mutableIntStateOf(initial) }
+    var length by rememberSaveable { mutableIntStateOf(initial) }
     val presets = remember { listOf(30, 60, 90, 120, 180) }
     WorkoutPhaseEffect(io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutPhase.Rest)
     Scaffold(
@@ -106,10 +108,11 @@ private fun RestDurationChooser(initial: Int, onClose: () -> Unit, onStart: (Int
                             range = 5..600,
                             valueText = formatClock(length),
                             unit = "",
-                            decreaseLabel = stringResource(R.string.minus_15sec),
-                            increaseLabel = stringResource(R.string.plus_15sec),
+                            decreaseLabel = stringResource(R.string.nav_step_decrement),
+                            increaseLabel = stringResource(R.string.nav_step_increment),
                             step = 5,
                             size = StepperSize.Workout,
+                            label = stringResource(R.string.rest_timer_title),
                         )
                     }
                 },
@@ -137,9 +140,13 @@ private fun RestTimerRunning(plannedSeconds: Int, onClose: () -> Unit) {
     val scope = rememberCoroutineScope()
     val currentClose by rememberUpdatedState(onClose)
 
+    val view = LocalView.current
     DisposableEffect(Unit) {
+        view.keepScreenOn = preferences.isKeepScreenOnEnabled()
         WorkoutTimerService.startService(context)
         onDispose {
+            view.keepScreenOn = false
+            flashController.turnOff()
             WorkoutTimerService.stopService(context)
             soundPlayer.release()
         }
@@ -148,12 +155,14 @@ private fun RestTimerRunning(plannedSeconds: Int, onClose: () -> Unit) {
     LaunchedEffect(Unit) { WorkoutCommands.skipRest.collect { currentClose() } }
 
     var isRunning by rememberRunning()
-    var extraMillis by remember { mutableLongStateOf(0L) }
-    var lastShown by remember { mutableIntStateOf(plannedSeconds) }
+    var extraMillis by rememberSaveable { mutableLongStateOf(0L) }
+    var lastShown by rememberSaveable { mutableIntStateOf(plannedSeconds) }
+    // The stopwatch starts anew when Android recreates the screen, so the rest goes on from the second last shown.
+    val startMillis = remember { lastShown * 1_000L - extraMillis }
     var finished by remember { mutableStateOf(false) }
     val stopwatch = rememberStepStopwatch(paused = !isRunning) { sw ->
         if (finished) return@rememberStepStopwatch
-        val shown = countdownSeconds(plannedSeconds * 1_000L + extraMillis - sw.elapsedMillis)
+        val shown = countdownSeconds(startMillis + extraMillis - sw.elapsedMillis)
         if (shown < lastShown) {
             lastShown = shown
             if (shown in 1..3) {
@@ -173,7 +182,7 @@ private fun RestTimerRunning(plannedSeconds: Int, onClose: () -> Unit) {
             }
         }
     }
-    val remainingMillis = plannedSeconds * 1_000L + extraMillis - stopwatch.elapsedMillis
+    val remainingMillis = startMillis + extraMillis - stopwatch.elapsedMillis
     val restLabel = stringResource(R.string.interval_rest_label)
     ReportWorkoutProgress(isRunning, extraMillis) { now ->
         countdownProgress(now, restLabel, "", WorkoutPhase.REST, remainingMillis, !isRunning, 0, 0, canSkipRest = true)
@@ -206,11 +215,11 @@ private fun RestTimerRunning(plannedSeconds: Int, onClose: () -> Unit) {
                     RestToolbar(
                         onMinus = {
                             extraMillis -= minOf(15_000L, remainingMillis.coerceAtLeast(0))
-                            lastShown = countdownSeconds(plannedSeconds * 1_000L + extraMillis - stopwatch.elapsedMillis)
+                            lastShown = countdownSeconds(startMillis + extraMillis - stopwatch.elapsedMillis)
                         },
                         onPlus = {
                             extraMillis += 15_000L
-                            lastShown = countdownSeconds(plannedSeconds * 1_000L + extraMillis - stopwatch.elapsedMillis)
+                            lastShown = countdownSeconds(startMillis + extraMillis - stopwatch.elapsedMillis)
                         },
                         onSkip = onClose,
                     )

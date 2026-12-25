@@ -2,6 +2,7 @@
 
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import androidx.compose.ui.semantics.contentDescription
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentGap
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.expandVertically
@@ -36,7 +37,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import io.github.gonbei774.calisthenicsmemory.R
@@ -59,7 +59,7 @@ internal fun RepeatDaysLabel(repeat: TodoRepeat) {
         } else {
             dayNumbers.joinToString(" ") { java.time.DayOfWeek.of(it).getDisplayName(java.time.format.TextStyle.SHORT, locale) }
         },
-        fontSize = 10.sp,
+        style = MaterialTheme.typography.labelSmall,
         color = MaterialTheme.colorScheme.primary,
         fontWeight = FontWeight.Bold,
         modifier = Modifier.padding(top = 2.dp)
@@ -82,12 +82,15 @@ private fun RepeatDayPicker(selectedDays: Set<Int>, onChange: (Set<Int>) -> Unit
         // In display order from the chosen first day; stored numbers stay ISO (Monday = 1).
         weekDaysFrom(firstDayOfWeek()).map { it.value }.forEach { dayNum ->
             val dayName = java.time.DayOfWeek.of(dayNum).getDisplayName(java.time.format.TextStyle.NARROW, locale)
+            val fullName = java.time.DayOfWeek.of(dayNum).getDisplayName(java.time.format.TextStyle.FULL, locale)
             val isSelected = dayNum in selectedDays
             Surface(
-                modifier = Modifier.weight(1f).aspectRatio(1f),
+                // One letter names several days: a screen reader hears the whole name.
+                modifier = Modifier.weight(1f).aspectRatio(1f).semantics { contentDescription = fullName; role = Role.Checkbox },
                 shape = CircleShape,
                 color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh,
-                onClick = { onChange(if (isSelected) selectedDays - dayNum else selectedDays + dayNum) }
+                checked = isSelected,
+                onCheckedChange = { onChange(if (it) selectedDays + dayNum else selectedDays - dayNum) }
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Text(
@@ -115,6 +118,9 @@ internal class RepeatDraft(initial: TodoRepeat, private val today: java.time.Loc
     var todayDay by mutableIntStateOf(startDay ?: 1)
     var weekDays by mutableStateOf(if (probe.isCycle()) emptySet() else TodoTask.parseRepeatDays(initial.days).toSet())
     var cycleDays by mutableStateOf(if (probe.isCycle()) probe.getRepeatDayNumbers().toSet() else emptySet())
+
+    /** A cycle with no day chosen: saving it would make the To Do a one-off without a word. */
+    val needsDay get() = cycle && cycleDays.none { it <= length }
 
     fun toRepeat(): TodoRepeat {
         if (!cycle) return TodoRepeat(weekDays.sorted().joinToString(","))
@@ -170,6 +176,7 @@ internal fun RepeatEditor(draft: RepeatDraft) {
                     )
                 }
             }
+            if (draft.needsDay) Text(stringResource(R.string.todo_repeat_needs_day), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
             LabelledNumberStepper(
                 label = stringResource(R.string.todo_repeat_today_is),
                 value = draft.todayDay.toString(),
@@ -189,7 +196,7 @@ internal fun RepeatSheet(onSave: (TodoRepeat) -> Unit, onDismiss: () -> Unit, in
     KalSheet(onDismiss = onDismiss, title = stringResource(R.string.todo_repeat_title)) {
         Column(Modifier.verticalScroll(rememberScrollState())) {
             RepeatEditor(draft)
-            KalButton(stringResource(R.string.todo_repeat_save), { onSave(draft.toRepeat()) }, modifier = Modifier.fillMaxWidth().padding(top = Spacing.l))
+            KalButton(stringResource(R.string.todo_repeat_save), { onSave(draft.toRepeat()) }, modifier = Modifier.fillMaxWidth().padding(top = Spacing.l), enabled = !draft.needsDay)
         }
     }
 }
@@ -278,7 +285,7 @@ internal fun EditTaskSheet(
                 style = MaterialTheme.typography.titleMedium,
             )
             RepeatEditor(draft)
-            KalButton(stringResource(R.string.todo_repeat_save), { onSave(itemId, draft.toRepeat()) }, modifier = Modifier.fillMaxWidth().padding(top = Spacing.l))
+            KalButton(stringResource(R.string.todo_repeat_save), { onSave(itemId, draft.toRepeat()) }, modifier = Modifier.fillMaxWidth().padding(top = Spacing.l), enabled = !draft.needsDay)
         }
     }
 }

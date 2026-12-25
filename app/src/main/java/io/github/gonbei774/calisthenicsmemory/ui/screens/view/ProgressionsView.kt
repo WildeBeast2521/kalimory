@@ -55,7 +55,8 @@ internal fun LazyListScope.progressionsSection(
         item { SectionHeading(stringResource(R.string.progressions_ready_heading, readyOnes.size), Modifier.padding(top = Spacing.s)) }
         items(readyOnes, key = { it.chain.id }) { progress -> ChainCard(progress, onStart = { onStartNext(progress) }) { onOpenChain(progress.chain.id) } }
     }
-    item { SectionHeading(stringResource(R.string.progressions_yours), Modifier.padding(top = Spacing.s)) }
+    // With every chain ready there is nothing left to list under this heading.
+    if (others.isNotEmpty() || progressions.isEmpty()) item { SectionHeading(stringResource(R.string.progressions_yours), Modifier.padding(top = Spacing.s)) }
     if (progressions.isEmpty()) {
         item { EmptyProgressions(allUnfollowed, onOpenCatalogue) }
     } else {

@@ -107,17 +107,19 @@ internal fun WeekStrip(
             val done = day in trained
             val isToday = day == today
             val future = day.isAfter(today)
+            // A plan is something still to come: a day missed keeps no mark.
+            val stillPlanned = day in planned && !done && !day.isBefore(today)
             val tap = if (onDayClick != null && !future) {
                 val date = day.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(locale))
                 Modifier
                     .clip(MaterialTheme.shapes.medium)
                     .clickable(role = Role.Button) { onDayClick(day) }
                     .clearAndSetSemantics {
-                        contentDescription = if (done) String.format(trainedLabel, date) else date
+                        contentDescription = if (done) String.format(trainedLabel, date) else if (stillPlanned) String.format(plannedLabel, date) else date
                         role = Role.Button
                         onClick { onDayClick(day); true }
                     }
-            } else if (day in planned && !done) {
+            } else if (stillPlanned) {
                 // A day still to come has no tap; it still says what is planned.
                 val date = day.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(locale))
                 Modifier.clearAndSetSemantics { contentDescription = String.format(plannedLabel, date) }
@@ -163,7 +165,7 @@ internal fun WeekStrip(
                 // Every day keeps the room, so the cells stay the same height.
                 Box(Modifier.padding(top = Spacing.xs).height(CAIRN_ROOM), contentAlignment = Alignment.TopCenter) {
                     // The plan: a repeating To Do falls on this day and it is not done.
-                    if (stones == 0 && day in planned && !done) {
+                    if (stones == 0 && stillPlanned) {
                         Box(Modifier.size(Sizes.rung + Spacing.xs).clip(CircleShape).background(MaterialTheme.colorScheme.primary))
                     } else if (stones > 0) {
                         KalCairn(

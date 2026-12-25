@@ -1,5 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.view
 
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.foundation.layout.fillMaxWidth
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.fadingHorizontalScroll
 import io.github.gonbei774.calisthenicsmemory.ui.navigation.PageMaxWidth
@@ -120,7 +122,8 @@ fun ViewScreen(
     onOpenExercise: (Long) -> Unit = {},
 ) {
     val firstDay = firstDayOfWeek()
-    val exercises by viewModel.exercises.collectAsState()
+    // With the deleted exercises that past workouts still name.
+    val exercises by viewModel.historyExercises.collectAsState()
     val records by viewModel.history.collectAsState()
     val intervalRecords by viewModel.intervalHistory.collectAsState()
     val hierarchicalData by viewModel.hierarchicalExercises.collectAsState()
@@ -219,8 +222,9 @@ fun ViewScreen(
 
     // The calendar pages through months itself and has no picker, so it shows everything.
     val calendarItems = remember(sessions, intervalRecords) {
-        sessions.map { RecordItem.Session(it) } + intervalRecords.map { RecordItem.Interval(it.record, it.v2SessionId) }
-    }.sortedWith(compareByDescending<RecordItem> { it.date }.thenByDescending { it.time })
+        (sessions.map { RecordItem.Session(it) } + intervalRecords.map { RecordItem.Interval(it.record, it.v2SessionId) })
+            .sortedWith(compareByDescending<RecordItem> { it.date }.thenByDescending { it.time })
+    }
 
     val topBarScroll = androidx.compose.material3.TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     Scaffold(
@@ -359,6 +363,9 @@ fun ViewScreen(
                             onExerciseClick = { exercise ->
                                 // A tapped exercise opens its workouts in the list.
                                 selectedExerciseFilter = exercise
+                                // The tapped day can lie before the chosen period.
+                                selectedPeriod = null
+                                periodChosen = true
                                 coroutineScope.launch { pagerState.animateScrollToPage(1) }
                             },
                             focusDate = focusDate,
@@ -371,6 +378,13 @@ fun ViewScreen(
                             items = filteredItems,
                             exercises = exercises,
                             selectedExerciseFilter = selectedExerciseFilter,
+                            hasOutsidePeriod = selectedExerciseFilter.let { filter ->
+                                if (filter == null) calendarItems.isNotEmpty() else sessions.any { it.exerciseId == filter.id }
+                            },
+                            onShowAll = {
+                                selectedPeriod = null
+                                periodChosen = true
+                            },
                             onExerciseClick = { exercise ->
                                 selectedExerciseFilter = exercise
                             },
@@ -417,7 +431,7 @@ fun ViewScreen(
                                                 style = MaterialTheme.typography.titleSmall,
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                             )
-                                            KalOutlinedButton(stringResource(R.string.exercise_personal_bests), { onOpenExercise(shown.id) })
+                                            if (shown.id > 0) KalOutlinedButton(stringResource(R.string.exercise_personal_bests), { onOpenExercise(shown.id) })
                                         }
                                     }
                                 },
@@ -455,7 +469,7 @@ fun ViewScreen(
         val record = item.record
         ConfirmDeleteDialog(
             title = stringResource(R.string.delete_workout_title),
-            message = stringResource(R.string.interval_delete_record_confirm, record.programName, record.date),
+            message = stringResource(R.string.interval_delete_record_confirm, record.programName, formatStoredDate(record.date, LocalConfiguration.current.locales[0])),
             onConfirm = {
                 val sessionId = item.v2SessionId
                 if (sessionId != null) viewModel.deleteV2IntervalSession(sessionId)
@@ -496,8 +510,8 @@ fun ViewScreen(
             message = stringResource(
                 R.string.delete_record_warning,
                 exercise?.name ?: stringResource(R.string.unknown_short),
-                session.date,
-                session.time,
+                formatStoredDate(session.date, LocalConfiguration.current.locales[0]),
+                formatStoredTime(LocalContext.current, session.time),
                 countText(R.plurals.set_count, session.records.size),
             ),
             onConfirm = {

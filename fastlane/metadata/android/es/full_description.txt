@@ -1,17 +1,19 @@
 Kalimory planifica tu entrenamiento con peso corporal, te acompaña mientras lo haces y recuerda cada serie. No hay cuenta y nada sale a internet: tus entrenamientos se quedan en tu teléfono.
 
 <b>Hoy</b>
-• Tu semana de un vistazo, lo pendiente y una sugerencia de qué entrenar
+• Tu semana de un vistazo con un resumen semanal, lo pendiente, el siguiente programa de tu rotación y una sugerencia de qué entrenar
 • Empieza cualquier entrenamiento con un botón
 
 <b>Entrenamientos guiados</b>
-• Conteo de repeticiones y temporizadores de mantenimiento y descanso que siguen con la pantalla apagada
-• Programas de varios ejercicios que puedes pausar y retomar después
+• Conteo de repeticiones y temporizadores para series por tiempo y descansos que siguen con la pantalla apagada, con avisos de voz opcionales
+• Programas de varios ejercicios y superseries que puedes pausar y retomar después
+• Programas iniciales, planificación por días de la semana o por rotación, e impresión de un programa en PDF
+• Un widget para la pantalla de inicio y un temporizador de descanso en Ajustes rápidos
 • Intervalos con tiempos de trabajo y descanso
 • Registra entrenamientos pasados, con varios ejercicios en una sesión
 
-<b>325 pasos en 54 progresiones</b>
-• De la flexión en pared a la plancha, del colgado al front lever y de la sentadilla asistida a la pistol
+<b>325 pasos: 54 progresiones y 6 grupos de calentamiento</b>
+• De la flexión en pared a la planche, del colgado al front lever y de la sentadilla asistida a la pistol
 • Cada paso tiene indicaciones de técnica, un mapa muscular, el equipo necesario y estándares claros para empezar y avanzar
 • Habilidades como el muscle-up y la bandera humana muestran en qué se apoyan
 • Nada está bloqueado: entrena cualquier paso cuando quieras
@@ -20,15 +22,15 @@ Kalimory planifica tu entrenamiento con peso corporal, te acompaña mientras lo 
 • En cada progresión que sigues: tu paso actual, cuánto te falta para avanzar y las fechas en que empezaste y lograste cada paso
 
 <b>Progreso</b>
-• Calendario, listas, gráficos, marcas personales y un objetivo semanal
+• Calendario, listas, gráficos, marcas personales, un objetivo semanal, un mapa corporal y una vista anual
 
 <b>Tus datos, tus archivos</b>
-• Copias de seguridad JSON completas, importación y exportación CSV y archivos de recuperación si la base de datos se daña
+• Copias de seguridad JSON completas, importación y exportación CSV, importación desde Strong, Hevy y FitNotes y archivos de recuperación si la base de datos se daña
 
 <b>Calma por diseño</b>
-• Temas claro, oscuro y AMOLED en negro puro, colores del fondo de pantalla opcionales y diez idiomas
+• Temas claro, oscuro y AMOLED en negro puro, colores del fondo de pantalla opcionales y once idiomas
 
 <b>Privacidad</b>
-• Sin permiso de internet, sin anuncios, sin analíticas y sin informes de errores
+• Sin permiso de internet, sin anuncios, sin analíticas y sin informes de errores automáticos
 
 Kalimory nació como fork de Calisthenics Memory de Gonbei774 y es software libre bajo la GPL-3.0.

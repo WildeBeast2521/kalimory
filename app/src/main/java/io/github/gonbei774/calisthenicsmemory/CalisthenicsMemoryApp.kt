@@ -148,17 +148,17 @@ fun CalisthenicsMemoryApp(
     // Screen.Home shows this destination, so "back to Home" returns to the tab the user came from.
     var primaryDestination by rememberSaveable { mutableStateOf(PrimaryDestination.TODAY) }
     // A day Today asked Progress to show; Progress clears it once shown.
-    var progressFocus by remember { mutableStateOf<LocalDate?>(null) }
+    var progressFocus by rememberSaveable { mutableStateOf<LocalDate?>(null) }
     // The Progress tab shown, kept while a screen opened from it is on top.
     var progressPage by rememberSaveable { mutableIntStateOf(0) }
-    var progressFocusExercise by remember { mutableStateOf<Long?>(null) }
+    var progressFocusExercise by rememberSaveable { mutableStateOf<Long?>(null) }
     // Set by an exercise's own Edit so the list opens that exercise's editor.
-    var editExerciseId by remember { mutableStateOf<Long?>(null) }
+    var editExerciseId by rememberSaveable { mutableStateOf<Long?>(null) }
     val snackbarHostState = remember { SnackbarHostState() }
 
     // After a live workout is saved, its summary opens on top of wherever the workout returned.
     val appScope = rememberCoroutineScope()
-    var summaryReturn by remember { mutableStateOf<Screen>(Screen.Home) }
+    var summaryReturn by rememberSaveable(stateSaver = ScreenSaver) { mutableStateOf<Screen>(Screen.Home) }
     val finishedWorkout by viewModel.finishedWorkout.collectAsState()
     LaunchedEffect(finishedWorkout) {
         val sessionId = finishedWorkout ?: return@LaunchedEffect
@@ -168,11 +168,15 @@ fun CalisthenicsMemoryApp(
         currentScreen = Screen.WorkoutSummary(sessionId)
     }
 
-    // A workout the widget asked for opens only from the home screen, never over a workout under way, and only
+    // The rail, its Start button and the widget leave an editor only after its question about unsaved input.
+    val leaveGuard = remember { LeaveGuard() }
+
+    // A workout the widget asked for never opens over a workout or a rest under way, and only
     // when its target still exists (this activity is exported, so the request is checked like any input).
     LaunchedEffect(launchRequest) {
         val request = launchRequest ?: return@LaunchedEffect
-        if (currentScreen !is Screen.Home) { onLaunchHandled(); return@LaunchedEffect }
+        fun busy() = currentScreen.isWorkout() || currentScreen is Screen.RestTimer
+        if (busy()) { onLaunchHandled(); return@LaunchedEffect }
         val db = AppDatabase.getDatabase(context)
         val exists = withContext(Dispatchers.IO) {
             when (request.type) {
@@ -183,9 +187,11 @@ fun CalisthenicsMemoryApp(
                 else -> false
             }
         }
-        if (exists && currentScreen is Screen.Home) {
+        if (exists && !busy()) leaveGuard.leave {
+            if (currentScreen is Screen.WorkoutSummary) viewModel.dismissWorkoutSummary()
             if (request.type == MainActivity.TYPE_TODAY) primaryDestination = PrimaryDestination.TODAY
-            else currentScreen = when (request.type) {
+            currentScreen = when (request.type) {
+                MainActivity.TYPE_TODAY -> Screen.Home
                 MainActivity.TYPE_REST -> Screen.RestTimer
                 TodoTask.TYPE_EXERCISE -> Screen.Workout(exerciseId = request.id, fromToDo = true, fromToday = true)
                 TodoTask.TYPE_PROGRAM -> Screen.ProgramExecution(request.id, fromToDo = true, fromToday = true)
@@ -214,8 +220,9 @@ fun CalisthenicsMemoryApp(
     // registered later and still take precedence.
     fun parentOf(screen: Screen): Screen? = when (screen) {
         Screen.Home -> null
-        Screen.ToDo, Screen.Create, Screen.Settings, Screen.ProgramList, Screen.IntervalList, Screen.Catalogue, Screen.WeeklyReview, Screen.Year, Screen.BodyMap, Screen.BodyWeight, Screen.RestTimer -> Screen.Home
+        Screen.ToDo, Screen.Create, Screen.Settings, Screen.ProgramList, Screen.IntervalList, Screen.Catalogue, Screen.WeeklyReview, Screen.Year, Screen.BodyWeight, Screen.RestTimer -> Screen.Home
         is Screen.CatalogueChain -> screen.returnTo
+        is Screen.BodyMap -> if (screen.fromReview) Screen.WeeklyReview else Screen.Home
         is Screen.ExerciseDetail -> if (screen.fromLibrary) Screen.Create else Screen.Home
         Screen.Licenses, Screen.Backup, Screen.CsvDataManagement, Screen.ShareHub -> Screen.Settings
         Screen.CommunityShareExport -> Screen.ShareHub
@@ -348,8 +355,6 @@ fun CalisthenicsMemoryApp(
             { currentScreen = Screen.IntervalExecution(it, fromToday = true) }, { picking = null },
         )
     }
-    // The rail and its Start button leave an editor only after its question about unsaved input.
-    val leaveGuard = remember { LeaveGuard() }
     val startActions = startActions(
         onExercise = { leaveGuard.leave { currentScreen = Screen.Workout(fromToday = true) } },
         onProgram = { leaveGuard.leave { pickProgram() } },
@@ -504,7 +509,7 @@ fun CalisthenicsMemoryApp(
                                     onPageChange = { progressPage = it },
                                     focusExerciseId = progressFocusExercise,
                                     onFocusExerciseShown = { progressFocusExercise = null },
-                                    onOpenBodyMap = { currentScreen = Screen.BodyMap },
+                                    onOpenBodyMap = { currentScreen = Screen.BodyMap() },
                                     onOpenBodyWeight = { currentScreen = Screen.BodyWeight },
                                     onOpenWeeklyReview = { currentScreen = Screen.WeeklyReview },
                                     onOpenYear = { currentScreen = Screen.Year },
@@ -614,7 +619,7 @@ fun CalisthenicsMemoryApp(
                             viewModel = viewModel,
                             onNavigateBack = { currentScreen = Screen.Home },
                             onOpenChain = { chainId -> currentScreen = Screen.CatalogueChain(chainId, fromReview = true) },
-                            onOpenBodyMap = { currentScreen = Screen.BodyMap },
+                            onOpenBodyMap = { currentScreen = Screen.BodyMap(fromReview = true) },
                         )
                     }
                     is Screen.Year -> {
@@ -629,7 +634,7 @@ fun CalisthenicsMemoryApp(
                         )
                     }
                     is Screen.BodyMap -> {
-                        BodyMapScreen(viewModel = viewModel, onNavigateBack = { currentScreen = Screen.Home })
+                        BodyMapScreen(viewModel = viewModel, onNavigateBack = { currentScreen = if (screen.fromReview) Screen.WeeklyReview else Screen.Home })
                     }
                     is Screen.RestTimer -> {
                         WorkoutGrows { WorkoutPhaseHost { RestTimerScreen(onClose = { currentScreen = Screen.Home }) } }
@@ -693,12 +698,12 @@ fun CalisthenicsMemoryApp(
                             resumeSavedState = execScreen.resumeSavedState,
                             onNavigateBack = { currentScreen = backDestination },
                             onComplete = { save ->
-                                if (execScreen.fromToDo) {
-                                    viewModel.completeTodoTaskByReference(TodoTask.TYPE_PROGRAM, execScreen.programId)
-                                }
                                 // A saved run opens its summary from here; only without one does the screen go back.
                                 appScope.launch {
-                                    save.join()
+                                    if (!save.await()) return@launch
+                                    if (execScreen.fromToDo) {
+                                        viewModel.completeTodoTaskByReference(TodoTask.TYPE_PROGRAM, execScreen.programId)
+                                    }
                                     if (viewModel.finishedWorkout.value == null) currentScreen = backDestination
                                 }
                             }

@@ -2,18 +2,17 @@
 
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.expandedState
 import io.github.gonbei774.calisthenicsmemory.ui.navigation.startsWorkout
 import androidx.compose.foundation.layout.Column
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.AnimatedVisibility
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.rowShape
-import androidx.compose.ui.semantics.stateDescription
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalTonalButton
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalButton
 import androidx.compose.material3.Icon
-import androidx.compose.ui.semantics.semantics
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.InfoActionRow
 import android.annotation.SuppressLint
 import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
@@ -26,7 +25,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -47,7 +45,7 @@ import io.github.gonbei774.calisthenicsmemory.ui.design.component.ButtonSize
 @Composable
 // dragHandleModifier styles the drag handle, not the root layout, so it is not "modifier".
 @SuppressLint("ModifierParameter")
-internal fun ActiveTaskContent(
+internal fun TaskContent(
     task: TodoTask,
     items: List<TodoItem>,
     exerciseMap: Map<Long, Exercise>,
@@ -67,9 +65,11 @@ internal fun ActiveTaskContent(
     onNavigateToIntervalPreview: (Long) -> Unit,
     onLongClick: () -> Unit,
     onDelete: () -> Unit,
+    // False for an entry that is not due today: the same card without its start buttons.
+    canStart: Boolean = true,
 ) {
     if (task.hasTarget(exerciseMap.keys, groupMap.keys, programMap.keys, intervalProgramMap.keys) != true) {
-        UnavailableTaskCard(isDragging = isDragging, elevation = elevation) {
+        UnavailableTaskCard(isDragging = isDragging, elevation = elevation, onDelete = onDelete) {
             DragHandleAndTick(isDragging, dragHandleModifier)
         }
         return
@@ -104,6 +104,7 @@ internal fun ActiveTaskContent(
             },
             onLongClick = onLongClick,
             onDelete = onDelete,
+            showStartButton = canStart,
         )
         return
     }
@@ -120,7 +121,8 @@ internal fun ActiveTaskContent(
                     dragHandleModifier = dragHandleModifier,
                     onStart = { showModeDialog = true },
                     onLongClick = onLongClick,
-                    onDelete = onDelete
+                    onDelete = onDelete,
+                    showStartButton = canStart,
                 )
                 if (showModeDialog) {
                     AlertDialog(
@@ -168,7 +170,8 @@ internal fun ActiveTaskContent(
                     onNavigateToRecord = onNavigateToRecord,
                     onNavigateToWorkout = onNavigateToWorkout,
                     onLongClick = onLongClick,
-                    onDelete = onDelete
+                    onDelete = onDelete,
+                    showStartButton = canStart,
                 )
             }
         }
@@ -184,7 +187,8 @@ internal fun ActiveTaskContent(
                     dragHandleModifier = dragHandleModifier,
                     onNavigate = { onNavigateToProgramPreview(program.id) },
                     onLongClick = onLongClick,
-                    onDelete = onDelete
+                    onDelete = onDelete,
+                    showStartButton = canStart,
                 )
             }
         }
@@ -200,7 +204,8 @@ internal fun ActiveTaskContent(
                     dragHandleModifier = dragHandleModifier,
                     onNavigate = { onNavigateToIntervalPreview(intervalProgram.id) },
                     onLongClick = onLongClick,
-                    onDelete = onDelete
+                    onDelete = onDelete,
+                    showStartButton = canStart,
                 )
             }
         }
@@ -220,13 +225,13 @@ private fun MultiItemTask(
     onStart: (TodoItem) -> Unit,
     onLongClick: () -> Unit,
     onDelete: () -> Unit,
+    showStartButton: Boolean,
 ) {
     val title = task.name ?: rows.firstOrNull()?.second?.let { first ->
         pluralStringResource(R.plurals.todo_first_and_more, rows.size - 1, first, rows.size - 1)
     } ?: stringResource(R.string.todo_missing_item)
     val doneCount = rows.count { it.third }
     var expanded by androidx.compose.runtime.saveable.rememberSaveable(task.id) { mutableStateOf(false) }
-    val state = stringResource(if (expanded) R.string.whats_new_expanded else R.string.whats_new_collapsed)
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
@@ -237,7 +242,7 @@ private fun MultiItemTask(
     ) {
         Column(Modifier.padding(Spacing.m)) {
             InfoActionRow(
-                infoModifier = Modifier.combinedClickable(onClick = { expanded = !expanded }, onLongClick = LocalTodoSelect.current).semantics { stateDescription = state },
+                infoModifier = Modifier.combinedClickable(onClick = { expanded = !expanded }, onLongClick = LocalTodoSelect.current).expandedState(expanded),
                 leading = {
                     DragHandleAndTick(isDragging, dragHandleModifier)
                 },
@@ -266,105 +271,13 @@ private fun MultiItemTask(
                                     textDecoration = if (done) TextDecoration.LineThrough else null,
                                 )
                             },
-                            actions = { if (!done) KalButton(stringResource(R.string.start_workout), { onStart(item) }, Modifier.startsWorkout(), icon = AppIcons.Play, size = ButtonSize.Small) },
+                            actions = { if (!done && showStartButton) KalButton(stringResource(R.string.start_workout), { onStart(item) }, Modifier.startsWorkout(), icon = AppIcons.Play, size = ButtonSize.Small) },
                         )
                     }
                 }
             }
         }
     }
-}
-
-@OptIn(ExperimentalFoundationApi::class)
-@Composable
-internal fun InactiveTaskContent(
-    task: TodoTask,
-    exerciseMap: Map<Long, Exercise>,
-    groupMap: Map<Long, ExerciseGroup>,
-    groupExercisesMap: Map<Long, List<Exercise>>,
-    groupExerciseCompletions: Map<Long, Set<Long>>,
-    programMap: Map<Long, Program>,
-    programEstimatedSeconds: Map<Long, Int>,
-    intervalProgramMap: Map<Long, IntervalProgram>,
-    intervalExerciseCounts: Map<Long, Int>,
-    onLongClick: () -> Unit,
-    onDelete: () -> Unit,
-) {
-    if (task.hasTarget(exerciseMap.keys, groupMap.keys, programMap.keys, intervalProgramMap.keys) != true) {
-        UnavailableTaskCard(isDragging = false, elevation = 0.dp)
-        return
-    }
-    when (task.type) {
-            TodoTask.TYPE_EXERCISE -> {
-                val exercise = exerciseMap[task.referenceId]
-                if (exercise != null) {
-                    ExerciseTaskCard(
-                        exercise = exercise,
-                        task = task,
-                        isDragging = false,
-                        elevation = 0.dp,
-                        dragHandleModifier = Modifier,
-                        onStart = {},
-                        onLongClick = onLongClick,
-                        onDelete = onDelete,
-                        showStartButton = false
-                    )
-                }
-            }
-            TodoTask.TYPE_GROUP -> {
-                val group = groupMap[task.referenceId]
-                if (group != null) {
-                    GroupTaskCard(
-                        group = group,
-                        groupExercises = groupExercisesMap[group.id] ?: emptyList(),
-                        completedExerciseIds = groupExerciseCompletions[group.id] ?: emptySet(),
-                        repeat = task.repeat,
-                        isDragging = false,
-                        elevation = 0.dp,
-                        dragHandleModifier = Modifier,
-                        onNavigateToRecord = {},
-                        onNavigateToWorkout = {},
-                        onLongClick = onLongClick,
-                        onDelete = onDelete,
-                        showStartButton = false
-                    )
-                }
-            }
-            TodoTask.TYPE_PROGRAM -> {
-                val program = programMap[task.referenceId]
-                if (program != null) {
-                    ProgramTaskCard(
-                        program = program,
-                        estimatedSeconds = programEstimatedSeconds[program.id],
-                        repeat = task.repeat,
-                        isDragging = false,
-                        elevation = 0.dp,
-                        dragHandleModifier = Modifier,
-                        onNavigate = {},
-                        onLongClick = onLongClick,
-                        onDelete = onDelete,
-                        showStartButton = false
-                    )
-                }
-            }
-            TodoTask.TYPE_INTERVAL -> {
-                val intervalProgram = intervalProgramMap[task.referenceId]
-                if (intervalProgram != null) {
-                    IntervalTaskCard(
-                        intervalProgram = intervalProgram,
-                        exerciseCount = intervalExerciseCounts[intervalProgram.id] ?: 0,
-                        repeat = task.repeat,
-                        isDragging = false,
-                        elevation = 0.dp,
-                        dragHandleModifier = Modifier,
-                        onNavigate = {},
-                        onLongClick = onLongClick,
-                        onDelete = onDelete,
-                        showStartButton = false
-                    )
-                }
-            }
-        }
 }
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -397,7 +310,7 @@ private fun GroupTaskCard(
         shape = rowShape(),
         elevation = CardDefaults.cardElevation(defaultElevation = elevation)
     ) {
-        Column(modifier = Modifier.alpha(if (showStartButton) 1f else 0.4f)) {
+        Column {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -407,11 +320,11 @@ private fun GroupTaskCard(
             ) {
                 DragHandleAndTick(isDragging, dragHandleModifier)
 
-                Column(modifier = Modifier.weight(1f).combinedClickable(onClick = { isExpanded = !isExpanded }, onLongClick = LocalTodoSelect.current)) {
+                Column(modifier = Modifier.weight(1f).combinedClickable(onClick = { isExpanded = !isExpanded }, onLongClick = LocalTodoSelect.current).expandedState(isExpanded)) {
                     Text(
                         text = group.name,
                         style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onSurface
+                        color = if (showStartButton) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     androidx.compose.foundation.layout.FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -451,11 +364,11 @@ private fun GroupTaskCard(
                     RepeatDaysLabel(repeat = repeat)
                 }
 
-                IconButton(onClick = { isExpanded = !isExpanded }) {
+                IconButton(onClick = { isExpanded = !isExpanded }, modifier = Modifier.expandedState(isExpanded)) {
                     Icon(
                         imageVector = if (isExpanded) AppIcons.ExpandLess
                             else AppIcons.ExpandMore,
-                        contentDescription = null,
+                        contentDescription = group.name,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
@@ -487,9 +400,8 @@ private fun GroupTaskCard(
                                     text = exercise.name,
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = if (isCompleted) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .alpha(if (isCompleted) 0.4f else 1f)
+                                    textDecoration = if (isCompleted) TextDecoration.LineThrough else null,
+                                    modifier = Modifier.weight(1f)
                                 )
                                 val memberEstSeconds = ProgramTimeEstimator.estimateExerciseSeconds(exercise)
                                 if (memberEstSeconds != null) {
@@ -497,9 +409,7 @@ private fun GroupTaskCard(
                                         text = stringResource(R.string.program_estimated_time, ProgramTimeEstimator.formatMinutes(memberEstSeconds)),
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier
-                                            .padding(end = 8.dp)
-                                            .alpha(if (isCompleted) 0.4f else 1f)
+                                        modifier = Modifier.padding(end = 8.dp)
                                     )
                                 }
                                 if (isCompleted) {

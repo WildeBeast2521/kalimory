@@ -382,14 +382,14 @@ class CsvFormatTest {
     fun exercisesCsvFormat_timerSettingsValidation() {
         // Test timer values validation
         val validRestIntervals = listOf(0, 60, 120, 240, 600)
-        val invalidRestIntervals = listOf(-1, 601, 1000)
+        val invalidRestIntervals = listOf(-1, 3601, 9999)
 
         validRestIntervals.forEach { interval ->
-            assertTrue("$interval should be valid", interval in 0..600)
+            assertTrue("$interval should be valid", interval in 0..3600)
         }
 
         invalidRestIntervals.forEach { interval ->
-            assertFalse("$interval should be invalid", interval in 0..600)
+            assertFalse("$interval should be invalid", interval in 0..3600)
         }
     }
 

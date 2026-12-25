@@ -1,5 +1,8 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.library
 
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import io.github.gonbei774.calisthenicsmemory.ui.components.countText
 import io.github.gonbei774.calisthenicsmemory.ui.screens.view.formatDate
 import io.github.gonbei774.calisthenicsmemory.ui.theme.Numerals
 import androidx.compose.ui.Alignment
@@ -76,18 +79,18 @@ fun LibraryScreen(
             verticalArrangement = Arrangement.spacedBy(Spacing.l),
         ) {
             val rows = listOf(
-                Triple(AppIcons.Exercise, stringResource(R.string.library_exercises), exercises.size.toString()) to onOpenExercises,
-                Triple(AppIcons.Program, stringResource(R.string.program_list_title), programs.size.toString()) to onOpenPrograms,
-                Triple(AppIcons.Interval, stringResource(R.string.interval_list_title), intervalPrograms.size.toString()) to onOpenIntervals,
+                Triple(AppIcons.Exercise, stringResource(R.string.library_exercises), exercises.size) to onOpenExercises,
+                Triple(AppIcons.Program, stringResource(R.string.program_list_title), programs.size) to onOpenPrograms,
+                Triple(AppIcons.Interval, stringResource(R.string.interval_list_title), intervalPrograms.size) to onOpenIntervals,
                 // To Do is managed here like the other lists, not only reachable from Today.
-                Triple(AppIcons.Today, stringResource(R.string.todo_title), todoTasks.size.toString()) to onOpenToDo,
+                Triple(AppIcons.Today, stringResource(R.string.todo_title), todoTasks.size) to onOpenToDo,
             )
             KalListGroup(count = rows.size, header = stringResource(R.string.library_group_training)) { i, shapes ->
                 val (row, open) = rows[i]
                 LibraryRow(row.first, row.second, row.third, shapes, open)
             }
             KalListGroup(count = 1, header = stringResource(R.string.library_group_discover)) { _, shapes ->
-                LibraryRow(AppIcons.List, stringResource(R.string.library_catalogue), Catalogue.steps.size.toString(), shapes, onOpenCatalogue)
+                LibraryRow(AppIcons.List, stringResource(R.string.library_catalogue), Catalogue.steps.size, shapes, onOpenCatalogue)
             }
             KalListGroup(count = 2, header = stringResource(R.string.library_group_app)) { i, shapes ->
                 if (i == 0) LibraryRow(AppIcons.Settings, stringResource(R.string.settings), null, shapes, onOpenSettings)
@@ -99,7 +102,7 @@ fun LibraryScreen(
 
 /** A library section with how many items it holds on the trailing side. */
 @Composable
-private fun LibraryRow(icon: ImageVector, title: String, count: String?, shapes: ListItemShapes, onClick: () -> Unit, supporting: String? = null) {
+private fun LibraryRow(icon: ImageVector, title: String, count: Int?, shapes: ListItemShapes, onClick: () -> Unit, supporting: String? = null) {
     KalListRow(
         headline = title,
         shapes = shapes,
@@ -108,7 +111,10 @@ private fun LibraryRow(icon: ImageVector, title: String, count: String?, shapes:
         leading = { Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSecondaryContainer) },
         trailing = {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
-                if (count != null) Text(count, style = Numerals.stepper, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (count != null) {
+                    val spoken = countText(R.plurals.count_items, count)
+                    Text(count.toString(), Modifier.semantics { contentDescription = spoken }, style = Numerals.stepper, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
                 Icon(AppIcons.Forward, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         },

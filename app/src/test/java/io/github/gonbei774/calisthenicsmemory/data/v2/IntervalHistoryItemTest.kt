@@ -37,4 +37,12 @@ class IntervalHistoryItemTest {
     @Test fun `unreadable exercise lists count only the part round`() {
         assertEquals(1, IntervalHistoryItem(record(2, 1, "not json")).completedSets)
     }
+
+    @Test fun `a day counts the working sets of workouts and the intervals done`() {
+        fun set(date: String, warmUp: Boolean = false) =
+            HistorySet(HistorySource.V2, null, emptyList(), 1, date, "09:00", 1, 10, null, "", null, null, null, warmUp = warmUp)
+        val history = listOf(set("2026-10-03"), set("2026-10-03", warmUp = true), set("2026-10-04"))
+        val intervals = listOf(IntervalHistoryItem(record(2, 1, """["Burpee","Squat"]""")))
+        assertEquals(mapOf("2026-10-03" to 6, "2026-10-04" to 1), setsPerDate(history, intervals))
+    }
 }

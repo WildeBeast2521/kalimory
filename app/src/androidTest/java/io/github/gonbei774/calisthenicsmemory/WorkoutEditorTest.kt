@@ -301,13 +301,13 @@ class WorkoutEditorTest {
     }
 
     @Test
-    fun setsTheEditorDoesNotShowKeepTheWorkout() = runBlocking {
+    fun aDeletedExerciseIsShownAndKeptWhenTheOthersAreRemoved() = runBlocking {
         val dao = database.workoutSessionDao()
-        // An exercise since deleted from the library: History no longer shows it, but its sets are kept.
+        // An exercise since deleted from the library: History shows it by its saved name.
         val orphan = dao.insertSessionExercise(occurrence(2, null, "Dips", ExerciseKind.DYNAMIC, Laterality.BILATERAL))
         dao.insertSetEntries(listOf(entry(orphan, 0, 1, BodySide.BILATERAL, 6)))
         val loaded = loadV2()
-        assertEquals(WorkoutSaveResult.SAVED, saveV2(loaded, loaded.copy(exercises = emptyList())))
+        assertEquals(WorkoutSaveResult.SAVED, saveV2(loaded, loaded.copy(exercises = loaded.exercises.filter { it.key == orphan })))
         assertEquals(listOf(orphan), dao.sessionExercises(sessionId).map { it.id })
         assertNotNull(dao.session(sessionId))
     }

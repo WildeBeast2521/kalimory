@@ -1,5 +1,11 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.showUndo
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.jsonSaver
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.DiscardDialog
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalSnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.saveable.rememberSaveable
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.section
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentGap
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentRow
@@ -73,16 +79,18 @@ fun ProgramEditScreen(
     val lazyListState = rememberLazyListState()
 
     // Load existing program if editing
-    var program by remember { mutableStateOf<Program?>(null) }
-    var programExercises by remember { mutableStateOf<List<ProgramExercise>>(emptyList()) }
-    var programLoops by remember { mutableStateOf<List<ProgramLoop>>(emptyList()) }
-    var isLoading by remember { mutableStateOf(programId != null) }
+    var program by rememberSaveable(stateSaver = jsonSaver()) { mutableStateOf<Program?>(null) }
+    var programExercises by rememberSaveable(stateSaver = jsonSaver()) { mutableStateOf<List<ProgramExercise>>(emptyList()) }
+    var programLoops by rememberSaveable(stateSaver = jsonSaver()) { mutableStateOf<List<ProgramLoop>>(emptyList()) }
+    var isLoading by rememberSaveable { mutableStateOf(programId != null) }
+    // The program is read once; a screen Android recreates keeps the draft instead.
+    var opened by rememberSaveable { mutableStateOf(false) }
 
     // Form state
-    var name by remember { mutableStateOf("") }
+    var name by rememberSaveable { mutableStateOf("") }
 
     // Loop expanded states (for collapse/expand)
-    var expandedLoopIds by remember { mutableStateOf<Set<Long>>(emptySet()) }
+    var expandedLoopIds by rememberSaveable(stateSaver = jsonSaver()) { mutableStateOf<Set<Long>>(emptySet()) }
 
     // Dialog states
     var showAddExerciseDialog by remember { mutableStateOf(false) }
@@ -96,9 +104,9 @@ fun ProgramEditScreen(
     var showAddExerciseToLoopDialog by remember { mutableStateOf<ProgramLoop?>(null) }
 
     // Track original values for existing programs (to detect changes)
-    var originalName by remember { mutableStateOf("") }
-    var originalProgramExercises by remember { mutableStateOf<List<ProgramExercise>>(emptyList()) }
-    var originalProgramLoops by remember { mutableStateOf<List<ProgramLoop>>(emptyList()) }
+    var originalName by rememberSaveable { mutableStateOf("") }
+    var originalProgramExercises by rememberSaveable(stateSaver = jsonSaver()) { mutableStateOf<List<ProgramExercise>>(emptyList()) }
+    var originalProgramLoops by rememberSaveable(stateSaver = jsonSaver()) { mutableStateOf<List<ProgramLoop>>(emptyList()) }
 
     suspend fun addExercises(picked: List<Exercise>) {
         val defaultInterval = if (workoutPreferences.isSetIntervalEnabled()) workoutPreferences.getSetInterval() else 0
@@ -120,6 +128,7 @@ fun ProgramEditScreen(
 
     // Load existing program data
     LaunchedEffect(programId) {
+        if (opened) return@LaunchedEffect
         if (programId != null) {
             program = viewModel.getProgramById(programId)
             program?.let {
@@ -142,6 +151,7 @@ fun ProgramEditScreen(
         if (addExerciseId != null && programExercises.none { it.exerciseId == addExerciseId }) {
             addExercises(listOf(viewModel.exercises.mapNotNull { all -> all.find { it.id == addExerciseId } }.first()))
         }
+        opened = true
     }
 
     // Check if there are unsaved changes
@@ -213,10 +223,28 @@ fun ProgramEditScreen(
         }
     }
 
+    val snackbar = remember { SnackbarHostState() }
+    val removedText = stringResource(R.string.item_removed)
+    val undoText = stringResource(R.string.undo)
+    // Takes an exercise, or a loop with all of its exercises, out of the draft and offers it back.
+    fun removeWithUndo(gone: List<ProgramExercise>, loop: ProgramLoop? = null) {
+        val ids = gone.map { it.id }.toSet()
+        if (programExercises.none { it.id in ids } && loop !in programLoops) return
+        programExercises = programExercises.filter { it.id !in ids }
+        programLoops = programLoops.filter { it.id != loop?.id }
+        coroutineScope.launch {
+            if (snackbar.showUndo(removedText, undoText)) {
+                programExercises = programExercises + gone
+                if (loop != null) programLoops = programLoops + loop
+            }
+        }
+    }
+
     val hasIncompleteExercises = programExercises.any { it.sets == 0 }
     val isValid = name.isNotBlank() && programExercises.isNotEmpty() && !hasIncompleteExercises
 
     Scaffold(
+        snackbarHost = { KalSnackbarHost(snackbar) },
         topBar = {
             KalTopBar(title = stringResource(if (programId == null) R.string.new_program else R.string.edit_program), onBack = { handleBackPress() }) {
                 TopBarAction(stringResource(R.string.save), enabled = isValid && !saving) { saveProgram() }
@@ -397,9 +425,7 @@ OutlinedTextField(
                                             isDragging = isDragging,
                                             elevation = elevation,
                                             onEdit = { showExerciseSettingsDialog = pe },
-                                            onDelete = {
-                                                programExercises = programExercises.filter { it != pe }
-                                            },
+                                            onDelete = { removeWithUndo(listOf(pe)) },
                                             dragHandle = { Modifier.longPressDraggableHandle() }
                                         )
                                         }
@@ -436,16 +462,10 @@ OutlinedTextField(
                                             }
                                         },
                                         onEdit = { showLoopSettingsDialog = loop },
-                                        onDelete = {
-                                            // Delete loop and its exercises
-                                            programExercises = programExercises.filter { it.loopId != loop.id }
-                                            programLoops = programLoops.filter { it.id != loop.id }
-                                        },
+                                        onDelete = { removeWithUndo(programExercises.filter { it.loopId == loop.id }, loop) },
                                         onAddExercise = { showAddExerciseToLoopDialog = loop },
                                         onExerciseEdit = { pe -> showExerciseSettingsDialog = pe },
-                                        onExerciseDelete = { pe ->
-                                            programExercises = programExercises.filter { it != pe }
-                                        },
+                                        onExerciseDelete = { pe -> removeWithUndo(listOf(pe)) },
                                         onLoopExercisesReordered = { reorderedExercises ->
                                             // Update loop exercises with new order
                                             val otherExercises = programExercises.filter { it.loopId != loop.id }
@@ -521,6 +541,10 @@ OutlinedTextField(
                 availableLoops = programLoops,
                 onDismiss = { showExerciseSettingsDialog = null },
                 onReplace = { showReplacePicker = true },
+                onDelete = {
+                    removeWithUndo(programExercises.filter { it.id == pe.id })
+                    showExerciseSettingsDialog = null
+                },
                 onSave = { updatedPe ->
                     val finalPe = when {
                         // Moving into a loop (or to a different loop): append to that loop
@@ -664,9 +688,7 @@ OutlinedTextField(
                 showLoopSettingsDialog = null
             },
             onDelete = {
-                // Delete loop and its exercises
-                programExercises = programExercises.filter { it.loopId != loop.id }
-                programLoops = programLoops.filter { it.id != loop.id }
+                removeWithUndo(programExercises.filter { it.loopId == loop.id }, loop)
                 showLoopSettingsDialog = null
             }
         )
@@ -674,15 +696,12 @@ OutlinedTextField(
 
     // Discard Changes Confirmation Dialog
     if (showDiscardConfirmDialog) {
-        ConfirmDeleteDialog(
-            title = stringResource(R.string.discard_changes_title),
-            message = stringResource(R.string.discard_changes_message),
-            onConfirm = {
+        DiscardDialog(
+            onDiscard = {
                 showDiscardConfirmDialog = false
                 (afterDiscard ?: onNavigateBack)()
             },
-            onDismiss = { showDiscardConfirmDialog = false },
-            confirmLabel = stringResource(R.string.discard),
+            onKeepEditing = { showDiscardConfirmDialog = false },
         )
     }
 

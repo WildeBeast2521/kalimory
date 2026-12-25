@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.program
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.unitFor
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -42,7 +43,7 @@ fun ProgramChangeStep(session: ProgramExecutionSession, nextExerciseIndex: Int, 
     val setCount = sets.map { it.setNumber }.distinct().size
     val target = sets.firstOrNull()?.targetValue ?: 0
     val unit = stringResource(if (exercise.type == "Isometric") R.string.unit_seconds_short else R.string.unit_reps)
-    val plan = if (target > 0) "$setCount × $target $unit" else pluralStringResource(R.plurals.set_count, setCount, setCount)
+    val plan = if (target > 0) "$setCount × $target ${unitFor(target, unit)}" else pluralStringResource(R.plurals.set_count, setCount, setCount)
     WorkoutStage(
         context = {
             Row(

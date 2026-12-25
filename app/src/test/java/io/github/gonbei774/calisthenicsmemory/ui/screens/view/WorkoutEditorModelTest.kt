@@ -133,4 +133,13 @@ class WorkoutEditorModelTest {
         assertEquals(5_000, saved.weightG)
         assertEquals(4_000, saved.weightLeftG)
     }
+
+    @Test fun `a removed exercise or set comes back where it was`() {
+        val exercise = state.exercises[0]
+        assertEquals(state, WorkoutEditorModel.withExerciseBack(WorkoutEditorModel.withoutExercise(state, 0), 0, exercise))
+        assertEquals(state, WorkoutEditorModel.withSetBack(WorkoutEditorModel.withoutSet(state, 0, 0), 0, 0, exercise.sets[0]))
+        // The list can have become shorter in between.
+        val empty = state.copy(exercises = emptyList())
+        assertEquals(listOf(exercise), WorkoutEditorModel.withExerciseBack(empty, 5, exercise).exercises)
+    }
 }

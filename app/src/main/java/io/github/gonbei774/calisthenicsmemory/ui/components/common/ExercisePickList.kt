@@ -87,8 +87,8 @@ fun ExercisePickList(
                         ExercisePickRow(exercise, shape = segmentShape(i, recent.size), onClick = { onPick(exercise) }, showGroup = true, lastDone = lastDoneText(lastDone[exercise.id]))
                     }
                 }
-                itemsIndexed(hierarchicalData, key = { _, g -> g.groupName ?: "ungrouped" }) { gi, group ->
-                    val key = group.groupName ?: "ungrouped"
+                itemsIndexed(hierarchicalData, key = { _, g -> "group-" + (g.groupName ?: TrainingViewModel.NO_GROUP_KEY) }) { gi, group ->
+                    val key = group.groupName ?: TrainingViewModel.NO_GROUP_KEY
                     ExercisePickGroup(group, position = gi, total = hierarchicalData.size, expanded = key !in collapsedGroups, onToggle = { onToggleGroup(key) }, onPick = onPick, lastDone = lastDone, noGroupLabel = noGroupLabel)
                 }
             }
@@ -109,7 +109,7 @@ private fun ExercisePickGroup(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(SegmentGap)) {
         run {
-            Surface(onClick = onToggle, modifier = Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surfaceContainerLow, shape = if (expanded) segmentShape(0, 1 + group.exercises.size) else segmentShape(position, total)) {
+            Surface(onClick = onToggle, modifier = Modifier.fillMaxWidth().expandedState(expanded), color = MaterialTheme.colorScheme.surfaceContainerLow, shape = if (expanded) segmentShape(0, 1 + group.exercises.size) else segmentShape(position, total)) {
                 Row(Modifier.fillMaxWidth().padding(Spacing.l), horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalAlignment = Alignment.CenterVertically) {
                     Icon(if (expanded) AppIcons.ExpandMore else AppIcons.Forward, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface)
                     Text(

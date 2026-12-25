@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.common
 
+import androidx.compose.ui.focus.onFocusChanged
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.middleSegmentShapes
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalInfoRow
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalListRow
@@ -164,7 +165,9 @@ fun SettingValueRow(
                 step = step,
                 min = min,
                 max = max,
-                modifier = Modifier.padding(start = Spacing.l, end = Spacing.l, bottom = Spacing.s),
+                // A number that is out of range is not kept, so leaving the field shows the one that is.
+                modifier = Modifier.padding(start = Spacing.l, end = Spacing.l, bottom = Spacing.s)
+                    .onFocusChanged { if (!it.hasFocus) text = value.toString() },
             )
         }
     }

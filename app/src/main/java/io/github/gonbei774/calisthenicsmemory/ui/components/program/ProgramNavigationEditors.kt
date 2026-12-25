@@ -71,7 +71,9 @@ internal fun InlineBilateralEditor(
                         if (isEditingActual) onUpdateActualValue(setIndex, newValue)
                         else onUpdateTargetValue(setIndex, newValue)
                     },
-                    compact = false
+                    compact = false,
+                    // A set done may count nothing; a target may not.
+                    min = if (isEditingActual) 0 else 1
                 )
             }
             EditingMetric.WEIGHT -> InlineWeightEditor(
@@ -136,7 +138,7 @@ internal fun InlineUnilateralEditor(
             EditingMetric.REPS -> {
                 if (editingRight && rightSet != null && rightSetIndex >= 0 && !rightSet.isSkipped) {
                     UnilateralEditorBlock(
-                        sideLabel = "R",
+                        sideLabel = stringResource(R.string.right_short),
                         set = rightSet,
                         setIndex = rightSetIndex,
                         unit = unit,
@@ -146,7 +148,7 @@ internal fun InlineUnilateralEditor(
                     )
                 } else if (editingLeft && leftSet != null && leftSetIndex >= 0 && !leftSet.isSkipped) {
                     UnilateralEditorBlock(
-                        sideLabel = "L",
+                        sideLabel = stringResource(R.string.left_short),
                         set = leftSet,
                         setIndex = leftSetIndex,
                         unit = unit,
@@ -220,7 +222,8 @@ private fun UnilateralEditorBlock(
             value = currentValue,
             unit = unit,
             onChange = onChange,
-            compact = compact
+            compact = compact,
+            min = if (isEditingActual) 0 else 1
         )
     }
 }
@@ -230,7 +233,8 @@ private fun InlineValueEditorCore(
     value: Int,
     unit: String,
     onChange: (Int) -> Unit,
-    compact: Boolean
+    compact: Boolean,
+    min: Int
 ) {
     val cs = MaterialTheme.colorScheme
     val buttonSize = if (compact) 32.dp else 36.dp
@@ -242,10 +246,10 @@ private fun InlineValueEditorCore(
         RepeatableStepButton(
             label = "−",
             size = buttonSize,
-            enabled = value > 0,
+            enabled = value > min,
             contentDescription = stringResource(R.string.nav_step_decrement),
             onStep = {
-                val next = (value - 1).coerceAtLeast(0)
+                val next = (value - 1).coerceAtLeast(min)
                 if (next != value) {
                     onChange(next); true
                 } else false

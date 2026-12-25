@@ -28,7 +28,7 @@ object WorkoutEditor {
         database.workoutSessionDao().sessionGraph(sessionId)?.let { draftOf(it, zone) }
 
     /**
-     * What History shows of [graph]: its completed sets of exercises still in the library, without
+     * What History shows of [graph]: its completed sets, also of exercises deleted from the library since, without
      * the hidden copies of legacy records. Skipped and pending sets are left out, and so they stay.
      * Null for an interval workout, which has its own editor, or when nothing is shown.
      */
@@ -36,7 +36,7 @@ object WorkoutEditor {
         if (graph.session.sourceType == WorkoutSourceType.INTERVAL_TEMPLATE) return null
         val start = Instant.ofEpochMilli(graph.session.startedAtEpochMillis).atZone(zone)
         val exercises = graph.exercises.mapNotNull { (occurrence, entries) ->
-            val exerciseId = occurrence.exerciseId ?: return@mapNotNull null
+            val exerciseId = occurrence.exerciseId ?: DeletedExercise.idOf(occurrence.exerciseNameSnapshot, occurrence.exerciseKindSnapshot)
             val shown = entries.filter { it.status == SetEntryStatus.COMPLETED && it.legacyTrainingRecordId == null }
             if (shown.isEmpty()) return@mapNotNull null
             val kind = occurrence.exerciseKindSnapshot

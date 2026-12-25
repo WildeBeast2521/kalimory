@@ -31,7 +31,6 @@ class DesignRulesGuardTest {
         "RoundedCornerShape(",
         offenders({ "RoundedCornerShape(" in it }),
         listOf(
-            "ui/screens/view/ChallengeView.kt",
             "ui/components/program/ProgramEditLoopComponents.kt", "ui/components/program/ProgramNavigationSetParts.kt",
             "ui/components/program/ProgramNavigationRoundCard.kt", "ui/components/program/ProgramNavigationExerciseCard.kt",
             "ui/components/common/GroupBadge.kt",

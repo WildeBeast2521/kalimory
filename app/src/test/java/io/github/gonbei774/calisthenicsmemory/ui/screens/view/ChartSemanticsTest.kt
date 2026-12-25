@@ -23,6 +23,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.time.LocalDate
+import java.util.Locale
 
 /** A chart is a picture; a screen reader gets its date range, latest and highest values instead. */
 @RunWith(RobolectricTestRunner::class)
@@ -47,7 +48,7 @@ class ChartSemanticsTest {
                 }
             }
         }
-        compose.onNodeWithContentDescription("Chart from 2026-03-01 to 2026-03-09. Latest 14, highest 16.").assertExists()
+        compose.onNodeWithContentDescription("Chart from ${formatStoredDate("2026-03-01", Locale.US)} to ${formatStoredDate("2026-03-09", Locale.US)}. Latest 14, highest 16.").assertExists()
     }
 
     @Test fun `a date that cannot be read leaves its point out`() {

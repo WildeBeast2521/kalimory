@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.program
 
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.horizontalScroll
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.ReviewCairn
@@ -32,7 +33,8 @@ internal fun ProgramResultStep(
     session: ProgramExecutionSession,
     onSave: () -> Unit
 ) {
-    var comment by remember { mutableStateOf(session.comment) }
+    // Kept for this workout only, should Android recreate the screen.
+    var comment by key(session.startedAtWallMillis) { rememberSaveable { mutableStateOf(session.comment) } }
     val context = LocalContext.current
     val showWarmUp = remember { WorkoutPreferences(context).isWarmUpMarkingEnabled() }
     val showEffort = remember { WorkoutPreferences(context).isEffortRatingEnabled() }
@@ -40,7 +42,8 @@ internal fun ProgramResultStep(
     val empties = remember { EmptyCounts() }
 
     // Whether any set is 0.
-    val hasZeroSets = remember(session.sets) {
+    var edits by remember { mutableIntStateOf(0) }
+    val hasZeroSets = remember(session.sets, edits) {
         session.exercises.mapIndexed { exerciseIndex, (_, exercise) ->
             val setsForExercise = session.sets.filter { it.exerciseIndex == exerciseIndex && (it.isCompleted || it.isSkipped) }
             if (exercise.laterality == "Unilateral") {
@@ -142,7 +145,7 @@ internal fun ProgramResultStep(
                             item(key = "exercise-$exerciseIndex-round-$roundNumber-set-$setNumber") {
                                 SegmentRow(groupedSets.keys.sorted().indexOf(setNumber), groupedSets.size) {
                                 val skipped = rightSet?.isSkipped == true && leftSet?.isSkipped == true
-                                LiveSetRow(if (superset) roundNumber else setNumber, rightSet, leftSet, if (skipped) fields.copy(marks = false) else fields, empties)
+                                LiveSetRow(if (superset) roundNumber else setNumber, rightSet, leftSet, if (skipped) fields.copy(marks = false) else fields, empties, onChanged = { edits++ })
                                 }
                             }
                         }
@@ -151,7 +154,7 @@ internal fun ProgramResultStep(
                         ordered.forEachIndexed { row, set ->
                             item(key = "exercise-$exerciseIndex-round-$roundNumber-set-${set.setNumber}") {
                                 SegmentRow(row, ordered.size) {
-                                    LiveSetRow(if (superset) roundNumber else set.setNumber, set, null, if (set.isSkipped) fields.copy(marks = false) else fields, empties)
+                                    LiveSetRow(if (superset) roundNumber else set.setNumber, set, null, if (set.isSkipped) fields.copy(marks = false) else fields, empties, onChanged = { edits++ })
                                 }
                             }
                         }

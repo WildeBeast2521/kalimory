@@ -1,21 +1,18 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.view
 
-import io.github.gonbei774.calisthenicsmemory.ui.design.color.LocalKalColors
+import androidx.compose.ui.platform.LocalConfiguration
 import io.github.gonbei774.calisthenicsmemory.util.AppClock
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
 import io.github.gonbei774.calisthenicsmemory.ui.theme.firstDayOfWeek
 import java.time.DayOfWeek
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import java.time.LocalDate
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.Row
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -215,27 +212,27 @@ fun ChallengeExerciseCard(
             )
             Text(exercise.name, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
             val detail = if (hasChallenge && status != null) {
-                val best = stringResource(R.string.value_with_unit, calculateActualTotal(exercise, records, selectedPeriod, firstDay = firstDay), unitFor(calculateActualTotal(exercise, records, selectedPeriod, firstDay = firstDay), unit))
+                val total = remember(exercise, records, selectedPeriod) { calculateActualTotal(exercise, records, selectedPeriod, firstDay = firstDay) }
+                val best = stringResource(R.string.value_with_unit, total, unitFor(total, unit))
                 val target = stringResource(R.string.value_with_unit, exercise.targetSets * exercise.targetValue, unit)
                 stringResource(R.string.challenge_best_of_target, best, target)
             } else {
-                lastRecordDate?.let { stringResource(R.string.last_record_short, it) }
+                lastRecordDate?.let { stringResource(R.string.last_record_short, formatStoredDate(it, LocalConfiguration.current.locales[0])) }
             }
             if (detail != null) Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
 
-// Total of the best N results.
+/** The best session's sets toward the target, by the rule that decides whether it is met. */
 fun calculateActualTotal(
     exercise: Exercise,
     records: List<HistorySet>,
     period: Period? = null,
     firstDay: DayOfWeek
 ): Int {
-    val targetSets = exercise.targetSets ?: return 0
-    // Judged on sets of work; warm-ups are left out.
-    var exerciseRecords = records.filter { it.countsAsWork && it.exerciseId == exercise.id }
+    val standard = Standard(exercise.targetSets ?: return 0, exercise.targetValue ?: return 0)
+    var exerciseRecords = records.filter { it.exerciseId == exercise.id }
 
     if (period != null) {
         val today = AppClock.today()
@@ -250,129 +247,8 @@ fun calculateActualTotal(
         }
     }
 
-    if (exerciseRecords.isEmpty()) return 0
-
-    // Per session, the sum of the top N; take the best session.
-    val sessions = exerciseRecords
-        .groupBy { "${it.date}-${it.time}" }
-        .map { (_, sessionRecords) ->
-            if (exercise.laterality == "Unilateral") {
-                // One side at a time: the top N of each side, averaged.
-                val topRight = sessionRecords
-                    .map { it.valueRight }
-                    .sortedDescending()
-                    .take(targetSets)
-                    .sum()
-                val topLeft = sessionRecords
-                    .mapNotNull { it.valueLeft }
-                    .sortedDescending()
-                    .take(targetSets)
-                    .sum()
-                (topRight + topLeft) / 2
-            } else {
-                // Both sides: the right side's top N.
-                sessionRecords
-                    .map { it.valueRight }
-                    .sortedDescending()
-                    .take(targetSets)
-                    .sum()
-            }
-        }
-
-    return sessions.maxOrNull() ?: 0
-}
-
-enum class DayClearState {
-    Clear,    // Some session that day met the target (100 % or more).
-    Trained,  // Trained but short of it.
-    Rest      // Not trained.
-}
-
-data class ClearDayData(
-    val states: List<DayClearState>,  // Each day of the period, oldest first.
-    val clearCount: Int,
-    val totalDays: Int
-)
-
-fun calculateClearDays(
-    exercise: Exercise,
-    records: List<HistorySet>,
-    period: Period?,
-    firstDay: DayOfWeek
-): ClearDayData {
-    val targetSets = exercise.targetSets
-    val targetValue = exercise.targetValue
-    val today = AppClock.today()
-    val exerciseRecords = records.filter { it.exerciseId == exercise.id }
-
-    if (targetSets == null || targetValue == null || exerciseRecords.isEmpty()) {
-        val days = period?.days ?: 0
-        return ClearDayData(List(days) { DayClearState.Rest }, 0, days)
-    }
-    val standard = Standard(targetSets, targetValue)
-    val unilateral = exercise.laterality == "Unilateral"
-
-    // Start: the period's start, else the first record.
-    val startDate = if (period != null) {
-        period.startDate(today, firstDay)
-    } else {
-        exerciseRecords
-            .mapNotNull { try { LocalDate.parse(it.date) } catch (e: Exception) { null } }
-            .minOrNull() ?: today
-    }
-    val totalDays = (java.time.temporal.ChronoUnit.DAYS.between(startDate, today) + 1)
-        .toInt().coerceAtLeast(0)
-
-    // Per date, the best session's ratio.
-    val recordsByDate = exerciseRecords.groupBy { it.date }
-
-    val states = ArrayList<DayClearState>(totalDays)
-    var clearCount = 0
-    for (i in 0 until totalDays) {
-        val date = startDate.plusDays(i.toLong()).toString()
-        val dayRecords = recordsByDate[date]
-        if (dayRecords.isNullOrEmpty()) {
-            states.add(DayClearState.Rest)
-        } else {
-            // A day clears the target when one of its sessions meets it, by the chain cards' rule. A day of
-            // warm-ups only is a day trained, but warm-ups never reach the target.
-            if (Progressions.sessions(dayRecords, unilateral).any { Progressions.meets(it, standard) }) {
-                states.add(DayClearState.Clear)
-                clearCount++
-            } else {
-                states.add(DayClearState.Trained)
-            }
-        }
-    }
-    return ClearDayData(states, clearCount, totalDays)
-}
-
-// Strip of the period's days in three states.
-@Composable
-fun ChallengeHeatStrip(data: ClearDayData) {
-    if (data.totalDays <= 0) return
-    val gap = if (data.totalDays > 31) 0.dp else 1.dp
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(16.dp),
-        horizontalArrangement = Arrangement.spacedBy(gap)
-    ) {
-        data.states.forEach { state ->
-            val color = when (state) {
-                DayClearState.Clear -> MaterialTheme.colorScheme.primary
-                DayClearState.Trained -> LocalKalColors.current.heat[2]
-                DayClearState.Rest -> MaterialTheme.colorScheme.surfaceContainerHigh
-            }
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxHeight()
-                    .clip(RoundedCornerShape(2.dp))
-                    .background(color)
-            )
-        }
-    }
+    return Progressions.sessions(exerciseRecords, exercise.laterality == "Unilateral")
+        .maxOfOrNull { Progressions.doneToward(it, standard) } ?: 0
 }
 
 fun calculateChallengeStatus(

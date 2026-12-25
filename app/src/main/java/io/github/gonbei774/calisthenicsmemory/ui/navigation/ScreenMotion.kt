@@ -16,27 +16,6 @@ import androidx.compose.ui.input.pointer.pointerInput
 import io.github.gonbei774.calisthenicsmemory.Screen
 import io.github.gonbei774.calisthenicsmemory.ui.theme.Motion
 
-/**
- * How far a screen sits from the primary destinations. Moving to a deeper screen is forward, and
- * moving to a shallower one is back, so the slide direction matches where the user went.
- */
-internal fun Screen.depth(): Int = when (this) {
-    Screen.Home -> 0
-    Screen.ToDo, Screen.Create, Screen.Settings, Screen.ProgramList, Screen.IntervalList, Screen.Catalogue, Screen.WeeklyReview, Screen.BodyMap, Screen.BodyWeight, Screen.RestTimer -> 1
-    is Screen.CatalogueChain -> if (fromHome && !fromReview) 1 else 2
-    is Screen.ExerciseDetail -> 1
-    Screen.Year -> 1
-    is Screen.Record -> if (fromToDo) 2 else 1
-    is Screen.Workout -> if (fromToDo && !fromToday) 2 else 1
-    is Screen.ProgramExecution -> if (fromToday) 1 else 2
-    is Screen.IntervalExecution -> if (fromToday) 1 else 2
-    is Screen.ProgramEdit, is Screen.IntervalEdit,
-    Screen.Licenses, Screen.Backup, Screen.CsvDataManagement, Screen.ShareHub -> 2
-    Screen.CommunityShareExport -> 3
-    // Always deeper than where the workout returned, so it slides in and Done slides back.
-    is Screen.WorkoutSummary -> 4
-}
-
 private val EmphasizedDecelerate = Motion.EmphasizedDecelerate
 private val EmphasizedAccelerate = Motion.EmphasizedAccelerate
 

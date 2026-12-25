@@ -11,7 +11,7 @@ sealed class Screen {
     object Licenses : Screen()
     object WeeklyReview : Screen()
     object Year : Screen()
-    object BodyMap : Screen()
+    data class BodyMap(val fromReview: Boolean = false) : Screen()
     object BodyWeight : Screen()
     object RestTimer : Screen()
     data class Record(val exerciseId: Long? = null, val fromToDo: Boolean = false) : Screen()
@@ -78,7 +78,10 @@ internal val ScreenSaver = mapSaver(
                 Screen.Licenses -> put("type", "Licenses")
                 Screen.WeeklyReview -> put("type", "WeeklyReview")
                 Screen.Year -> put("type", "Year")
-                Screen.BodyMap -> put("type", "BodyMap")
+                is Screen.BodyMap -> {
+                    put("type", "BodyMap")
+                    put("fromReview", screen.fromReview)
+                }
                 Screen.BodyWeight -> put("type", "BodyWeight")
                 Screen.RestTimer -> put("type", "RestTimer")
                 Screen.ProgramList -> put("type", "ProgramList")
@@ -149,7 +152,7 @@ internal val ScreenSaver = mapSaver(
             "Licenses" -> Screen.Licenses
             "WeeklyReview" -> Screen.WeeklyReview
             "Year" -> Screen.Year
-            "BodyMap" -> Screen.BodyMap
+            "BodyMap" -> Screen.BodyMap(map["fromReview"] as? Boolean ?: false)
             "BodyWeight" -> Screen.BodyWeight
             "RestTimer" -> Screen.RestTimer
             "ProgramList" -> Screen.ProgramList

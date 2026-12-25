@@ -70,6 +70,7 @@ import io.github.gonbei774.calisthenicsmemory.util.FlashController
 import io.github.gonbei774.calisthenicsmemory.util.SoundPlayer
 import io.github.gonbei774.calisthenicsmemory.util.withAppLanguage
 import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel
+import io.github.gonbei774.calisthenicsmemory.forgetDatabase
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertTrue
 import org.junit.Assume
@@ -101,7 +102,7 @@ class WorkoutOnRealPhoneTest(private val width: Int, private val height: Int, pr
             RuntimeEnvironment.setFontScale(font)
         }
         override fun after() {
-            AppDatabase.closeForRestore()
+            forgetDatabase()
             RuntimeEnvironment.setFontScale(1f)
         }
     }

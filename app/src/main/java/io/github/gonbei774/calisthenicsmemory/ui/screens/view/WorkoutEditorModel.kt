@@ -102,6 +102,14 @@ object WorkoutEditorModel {
     fun withoutExercise(state: EditorState, index: Int): EditorState =
         state.copy(exercises = state.exercises.filterIndexed { i, _ -> i != index })
 
+    /** Undoes [withoutExercise]: [exercise] is back at [index], or last when the list is shorter by now. */
+    fun withExerciseBack(state: EditorState, index: Int, exercise: EditorExercise): EditorState =
+        state.copy(exercises = state.exercises.toMutableList().apply { add(index.coerceAtMost(size), exercise) })
+
+    /** Undoes [withoutSet] the same way. */
+    fun withSetBack(state: EditorState, exerciseIndex: Int, setIndex: Int, set: EditorSet): EditorState =
+        withSets(state, exerciseIndex) { sets -> sets.toMutableList().apply { add(setIndex.coerceAtMost(size), set) } }
+
     /** An empty set at the end of the exercise: nothing is filled in for the user. */
     fun withNewSet(state: EditorState, exerciseIndex: Int): EditorState =
         withSets(state, exerciseIndex) { it + EditorSet() }

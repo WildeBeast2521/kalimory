@@ -17,7 +17,7 @@
     <string name="type">タイプ</string>
     <string name="menu">メニュー</string>
     <!-- Home Screen -->
-    <string name="home_record">記録入力</string>
+    <string name="home_record">過去のトレーニングを記録</string>
     <string name="home_workout">ワークアウト</string>
     <string name="copied_to_clipboard">コピーしました</string>
     <!-- Create Screen -->
@@ -41,18 +41,18 @@
     <string name="delete_group">グループを削除</string>
     <string name="character_count">%1$d/%2$d</string>
     <!-- Record Screen -->
-    <string name="training_record">トレーニング記録</string>
+    <string name="training_record">過去のトレーニングを記録</string>
     <string name="select_exercise">種目を選択</string>
     <string name="select_exercise_please">種目を選んでください</string>
     <string name="select_from_top">上部の「種目を選択」から種目を選んでください</string>
     <string name="no_records_for_exercise">この種目の記録はありません</string>
+    <string name="no_records_in_period">この期間の記録はありません</string>
     <string name="target_display">目標: %1$s × %2$s</string>
     <string name="target_display_unilateral">目標: %1$s × %2$s (片方あたり)</string>
     <string name="side_values_short">右%1$d 左%2$d</string>
     <string name="set_number_format">%dセット目</string>
     <string name="date_format">日付: %s</string>
     <string name="time_format">時刻: %s</string>
-    <string name="record_button">記録する</string>
     <!-- セットインジケーター（実行中 / 完了 / 未着手） -->
     <string name="status_complete">完了</string>
     <string name="previous_value_label">前回</string>
@@ -128,7 +128,7 @@
     <string name="group_renamed">グループ名を変更しました</string>
     <string name="group_deleted">グループを削除しました</string>
     <string name="export_complete">エクスポート完了: %1$s、%2$s、%3$s</string>
-    <string name="export_error">エクスポートエラー: %s</string>
+    <string name="export_error">ファイルを書き込めませんでした。空き容量を確認するか、別の場所を選んでください。</string>
     <string name="import_complete">インポート完了: %1$s、%2$s、%3$s</string>
     <string name="import_error">インポートエラー: %s</string>
     <!-- Workout Screen (if exists) -->
@@ -141,12 +141,13 @@
     <!-- Single Workout Setup Redesign -->
     <string name="workout_label_rep_duration">1レップの時間</string>
     <string name="workout_label_start_countdown">開始カウントダウン</string>
-    <string name="workout_label_interval">セット間インターバル</string>
+    <string name="workout_label_interval">セット間のレスト</string>
     <string name="workout_label_distance">距離</string>
     <string name="workout_label_weight">荷重</string>
     <string name="workout_label_assistance">アシスト</string>
     <string name="unit_cm">cm</string>
     <string name="unit_kg">kg</string>
+    <string name="unit_tonnes">t</string>
     <string name="start_workout">開始</string>
     <string name="set_format">セット %1$d/%2$d</string>
     <string name="set_format_with_side">セット %1$d/%2$d - %3$s</string>
@@ -154,10 +155,10 @@
     <string name="side_left">左</string>
     <string name="spoken_cue_set">セット%1$d、全%2$dセット</string>
     <string name="spoken_cue_set_side">セット%1$d、全%2$dセット、%3$s</string>
-    <string name="spoken_cue_rest">休憩、%1$s</string>
+    <string name="spoken_cue_rest">レスト、%1$s</string>
     <string name="spoken_cue_work">運動、%1$s</string>
     <string name="spoken_cues_setting">音声ガイド</string>
-    <string name="spoken_cues_description">セットと休憩時間を、アプリの言語で、スマートフォンの音声で読み上げます。</string>
+    <string name="spoken_cues_description">セットとレスト時間を、アプリの言語で、スマートフォンの音声で読み上げます。</string>
     <string name="spoken_cues_no_voice">この言語のオフライン音声がスマートフォンにないため、音声ガイドは無音です。ビープ音は鳴ります。</string>
     <string name="spoken_cues_voice_settings">音声設定</string>
     <string name="spoken_duration_min_sec">%1$s%2$s</string>
@@ -207,6 +208,7 @@
     <string name="delete_group_confirm_message">「%s」を削除しますか？\nこのグループの種目は「グループなし」に移動します。</string>
     <string name="delete_exercise_confirm_title">「%s」を削除しますか？</string>
     <string name="delete_exercise_record_count">削除される記録: %d件</string>
+    <string name="delete_exercise_kept_sets">進捗に残るセット: %d件</string>
     <string name="delete_exercise_in_use">この種目を使用中:</string>
     <string name="delete_exercise_used_in_programs">・プログラム: %s</string>
     <string name="delete_exercise_used_in_intervals">・インターバル: %s</string>
@@ -273,7 +275,7 @@
     <!-- Settings Screen Sections -->
     <string name="section_full_backup">完全バックアップ</string>
     <string name="section_full_backup_description">種目・記録・プログラム・インターバル・To Doを JSON ファイルに保存・復元します。設定は含まれません。機種変更のときに使います。</string>
-    <string name="section_partial_data_management">部分データ管理 (CSV)</string>
+    <string name="section_partial_data_management">CSVファイル</string>
     <string name="section_partial_data_management_description">他アプリや表計算ソフトとのデータ連携に。\nグループ、種目、記録をCSVで個別にやり取りできます。</string>
     <!-- Legacy key for compatibility -->
     <!-- Favorites -->
@@ -288,11 +290,11 @@
     <!-- Training Days Display -->
     <string name="last_record_short">最後: %s</string>
     <!-- Backup Before Import -->
-    <string name="backup_before_import_title">インポート前の確認</string>
+    <string name="backup_before_import_title">インポート前のバックアップ</string>
     <string name="backup_before_import_message">現在のデータをバックアップしますか？</string>
     <string name="backup_and_continue">バックアップして続行</string>
     <string name="skip_and_continue">スキップして続行</string>
-    <string name="backup_saved_successfully">バックアップをDownloadsフォルダに保存しました</string>
+    <string name="backup_saved_successfully">バックアップを保存しました</string>
     <string name="backup_failed">バックアップに失敗しました</string>
     <!-- Auto-fill Settings -->
     <string name="settings_prefill_previous">前回のセッションから始める</string>
@@ -305,7 +307,7 @@
     <string name="timer_settings_optional">タイマー設定（任意）</string>
     <string name="timer_settings_description">この種目のタイマーを設定します。空欄の場合はデフォルト設定を使用します。</string>
     <string name="rep_duration_seconds">1回あたりの秒数（カウントのペース）</string>
-    <string name="rest_interval_seconds">セット間インターバル（秒）</string>
+    <string name="rest_interval_seconds">セット間のレスト（秒）</string>
     <!-- Distance/Weight Tracking Settings -->
     <string name="tracking_settings_optional">記録オプション（任意）</string>
     <string name="track_distance">距離を記録</string>
@@ -373,13 +375,14 @@
     <string name="body_weight_kg_label">体重（kg）</string>
     <string name="body_weight_date_label">日付</string>
     <string name="body_weight_date_exists">この日付にはすでに体重があります。保存すると変更されます</string>
+    <string name="body_weight_range">1～500 kgの体重を入力してください</string>
     <string name="body_weight_share">体重の割合</string>
     <string name="body_weight_share_description">1回ごとに、その日の体重のこの割合に追加の重さを加えた値がボリュームに数えられます。空欄の場合は追加の重さだけを数えます。</string>
     <string name="body_weight_not_counted">最初の体重より前の日は数えません：%1$d 日</string>
     <string name="body_weight_none_yet">体重がまだ記録されていないため、体重の割合は数えられません。</string>
     <string name="heaviest_load_per_body_weight">体重に対する最大負荷</string>
     <string name="csv_export_body_weights_description">体重の一覧（日付とkg）を書き出す</string>
-    <string name="csv_issue_body_weight_percent">%1$d行目: bodyWeightPercent「%2$s」が正しくありません</string>
+    <string name="csv_issue_body_weight_percent">%1$d行目: 体重の割合「%2$s」は1〜100で指定してください</string>
     <string name="share_issue_body_weight_percent">%1$s: 体重の割合は1〜100にしてください（%2$d は不可）</string>
     <string name="body_weight_issue_columns">ファイルには日付の列と体重の列が必要です</string>
     <!-- 2026-11-11 is an example of an ISO date, not a range of numbers. -->
@@ -415,6 +418,7 @@
     <string name="todo_repeat_cycle">日数サイクル</string>
     <string name="todo_repeat_cycle_length">サイクルの長さ</string>
     <string name="todo_repeat_cycle_days">サイクル内の日</string>
+    <string name="todo_repeat_needs_day">1日以上選んでください</string>
     <string name="todo_repeat_today_is">今日は</string>
     <string name="todo_repeat_today_of">日目（全%1$d日）</string>
     <string name="unit_days">日</string>
@@ -425,7 +429,7 @@
     <string name="notification_workout_text">タイマーが動作しています</string>
     <string name="notification_hold">キープ</string>
     <string name="notification_paused">一時停止中</string>
-    <string name="notification_skip_rest">休憩をスキップ</string>
+    <string name="notification_skip_rest">レストをスキップ</string>
     <string name="notification_paused_time_left">一時停止中・残り %1$s</string>
     <plurals name="notification_reps_progress">
         <item quantity="other">%1$d / %2$d回</item>
@@ -449,7 +453,7 @@
     <string name="program_duplicated">プログラムを複製しました</string>
     <string name="program_copy_suffix">（コピー）</string>
     <string name="print_program">印刷またはPDFで保存</string>
-    <string name="rest_timer_title">休憩タイマー</string>
+    <string name="rest_timer_title">レストタイマー</string>
     <string name="widget_next_label">次のトレーニング</string>
     <string name="widget_next_description">今日の次のトレーニングをワンタップで開始</string>
     <string name="widget_open_today">今日を開く</string>
@@ -488,6 +492,7 @@
     <string name="discard_changes_message">変更内容は失われます。</string>
     <string name="discard">破棄</string>
     <string name="undo">元に戻す</string>
+    <string name="item_removed">削除しました</string>
     <string name="keep_editing">編集を続ける</string>
     <string name="program_exercises_required">種目を1つ以上追加してください</string>
     <string name="program_validation_missing_sets">セットがない種目があります</string>
@@ -495,7 +500,7 @@
     <string name="replace_exercise">種目を置き換え</string>
     <string name="sets_label">セット数</string>
     <string name="target_value_label">目標</string>
-    <string name="interval_seconds_label">インターバル（秒）</string>
+    <string name="interval_seconds_label">セット間のレスト（秒）</string>
     <string name="program_start">開始</string>
     <!-- Program Execution -->
     <string name="program_use_program">プログラム値</string>
@@ -506,7 +511,7 @@
     <string name="program_use_previous_desc">前回の記録値を使います（記録がない種目はプログラム値）</string>
     <string name="program_use_suggested">おすすめ</string>
     <string name="program_use_suggested_desc">前回の記録から目標を決め、理由も表示します（おすすめがない種目はプログラム値）。ループのセット数は変わりません。</string>
-    <string name="program_next_step_place">%1$sと入れ替わります。セット数と休憩はプログラムのままです。</string>
+    <string name="program_next_step_place">%1$sと入れ替わります。セット数とレストはプログラムのままです。</string>
     <string name="program_next_step_added">種目一覧にも追加されます。</string>
     <string name="program_next_step_today">今日だけ</string>
     <string name="program_next_step_program">今後もプログラムで使う</string>
@@ -551,8 +556,8 @@
     <string name="nav_step_decrement">減らす</string>
     <string name="nav_step_increment">増やす</string>
     <!-- Loop Feature -->
-    <string name="loop_round_rest">ラウンド休憩</string>
-    <string name="loop_round_current">ラウンド %1$d/%2$d</string>
+    <string name="loop_round_rest">周間レスト</string>
+    <string name="loop_round_current">周回 %1$d/%2$d</string>
     <string name="round_badge">R%1$d</string>
     <string name="add_loop">ループを追加</string>
     <string name="add_superset">スーパーセットを追加</string>
@@ -560,16 +565,16 @@
     <string name="superset_label">スーパーセット</string>
     <string name="superset_settings">スーパーセットの設定</string>
     <string name="superset_sets_label">セット数</string>
-    <string name="superset_rest_label">各セット後の休憩（秒）</string>
+    <string name="superset_rest_label">各セット後のレスト（秒）</string>
     <plurals name="superset_set_count">
         <item quantity="other">スーパーセット、%dセット</item>
     </plurals>
     <string name="loop_label">ループ</string>
     <string name="loop_settings">ループ設定</string>
-    <string name="loop_rounds">ラウンド数</string>
-    <string name="loop_rest_between_rounds">ラウンド間の休憩 (秒)</string>
-    <string name="loop_rest_format">休憩: %d秒</string>
-    <string name="loop_current_round">ラウンド %1$d/%2$d</string>
+    <string name="loop_rounds">周回数</string>
+    <string name="loop_rest_between_rounds">周間レスト（秒）</string>
+    <string name="loop_rest_format">レスト: %d秒</string>
+    <string name="loop_current_round">周回 %1$d/%2$d</string>
     <string name="loop_empty">種目がまだありません</string>
     <string name="add_exercise_to_loop">種目を追加</string>
     <string name="move_to_loop">ループに移動</string>
@@ -589,7 +594,7 @@
     <string name="interval_list_title">インターバル</string>
     <string name="interval_kind">インターバル</string>
     <string name="interval_empty">インターバルはまだありません</string>
-    <string name="interval_summary_format">%1$d秒/%2$d秒 · %3$d周</string>
+    <string name="interval_summary_format">%1$d秒/%2$d秒 · %3$s</string>
     <string name="new_interval_program">新規インターバル</string>
     <string name="edit_interval_program">インターバルを編集</string>
     <string name="interval_program_name">プログラム名</string>
@@ -617,7 +622,7 @@
     <string name="interval_round_format">周回 %1$d / %2$d</string>
     <string name="interval_exercise_format">種目 %1$d / %2$d</string>
     <string name="interval_next">次</string>
-    <string name="interval_next_round">次のラウンド</string>
+    <string name="interval_next_round">次の周</string>
     <string name="interval_round_complete_format">%d周目完了</string>
     <string name="interval_complete_title">完了</string>
     <string name="interval_ended_title">終了</string>
@@ -631,7 +636,6 @@
     <string name="interval_unsaved_message">ワークアウトの記録が保存されていません。保存せずに戻りますか？</string>
     <string name="interval_unsaved_leave">戻る</string>
     <string name="interval_settings_format">%1$d秒 × %2$s × %3$s</string>
-    <string name="interval_record_rounds_format">%1$d/%2$d周</string>
     <string name="interval_record_complete">完走</string>
     <string name="interval_record_partial">途中終了</string>
     <string name="interval_record_settings_format">ワーク%1$d秒 / レスト%2$d秒 / 周間レスト%3$d秒</string>
@@ -642,8 +646,8 @@
     <string name="share_section_description">プログラムや種目を他の人と共有</string>
     <string name="share_export_title">共有用にエクスポート</string>
     <string name="share_export_description">共有するプログラムや種目を選択</string>
-    <string name="share_import_title">共有JSONファイルをインポート</string>
-    <string name="share_import_description">共有JSONファイルからプログラムや種目をインポート</string>
+    <string name="share_import_title">共有ファイルをインポート</string>
+    <string name="share_import_description">共有してもらったファイルからプログラムや種目を追加します</string>
     <string name="share_export_screen_title">共有エクスポート</string>
     <string name="share_export_preview_title">エクスポートプレビュー</string>
     <string name="share_export_button">エクスポート</string>
@@ -662,7 +666,7 @@
     <string name="share_no_exercises">種目なし</string>
     <string name="share_exercise_auto_included">プログラム/インターバルから自動追加</string>
     <string name="share_ungrouped">グループなし</string>
-    <string name="share_import_dialog_title">共有JSONファイルのインポート</string>
+    <string name="share_import_dialog_title">共有ファイルをインポート</string>
     <string name="share_import_preview_new">新規（追加されます）</string>
     <string name="share_import_preview_exists">既存（スキップされます）</string>
     <string name="share_import_preview_nothing">すべてのデータが既に存在します。追加されるものはありません。</string>
@@ -675,7 +679,7 @@
 
     <string name="import_anomalies_notice">アプリの形式と一致しない項目: %1$d 件。変更せずにインポートされます。</string>
     <string name="db_unavailable_title">トレーニングデータを開けませんでした</string>
-    <string name="db_unavailable_unsupported">このデータベース（バージョン %1$d）は、このバージョンのアプリでは更新できない形式です。データは変更も削除もされていません。</string>
+    <string name="db_unavailable_unsupported">このデータベース（バージョン %1$d）は、より新しいKalimoryのものです。開くにはアプリを更新してください。データは変更も削除もされていません。</string>
     <string name="db_unavailable_open_failed">データベースを開けませんでした。データは削除されていません。</string>
     <string name="db_unavailable_corruption_reported">以前にデータベースの破損が検出されました。破損したファイルのコピーを保存してあります。一部のデータを読み込めない場合があります。</string>
     <string name="db_unavailable_export_hint">データベースファイルをエクスポートして保管してください。アプリのアンインストールやストレージの消去はしないでください。データが失われます。</string>
@@ -822,7 +826,7 @@
     <string name="guide_place_library">種目、プログラム、インターバル、To Do、種目カタログ、そして設定。</string>
     <string name="guide_workout_title">ワークアウトの流れ</string>
     <string name="guide_workout_sets_title">セットごとに</string>
-    <string name="guide_workout_sets">回数を数えるかタイマーを使い、セット間には休憩が入ります。</string>
+    <string name="guide_workout_sets">回数を数えるかタイマーを使い、セット間にはレストが入ります。</string>
     <string name="guide_workout_pause_title">いつでも一時停止</string>
     <string name="guide_workout_pause">リングをタップすると一時停止、もう一度タップで再開します。</string>
     <string name="guide_workout_summary_title">やったことを確認</string>
@@ -844,7 +848,7 @@
     <string name="catalogue_name_taken">%1$s という種目はすでにあります</string>
     <string name="catalogue_start_at">開始の目安 %1$s</string>
     <string name="catalogue_move_on_at">次に進む目安 %1$s</string>
-    <string name="catalogue_rest">セット間の休憩 %1$d 秒</string>
+    <string name="catalogue_rest">セット間のレスト %1$d 秒</string>
     <string name="catalogue_works">主に使う部位</string>
     <string name="catalogue_also">補助</string>
     <string name="catalogue_needs">必要なもの</string>
@@ -910,7 +914,7 @@
     </plurals>
     <string name="theme_system_short">システム</string>
     <plurals name="loop_round_count">
-        <item quantity="other">%d ラウンド</item>
+        <item quantity="other">%d周</item>
     </plurals>
     <string name="crash_report_title">Kalimory が予期せず終了しました</string>
     <string name="crash_report_message">エラーのレポートを共有すると、問題の修正に役立ちます。レポートにはエラーの詳細、アプリのバージョン、端末の機種が含まれ、送信前に内容を確認できます。 外側をタップすると後で見られるよう残ります。</string>
@@ -1093,7 +1097,7 @@
     <string name="csv_issue_required">%1$d行目: 名前、タイプ、または片側/両側がありません</string>
     <string name="csv_issue_type">%1$d行目: タイプ「%2$s」が正しくありません（Dynamic または Isometric）</string>
     <string name="csv_issue_laterality">%1$d行目: 片側/両側「%2$s」が正しくありません（Bilateral または Unilateral）</string>
-    <string name="csv_issue_catalog_id">%1$d行目: catalogId「%2$s」が正しくありません</string>
+    <string name="csv_issue_catalog_id">%1$d行目: カタログのステップ「%2$s」が見つかりません</string>
     <string name="csv_issue_unknown_muscle">%1$d行目: 不明な筋肉「%2$s」</string>
     <string name="csv_issue_text">%1$d行目: %2$s</string>
     <string name="csv_issue_record_columns">%1$d行目: 列が足りません</string>
@@ -1122,9 +1126,9 @@
     <string name="share_issue_name_long">%1$s: 名前が長すぎます（最大 %2$d）</string>
     <string name="share_issue_invalid_type">%1$s: タイプ「%2$s」が正しくありません</string>
     <string name="share_issue_invalid_laterality">%1$s: 片側/両側「%2$s」が正しくありません</string>
-    <string name="share_issue_invalid_catalog">%1$s: catalogId「%2$s」が正しくありません</string>
+    <string name="share_issue_invalid_catalog">%1$s: カタログのステップ「%2$s」が見つかりません</string>
     <string name="share_issue_range">%1$s: %2$sは%3$d〜%4$dにしてください</string>
-    <string name="share_issue_dup_catalog">%1$s: catalogId「%2$s」が重複しています</string>
+    <string name="share_issue_dup_catalog">%1$s: カタログのステップ「%2$s」が重複しています</string>
     <string name="share_issue_unknown_muscle">%1$s: 不明な筋肉「%2$s」</string>
     <string name="share_issue_dup_exercise">%1$s: 種目「%2$s」が重複しています</string>
     <string name="share_issue_dup_program">%1$s: プログラム名「%2$s」が重複しています</string>
@@ -1165,8 +1169,8 @@
     <string name="tour_body_map_how">各筋肉は最近のセットのボリュームで色分けされます。自分で作った種目は、筋肉を選ぶと数えられます。</string>
     <string name="tour_body_map_use">進捗の「ボディマップ」チップから開きます。</string>
     <string name="tour_year_title">1年の表示</string>
-    <string name="tour_year_what">1年の毎日に1マス。セットが多い日ほど濃くなります。</string>
-    <string name="tour_year_how">セットのない日は薄いままなので、空いた日や続いた日がひと目でわかります。</string>
+    <string name="tour_year_what">1年の毎日に1マス。セットが多い日ほど色が強くなります。</string>
+    <string name="tour_year_how">セットのない日は空白のままなので、空いた日や続いた日がひと目でわかります。</string>
     <string name="tour_year_use">進捗から開きます。日または月をタップするとカレンダーで見られます。</string>
     <string name="tour_equipment_title">持っている器具</string>
     <string name="tour_equipment_what">持っている器具のリストです。これをもとに、できるステップだけが提案されます。</string>
@@ -1181,7 +1185,7 @@
     <string name="tour_effort_how">余力をオンにすると、各セットの後にあと何回、またはあとどれくらい続けられたかを記録します。</string>
     <string name="tour_effort_use">設定で余力をオンにします。ウォームアップセットはその日の記録に表示されますが、本番のセットには数えられません。</string>
     <string name="tour_supersets_title">スーパーセット</string>
-    <string name="tour_supersets_what">2つの種目を続けて、1セットずつ行い、ペアごとに休憩します。</string>
+    <string name="tour_supersets_what">2つの種目を続けて、1セットずつ行い、ペアごとにレストします。</string>
     <string name="tour_supersets_how">1つ目の1セット、2つ目の1セットの順に行い、休みます。アプリはペア単位で数えます（セット2/3）。</string>
     <string name="tour_supersets_use">プログラム編集で「スーパーセットを追加」をタップし、種目を2つ選びます。スーパーセットをスワイプすると削除できます。</string>
     <string name="tour_targets_why_title">理由を伝える目標</string>
@@ -1198,10 +1202,10 @@
     <string name="tour_schedules_title">曜日とローテーション</string>
     <string name="tour_schedules_what">トレーニングする曜日にプログラムを予定するか、プログラムを順番に回せます。</string>
     <string name="tour_schedules_how">今日にその日の予定が表示されます。ローテーションは1つ終えると次のプログラムを提案するので、休んだ日があってもずれません。</string>
-    <string name="tour_schedules_use">プログラムで各プログラムのメニューを開き、日を予定またはローテーションに追加を選びます。</string>
-    <string name="tour_widget_title">ウィジェットと休憩タイル</string>
-    <string name="tour_widget_what">ホーム画面のウィジェットで次のワークアウトを開始でき、クイック設定のタイルで休憩タイマーを開始できます。</string>
-    <string name="tour_widget_how">ウィジェットには今日の提案が表示されます。タイルはセット間のいつもの休憩時間でタイマーを開きます。</string>
+    <string name="tour_schedules_use">プログラムで各プログラムのメニューを開き、「曜日を計画」または「ローテーションに追加」を選びます。</string>
+    <string name="tour_widget_title">ウィジェットとレストタイル</string>
+    <string name="tour_widget_what">ホーム画面のウィジェットで次のワークアウトを開始でき、クイック設定のタイルでレストタイマーを開始できます。</string>
+    <string name="tour_widget_how">ウィジェットには今日の提案が表示されます。タイルはセット間のいつものレスト時間でタイマーを開きます。</string>
     <string name="tour_widget_use">ホーム画面のウィジェット一覧からKalimoryのウィジェットを、クイック設定の編集画面からタイルを追加します。</string>
     <string name="tour_import_title">履歴を持ち込む</string>
     <string name="tour_import_what">Strong、Hevy、FitNotesからワークアウトを取り込めます。</string>
@@ -1214,7 +1218,7 @@
     <string name="tour_day_cycles_title">日数サイクル</string>
     <string name="tour_day_cycles_what">週ではなく日数のサイクルでToDoを繰り返せます。たとえば9日ごとです。</string>
     <string name="tour_day_cycles_how">サイクルのどの日にトレーニングするかと、今日がサイクルの何日目かを選びます。「今日」とウィジェットもそれに従います。</string>
-    <string name="tour_day_cycles_use">ToDoを開いて「編集」をタップし、「繰り返し設定」で「日数サイクル」を選びます。</string>
+    <string name="tour_day_cycles_use">ToDoの⋮メニューを開いて「編集」を選び、「繰り返し設定」で「日数サイクル」を選びます。</string>
     <string name="file_unreadable">このファイルを読み込めませんでした</string>
     <string name="backup_failure_invalid">このファイルは有効なKalimoryのバックアップではないか、破損しています。</string>
     <string name="backup_failure_newer">このバックアップは新しいバージョンのKalimoryで作成されました。復元するにはアプリを更新してください。</string>
@@ -1238,8 +1242,8 @@
     </plurals>
     <string name="settings_tap_number">数字をタップしてカウント</string>
     <string name="settings_tap_number_description">回数を自分で数えるとき、大きな数字をタップすると1回増え、長押しすると1回減ります</string>
-    <string name="settings_breathing_guide">休憩中の呼吸ガイド</string>
-    <string name="settings_breathing_guide_description">休憩タイマーのやわらかいリングが広がったり戻ったりして、呼吸を整えます</string>
+    <string name="settings_breathing_guide">レスト中の呼吸ガイド</string>
+    <string name="settings_breathing_guide_description">レストタイマーのやわらかいリングが広がったり戻ったりして、呼吸を整えます</string>
     <string name="workout_leave_title">ワークアウトを終了しますか？</string>
     <string name="workout_options">ワークアウトのオプション</string>
     <string name="save_and_leave_button">保存して終了</string>
@@ -1250,7 +1254,7 @@
     <string name="workout_personal_best">自己ベスト · %1$s（以前は %2$s）</string>
     <string name="workout_of_target">/ %1$s</string>
     <string name="workout_skip_countdown">カウントダウンをスキップ</string>
-    <string name="workout_skip_rest">休憩をスキップ</string>
+    <string name="workout_skip_rest">レストをスキップ</string>
     <string name="workout_finish">終了</string>
     <string name="summary_share">共有</string>
     <string name="workout_change_next">次の種目</string>
@@ -1268,14 +1272,15 @@
     <string name="weekly_review_same">先週と同じ</string>
     <string name="contrast_setting">コントラスト</string>
     <string name="contrast_setting_description">色のコントラスト：標準、中、高</string>
+    <string name="contrast_setting_wallpaper">壁紙の色は端末のコントラスト設定に従います</string>
     <string name="contrast_standard">標準</string>
     <string name="contrast_medium">中</string>
     <string name="contrast_high">高</string>
     <string name="reduce_motion_setting">動きを減らす</string>
     <string name="reduce_motion_description">システム設定にかかわらずアニメーションを止めます</string>
     <string name="tour_new_look_title">新しい見た目</string>
-    <string name="tour_new_look_what">Kalimoryの見た目が新しくなりました。運動は温かな熾火のリング、休憩は涼しい氷河のリング、セットごとにケルンへ石がひとつ積まれます。</string>
-    <string name="tour_new_look_how">トレーニング画面、今日、登る、進捗、ライブラリを、同じデータと機能のまま作り直しました。設定に「コントラスト」と「動きを減らす」が加わりました。</string>
+    <string name="tour_new_look_what">Kalimoryの見た目が新しくなりました。運動は温かな熾火のリング、レストは涼しい氷河のリング、セットごとにケルンへ石がひとつ積まれます。</string>
+    <string name="tour_new_look_how">トレーニング画面、今日、ステップアップ、進捗、ライブラリを、同じデータと機能のまま作り直しました。設定に「コントラスト」と「動きを減らす」が加わりました。</string>
     <string name="tour_new_look_use">トレーニングを開いて、リングが満ちるのを見てみましょう。設定のテーマで「コントラスト」や「動きを減らす」を選べます。</string>
     <string name="catalogue_clear_filters">フィルターを解除</string>
     <string name="body_weight_chart_latest">最新：%1$s %2$s</string>
@@ -1320,7 +1325,7 @@
     <string name="move_up">上へ移動</string>
     <string name="move_down">下へ移動</string>
     <string name="empty_program_body">プログラムは複数の種目を1つのワークアウトにまとめます。</string>
-    <string name="empty_interval_body">インターバルはタイマーで運動と休憩を繰り返します。</string>
+    <string name="empty_interval_body">インターバルはタイマーで運動とレストを繰り返します。</string>
     <string name="empty_todo_title">予定はありません</string>
     <string name="empty_todo_body">何をいつトレーニングするかを追加します。</string>
     <string name="empty_exercise_body">行う種目を追加して記録を始めましょう。</string>

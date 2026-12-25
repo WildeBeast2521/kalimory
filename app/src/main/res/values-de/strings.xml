@@ -17,7 +17,7 @@
     <string name="type">Typ</string>
     <string name="menu">Menü</string>
     <!-- Home Screen -->
-    <string name="home_record">Training aufzeichnen</string>
+    <string name="home_record">Vergangenes Training eintragen</string>
     <string name="home_workout">Training</string>
     <string name="copied_to_clipboard">In Zwischenablage kopiert</string>
     <!-- Create Screen -->
@@ -31,7 +31,7 @@
     <string name="one_sided">Einseitig</string>
     <string name="group_optional">Gruppe (optional)</string>
     <string name="exercise_muscles">Muskeln (optional)</string>
-    <string name="exercise_muscles_hint">Die Körperkarte zählt jeden Satz voll für die Muskeln, die er trainiert, und halb für die, die mithelfen.</string>
+    <string name="exercise_muscles_hint">Die Muskelkarte zählt jeden Satz voll für die Muskeln, die er trainiert, und halb für die, die mithelfen.</string>
     <string name="new_group_name">Neuer Gruppenname</string>
     <string name="no_group">Keine Gruppe</string>
     <string name="create_type">Was hinzufügen</string>
@@ -41,18 +41,18 @@
     <string name="delete_group">Gruppe löschen</string>
     <string name="character_count">%1$d/%2$d</string>
     <!-- Record Screen -->
-    <string name="training_record">Trainingsaufzeichnung</string>
+    <string name="training_record">Vergangenes Training eintragen</string>
     <string name="select_exercise">Übung auswählen</string>
     <string name="select_exercise_please">Übung auswählen</string>
     <string name="select_from_top">Wähle oben aus unter „Übung auswählen“</string>
     <string name="no_records_for_exercise">Keine Aufzeichnungen für diese Übung</string>
+    <string name="no_records_in_period">In diesem Zeitraum ist nichts aufgezeichnet</string>
     <string name="target_display">Ziel: %1$s × %2$s</string>
     <string name="target_display_unilateral">Ziel: %1$s × %2$s (pro Seite)</string>
     <string name="side_values_short">R%1$d L%2$d</string>
     <string name="set_number_format">Satz %d</string>
     <string name="date_format">Datum: %s</string>
     <string name="time_format">Uhrzeit: %s</string>
-    <string name="record_button">Aufzeichnen</string>
     <string name="reps_label">Wiederholungen</string>
     <string name="time_label">Zeit</string>
     <string name="dynamic_type">Wiederholungen</string>
@@ -121,7 +121,7 @@
     <string name="group_renamed">Gruppe umbenannt</string>
     <string name="group_deleted">Gruppe gelöscht</string>
     <string name="export_complete">Export abgeschlossen: %1$s, %2$s, %3$s</string>
-    <string name="export_error">Exportfehler: %s</string>
+    <string name="export_error">Die Datei konnte nicht geschrieben werden. Prüfe den freien Speicher oder wähle einen anderen Ort.</string>
     <string name="import_complete">Import abgeschlossen: %1$s, %2$s, %3$s</string>
     <string name="import_error">Importfehler: %s</string>
     <!-- Workout Screen (if exists) -->
@@ -246,7 +246,7 @@
     <!-- Settings Screen Sections -->
     <string name="section_full_backup">Vollständige Sicherung</string>
     <string name="section_full_backup_description">Übungen, Einträge, Programme, Intervalle und To-dos als JSON-Datei sichern und wiederherstellen. Einstellungen sind nicht enthalten. Für einen Gerätewechsel.</string>
-    <string name="section_partial_data_management">Teilweise Datenverwaltung (CSV)</string>
+    <string name="section_partial_data_management">CSV-Dateien</string>
     <string name="section_partial_data_management_description">Für den Datenaustausch mit anderen Apps und Tabellenkalkulationen.\nGruppen, Übungen und Aufzeichnungen einzeln per CSV austauschen.</string>
     <!-- Legacy key for compatibility -->
     <!-- Favorites -->
@@ -261,11 +261,11 @@
     <!-- Training Days Display -->
     <string name="last_record_short">Letztes: %s</string>
     <!-- Backup Before Import -->
-    <string name="backup_before_import_title">Bestätigung vor Import</string>
+    <string name="backup_before_import_title">Backup vor dem Import</string>
     <string name="backup_before_import_message">Aktuelle Daten sichern?</string>
     <string name="backup_and_continue">Sichern &amp; Fortfahren</string>
     <string name="skip_and_continue">Überspringen &amp; Fortfahren</string>
-    <string name="backup_saved_successfully">Backup im Downloads-Ordner gespeichert</string>
+    <string name="backup_saved_successfully">Backup gespeichert</string>
     <string name="backup_failed">Backup fehlgeschlagen</string>
     <!-- Auto-fill Settings -->
     <string name="settings_prefill_previous">Mit der letzten Einheit beginnen</string>
@@ -345,13 +345,14 @@
     <string name="body_weight_kg_label">Gewicht (kg)</string>
     <string name="body_weight_date_label">Datum</string>
     <string name="body_weight_date_exists">Für dieses Datum gibt es schon ein Gewicht; Speichern ändert es</string>
+    <string name="body_weight_range">Gib ein Gewicht von 1 bis 500 kg ein</string>
     <string name="body_weight_share">Anteil am Körpergewicht</string>
     <string name="body_weight_share_description">Jede Wiederholung zählt diesen Anteil deines Körpergewichts am jeweiligen Tag plus ein eventuelles Zusatzgewicht im Volumen. Leer lassen, um nur das Zusatzgewicht zu zählen.</string>
     <string name="body_weight_not_counted">Tage vor deinem ersten Körpergewicht zählen nicht: %1$d</string>
     <string name="body_weight_none_yet">Es ist noch kein Körpergewicht eingetragen, daher zählt der Körpergewichtsanteil nicht.</string>
     <string name="heaviest_load_per_body_weight">Schwerste Last im Verhältnis zum Körpergewicht</string>
     <string name="csv_export_body_weights_description">Die Liste des Körpergewichts exportieren, Datum und kg</string>
-    <string name="csv_issue_body_weight_percent">Zeile %1$d: Ungültiger bodyWeightPercent „%2$s“</string>
+    <string name="csv_issue_body_weight_percent">Zeile %1$d: Der Anteil des Körpergewichts „%2$s“ muss zwischen 1 und 100 liegen</string>
     <string name="share_issue_body_weight_percent">%1$s: Der Körpergewichtsanteil muss zwischen 1 und 100 liegen, nicht %2$d</string>
     <string name="body_weight_issue_columns">Die Datei braucht eine Datums- und eine Gewichtsspalte</string>
     <!-- 2026-11-11 is an example of an ISO date, not a range of numbers. -->
@@ -388,6 +389,7 @@
     <string name="todo_repeat_cycle">Tageszyklus</string>
     <string name="todo_repeat_cycle_length">Zykluslänge</string>
     <string name="todo_repeat_cycle_days">Tage im Zyklus</string>
+    <string name="todo_repeat_needs_day">Wähle mindestens einen Tag</string>
     <string name="todo_repeat_today_is">Heute ist Tag</string>
     <string name="todo_repeat_today_of">von %1$d</string>
     <string name="unit_days">Tage</string>
@@ -459,6 +461,7 @@
     <string name="discard_changes_message">Deine Änderungen gehen verloren.</string>
     <string name="discard">Verwerfen</string>
     <string name="undo">Rückgängig</string>
+    <string name="item_removed">Entfernt</string>
     <string name="keep_editing">Weiter bearbeiten</string>
     <string name="program_exercises_required">Mindestens eine Übung hinzufügen</string>
     <string name="target_value_label">Ziel</string>
@@ -564,7 +567,7 @@
     <string name="interval_duplicate">Duplizieren</string>
     <string name="interval_delete_program">Intervall löschen</string>
     <string name="interval_delete_program_warning">\"%s\" löschen?</string>
-    <string name="interval_summary_format">%1$ds/%2$ds · %3$d Runden</string>
+    <string name="interval_summary_format">%1$ds/%2$ds · %3$s</string>
     <string name="interval_settings_format">%1$ds × %2$s × %3$s</string>
     <string name="interval_total_time">Geschätzte Zeit</string>
     <string name="interval_get_ready">Mach dich bereit</string>
@@ -588,7 +591,6 @@
     <string name="interval_unsaved_message">Die Trainingsaufzeichnung wurde nicht gespeichert. Ohne Speichern verlassen?</string>
     <string name="interval_unsaved_leave">Verlassen</string>
     <string name="interval_delete_record_confirm">Intervallaufzeichnung für \"%1$s\" (%2$s) löschen?</string>
-    <string name="interval_record_rounds_format">%1$d/%2$d Runden</string>
     <string name="interval_record_settings_format">Training %1$ds / Pause %2$ds / Rundenpause %3$ds</string>
     <string name="interval_record_complete">Abgeschlossen</string>
     <string name="interval_record_partial">Vorzeitig beendet</string>
@@ -597,8 +599,8 @@
     <string name="share_section_description">Programme und Übungen mit anderen teilen</string>
     <string name="share_export_title">Zum Teilen exportieren</string>
     <string name="share_export_description">Programme und Übungen zum Teilen auswählen</string>
-    <string name="share_import_title">Geteilte JSON-Datei importieren</string>
-    <string name="share_import_description">Programme und Übungen aus einer geteilten JSON-Datei importieren</string>
+    <string name="share_import_title">Geteilte Datei importieren</string>
+    <string name="share_import_description">Programme und Übungen aus einer Datei hinzufügen, die jemand mit dir geteilt hat</string>
     <string name="share_export_screen_title">Export zum Teilen</string>
     <string name="share_export_preview_title">Export-Vorschau</string>
     <string name="share_export_button">Exportieren</string>
@@ -617,7 +619,7 @@
     <string name="share_no_exercises">Keine Übungen</string>
     <string name="share_exercise_auto_included">Automatisch aus Programm/Intervall einbezogen</string>
     <string name="share_ungrouped">Ohne Gruppe</string>
-    <string name="share_import_dialog_title">Geteilte JSON-Datei importieren</string>
+    <string name="share_import_dialog_title">Geteilte Datei importieren</string>
     <string name="share_import_preview_new">Neu (wird hinzugefügt)</string>
     <string name="share_import_preview_exists">Bereits vorhanden (wird übersprungen)</string>
     <string name="share_import_preview_nothing">Alle Elemente sind bereits vorhanden. Es wird nichts hinzugefügt.</string>
@@ -630,23 +632,25 @@
     <string name="add_extra_set_confirm">Hinzufügen</string>
     <string name="add_exercise_to_group">Neue Übung zu Gruppe hinzufügen</string>
     <string name="previous_value_label">Vorher</string>
-    <string name="workout_label_start_countdown">Countdown starten</string>
-    <string name="workout_label_interval">Interval setzen</string>
+    <string name="workout_label_start_countdown">Start-Countdown</string>
+    <string name="workout_label_interval">Pause zwischen den Sätzen</string>
     <string name="workout_label_distance">Distanz</string>
     <string name="workout_label_weight">Gewicht</string>
     <string name="workout_label_assistance">Unterstützung</string>
     <string name="unit_cm">cm</string>
     <string name="unit_kg">kg</string>
+    <string name="unit_tonnes">t</string>
     <string name="add_extra_set_button">Weiteren Satz hinzufügen</string>
     <string name="add_extra_set_title">Satz hinzufügen</string>
     <string name="stats_total_minutes_format">%d min</string>
     <string name="legend_weight">Gewicht</string>
     <string name="delete_exercise_confirm_title">\"%s\" löschen?</string>
     <string name="delete_exercise_record_count">Einträge löschen: %d</string>
+    <string name="delete_exercise_kept_sets">Sätze, die im Fortschritt bleiben: %d</string>
     <string name="status_complete">Abgeschlossen</string>
     <string name="import_anomalies_notice">Einträge, die nicht dem Format der App entsprechen: %1$d. Sie werden unverändert importiert.</string>
     <string name="db_unavailable_title">Deine Trainingsdaten konnten nicht geöffnet werden</string>
-    <string name="db_unavailable_unsupported">Diese Datenbank (Version %1$d) stammt aus einer App-Version, die dieser Build nicht aktualisieren kann. Es wurde nichts geändert oder gelöscht.</string>
+    <string name="db_unavailable_unsupported">Diese Datenbank (Version %1$d) stammt aus einer neueren Version von Kalimory. Aktualisiere die App, um sie zu öffnen. Es wurde nichts geändert oder gelöscht.</string>
     <string name="db_unavailable_open_failed">Die Datenbank konnte nicht geöffnet werden. Es wurde nichts gelöscht.</string>
     <string name="db_unavailable_corruption_reported">Die Datenbank hat zuvor eine Beschädigung gemeldet. Eine Kopie der beschädigten Dateien wurde aufbewahrt. Einige Daten lassen sich eventuell nicht laden.</string>
     <string name="db_unavailable_export_hint">Exportiere die Datenbankdateien und bewahre sie sicher auf. Deinstalliere die App nicht und lösche nicht ihren Speicher, sonst gehen die Daten verloren.</string>
@@ -781,7 +785,7 @@
     <string name="guide_add_exercise">Erste Übung hinzufügen</string>
     <string name="guide_go_to_today">Zu „Heute“</string>
     <string name="placement_title">Wo stehst du gerade?</string>
-    <string name="placement_body">Gib deinen besten Satz für die Übungen ein, die du möchtest. Wenn du noch keinen schaffst, wähle Noch nicht, dann wird der leichteste Schritt hinzugefügt. Eine Zeile mit 0 fügt nichts hinzu, und du kannst später alles ändern.</string>
+    <string name="placement_body">Gib deinen besten Satz für die Übungen ein, die du möchtest. Wenn du noch keinen schaffst, wähle Noch nicht, dann wird die leichteste Stufe hinzugefügt. Eine Zeile mit 0 fügt nichts hinzu, und du kannst später alles ändern.</string>
     <string name="placement_not_yet">Noch nicht</string>
     <string name="placement_push">Liegestütze in einem Satz</string>
     <string name="placement_pull">Klimmzüge in einem Satz</string>
@@ -1117,7 +1121,7 @@
     <string name="csv_issue_required">Zeile %1$d: Name, Typ oder Seitigkeit fehlt</string>
     <string name="csv_issue_type">Zeile %1$d: Ungültiger Typ „%2$s“ (muss Dynamic oder Isometric sein)</string>
     <string name="csv_issue_laterality">Zeile %1$d: Ungültige Seitigkeit „%2$s“ (muss Bilateral oder Unilateral sein)</string>
-    <string name="csv_issue_catalog_id">Zeile %1$d: Ungültige catalogId „%2$s“</string>
+    <string name="csv_issue_catalog_id">Zeile %1$d: Die Katalogstufe „%2$s“ ist unbekannt</string>
     <string name="csv_issue_unknown_muscle">Zeile %1$d: Unbekannter Muskel „%2$s“</string>
     <string name="csv_issue_text">Zeile %1$d: %2$s</string>
     <string name="csv_issue_record_columns">Zeile %1$d: Zu wenige Spalten</string>
@@ -1135,7 +1139,7 @@
     <string name="csv_skip_exists">„%1$s“ (gibt es schon)</string>
     <string name="csv_skip_exists_link">„%1$s“ (gibt es schon; die Katalogverknüpfung bleibt unverändert)</string>
     <string name="csv_skip_mismatch">„%1$s“ (Seitigkeit abweichend: vorhanden %2$s, Datei %3$s)</string>
-    <string name="csv_skip_no_link">„%1$s“ (ohne Katalogverknüpfung hinzugefügt: Dieser Schritt ist schon verknüpft)</string>
+    <string name="csv_skip_no_link">„%1$s“ (ohne Katalogverknüpfung hinzugefügt: Diese Stufe ist schon verknüpft)</string>
     <string name="csv_skip_record">„%1$s“ – %2$s %3$s, Satz %4$d (gibt es schon)</string>
     <string name="share_issue_version">Nicht unterstützte Formatversion: %1$d</string>
     <string name="share_issue_export_type">Ungültiger Exporttyp: %1$s</string>
@@ -1146,9 +1150,9 @@
     <string name="share_issue_name_long">%1$s: Der Name ist zu lang (höchstens %2$d)</string>
     <string name="share_issue_invalid_type">%1$s: Ungültiger Typ „%2$s“</string>
     <string name="share_issue_invalid_laterality">%1$s: Ungültige Seitigkeit „%2$s“</string>
-    <string name="share_issue_invalid_catalog">%1$s: Ungültige catalogId „%2$s“</string>
+    <string name="share_issue_invalid_catalog">%1$s: Die Katalogstufe „%2$s“ ist unbekannt</string>
     <string name="share_issue_range">%1$s: %2$s muss zwischen %3$d und %4$d liegen</string>
-    <string name="share_issue_dup_catalog">%1$s: Die catalogId „%2$s“ kommt doppelt vor</string>
+    <string name="share_issue_dup_catalog">%1$s: Die Katalogstufe „%2$s“ kommt doppelt vor</string>
     <string name="share_issue_unknown_muscle">%1$s: Unbekannter Muskel „%2$s“</string>
     <string name="share_issue_dup_exercise">%1$s: Die Übung „%2$s“ kommt doppelt vor</string>
     <string name="share_issue_dup_program">%1$s: Der Programmname „%2$s“ kommt doppelt vor</string>
@@ -1189,8 +1193,8 @@
     <string name="tour_body_map_how">Jeder Muskel ist nach dem Volumen deiner letzten Sätze gefärbt. Eigene Übungen zählen, sobald du ihre Muskeln wählst.</string>
     <string name="tour_body_map_use">Öffne sie unter Fortschritt mit dem Chip Muskelkarte.</string>
     <string name="tour_year_title">Jahresansicht</string>
-    <string name="tour_year_what">Ein Quadrat für jeden Tag des Jahres, dunkler an Tagen mit mehr Sätzen.</string>
-    <string name="tour_year_how">Ein Tag ohne Sätze bleibt hell, so siehst du Lücken und Serien auf einen Blick.</string>
+    <string name="tour_year_what">Ein Quadrat für jeden Tag des Jahres, kräftiger gefärbt an Tagen mit mehr Sätzen.</string>
+    <string name="tour_year_how">Ein Tag ohne Sätze bleibt leer, so siehst du Lücken und Serien auf einen Blick.</string>
     <string name="tour_year_use">Öffne sie unter Fortschritt. Tippe auf einen Tag oder einen Monat, um ihn im Kalender zu sehen.</string>
     <string name="tour_equipment_title">Was ich besitze</string>
     <string name="tour_equipment_what">Eine Liste deiner Ausrüstung, damit die App nur Stufen vorschlägt, die du machen kannst.</string>
@@ -1240,7 +1244,7 @@
     <string name="tour_day_cycles_title">Tageszyklen</string>
     <string name="tour_day_cycles_what">Wiederhole ein To-do in einem Zyklus aus Tagen statt in der Woche, zum Beispiel alle 9 Tage.</string>
     <string name="tour_day_cycles_how">Wähle, an welchen Tagen des Zyklus du trainierst und welcher Tag heute ist. Heute und das Widget folgen dem Zyklus.</string>
-    <string name="tour_day_cycles_use">Öffne ein To-do, tippe auf Bearbeiten und wähle unter Wiederholen den Tageszyklus.</string>
+    <string name="tour_day_cycles_use">Öffne das ⋮-Menü eines To-dos, wähle Bearbeiten und dann unter Wiederholen den Tageszyklus.</string>
     <string name="file_unreadable">Diese Datei konnte nicht gelesen werden</string>
     <string name="backup_failure_invalid">Diese Datei ist keine gültige Kalimory-Sicherung oder sie ist beschädigt.</string>
     <string name="backup_failure_newer">Diese Sicherung stammt aus einer neueren Version von Kalimory. Aktualisiere die App, um sie wiederherzustellen.</string>
@@ -1289,13 +1293,14 @@
     <string name="library_group_app">App</string>
     <string name="exercise_add_to_program">Zu Programm hinzufügen</string>
     <string name="exercise_notes">Notizen</string>
-    <string name="progressions_ready_heading">Bereit für den nächsten Schritt (%1$d)</string>
+    <string name="progressions_ready_heading">Bereit für die nächste Stufe (%1$d)</string>
     <string name="weekly_review_days_label">Tage</string>
     <string name="weekly_review_more" tools:ignore="PluralsCandidate">%1$d mehr als letzte Woche</string>
     <string name="weekly_review_fewer" tools:ignore="PluralsCandidate">%1$d weniger als letzte Woche</string>
     <string name="weekly_review_same">Wie letzte Woche</string>
     <string name="contrast_setting">Kontrast</string>
     <string name="contrast_setting_description">Farbkontrast: Standard, Mittel oder Hoch</string>
+    <string name="contrast_setting_wallpaper">Hintergrundfarben folgen der Kontrasteinstellung des Telefons</string>
     <string name="contrast_standard">Standard</string>
     <string name="contrast_medium">Mittel</string>
     <string name="contrast_high">Hoch</string>

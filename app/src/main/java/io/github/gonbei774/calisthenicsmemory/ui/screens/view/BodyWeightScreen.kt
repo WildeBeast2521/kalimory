@@ -1,5 +1,10 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.view
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalDestructiveButton
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.PastDates
 import io.github.gonbei774.calisthenicsmemory.ui.theme.enterStagger
 import io.github.gonbei774.calisthenicsmemory.ui.design.space.KalSpace
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.NumberStepButton
@@ -180,6 +185,7 @@ internal fun BodyWeightContent(
             weights = weights,
             today = today,
             onDismiss = { editingId = null },
+            onDelete = { delete(it); editingId = null },
             onSave = { date, grams -> onSave(date, grams, editing); editingId = null },
         )
     }
@@ -216,7 +222,7 @@ private fun BodyWeightRow(entry: BodyWeight, date: String, onEdit: () -> Unit, o
 /** Date and weight of one entry. A date that already has an entry is said so: saving then changes that entry. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun BodyWeightDialog(editing: BodyWeight?, weights: List<BodyWeight>, today: LocalDate, onDismiss: () -> Unit, onSave: (LocalDate, Int) -> Unit) {
+internal fun BodyWeightDialog(editing: BodyWeight?, weights: List<BodyWeight>, today: LocalDate, onDismiss: () -> Unit, onDelete: (BodyWeight) -> Unit, onSave: (LocalDate, Int) -> Unit) {
     val locale = LocalConfiguration.current.locales[0]
     var date by rememberSaveable { mutableStateOf(editing?.date ?: today.toString()) }
     var text by rememberSaveable { mutableStateOf(editing?.weightG?.let { kgText(it) } ?: "") }
@@ -229,7 +235,8 @@ internal fun BodyWeightDialog(editing: BodyWeight?, weights: List<BodyWeight>, t
         onDismiss = onDismiss,
         title = stringResource(if (editing == null) R.string.body_weight_add else R.string.body_weight_edit),
     ) {
-        Column(Modifier.keyboardInsets(), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+        // Scrolls: with Delete, Save is below the edge of a small screen.
+        Column(Modifier.keyboardInsets().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
             Text(stringResource(R.string.body_weight_date_label), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
             KalOutlinedButton(formatDate(LocalDate.parse(date), locale), { picking = true }, modifier = Modifier.fillMaxWidth())
             // A field with steps of 0.1 kg either side; an empty one starts from the latest entry (docs/ux.md).
@@ -240,6 +247,7 @@ internal fun BodyWeightDialog(editing: BodyWeight?, weights: List<BodyWeight>, t
             }
             val fieldLabel = stringResource(R.string.body_weight_kg_label)
             val isError = text.isNotBlank() && grams == null
+            val rangeText = stringResource(R.string.body_weight_range)
             val accent = if (isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
             StepperPill(
                 minHeight = KalSpace.barHeight,
@@ -249,7 +257,7 @@ internal fun BodyWeightDialog(editing: BodyWeight?, weights: List<BodyWeight>, t
                 BasicTextField(
                     value = text,
                     onValueChange = { text = it.replace(',', '.') },
-                    modifier = Modifier.weight(1f).semantics { if (isError) error(fieldLabel) },
+                    modifier = Modifier.weight(1f).semantics { if (isError) error(rangeText) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     textStyle = MaterialTheme.typography.headlineMedium.copy(color = accent, textAlign = TextAlign.Center),
@@ -263,7 +271,10 @@ internal fun BodyWeightDialog(editing: BodyWeight?, weights: List<BodyWeight>, t
                     },
                 )
             }
+            if (isError) Text(rangeText, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
             if (taken) Text(stringResource(R.string.body_weight_date_exists), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            // The same delete as swiping the row, for a keyboard, a switch or TalkBack.
+            if (editing != null) KalDestructiveButton(stringResource(R.string.delete), { onDelete(editing) }, modifier = Modifier.fillMaxWidth(), icon = AppIcons.Delete)
             Row(Modifier.fillMaxWidth().padding(bottom = Spacing.l), horizontalArrangement = Arrangement.spacedBy(Spacing.s, Alignment.End)) {
                 KalOutlinedButton(stringResource(R.string.cancel), onDismiss)
                 KalButton(stringResource(R.string.save), { grams?.let { onSave(LocalDate.parse(date), it) } }, enabled = grams != null)
@@ -272,7 +283,7 @@ internal fun BodyWeightDialog(editing: BodyWeight?, weights: List<BodyWeight>, t
     }
 
     if (picking) {
-        val state = rememberDatePickerState(initialSelectedDateMillis = LocalDate.parse(date).toEpochDay() * 86_400_000)
+        val state = rememberDatePickerState(initialSelectedDateMillis = LocalDate.parse(date).toEpochDay() * 86_400_000, selectableDates = PastDates(today))
         DatePickerDialog(
             onDismissRequest = { picking = false },
             confirmButton = {
@@ -287,6 +298,14 @@ internal fun BodyWeightDialog(editing: BodyWeight?, weights: List<BodyWeight>, t
 }
 
 private val CHART_HEIGHT = 160.dp
+
+/** Where each of the sorted [dates] sits from 0 to 1, by time; evenly spaced when one of them cannot be read. */
+internal fun datePositions(dates: List<String>): List<Float> {
+    val days = dates.mapNotNull { runCatching { LocalDate.parse(it).toEpochDay() }.getOrNull() }
+        .takeIf { it.size == dates.size } ?: dates.indices.map { it.toLong() }
+    val span = (days.max() - days.min()).coerceAtLeast(1)
+    return days.map { (it - days.min()).toFloat() / span }
+}
 
 /**
  * Body weight over time (docs/ux.md): the entries as points with a line, and a dashed
@@ -307,8 +326,9 @@ private fun BodyWeightChart(entries: List<BodyWeight>) {
         val values = entries.map { it.weightG }
         val low = values.min()
         val span = (values.max() - low).coerceAtLeast(1000).toFloat()
+        val at = remember(entries) { datePositions(entries.map { it.date }) }
         fun points(of: List<Float>, mark: ChartMark, label: (Int) -> String?) =
-            of.mapIndexed { i, grams -> ChartPoint(i.toFloat() / (of.size - 1).coerceAtLeast(1), (grams - low) / span, label(i), mark) }
+            of.mapIndexed { i, grams -> ChartPoint(at[i], (grams - low) / span, label(i), mark) }
         val dates = entries.map { runCatching { axisDate(LocalDate.parse(it.date)) }.getOrDefault(it.date) }
         Chart(
             Modifier.fillMaxWidth().height(CHART_HEIGHT),

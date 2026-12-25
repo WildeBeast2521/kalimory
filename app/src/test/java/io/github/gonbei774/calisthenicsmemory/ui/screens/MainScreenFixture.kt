@@ -22,6 +22,7 @@ import io.github.gonbei774.calisthenicsmemory.data.TodoTask
 import io.github.gonbei774.calisthenicsmemory.data.TrainingRecord
 import io.github.gonbei774.calisthenicsmemory.ui.navigation.PRIMARY_NAVIGATION_BAR_TAG
 import io.github.gonbei774.calisthenicsmemory.util.AppClock
+import io.github.gonbei774.calisthenicsmemory.forgetDatabase
 import kotlinx.coroutines.runBlocking
 import org.junit.Rule
 import org.junit.Test
@@ -64,7 +65,7 @@ internal object MainScreenFixture {
         }
 
         override fun after() {
-            AppDatabase.closeForRestore()
+            forgetDatabase()
             AppClock.fixed = null
             TimeZone.setDefault(zone)
         }

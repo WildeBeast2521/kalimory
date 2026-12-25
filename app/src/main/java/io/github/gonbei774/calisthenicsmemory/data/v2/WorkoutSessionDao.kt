@@ -92,8 +92,8 @@ interface WorkoutSessionDao {
     suspend fun legacyTrainingRecordIds(): List<Long>
 
     /**
-     * Completed v2 sets that are not copies of legacy records and whose exercise still
-     * exists, for [CompatibilityHistory].
+     * Completed v2 sets that are not copies of legacy records, for [CompatibilityHistory]. Sets of an
+     * exercise deleted since are included, under the name they were saved with.
      */
     @Query(
         """
@@ -101,11 +101,11 @@ interface WorkoutSessionDao {
                t.orderIndex, t.side, t.repetitions, t.durationMillis, t.distanceCm, t.addedWeightGrams,
                t.assistanceGrams, t.completedAtEpochMillis, s.startedAtEpochMillis AS sessionStartedAtEpochMillis,
                s.comment AS sessionComment, s.id AS workoutSessionId, e.orderIndex AS sessionExerciseOrderIndex,
-               t.roundNumber, t.isWarmUp, t.effortLeft
+               t.roundNumber, t.isWarmUp, t.effortLeft, e.exerciseNameSnapshot
         FROM set_entries t
         JOIN session_exercises e ON e.id = t.sessionExerciseId
         JOIN workout_sessions s ON s.id = e.workoutSessionId
-        WHERE t.legacyTrainingRecordId IS NULL AND t.status = 'COMPLETED' AND e.exerciseId IS NOT NULL
+        WHERE t.legacyTrainingRecordId IS NULL AND t.status = 'COMPLETED'
           AND s.sourceType <> 'INTERVAL_TEMPLATE'
         ORDER BY s.startedAtEpochMillis, e.orderIndex, t.orderIndex
         """
@@ -119,16 +119,43 @@ interface WorkoutSessionDao {
                t.orderIndex, t.side, t.repetitions, t.durationMillis, t.distanceCm, t.addedWeightGrams,
                t.assistanceGrams, t.completedAtEpochMillis, s.startedAtEpochMillis AS sessionStartedAtEpochMillis,
                s.comment AS sessionComment, s.id AS workoutSessionId, e.orderIndex AS sessionExerciseOrderIndex,
-               t.roundNumber, t.isWarmUp, t.effortLeft
+               t.roundNumber, t.isWarmUp, t.effortLeft, e.exerciseNameSnapshot
         FROM set_entries t
         JOIN session_exercises e ON e.id = t.sessionExerciseId
         JOIN workout_sessions s ON s.id = e.workoutSessionId
-        WHERE t.legacyTrainingRecordId IS NULL AND t.status = 'COMPLETED' AND e.exerciseId IS NOT NULL
+        WHERE t.legacyTrainingRecordId IS NULL AND t.status = 'COMPLETED'
           AND s.sourceType <> 'INTERVAL_TEMPLATE'
         ORDER BY s.startedAtEpochMillis, e.orderIndex, t.orderIndex
         """
     )
     fun observeV2OnlyHistoryRows(): Flow<List<V2HistoryRow>>
+
+    /** The exercises that sets in [v2OnlyHistoryRows] name and the library no longer has. */
+    @Query(
+        """
+        SELECT DISTINCT e.exerciseNameSnapshot AS name, e.exerciseKindSnapshot AS kind, e.lateralitySnapshot AS laterality
+        FROM session_exercises e
+        JOIN workout_sessions s ON s.id = e.workoutSessionId
+        WHERE e.exerciseId IS NULL AND s.sourceType <> 'INTERVAL_TEMPLATE'
+          AND EXISTS (SELECT 1 FROM set_entries t WHERE t.sessionExerciseId = e.id AND t.legacyTrainingRecordId IS NULL AND t.status = 'COMPLETED')
+        """
+    )
+    fun observeDeletedExercises(): Flow<List<DeletedExercise>>
+
+    /** How many sets of [exerciseId] stay in Progress when it is deleted: a set done right and left counts once. */
+    @Query(
+        """
+        SELECT COUNT(*) FROM (
+            SELECT DISTINCT t.sessionExerciseId, t.roundNumber, t.setNumber
+            FROM set_entries t
+            JOIN session_exercises e ON e.id = t.sessionExerciseId
+            JOIN workout_sessions s ON s.id = e.workoutSessionId
+            WHERE t.legacyTrainingRecordId IS NULL AND t.status = 'COMPLETED' AND e.exerciseId = :exerciseId
+              AND s.sourceType <> 'INTERVAL_TEMPLATE'
+        )
+        """
+    )
+    suspend fun countV2OnlySets(exerciseId: Long): Int
 
     /** Interval workouts with their exercises and sets, for [IntervalHistory]; re-emitted on change. */
     @Query(
@@ -153,7 +180,7 @@ interface WorkoutSessionDao {
                t.orderIndex, t.side, t.repetitions, t.durationMillis, t.distanceCm, t.addedWeightGrams,
                t.assistanceGrams, t.completedAtEpochMillis, s.startedAtEpochMillis AS sessionStartedAtEpochMillis,
                s.comment AS sessionComment, s.id AS workoutSessionId, e.orderIndex AS sessionExerciseOrderIndex,
-               t.roundNumber, t.isWarmUp, t.effortLeft
+               t.roundNumber, t.isWarmUp, t.effortLeft, e.exerciseNameSnapshot
         FROM set_entries t
         JOIN session_exercises e ON e.id = t.sessionExerciseId
         JOIN workout_sessions s ON s.id = e.workoutSessionId

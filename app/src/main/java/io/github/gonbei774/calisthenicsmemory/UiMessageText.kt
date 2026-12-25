@@ -44,9 +44,9 @@ fun UiMessage.toMessageString(): String {
             countText(R.plurals.exercise_count, exerciseCount),
             countText(R.plurals.set_count, setCount),
         )
-        is UiMessage.ExportError -> stringResource(R.string.export_error, errorMessage)
+        is UiMessage.ExportError -> stringResource(R.string.export_error)
         is UiMessage.ImportError -> stringResource(R.string.import_error, errorMessage)
-        is UiMessage.CsvExportSuccess -> stringResource(R.string.csv_export_success, type, countText(R.plurals.count_items, count))
+        is UiMessage.CsvExportSuccess -> stringResource(R.string.csv_export_success, stringResource(type), countText(R.plurals.count_items, count))
         is UiMessage.CsvTemplateExported -> stringResource(R.string.csv_template_exported, countText(R.plurals.exercise_count, exerciseCount))
         is UiMessage.CsvEmpty -> stringResource(R.string.csv_empty)
         is UiMessage.CsvImportSuccess -> stringResource(R.string.csv_import_success, countText(R.plurals.count_records, successCount))

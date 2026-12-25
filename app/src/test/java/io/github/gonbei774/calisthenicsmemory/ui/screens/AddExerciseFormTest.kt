@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -8,8 +9,9 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.onLast
-import androidx.compose.ui.test.onAllNodesWithContentDescription
 import android.app.Application
+import android.os.Looper
+import org.robolectric.Shadows.shadowOf
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
@@ -89,12 +91,9 @@ class AddExerciseFormTest {
 
     @Test fun `the rest field steps from blank to zero, then by five, and back to blank`() {
         open()
-        val more = "One more"
-        val fewer = "One fewer"
-        // The rest stepper is the one before the last on the form: the share of body weight comes after it.
-        fun nextToLast(description: String) = compose.onAllNodesWithContentDescription(description).let { it[it.fetchSemanticsNodes().size - 2] }
-        fun restMore() = nextToLast(more)
-        fun restFewer() = nextToLast(fewer)
+        // The only stepper of the form that steps by more than one.
+        fun restMore() = compose.onNodeWithContentDescription("Increase")
+        fun restFewer() = compose.onNodeWithContentDescription("Decrease")
         restMore().performScrollTo().performClick()
         compose.onNodeWithText("0").assertExists()
         restMore().performClick()
@@ -199,6 +198,8 @@ class AddExerciseFormTest {
         var saved = runBlocking { db.exerciseDao().getExerciseByNameAndType("Shared push-up", "Dynamic") }
         while (saved == null && System.currentTimeMillis() < deadline) {
             Thread.sleep(100)
+            // The save resumes on the main thread between its reads and its write.
+            shadowOf(Looper.getMainLooper()).idle()
             saved = runBlocking { db.exerciseDao().getExerciseByNameAndType("Shared push-up", "Dynamic") }
         }
         assertEquals(65, saved?.bodyWeightPercent)

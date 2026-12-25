@@ -1,5 +1,8 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.view
 
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalTonalButton
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.PastDates
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.layout.Column
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.expandVertically
@@ -60,7 +63,10 @@ fun RecordListView(
     onSessionLongPress: (SessionInfo) -> Unit,
     onDeleteClick: (SessionInfo) -> Unit,
     onIntervalEditClick: (RecordItem.Interval) -> Unit,
-    onIntervalDeleteClick: (RecordItem.Interval) -> Unit
+    onIntervalDeleteClick: (RecordItem.Interval) -> Unit,
+    // With [items] empty: there are records, only not in the chosen period.
+    hasOutsidePeriod: Boolean = false,
+    onShowAll: () -> Unit = {},
 ) {
     val firstDay = firstDayOfWeek()
     val today = rememberToday()
@@ -86,7 +92,16 @@ fun RecordListView(
         }
     }
 
-    if (items.isEmpty() && selectedExerciseFilter == null) {
+    if (items.isEmpty() && hasOutsidePeriod) {
+        Column(
+            Modifier.fillMaxSize().padding(Spacing.xl),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(Spacing.m, Alignment.CenterVertically),
+        ) {
+            Text(stringResource(R.string.no_records_in_period), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            KalTonalButton(stringResource(R.string.show_all), onShowAll)
+        }
+    } else if (items.isEmpty() && selectedExerciseFilter == null) {
         Box(
             modifier = Modifier.fillMaxSize(),
             contentAlignment = Alignment.Center
@@ -300,11 +315,7 @@ fun IntervalRecordCard(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = stringResource(
-                                R.string.interval_record_rounds_format,
-                                record.completedRounds,
-                                record.rounds
-                            ),
+                            text = pluralStringResource(R.plurals.interval_rounds_progress, record.rounds, record.completedRounds, record.rounds),
                             style = MaterialTheme.typography.bodyLarge,
                             fontWeight = FontWeight.Bold,
                             color = if (isFullCompletion) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
@@ -437,7 +448,7 @@ fun IntervalRecordEditDialog(
         Column(Modifier.keyboardInsets(), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
                 KalOutlinedButton(stringResource(R.string.date_format, formatStoredDate(editDate, androidx.compose.ui.platform.LocalConfiguration.current.locales[0])), { showDatePicker = true }, modifier = Modifier.fillMaxWidth())
 
-                KalOutlinedButton(stringResource(R.string.time_format, editTime), { showTimePicker = true }, modifier = Modifier.fillMaxWidth())
+                KalOutlinedButton(stringResource(R.string.time_format, formatStoredTime(LocalContext.current, editTime)), { showTimePicker = true }, modifier = Modifier.fillMaxWidth())
 
                 OutlinedTextField(
                     value = editComment,
@@ -473,7 +484,8 @@ fun IntervalRecordEditDialog(
         }
 
         val datePickerState = rememberDatePickerState(
-            initialSelectedDateMillis = currentDate.toEpochDay() * 86400000
+            initialSelectedDateMillis = currentDate.toEpochDay() * 86400000,
+            selectableDates = PastDates(),
         )
 
         DatePickerDialog(
@@ -506,7 +518,7 @@ fun IntervalRecordEditDialog(
         val timePickerState = rememberTimePickerState(
             initialHour = currentTime.hour,
             initialMinute = currentTime.minute,
-            is24Hour = true
+            is24Hour = android.text.format.DateFormat.is24HourFormat(LocalContext.current)
         )
 
         AlertDialog(

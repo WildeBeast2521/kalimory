@@ -1,5 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalButton
 
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
@@ -107,6 +109,9 @@ fun BackupScreen(
         autoResult = null
     }
 
+    // Read here, not in the launcher callback: a resource looked up later could be in the wrong language.
+    val unreadableText = stringResource(R.string.file_unreadable)
+
     val exportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("application/json")
     ) { uri: Uri? ->
@@ -125,12 +130,12 @@ fun BackupScreen(
                         val summary = result.value.summary
                         viewModel.showSnackbar(UiMessage.ExportComplete(summary.groups, summary.exercises, summary.sets))
                     }
-                    is BackupResult.Failure -> viewModel.showSnackbar(UiMessage.ExportError(result.message))
+                    is BackupResult.Failure -> viewModel.showSnackbar(UiMessage.ExportError)
                 }
             } catch (_: CancellationException) {
                 // Cancellation is not a failed export.
             } catch (e: IOException) {
-                viewModel.showSnackbar(UiMessage.ExportError(e.message ?: ""))
+                viewModel.showSnackbar(UiMessage.ExportError)
             } finally {
                 isLoading = false
             }
@@ -225,7 +230,7 @@ fun BackupScreen(
             } catch (e: BackupSizeLimitException) {
                 viewModel.showSnackbar(UiMessage.FileTooLarge(BackupFileIo.MAX_BACKUP_BYTES / (1024 * 1024)))
             } catch (e: IOException) {
-                viewModel.showSnackbar(UiMessage.ImportError(e.message ?: ""))
+                viewModel.showSnackbar(UiMessage.ImportError(unreadableText))
             } finally {
                 isLoading = false
             }
@@ -351,7 +356,7 @@ fun BackupScreen(
             },
             text = {
                 Column(
-                    modifier = Modifier
+                    modifier = Modifier.verticalScroll(rememberScrollState())
                         .fillMaxWidth()
                         .padding(horizontal = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp)
@@ -517,7 +522,7 @@ fun BackupScreen(
                 )
             },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(modifier = Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
                         text = stringResource(R.string.existing_data_will_be_deleted),
                         style = MaterialTheme.typography.bodyLarge

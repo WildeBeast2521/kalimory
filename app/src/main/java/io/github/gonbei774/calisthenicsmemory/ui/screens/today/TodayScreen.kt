@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.today
 
+import io.github.gonbei774.calisthenicsmemory.data.v2.setsPerDate
 import io.github.gonbei774.calisthenicsmemory.data.canStart
 import io.github.gonbei774.calisthenicsmemory.ui.navigation.MenuScrim
 import io.github.gonbei774.calisthenicsmemory.ui.navigation.LocalMenuScrim
@@ -165,8 +166,13 @@ fun TodayScreen(
         trainedDays(history.map { it.date } + intervalHistory.map { it.record.date })
     }
     val doneToday = remember(history, today) { TodayModel.doneOn(history, today) }
+    val intervalsToday = remember(intervalHistory, today) { intervalHistory.filter { it.record.date == today.toString() }.sortedBy { it.record.time } }
+    val setsByDate = remember(history, intervalHistory) { setsPerDate(history, intervalHistory) }
+    val setsToday = setsByDate[today.toString()] ?: 0
+    // With the exercises deleted since, whose sets today still count.
+    val historyExercises by viewModel.historyExercises.collectAsState()
     val programSummaries = rememberProgramSummaries(viewModel, programs, exercises)
-    val exercisesById = remember(exercises) { exercises.associateBy { it.id } }
+    val exercisesById = remember(historyExercises) { historyExercises.associateBy { it.id } }
     val workoutLabel = stringResource(R.string.home_workout)
     val repsUnit = stringResource(R.string.unit_reps)
     val repUnit = stringResource(R.string.unit_rep)
@@ -263,10 +269,7 @@ fun TodayScreen(
         val weekSummary = weekSummaryText(trainedThisWeek, goal)
         Column {
             val plannedDays = remember(week, todoTasks) { TodayModel.plannedDays(week, todoTasks) }
-            val setsPerDay = remember(history, week) {
-                history.filter { it.countsAsWork }.groupingBy { runCatching { LocalDate.parse(it.date) }.getOrNull() }.eachCount()
-                    .mapNotNull { (d, n) -> d?.let { it to n } }.toMap()
-            }
+            val setsPerDay = remember(setsByDate, week) { week.associateWith { setsByDate[it.toString()] ?: 0 } }
             WeekStrip(week, trainedDays, today, locale, weekSummary, onDayClick = onOpenDay, planned = plannedDays, sets = setsPerDay)
             Spacer(Modifier.height(Spacing.s))
             val reached = goal != null && trainedThisWeek >= goal
@@ -299,10 +302,8 @@ fun TodayScreen(
                     rungs = it.exercises, secondaryLabel = startSheetLabel, onSecondary = { showStartSheet = true },
                 )
             }
-            doneToday.isNotEmpty() && rotationItems.isEmpty() -> {
-                val n = doneToday.flatMap { it.second }.count { it.countsAsWork }
-                AllDoneCard(n, pluralStringResource(R.plurals.set_count, n, n))
-            }
+            (doneToday.isNotEmpty() || intervalsToday.isNotEmpty()) && rotationItems.isEmpty() ->
+                AllDoneCard(setsToday, pluralStringResource(R.plurals.set_count, setsToday, setsToday))
             else -> HeroCard(
                 stringResource(R.string.today_nothing_planned), stringResource(R.string.today_start_workout), stringResource(R.string.today_start_workout_detail),
                 stringResource(R.string.today_start), AppIcons.Workout, onClick = { showStartSheet = true },
@@ -349,14 +350,17 @@ fun TodayScreen(
         }
 
         // What was done today, as chalk tallies.
-        if (doneToday.isNotEmpty()) Section(stringResource(R.string.today_done_title), onOpenHistory, stringResource(R.string.today_see_progress)) {
+        if (doneToday.isNotEmpty() || intervalsToday.isNotEmpty()) Section(stringResource(R.string.today_done_title), onOpenHistory, stringResource(R.string.today_see_progress)) {
             // Long-press copies a plain-text summary, as the old dashboard card did.
             val clipboard = LocalClipboardManager.current
             val resources = androidx.compose.ui.platform.LocalResources.current
-            val summary = remember(doneToday, exercises, resources) {
-                formatRecordsForClipboard(doneToday.flatMap { it.second }, exercises) { right, left ->
-                    resources.getString(R.string.side_values_short, right, left)
-                }
+            val summary = remember(doneToday, intervalsToday, historyExercises, resources) {
+                val workouts = formatRecordsForClipboard(
+                    doneToday.flatMap { it.second }, historyExercises,
+                    rightShort = resources.getString(R.string.right_short), secondsShort = resources.getString(R.string.unit_seconds_short),
+                ) { right, left -> resources.getString(R.string.side_values_short, right, left) }
+                val intervals = intervalsToday.map { "${it.record.programName}: " + resources.getQuantityString(R.plurals.set_count, it.completedSets, it.completedSets) }
+                (listOf(workouts).filter { it.isNotEmpty() } + intervals).joinToString(", ")
             }
             Surface(
                 shape = MaterialTheme.shapes.large,
@@ -376,15 +380,16 @@ fun TodayScreen(
                     val reps = todaySets.filter { exercisesById[it.exerciseId]?.type == "Dynamic" }.sumOf { it.valueRight + (it.valueLeft ?: 0) }
                     val held = todaySets.filter { exercisesById[it.exerciseId]?.type == "Isometric" }.sumOf { it.valueRight + (it.valueLeft ?: 0) }
                     val totals = buildList {
-                        add(pluralStringResource(R.plurals.set_count, todaySets.size, todaySets.size))
+                        add(pluralStringResource(R.plurals.set_count, setsToday, setsToday))
                         if (reps > 0) add(stringResource(R.string.value_with_unit, reps, if (reps == 1) repUnit else repsUnit))
                         if (held > 0) add(stringResource(R.string.value_with_unit, held, secondsUnit))
                     }
                     Text(totals.joinToString(", "), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurface)
                     doneToday.forEach { (exerciseId, sets) ->
-                        val name = exerciseNames[exerciseId] ?: return@forEach
-                        DoneRow(name, exercisesById[exerciseId], sets.map { it.countsAsWork })
+                        val exercise = exercisesById[exerciseId] ?: return@forEach
+                        DoneRow(exercise.name, exercise, sets.map { it.countsAsWork })
                     }
+                    intervalsToday.forEach { DoneRow(it.record.programName, exercise = null, List(it.completedSets) { true }) }
                 }
             }
         }

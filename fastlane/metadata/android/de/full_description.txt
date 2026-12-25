@@ -1,16 +1,18 @@
 Kalimory plant dein Training mit dem eigenen Körpergewicht, begleitet dich dabei und merkt sich jeden Satz. Es gibt kein Konto, und nichts geht online: Deine Trainings bleiben auf deinem Handy.
 
 <b>Heute</b>
-• Deine Woche auf einen Blick, was ansteht, und ein Vorschlag, was du als Nächstes trainierst
+• Deine Woche auf einen Blick mit Wochenrückblick, was ansteht, das nächste Programm deiner Rotation und ein Vorschlag, was du als Nächstes trainierst
 • Jedes Training mit einem Knopf starten
 
 <b>Geführte Trainings</b>
-• Wiederholungen zählen, Halte- und Pausentimer, die auch bei ausgeschaltetem Bildschirm weiterlaufen
-• Programme aus mehreren Übungen, die du pausieren und später fortsetzen kannst
+• Wiederholungen zählen, Timer für Zeitsätze und Pausen, die auch bei ausgeschaltetem Bildschirm weiterlaufen, auf Wunsch mit Ansagen
+• Programme aus mehreren Übungen und Supersätzen, die du pausieren und später fortsetzen kannst
+• Starterprogramme, Planung nach Wochentagen oder als Rotation, und Programme als PDF drucken
+• Ein Widget für den Startbildschirm und ein Pausentimer in den Schnelleinstellungen
 • Intervalle mit festen Arbeits- und Pausenzeiten
 • Vergangene Trainings nachtragen, auch mehrere Übungen in einer Einheit
 
-<b>325 Stufen in 54 Progressionen</b>
+<b>325 Stufen: 54 Progressionen und 6 Aufwärmgruppen</b>
 • Vom Wand-Liegestütz zur Planche, vom Hängen zum Front Lever, von der unterstützten Kniebeuge zur Pistol Squat
 • Jede Stufe hat Technikhinweise, eine Muskelkarte, die nötige Ausrüstung und klare Standards für Start und nächste Stufe
 • Skills wie Muscle-up und Human Flag zeigen, worauf sie aufbauen
@@ -20,15 +22,15 @@ Kalimory plant dein Training mit dem eigenen Körpergewicht, begleitet dich dabe
 • Für jede Progression, der du folgst: deine aktuelle Stufe, wie nah du der nächsten bist, und wann du jede Stufe begonnen und erreicht hast
 
 <b>Fortschritt</b>
-• Kalender, Listen, Diagramme, Bestleistungen und ein Wochenziel
+• Kalender, Listen, Diagramme, Bestleistungen, ein Wochenziel, eine Muskelkarte und eine Jahresansicht
 
 <b>Deine Daten, deine Dateien</b>
-• Komplette JSON-Sicherungen, CSV-Import und -Export und Wiederherstellungsdateien, falls die Datenbank beschädigt wird
+• Komplette JSON-Sicherungen, CSV-Import und -Export, Import aus Strong, Hevy und FitNotes und Wiederherstellungsdateien, falls die Datenbank beschädigt wird
 
 <b>Ruhig gestaltet</b>
-• Helles, dunkles und tiefschwarzes AMOLED-Design, optionale Hintergrundfarben und zehn Sprachen
+• Helles, dunkles und tiefschwarzes AMOLED-Design, optionale Hintergrundfarben und elf Sprachen
 
 <b>Datenschutz</b>
-• Keine Internetberechtigung, keine Werbung, keine Analyse und keine Absturzberichte
+• Keine Internetberechtigung, keine Werbung, keine Analyse und keine automatischen Absturzberichte
 
 Kalimory entstand als Fork von Calisthenics Memory von Gonbei774 und ist freie Software unter der GPL-3.0.

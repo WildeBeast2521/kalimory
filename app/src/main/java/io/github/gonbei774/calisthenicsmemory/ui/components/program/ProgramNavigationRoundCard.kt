@@ -109,7 +109,7 @@ internal fun NavigationRoundCard(
                         ) {
                             Text(
                                 text = stringResource(R.string.status_complete),
-                                fontSize = 10.sp,
+                                style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.SemiBold,
                                 color = cs.onPrimaryContainer
                             )
@@ -123,7 +123,7 @@ internal fun NavigationRoundCard(
                         ) {
                             Text(
                                 text = stringResource(R.string.nav_current),
-                                fontSize = 10.sp,
+                                style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.SemiBold,
                                 color = workoutAccent()
                             )
@@ -212,8 +212,8 @@ private fun NavigationRoundSetRow(
                         .drawBehind {
                             drawLine(
                                 color = accentNow,
-                                start = Offset(0f, 0f),
-                                end = Offset(0f, size.height),
+                                start = Offset(startEdge(), 0f),
+                                end = Offset(startEdge(), size.height),
                                 strokeWidth = 3.dp.toPx()
                             )
                         }
@@ -252,7 +252,10 @@ private fun NavigationRoundSetRow(
 
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = exercise?.name ?: "",
+                text = listOfNotNull(
+                    exercise?.name,
+                    set.side?.let { stringResource(if (it == "Right") R.string.side_right else R.string.side_left) },
+                ).joinToString(" · "),
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = if (isCurrent) FontWeight.SemiBold else FontWeight.Medium,
                 color = when (setStatus) {

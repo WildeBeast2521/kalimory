@@ -2,6 +2,15 @@
 
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.unit.LayoutDirection
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.rememberSwipeToDelete
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.showUndo
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.jsonSaver
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalIconButton
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalSnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.saveable.rememberSaveable
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.section
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentGap
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentRow
@@ -68,16 +77,17 @@ fun IntervalEditScreen(
     val lazyListState = rememberLazyListState()
 
     // Load existing program if editing
-    var program by remember { mutableStateOf<IntervalProgram?>(null) }
-    var programExercises by remember { mutableStateOf<List<IntervalProgramExercise>>(emptyList()) }
-    var isLoading by remember { mutableStateOf(programId != null) }
+    var program by rememberSaveable(stateSaver = jsonSaver()) { mutableStateOf<IntervalProgram?>(null) }
+    var programExercises by rememberSaveable(stateSaver = jsonSaver()) { mutableStateOf<List<IntervalProgramExercise>>(emptyList()) }
+    // False once the program is read; a screen Android recreates then keeps the draft instead of reading it again.
+    var isLoading by rememberSaveable { mutableStateOf(programId != null) }
 
     // Form state
-    var name by remember { mutableStateOf("") }
-    var workSeconds by remember { mutableStateOf("40") }
-    var restSeconds by remember { mutableStateOf("20") }
-    var rounds by remember { mutableStateOf("3") }
-    var roundRestSeconds by remember { mutableStateOf("60") }
+    var name by rememberSaveable { mutableStateOf("") }
+    var workSeconds by rememberSaveable { mutableStateOf("40") }
+    var restSeconds by rememberSaveable { mutableStateOf("20") }
+    var rounds by rememberSaveable { mutableStateOf("3") }
+    var roundRestSeconds by rememberSaveable { mutableStateOf("60") }
 
     // Dialog states
     var showAddExerciseDialog by remember { mutableStateOf(false) }
@@ -85,16 +95,16 @@ fun IntervalEditScreen(
     var showDiscardConfirmDialog by remember { mutableStateOf(false) }
 
     // Track original values for existing programs
-    var originalName by remember { mutableStateOf("") }
-    var originalWorkSeconds by remember { mutableStateOf("40") }
-    var originalRestSeconds by remember { mutableStateOf("20") }
-    var originalRounds by remember { mutableStateOf("3") }
-    var originalRoundRestSeconds by remember { mutableStateOf("60") }
-    var originalProgramExercises by remember { mutableStateOf<List<IntervalProgramExercise>>(emptyList()) }
+    var originalName by rememberSaveable { mutableStateOf("") }
+    var originalWorkSeconds by rememberSaveable { mutableStateOf("40") }
+    var originalRestSeconds by rememberSaveable { mutableStateOf("20") }
+    var originalRounds by rememberSaveable { mutableStateOf("3") }
+    var originalRoundRestSeconds by rememberSaveable { mutableStateOf("60") }
+    var originalProgramExercises by rememberSaveable(stateSaver = jsonSaver()) { mutableStateOf<List<IntervalProgramExercise>>(emptyList()) }
 
     // Load existing program data
     LaunchedEffect(programId) {
-        if (programId != null) {
+        if (programId != null && isLoading) {
             program = viewModel.getIntervalProgramById(programId)
             program?.let {
                 name = it.name
@@ -115,17 +125,13 @@ fun IntervalEditScreen(
         }
     }
 
-    // Check for unsaved changes
-    val hasUnsavedChanges = if (programId == null) {
-        name.isNotBlank() || programExercises.isNotEmpty()
-    } else {
-        name != originalName ||
-            workSeconds != originalWorkSeconds ||
-            restSeconds != originalRestSeconds ||
-            rounds != originalRounds ||
-            roundRestSeconds != originalRoundRestSeconds ||
-            programExercises != originalProgramExercises
-    }
+    // Check for unsaved changes; a new interval is compared with the values it starts with.
+    val hasUnsavedChanges = name != originalName ||
+        workSeconds != originalWorkSeconds ||
+        restSeconds != originalRestSeconds ||
+        rounds != originalRounds ||
+        roundRestSeconds != originalRoundRestSeconds ||
+        programExercises != originalProgramExercises
 
     // Where a confirmed discard goes: back, or where the rail was tapped.
     var afterDiscard by remember { mutableStateOf<(() -> Unit)?>(null) }
@@ -164,13 +170,28 @@ fun IntervalEditScreen(
                 program = program,
                 name = name,
                 workSeconds = workSeconds.toIntOrNull() ?: 40,
-                restSeconds = restSeconds.toIntOrNull() ?: 20,
+                // An emptied rest means no rest, as the timeline shows it.
+                restSeconds = restSeconds.toIntOrNull() ?: 0,
                 rounds = rounds.toIntOrNull() ?: 3,
-                roundRestSeconds = roundRestSeconds.toIntOrNull() ?: 60,
+                roundRestSeconds = roundRestSeconds.toIntOrNull() ?: 0,
                 originalExercises = originalProgramExercises,
                 exercises = programExercises,
             )
             if (viewModel.saveIntervalProgramDraft(programId, draft)) onSaved() else saving = false
+        }
+    }
+
+    val snackbar = remember { SnackbarHostState() }
+    val removedText = stringResource(R.string.item_removed)
+    val undoText = stringResource(R.string.undo)
+    fun removeWithUndo(gone: IntervalProgramExercise) {
+        val at = programExercises.indexOfFirst { it.id == gone.id }
+        if (at < 0) return
+        programExercises = programExercises.filter { it.id != gone.id }.inOrder()
+        coroutineScope.launch {
+            if (snackbar.showUndo(removedText, undoText)) {
+                programExercises = programExercises.toMutableList().apply { add(at.coerceAtMost(size), gone) }.inOrder()
+            }
         }
     }
 
@@ -181,6 +202,7 @@ fun IntervalEditScreen(
         (roundRestSeconds.toIntOrNull() ?: 0) >= 0
 
     Scaffold(
+        snackbarHost = { KalSnackbarHost(snackbar) },
         topBar = {
             KalTopBar(title = stringResource(if (programId == null) R.string.new_interval_program else R.string.edit_interval_program), onBack = { handleBackPress() }) {
                 TopBarAction(stringResource(R.string.save), enabled = isValid && !saving) { saveProgram() }
@@ -197,22 +219,8 @@ fun IntervalEditScreen(
                 LoadingIndicator(color = MaterialTheme.colorScheme.primary)
             }
         } else {
-            // Number of header items before the exercise list
-            // Name + Timer Settings title + timer fields (3 or 4) + Exercises title
-            // Rest time row is hidden when there's only one exercise
-            val headerItemCount = if (programExercises.size > 1) 7 else 6
-
             val reorderableLazyListState = rememberReorderableLazyListState(lazyListState) { from, to ->
-                val fromIndex = from.index - headerItemCount
-                val toIndex = to.index - headerItemCount
-                if (fromIndex >= 0 && toIndex >= 0 && fromIndex < programExercises.size && toIndex < programExercises.size) {
-                    val reorderedList = programExercises.toMutableList()
-                    val item = reorderedList.removeAt(fromIndex)
-                    reorderedList.add(toIndex, item)
-                    programExercises = reorderedList.mapIndexed { index, pe ->
-                        pe.copy(sortOrder = index)
-                    }
-                }
+                programExercises = programExercises.moved(from.key, to.key)
             }
 
             LazyColumn(
@@ -320,23 +328,17 @@ OutlinedTextField(
                 } else {
                     items(
                         count = programExercises.size,
-                        key = { index -> "ex_${programExercises[index].id}" }
+                        key = { index -> programExercises[index].rowKey }
                     ) { index ->
                         val pe = programExercises[index]
                         val exercise = exerciseMap[pe.exerciseId]
                         if (exercise != null) {
-                            ReorderableItem(reorderableLazyListState, key = "ex_${pe.id}") { isDragging ->
+                            ReorderableItem(reorderableLazyListState, key = pe.rowKey) { isDragging ->
                                 val elevation by animateDpAsState(
                                     targetValue = if (isDragging) 4.dp else 0.dp,
                                     label = "elevation"
                                 )
-                                val dismissState = rememberSwipeToDismissBoxState()
-                                LaunchedEffect(dismissState.currentValue) {
-                                    if (dismissState.currentValue == SwipeToDismissBoxValue.EndToStart) {
-                                        programExercises = programExercises.filter { it != pe }
-                                            .mapIndexed { i, e -> e.copy(sortOrder = i) }
-                                    }
-                                }
+                                val dismissState = rememberSwipeToDelete { removeWithUndo(pe) }
                                 SegmentRow(index, programExercises.size) {
                                 SwipeToDismissBox(
                                     state = dismissState,
@@ -349,6 +351,7 @@ OutlinedTextField(
                                         exercise = exercise,
                                         isDragging = isDragging,
                                         elevation = elevation,
+                                        onDelete = { removeWithUndo(pe) },
                                         dragHandle = { Modifier.longPressDraggableHandle() }
                                     )
                                 }
@@ -448,6 +451,18 @@ OutlinedTextField(
     }
 }
 
+private val IntervalProgramExercise.rowKey get() = "ex_$id"
+
+private fun List<IntervalProgramExercise>.inOrder() = mapIndexed { index, exercise -> exercise.copy(sortOrder = index) }
+
+/** The row dragged from [from] to the place of [to], both by list key: anything else in the list, such as a heading, moves nothing. */
+internal fun List<IntervalProgramExercise>.moved(from: Any, to: Any): List<IntervalProgramExercise> {
+    val fromIndex = indexOfFirst { it.rowKey == from }
+    val toIndex = indexOfFirst { it.rowKey == to }
+    if (fromIndex < 0 || toIndex < 0) return this
+    return toMutableList().apply { add(toIndex, removeAt(fromIndex)) }.inOrder()
+}
+
 @Composable
 private fun TimerSettingRow(
     label: String,
@@ -490,6 +505,7 @@ private fun IntervalExerciseItem(
     exercise: Exercise,
     isDragging: Boolean,
     elevation: androidx.compose.ui.unit.Dp,
+    onDelete: () -> Unit,
     dragHandle: @Composable () -> Modifier
 ) {
     Card(
@@ -538,6 +554,7 @@ private fun IntervalExerciseItem(
                     )
                 }
             }
+            KalIconButton(AppIcons.Close, stringResource(R.string.delete), onDelete)
         }
     }
 }
@@ -550,17 +567,21 @@ internal fun IntervalTimeline(work: Int, rest: Int, rounds: Int, roundRest: Int,
     val steps = IntervalWorkoutPlan.build(work, rest, rounds.coerceAtMost(20), roundRest, exercises.coerceAtMost(12)).drop(1)
     val lengths = steps.map { (it.kind as StepKind.Countdown).durationMillis }
     val total = lengths.sum()
-    val description = pluralStringResource(R.plurals.exercise_count, exercises, exercises) + " · " + stringResource(R.string.interval_summary_format, work, rest, rounds)
+    val description = pluralStringResource(R.plurals.exercise_count, exercises, exercises) + " · " + stringResource(R.string.interval_summary_format, work, rest, pluralStringResource(R.plurals.loop_round_count, rounds, rounds))
     androidx.compose.foundation.Canvas(
         Modifier.fillMaxWidth().height(14.dp).semantics { contentDescription = description }
     ) {
         val gap = 2.dp.toPx()
-        var x = 0f
-        steps.zip(lengths).forEach { (step, millis) ->
-            val w = size.width * millis / total
-            val color = if (step.id.startsWith("work")) colors.workNumeral else colors.restNumeral
-            drawRoundRect(color, androidx.compose.ui.geometry.Offset(x, 0f), androidx.compose.ui.geometry.Size((w - gap).coerceAtLeast(1f), size.height), androidx.compose.ui.geometry.CornerRadius(7.dp.toPx()))
-            x += w
+        // Time runs the way the language is read.
+        val mirror = if (layoutDirection == LayoutDirection.Rtl) -1f else 1f
+        scale(mirror, 1f) {
+            var x = 0f
+            steps.zip(lengths).forEach { (step, millis) ->
+                val w = size.width * millis / total
+                val color = if (step.id.startsWith("work")) colors.workNumeral else colors.restNumeral
+                drawRoundRect(color, androidx.compose.ui.geometry.Offset(x, 0f), androidx.compose.ui.geometry.Size((w - gap).coerceAtLeast(1f), size.height), androidx.compose.ui.geometry.CornerRadius(7.dp.toPx()))
+                x += w
+            }
         }
     }
 }

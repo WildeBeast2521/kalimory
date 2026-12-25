@@ -63,4 +63,37 @@ class RaiseLaterTargetsTest {
         raiseSingle(sets, 0)
         assertEquals(listOf(10, 13, 15), sets.map { it.targetValue })
     }
+
+    @Test fun `taking a set back opens it and puts the later targets back, but not one changed by hand`() {
+        val sets = mutableListOf(p(0, 1, 10, done = 14), p(0, 2, 10), p(0, 3, 12), p(0, 4, 20))
+        val raised = sets.raiseLaterTargets(0)
+        assertEquals(mapOf(1 to 10, 2 to 12), raised)
+        sets[2] = sets[2].copy(targetValue = 16)
+        sets.takeBack(0, raised)
+        assertEquals(listOf(10, 10, 16, 20), sets.map { it.targetValue })
+        assertEquals(true, sets[0].isPending)
+        assertEquals(0, sets[0].actualValue)
+    }
+
+    @Test fun `undo takes back the set saved last, not the last in the list`() {
+        val sets = listOf(p(0, 1, 10, done = 9).copy(completedAtWallMillis = 50), p(0, 2, 10, done = 9).copy(completedAtWallMillis = 20), p(0, 3, 10))
+        assertEquals(0, lastSavedIndex(sets))
+        assertEquals(-1, lastSavedIndex(listOf(p(0, 1, 10))))
+    }
+
+    @Test fun `a resumed workout goes on at the next open set, and to the review when none is left`() {
+        val sets = listOf(p(0, 1, 10, done = 9), p(0, 2, 10), p(0, 3, 10, done = 9))
+        assertEquals(1, resumeIndex(sets, 0))
+        assertEquals(1, resumeIndex(sets, 1))
+        assertEquals(null, resumeIndex(sets, 2))
+        assertEquals(null, resumeIndex(sets, 99))
+    }
+
+    @Test fun `jumping skips the open sets between, and nothing when every set was done`() {
+        val sets = mutableListOf(p(0, 1, 10, done = 9), p(0, 2, 10), p(0, 3, 10))
+        sets.skipBetween(0, 2)
+        assertEquals(listOf(false, true, false), sets.map { it.isSkipped })
+        sets.skipBetween(-1, 2)
+        assertEquals(listOf(false, true, false), sets.map { it.isSkipped })
+    }
 }

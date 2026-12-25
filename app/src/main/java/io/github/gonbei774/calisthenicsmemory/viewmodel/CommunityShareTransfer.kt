@@ -59,12 +59,13 @@ class CommunityShareTransfer(
     }
 
     /**
-     * Exports the chosen programs, intervals and exercises as community share JSON.
+     * Exports the chosen programs, intervals and exercises as community share JSON, and says so once [write] has saved it.
      */
     suspend fun exportCommunityShare(
         selectedProgramIds: Set<Long>,
         selectedIntervalProgramIds: Set<Long>,
-        selectedExerciseIds: Set<Long>
+        selectedExerciseIds: Set<Long>,
+        write: (String) -> Unit = {},
     ): String = withContext(Dispatchers.IO) {
         try {
             // All exercise IDs (chosen and depended on).
@@ -192,6 +193,8 @@ class CommunityShareTransfer(
                 )
             )
 
+            val text = Json { ignoreUnknownKeys = true }.encodeToString(shareData)
+            write(text)
             onMessage(
                 UiMessage.CommunityShareExportComplete(
                     exerciseCount = exerciseMap.size,
@@ -200,10 +203,9 @@ class CommunityShareTransfer(
                 )
             )
 
-            val json = Json { ignoreUnknownKeys = true }
-            json.encodeToString(shareData)
+            text
         } catch (e: Exception) {
-            onMessage(UiMessage.ExportError(e.message ?: ""))
+            onMessage(UiMessage.ExportError)
             throw e
         }
     }

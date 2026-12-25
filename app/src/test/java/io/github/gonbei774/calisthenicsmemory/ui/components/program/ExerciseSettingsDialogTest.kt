@@ -38,6 +38,7 @@ class ExerciseSettingsDialogTest {
                     availableLoops = emptyList(),
                     onDismiss = {},
                     onReplace = {},
+                    onDelete = {},
                     onSave = { saved = it },
                 )
             }
@@ -64,6 +65,7 @@ class ExerciseSettingsDialogTest {
                         step = step.copy(exerciseId = 2, targetValue = 40)
                         exercise = Exercise(id = 2, name = "Plank", type = "Isometric")
                     },
+                    onDelete = {},
                     onSave = { saved = it },
                 )
             }

@@ -1,5 +1,9 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.catalogue
 
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.runtime.LaunchedEffect
 import io.github.gonbei774.calisthenicsmemory.ui.theme.enterStagger
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.fadingHorizontalScroll
 import io.github.gonbei774.calisthenicsmemory.ui.navigation.LocalPaneSelection
@@ -102,10 +106,11 @@ fun CatalogueScreen(viewModel: TrainingViewModel, onNavigateBack: () -> Unit, on
     val exercises by viewModel.exercises.collectAsState()
     val linked = remember(exercises) { exercises.mapNotNull { it.catalogId }.toSet() }
     var query by rememberSaveable { mutableStateOf("") }
-    var open by remember { mutableStateOf<CatalogueSearch.Entry?>(null) }
     val entries = searchEntries()
-    var families by remember { mutableStateOf(emptySet<MovementFamily>()) }
-    var muscles by remember { mutableStateOf(emptySet<Muscle>()) }
+    var openId by rememberSaveable { mutableStateOf<String?>(null) }
+    val open = entries.firstOrNull { it.step.id == openId }
+    var families by rememberSaveable { mutableStateOf(emptySet<MovementFamily>()) }
+    var muscles by rememberSaveable { mutableStateOf(emptySet<Muscle>()) }
     val filtering = families.isNotEmpty() || muscles.isNotEmpty()
     // A query ranks the steps; the chips narrow them. Either one alone shows steps, not the chain list.
     val owned by viewModel.ownedEquipment.collectAsState()
@@ -151,7 +156,7 @@ fun CatalogueScreen(viewModel: TrainingViewModel, onNavigateBack: () -> Unit, on
                 }
             }
         } else {
-            item { CatalogueSearchResults(results, linked, onClear = { query = ""; families = emptySet(); muscles = emptySet() }) { open = it } }
+            item { CatalogueSearchResults(results, linked, onClear = { query = ""; families = emptySet(); muscles = emptySet() }) { openId = it.step.id } }
             if (hidden > 0) item {
                 Text(
                     pluralStringResource(R.plurals.equipment_hidden_steps, hidden, hidden),
@@ -165,7 +170,7 @@ fun CatalogueScreen(viewModel: TrainingViewModel, onNavigateBack: () -> Unit, on
     if (choosing) EquipmentSheet(owned, viewModel::setOwnedEquipment) { choosing = false }
 
     open?.let { entry ->
-        StepSheet(viewModel, entry.step, entry.number, entry.chainName, inLibrary = entry.step.id in linked) { open = null }
+        StepSheet(viewModel, entry.step, entry.number, entry.chainName, inLibrary = entry.step.id in linked) { openId = null }
     }
 }
 
@@ -313,10 +318,16 @@ internal fun CatalogueSearchResults(results: List<CatalogueSearch.Entry>, linked
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CatalogueChainScreen(viewModel: TrainingViewModel, chainId: String, onNavigateBack: () -> Unit) {
-    val chain = Catalogue.chain(chainId) ?: return
+    val chain = Catalogue.chain(chainId)
+    // Kept by an older version and gone since: nothing to show, so go back.
+    if (chain == null) {
+        LaunchedEffect(Unit) { onNavigateBack() }
+        return
+    }
     val exercises by viewModel.exercises.collectAsState()
     val linked = remember(exercises) { exercises.mapNotNull { it.catalogId }.toSet() }
-    var open by remember { mutableStateOf<CatalogueStep?>(null) }
+    var openId by rememberSaveable { mutableStateOf<String?>(null) }
+    val open = chain.steps.firstOrNull { it.id == openId }
     val chainName = stringResource(chain.name)
 
     val unfollowed by viewModel.unfollowedChains.collectAsState()
@@ -370,11 +381,12 @@ fun CatalogueChainScreen(viewModel: TrainingViewModel, chainId: String, onNaviga
         item {
             val locale = LocalConfiguration.current.locales[0]
             val inLibraryLabel = stringResource(R.string.catalogue_in_library)
+            val arrow = stepArrow()
             val rungs = chain.steps.mapIndexed { index, step ->
                 val j = journey[step.id]
                 val name = stringResource(step.name)
                 val summary = buildString {
-                    append(standardText(step.working, step.kind) + " → " + standardText(step.moveOn, step.kind))
+                    append(standardText(step.working, step.kind) + arrow + standardText(step.moveOn, step.kind))
                     // The user's own climb, from stored dates only.
                     if (j != null) {
                         val started = formatStoredDate(j.firstOn, locale)
@@ -398,7 +410,7 @@ fun CatalogueChainScreen(viewModel: TrainingViewModel, chainId: String, onNaviga
             }
             KalLadder(
                 rungs = rungs,
-                onRungClick = { open = chain.steps[it] },
+                onRungClick = { openId = chain.steps[it].id },
                 expanded = { index ->
                     Column(Modifier.padding(horizontal = Spacing.l, vertical = Spacing.s)) {
                         if (index == here) Text(stringResource(R.string.catalogue_you_are_here), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
@@ -414,7 +426,7 @@ fun CatalogueChainScreen(viewModel: TrainingViewModel, chainId: String, onNaviga
     }
 
     open?.let { step ->
-        StepSheet(viewModel, step, chain.steps.indexOf(step) + 1, chainName, inLibrary = step.id in linked) { open = null }
+        StepSheet(viewModel, step, chain.steps.indexOf(step) + 1, chainName, inLibrary = step.id in linked) { openId = null }
     }
 }
 
@@ -457,12 +469,16 @@ private fun CatalogueScaffold(
     }
 }
 
+/** From one step to the next, pointing the way the text runs. */
+@Composable
+private fun stepArrow() = if (LocalLayoutDirection.current == LayoutDirection.Rtl) " ← " else " → "
+
 @Composable
 private fun ChainRow(chain: CatalogueChain, inLibrary: Int, onClick: () -> Unit) {
     val supporting = buildString {
         // Where the chain begins and where it leads; a group says how many exercises it holds.
         append(
-            if (chain.progression) stringResource(chain.steps.first().name) + " → " + stringResource(chain.steps.last().name)
+            if (chain.progression) stringResource(chain.steps.first().name) + stepArrow() + stringResource(chain.steps.last().name)
             else pluralStringResource(R.plurals.exercise_count, chain.steps.size, chain.steps.size)
         )
         if (inLibrary > 0) append("\n" + stringResource(R.string.catalogue_in_library_count, inLibrary))
@@ -489,7 +505,7 @@ private fun FollowRow(followed: Boolean, onChange: (Boolean) -> Unit) {
 private fun LevelBadge(level: Int) {
     val step = stringResource(R.string.catalogue_step_number, level)
     Box(
-        Modifier.semantics { contentDescription = step }.defaultMinSize(minWidth = 40.dp, minHeight = 40.dp).clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.secondaryContainer).padding(horizontal = 6.dp),
+        Modifier.clearAndSetSemantics { contentDescription = step }.defaultMinSize(minWidth = 40.dp, minHeight = 40.dp).clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.secondaryContainer).padding(horizontal = 6.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text("$level", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSecondaryContainer)

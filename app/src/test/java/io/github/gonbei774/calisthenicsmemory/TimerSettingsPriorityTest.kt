@@ -14,7 +14,7 @@ class TimerSettingsPriorityTest {
         // Default values from WorkoutPreferences
         const val DEFAULT_START_COUNTDOWN = 5
         const val DEFAULT_SET_INTERVAL = 240
-        const val MAX_SET_INTERVAL = 600
+        const val MAX_SET_INTERVAL = 3600
     }
 
     // ========================================
@@ -297,7 +297,7 @@ class TimerSettingsPriorityTest {
         assertTrue(240 in minValue..maxValue)
         assertTrue(600 in minValue..maxValue)
         assertFalse(-1 in minValue..maxValue)
-        assertFalse(601 in minValue..maxValue)
+        assertFalse(3601 in minValue..maxValue)
     }
 
     @Test
@@ -473,7 +473,7 @@ class TimerSettingsPriorityTest {
         )
 
         assertTrue(exercise.restInterval!! <= MAX_SET_INTERVAL)
-        assertEquals(600, exercise.restInterval)
+        assertEquals(3600, exercise.restInterval)
     }
 
     @Test

@@ -38,5 +38,9 @@ class TrueBlackTest {
         assertEquals(dark.surfaceBright, amoled.surfaceBright)
     }
 
+    @Test fun `the lines of another scheme are kept on black`() {
+        assertEquals(CalmPalette.dark.outline, CalmPalette.dark.trueBlack(lines = CalmPalette.dark.outline).outlineVariant)
+    }
+
     private fun Color.luminanceOrder() = red + green + blue
 }

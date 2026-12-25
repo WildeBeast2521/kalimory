@@ -1,5 +1,11 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.program
 
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.Role
 import io.github.gonbei774.calisthenicsmemory.ui.design.color.LocalKalColors
 import io.github.gonbei774.calisthenicsmemory.util.kgText
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalTonalButton
@@ -29,7 +35,7 @@ import io.github.gonbei774.calisthenicsmemory.ui.components.common.unitFor
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.workoutAccent
 
 /**
- * With onClick it is tappable within a 32 dp target.
+ * With onClick it is tappable within a 48 dp target.
  * A11y: "mark not done" when COMPLETED, else "mark done".
  */
 @Composable
@@ -44,8 +50,9 @@ internal fun SetStatusIcon(
     )
     Box(
         modifier = Modifier
+            .minimumInteractiveComponentSize()
             .size(32.dp)
-            .then(if (onClick != null) Modifier.clickable(onClickLabel = description) { onClick() } else Modifier),
+            .then(if (onClick != null) Modifier.semantics { contentDescription = description }.clickable(role = Role.Button) { onClick() } else Modifier),
         contentAlignment = Alignment.Center
     ) {
         Box(
@@ -163,7 +170,7 @@ private fun TrackingPills(
     if (exercise == null) return
     if (exercise.weightTrackingEnabled) {
         TrackingPill(
-            prefix = "W:",
+            prefix = stringResource(R.string.workout_label_weight),
             valueText = set.weightG?.let { kgText(it) } ?: "–",
             unit = stringResource(R.string.unit_kg),
             accentColor = workoutAccent(),
@@ -173,7 +180,7 @@ private fun TrackingPills(
     }
     if (exercise.distanceTrackingEnabled) {
         TrackingPill(
-            prefix = "D:",
+            prefix = stringResource(R.string.workout_label_distance),
             valueText = set.distanceCm?.toString() ?: "–",
             unit = stringResource(R.string.unit_cm),
             accentColor = cs.secondary,
@@ -183,7 +190,7 @@ private fun TrackingPills(
     }
     if (exercise.assistanceTrackingEnabled) {
         TrackingPill(
-            prefix = "A:",
+            prefix = stringResource(R.string.workout_label_assistance),
             valueText = set.assistanceG?.let { kgText(it) } ?: "–",
             unit = stringResource(R.string.unit_kg),
             accentColor = workoutAccent(),
@@ -191,6 +198,19 @@ private fun TrackingPills(
             onClick = onTogglePillEditing?.let { cb -> { cb(setIndex, EditingMetric.ASSISTANCE) } }
         )
     }
+}
+
+/** Where a line begins: the left edge, or the right one in a right-to-left language. */
+internal fun DrawScope.startEdge(): Float = if (layoutDirection == LayoutDirection.Rtl) size.width else 0f
+
+/** The small pill keeps its look inside a 48 dp target and is read as one button, value and unit together. */
+@Composable
+private fun Modifier.pillAction(onClick: (() -> Unit)?, spoken: String): Modifier {
+    if (onClick == null) return this
+    val edit = stringResource(R.string.edit)
+    return minimumInteractiveComponentSize()
+        .clickable(onClickLabel = edit, role = Role.Button, onClick = onClick)
+        .clearAndSetSemantics { contentDescription = spoken }
 }
 
 /**
@@ -206,12 +226,11 @@ private fun TrackingPill(
     onClick: (() -> Unit)?
 ) {
     val cs = MaterialTheme.colorScheme
+    val shownUnit = unitFor(valueText.toIntOrNull() ?: 0, unit)
     val borderColor = if (isEditing) cs.primary else LocalKalColors.current.border
     val pillModifier = Modifier
+        .pillAction(onClick, "$prefix $valueText $shownUnit")
         .border(1.dp, borderColor, RoundedCornerShape(6.dp))
-        .then(
-            if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier
-        )
         .padding(horizontal = 8.dp, vertical = 3.dp)
 
     Row(
@@ -227,7 +246,7 @@ private fun TrackingPill(
         Spacer(modifier = Modifier.width(3.dp))
         Text(text = valueText, fontSize = 13.sp, color = cs.onSurface)
         Spacer(modifier = Modifier.width(3.dp))
-        Text(text = unitFor(valueText.toIntOrNull() ?: 0, unit), style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant)
+        Text(text = shownUnit, style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant)
         if (onClick != null) {
             Spacer(modifier = Modifier.width(4.dp))
             Icon(AppIcons.Edit, contentDescription = null, modifier = Modifier.size(11.dp), tint = if (isEditing) cs.primary else cs.outline)
@@ -244,15 +263,15 @@ private fun ValuePill(
     valueColor: Color,
     unit: String,
     isEditing: Boolean,
-    onClick: (() -> Unit)?
+    onClick: (() -> Unit)?,
+    label: String? = null,
 ) {
     val cs = MaterialTheme.colorScheme
+    val shownUnit = unitFor(valueText.toIntOrNull() ?: 0, unit)
     val borderColor = if (isEditing) cs.primary else cs.outline
     val pillModifier = Modifier
+        .pillAction(onClick, listOfNotNull(label, valueText, shownUnit).joinToString(" "))
         .border(1.dp, borderColor, RoundedCornerShape(6.dp))
-        .then(
-            if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier
-        )
         .padding(horizontal = 8.dp, vertical = 3.dp)
 
     Row(
@@ -261,7 +280,7 @@ private fun ValuePill(
     ) {
         Text(text = valueText, fontSize = 13.sp, color = valueColor)
         Spacer(modifier = Modifier.width(4.dp))
-        Text(text = unitFor(valueText.toIntOrNull() ?: 0, unit), style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant)
+        Text(text = shownUnit, style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant)
         if (onClick != null) {
             Spacer(modifier = Modifier.width(6.dp))
             Icon(AppIcons.Edit, contentDescription = null, modifier = Modifier.size(11.dp), tint = if (isEditing) cs.primary else cs.outline)
@@ -316,7 +335,8 @@ internal fun UnilateralValueText(
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             UnilateralSidePill(
-                sideLabel = "R:",
+                side = stringResource(R.string.side_right),
+                sideLabel = stringResource(R.string.right_short),
                 set = rightSet,
                 isCurrent = rightIsCurrent,
                 unit = unit,
@@ -324,7 +344,8 @@ internal fun UnilateralValueText(
                 onClick = onClickRightReps
             )
             UnilateralSidePill(
-                sideLabel = "L:",
+                side = stringResource(R.string.side_left),
+                sideLabel = stringResource(R.string.left_short),
                 set = leftSet,
                 isCurrent = leftIsCurrent,
                 unit = unit,
@@ -357,6 +378,7 @@ internal fun UnilateralValueText(
 
 @Composable
 private fun UnilateralSidePill(
+    side: String,
     sideLabel: String,
     set: ProgramWorkoutSet?,
     isCurrent: Boolean,
@@ -383,10 +405,12 @@ private fun UnilateralSidePill(
             text = sideLabel,
             style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.SemiBold,
-            color = cs.onSurfaceVariant
+            color = cs.onSurfaceVariant,
+            modifier = Modifier.clearAndSetSemantics {},
         )
         Spacer(modifier = Modifier.width(4.dp))
         ValuePill(
+            label = side,
             valueText = valueText,
             valueColor = valueColor,
             unit = unit,

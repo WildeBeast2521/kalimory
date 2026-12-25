@@ -3,7 +3,6 @@ package io.github.gonbei774.calisthenicsmemory.ui.screens.view
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySet
 import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySource
-import io.github.gonbei774.calisthenicsmemory.util.AppClock
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.time.DayOfWeek
@@ -35,11 +34,10 @@ class TargetStatusTest {
         assertEquals(ChallengeResult.NearlyThere, status(listOf(set(1, value = 10, left = 6)), oneSided).status)
     }
 
-    @Test fun `the day strip clears a day by the same rule`() {
-        val today = AppClock.today().toString()
-        val oneBigSet = calculateClearDays(pushUp, listOf(set(1, 30, today)), Period.OneWeek, DayOfWeek.MONDAY)
-        assertEquals(0, oneBigSet.clearCount)
-        val threeSets = calculateClearDays(pushUp, (1..3).map { set(it, 10, today) }, Period.OneWeek, DayOfWeek.MONDAY)
-        assertEquals(1, threeSets.clearCount)
+    @Test fun `best of target shows the whole target only when it is met`() {
+        fun total(sets: List<HistorySet>) = calculateActualTotal(pushUp, sets, null, DayOfWeek.MONDAY)
+        assertEquals(10, total(listOf(set(1, 30))))
+        assertEquals(30, total(listOf(set(1, 10), set(2, 12), set(3, 10), set(4, 9))))
+        assertEquals(0, total(emptyList()))
     }
 }

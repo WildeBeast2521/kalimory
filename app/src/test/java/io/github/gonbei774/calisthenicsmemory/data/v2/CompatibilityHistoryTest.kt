@@ -167,4 +167,15 @@ class CompatibilityHistoryTest {
         ), zone).single()
         assertEquals(true, plain.isPlain)
     }
+
+    @Test fun `sets of a deleted exercise stay, together by name and apart from the library`() {
+        fun gone(id: Long, name: String, kind: ExerciseKind = ExerciseKind.DYNAMIC) =
+            row(id, set = id.toInt(), reps = 5, kind = kind).copy(sessionExerciseId = id, exerciseId = null, exerciseNameSnapshot = name)
+        val merged = CompatibilityHistory.merge(emptyList(), listOf(gone(1, "Dip"), gone(2, "Dip"), gone(3, "Row")), zone)
+        val dip = DeletedExercise("Dip", ExerciseKind.DYNAMIC, Laterality.BILATERAL).toExercise()
+        assertEquals(2, merged.count { it.exerciseId == dip.id })
+        assertEquals(2, merged.map { it.exerciseId }.toSet().size)
+        assertEquals(true, merged.all { it.exerciseId < 0 })
+        assertEquals("Dip", dip.name)
+    }
 }

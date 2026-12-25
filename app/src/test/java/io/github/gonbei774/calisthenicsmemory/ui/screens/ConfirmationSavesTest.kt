@@ -85,4 +85,15 @@ class ConfirmationSavesTest {
             assertEquals(null, set.weightG)
         }
     }
+
+    @Test
+    fun `the note about sets at 0 follows what is typed`() {
+        show(session(Exercise(name = "Dip", type = "Dynamic"), WorkoutSet(setNumber = 1, side = null, targetValue = 8, actualValue = 12)))
+        val note = "Sets at 0 are saved as skipped and do not show in your history."
+        compose.onNodeWithText(note).assertDoesNotExist()
+        type(1, "0")
+        compose.onNodeWithText(note).assertExists()
+        type(1, "7")
+        compose.onNodeWithText(note).assertDoesNotExist()
+    }
 }

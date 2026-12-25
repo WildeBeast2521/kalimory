@@ -328,7 +328,7 @@ private fun ProgramListItem(
                     RowMenu(
                         listOf(
                             RowAction(stringResource(R.string.edit_program), AppIcons.Edit, onEdit),
-                            RowAction(stringResource(R.string.duplicate_program), AppIcons.Add, onDuplicate),
+                            RowAction(stringResource(R.string.duplicate_program), AppIcons.Copy, onDuplicate),
                             RowAction(
                 stringResource(if (rotationIndex >= 0) R.string.program_rotation_remove else R.string.program_rotation_add),
                 AppIcons.Repeat,

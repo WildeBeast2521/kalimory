@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.year
 
+import io.github.gonbei774.calisthenicsmemory.ui.screens.view.formatYearMonth
 import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.border
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentGap
@@ -127,7 +128,7 @@ fun YearScreen(viewModel: TrainingViewModel, onNavigateBack: () -> Unit, onOpenD
                     // One column, so the group's gap does not jump while the days open and close.
                     Column {
                         KalListRow(
-                            m.month.month.getDisplayName(TextStyle.FULL_STANDALONE, locale) + " " + m.month.year,
+                            formatYearMonth(m.month, locale),
                             shapes,
                             onClick = { flipped = if (key in flipped) flipped - key else flipped + key },
                             modifier = Modifier.semantics { heading(); stateDescription = state },

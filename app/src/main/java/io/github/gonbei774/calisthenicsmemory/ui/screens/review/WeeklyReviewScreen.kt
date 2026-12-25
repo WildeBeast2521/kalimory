@@ -1,5 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.review
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.isLargeFontScale
+import io.github.gonbei774.calisthenicsmemory.data.v2.setsPerDate
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalListGroup
 import androidx.compose.foundation.clickable
 import io.github.gonbei774.calisthenicsmemory.ui.components.muscles.VolumeMap
@@ -44,7 +46,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import io.github.gonbei774.calisthenicsmemory.data.v2.countsAsWork
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -112,8 +113,8 @@ fun WeeklyReviewScreen(viewModel: TrainingViewModel, onNavigateBack: () -> Unit,
         WeeklyReview.build(weekStart.minusWeeks(1), history, intervalHistory, exercises)
     }
     // Sets of work per day of the shown week, for the row of cairns.
-    val daySets = remember(weekStart, history) {
-        val byDay = history.filter { it.countsAsWork }.groupingBy { it.date }.eachCount()
+    val daySets = remember(weekStart, history, intervalHistory) {
+        val byDay = setsPerDate(history, intervalHistory)
         List(7) { byDay[weekStart.plusDays(it.toLong()).toString()] ?: 0 }
     }
     val firstTrained = remember(history, intervalHistory) { WeeklyReview.firstTrainedDay(history, intervalHistory) }
@@ -264,15 +265,21 @@ private fun Totals(review: WeekReview, goal: Int?, previous: WeekReview?) {
         else pluralStringResource(R.plurals.weekly_review_days_goal, goal, review.daysTrained, goal)
     KalStepDivider()
     Text(daysSpoken, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+    val tiles: @Composable (Modifier) -> Unit = { tile ->
         KalStatTile(
             stringResource(R.string.weekly_review_days_label), if (goal == null) "${review.daysTrained}" else "${review.daysTrained}/$goal",
-            daysSpoken, Modifier.weight(1f).fillMaxHeight(), delta = change(review.daysTrained, previous?.daysTrained),
+            daysSpoken, tile, delta = change(review.daysTrained, previous?.daysTrained),
         )
         KalStatTile(
             setsLabel.replaceFirstChar { it.uppercase() }, "${review.totalSets}", "${review.totalSets} $setsLabel",
-            Modifier.weight(1f).fillMaxHeight(), delta = change(review.totalSets, previous?.totalSets),
+            tile, delta = change(review.totalSets, previous?.totalSets),
         )
+    }
+    // At large text half the width is too narrow, so the tiles stack.
+    if (isLargeFontScale()) {
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) { tiles(Modifier.fillMaxWidth()) }
+    } else {
+        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) { tiles(Modifier.weight(1f).fillMaxHeight()) }
     }
 }
 

@@ -67,10 +67,10 @@ object BackupFileIo {
 
 /**
  * What to tell the person about a backup that could not be read or restored: a sentence in their language
- * for a file that is invalid or from a newer version, and the system's own message for a database error.
+ * for a file that is invalid or from a newer version, and a general one for a database error.
  */
 fun BackupResult.Failure.userText(context: Context): String = when {
     newerVersion -> context.getString(R.string.backup_failure_newer)
-    kind == BackupFailureKind.DATABASE -> message
+    kind == BackupFailureKind.DATABASE -> context.getString(R.string.error_occurred)
     else -> context.getString(R.string.backup_failure_invalid)
 }

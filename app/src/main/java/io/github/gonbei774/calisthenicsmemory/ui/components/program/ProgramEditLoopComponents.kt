@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.program
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.rememberSwipeToDelete
 import androidx.compose.runtime.key
 import sh.calvin.reorderable.ReorderableColumn
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentGap
@@ -62,19 +63,7 @@ fun LoopBlock(
         mutableStateOf(exercises.map { it.first })
     }
 
-    var pendingDelete by remember { mutableStateOf(false) }
-    val dismissState = rememberSwipeToDismissBoxState(
-        confirmValueChange = { value ->
-            if (value == SwipeToDismissBoxValue.EndToStart) { pendingDelete = true; true } else false
-        }
-    )
-    // Wait for the swipe to finish before the loop and its exercises go.
-    LaunchedEffect(pendingDelete) {
-        if (pendingDelete) {
-            kotlinx.coroutines.delay(300)
-            onDelete()
-        }
-    }
+    val dismissState = rememberSwipeToDelete(onDelete)
     SwipeToDismissBox(
         state = dismissState,
         backgroundContent = { SwipeToDeleteBackground(dismissState, rowShape()) },
@@ -311,24 +300,7 @@ private fun LoopExerciseItemWithDrag(
     onDelete: () -> Unit,
     dragHandle: @Composable () -> Modifier
 ) {
-    var pendingDelete by remember { mutableStateOf(false) }
-    val dismissState = rememberSwipeToDismissBoxState(
-        confirmValueChange = { value ->
-            if (value == SwipeToDismissBoxValue.EndToStart) {
-                pendingDelete = true
-                true
-            } else {
-                false
-            }
-        }
-    )
-
-    LaunchedEffect(pendingDelete) {
-        if (pendingDelete) {
-            kotlinx.coroutines.delay(300)
-            onDelete()
-        }
-    }
+    val dismissState = rememberSwipeToDelete(onDelete)
 
     SwipeToDismissBox(
         state = dismissState,

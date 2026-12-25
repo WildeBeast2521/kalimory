@@ -27,6 +27,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Changed
 
+- Targets go up to 9999 and rests up to an hour, in steps of 5 seconds, on every screen. ([#481](https://github.com/WildeBeast2521/kalimory/pull/481))
 - A new look on every screen: a warm ring for work, a cool ring for rest, and a stone for every set. Your data is kept. ([#472](https://github.com/WildeBeast2521/kalimory/pull/472))
 - The workout screen has one large button for the next step, and going back asks whether to save, discard or keep training. ([#472](https://github.com/WildeBeast2521/kalimory/pull/472))
 - A program starts with its own values; last time’s values are one tap away under Previous, no longer filled in for you. ([#472](https://github.com/WildeBeast2521/kalimory/pull/472))
@@ -41,6 +42,31 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Fixed
 
+- Deleting an exercise no longer hides its sets from past workouts, and the question counts them correctly. ([#481](https://github.com/WildeBeast2521/kalimory/pull/481))
+- A workout that cannot be saved stays open instead of being lost, and Save & exit during a rest resumes at the next set. ([#481](https://github.com/WildeBeast2521/kalimory/pull/481))
+- The offer to resume an interrupted workout is no longer lost while data is still loading. ([#481](https://github.com/WildeBeast2521/kalimory/pull/481))
+- The program overview no longer crashes after the last set, and ending a one-sided exercise early no longer doubles its sets. ([#481](https://github.com/WildeBeast2521/kalimory/pull/481))
+- The "sets with 0" warning follows your corrections, and Back from a workout's settings returns to the exercise list. ([#481](https://github.com/WildeBeast2521/kalimory/pull/481))
+- After an interval workout, Today no longer says nothing was done. ([#481](https://github.com/WildeBeast2521/kalimory/pull/481))
+- Interval editor: dragging moves the right exercise and an empty rest saves as no rest. ([#481](https://github.com/WildeBeast2521/kalimory/pull/481))
+- Unsaved programs, intervals and exercises survive Android closing the app in the background. ([#481](https://github.com/WildeBeast2521/kalimory/pull/481))
+- An import no longer starts after its backup failed, and an export reports success only once the file is written. ([#481](https://github.com/WildeBeast2521/kalimory/pull/481))
+- A program or interval with no exercises no longer spins forever, and the add button no longer covers the last interval. ([#481](https://github.com/WildeBeast2521/kalimory/pull/481))
+- A group named "ungrouped" no longer crashes the exercise lists, and duplicate group names are refused everywhere. ([#481](https://github.com/WildeBeast2521/kalimory/pull/481))
+- To Do: Back ends selection first, and a day cycle with no day chosen can no longer be saved. ([#481](https://github.com/WildeBeast2521/kalimory/pull/481))
+- "Best of target" counts each set only up to its target. ([#481](https://github.com/WildeBeast2521/kalimory/pull/481))
+- An empty period in Progress no longer says "No records yet". ([#481](https://github.com/WildeBeast2521/kalimory/pull/481))
+- The widget and the rest tile open from any screen, and the widget stays readable in a small cell. ([#481](https://github.com/WildeBeast2521/kalimory/pull/481))
+- The rest timer follows "Keep screen on" and keeps its length. ([#481](https://github.com/WildeBeast2521/kalimory/pull/481))
+- Times follow your phone's 12 or 24-hour clock, and workouts and weights can no longer be dated in the future. ([#481](https://github.com/WildeBeast2521/kalimory/pull/481))
+- A link in Settings no longer crashes a phone without a browser, and an invalid body weight says why. ([#481](https://github.com/WildeBeast2521/kalimory/pull/481))
+- Screen readers now name planned days, the repeat day picker, the workout overview's buttons and the icons that carry meaning. ([#481](https://github.com/WildeBeast2521/kalimory/pull/481))
+- Long dialogs scroll at large text sizes. ([#481](https://github.com/WildeBeast2521/kalimory/pull/481))
+- Removing something in an editor can be undone, and rows that could only be swiped away now have a delete action. ([#481](https://github.com/WildeBeast2521/kalimory/pull/481))
+- The workout overview and summaries no longer show untranslated letters and units, and right-to-left layouts draw correctly. ([#481](https://github.com/WildeBeast2521/kalimory/pull/481))
+- A new exercise goes to the end of its group instead of the top, and the catalogue and calendar keep your place. ([#481](https://github.com/WildeBeast2521/kalimory/pull/481))
+- Errors are shown in plain words instead of raw database text, and a double tap no longer saves an interval twice. ([#481](https://github.com/WildeBeast2521/kalimory/pull/481))
+- Many translations are corrected, including the discard buttons in Italian, Russian and Ukrainian and the side-changing cues. ([#481](https://github.com/WildeBeast2521/kalimory/pull/481))
 - The workout timer redraws less during timed sets and rests, which saves battery. ([#478](https://github.com/WildeBeast2521/kalimory/pull/478))
 - In Arabic, the hint for a missing To Do item now gives the right swipe direction. ([#473](https://github.com/WildeBeast2521/kalimory/pull/473))
 - A paused program run no longer records its sets under a different exercise if the program changed. ([#474](https://github.com/WildeBeast2521/kalimory/pull/474))

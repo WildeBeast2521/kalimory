@@ -289,11 +289,11 @@ class CsvExerciseV10Test {
 
     @Test
     fun validation_restIntervalField() {
-        // restInterval: 0-600 seconds (0 = disabled, max 10 minutes)
-        val maxRestInterval = 600
+        // restInterval: 0-3600 seconds (0 = disabled, max an hour)
+        val maxRestInterval = 3600
 
         val validValues = listOf(0, 60, 120, 240, 600)
-        val invalidValues = listOf(-1, 601, 1000)
+        val invalidValues = listOf(-1, 3601, 9999)
 
         validValues.forEach { assertTrue("$it should be valid", it in 0..maxRestInterval) }
         invalidValues.forEach { assertFalse("$it should be invalid", it in 0..maxRestInterval) }

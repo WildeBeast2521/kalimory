@@ -9,6 +9,7 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
+import android.os.Bundle
 import android.view.View
 import android.widget.RemoteViews
 import androidx.core.graphics.createBitmap
@@ -26,7 +27,11 @@ import java.time.ZoneId
  */
 class NextWorkoutWidget : AppWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, appWidgetIds: IntArray) {
-        manager.updateAppWidget(appWidgetIds, build(context))
+        appWidgetIds.forEach { manager.updateAppWidget(it, build(context, manager.getAppWidgetOptions(it))) }
+    }
+
+    override fun onAppWidgetOptionsChanged(context: Context, manager: AppWidgetManager, appWidgetId: Int, newOptions: Bundle) {
+        manager.updateAppWidget(appWidgetId, build(context, newOptions))
     }
 
     companion object {
@@ -34,15 +39,20 @@ class NextWorkoutWidget : AppWidgetProvider() {
         fun updateAll(context: Context) {
             val manager = AppWidgetManager.getInstance(context)
             val ids = manager.getAppWidgetIds(ComponentName(context, NextWorkoutWidget::class.java))
-            if (ids.isNotEmpty()) manager.updateAppWidget(ids, build(context))
+            ids.forEach { manager.updateAppWidget(it, build(context, manager.getAppWidgetOptions(it))) }
         }
 
-        private fun build(context: Context): RemoteViews {
+        /** Whether a widget of this size needs the compact layout; 0 is a size the launcher has not reported. */
+        internal fun isCompact(widthDp: Int, heightDp: Int) = widthDp in 1 until 200 || heightDp in 1 until 80
+
+        private fun build(context: Context, options: Bundle): RemoteViews {
             // The launcher inflates this in the system language; the words come from the app's own.
             val localized = withAppLanguage(context)
             val snapshot = WidgetSnapshot.read(context)
             val target = snapshot.nextUp(AppClock.today(), ZoneId.systemDefault())
-            val views = RemoteViews(context.packageName, R.layout.widget_next)
+            // Portrait: the narrower of the two widths and the taller of the two heights.
+            val compact = isCompact(options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH), options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT))
+            val views = RemoteViews(context.packageName, if (compact) R.layout.widget_next_compact else R.layout.widget_next)
             val open = Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             views.setOnClickPendingIntent(R.id.widget_root, pending(context, 0, open))
             // Today's sets as a small cairn, drawn here because a widget cannot draw shapes itself.
@@ -50,7 +60,7 @@ class NextWorkoutWidget : AppWidgetProvider() {
             if (sets > 0) {
                 views.setImageViewBitmap(R.id.widget_cairn, cairnBitmap(context, sets))
                 views.setViewVisibility(R.id.widget_cairn, View.VISIBLE)
-                views.setContentDescription(R.id.widget_cairn, context.resources.getQuantityString(R.plurals.set_count, sets, sets))
+                views.setContentDescription(R.id.widget_cairn, localized.resources.getQuantityString(R.plurals.set_count, sets, sets))
             } else {
                 views.setViewVisibility(R.id.widget_cairn, View.GONE)
             }
@@ -59,6 +69,8 @@ class NextWorkoutWidget : AppWidgetProvider() {
                 views.setTextViewText(R.id.widget_name, localized.getString(R.string.today_nothing_planned))
                 views.setTextViewText(R.id.widget_button, localized.getString(R.string.widget_open_today))
                 views.setOnClickPendingIntent(R.id.widget_button, pending(context, 1, Intent(open).putExtra(MainActivity.EXTRA_TYPE, MainActivity.TYPE_TODAY).putExtra(MainActivity.EXTRA_ID, 0L)))
+                // No room beside the words, and a tap anywhere opens the app.
+                views.setViewVisibility(R.id.widget_button, if (compact) View.GONE else View.VISIBLE)
             } else {
                 views.setTextViewText(R.id.widget_label, localized.getString(R.string.today_next_up))
                 views.setTextViewText(R.id.widget_name, target.name)

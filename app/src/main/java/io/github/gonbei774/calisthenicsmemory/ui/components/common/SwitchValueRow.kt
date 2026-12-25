@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.common
 
+import androidx.compose.ui.focus.onFocusChanged
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalSwitchRow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -46,6 +47,8 @@ fun SwitchValueRow(
                 step = step,
                 min = min,
                 max = max,
+                // A number that is out of range is not kept, so leaving the field shows the one that is.
+                modifier = Modifier.onFocusChanged { if (!it.hasFocus) text = value.toString() },
             )
         }
     }

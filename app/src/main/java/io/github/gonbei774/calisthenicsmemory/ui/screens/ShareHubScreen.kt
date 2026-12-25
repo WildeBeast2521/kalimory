@@ -1,5 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
 
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalButton
@@ -145,6 +147,12 @@ fun ShareHubScreen(
                 }
 
                 viewModel.showBackupResult(backupSuccess)
+                // Nothing is imported without the backup that was asked for: back to the question.
+                if (!backupSuccess) {
+                    isLoading = false
+                    showBackupConfirmation = true
+                    return@launch
+                }
 
                 try {
                     pendingShareImportJson?.let { jsonData ->
@@ -242,7 +250,7 @@ fun ShareHubScreen(
             },
             text = {
                 Column(
-                    modifier = Modifier
+                    modifier = Modifier.verticalScroll(rememberScrollState())
                         .fillMaxWidth()
                         .padding(horizontal = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp)
@@ -447,7 +455,7 @@ fun ShareHubScreen(
             },
             text = {
                 Column(
-                    modifier = Modifier
+                    modifier = Modifier.verticalScroll(rememberScrollState())
                         .fillMaxWidth()
                         .padding(horizontal = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -615,7 +623,7 @@ fun ShareHubScreen(
             },
             text = {
                 Column(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.verticalScroll(rememberScrollState()).fillMaxWidth(),
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     Text(

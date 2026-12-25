@@ -168,10 +168,10 @@ request that did it.
 
 **Next: 1.6 Programs that progress**
 
-- [ ] Suggested targets in a program
-- [ ] Replace an exercise in a program
-- [ ] Ready for the next step, inside the program
-- [ ] Starter programs start at your step
+- [x] Suggested targets in a program
+- [x] Replace an exercise in a program
+- [x] Ready for the next step, inside the program
+- [x] Starter programs start at your step
 
 **Later: 1.7 Fit your kit and your week**
 

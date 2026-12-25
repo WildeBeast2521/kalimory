@@ -1,6 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory
 
 import android.app.Application
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -68,7 +69,7 @@ class YearScreenTest {
         // The newest month starts open: its day row is there, and tapping it opens that day.
         // The legend says "1 set" too; the day row is the one that can be tapped.
         val dayRow = hasText(day) and hasClickAction()
-        rule.onAllNodes(dayRow).onFirst().performClick()
+        rule.onAllNodes(dayRow).onFirst().performScrollTo().performClick()
         assertEquals(today, opened)
         // The month header closes it again.
         rule.onNodeWithText(label).performClick()

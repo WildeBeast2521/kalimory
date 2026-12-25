@@ -1,5 +1,8 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.common
 
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.getValue
+import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -33,4 +36,19 @@ fun SwipeToDeleteBackground(state: SwipeToDismissBoxState, shape: Shape) {
     ) {
         Icon(AppIcons.Delete, contentDescription = stringResource(R.string.delete), tint = MaterialTheme.colorScheme.onError)
     }
+}
+
+/**
+ * A swipe that deletes at once, for rows that leave the list with Undo. The box itself never stays dismissed, so a row
+ * that Undo brings back is not deleted again. A swipe can report twice: [onDelete] must ignore a row already gone.
+ */
+@Composable
+fun rememberSwipeToDelete(onDelete: () -> Unit): SwipeToDismissBoxState {
+    val delete by rememberUpdatedState(onDelete)
+    return rememberSwipeToDismissBoxState(
+        confirmValueChange = { value ->
+            if (value == SwipeToDismissBoxValue.EndToStart) delete()
+            false
+        }
+    )
 }

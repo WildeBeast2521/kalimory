@@ -22,15 +22,18 @@ fun CalisthenicsMemoryTheme(
     content: @Composable () -> Unit
 ) = KalTheme(darkTheme = darkTheme, dynamicColor = dynamicColor, trueBlack = trueBlack, contrast = contrast, content = content)
 
+// Hairlines and rings are 3:1 on black; the Dark value is 2.3:1 and nearly vanishes.
+private val TrueBlackLines = Color(0xFF7D695E)
+
 /**
  * The AMOLED theme: the dark scheme with true black behind everything, so unlit pixels stay off.
  * Containers keep the Dark theme's tones, so both themes look the same apart from the page behind them.
+ * [lines] are the hairlines, for a scheme whose own are not the brand's standard ones.
  */
-internal fun ColorScheme.trueBlack(): ColorScheme = copy(
+internal fun ColorScheme.trueBlack(lines: Color = TrueBlackLines): ColorScheme = copy(
     background = Color.Black,
     surface = Color.Black,
     surfaceDim = Color.Black,
     surfaceContainerLowest = Color.Black,
-    // Hairlines and rings are 3:1 on black; the Dark value is 2.3:1 and nearly vanishes.
-    outlineVariant = Color(0xFF7D695E),
+    outlineVariant = lines,
 )

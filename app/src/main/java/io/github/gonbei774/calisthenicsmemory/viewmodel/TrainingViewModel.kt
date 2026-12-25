@@ -1,6 +1,9 @@
 package io.github.gonbei774.calisthenicsmemory.viewmodel
 
-import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
+import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.first
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Equipment
 import io.github.gonbei774.calisthenicsmemory.data.EquipmentPreferences
 import android.app.Application
@@ -64,6 +67,8 @@ data class ExerciseDeleteImpact(
     /** The exercise this was read for, so a dialog never shows another exercise's counts. */
     val exerciseId: Long,
     val recordCount: Int,
+    /** Sets of newer workouts, which keep the exercise's name and stay in Progress. */
+    val keptSets: Int,
     val programNames: List<String>,
     val intervalNames: List<String>
 )
@@ -135,6 +140,9 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
     companion object {
         // Fixed key of the favourites group (translated by the UI).
         const val FAVORITE_GROUP_KEY = "★FAVORITES"
+
+        // Key of the exercises without a group. A plain "ungrouped" could be a group's own name, and two equal keys crash a list.
+        const val NO_GROUP_KEY = "★NO_GROUP"
     }
 
     // Exercises
@@ -144,6 +152,12 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
             started = SharingStarted.Eagerly,
             initialValue = emptyList()
         )
+
+    /** [exercises], and after them the deleted ones that saved workouts still name; for screens that show history. */
+    val historyExercises: StateFlow<List<Exercise>> =
+        combine(exercises, database.workoutSessionDao().observeDeletedExercises()) { library, deleted ->
+            library + deleted.map { it.toExercise() }.distinctBy { it.id }
+        }.stateIn(scope = viewModelScope, started = SharingStarted.Eagerly, initialValue = emptyList())
 
     // Body weights: one entry per date, each counting until the next.
     val bodyWeights: StateFlow<List<BodyWeight>> = database.bodyWeightDao().observeAll()
@@ -311,8 +325,10 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
     fun updateIntervalRecordAsync(record: IntervalRecord) = historyMutations.updateIntervalRecordAsync(record)
     fun deleteIntervalRecord(recordId: Long) = historyMutations.deleteIntervalRecord(recordId)
 
-    /** The exercise library as stored now, for the workout editor's names and fields. */
-    suspend fun libraryExercises(): List<Exercise> = withContext(Dispatchers.IO) { database.backupDao().exercises() }
+    /** The exercise library as stored now, and the deleted exercises workouts still name, for the workout editor's names and fields. */
+    suspend fun libraryExercises(): List<Exercise> = withContext(Dispatchers.IO) {
+        database.backupDao().exercises() + database.workoutSessionDao().observeDeletedExercises().first().map { it.toExercise() }
+    }
 
     private val groupMutations = GroupMutations(database, groups, exercises, viewModelScope, _snackbarMessage)
 
@@ -380,11 +396,11 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
 
     private val csvTransfer = CsvTransfer(database) { _snackbarMessage.value = it }
 
-    suspend fun exportGroups(): String = csvTransfer.exportGroups()
-    suspend fun exportExercises(): String = csvTransfer.exportExercises()
-    suspend fun exportRecordTemplate(): String = csvTransfer.exportRecordTemplate()
-    suspend fun exportRecords(): String = csvTransfer.exportRecords()
-    suspend fun exportBodyWeights(): String = csvTransfer.exportBodyWeights()
+    suspend fun exportGroups(write: (String) -> Unit): String = csvTransfer.exportGroups(write)
+    suspend fun exportExercises(write: (String) -> Unit): String = csvTransfer.exportExercises(write)
+    suspend fun exportRecordTemplate(write: (String) -> Unit): String = csvTransfer.exportRecordTemplate(write)
+    suspend fun exportRecords(write: (String) -> Unit): String = csvTransfer.exportRecords(write)
+    suspend fun exportBodyWeights(write: (String) -> Unit): String = csvTransfer.exportBodyWeights(write)
     suspend fun previewBodyWeights(csvString: String): BodyWeightPreview = csvTransfer.previewBodyWeights(csvString)
     suspend fun importBodyWeights(csvString: String): CsvImportReport = csvTransfer.importBodyWeights(csvString)
     suspend fun importGroups(csvString: String): CsvImportReport = csvTransfer.importGroups(csvString)
@@ -448,27 +464,39 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
     /**
      * Saves a finished single-exercise workout as one v2 session, then, when it came from a
      * to-do, completes that to-do. They run in that order, so the group check sees the new sets.
+     * False when it could not be saved; [onSaved] runs once it is, before the summary opens.
      */
-    fun recordSingleWorkout(workout: SingleWorkout, completeTodo: Boolean): Job =
-        viewModelScope.launch {
+    fun recordSingleWorkout(workout: SingleWorkout, completeTodo: Boolean, onSaved: () -> Unit = {}): Deferred<Boolean> =
+        recordWorkout(onSaved, { if (completeTodo) todoMutations.completeTodoTask(TodoTask.TYPE_EXERCISE, workout.exerciseId) }) {
+            SingleWorkoutWriter.write(database, workout)
+        }
+
+    private fun recordWorkout(onSaved: () -> Unit, then: suspend () -> Unit = {}, write: suspend () -> Long?): Deferred<Boolean> =
+        viewModelScope.async {
+            val sessionId = try {
+                write()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _snackbarMessage.value = UiMessage.ErrorOccurred
+                return@async false
+            }
+            onSaved()
+            // The summary that follows confirms the save.
+            sessionId?.let { _finishedWorkout.value = it }
             try {
-                // The summary that follows confirms the save.
-                SingleWorkoutWriter.write(database, workout)?.let { _finishedWorkout.value = it }
-                if (completeTodo) todoMutations.completeTodoTask(TodoTask.TYPE_EXERCISE, workout.exerciseId)
+                then()
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _snackbarMessage.value = UiMessage.ErrorOccurred
             }
+            true
         }
 
     /** Saves a finished program run as one v2 session. */
-    fun recordProgramWorkout(run: ProgramRun): Job =
-        viewModelScope.launch {
-            try {
-                ProgramWorkoutWriter.write(database, run)?.let { _finishedWorkout.value = it }
-            } catch (e: Exception) {
-                _snackbarMessage.value = UiMessage.ErrorOccurred
-            }
-        }
+    fun recordProgramWorkout(run: ProgramRun, onSaved: () -> Unit): Deferred<Boolean> =
+        recordWorkout(onSaved) { ProgramWorkoutWriter.write(database, run) }
 
     /**
      * Saves one or more exercises entered by hand as one v2 session, then completes the to-do
@@ -581,13 +609,8 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
         )
 
     /** Saves a finished or stopped interval workout as one v2 session. */
-    suspend fun recordIntervalWorkout(run: IntervalRun) {
-        try {
-            _finishedWorkout.value = IntervalWorkoutWriter.write(database, run)
-        } catch (e: Exception) {
-            _snackbarMessage.value = UiMessage.ErrorOccurred
-        }
-    }
+    fun recordIntervalWorkout(run: IntervalRun, onSaved: () -> Unit): Deferred<Boolean> =
+        recordWorkout(onSaved) { IntervalWorkoutWriter.write(database, run) }
 
     // ========================================
     // Community share export and import.
@@ -613,7 +636,8 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
         selectedProgramIds: Set<Long>,
         selectedIntervalProgramIds: Set<Long>,
         selectedExerciseIds: Set<Long>,
-    ): String = communityShare.exportCommunityShare(selectedProgramIds, selectedIntervalProgramIds, selectedExerciseIds)
+        write: (String) -> Unit,
+    ): String = communityShare.exportCommunityShare(selectedProgramIds, selectedIntervalProgramIds, selectedExerciseIds, write)
 
     suspend fun previewCommunityShareImport(data: CommunityShareData): CommunityShareImportReport =
         communityShare.previewCommunityShareImport(data)

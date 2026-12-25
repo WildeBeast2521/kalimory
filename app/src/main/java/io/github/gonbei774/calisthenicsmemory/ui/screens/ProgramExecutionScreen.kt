@@ -1,6 +1,11 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
-import kotlinx.coroutines.Job
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalEmptyState
+import io.github.gonbei774.calisthenicsmemory.data.takeBack
+import io.github.gonbei774.calisthenicsmemory.data.skipBetween
+import io.github.gonbei774.calisthenicsmemory.data.resumeIndex
+import io.github.gonbei774.calisthenicsmemory.data.lastSavedIndex
+import kotlinx.coroutines.Deferred
 import io.github.gonbei774.calisthenicsmemory.ui.design.haptics.HapticCue
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.rememberBuzzer
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalResumeDialog
@@ -91,7 +96,7 @@ fun ProgramExecutionScreen(
     programId: Long,
     resumeSavedState: Boolean = false,
     onNavigateBack: () -> Unit,
-    onComplete: (save: Job) -> Unit
+    onComplete: (save: Deferred<Boolean>) -> Unit
 ) {
     val context = LocalContext.current
     val exercises by viewModel.exercises.collectAsState()
@@ -103,9 +108,13 @@ fun ProgramExecutionScreen(
     var isLoading by remember { mutableStateOf(true) }
 
     LaunchedEffect(programId) {
-        program = viewModel.getProgramById(programId)
-        programExercises = viewModel.getProgramExercisesSync(programId)
-        programLoops = viewModel.getProgramLoopsSync(programId)
+        val loaded = viewModel.getProgramById(programId)
+        val loadedExercises = viewModel.getProgramExercisesSync(programId)
+        val loadedLoops = viewModel.getProgramLoopsSync(programId)
+        // Set together: the session below is built once, and must not be built without its loops.
+        program = loaded
+        programExercises = loadedExercises
+        programLoops = loadedLoops
         isLoading = false
     }
 
@@ -132,7 +141,14 @@ fun ProgramExecutionScreen(
     val previousRecordsMap = remember { mutableMapOf<Long, List<HistorySet>>() }
 
     fun clearCheckpoint() {
-        checkpointWriter.execute { checkpointStore.clear() }
+        // A save can finish after the screen has closed.
+        if (checkpointWriter.isShutdown) checkpointStore.clear() else checkpointWriter.execute { checkpointStore.clear() }
+    }
+
+    // Goes on with a saved workout at the first set from [index] still to do, or at the review when none is left.
+    fun resumeStep(session: ProgramExecutionSession, index: Int): ProgramExecutionStep {
+        val open = resumeIndex(session.sets, index) ?: return ProgramExecutionStep.Result(session)
+        return if (workoutPreferences.effectiveStartCountdown() > 0) ProgramExecutionStep.StartInterval(session, open) else ProgramExecutionStep.Executing(session, open)
     }
 
     LaunchedEffect(program, programExercises, programLoops, exercises) {
@@ -176,15 +192,13 @@ fun ProgramExecutionScreen(
                 savedState.clear()
 
                 // Resume at the saved set (when there is a start countdown).
-                val resumeIndex = savedSetIndex.coerceIn(0, savedSets.size - 1)
-                if (workoutPreferences.effectiveStartCountdown() > 0) {
-                    currentStep = ProgramExecutionStep.StartInterval(newSession, resumeIndex)
-                } else {
-                    currentStep = ProgramExecutionStep.Executing(newSession, resumeIndex)
-                }
+                currentStep = resumeStep(newSession, savedSetIndex)
                 return@LaunchedEffect
             }
         }
+
+        // Read before the session is set: new data restarts this effect, which stops once there is a session.
+        val interrupted = withContext(Dispatchers.IO) { checkpointStore.load() }
 
         val newSession = ProgramExecutionSession(
             program = prog,
@@ -199,7 +213,6 @@ fun ProgramExecutionScreen(
         currentStep = ProgramExecutionStep.Confirm(newSession)
 
         // Offer to resume an interrupted run of the same program and set layout.
-        val interrupted = withContext(Dispatchers.IO) { checkpointStore.load() }
         if (interrupted != null && interrupted.programId == programId && interrupted.sets.fitsPlan(allSets) &&
             interrupted.sets.exercisesToResume(interrupted.exerciseIds, exercisePairs, exercises) != null) {
             pendingResume = interrupted
@@ -318,6 +331,9 @@ fun ProgramExecutionScreen(
     var isRedoMode by remember { mutableStateOf(false) }
     // The exercise whose change screen is waiting for its Start button.
     var exerciseChange by remember { mutableStateOf<Int?>(null) }
+    // The later targets each saved set raised, by its index, as they were: Undo puts them back.
+    // shortcut: gone after the process dies, so a workout resumed then keeps the raised targets.
+    val raisedTargets = remember { mutableMapOf<Int, Map<Int, Int>>() }
     // Moves to whatever afterSet() decided: a rest, the start countdown, the next set or the result.
     val follow: (ProgramExecutionSession, AfterSet) -> Unit = { session, after ->
         isRedoMode = after.redoMode
@@ -356,6 +372,7 @@ fun ProgramExecutionScreen(
             title = stringResource(R.string.interval_resume_title),
             resumeLabel = stringResource(R.string.interval_resume_confirm),
             discardLabel = stringResource(R.string.interval_resume_discard),
+            onLeave = onNavigateBack,
             onResume = {
                 pendingResume = null
                 val base = session ?: return@KalResumeDialog
@@ -366,12 +383,7 @@ fun ProgramExecutionScreen(
                     startedAtWallMillis = checkpoint.startedAtWallMillis
                 )
                 session = resumed
-                val index = checkpoint.currentSetIndex.coerceIn(0, resumed.sets.size - 1)
-                currentStep = when {
-                    checkpoint.atResult -> ProgramExecutionStep.Result(resumed)
-                    workoutPreferences.effectiveStartCountdown() > 0 -> ProgramExecutionStep.StartInterval(resumed, index)
-                    else -> ProgramExecutionStep.Executing(resumed, index)
-                }
+                currentStep = if (checkpoint.atResult) ProgramExecutionStep.Result(resumed) else resumeStep(resumed, checkpoint.currentSetIndex)
             },
             onDiscard = {
                 pendingResume = null
@@ -437,14 +449,12 @@ fun ProgramExecutionScreen(
     val pauseHost = LocalPauseHost.current
     // The last saved set can be taken back from the bar.
     val undoSession = (currentStep as? ProgramExecutionStep.Executing)?.session ?: (currentStep as? ProgramExecutionStep.Interval)?.session
-    val undoIndex = undoSession?.sets?.indexOfLast { it.isCompleted } ?: -1
+    val undoIndex = undoSession?.sets?.let { lastSavedIndex(it) } ?: -1
     val undoLast: (() -> Unit)? = if (undoSession != null && undoIndex >= 0) {
         {
-            undoSession.sets[undoIndex].apply {
-                isCompleted = false
-                actualValue = 0
-                completedAtWallMillis = null
-            }
+            undoSession.sets.takeBack(undoIndex, raisedTargets.remove(undoIndex).orEmpty())
+            newBest = null
+            exerciseChange = null
             pauseHost?.startPausedKey = undoIndex
             currentStep = ProgramExecutionStep.Executing(undoSession, undoIndex)
         }
@@ -488,7 +498,15 @@ fun ProgramExecutionScreen(
                 .fillMaxSize()
                 .padding(paddingValues)
         ) {
-            if (isLoading || currentStep == null) {
+            if (!isLoading && programExercises.isEmpty()) {
+                // Its exercises were deleted from the library.
+                KalEmptyState(
+                    title = stringResource(R.string.program_no_exercises),
+                    body = stringResource(R.string.program_exercises_required),
+                    actionLabel = stringResource(R.string.back),
+                    onAction = onNavigateBack,
+                )
+            } else if (isLoading || currentStep == null) {
                 LoadingIndicator(
                     modifier = Modifier.align(Alignment.Center),
                     color = MaterialTheme.colorScheme.primary
@@ -864,7 +882,7 @@ fun ProgramExecutionScreen(
                                 isSkipped = false,
                                 completedAtWallMillis = System.currentTimeMillis()
                             )
-                            sets.raiseLaterTargets(step.currentSetIndex)
+                            raisedTargets[step.currentSetIndex] = sets.raiseLaterTargets(step.currentSetIndex)
                             follow(step.session, afterSet(sets, step.currentSetIndex, isRedoMode, startCountdownSeconds))
                         }
 
@@ -1043,8 +1061,9 @@ fun ProgramExecutionScreen(
                             onSave = {
                                 if (!saving) {
                                     saving = true
-                                    val save = saveProgramResults(viewModel, step.session)
-                                    clearCheckpoint()
+                                    // The checkpoint goes only once the workout is saved; a failed save keeps the review open.
+                                    val save = saveProgramResults(viewModel, step.session, onSaved = ::clearCheckpoint)
+                                    scope.launch { saving = save.await() }
                                     onComplete(save)
                                 }
                             }
@@ -1125,6 +1144,7 @@ fun ProgramExecutionScreen(
                     while (nextIncomplete < sets.size && (sets[nextIncomplete].isCompleted || sets[nextIncomplete].isSkipped)) {
                         nextIncomplete++
                     }
+                    exerciseChange = null
                     currentStep = if (nextIncomplete < sets.size) {
                         if (startCountdownSeconds > 0) {
                             ProgramExecutionStep.StartInterval(navSession, nextIncomplete)
@@ -1140,11 +1160,10 @@ fun ProgramExecutionScreen(
             onJumpToSet = { targetIndex ->
                 // Jump also goes past finished sets.
                 isRedoMode = true
+                exerciseChange = null
                 // Mark the sets jumped over as skipped (not from the result screen).
                 if (!isFromResult) {
-                    for (i in navCurrentSetIndex until targetIndex) {
-                        navSession.sets.markSkipped(i)
-                    }
+                    navSession.sets.skipBetween(navCurrentSetIndex, targetIndex)
                 }
                 if (startCountdownSeconds > 0) {
                     currentStep = ProgramExecutionStep.StartInterval(navSession, targetIndex)
@@ -1156,6 +1175,7 @@ fun ProgramExecutionScreen(
             onRedoSet = { targetIndex ->
                 // Turn on Redo mode.
                 isRedoMode = true
+                exerciseChange = null
                 // Reset the set.
                 navSession.sets[targetIndex] = navSession.sets[targetIndex].copy(
                     isCompleted = false,

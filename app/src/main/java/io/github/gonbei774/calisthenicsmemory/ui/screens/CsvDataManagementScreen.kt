@@ -1,5 +1,8 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.activity.compose.ManagedActivityResultLauncher
 import androidx.compose.foundation.layout.Column
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.expandVertically
@@ -50,6 +53,30 @@ import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalLargeTopBar
 
+/** Asks where to save a CSV file and has [export] write it there; the export itself shows success or the error. */
+@Composable
+private fun rememberCsvExportLauncher(
+    onLoading: (Boolean) -> Unit,
+    export: suspend (write: (String) -> Unit) -> String,
+): ManagedActivityResultLauncher<String, Uri?> {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    return rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri ->
+        if (uri != null) scope.launch {
+            onLoading(true)
+            try {
+                export { text -> BackupFileIo.writeUtf8({ context.contentResolver.openOutputStream(uri) }, text) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("CsvDataManagementScreen", "CSV export failed", e)
+            } finally {
+                onLoading(false)
+            }
+        }
+    }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CsvDataManagementScreen(
@@ -72,116 +99,11 @@ fun CsvDataManagementScreen(
     var isLoading by remember { mutableStateOf(false) }
     var showBackupConfirmation by remember { mutableStateOf(false) }
 
-    val csvExportGroupsLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.CreateDocument("text/csv")
-    ) { uri: Uri? ->
-        uri?.let {
-            scope.launch {
-                isLoading = true
-                try {
-                    withContext(Dispatchers.IO) {
-                        val csvData = viewModel.exportGroups()
-                        context.contentResolver.openOutputStream(uri)?.use { outputStream ->
-                            outputStream.write(csvData.toByteArray())
-                        }
-                    }
-                } catch (e: Exception) {
-                    withContext(Dispatchers.Main) { }
-                } finally {
-                    isLoading = false
-                }
-            }
-        }
-    }
-
-    val csvExportExercisesLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.CreateDocument("text/csv")
-    ) { uri: Uri? ->
-        uri?.let {
-            scope.launch {
-                isLoading = true
-                try {
-                    withContext(Dispatchers.IO) {
-                        val csvData = viewModel.exportExercises()
-                        context.contentResolver.openOutputStream(uri)?.use { outputStream ->
-                            outputStream.write(csvData.toByteArray())
-                        }
-                    }
-                } catch (e: Exception) {
-                    withContext(Dispatchers.Main) { }
-                } finally {
-                    isLoading = false
-                }
-            }
-        }
-    }
-
-    val csvExportRecordsLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.CreateDocument("text/csv")
-    ) { uri: Uri? ->
-        uri?.let {
-            scope.launch {
-                isLoading = true
-                try {
-                    withContext(Dispatchers.IO) {
-                        val csvData = viewModel.exportRecords()
-                        context.contentResolver.openOutputStream(uri)?.use { outputStream ->
-                            outputStream.write(csvData.toByteArray())
-                        }
-                    }
-                } catch (e: Exception) {
-                    withContext(Dispatchers.Main) { }
-                } finally {
-                    isLoading = false
-                }
-            }
-        }
-    }
-
-    // CSV export: the body weight list
-    val csvExportBodyWeightsLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.CreateDocument("text/csv")
-    ) { uri: Uri? ->
-        uri?.let {
-            scope.launch {
-                isLoading = true
-                try {
-                    withContext(Dispatchers.IO) {
-                        val csvData = viewModel.exportBodyWeights()
-                        context.contentResolver.openOutputStream(uri)?.use { outputStream ->
-                            outputStream.write(csvData.toByteArray())
-                        }
-                    }
-                } catch (e: Exception) {
-                    withContext(Dispatchers.Main) { }
-                } finally {
-                    isLoading = false
-                }
-            }
-        }
-    }
-
-    val csvExportRecordTemplateLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.CreateDocument("text/csv")
-    ) { uri: Uri? ->
-        uri?.let {
-            scope.launch {
-                isLoading = true
-                try {
-                    withContext(Dispatchers.IO) {
-                        val csvData = viewModel.exportRecordTemplate()
-                        context.contentResolver.openOutputStream(uri)?.use { outputStream ->
-                            outputStream.write(csvData.toByteArray())
-                        }
-                    }
-                } catch (e: Exception) {
-                    withContext(Dispatchers.Main) { }
-                } finally {
-                    isLoading = false
-                }
-            }
-        }
-    }
+    val csvExportGroupsLauncher = rememberCsvExportLauncher({ isLoading = it }, viewModel::exportGroups)
+    val csvExportExercisesLauncher = rememberCsvExportLauncher({ isLoading = it }, viewModel::exportExercises)
+    val csvExportRecordsLauncher = rememberCsvExportLauncher({ isLoading = it }, viewModel::exportRecords)
+    val csvExportBodyWeightsLauncher = rememberCsvExportLauncher({ isLoading = it }, viewModel::exportBodyWeights)
+    val csvExportRecordTemplateLauncher = rememberCsvExportLauncher({ isLoading = it }, viewModel::exportRecordTemplate)
 
     // Read here, not in the launcher callback: a resource looked up later could be in the wrong language.
     val notRecognisedText = stringResource(R.string.csv_not_recognised)
@@ -269,6 +191,12 @@ fun CsvDataManagementScreen(
                 }
 
                 viewModel.showBackupResult(backupSuccess)
+                // Nothing is imported without the backup that was asked for: back to the question.
+                if (!backupSuccess) {
+                    isLoading = false
+                    showBackupConfirmation = true
+                    return@launch
+                }
 
                 try {
                     pendingCsvString?.let { csvData ->
@@ -358,7 +286,7 @@ fun CsvDataManagementScreen(
                 )
             },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(modifier = Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         colors = CardDefaults.cardColors(
@@ -569,7 +497,7 @@ fun CsvDataManagementScreen(
             },
             text = {
                 Column(
-                    modifier = Modifier
+                    modifier = Modifier.verticalScroll(rememberScrollState())
                         .fillMaxWidth()
                         .padding(horizontal = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp)
@@ -700,7 +628,7 @@ fun CsvDataManagementScreen(
             },
             text = {
                 Column(
-                    modifier = Modifier
+                    modifier = Modifier.verticalScroll(rememberScrollState())
                         .fillMaxWidth()
                         .padding(horizontal = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -904,7 +832,7 @@ fun CsvDataManagementScreen(
             },
             text = {
                 Column(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.verticalScroll(rememberScrollState()).fillMaxWidth(),
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     Text(

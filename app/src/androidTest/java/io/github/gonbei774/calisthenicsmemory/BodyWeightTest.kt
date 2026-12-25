@@ -75,14 +75,14 @@ class BodyWeightTest {
         // While the list is empty the empty state carries the Add button; the floating button appears with the first entry.
         rule.onNode(hasText(text(R.string.body_weight_add)) and hasClickAction()).performClick()
         rule.onNodeWithText(text(R.string.body_weight_kg_label)).performTextInput("62,5")
-        rule.onNodeWithText(text(R.string.save)).performClick()
+        rule.onNodeWithText(text(R.string.save)).performScrollTo().performClick()
         rule.waitUntil(10_000) { rule.onAllNodes(hasText("62.5 kg")).fetchSemanticsNodes().isNotEmpty() }
 
         // Change it: tapping the row opens the same dialog, and saving on the same date changes that entry.
         rule.onNodeWithText("62.5 kg").performClick()
         rule.onNodeWithText(text(R.string.body_weight_edit)).assertExists()
         rule.onNodeWithText("62.5").performTextReplacement("62.51")
-        rule.onNodeWithText(text(R.string.save)).performClick()
+        rule.onNodeWithText(text(R.string.save)).performScrollTo().performClick()
         rule.waitUntil(10_000) { rule.onAllNodes(hasText("62.51 kg")).fetchSemanticsNodes().isNotEmpty() }
         check(runBlocking { database.backupDao().bodyWeights() }.size == 1) { "editing must not add a second entry" }
 

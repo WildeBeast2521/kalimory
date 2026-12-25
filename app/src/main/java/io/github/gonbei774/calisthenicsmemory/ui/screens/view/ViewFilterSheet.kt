@@ -29,7 +29,7 @@ fun FilterBottomSheetContent(
 ) {
     var expanded by remember { mutableStateOf(setOf<String>()) }
     var searchQuery by remember { mutableStateOf("") }
-    val allKeys = remember(hierarchicalData) { hierarchicalData.map { it.groupName ?: "ungrouped" }.toSet() }
+    val allKeys = remember(hierarchicalData) { hierarchicalData.map { it.groupName ?: TrainingViewModel.NO_GROUP_KEY }.toSet() }
     val results = remember(exercises, searchQuery) { SearchUtils.searchExercises(exercises, searchQuery) }
     Column(Modifier.fillMaxWidth()) {
         Text(stringResource(R.string.select_exercise), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.padding(bottom = 12.dp))

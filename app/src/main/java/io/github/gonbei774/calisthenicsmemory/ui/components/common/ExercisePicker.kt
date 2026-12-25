@@ -116,7 +116,7 @@ fun ExercisePicker(
                             }
                         } else {
                             groups.filter { it.exercises.isNotEmpty() }.forEach { group ->
-                                val key = group.groupName ?: "ungrouped"
+                                val key = group.groupName ?: TrainingViewModel.NO_GROUP_KEY
                                 val open = key !in collapsed
                                 item(key = "header-$key") {
                                     Column(Modifier.animateItem().enterStagger()) { PickerGroupHeader(group.groupName ?: stringResource(R.string.no_group), group.exercises.size, open, segmentShape(0, if (open) 1 + group.exercises.size else 1)) { viewModel.togglePickerGroup(key) } }
@@ -139,7 +139,7 @@ fun ExercisePicker(
 @Composable
 private fun PickerGroupHeader(name: String, count: Int, open: Boolean, shape: Shape, onToggle: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clip(shape).background(MaterialTheme.colorScheme.surfaceContainerLow).clickable(onClick = onToggle).padding(Spacing.m),
+        Modifier.fillMaxWidth().clip(shape).background(MaterialTheme.colorScheme.surfaceContainerLow).clickable(onClick = onToggle).expandedState(open).padding(Spacing.m),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {

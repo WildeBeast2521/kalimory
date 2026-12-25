@@ -11,9 +11,9 @@ Ideas that need any of those are out of scope. Every item has to make calistheni
 app as a training tool, better; an item that only adds a screen or a setting does not belong here.
 
 Status of an item: **proposed** (an idea, not yet taken), **accepted** (it has a design and a
-milestone), **in progress**, **shipped in x.y.z**. Size is a rough guess: small is a day or two of
-work, medium about a week, large more than that. Fixes and tidy-ups are not listed here; they ship
-with the next release and are recorded in the changelog.
+milestone), **in progress**, **done** (merged, not released yet), **shipped in x.y.z**. Size is a
+rough guess: small is a day or two of work, medium about a week, large more than that. Fixes and
+tidy-ups are not listed here; they ship with the next release and are recorded in the changelog.
 
 Versions follow [semantic versioning](https://semver.org/): a new feature goes in a minor release.
 
@@ -24,10 +24,10 @@ moving up in reps and then to the next step. It builds on the progressions from 
 
 | Item | Status | Size | Why |
 |---|---|---|---|
-| Suggested targets in a program | proposed | medium | Targets that say why reach Today and single exercises, but a program only offers its fixed values, the exercise's own target or a copy of last time. Most people follow a routine as a program. |
-| Replace an exercise in a program | proposed | small | Swapping a step now means deleting it and typing everything again, and its place in a loop is lost. |
-| Ready for the next step, inside the program | proposed | medium | When you meet a step's standard, the program keeps the old step. Offer the next one for today or for the program, and change nothing unless you choose. |
-| Starter programs start at your step | proposed | small | A starter uses fixed steps, such as a knee push-up for someone doing archer push-ups. It should begin where you are. |
+| Suggested targets in a program | done ([#475](https://github.com/WildeBeast2521/kalimory/pull/475)) | medium | Targets that say why reach Today and single exercises, but a program only offers its fixed values, the exercise's own target or a copy of last time. Most people follow a routine as a program. |
+| Replace an exercise in a program | done ([#474](https://github.com/WildeBeast2521/kalimory/pull/474)) | small | Swapping a step now means deleting it and typing everything again, and its place in a loop is lost. |
+| Ready for the next step, inside the program | done ([#476](https://github.com/WildeBeast2521/kalimory/pull/476)) | medium | When you meet a step's standard, the program keeps the old step. Offer the next one for today or for the program, and change nothing unless you choose. |
+| Starter programs start at your step | done ([#477](https://github.com/WildeBeast2521/kalimory/pull/477)) | small | A starter uses fixed steps, such as a knee push-up for someone doing archer push-ups. It should begin where you are. |
 
 ## Later
 

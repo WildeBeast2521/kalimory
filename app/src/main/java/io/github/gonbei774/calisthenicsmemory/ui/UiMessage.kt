@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui
 
+import androidx.annotation.StringRes
 import io.github.gonbei774.calisthenicsmemory.viewmodel.CommunityShareImportReport
 import io.github.gonbei774.calisthenicsmemory.viewmodel.ImportIssue
 
@@ -66,14 +67,15 @@ sealed class UiMessage {
         val setCount: Int
     ) : UiMessage()
 
-    data class ExportError(val errorMessage: String) : UiMessage()
+    /** The file was not written. */
+    object ExportError : UiMessage()
 
     data class ImportError(val errorMessage: String) : UiMessage()
 
     // ===== CSV =====
 
-    /** CSV export of groups and exercises succeeded. */
-    data class CsvExportSuccess(val type: String, val count: Int) : UiMessage()
+    /** A CSV file was written; [type] names what it holds, as a string resource. */
+    data class CsvExportSuccess(@StringRes val type: Int, val count: Int) : UiMessage()
 
     data class CsvTemplateExported(val exerciseCount: Int) : UiMessage()
 
