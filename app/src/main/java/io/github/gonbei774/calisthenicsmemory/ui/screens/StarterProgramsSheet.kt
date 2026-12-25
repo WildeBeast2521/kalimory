@@ -52,12 +52,13 @@ fun StarterProgramsSheet(viewModel: TrainingViewModel, onDismiss: () -> Unit) {
     val history by viewModel.history.collectAsState()
     val unfollowed by viewModel.unfollowedChains.collectAsState()
     val progress = remember(exercises, history, unfollowed) { Progressions.chains(exercises, history, unfollowed) }
-    BackHandler(enabled = selected != null) { selected = null }
     val current = selected
     KalSheet(
         onDismiss = onDismiss,
         title = stringResource(current?.name ?: R.string.starter_programs_title),
     ) {
+        // Inside the sheet, whose own window gets Back first.
+        BackHandler(enabled = selected != null) { selected = null }
         Column(
             Modifier.verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(Spacing.m),

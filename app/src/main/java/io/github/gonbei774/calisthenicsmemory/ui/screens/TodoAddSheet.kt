@@ -2,6 +2,7 @@
 
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.expandedState
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentGap
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.expandVertically
@@ -203,25 +204,27 @@ private fun ExercisesList(
                 hierarchicalData.forEach { group ->
                     val inGroup = group.exercises.filter { it.id in availableIds }
                     if (inGroup.isEmpty()) return@forEach
-                    val key = group.groupName ?: "ungrouped"
+                    val key = group.groupName ?: TrainingViewModel.NO_GROUP_KEY
                     val open = key !in collapsedGroups
                     val ids = inGroup.map { it.id }
                     val all = ids.all { it in selectedIds }
                     // One card per group with its exercises inside, as on Exercises and groups.
                     item(key = "group-$key") {
+                        val title = group.groupName ?: stringResource(R.string.no_group)
                         // The rows expand and shrink under their header, as on Exercises and groups.
                         Column(Modifier.animateItem().enterStagger(), verticalArrangement = Arrangement.spacedBy(SegmentGap)) {
                             KalListRow(
-                                group.groupName ?: stringResource(R.string.no_group),
+                                title,
                                 ListItemDefaults.segmentedShapes(0, if (open) 1 + inGroup.size else 1),
                                 { viewModel.togglePickerGroup(key) },
+                                modifier = Modifier.expandedState(open),
                                 supporting = pluralStringResource(R.plurals.exercise_count, ids.size, ids.size),
                                 leading = { Icon(if (open) AppIcons.ExpandMore else AppIcons.Forward, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface) },
                                 trailing = {
                                     Checkbox(
                                         checked = all,
                                         onCheckedChange = { ids.forEach { id -> if (all || id !in selectedIds) onToggle(id) } },
-                                        modifier = Modifier.semantics { contentDescription = group.groupName ?: "" },
+                                        modifier = Modifier.semantics { contentDescription = title },
                                     )
                                 },
                                 containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,

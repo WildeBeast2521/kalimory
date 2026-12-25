@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import androidx.compose.ui.window.DialogProperties
 import kotlinx.coroutines.launch
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalButton
@@ -96,6 +97,14 @@ fun WorkoutScreen(
     val saveScope = rememberCoroutineScope()
     var saving by remember { mutableStateOf(false) }
     var newBest by remember { mutableStateOf<Pair<Int, Int>?>(null) }
+    // The later targets each saved set raised, by its index, as they were: Undo puts them back.
+    // shortcut: gone after the process dies, so a workout resumed then keeps the raised targets.
+    val raisedTargets = remember { mutableMapOf<Int, Map<Int, Int>>() }
+    // Settings opened from the list go back to it; opened for one exercise, they go back to where that was.
+    var pickedFromList by remember { mutableStateOf(false) }
+    fun leaveSetup() {
+        if (pickedFromList && currentStep is WorkoutStep.Settings) currentStep = WorkoutStep.ExerciseSelection else onNavigateBack()
+    }
 
     // Automatic checkpoint for resuming after the process dies, written in order on one background thread.
     val checkpointFile = remember { SingleSessionCheckpoint.file(context.filesDir) }
@@ -106,7 +115,8 @@ fun WorkoutScreen(
     var resumedFromToDo by remember { mutableStateOf(false) }
 
     fun clearCheckpoint() {
-        checkpointWriter.execute { checkpointFile.clear() }
+        // A save can finish after the screen has closed.
+        if (checkpointWriter.isShutdown) checkpointFile.clear() else checkpointWriter.execute { checkpointFile.clear() }
     }
 
     // Offer to resume an interrupted workout once, when the setup screen opens.
@@ -114,10 +124,12 @@ fun WorkoutScreen(
     @Suppress("UnreachableCode")
     LaunchedEffect(exercises) {
         if (resumeChecked || exercises.isEmpty()) return@LaunchedEffect
+        val saved = withContext(Dispatchers.IO) { checkpointFile.load() }
+        // Marked after the read: a change to the exercises restarts this effect and must not skip the offer.
         resumeChecked = true
         val notStarted = currentStep is WorkoutStep.ExerciseSelection || currentStep is WorkoutStep.Settings
         if (!notStarted) return@LaunchedEffect
-        val checkpoint = withContext(Dispatchers.IO) { checkpointFile.load() } ?: return@LaunchedEffect
+        val checkpoint = saved ?: return@LaunchedEffect
         val exercise = exercises.find { it.id == checkpoint.exerciseId } ?: return@LaunchedEffect
         pendingResume = checkpoint to exercise
     }
@@ -150,7 +162,7 @@ fun WorkoutScreen(
     BackHandler {
         when (currentStep) {
             is WorkoutStep.ExerciseSelection,
-            is WorkoutStep.Settings -> onNavigateBack()
+            is WorkoutStep.Settings -> leaveSetup()
             // During a set, the countdown or a rest, Back asks what to do with the workout (docs/ux.md).
             is WorkoutStep.StartInterval,
             is WorkoutStep.Executing,
@@ -211,6 +223,11 @@ fun WorkoutScreen(
     val undoIndex = undoSession?.sets?.indexOfLast { it.isCompleted } ?: -1
     val undoLast: (() -> Unit)? = if (undoSession != null && undoIndex >= 0) {
         {
+            val reached = undoSession.sets[undoIndex].actualValue
+            raisedTargets.remove(undoIndex)?.forEach { (i, target) ->
+                val later = undoSession.sets[i]
+                if (later.targetValue == reached) undoSession.sets[i] = later.copy(targetValue = target)
+            }
             undoSession.sets[undoIndex].apply {
                 isCompleted = false
                 actualValue = 0
@@ -246,7 +263,7 @@ fun WorkoutScreen(
             KalTopBar(title = selectedExercise?.name?.takeIf { currentStep is WorkoutStep.Settings } ?: stringResource(R.string.workout_title), onBack = {
                     when (currentStep) {
                         is WorkoutStep.ExerciseSelection,
-                        is WorkoutStep.Settings -> onNavigateBack()
+                        is WorkoutStep.Settings -> leaveSetup()
                         is WorkoutStep.StartInterval,
                         is WorkoutStep.Executing,
                         is WorkoutStep.Interval -> { sheetFromMenu = false; showNavigationSheet = true }
@@ -266,12 +283,15 @@ fun WorkoutScreen(
                         viewModel = viewModel,
                         onExerciseSelected = { exercise ->
                             selectedExercise = exercise
+                            pickedFromList = true
                             currentStep = WorkoutStep.Settings
                         }
                     )
                 }
                 is WorkoutStep.Settings -> {
                     selectedExercise?.let { exercise ->
+                        // Its kept values belong to this exercise only.
+                        key(exercise.id) {
                         SettingsStep(
                             exercise = exercise,
                             viewModel = viewModel,
@@ -285,6 +305,7 @@ fun WorkoutScreen(
                                 }
                             }
                         )
+                        }
                     }
                 }
                 is WorkoutStep.StartInterval -> {
@@ -350,7 +371,7 @@ fun WorkoutScreen(
                         if (beaten != null) buzzer.play(HapticCue.PersonalBest) else setDoneHaptic()
                         flight?.launch(flight.source, personalBest = beaten != null)
                         updatedSession.sets.getOrNull(step.currentSetIndex)?.completedAtWallMillis = System.currentTimeMillis()
-                        if (step.currentSetIndex in updatedSession.sets.indices) raiseLaterTargets(updatedSession.sets, step.currentSetIndex)
+                        if (step.currentSetIndex in updatedSession.sets.indices) raisedTargets[step.currentSetIndex] = raiseLaterTargets(updatedSession.sets, step.currentSetIndex)
                         currentStep = followSet(updatedSession, singleAfterSet(updatedSession.sets, step.currentSetIndex, updatedSession.intervalDuration, updatedSession.startInterval))
                     }
                     // Skipping records no value, no vibration and no rest; the next set gets the countdown.
@@ -549,13 +570,14 @@ fun WorkoutScreen(
                             saving = true
                             val save = viewModel.recordSingleWorkout(
                                 finalSession.toSingleWorkout(groups, System.currentTimeMillis()),
-                                completeTodo = fromToDo || resumedFromToDo
+                                completeTodo = fromToDo || resumedFromToDo,
+                                // The checkpoint goes only once the workout is saved; a failed save keeps the review open.
+                                onSaved = ::clearCheckpoint,
                             )
-                            clearCheckpoint()
                             // A saved workout opens its summary from here; only without one does the screen go back.
                             saveScope.launch {
-                                save.join()
-                                if (viewModel.finishedWorkout.value == null) onNavigateBack()
+                                saving = save.await()
+                                if (saving && viewModel.finishedWorkout.value == null) onNavigateBack()
                             }
                         },
                         onAddSet = { updatedSession, nextIndex ->
@@ -575,7 +597,9 @@ fun WorkoutScreen(
 
     pendingResume?.let { (checkpoint, exercise) ->
         AlertDialog(
-            onDismissRequest = {},
+            // Back leaves with the workout kept; a tap beside the dialog does nothing.
+            onDismissRequest = onNavigateBack,
+            properties = DialogProperties(dismissOnClickOutside = false),
             title = { Text(stringResource(R.string.interval_resume_title)) },
             text = { Text(exercise.name + "\n\n" + stringResource(R.string.program_resume_message)) },
             confirmButton = {

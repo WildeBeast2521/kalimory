@@ -54,7 +54,13 @@ private fun resolveScheme(context: Context, dark: Boolean, dynamicColor: Boolean
         if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
     } else null
     val base = wallpaper?.withReadableColors() ?: brandScheme(dark, contrast)
-    return if (dark && trueBlack) base.trueBlack() else base
+    return when {
+        !dark || !trueBlack -> base
+        wallpaper != null -> base.trueBlack(lines = base.outline)
+        // The raised-contrast lines are brighter than the ones made for black.
+        contrast != ContrastLevel.Standard -> base.trueBlack(lines = base.outlineVariant)
+        else -> base.trueBlack()
+    }
 }
 
 /** [target], reached over 300 ms when it changes; the first one shows at once, as does every one with motion off. */

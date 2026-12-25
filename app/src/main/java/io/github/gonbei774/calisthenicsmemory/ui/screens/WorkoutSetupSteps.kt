@@ -121,9 +121,9 @@ fun SettingsStep(
     // The exercise's own target, else one set, with the reps of the last session once it has loaded and
     // nothing at all when there is none: no number is invented. A suggestion from Today
     // comes first; the user can still change it. Start stays enabled and says what is missing.
-    var sets by remember { mutableStateOf((suggestedTarget?.sets ?: exercise.targetSets ?: 1).toString()) }
-    var targetValue by remember { mutableStateOf((suggestedTarget?.value ?: exercise.targetValue)?.toString() ?: "") }
-    var repDuration by remember {
+    var sets by rememberSaveable { mutableStateOf((suggestedTarget?.sets ?: exercise.targetSets ?: 1).toString()) }
+    var targetValue by rememberSaveable { mutableStateOf((suggestedTarget?.value ?: exercise.targetValue)?.toString() ?: "") }
+    var repDuration by rememberSaveable {
         mutableStateOf(
             if (exercise.type == "Dynamic") {
                 (exercise.repDuration ?: 5).toString()
@@ -132,7 +132,7 @@ fun SettingsStep(
             }
         )
     }
-    var startInterval by remember {
+    var startInterval by rememberSaveable {
         mutableStateOf(
             if (workoutPrefs.isStartCountdownEnabled()) {
                 workoutPrefs.getStartCountdown().toString()
@@ -141,7 +141,7 @@ fun SettingsStep(
             }
         )
     }
-    var interval by remember {
+    var interval by rememberSaveable {
         mutableStateOf(
             when {
                 // 1. The exercise's own setting wins.
@@ -155,19 +155,19 @@ fun SettingsStep(
             }
         )
     }
-    var distanceInput by remember { mutableStateOf("") }
-    var weightInput by remember { mutableStateOf("") }
-    var assistanceInput by remember { mutableStateOf("") }
+    var distanceInput by rememberSaveable { mutableStateOf("") }
+    var weightInput by rememberSaveable { mutableStateOf("") }
+    var assistanceInput by rememberSaveable { mutableStateOf("") }
     // A one-sided exercise can have its own value on the left; each follows the right one until it is changed.
-    var distanceLeftInput by remember { mutableStateOf("") }
-    var weightLeftInput by remember { mutableStateOf("") }
-    var assistanceLeftInput by remember { mutableStateOf("") }
+    var distanceLeftInput by rememberSaveable { mutableStateOf("") }
+    var weightLeftInput by rememberSaveable { mutableStateOf("") }
+    var assistanceLeftInput by rememberSaveable { mutableStateOf("") }
 
     // Auto mode follows the setting for reps and holds alike, as it does in a program.
-    var isAutoMode by remember { mutableStateOf(workoutPrefs.isAutoMode()) }
-    var isDynamicCountSoundEnabled by remember { mutableStateOf(workoutPrefs.isDynamicCountSoundEnabled()) }
-    var isIsometricIntervalSoundEnabled by remember { mutableStateOf(workoutPrefs.isIsometricIntervalSoundEnabled()) }
-    var isometricIntervalSeconds by remember { mutableIntStateOf(workoutPrefs.getIsometricIntervalSeconds()) }
+    var isAutoMode by rememberSaveable { mutableStateOf(workoutPrefs.isAutoMode()) }
+    var isDynamicCountSoundEnabled by rememberSaveable { mutableStateOf(workoutPrefs.isDynamicCountSoundEnabled()) }
+    var isIsometricIntervalSoundEnabled by rememberSaveable { mutableStateOf(workoutPrefs.isIsometricIntervalSoundEnabled()) }
+    var isometricIntervalSeconds by rememberSaveable { mutableIntStateOf(workoutPrefs.getIsometricIntervalSeconds()) }
 
     // Previous session, for the previous values.
     var previousSessionRecords by remember { mutableStateOf<List<HistorySet>>(emptyList()) }
@@ -265,7 +265,8 @@ fun SettingsStep(
                 unit = "",
                 decreaseLabel = stringResource(R.string.nav_step_decrement),
                 increaseLabel = stringResource(R.string.nav_step_increment),
-                step = 15,
+                step = 5,
+                label = stringResource(R.string.workout_label_interval),
             )
         }
 

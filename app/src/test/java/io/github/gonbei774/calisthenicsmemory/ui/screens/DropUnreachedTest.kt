@@ -47,4 +47,12 @@ class DropUnreachedTest {
         dropUnreached(s, from = 0)
         assertEquals(2, s.sets.size)
     }
+
+    @Test fun `the two sides of a one-sided set count as one set`() {
+        fun side(n: Int, side: String, done: Boolean) = set(n, done = done, value = if (done) 8 else 0).copy(side = side)
+        val s = session(side(1, "Right", true), side(1, "Left", true), side(2, "Right", false), side(2, "Left", false))
+        dropUnreached(s, from = 2)
+        assertEquals(2, s.sets.size)
+        assertEquals(1, s.totalSets)
+    }
 }

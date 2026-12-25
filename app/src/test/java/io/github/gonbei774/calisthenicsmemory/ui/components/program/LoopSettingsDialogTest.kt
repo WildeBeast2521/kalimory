@@ -1,7 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.program
 
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import io.github.gonbei774.calisthenicsmemory.ui.theme.CalisthenicsMemoryTheme
@@ -28,9 +28,9 @@ class LoopSettingsDialogTest {
                 LoopSettingsDialog(loop = null, onDismiss = {}, onSave = { rounds, rest -> saved = rounds to rest })
             }
         }
-        // Rounds first, rest second.
-        compose.onAllNodesWithContentDescription("One more")[0].performClick()
-        compose.onAllNodesWithContentDescription("One more")[1].performClick()
+        // Rounds go one by one, the rest by five seconds.
+        compose.onNodeWithContentDescription("One more").performClick()
+        compose.onNodeWithContentDescription("Increase").performClick()
         compose.onNodeWithText("Save").performClick()
         assertEquals(4 to 65, saved)
     }

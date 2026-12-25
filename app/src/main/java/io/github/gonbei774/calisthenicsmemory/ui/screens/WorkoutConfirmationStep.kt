@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import androidx.compose.runtime.saveable.rememberSaveable
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.stoneKinds
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.ReviewCairn
 import androidx.compose.ui.Alignment
@@ -46,7 +47,8 @@ fun ConfirmationStep(
     onConfirm: (WorkoutSession) -> Unit,
     onAddSet: (WorkoutSession, Int) -> Unit
 ) {
-    var comment by remember { mutableStateOf(session.comment) }
+    // Kept for this workout only, should Android recreate the screen.
+    var comment by key(session.startedAtWallMillis) { rememberSaveable { mutableStateOf(session.comment) } }
     var showAddSetDialog by remember { mutableStateOf(false) }
     val context = LocalContext.current
     val showWarmUp = remember { WorkoutPreferences(context).isWarmUpMarkingEnabled() }
@@ -68,7 +70,8 @@ fun ConfirmationStep(
     val empties = remember { EmptyCounts() }
 
     // Whether any set is 0.
-    val hasZeroSets = remember(session.sets) {
+    var edits by remember { mutableIntStateOf(0) }
+    val hasZeroSets = remember(session.sets, edits) {
         if (session.exercise.laterality == "Unilateral") {
             // One-sided: whether any set is 0 on both sides.
             session.sets.groupBy { it.setNumber }.any { (_, sets) ->
@@ -127,13 +130,13 @@ fun ConfirmationStep(
             if (fields.unilateral) {
                 items(displaySets.size) { index ->
                     val (setNumber, rightSet, leftSet) = displaySets[index]
-                    SegmentRow(index, displaySets.size) { LiveSetRow(setNumber, rightSet, leftSet, fields, empties) }
+                    SegmentRow(index, displaySets.size) { LiveSetRow(setNumber, rightSet, leftSet, fields, empties, onChanged = { edits++ }) }
                 }
             } else {
                 items(session.sets.size) { index ->
                     val set = session.sets[index]
                     // A skipped set has nothing to mark.
-                    SegmentRow(index, session.sets.size) { LiveSetRow(set.setNumber, set, null, if (set.isSkipped) fields.copy(marks = false) else fields, empties) }
+                    SegmentRow(index, session.sets.size) { LiveSetRow(set.setNumber, set, null, if (set.isSkipped) fields.copy(marks = false) else fields, empties, onChanged = { edits++ }) }
                 }
             }
         }

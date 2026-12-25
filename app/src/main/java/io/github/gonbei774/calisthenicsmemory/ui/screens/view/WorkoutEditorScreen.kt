@@ -1,5 +1,9 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.view
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.PastDates
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.showUndo
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalSnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.ConfirmDeleteDialog
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SetRow
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SetFields
@@ -77,7 +81,6 @@ import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.LocalTime
-import java.time.format.DateTimeFormatter
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.ExercisePicker
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalTopBar
 
@@ -107,6 +110,9 @@ fun WorkoutEditorScreen(ref: WorkoutRef, viewModel: TrainingViewModel, onClose: 
     var pickExercise by remember { mutableStateOf(false) }
     var saving by remember { mutableStateOf(false) }
     val exercises by viewModel.exercises.collectAsState()
+    val snackbar = remember { SnackbarHostState() }
+    val removedText = stringResource(R.string.item_removed)
+    val undoText = stringResource(R.string.undo)
 
     LaunchedEffect(ref, reloads) {
         val draft = viewModel.loadWorkoutDraft(ref)
@@ -156,6 +162,7 @@ fun WorkoutEditorScreen(ref: WorkoutRef, viewModel: TrainingViewModel, onClose: 
                         }
                     }
                 },
+                snackbarHost = { KalSnackbarHost(snackbar) },
                 containerColor = MaterialTheme.colorScheme.background,
             ) { padding ->
                 when {
@@ -170,6 +177,9 @@ fun WorkoutEditorScreen(ref: WorkoutRef, viewModel: TrainingViewModel, onClose: 
                         onAddExercise = { pickExercise = true },
                         showWarmUp = showWarmUp,
                         showEffort = showEffort,
+                        onRemoved = { putBack ->
+                            scope.launch { if (snackbar.showUndo(removedText, undoText)) state = state?.let(putBack) }
+                        },
                     )
                 }
             }
@@ -228,7 +238,10 @@ internal fun EditorContent(
     onAddExercise: () -> Unit,
     showWarmUp: Boolean = false,
     showEffort: Boolean = false,
+    // Something was removed; the function puts it back where it was.
+    onRemoved: (putBack: (EditorState) -> EditorState) -> Unit = {},
 ) {
+    val context = LocalContext.current
     var pickDate by remember { mutableStateOf(false) }
     var pickTime by remember { mutableStateOf(false) }
     LazyColumn(
@@ -243,7 +256,7 @@ internal fun EditorContent(
                     onClick = { pickDate = true },
                 )
                 SettingLinkRow(
-                    title = stringResource(R.string.time_format, state.time.format(TIME)),
+                    title = stringResource(R.string.time_format, formatTime(context, state.time)),
                     onClick = { pickTime = true },
                 )
                 SegmentSurface {
@@ -257,7 +270,11 @@ internal fun EditorContent(
                 }
             }
         }
-        itemsIndexed(state.exercises) { exerciseIndex, exercise ->
+        itemsIndexed(
+            state.exercises,
+            // One workout can hold an exercise twice, so equal ones are counted.
+            key = { index, e -> "${e.key}-${e.exerciseId}-${state.exercises.take(index).count { it.key == e.key && it.exerciseId == e.exerciseId }}" },
+        ) { exerciseIndex, exercise ->
             ExerciseCard(
                 exercise = exercise,
                 // Old-format workouts cannot hold a warm-up mark.
@@ -267,9 +284,15 @@ internal fun EditorContent(
                 // A legacy record stores one value for both sides, so only a v2 workout shows a field per side.
                 perSideAllowed = !state.legacy,
                 onSetChange = { setIndex, set -> onChange(WorkoutEditorModel.withSet(state, exerciseIndex, setIndex, set)) },
-                onRemoveSet = { setIndex -> onChange(WorkoutEditorModel.withoutSet(state, exerciseIndex, setIndex)) },
+                onRemoveSet = { setIndex ->
+                    onChange(WorkoutEditorModel.withoutSet(state, exerciseIndex, setIndex))
+                    onRemoved { WorkoutEditorModel.withSetBack(it, exerciseIndex, setIndex, exercise.sets[setIndex]) }
+                },
                 onAddSet = { onChange(WorkoutEditorModel.withNewSet(state, exerciseIndex)) },
-                onRemove = { onChange(WorkoutEditorModel.withoutExercise(state, exerciseIndex)) },
+                onRemove = {
+                    onChange(WorkoutEditorModel.withoutExercise(state, exerciseIndex))
+                    onRemoved { WorkoutEditorModel.withExerciseBack(it, exerciseIndex, exercise) }
+                },
             )
         }
         item {
@@ -278,7 +301,7 @@ internal fun EditorContent(
     }
 
     if (pickDate) {
-        val picker = rememberDatePickerState(initialSelectedDateMillis = state.date.toEpochDay() * 86_400_000)
+        val picker = rememberDatePickerState(initialSelectedDateMillis = state.date.toEpochDay() * 86_400_000, selectableDates = PastDates())
         DatePickerDialog(
             onDismissRequest = { pickDate = false },
             confirmButton = {
@@ -291,7 +314,7 @@ internal fun EditorContent(
         ) { DatePicker(state = picker) }
     }
     if (pickTime) {
-        val picker = rememberTimePickerState(initialHour = state.time.hour, initialMinute = state.time.minute, is24Hour = true)
+        val picker = rememberTimePickerState(initialHour = state.time.hour, initialMinute = state.time.minute, is24Hour = android.text.format.DateFormat.is24HourFormat(context))
         AlertDialog(
             onDismissRequest = { pickTime = false },
             confirmButton = {
@@ -339,5 +362,3 @@ private fun ExerciseCard(
         }
     }
 }
-
-private val TIME = DateTimeFormatter.ofPattern("HH:mm")

@@ -13,7 +13,7 @@ The first time you open the app, a short welcome guide explains the basics. Its 
 
 Open them from the buttons at the top of Progress.
 
-- **Year.** One square for every day of the year, darker on days with more sets. Tap a day or a month to see it in the calendar.
+- **Year.** One square for every day of the year, in a stronger colour on days with more sets. Tap a day or a month to see it in the calendar.
 - **Body map.** It has four views:
   - **Sets** shades each muscle by the sets it got a week over 1 week, 1 month or 3 months. A set counts in full for the muscles a step mainly works and as half for those that help.
   - **Recent** shows the muscles you worked in the last few days, and which are recovering from sets you rated with 1 rep left or none.

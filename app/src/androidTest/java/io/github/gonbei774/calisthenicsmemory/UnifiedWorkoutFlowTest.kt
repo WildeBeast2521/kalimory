@@ -235,8 +235,8 @@ class UnifiedWorkoutFlowTest {
         startSingleWorkout()
         completeSet()
         completeSet()
-        waitForText(text(R.string.record_button))
-        rule.onNodeWithText(text(R.string.record_button)).performClick()
+        waitForText(text(R.string.record_workout))
+        rule.onNodeWithText(text(R.string.record_workout)).performClick()
 
         rule.waitUntil(TIMEOUT_MS) { runBlocking { newSessions().isNotEmpty() } }
         val session = newSessions().single()
@@ -261,8 +261,8 @@ class UnifiedWorkoutFlowTest {
         // Wait for the second set to be on screen, so the Complete tap cannot land on the set just skipped.
         waitForText("Set 2/2", substring = true)
         completeSet()
-        waitForText(text(R.string.record_button))
-        rule.onNodeWithText(text(R.string.record_button)).performClick()
+        waitForText(text(R.string.record_workout))
+        rule.onNodeWithText(text(R.string.record_workout)).performClick()
 
         rule.waitUntil(TIMEOUT_MS) { runBlocking { newSessions().isNotEmpty() } }
         val sets = database.workoutSessionDao().sessionGraph(newSessions().single().id)!!.exercises.single().second
@@ -280,8 +280,8 @@ class UnifiedWorkoutFlowTest {
         waitForText(text(R.string.interval_resume_title))
         rule.onNodeWithText(text(R.string.interval_resume_confirm)).performClick()
         completeSet()
-        waitForText(text(R.string.record_button))
-        rule.onNodeWithText(text(R.string.record_button)).performClick()
+        waitForText(text(R.string.record_workout))
+        rule.onNodeWithText(text(R.string.record_workout)).performClick()
 
         rule.waitUntil(TIMEOUT_MS) { runBlocking { newSessions().isNotEmpty() } }
         val sets = database.workoutSessionDao().sessionGraph(newSessions().single().id)!!.exercises.single().second
@@ -311,8 +311,8 @@ class UnifiedWorkoutFlowTest {
         rule.onNodeWithText(text(R.string.start_workout)).performClick()
         completeSet()
         completeSet()
-        waitForText(text(R.string.record_button))
-        rule.onNodeWithText(text(R.string.record_button)).performClick()
+        waitForText(text(R.string.record_workout))
+        rule.onNodeWithText(text(R.string.record_workout)).performClick()
 
         rule.waitUntil(TIMEOUT_MS) { runBlocking { newSessions().isNotEmpty() } }
         val session = newSessions().single()
@@ -360,8 +360,8 @@ class UnifiedWorkoutFlowTest {
         waitForText(text(R.string.interval_resume_title))
         rule.onNodeWithText(text(R.string.interval_resume_confirm)).performClick()
         completeSet()
-        waitForText(text(R.string.record_button))
-        rule.onNodeWithText(text(R.string.record_button)).performClick()
+        waitForText(text(R.string.record_workout))
+        rule.onNodeWithText(text(R.string.record_workout)).performClick()
 
         rule.waitUntil(TIMEOUT_MS) { runBlocking { newSessions().isNotEmpty() } }
         val sets = database.workoutSessionDao().sessionGraph(newSessions().single().id)!!.exercises.single().second
@@ -398,8 +398,8 @@ class UnifiedWorkoutFlowTest {
             waitForText(text(R.string.interval_resume_title))
             rule.onNodeWithText(text(R.string.interval_resume_confirm)).performClick()
             completeSet()
-            waitForText(text(R.string.record_button))
-            rule.onNodeWithText(text(R.string.record_button)).performClick()
+            waitForText(text(R.string.record_workout))
+            rule.onNodeWithText(text(R.string.record_workout)).performClick()
 
             rule.waitUntil(TIMEOUT_MS) { runBlocking { newSessions().isNotEmpty() } }
             val (recorded, sets) = database.workoutSessionDao().sessionGraph(newSessions().single().id)!!.exercises.single()
@@ -425,8 +425,8 @@ class UnifiedWorkoutFlowTest {
         waitForText(text(R.string.interval_resume_title))
         rule.onNodeWithText(text(R.string.interval_resume_confirm)).performClick()
         completeSet()
-        waitForText(text(R.string.record_button))
-        rule.onNodeWithText(text(R.string.record_button)).performClick()
+        waitForText(text(R.string.record_workout))
+        rule.onNodeWithText(text(R.string.record_workout)).performClick()
 
         rule.waitUntil(TIMEOUT_MS) { runBlocking { newSessions().isNotEmpty() } }
         val sets = database.workoutSessionDao().sessionGraph(newSessions().single().id)!!.exercises.single().second
@@ -449,8 +449,8 @@ class UnifiedWorkoutFlowTest {
             waitForText(text(R.string.interval_resume_title))
             rule.onNodeWithText(text(R.string.interval_resume_confirm)).performClick()
             completeSet()
-            waitForText(text(R.string.record_button))
-            rule.onNodeWithText(text(R.string.record_button)).performClick()
+            waitForText(text(R.string.record_workout))
+            rule.onNodeWithText(text(R.string.record_workout)).performClick()
 
             rule.waitUntil(TIMEOUT_MS) { runBlocking { newSessions().isNotEmpty() } }
             val (recorded, sets) = database.workoutSessionDao().sessionGraph(newSessions().single().id)!!.exercises.single()

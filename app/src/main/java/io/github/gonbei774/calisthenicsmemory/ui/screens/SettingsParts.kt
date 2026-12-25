@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import androidx.core.net.toUri
 import androidx.compose.foundation.layout.Row
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.isLargeFontScale
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalStatTile
@@ -50,7 +51,16 @@ internal fun DataStatus(viewModel: TrainingViewModel, onBackUp: () -> Unit) {
     } }
 }
 
-internal fun copyLink(context: android.content.Context, link: String) {
+/** Opens [link] in the browser; on a phone without one it is copied instead. */
+internal fun openLink(context: android.content.Context, link: String) {
+    try {
+        context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, link.toUri()))
+    } catch (_: android.content.ActivityNotFoundException) {
+        copyLink(context, link)
+    }
+}
+
+private fun copyLink(context: android.content.Context, link: String) {
     context.getSystemService(android.content.ClipboardManager::class.java)
         .setPrimaryClip(android.content.ClipData.newPlainText(link, link))
     android.widget.Toast.makeText(context, R.string.copied_to_clipboard, android.widget.Toast.LENGTH_SHORT).show()

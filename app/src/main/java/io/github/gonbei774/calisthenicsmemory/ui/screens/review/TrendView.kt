@@ -1,5 +1,10 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.review
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.Alignment
+import io.github.gonbei774.calisthenicsmemory.ui.screens.view.formatYearMonth
+import java.time.YearMonth
+import androidx.compose.material3.LoadingIndicator
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalConnectedChoice
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -41,7 +46,6 @@ import io.github.gonbei774.calisthenicsmemory.ui.components.muscles.muscleLabel
 import io.github.gonbei774.calisthenicsmemory.ui.screens.view.formatDate
 import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
 import java.time.LocalDate
-import java.time.format.TextStyle
 import kotlin.math.ceil
 import kotlin.math.max
 import kotlin.math.roundToInt
@@ -87,7 +91,11 @@ internal fun TrendSpanChips(selected: TrendSpan, onSpan: (TrendSpan) -> Unit) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun TrendBody(trend: TrendUi, notOnMap: MuscleVolumeSummary) {
-    val buckets = trend.buckets ?: return
+    val buckets = trend.buckets
+    if (buckets == null) {
+        Box(Modifier.fillMaxWidth().padding(Spacing.xl), contentAlignment = Alignment.Center) { LoadingIndicator() }
+        return
+    }
     val group = trend.group ?: remember(buckets) { bestGroup(buckets) }
     val muscles = remember(group) { Muscle.entries.filter { it.group == group } }
     val muscle = trend.muscle?.takeIf { it in muscles }
@@ -158,7 +166,7 @@ internal fun bestGroup(buckets: List<TrendBucket>): MuscleGroup =
 
 @Composable
 private fun bucketLabel(start: LocalDate, byMonth: Boolean, locale: java.util.Locale): String =
-    if (byMonth) "${start.month.getDisplayName(TextStyle.FULL_STANDALONE, locale)} ${start.year}"
+    if (byMonth) formatYearMonth(YearMonth.from(start), locale)
     else stringResource(R.string.body_map_trend_week, formatDate(start, locale))
 
 @Composable

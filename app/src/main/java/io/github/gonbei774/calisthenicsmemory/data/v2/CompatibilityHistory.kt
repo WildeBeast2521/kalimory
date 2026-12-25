@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.data.v2
 
+import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.AppDatabase
 import io.github.gonbei774.calisthenicsmemory.data.TrainingRecord
 import java.time.Instant
@@ -58,7 +59,8 @@ data class HistorySet(
 data class V2HistoryRow(
     val setEntryId: Long,
     val sessionExerciseId: Long,
-    val exerciseId: Long,
+    /** Null once the exercise was deleted from the library; [historyExerciseId] still tells its sets apart. */
+    val exerciseId: Long?,
     val exerciseKindSnapshot: ExerciseKind,
     val setNumber: Int,
     val orderIndex: Int,
@@ -77,7 +79,26 @@ data class V2HistoryRow(
     val roundNumber: Int? = null,
     val isWarmUp: Boolean = false,
     val effortLeft: Int? = null,
-)
+    val exerciseNameSnapshot: String = "",
+) {
+    val historyExerciseId: Long get() = exerciseId ?: DeletedExercise.idOf(exerciseNameSnapshot, exerciseKindSnapshot)
+}
+
+/** An exercise that saved workouts still name but the library no longer has. */
+data class DeletedExercise(val name: String, val kind: ExerciseKind, val laterality: Laterality) {
+    /** For the history screens only: it is never stored, and its id is below zero. */
+    fun toExercise() = Exercise(
+        id = idOf(name, kind),
+        name = name,
+        type = if (kind == ExerciseKind.ISOMETRIC) "Isometric" else "Dynamic",
+        laterality = if (laterality == Laterality.UNILATERAL) "Unilateral" else "Bilateral",
+    )
+
+    companion object {
+        /** The same id for the same name and kind, so an exercise's deleted sets stay together across workouts. */
+        fun idOf(name: String, kind: ExerciseKind): Long = -1L - ("$kind/$name".hashCode().toLong() and 0xFFFFFFFFL)
+    }
+}
 
 /**
  * The compatibility read path: legacy records plus v2-only
@@ -105,7 +126,7 @@ object CompatibilityHistory {
             .map { rows -> rows.sortedBy { it.orderIndex } }
         // Legacy saves numbered an exercise's sets 1..n in execution order, across rounds and repeated
         // occurrences in one workout; displayed v2 set numbers follow that rule.
-        val numbered = v2Groups.groupBy { it.first().workoutSessionId to it.first().exerciseId }.values.flatMap { sets ->
+        val numbered = v2Groups.groupBy { it.first().workoutSessionId to it.first().historyExerciseId }.values.flatMap { sets ->
             sets.sortedWith(compareBy({ it.first().sessionExerciseOrderIndex }, { it.first().orderIndex }))
                 .mapIndexed { index, rows -> index + 1 to rows }
         }
@@ -120,7 +141,7 @@ object CompatibilityHistory {
                 source = HistorySource.V2,
                 legacyRecordId = null,
                 setEntryIds = rows.map { it.setEntryId },
-                exerciseId = primary.exerciseId,
+                exerciseId = primary.historyExerciseId,
                 date = at.format(DATE),
                 time = at.format(TIME),
                 setNumber = displayNumber,

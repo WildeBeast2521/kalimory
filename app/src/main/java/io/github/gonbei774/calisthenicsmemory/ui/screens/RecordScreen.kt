@@ -1,8 +1,10 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.screens.view.formatTime
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.PastDates
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.DiscardDialog
 import io.github.gonbei774.calisthenicsmemory.ui.theme.enterStagger
 import io.github.gonbei774.calisthenicsmemory.ui.navigation.GuardLeaving
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.ConfirmDeleteDialog
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalEmptyState
 import io.github.gonbei774.calisthenicsmemory.data.v2.resultsText
 import androidx.activity.compose.BackHandler
@@ -88,6 +90,7 @@ fun RecordScreen(
     var picking by remember { mutableStateOf(initialExerciseId == null) }
     var date by remember { mutableStateOf(AppClock.today()) }
     var time by remember { mutableStateOf(AppClock.timeNow()) }
+    val openedAt = remember { date to time }
     var comment by remember { mutableStateOf("") }
     var pickDate by remember { mutableStateOf(false) }
     var pickTime by remember { mutableStateOf(false) }
@@ -103,7 +106,7 @@ fun RecordScreen(
     val initialExercise = exercises.find { it.id == initialExerciseId }
     LaunchedEffect(initialExercise?.id) { if (initialExercise != null && entries.isEmpty()) add(initialExercise) }
 
-    val dirty = comment.isNotBlank() || entries.size > 1 || entries.any { it.sets != it.initial }
+    val dirty = comment.isNotBlank() || entries.size > 1 || entries.any { it.sets != it.initial } || (date to time) != openedAt
     // Where a confirmed discard goes: back, or where the rail was tapped.
     var afterDiscard by remember { mutableStateOf<(() -> Unit)?>(null) }
     GuardLeaving { go ->
@@ -179,7 +182,7 @@ fun RecordScreen(
                 Column(verticalArrangement = Arrangement.spacedBy(KalSpace.s)) {
                     val day = date.format(DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM))
                     KalOutlinedButton(stringResource(R.string.date_format, day), { pickDate = true }, modifier = Modifier.fillMaxWidth())
-                    KalOutlinedButton(stringResource(R.string.time_format, time.format(DateTimeFormatter.ofPattern("HH:mm"))), { pickTime = true }, modifier = Modifier.fillMaxWidth())
+                    KalOutlinedButton(stringResource(R.string.time_format, formatTime(context, time)), { pickTime = true }, modifier = Modifier.fillMaxWidth())
                     OutlinedTextField(comment, { comment = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.comment_optional)) }, maxLines = 3)
                 }
             }
@@ -228,19 +231,16 @@ fun RecordScreen(
     }
 
     if (discard) {
-        ConfirmDeleteDialog(
-            title = stringResource(R.string.discard_changes_title),
-            message = stringResource(R.string.discard_changes_message),
-            onConfirm = {
+        DiscardDialog(
+            onDiscard = {
                 discard = false
                 (afterDiscard ?: onNavigateBack)()
             },
-            onDismiss = { discard = false },
-            confirmLabel = stringResource(R.string.discard),
+            onKeepEditing = { discard = false },
         )
     }
     if (pickDate) {
-        val picker = rememberDatePickerState(initialSelectedDateMillis = date.toEpochDay() * 86_400_000)
+        val picker = rememberDatePickerState(initialSelectedDateMillis = date.toEpochDay() * 86_400_000, selectableDates = PastDates())
         DatePickerDialog(
             onDismissRequest = { pickDate = false },
             confirmButton = {
@@ -253,7 +253,7 @@ fun RecordScreen(
         ) { DatePicker(state = picker) }
     }
     if (pickTime) {
-        val picker = rememberTimePickerState(initialHour = time.hour, initialMinute = time.minute, is24Hour = true)
+        val picker = rememberTimePickerState(initialHour = time.hour, initialMinute = time.minute, is24Hour = android.text.format.DateFormat.is24HourFormat(context))
         AlertDialog(
             onDismissRequest = { pickTime = false },
             confirmButton = {

@@ -26,7 +26,7 @@ fun ExerciseBadges(exercise: Exercise, showGroup: Boolean = false) {
     val label = MaterialTheme.typography.labelMedium
     if (showGroup) exercise.group?.let { GroupBadge(it) }
     if (exercise.isFavorite) {
-        Icon(AppIcons.FavoriteFilled, contentDescription = null, modifier = Modifier.size(12.dp), tint = MaterialTheme.colorScheme.secondary)
+        Icon(AppIcons.FavoriteFilled, contentDescription = stringResource(R.string.favorite), modifier = Modifier.size(12.dp), tint = MaterialTheme.colorScheme.secondary)
     }
     if (exercise.sortOrder in 1..10) {
         Text(stringResource(R.string.level_format, exercise.sortOrder), style = label, color = MaterialTheme.colorScheme.onSurfaceVariant)

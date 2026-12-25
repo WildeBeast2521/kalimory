@@ -1,5 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.common
 
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.BasicTextField
@@ -31,9 +33,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.disabled
-import androidx.compose.ui.semantics.onClick
-import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -49,7 +48,8 @@ import kotlinx.coroutines.launch
  * buttons on the workout counter. Holding it keeps stepping while [onStep] returns true, so long
  * runs need no tapping. Every stepper in the app uses it, at [size] 40dp unless it sits beside a
  * big number. The circle may be smaller than 48dp but its touch target never is, and a button given no
- * [contentDescription] reads "One more" or "One fewer" to TalkBack instead of just "Button".
+ * [contentDescription] reads "One more" or "One fewer" to TalkBack instead of just "Button", or "Increase" and
+ * "Decrease" where it steps [by] more than one.
  */
 @Composable
 fun NumberStepButton(
@@ -57,25 +57,30 @@ fun NumberStepButton(
     contentDescription: String?,
     enabled: Boolean = true,
     size: Dp = 40.dp,
+    by: Int = 1,
     onStep: () -> Boolean,
 ) {
     val scope = rememberCoroutineScope()
     val currentOnStep by rememberUpdatedState(onStep)
     val cs = MaterialTheme.colorScheme
-    val label = contentDescription ?: stringResource(if (increment) R.string.workout_count_increase else R.string.workout_count_decrease)
+    val label = contentDescription ?: stringResource(
+        when {
+            by != 1 -> if (increment) R.string.nav_step_increment else R.string.nav_step_decrement
+            increment -> R.string.workout_count_increase
+            else -> R.string.workout_count_decrease
+        }
+    )
     val container = if (enabled) cs.secondaryContainer else cs.onSurface.copy(alpha = 0.12f)
     val content = if (enabled) cs.onSecondaryContainer else cs.onSurface.copy(alpha = 0.38f)
     Box(
         modifier = Modifier
             .minimumInteractiveComponentSize()
             .size(size)
-            .background(container, CircleShape)
-            .semantics {
-                role = Role.Button
-                this.contentDescription = label
-                if (!enabled) disabled()
-                onClick { currentOnStep(); true }
-            }
+            .clip(CircleShape)
+            .background(container)
+            .semantics { this.contentDescription = label }
+            // For a keyboard, a switch and TalkBack; a finger's press is taken by stepPresses.
+            .clickable(enabled = enabled, role = Role.Button) { currentOnStep() }
             .stepPresses(enabled, scope) { currentOnStep() },
         contentAlignment = Alignment.Center,
     ) {
@@ -95,7 +100,8 @@ fun NumberStepButton(
 internal fun Modifier.stepPresses(enabled: Boolean, scope: CoroutineScope, step: () -> Boolean): Modifier = pointerInput(enabled) {
     if (!enabled) return@pointerInput
     awaitEachGesture {
-        awaitFirstDown(requireUnconsumed = false)
+        // Taken here, so a clickable around it does not step a second time.
+        awaitFirstDown(requireUnconsumed = false).consume()
         var held = false
         val repeat = scope.launch {
             delay(400)
@@ -109,6 +115,7 @@ internal fun Modifier.stepPresses(enabled: Boolean, scope: CoroutineScope, step:
         }
         val up = waitForUpOrCancellation()
         repeat.cancel()
+        up?.consume()
         if (up != null && !held) step()
     }
 }
@@ -138,8 +145,8 @@ fun NumberStepper(
     StepperPill(
         minHeight = KalSpace.barHeight,
         modifier = modifier,
-        minus = { NumberStepButton(increment = false, contentDescription = null, enabled = current > min, size = 48.dp) { stepped(-step) } },
-        plus = { NumberStepButton(increment = true, contentDescription = null, enabled = current < max, size = 48.dp) { stepped(step) } },
+        minus = { NumberStepButton(increment = false, contentDescription = null, enabled = current > min, size = 48.dp, by = step) { stepped(-step) } },
+        plus = { NumberStepButton(increment = true, contentDescription = null, enabled = current < max, size = 48.dp, by = step) { stepped(step) } },
     ) {
             BasicTextField(
                 value = value,

@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.viewmodel
 
+import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel.Companion.NO_GROUP_KEY
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.ExerciseGroup
 import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel.Companion.FAVORITE_GROUP_KEY
@@ -32,11 +33,22 @@ class LibraryHierarchyTest {
         val all = libraryHierarchy(
             listOf(push),
             listOf(exercise(1, "Push-up", "Push", favorite = true), exercise(2, "Plank", order = 1), exercise(3, "Burpee", order = 0)),
-            expanded = setOf("ungrouped", FAVORITE_GROUP_KEY),
+            expanded = setOf(NO_GROUP_KEY, FAVORITE_GROUP_KEY),
         )
         assertEquals(listOf(FAVORITE_GROUP_KEY, "Push", null), all.map { it.groupName })
         assertEquals(listOf("Push-up"), all.first().exercises.map { it.name })
         assertEquals(listOf("Burpee", "Plank"), all.last().exercises.map { it.name })
         assertEquals(listOf(true, false, true), all.map { it.isExpanded })
+    }
+
+    @Test fun `a group named ungrouped is not the exercises without a group`() {
+        val sections = libraryHierarchy(
+            listOf(ExerciseGroup(id = 3, name = "ungrouped", displayOrder = 0)),
+            listOf(exercise(1, "Dip", "ungrouped"), exercise(2, "Plank")),
+            expanded = setOf("ungrouped"),
+        )
+        assertEquals(listOf("ungrouped", null), sections.map { it.groupName })
+        assertEquals(listOf(true, false), sections.map { it.isExpanded })
+        assertEquals(2, sections.map { it.groupName ?: NO_GROUP_KEY }.toSet().size)
     }
 }

@@ -91,6 +91,8 @@ internal class ExerciseMutations(
                     type = type,
                     group = group,
                     sortOrder = sortOrder,
+                    // Last, as from the catalogue: 0 put it above an order the user had made.
+                    displayOrder = exerciseDao.getMaxDisplayOrder() + 1,
                     laterality = laterality,
                     targetSets = targetSets,
                     targetValue = targetValue,
@@ -152,7 +154,8 @@ internal class ExerciseMutations(
             val recordCount = recordDao.countByExercise(exercise.id)
             val programNames = programExerciseDao.getProgramNamesUsingExercise(exercise.id)
             val intervalNames = intervalProgramExerciseDao.getProgramNamesUsingExercise(exercise.id)
-            _deleteImpact.value = ExerciseDeleteImpact(exercise.id, recordCount, programNames, intervalNames)
+            val keptSets = database.workoutSessionDao().countV2OnlySets(exercise.id)
+            _deleteImpact.value = ExerciseDeleteImpact(exercise.id, recordCount, keptSets, programNames, intervalNames)
         }
     }
 

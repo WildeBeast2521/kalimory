@@ -1,5 +1,9 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import androidx.compose.material3.Icon
+import androidx.compose.foundation.layout.Row
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.selected
 import io.github.gonbei774.calisthenicsmemory.util.SoundPlayer
 import io.github.gonbei774.calisthenicsmemory.util.FlashController
 import io.github.gonbei774.calisthenicsmemory.ui.design.haptics.HapticCue
@@ -15,7 +19,6 @@ import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentGap
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentRow
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.rowShape
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalConnectedChoice
-import androidx.core.net.toUri
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.Column
@@ -179,12 +182,15 @@ fun SettingsScreenNew(
                             icon = AppIcons.Wallpaper,
                         )
                     }
+                    // The phone makes the wallpaper colours, contrast included.
+                    val wallpaperColors = dynamicColor && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S
                     LocalDisplaySettings.current?.let { display ->
                         SettingChoiceRow(
                             title = stringResource(R.string.contrast_setting),
-                            description = stringResource(R.string.contrast_setting_description),
+                            description = stringResource(if (wallpaperColors) R.string.contrast_setting_wallpaper else R.string.contrast_setting_description),
                             icon = AppIcons.Contrast,
                         ) {
+                            if (wallpaperColors) return@SettingChoiceRow
                             val options = ContrastSetting.entries
                             KalConnectedChoice(
                                 options = options,
@@ -232,7 +238,7 @@ fun SettingsScreenNew(
                                     SegmentRow(index, AppLanguage.entries.size) {
                                     Card(
                                         shape = rowShape(),
-                                        modifier = Modifier.fillMaxWidth(),
+                                        modifier = Modifier.fillMaxWidth().semantics { selected = selectedLanguage == language },
                                         colors = CardDefaults.cardColors(
                                             containerColor = if (selectedLanguage == language) {
                                                 MaterialTheme.colorScheme.primaryContainer
@@ -249,12 +255,16 @@ fun SettingsScreenNew(
                                             (context as? Activity)?.recreate()
                                         }
                                     ) {
-                                        Text(
-                                            text = if (language == AppLanguage.SYSTEM) stringResource(R.string.theme_system) else language.nativeName,
-                                            modifier = Modifier.padding(16.dp),
-                                            color = if (selectedLanguage == language) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
-                                            style = MaterialTheme.typography.bodyLarge
-                                        )
+                                        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                                            Text(
+                                                text = if (language == AppLanguage.SYSTEM) stringResource(R.string.theme_system) else language.nativeName,
+                                                modifier = Modifier.weight(1f),
+                                                color = if (selectedLanguage == language) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
+                                                style = MaterialTheme.typography.bodyLarge
+                                            )
+                                            // Not by colour alone.
+                                            if (selectedLanguage == language) Icon(AppIcons.Check, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
+                                        }
                                     }
                                     }
                                 }
@@ -401,11 +411,10 @@ fun SettingsScreenNew(
                             }
                         ),
                         checked = finishAutomatically && countSound,
+                        enabled = countSound,
                         onCheckedChange = { enabled ->
-                            if (countSound) {
-                                finishAutomatically = enabled
-                                workoutPrefs.setAutoMode(enabled)
-                            }
+                            finishAutomatically = enabled
+                            workoutPrefs.setAutoMode(enabled)
                         },
                         icon = AppIcons.Done,
                     )
@@ -584,13 +593,13 @@ fun SettingsScreenNew(
                     SettingLinkRow(
                         title = stringResource(R.string.app_source_code),
                         icon = AppIcons.SourceCode,
-                        onClick = { copyLink(context, REPOSITORY_URL) },
+                        onClick = { openLink(context, REPOSITORY_URL) },
                     )
                     SettingLinkRow(title = stringResource(R.string.open_source_licenses), icon = AppIcons.Document, onClick = onNavigateToLicenses)
                     SettingLinkRow(
                         title = stringResource(R.string.report_issue_github),
                         icon = AppIcons.Bug,
-                        onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, "$REPOSITORY_URL/issues".toUri())) },
+                        onClick = { openLink(context, "$REPOSITORY_URL/issues") },
                     )
                     // Kalimory's maintainer, then the original author and project (GPL-3.0 attribution).
                     SettingRow(title = "WildeBeast2521", description = stringResource(R.string.app_author), icon = AppIcons.BodyMap)
@@ -598,7 +607,7 @@ fun SettingsScreenNew(
                     SettingLinkRow(
                         title = stringResource(R.string.app_original_project),
                         icon = AppIcons.SourceCode,
-                        onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, UPSTREAM_URL.toUri())) },
+                        onClick = { openLink(context, UPSTREAM_URL) },
                     )
                                 }
             }

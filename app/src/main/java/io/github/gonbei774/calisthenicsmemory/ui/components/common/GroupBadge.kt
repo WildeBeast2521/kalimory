@@ -8,7 +8,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 
 /**
  * An exercise's group, shown on its row where the row is not already under the group's heading,
@@ -18,7 +17,7 @@ import androidx.compose.ui.unit.sp
 fun GroupBadge(name: String, modifier: Modifier = Modifier) {
     Text(
         text = name,
-        fontSize = 10.sp,
+        style = MaterialTheme.typography.labelSmall,
         color = MaterialTheme.colorScheme.onPrimaryContainer,
         modifier = modifier
             .background(color = MaterialTheme.colorScheme.primaryContainer, shape = RoundedCornerShape(4.dp))

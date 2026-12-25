@@ -1,5 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.exercise
 
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import io.github.gonbei774.calisthenicsmemory.ui.screens.ExerciseDeleteDialog
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalSheet
 import io.github.gonbei774.calisthenicsmemory.ui.navigation.startsWorkout
@@ -128,6 +130,7 @@ fun ExerciseScreen(
         if (exercise == null) return@Scaffold
         if (choosingProgram) {
             KalSheet(onDismiss = { choosingProgram = false }, title = stringResource(R.string.exercise_add_to_program)) {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
                 KalListGroup(count = programs.size + 1) { i, shapes ->
                     val program = programs.getOrNull(i)
                     KalListRow(
@@ -135,6 +138,7 @@ fun ExerciseScreen(
                         shapes = shapes,
                         onClick = { choosingProgram = false; onAddToProgram(program?.id) },
                     )
+                }
                 }
             }
         }
@@ -167,7 +171,7 @@ fun ExerciseScreen(
                     stats.days.firstOrNull()?.let {
                         // "2 d" (docs/ux.md); a screen reader hears the full date.
                         val last = runCatching { java.time.temporal.ChronoUnit.DAYS.between(java.time.LocalDate.parse(it.date), AppClock.today()).toInt() }
-                            .getOrNull()?.let { days -> stringResource(R.string.days_ago_short, days.toString()) } ?: formatStoredDate(it.date, locale)
+                            .getOrNull()?.let { days -> if (days == 0) stringResource(R.string.nav_today) else stringResource(R.string.days_ago_short, days.toString()) } ?: formatStoredDate(it.date, locale)
                         KalStatTile(stringResource(R.string.previous_value_label), last, formatStoredDate(it.date, locale), tile)
                     }
                 }

@@ -213,7 +213,7 @@ private fun NavigationExerciseHeader(
                     if (exerciseType == "Isometric") R.string.nav_type_isometric_short
                     else R.string.nav_type_dynamic_short
                 ),
-                fontSize = 10.sp,
+                style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = cs.onSurfaceVariant
             )
@@ -228,7 +228,7 @@ private fun NavigationExerciseHeader(
                 ) {
                     Text(
                         text = stringResource(R.string.status_complete),
-                        fontSize = 10.sp,
+                        style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.SemiBold,
                         color = cs.onPrimaryContainer
                     )
@@ -242,7 +242,7 @@ private fun NavigationExerciseHeader(
                 ) {
                     Text(
                         text = stringResource(R.string.nav_current),
-                        fontSize = 10.sp,
+                        style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.SemiBold,
                         color = workoutAccent()
                     )
@@ -292,8 +292,8 @@ private fun NavigationBilateralSetRow(
                         .drawBehind {
                             drawLine(
                                 color = accentNow,
-                                start = Offset(0f, 0f),
-                                end = Offset(0f, size.height),
+                                start = Offset(startEdge(), 0f),
+                                end = Offset(startEdge(), size.height),
                                 strokeWidth = 3.dp.toPx()
                             )
                         }
@@ -354,7 +354,7 @@ private fun NavigationBilateralSetRow(
                     ) {
                         Text(
                             text = stringResource(R.string.round_badge, set.roundNumber),
-                            fontSize = 10.sp,
+                            style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.SemiBold,
                             color = cs.onSecondaryContainer
                         )
@@ -428,8 +428,8 @@ private fun NavigationUnilateralSetRow(
                         .drawBehind {
                             drawLine(
                                 color = accentNow,
-                                start = Offset(0f, 0f),
-                                end = Offset(0f, size.height),
+                                start = Offset(startEdge(), 0f),
+                                end = Offset(startEdge(), size.height),
                                 strokeWidth = 3.dp.toPx()
                             )
                         }
@@ -505,7 +505,7 @@ private fun NavigationUnilateralSetRow(
                     ) {
                         Text(
                             text = stringResource(R.string.round_badge, loopSet.roundNumber),
-                            fontSize = 10.sp,
+                            style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.SemiBold,
                             color = cs.onSecondaryContainer
                         )

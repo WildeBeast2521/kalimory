@@ -35,9 +35,8 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.CalisthenicsMemory">
-        <!-- Portrait only: the workout screens (timer dial, counters, start buttons) are laid out
-             for a phone held upright during training. Android honours this while the app targets
-             API 35; a landscape layout would be needed before targeting API 36+ on large screens. -->
+        <!-- Portrait is only how the activity starts: CalisthenicsMemoryApp allows landscape during a
+             workout, and every orientation on tablets. -->
         <activity
             android:name=".MainActivity"
             android:exported="true"

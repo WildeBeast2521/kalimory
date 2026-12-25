@@ -43,7 +43,8 @@ import kotlin.math.roundToInt
 @Composable
 private fun chartSummary(dates: List<String>, values: List<Float>): String {
     if (dates.isEmpty() || values.isEmpty()) return ""
-    return stringResource(R.string.chart_summary, dates.first(), dates.last(), values.last().roundToInt(), values.max().roundToInt())
+    val locale = LocalConfiguration.current.locales[0]
+    return stringResource(R.string.chart_summary, formatStoredDate(dates.first(), locale), formatStoredDate(dates.last(), locale), values.last().roundToInt(), values.max().roundToInt())
 }
 
 /** Under the volume chart: that days before the first body weight are not counted, or that there is no body weight yet. */
@@ -102,6 +103,8 @@ internal fun DayChart(
     unit: String? = null,
     /** The highest value of all time, so the scale stays put whatever the period. */
     allTimeMax: Float = 0f,
+    /** The same values over all time, so a day is only marked as a best when it beats the days before the period too. */
+    all: List<GraphDataPoint> = data,
     /** False where less is better, so no day is marked as a best. */
     marksBests: Boolean = true,
     /** Dates of all records, to share the main chart's days. */
@@ -114,6 +117,7 @@ internal fun DayChart(
     val today = rememberToday()
     val rightShort = stringResource(R.string.right_short)
     val leftShort = stringResource(R.string.left_short)
+    val cm = stringResource(R.string.unit_cm)
     val oneSided = data.any { it.valueLeft != null }
     val distances = data.mapNotNull { it.distanceCm }
     val keys = buildList {
@@ -138,7 +142,7 @@ internal fun DayChart(
         val labels = scale(maxOf(allTimeMax, data.maxOf { maxOf(it.value, it.valueLeft ?: 0f) }))
         val top = labels.last().coerceAtLeast(1f)
 
-        var best: Float? = null
+        var best = bestBefore(data, all)
         val main = data.mapNotNull { point ->
             val isBest = marksBests && best?.let { point.value > it } == true
             best = maxOf(best ?: point.value, point.value)
@@ -171,10 +175,16 @@ internal fun DayChart(
             xLabels = axis.labels,
             yLabels = labels.map { ChartLabel(it / top, axisFormat(it)) },
             endLabels = if (distances.isEmpty()) emptyList() else calculateDistanceYAxisLabels(distanceStart, distanceEnd)
-                .map { ChartLabel(distanceAt(it), "${it.toInt()}cm") }.filter { it.at in 0f..1f },
+                .map { ChartLabel(distanceAt(it), "${it.toInt()} $cm") }.filter { it.at in 0f..1f },
             unit = unit,
         )
     }
+}
+
+/** The highest value in [all] from before the first day of [shown]; null when there is none. */
+internal fun bestBefore(shown: List<GraphDataPoint>, all: List<GraphDataPoint>): Float? {
+    val from = shown.minOfOrNull { it.date } ?: return null
+    return all.filter { it.date < from }.maxOfOrNull { it.value }
 }
 
 /** "Latest: 12 reps, 28 Sep", the newest value above its chart (docs/ux.md). */
@@ -190,6 +200,7 @@ fun VolumeChart(
     all: List<VolumeDataPoint>
 ) {
     val cs = MaterialTheme.colorScheme
+    val kg = stringResource(R.string.unit_kg)
     val keys = if (data.isEmpty()) emptyList() else buildList {
         if (data.any { it.volumeLeft != null }) {
             add(ChartKey(stringResource(R.string.right_short), cs.primary))
@@ -199,12 +210,15 @@ fun VolumeChart(
         }
         if (period != null) add(ChartKey(stringResource(R.string.chart_previous_period), cs.outline, ChartInk.Hatched))
     }
-    ChartCard(stringResource(R.string.chart_title_volume), latestText(data.maxByOrNull { it.date }?.let { it.volumeRight.roundToInt().toString() to it.date }), keys) {
+    ChartCard(stringResource(R.string.chart_title_volume), latestText(data.maxByOrNull { it.date }?.let { "${it.volumeRight.roundToInt()} $kg" to it.date }), keys) {
         if (data.isEmpty()) { NoChartData(stringResource(R.string.record_weight_for_graph)); return@ChartCard }
         val firstDay = firstDayOfWeek()
         val today = rememberToday()
         val from = period?.startDate(today, firstDay) ?: LocalDate.parse(data.minOf { it.date })
-        VolumeBars(remember(all, from, today, firstDay) { volumeWeeks(all, firstDay, from, today, compare = period != null) })
+        VolumeBars(
+            remember(all, from, today, firstDay) { volumeWeeks(all, firstDay, from, today, compare = period != null) },
+            bestBefore = remember(all, from, firstDay) { bestWeekBefore(all, firstDay, from) },
+        )
     }
 }
 

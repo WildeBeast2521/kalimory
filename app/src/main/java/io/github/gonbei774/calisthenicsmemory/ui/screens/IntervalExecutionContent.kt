@@ -120,6 +120,13 @@ internal fun IntervalConfirmContent(
                     )
                 }
 
+                if (exercises.isEmpty()) item {
+                    Text(
+                        stringResource(R.string.interval_exercises_required),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = cs.onSurfaceVariant,
+                    )
+                }
                 itemsIndexed(exercises) { index, exercise ->
                     Card(
                         colors = CardDefaults.cardColors(containerColor = cs.surfaceContainerLow),
@@ -161,6 +168,8 @@ internal fun IntervalConfirmContent(
             WorkoutPrimaryButton(
                 text = stringResource(R.string.start_workout),
                 onClick = onStart,
+                // Its exercises may have been deleted from the library.
+                enabled = exercises.isNotEmpty(),
                 icon = AppIcons.Play,
                 modifier = Modifier.padding(horizontal = Spacing.l, vertical = Spacing.m),
             )
@@ -410,7 +419,7 @@ internal fun IntervalCompleteContent(
                             Text(
                                 // Whole rounds read like history ("2/3 rounds"); a part round adds its exercises.
                                 text = if (completedExercisesInLastRound == 0) {
-                                    stringResource(R.string.interval_record_rounds_format, completedRounds, program.rounds)
+                                    pluralStringResource(R.plurals.interval_rounds_progress, program.rounds, completedRounds, program.rounds)
                                 } else stringResource(
                                     R.string.interval_partial_format,
                                     pluralStringResource(R.plurals.interval_rounds_progress, program.rounds, completedRounds, program.rounds),

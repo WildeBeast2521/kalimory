@@ -1,5 +1,8 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.program
 
+import io.github.gonbei774.calisthenicsmemory.data.WorkoutPreferences
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.PrChip
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.formatCountdown
 import io.github.gonbei774.calisthenicsmemory.data.isSupersetSet
@@ -194,6 +197,8 @@ internal fun ProgramIntervalStep(
     val rating = showEffort && currentSet.isCompleted && !sameSet(nextSet)
     val inSuperset = session.sets.isSupersetSet(currentSet)
 
+    val context = LocalContext.current
+    val breathing = remember { WorkoutPreferences(context).isBreathingGuideEnabled() }
     WorkoutStage(
         context = {
             // What comes next, and what of it is done.
@@ -216,11 +221,14 @@ internal fun ProgramIntervalStep(
             TimerDial(
                 progress = progress,
                 value = formatCountdown(remainingTime),
+                description = pluralStringResource(R.plurals.spoken_seconds, remainingTime, remainingTime),
                 accent = WorkoutTone.rest,
                 paused = !effectivelyRunning,
                 onToggle = { isRunning = !isRunning },
                 phaseLabel = stringResource(if (hasLoopRest && !inSuperset) R.string.loop_round_rest else R.string.interval_rest_label),
                 targetLabel = stringResource(R.string.workout_of_target, formatClock(totalInterval + (extraMillis / 1_000L).toInt())),
+                ready = remainingTime in 1..10,
+                breathing = breathing,
             )
         },
         actions = {

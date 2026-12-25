@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.viewmodel
 
+import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel.Companion.NO_GROUP_KEY
 import androidx.room.withTransaction
 import io.github.gonbei774.calisthenicsmemory.data.AppDatabase
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
@@ -10,7 +11,7 @@ import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel.GroupW
 /**
  * The library list: favourites first (only when there are any), then every group in its order,
  * empty ones too, then the exercises without a group. Exercises keep their display order within
- * each; [expanded] holds the open sections ("ungrouped" for the last).
+ * each; [expanded] holds the open sections (NO_GROUP_KEY for the last).
  */
 internal fun libraryHierarchy(
     groups: List<ExerciseGroup>,
@@ -30,7 +31,7 @@ internal fun libraryHierarchy(
     }
     val ungrouped = exercises.filter { it.group == null }.sortedBy { it.displayOrder }
     val ungroupedSection = if (ungrouped.isEmpty()) emptyList() else listOf(
-        GroupWithExercises(groupName = null, exercises = ungrouped, isExpanded = "ungrouped" in expanded)
+        GroupWithExercises(groupName = null, exercises = ungrouped, isExpanded = NO_GROUP_KEY in expanded)
     )
     return favoriteSection + groupSections + ungroupedSection
 }

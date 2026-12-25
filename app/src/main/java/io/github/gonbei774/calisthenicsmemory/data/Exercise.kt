@@ -1,11 +1,13 @@
 package io.github.gonbei774.calisthenicsmemory.data
 
+import kotlinx.serialization.Serializable
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Muscle
 
+@Serializable
 @Entity(
     tableName = "exercises",
     indices = [

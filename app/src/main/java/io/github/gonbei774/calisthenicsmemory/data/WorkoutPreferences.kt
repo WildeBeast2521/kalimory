@@ -276,7 +276,7 @@ class WorkoutPreferences(context: Context) {
 
         const val DEFAULT_START_COUNTDOWN = 5
         const val DEFAULT_SET_INTERVAL = 240
-        const val MAX_SET_INTERVAL = 600  // 10 minutes
+        const val MAX_SET_INTERVAL = 3600  // an hour, as every other rest
         const val DEFAULT_ISOMETRIC_INTERVAL_SECONDS = 10
     }
 }

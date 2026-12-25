@@ -73,14 +73,14 @@ class WorkoutEditorDraftTest {
         val graph = WorkoutSessionGraph(
             session(),
             listOf(
-                // An exercise since deleted from the library, and copies of legacy records: History shows neither.
+                // A deleted exercise stays in History; copies of legacy records and sets not done do not show.
                 occurrence(10, null, ExerciseKind.DYNAMIC, Laterality.BILATERAL) to listOf(entry(100, 10, 0, 1, BodySide.BILATERAL, reps = 5)),
                 occurrence(11, 2, ExerciseKind.DYNAMIC, Laterality.BILATERAL) to listOf(entry(110, 11, 0, 1, BodySide.BILATERAL, reps = 5, legacy = 7)),
                 occurrence(12, 3, ExerciseKind.DYNAMIC, Laterality.BILATERAL) to listOf(entry(120, 12, 0, 1, BodySide.BILATERAL, status = SetEntryStatus.SKIPPED)),
                 occurrence(13, 4, ExerciseKind.DYNAMIC, Laterality.BILATERAL) to listOf(entry(130, 13, 0, 1, BodySide.BILATERAL, reps = 9)),
             ),
         )
-        assertEquals(listOf(13L), WorkoutEditor.draftOf(graph, zone)!!.exercises.map { it.key })
+        assertEquals(listOf(10L, 13L), WorkoutEditor.draftOf(graph, zone)!!.exercises.map { it.key })
     }
 
     @Test

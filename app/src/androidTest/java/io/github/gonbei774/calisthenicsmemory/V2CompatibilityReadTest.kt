@@ -21,6 +21,7 @@ import io.github.gonbei774.calisthenicsmemory.data.v2.V2Backfill
 import io.github.gonbei774.calisthenicsmemory.data.v2.WorkoutSessionEntity
 import io.github.gonbei774.calisthenicsmemory.data.v2.WorkoutSessionStatus
 import io.github.gonbei774.calisthenicsmemory.data.v2.WorkoutSourceType
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -120,7 +121,16 @@ class V2CompatibilityReadTest {
         assertEquals(legacyRecords.map { it.id }.toSet(), after.filter { it.source == HistorySource.LEGACY }.map { it.legacyRecordId }.toSet())
         assertEquals(legacyRecords.size, after.count { it.source == HistorySource.LEGACY })
 
-        val v2 = after.single { it.source == HistorySource.V2 }
+        // The set of the exercise deleted since stays, under the name it was saved with.
+        val deleted = database.workoutSessionDao().observeDeletedExercises().first().single()
+        assertEquals("Temporary", deleted.name)
+        assertEquals(5, after.single { it.exerciseId == deleted.toExercise().id }.valueRight)
+
+        // The delete question counts what stays: a set done right and left is one.
+        assertEquals(1, database.workoutSessionDao().countV2OnlySets(2))
+        assertEquals(0, database.workoutSessionDao().countV2OnlySets(1))
+
+        val v2 = after.single { it.source == HistorySource.V2 && it.exerciseId > 0 }
         assertEquals(2L, v2.exerciseId)
         assertEquals("2025-02-01", v2.date)
         assertEquals("06:00", v2.time)

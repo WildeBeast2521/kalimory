@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.program
 
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalIconButton
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalDestructiveButton
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalButton
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
@@ -162,16 +163,7 @@ private fun NavigationSheetHeader(
             fontWeight = FontWeight.SemiBold,
             color = cs.onSurface
         )
-        IconButton(
-            onClick = onDismiss,
-            modifier = Modifier.size(32.dp)
-        ) {
-            Icon(
-                imageVector = AppIcons.Close,
-                contentDescription = null,
-                tint = cs.onSurfaceVariant
-            )
-        }
+        KalIconButton(AppIcons.Close, stringResource(R.string.whats_new_close), onDismiss)
     }
 }
 

@@ -1,5 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import androidx.compose.runtime.saveable.rememberSaveable
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.jsonSaver
 import androidx.compose.runtime.CompositionLocalProvider
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.segmentShape
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.LocalRowShape
@@ -66,48 +68,48 @@ fun UnifiedAddDialog(
     val existingGroupNames = remember(groups) { groups.map { it.name }.sorted() }
 
     // What to create (new items only).
-    var creationType by remember { mutableStateOf(if (exercise != null) "exercise" else "exercise") }
+    var creationType by rememberSaveable { mutableStateOf("exercise") }
 
-    var exerciseName by remember { mutableStateOf(exercise?.name ?: "") }
-    var selectedType by remember { mutableStateOf(exercise?.type ?: "Dynamic") }
-    var selectedLaterality by remember { mutableStateOf(exercise?.laterality ?: "Bilateral") }
-    var selectedGroup by remember { mutableStateOf(exercise?.group ?: presetGroup) }
+    var exerciseName by rememberSaveable { mutableStateOf(exercise?.name ?: "") }
+    var selectedType by rememberSaveable { mutableStateOf(exercise?.type ?: "Dynamic") }
+    var selectedLaterality by rememberSaveable { mutableStateOf(exercise?.laterality ?: "Bilateral") }
+    var selectedGroup by rememberSaveable { mutableStateOf(exercise?.group ?: presetGroup) }
     // The stored level (0 = not set) is kept unless the slider is moved: turning the target off used to
     // wipe it, and a stored 0 came back as 1, a value nobody chose.
     val storedLevel = exercise?.sortOrder ?: 0
     // 0 is "not set"; a level nobody chose is never saved.
-    var selectedLevel by remember { mutableIntStateOf(storedLevel.coerceIn(0, 10)) }
-    var levelChanged by remember { mutableStateOf(false) }
-    var showGroupDropdown by remember { mutableStateOf(false) }
-    var newGroupName by remember { mutableStateOf("") }
-    var isCreatingNewGroup by remember { mutableStateOf(false) }
+    var selectedLevel by rememberSaveable { mutableIntStateOf(storedLevel.coerceIn(0, 10)) }
+    var levelChanged by rememberSaveable { mutableStateOf(false) }
+    var showGroupDropdown by rememberSaveable { mutableStateOf(false) }
+    var newGroupName by rememberSaveable { mutableStateOf("") }
+    var isCreatingNewGroup by rememberSaveable { mutableStateOf(false) }
 
     // Favourite, held here so it shows at once.
-    var isFavorite by remember { mutableStateOf(exercise?.isFavorite ?: false) }
+    var isFavorite by rememberSaveable { mutableStateOf(exercise?.isFavorite ?: false) }
 
-    var hasTarget by remember { mutableStateOf(exercise?.targetSets != null && exercise.targetValue != null) }
-    var targetSets by remember { mutableStateOf(exercise?.targetSets?.toString() ?: "") }
-    var targetValue by remember { mutableStateOf(exercise?.targetValue?.toString() ?: "") }
+    var hasTarget by rememberSaveable { mutableStateOf(exercise?.targetSets != null && exercise.targetValue != null) }
+    var targetSets by rememberSaveable { mutableStateOf(exercise?.targetSets?.toString() ?: "") }
+    var targetValue by rememberSaveable { mutableStateOf(exercise?.targetValue?.toString() ?: "") }
 
-    var repDuration by remember { mutableStateOf(exercise?.repDuration?.toString() ?: "") }
-    var restInterval by remember { mutableStateOf(exercise?.restInterval?.toString() ?: "") }
+    var repDuration by rememberSaveable { mutableStateOf(exercise?.repDuration?.toString() ?: "") }
+    var restInterval by rememberSaveable { mutableStateOf(exercise?.restInterval?.toString() ?: "") }
 
-    var description by remember { mutableStateOf(exercise?.description ?: "") }
+    var description by rememberSaveable { mutableStateOf(exercise?.description ?: "") }
 
     // The muscles chosen for an own exercise; a catalogue exercise keeps its step's, fixed.
-    var primaryMuscles by remember { mutableStateOf(exercise?.primaryMuscles ?: emptySet()) }
-    var secondaryMuscles by remember { mutableStateOf(exercise?.secondaryMuscles ?: emptySet()) }
+    var primaryMuscles by rememberSaveable(stateSaver = jsonSaver()) { mutableStateOf<Set<Muscle>>(exercise?.primaryMuscles ?: emptySet()) }
+    var secondaryMuscles by rememberSaveable(stateSaver = jsonSaver()) { mutableStateOf<Set<Muscle>>(exercise?.secondaryMuscles ?: emptySet()) }
     val choosesMuscles = exercise?.catalogId?.let { Catalogue.step(it) } == null
 
-    var distanceTrackingEnabled by remember { mutableStateOf(exercise?.distanceTrackingEnabled ?: false) }
-    var weightTrackingEnabled by remember { mutableStateOf(exercise?.weightTrackingEnabled ?: false) }
-    var assistanceTrackingEnabled by remember { mutableStateOf(exercise?.assistanceTrackingEnabled ?: false) }
+    var distanceTrackingEnabled by rememberSaveable { mutableStateOf(exercise?.distanceTrackingEnabled ?: false) }
+    var weightTrackingEnabled by rememberSaveable { mutableStateOf(exercise?.weightTrackingEnabled ?: false) }
+    var assistanceTrackingEnabled by rememberSaveable { mutableStateOf(exercise?.assistanceTrackingEnabled ?: false) }
     // The share of body weight a rep lifts: blank until chosen, kept if the type changes, used for reps only.
-    var bodyWeightPercent by remember { mutableStateOf(exercise?.bodyWeightPercent?.toString() ?: "") }
+    var bodyWeightPercent by rememberSaveable { mutableStateOf(exercise?.bodyWeightPercent?.toString() ?: "") }
 
-    var groupName by remember { mutableStateOf("") }
+    var groupName by rememberSaveable { mutableStateOf("") }
     // Add stays enabled; tapping it with something missing marks the fields instead of doing nothing.
-    var triedToSave by remember { mutableStateOf(false) }
+    var triedToSave by rememberSaveable { mutableStateOf(false) }
 
     val isDuplicate = remember(exerciseName, selectedType, exercises, exercise) {
         if (exerciseName.isBlank()) {
@@ -133,13 +135,15 @@ fun UnifiedAddDialog(
     val nameLimit = TextLimits.allowed(TextLimits.EXERCISE_NAME, exercise?.name)
     val descriptionLimit = TextLimits.allowed(TextLimits.DESCRIPTION, exercise?.description)
     val isExerciseNameValid = exerciseName.isNotBlank() && exerciseName.length <= nameLimit && !isDuplicate
+    // A new group typed in the exercise form follows the same rules as one made on its own.
+    val isNewGroupDuplicate = groups.any { it.name.equals(newGroupName, ignoreCase = true) }
     val isGroupNameValid = groupName.isNotBlank() && groupName.length <= TextLimits.GROUP_NAME && !isGroupDuplicate
 
     // A target needs both sets and reps (or seconds); half of one used to be saved silently.
     val targetHalfFilled = isTargetHalfFilled(hasTarget, targetSets, targetValue)
     val isFormValid = when {
         creationType == "group" && exercise == null -> isGroupNameValid
-        else -> isExerciseNameValid && (!isCreatingNewGroup || newGroupName.isNotBlank()) && !targetHalfFilled
+        else -> isExerciseNameValid && (!isCreatingNewGroup || (newGroupName.isNotBlank() && !isNewGroupDuplicate)) && !targetHalfFilled
     }
 
     val onSave: () -> Unit = {
@@ -229,9 +233,9 @@ fun UnifiedAddDialog(
         targetValue, repDuration, restInterval, description, primaryMuscles, secondaryMuscles, distanceTrackingEnabled,
         weightTrackingEnabled, assistanceTrackingEnabled, bodyWeightPercent, groupName,
     )
-    val opened = remember { entered }
+    val opened = rememberSaveable { entered.toString() }
     var askDiscard by remember { mutableStateOf(false) }
-    val onClose: () -> Unit = { if (entered != opened) askDiscard = true else onDismiss() }
+    val onClose: () -> Unit = { if (entered.toString() != opened) askDiscard = true else onDismiss() }
     if (askDiscard) DiscardDialog(onDiscard = onDismiss, onKeepEditing = { askDiscard = false })
 
     // Drawn edge to edge like the main window, so the keyboard reaches it as an inset and is applied
@@ -472,10 +476,12 @@ fun UnifiedAddDialog(
                                         label = { Text(stringResource(R.string.new_group_name)) },
                                         modifier = Modifier.fillMaxWidth(),
                                         singleLine = true,
-                                        isError = triedToSave && newGroupName.isBlank(),
+                                        isError = isNewGroupDuplicate || (triedToSave && newGroupName.isBlank()),
                                         supportingText = {
                                             if (triedToSave && newGroupName.isBlank()) {
                                                 Text(stringResource(R.string.name_required), color = MaterialTheme.colorScheme.error)
+                                            } else if (isNewGroupDuplicate) {
+                                                Text(stringResource(R.string.duplicate_group_name), color = MaterialTheme.colorScheme.error)
                                             } else {
                                                 Text(stringResource(R.string.character_count, newGroupName.length, TextLimits.GROUP_NAME), color = MaterialTheme.colorScheme.onSurfaceVariant)
                                             }
@@ -609,7 +615,7 @@ fun UnifiedAddDialog(
                                             label = stringResource(if (selectedType == "Dynamic") R.string.reps_label else R.string.time_label),
                                             value = targetValue,
                                             onValueChange = { targetValue = it },
-                                            range = 1..999,
+                                            range = 1..9999,
                                             unit = "",
                                             modifier = Modifier.weight(1f),
                                         )
@@ -674,7 +680,7 @@ fun UnifiedAddDialog(
                                     label = stringResource(R.string.rest_interval_seconds),
                                     value = restInterval,
                                     onValueChange = { restInterval = it },
-                                    range = 0..600,
+                                    range = 0..3600,
                                     unit = stringResource(R.string.unit_seconds),
                                     step = 5,
                                 )

@@ -17,7 +17,7 @@
     <string name="type">类型</string>
     <string name="menu">菜单</string>
     <!-- Home Screen -->
-    <string name="home_record">记录训练</string>
+    <string name="home_record">记录过去的训练</string>
     <string name="home_workout">训练</string>
     <string name="copied_to_clipboard">已复制到剪贴板</string>
     <!-- Create Screen -->
@@ -41,18 +41,18 @@
     <string name="delete_group">删除分组</string>
     <string name="character_count">%1$d/%2$d</string>
     <!-- Record Screen -->
-    <string name="training_record">训练记录</string>
+    <string name="training_record">记录过去的训练</string>
     <string name="select_exercise">选择动作</string>
     <string name="select_exercise_please">请选择一个动作</string>
     <string name="select_from_top">从上方「选择动作」选择</string>
     <string name="no_records_for_exercise">此动作暂无记录</string>
+    <string name="no_records_in_period">这段时间内没有记录</string>
     <string name="target_display">目标：%1$s × %2$s</string>
     <string name="target_display_unilateral">目标：%1$s × %2$s（每侧）</string>
     <string name="side_values_short">右%1$d 左%2$d</string>
     <string name="set_number_format">第%d组</string>
     <string name="date_format">日期：%s</string>
     <string name="time_format">时间：%s</string>
-    <string name="record_button">记录</string>
     <string name="reps_label">次数</string>
     <string name="time_label">时间</string>
     <string name="dynamic_type">次数</string>
@@ -123,7 +123,7 @@
     <string name="group_renamed">已重命名分组</string>
     <string name="group_deleted">已删除分组</string>
     <string name="export_complete">导出完成：%1$s，%2$s，%3$s</string>
-    <string name="export_error">导出错误：%s</string>
+    <string name="export_error">无法写入文件。请检查剩余空间，或选择其他位置。</string>
     <string name="import_complete">导入完成：%1$s，%2$s，%3$s</string>
     <string name="import_error">导入错误：%s</string>
     <!-- Workout Screen (if exists) -->
@@ -248,7 +248,7 @@
     <!-- Settings Screen Sections -->
     <string name="section_full_backup">完整备份</string>
     <string name="section_full_backup_description">将动作、记录、计划、间歇训练和待办保存到 JSON 文件并可恢复。不包含设置。适合更换设备时使用。</string>
-    <string name="section_partial_data_management">部分数据管理（CSV）</string>
+    <string name="section_partial_data_management">CSV 文件</string>
     <string name="section_partial_data_management_description">用于与其他应用和电子表格交换数据。\n通过CSV单独导出和导入分组、动作和记录。</string>
     <!-- Legacy key for compatibility -->
     <!-- Favorites -->
@@ -263,15 +263,15 @@
     <!-- Training Days Display -->
     <string name="last_record_short">上次：%s</string>
     <!-- Backup Before Import -->
-    <string name="backup_before_import_title">导入前确认</string>
+    <string name="backup_before_import_title">导入前备份</string>
     <string name="backup_before_import_message">是否备份当前数据？</string>
     <string name="backup_and_continue">备份并继续</string>
     <string name="skip_and_continue">跳过并继续</string>
-    <string name="backup_saved_successfully">备份已保存到下载文件夹</string>
+    <string name="backup_saved_successfully">备份已保存</string>
     <string name="backup_failed">备份失败</string>
     <!-- Auto-fill Settings -->
     <string name="settings_prefill_previous">从上次训练开始</string>
-    <string name="settings_prefill_previous_description">单个练习和记录以上次的数值开始；训练计划中可选用上次的数据</string>
+    <string name="settings_prefill_previous_description">单个动作和记录以上次的数值开始；计划中可选用上次的数据</string>
     <!-- Workout Settings -->
     <string name="start_countdown_setting">开始倒计时</string>
     <string name="set_interval_setting">默认组间休息</string>
@@ -343,17 +343,18 @@
     <string name="body_weight_add">添加体重</string>
     <string name="body_weight_deleted">已删除体重</string>
     <string name="body_weight_edit">编辑体重</string>
-    <string name="body_weight_empty">添加体重，即可计入设有体重占比的动作的训练量</string>
+    <string name="body_weight_empty">添加体重，即可计入设有体重占比的动作的容量</string>
     <string name="body_weight_kg_label">体重（kg）</string>
     <string name="body_weight_date_label">日期</string>
     <string name="body_weight_date_exists">此日期已有体重，保存将覆盖</string>
+    <string name="body_weight_range">请输入1至500千克的体重</string>
     <string name="body_weight_share">体重占比</string>
-    <string name="body_weight_share_description">每次重复按当天体重的这一比例，加上额外负重，计入训练量。留空则只计入额外负重。</string>
+    <string name="body_weight_share_description">每次重复按当天体重的这一比例，加上额外负重，计入容量。留空则只计入额外负重。</string>
     <string name="body_weight_not_counted">首次记录体重之前的日子不计入：%1$d</string>
     <string name="body_weight_none_yet">尚未记录体重，因此体重占比不计入。</string>
     <string name="heaviest_load_per_body_weight">相对体重的最大负荷</string>
     <string name="csv_export_body_weights_description">导出体重列表（日期和 kg）</string>
-    <string name="csv_issue_body_weight_percent">第 %1$d 行：bodyWeightPercent“%2$s”无效</string>
+    <string name="csv_issue_body_weight_percent">第 %1$d 行：体重占比“%2$s”必须为 1 到 100</string>
     <string name="share_issue_body_weight_percent">%1$s：体重占比必须在 1 到 100 之间，而不是 %2$d</string>
     <string name="body_weight_issue_columns">文件需要日期列和体重列</string>
     <!-- 2026-11-11 is an example of an ISO date, not a range of numbers. -->
@@ -389,6 +390,7 @@
     <string name="todo_repeat_cycle">天数周期</string>
     <string name="todo_repeat_cycle_length">周期长度</string>
     <string name="todo_repeat_cycle_days">周期中的天</string>
+    <string name="todo_repeat_needs_day">请至少选择一天</string>
     <string name="todo_repeat_today_is">今天是第</string>
     <string name="todo_repeat_today_of">天（共 %1$d 天）</string>
     <string name="unit_days">天</string>
@@ -405,8 +407,8 @@
         <item quantity="other">%1$d / %2$d次</item>
     </plurals>
     <!-- Program Feature -->
-    <string name="program_list_title">训练计划</string>
-    <string name="program_empty">暂无训练计划</string>
+    <string name="program_list_title">计划</string>
+    <string name="program_empty">暂无计划</string>
     <string name="edit_program">编辑计划</string>
     <string name="program_name">计划名称</string>
     <string name="program_name_hint">例如：晨间训练</string>
@@ -434,7 +436,7 @@
     <string name="print_sheet_date">打印日期：%s</string>
     <string name="print_unavailable">此手机没有打印服务</string>
     <string name="print_failed">无法准备打印该计划</string>
-    <string name="starter_programs_title">入门训练计划</string>
+    <string name="starter_programs_title">入门计划</string>
     <string name="starter_programs_supporting">现成的计划，可直接使用或修改</string>
     <string name="starter_programs_intro">每个计划都会作为普通计划添加，你可以随时编辑。</string>
     <string name="starter_equipment_none">为无器械训练挑选。</string>
@@ -459,6 +461,7 @@
     <string name="discard_changes_message">你的更改将丢失。</string>
     <string name="discard">放弃</string>
     <string name="undo">撤销</string>
+    <string name="item_removed">已移除</string>
     <string name="keep_editing">继续编辑</string>
     <string name="program_exercises_required">请至少添加一个动作</string>
     <string name="target_value_label">目标</string>
@@ -477,7 +480,7 @@
     <!-- Discard Result Confirmation -->
     <!-- Missing keys -->
     <string name="unit_seconds_short">秒</string>
-    <string name="new_program">新建方案</string>
+    <string name="new_program">新建计划</string>
     <string name="timer_mode_on_description">达到目标时该组自动结束</string>
     <string name="timer_mode_off_description">每组手动结束</string>
     <string name="record_weight_for_graph">记录此动作的重量</string>
@@ -549,7 +552,7 @@
     <string name="interval_empty">还没有间歇训练</string>
     <string name="new_interval_program">新建间歇训练</string>
     <string name="edit_interval_program">编辑间歇训练</string>
-    <string name="interval_program_name">程序名称</string>
+    <string name="interval_program_name">计划名称</string>
     <string name="interval_timer_settings">计时器设置</string>
     <string name="interval_work_seconds">训练时间</string>
     <string name="interval_rest_seconds">休息时间</string>
@@ -563,7 +566,7 @@
     <string name="interval_duplicate">复制</string>
     <string name="interval_delete_program">删除间歇训练</string>
     <string name="interval_delete_program_warning">删除「%s」？</string>
-    <string name="interval_summary_format">%1$d秒/%2$d秒 · %3$d轮</string>
+    <string name="interval_summary_format">%1$d秒/%2$d秒 · %3$s</string>
     <string name="interval_settings_format">%1$d秒 × %2$s × %3$s</string>
     <string name="interval_total_time">预计时间</string>
     <string name="interval_get_ready">准备好</string>
@@ -587,18 +590,17 @@
     <string name="interval_unsaved_message">训练记录尚未保存。不保存就离开吗？</string>
     <string name="interval_unsaved_leave">离开</string>
     <string name="interval_delete_record_confirm">删除「%1$s」(%2$s)的间歇记录？</string>
-    <string name="interval_record_rounds_format">%1$d/%2$d轮</string>
     <string name="interval_record_settings_format">训练%1$d秒 / 休息%2$d秒 / 轮间休息%3$d秒</string>
     <string name="interval_record_complete">已完成</string>
     <string name="interval_record_partial">提前结束</string>
 
     <!-- Share export/import -->
     <string name="share_section_title">分享</string>
-    <string name="share_section_description">与他人分享你的训练计划和动作</string>
+    <string name="share_section_description">与他人分享你的计划和动作</string>
     <string name="share_export_title">导出用于分享</string>
-    <string name="share_export_description">选择要分享的训练计划和动作</string>
-    <string name="share_import_title">导入分享的JSON文件</string>
-    <string name="share_import_description">从分享的JSON文件导入训练计划和动作</string>
+    <string name="share_export_description">选择要分享的计划和动作</string>
+    <string name="share_import_title">导入分享的文件</string>
+    <string name="share_import_description">从别人分享给你的文件中添加计划和动作</string>
     <string name="share_export_screen_title">分享导出</string>
     <string name="share_export_preview_title">导出预览</string>
     <string name="share_export_button">导出</string>
@@ -612,23 +614,23 @@
     <string name="share_preview_total_exercises">动作总数：%1$d</string>
     <string name="share_preview_total_with_auto">%1$s%2$s</string>
     <string name="share_preview_groups">分组：%1$d</string>
-    <string name="share_no_programs">无训练计划</string>
+    <string name="share_no_programs">无计划</string>
     <string name="share_no_intervals">还没有间歇训练</string>
     <string name="share_no_exercises">无动作</string>
-    <string name="share_exercise_auto_included">从训练计划/间歇训练自动包含</string>
+    <string name="share_exercise_auto_included">从计划/间歇训练自动包含</string>
     <string name="share_ungrouped">无分组</string>
-    <string name="share_import_dialog_title">导入分享的JSON文件</string>
+    <string name="share_import_dialog_title">导入分享的文件</string>
     <string name="share_import_preview_new">新增（将被添加）</string>
     <string name="share_import_preview_exists">已存在（将被跳过）</string>
     <string name="share_import_preview_nothing">所有项目已存在，不会添加任何内容。</string>
-    <string name="share_import_complete">已导入。新增动作：%1$d，跳过：%2$d。新增程序：%3$d，新增间歇：%4$d</string>
+    <string name="share_import_complete">已导入。新增动作：%1$d，跳过：%2$d。新增计划：%3$d，新增间歇：%4$d</string>
     <string name="share_import_added_reused">%1$s，%2$s</string>
     <string name="share_import_added_skipped">%1$s，%2$s</string>
     <string name="share_import_errors">错误 (%1$d)</string>
 
     <string name="import_anomalies_notice">与应用格式不一致的项目：%1$d 个。将按原样导入。</string>
     <string name="db_unavailable_title">无法打开你的训练数据</string>
-    <string name="db_unavailable_unsupported">此数据库（版本 %1$d）由当前版本无法升级的应用版本创建。未更改或删除任何内容。</string>
+    <string name="db_unavailable_unsupported">此数据库（版本 %1$d）来自更新版本的 Kalimory。请更新应用后再打开。未更改或删除任何内容。</string>
     <string name="db_unavailable_open_failed">无法打开数据库。未删除任何内容。</string>
     <string name="db_unavailable_corruption_reported">数据库此前报告了损坏。已保留损坏文件的副本。部分数据可能无法加载。</string>
     <string name="db_unavailable_export_hint">请导出数据库文件并妥善保存。不要卸载应用或清除其存储，否则数据将丢失。</string>
@@ -764,7 +766,7 @@
     <string name="placement_pull">单组引体向上</string>
     <string name="placement_squat">单组深蹲</string>
     <string name="placement_plank">平板支撑保持</string>
-    <string name="placement_confirm">添加我的起始阶段</string>
+    <string name="placement_confirm">添加我的起始步骤</string>
     <string name="guide_page_position">第 %1$d 页，共 %2$d 页</string>
     <string name="guide_welcome_title">欢迎使用 Kalimory</string>
     <string name="guide_welcome_body">计划、进行并记录你的自重训练。无需账户，也不联网：你的训练都保存在这部手机上。</string>
@@ -772,7 +774,7 @@
     <string name="guide_place_today">一周概览、接下来做什么，以及开始训练的各种方式。</string>
     <string name="guide_place_climb">你的进阶路线（逐步推进）和动作目录。</string>
     <string name="guide_place_progress">以日历、列表和图表查看你的历史记录。</string>
-    <string name="guide_place_library">你的动作、训练计划和间歇训练，待办清单、动作目录，以及设置。</string>
+    <string name="guide_place_library">你的动作、计划和间歇训练，待办清单、动作目录，以及设置。</string>
     <string name="guide_workout_title">训练如何进行</string>
     <string name="guide_workout_sets_title">一组接一组</string>
     <string name="guide_workout_sets">计数或使用计时器，组间有休息。</string>
@@ -803,16 +805,16 @@
     <string name="catalogue_needs">需要</string>
     <string name="catalogue_no_equipment">无需器械</string>
     <string name="equipment_profile_title">我拥有的器材</string>
-    <string name="equipment_profile_not_set">未设置：显示所有阶段</string>
+    <string name="equipment_profile_not_set">未设置：显示所有步骤</string>
     <string name="equipment_profile_bodyweight">仅徒手</string>
-    <string name="equipment_profile_bodyweight_description">只显示不需要器材的阶段。</string>
-    <string name="equipment_profile_note">选择你拥有的器材或“仅徒手”后，列表、搜索和建议会排除需要其他器材的阶段。全部关闭即可再次看到全部。</string>
+    <string name="equipment_profile_bodyweight_description">只显示不需要器材的步骤。</string>
+    <string name="equipment_profile_note">选择你拥有的器材或“仅徒手”后，列表、搜索和建议会排除需要其他器材的步骤。全部关闭即可再次看到全部。</string>
     <plurals name="equipment_hidden_steps">
-        <item quantity="other">有 %d 个阶段需要你没有选择的器材</item>
+        <item quantity="other">有 %d 个步骤需要你没有选择的器材</item>
     </plurals>
-    <string name="catalogue_count_all">阶段：%1$d</string>
+    <string name="catalogue_count_all">步骤：%1$d</string>
     <plurals name="catalogue_count_of">
-        <item quantity="other">阶段：共 %2$d 个，显示 %1$d 个</item>
+        <item quantity="other">步骤：共 %2$d 个，显示 %1$d 个</item>
     </plurals>
     <string name="catalogue_how_to">动作要领</string>
     <string name="catalogue_builds_on">基础动作</string>
@@ -869,9 +871,10 @@
     <string name="delete_exercise_confirm_title">删除“%s”？</string>
     <string name="delete_exercise_in_use">此动作正在使用中：</string>
     <string name="delete_exercise_record_count">将删除的记录：%d</string>
+    <string name="delete_exercise_kept_sets">保留在进度中的组数：%d</string>
     <string name="delete_exercise_removed_note">也会从这些中移除。</string>
     <string name="delete_exercise_used_in_intervals">• 间歇训练：%s</string>
-    <string name="delete_exercise_used_in_programs">• 训练计划：%s</string>
+    <string name="delete_exercise_used_in_programs">• 计划：%s</string>
     <string name="exercise_type_dynamic_description">如俯卧撑、引体向上。按次数记录。</string>
     <string name="exercise_type_isometric_description">如平板支撑、L 型支撑、开合跳。按时间记录。</string>
     <string name="legend_weight">负重</string>
@@ -897,6 +900,7 @@
     <string name="stats_total_minutes_format">%d 分钟</string>
     <string name="unit_cm">厘米</string>
     <string name="unit_kg">千克</string>
+    <string name="unit_tonnes">吨</string>
     <string name="workout_label_assistance">辅助</string>
     <string name="workout_label_distance">距离</string>
     <string name="workout_label_interval">组间休息</string>
@@ -904,7 +908,7 @@
     <string name="workout_label_start_countdown">开始倒计时</string>
     <string name="workout_label_weight">负重</string>
     <plurals name="loop_round_count">
-        <item quantity="other">%d 回合</item>
+        <item quantity="other">%d 轮</item>
     </plurals>
     <string name="crash_report_title">Kalimory 意外关闭</string>
     <string name="crash_report_message">你可以分享错误报告，帮助修复这个问题。报告包含错误详情、应用版本和手机型号，发送前你可以先查看内容。 点击外部可保留以后再看。</string>
@@ -1087,7 +1091,7 @@
     <string name="csv_issue_required">第 %1$d 行：缺少名称、类型或单双侧</string>
     <string name="csv_issue_type">第 %1$d 行：类型“%2$s”无效（必须是 Dynamic 或 Isometric）</string>
     <string name="csv_issue_laterality">第 %1$d 行：单双侧“%2$s”无效（必须是 Bilateral 或 Unilateral）</string>
-    <string name="csv_issue_catalog_id">第 %1$d 行：catalogId“%2$s”无效</string>
+    <string name="csv_issue_catalog_id">第 %1$d 行：目录中没有步骤“%2$s”</string>
     <string name="csv_issue_unknown_muscle">第 %1$d 行：未知肌肉“%2$s”</string>
     <string name="csv_issue_text">第 %1$d 行：%2$s</string>
     <string name="csv_issue_record_columns">第 %1$d 行：列数不足</string>
@@ -1116,18 +1120,18 @@
     <string name="share_issue_name_long">%1$s：名称太长（最多 %2$d）</string>
     <string name="share_issue_invalid_type">%1$s：类型“%2$s”无效</string>
     <string name="share_issue_invalid_laterality">%1$s：单双侧“%2$s”无效</string>
-    <string name="share_issue_invalid_catalog">%1$s：catalogId“%2$s”无效</string>
+    <string name="share_issue_invalid_catalog">%1$s：目录中没有步骤“%2$s”</string>
     <string name="share_issue_range">%1$s：%2$s 必须在 %3$d 到 %4$d 之间</string>
-    <string name="share_issue_dup_catalog">%1$s：catalogId“%2$s”重复</string>
+    <string name="share_issue_dup_catalog">%1$s：目录步骤“%2$s”重复</string>
     <string name="share_issue_unknown_muscle">%1$s：未知肌肉“%2$s”</string>
     <string name="share_issue_dup_exercise">%1$s：动作“%2$s”重复</string>
-    <string name="share_issue_dup_program">%1$s：程序名称“%2$s”重复</string>
+    <string name="share_issue_dup_program">%1$s：计划名称“%2$s”重复</string>
     <string name="share_issue_dup_interval">%1$s：间歇名称“%2$s”重复</string>
     <string name="share_issue_dup_loop">%1$s：循环 ID %2$s 重复</string>
     <string name="share_issue_unknown_group">%1$s：文件中没有分组“%2$s”</string>
     <string name="share_issue_unknown_exercise">%1$s：文件中没有动作“%2$s”</string>
     <string name="share_issue_unknown_loop">%1$s：文件中没有循环 ID %2$s</string>
-    <string name="share_export_complete">已导出。动作：%1$d，程序：%2$d，间歇：%3$d</string>
+    <string name="share_export_complete">已导出。动作：%1$d，计划：%2$d，间歇：%3$d</string>
     <string name="share_import_error">无法导入：%1$s</string>
     <string name="file_too_large">文件超过 %1$d MB</string>
     <string name="wrong_file_type">文件类型不对：是 %1$s，而不是 %2$s</string>
@@ -1159,8 +1163,8 @@
     <string name="tour_body_map_how">每块肌肉按你最近几组的容量着色。你自己创建的动作，选好肌肉后就会计入。</string>
     <string name="tour_body_map_use">在“进度”中点按“身体图”标签打开。</string>
     <string name="tour_year_title">全年视图</string>
-    <string name="tour_year_what">一年中每一天对应一个方块，组数越多的日子颜色越深。</string>
-    <string name="tour_year_how">没有训练的日子保持浅色，空缺和连续训练一目了然。</string>
+    <string name="tour_year_what">一年中每一天对应一个方块，组数越多的日子颜色越鲜明。</string>
+    <string name="tour_year_how">没有训练的日子保持空白，空缺和连续训练一目了然。</string>
     <string name="tour_year_use">在“进度”中打开。点按某一天或某个月，即可在日历中查看。</string>
     <string name="tour_equipment_title">我拥有的器材</string>
     <string name="tour_equipment_what">你的器材清单，让应用只推荐你能做的步骤。</string>
@@ -1181,7 +1185,7 @@
     <string name="tour_targets_why_title">说明原因的目标</string>
     <string name="tour_targets_why_what">在“今天”、进阶页面和训练设置里，会告诉你为什么建议这个目标。</string>
     <string name="tour_targets_why_how">原因来自你自己的组：上次训练、最弱的一组，或你达到的标准。连续三次训练没有进步时，会直接说明。</string>
-    <string name="tour_targets_why_use">进步停滞时，点“今天”里的“较轻的训练”，从该阶段的起始标准开始，或保持目标。</string>
+    <string name="tour_targets_why_use">进步停滞时，点“今天”里的“较轻的训练”，从该步骤的起始标准开始，或保持目标。</string>
     <string name="todo_add_together">作为一个待办添加</string>
     <plurals name="todo_first_and_more">
         <item quantity="other">%1$s 等另外 %2$d 项</item>
@@ -1190,9 +1194,9 @@
         <item quantity="other">已完成 %1$d/%2$d</item>
     </plurals>
     <string name="tour_schedules_title">星期与轮换</string>
-    <string name="tour_schedules_what">把程序安排在你训练的日子，或让程序轮流进行。</string>
+    <string name="tour_schedules_what">把计划安排在你训练的日子，或让计划轮流进行。</string>
     <string name="tour_schedules_how">“今天”会显示到期的内容。轮换会在你完成一个后推荐下一个，所以漏掉一天也不会打乱顺序。</string>
-    <string name="tour_schedules_use">在“程序”中打开某个程序的菜单，选择“安排日期”或“加入轮换”。</string>
+    <string name="tour_schedules_use">在“计划”中打开某个计划的菜单，选择“计划日期”或“加入轮换”。</string>
     <string name="tour_widget_title">小组件与休息磁贴</string>
     <string name="tour_widget_what">主屏幕小组件可开始你的下一次训练，快捷设置磁贴可开始休息计时。</string>
     <string name="tour_widget_how">小组件显示“今天”的建议。磁贴会按你惯用的组间休息时长打开计时器。</string>
@@ -1200,22 +1204,22 @@
     <string name="tour_import_title">带上你的历史记录</string>
     <string name="tour_import_what">从 Strong、Hevy 或 FitNotes 导入训练。</string>
     <string name="tour_import_how">每组都保留自己的时间。FitNotes 没有具体时刻，所以它的组按天保存。同一文件导入两次不会重复添加。</string>
-    <string name="tour_import_use">在“资源库”中打开设置，再进入 CSV 文件，选择 CSV 导入并选取导出文件。</string>
+    <string name="tour_import_use">在“资料库”中打开设置，再进入 CSV 文件，选择 CSV 导入并选取导出文件。</string>
     <string name="tour_todo_items_title">包含多个项目的待办</string>
-    <string name="tour_todo_items_what">一个待办可以包含多个练习、分组或程序。</string>
+    <string name="tour_todo_items_what">一个待办可以包含多个动作、分组或计划。</string>
     <string name="tour_todo_items_how">所有项目都完成后，待办才算完成。每个项目都有自己的“开始”。</string>
     <string name="tour_todo_items_use">添加到待办列表时，选择两个或更多，然后点“作为一个待办添加”。</string>
     <string name="tour_day_cycles_title">天数周期</string>
     <string name="tour_day_cycles_what">让待办按天数周期重复，而不是按星期，例如每 9 天一次。</string>
     <string name="tour_day_cycles_how">选择周期中哪几天训练，以及今天是周期的第几天。“今天”和小组件都会跟随它。</string>
-    <string name="tour_day_cycles_use">打开一个待办，点按“编辑”，在“重复”下选择“天数周期”。</string>
+    <string name="tour_day_cycles_use">打开待办的 ⋮ 菜单，选择“编辑”，再在“重复”下选择“天数周期”。</string>
     <string name="file_unreadable">无法读取此文件</string>
     <string name="backup_failure_invalid">此文件不是有效的 Kalimory 备份，或已损坏。</string>
     <string name="backup_failure_newer">此备份由较新版本的 Kalimory 创建。请更新应用后再恢复。</string>
     <string name="csv_issue_foreign_date">第 %1$d 行：无法读取日期“%2$s”</string>
-    <string name="csv_issue_no_name">第 %1$d 行：没有练习名称</string>
+    <string name="csv_issue_no_name">第 %1$d 行：没有动作名称</string>
     <string name="csv_issue_no_value">第 %1$d 行：没有次数或时间</string>
-    <string name="csv_issue_foreign_kind">第 %1$d 行：未添加，因为“%2$s”已是另一种类型（次数或时间）的练习</string>
+    <string name="csv_issue_foreign_kind">第 %1$d 行：未添加，因为“%2$s”已是另一种类型（次数或时间）的动作</string>
     <plurals name="timer_dial_past_target">
         <item quantity="other">超出目标 %d 秒</item>
     </plurals>
@@ -1262,6 +1266,7 @@
     <string name="weekly_review_same">与上周相同</string>
     <string name="contrast_setting">对比度</string>
     <string name="contrast_setting_description">颜色对比度：标准、中或高</string>
+    <string name="contrast_setting_wallpaper">壁纸颜色跟随手机自身的对比度设置</string>
     <string name="contrast_standard">标准</string>
     <string name="contrast_medium">中</string>
     <string name="contrast_high">高</string>
@@ -1269,7 +1274,7 @@
     <string name="reduce_motion_description">无论系统设置如何，都停止动画</string>
     <string name="tour_new_look_title">全新外观</string>
     <string name="tour_new_look_what">Kalimory 焕然一新：训练时是温暖的炭火环，休息时是清凉的冰川环，每完成一组就在石堆上添一块石头。</string>
-    <string name="tour_new_look_how">训练界面、今日、攀登、进度和资料库都已重做，数据和功能保持不变。设置中新增了“对比度”和“减少动效”。</string>
+    <string name="tour_new_look_how">训练界面、今天、进阶、进度和资料库都已重做，数据和功能保持不变。设置中新增了“对比度”和“减少动效”。</string>
     <string name="tour_new_look_use">打开一次训练，看环慢慢填满。在设置的主题下可选择“对比度”或“减少动效”。</string>
     <string name="catalogue_clear_filters">清除筛选</string>
     <string name="body_weight_chart_latest">最新：%1$s %2$s</string>
@@ -1280,7 +1285,7 @@
     <string name="body_weight_step_up">增加 0.1 公斤</string>
     <string name="chart_title_reps">每天次数</string>
     <string name="chart_title_hold">每天保持时间</string>
-    <string name="chart_title_volume">每天训练量</string>
+    <string name="chart_title_volume">每天容量</string>
     <string name="chart_title_assistance">每天辅助</string>
     <string name="chart_title_weight">每天最大负重</string>
     <string name="chart_latest">最新：%1$s，%2$s</string>
@@ -1313,7 +1318,7 @@
     <string name="workout_counting_simple">简单</string>
     <string name="move_up">上移</string>
     <string name="move_down">下移</string>
-    <string name="empty_program_body">训练计划把多个动作组合成一次训练。</string>
+    <string name="empty_program_body">计划把多个动作组合成一次训练。</string>
     <string name="empty_interval_body">间歇训练按计时器交替进行运动和休息。</string>
     <string name="empty_todo_title">暂无安排</string>
     <string name="empty_todo_body">添加你想训练的内容和时间。</string>

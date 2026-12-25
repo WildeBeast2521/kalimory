@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.program
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.rememberSwipeToDelete
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.rowShape
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SwipeToDeleteBackground
 import io.github.gonbei774.calisthenicsmemory.ui.components.countText
@@ -27,25 +28,7 @@ fun ProgramExerciseItem(
     onDelete: () -> Unit,
     dragHandle: @Composable () -> Modifier
 ) {
-    var pendingDelete by remember { mutableStateOf(false) }
-    val dismissState = rememberSwipeToDismissBoxState(
-        confirmValueChange = { value ->
-            if (value == SwipeToDismissBoxValue.EndToStart) {
-                pendingDelete = true
-                true
-            } else {
-                false
-            }
-        }
-    )
-
-    // Wait for swipe animation to complete before deleting
-    LaunchedEffect(pendingDelete) {
-        if (pendingDelete) {
-            kotlinx.coroutines.delay(300)
-            onDelete()
-        }
-    }
+    val dismissState = rememberSwipeToDelete(onDelete)
 
     SwipeToDismissBox(
         state = dismissState,

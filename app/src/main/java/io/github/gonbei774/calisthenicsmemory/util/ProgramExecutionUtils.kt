@@ -1,6 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.util
 
-import kotlinx.coroutines.Job
+import kotlinx.coroutines.Deferred
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.ExerciseGroup
 import io.github.gonbei774.calisthenicsmemory.data.ProgramExecutionSession
@@ -21,8 +21,9 @@ import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel
  */
 fun saveProgramResults(
     viewModel: TrainingViewModel,
-    session: ProgramExecutionSession
-): Job = viewModel.recordProgramWorkout(session.toProgramRun(viewModel.groups.value, System.currentTimeMillis()))
+    session: ProgramExecutionSession,
+    onSaved: () -> Unit,
+): Deferred<Boolean> = viewModel.recordProgramWorkout(session.toProgramRun(viewModel.groups.value, System.currentTimeMillis()), onSaved)
 
 /**
  * This run as one v2 session. Every exercise occurrence keeps its own sets in execution

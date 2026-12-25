@@ -15,7 +15,6 @@ material3	components/program/ProgramEditExerciseItems.kt	1
 material3	components/program/ProgramEditLoopComponents.kt	3
 material3	components/program/ProgramNavigationExerciseCard.kt	1
 material3	components/program/ProgramNavigationRoundCard.kt	1
-material3	components/program/ProgramNavigationSheet.kt	1
 material3	components/program/ProgramResultComponents.kt	2
 material3	components/workout/WorkoutKit.kt	2
 material3	components/workout/WorkoutStage.kt	1
@@ -84,5 +83,4 @@ shape	screens/onboarding/WelcomeGuide.kt	2
 shape	screens/review/BodyMapScreen.kt	2
 shape	screens/review/WeeklyReviewScreen.kt	2
 shape	screens/today/TodayParts.kt	6
-shape	screens/view/ChallengeView.kt	1
 shape	screens/whatsnew/WhatsNewSheet.kt	1

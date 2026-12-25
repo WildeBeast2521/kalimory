@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.util
 
+import kotlinx.coroutines.CancellationException
 import android.content.Context
 import android.content.pm.PackageManager
 import android.hardware.camera2.CameraManager
@@ -17,41 +18,25 @@ class FlashController(context: Context) {
         .hasSystemFeature(PackageManager.FEATURE_CAMERA_FLASH)
 
     // Short flash for countdown beeps (100ms)
-    suspend fun flashShort() {
-        if (cameraId == null) return
-        try {
-            cameraManager.setTorchMode(cameraId, true)
-            delay(100L)
-            cameraManager.setTorchMode(cameraId, false)
-        } catch (e: Exception) {
-            // Ignore errors (e.g., flash in use by another app)
-        }
-    }
+    suspend fun flashShort() = flash(100L)
 
     // Longer flash for completion (200ms)
-    suspend fun flashComplete() {
-        if (cameraId == null) return
-        try {
-            cameraManager.setTorchMode(cameraId, true)
-            delay(200L)
-            cameraManager.setTorchMode(cameraId, false)
-        } catch (e: Exception) {
-            // Ignore errors
-        }
-    }
+    suspend fun flashComplete() = flash(200L)
 
-    // Long flash for set completion (covers entire triple beep sound)
-    suspend fun flashSetComplete() {
+    // Long flash for set completion: longer than the three beeps, about 3.3 s.
+    suspend fun flashSetComplete() = flash(3300L)
+
+    private suspend fun flash(millis: Long) {
         if (cameraId == null) return
         try {
             cameraManager.setTorchMode(cameraId, true)
-            // Longer than the three beeps: about 3.3 s.
-            delay(3300L)
-            cameraManager.setTorchMode(cameraId, false)
+            delay(millis)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
-            // Ignore errors
+            // Ignore errors (e.g., flash in use by another app)
         } finally {
-            // Ensure flash is turned off
+            // Also when the screen closes in the middle of a flash.
             turnOff()
         }
     }

@@ -39,6 +39,7 @@ fun ExerciseSettingsDialog(
     onDismiss: () -> Unit,
     // Asks for another exercise; the sheet stays open and then shows the step with it.
     onReplace: () -> Unit,
+    onDelete: () -> Unit,
     onSave: (ProgramExercise) -> Unit
 ) {
     var sets by remember {
@@ -68,6 +69,13 @@ fun ExerciseSettingsDialog(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 KalTonalButton(stringResource(R.string.replace_exercise), onReplace, modifier = Modifier.fillMaxWidth())
+                // The same delete as swiping the row, for a keyboard, a switch or TalkBack.
+                KalDestructiveButton(
+                    label = stringResource(R.string.delete),
+                    onClick = onDelete,
+                    modifier = Modifier.fillMaxWidth(),
+                    icon = AppIcons.Delete,
+                )
 
                 LabelledNumberStepper(
                     label = stringResource(R.string.sets_label),
@@ -81,7 +89,7 @@ fun ExerciseSettingsDialog(
                     label = stringResource(R.string.target_value_label),
                     value = targetValue,
                     onValueChange = { targetValue = it },
-                    range = 1..999,
+                    range = 1..9999,
                     unit = stringResource(if (exercise.type == "Dynamic") R.string.unit_reps else R.string.unit_seconds),
                 )
 
@@ -89,7 +97,7 @@ fun ExerciseSettingsDialog(
                     label = stringResource(R.string.interval_seconds_label),
                     value = intervalSeconds,
                     onValueChange = { intervalSeconds = it },
-                    range = 0..600,
+                    range = 0..3600,
                     unit = stringResource(R.string.unit_seconds),
                     step = 5,
                 )
@@ -155,7 +163,7 @@ fun ExerciseSettingsDialog(
                                     text = {
                                         Text(
                                             stringResource(R.string.loop_number_format, index + 1) +
-                                                " (${loop.rounds}x)"
+                                                " (${loop.rounds}×)"
                                         )
                                     },
                                     onClick = {
@@ -215,7 +223,7 @@ fun LoopSettingsDialog(
                     label = stringResource(if (superset) R.string.superset_rest_label else R.string.loop_rest_between_rounds),
                     value = restBetweenRounds,
                     onValueChange = { restBetweenRounds = it },
-                    range = 0..600,
+                    range = 0..3600,
                     unit = stringResource(R.string.unit_seconds),
                     step = 5,
                 )

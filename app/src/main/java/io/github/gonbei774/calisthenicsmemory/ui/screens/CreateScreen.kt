@@ -1,5 +1,10 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import androidx.compose.runtime.saveable.rememberSaveable
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.jsonSaver
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.expandedState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.ConfirmDeleteDialog
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalEmptyState
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.ExerciseListRow
@@ -56,9 +61,10 @@ fun CreateScreen(
     val hierarchicalData by viewModel.hierarchicalExercises.collectAsState()
     val expandedGroups by viewModel.expandedGroups.collectAsState()
 
-    var showAddDialog by remember { mutableStateOf(false) }
-    var editingExercise by remember { mutableStateOf<Exercise?>(null) }
-    var addToGroup by remember { mutableStateOf<String?>(null) }
+    // The open form is kept with what was typed into it, also when Android recreates the screen.
+    var showAddDialog by rememberSaveable { mutableStateOf(false) }
+    var editingExercise by rememberSaveable(stateSaver = jsonSaver()) { mutableStateOf<Exercise?>(null) }
+    var addToGroup by rememberSaveable { mutableStateOf<String?>(null) }
     var showDeleteDialog by remember { mutableStateOf<Exercise?>(null) }
     var showGroupMenu by remember { mutableStateOf<String?>(null) }
     // Arriving from an exercise's Edit opens its editor straight away.
@@ -173,7 +179,7 @@ fun CreateScreen(
                             }
                         } else {
                             searchResults.forEach { group ->
-                                val groupKey = group.groupName ?: "ungrouped"
+                                val groupKey = group.groupName ?: TrainingViewModel.NO_GROUP_KEY
                                 item(key = "search_$groupKey") {
                                     ExpandableGroupCard(
                                         group = group,
@@ -254,7 +260,7 @@ fun CreateScreen(
                                         showDeleteDialog = exercise
                                     },
                                     viewModel = viewModel,
-                                    dragHandle = { Modifier.longPressDraggableHandle() }
+                                    dragHandle = { Modifier.longPressDraggableHandle().moveActions(index, regularGroups.size, viewModel::reorderGroups) }
                                 )
                             }
                         }
@@ -265,9 +271,9 @@ fun CreateScreen(
                                 ExpandableGroupCard(
                                     position = groupTotal - 1, total = groupTotal,
                                     group = ungroupedGroup,
-                                    isExpanded = "ungrouped" in expandedGroups,
+                                    isExpanded = TrainingViewModel.NO_GROUP_KEY in expandedGroups,
                                     onExpandToggle = {
-                                        viewModel.toggleGroupExpansion("ungrouped")
+                                        viewModel.toggleGroupExpansion(TrainingViewModel.NO_GROUP_KEY)
                                     },
                                     menuExpanded = showGroupMenu != null && showGroupMenu == ungroupedGroup.groupName,
                                     onMenuDismiss = { showGroupMenu = null },
@@ -352,11 +358,14 @@ internal fun ExerciseDeleteDialog(viewModel: TrainingViewModel, exercise: Exerci
         onDismissRequest = dismiss,
         title = { Text(stringResource(R.string.delete_exercise_title)) },
         text = {
-            Column {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
                 Text(stringResource(R.string.delete_exercise_confirm_title, exercise.name))
                 if (deleteImpact != null) {
                     Spacer(Modifier.height(12.dp))
-                    Text(stringResource(R.string.delete_exercise_record_count, deleteImpact.recordCount))
+                    if (deleteImpact.keptSets > 0) Text(stringResource(R.string.delete_exercise_kept_sets, deleteImpact.keptSets))
+                    if (deleteImpact.recordCount > 0 || deleteImpact.keptSets == 0) {
+                        Text(stringResource(R.string.delete_exercise_record_count, deleteImpact.recordCount))
+                    }
                 }
 
                 val programNames = deleteImpact?.programNames ?: emptyList()
@@ -434,7 +443,7 @@ fun ExpandableGroupCard(
             shapes = ListItemDefaults.segmentedShapes(if (isExpanded) 0 else position, if (isExpanded) group.exercises.size + 1 else total),
             onClick = onExpandToggle,
             // A long press drags the group to a new place.
-            modifier = if (dragHandle != null) dragHandle() else Modifier,
+            modifier = (if (dragHandle != null) dragHandle() else Modifier).expandedState(isExpanded),
             leading = { Icon(if (isExpanded) AppIcons.ExpandMore else AppIcons.Forward, contentDescription = null) },
             // Favourites are a view of other groups: renaming or deleting them did nothing but report success.
             trailing = if (group.groupName != null && group.groupName != TrainingViewModel.FAVORITE_GROUP_KEY && showGroupMenu) {
@@ -451,8 +460,6 @@ fun ExpandableGroupCard(
             // The favourites group cannot be reordered.
             val canReorder = reorderable && group.groupName != TrainingViewModel.FAVORITE_GROUP_KEY && group.exercises.size > 1
             fun move(from: Int, to: Int) = viewModel.reorderExercises(groupName = group.groupName, fromIndex = from, toIndex = to)
-            val moveUp = stringResource(R.string.move_up)
-            val moveDown = stringResource(R.string.move_down)
 
             ReorderableColumn(
                 list = group.exercises,
@@ -463,12 +470,7 @@ fun ExpandableGroupCard(
                     ReorderableItem {
                         val rowModifier = if (!canReorder) Modifier else Modifier
                             .longPressDraggableHandle()
-                            .semantics {
-                                customActions = listOfNotNull(
-                                    if (index > 0) CustomAccessibilityAction(moveUp) { move(index, index - 1); true } else null,
-                                    if (index < group.exercises.lastIndex) CustomAccessibilityAction(moveDown) { move(index, index + 1); true } else null,
-                                )
-                            }
+                            .moveActions(index, group.exercises.size, ::move)
                         ExerciseListRow(
                             exercise = exercise,
                             last = last[exercise.id],
@@ -482,5 +484,18 @@ fun ExpandableGroupCard(
                 }
             }
         }
+    }
+}
+
+/** Move up and Move down for a screen reader, which cannot drag the row to a new place. */
+@Composable
+private fun Modifier.moveActions(index: Int, count: Int, move: (from: Int, to: Int) -> Unit): Modifier {
+    val up = stringResource(R.string.move_up)
+    val down = stringResource(R.string.move_down)
+    return semantics {
+        customActions = listOfNotNull(
+            if (index > 0) CustomAccessibilityAction(up) { move(index, index - 1); true } else null,
+            if (index < count - 1) CustomAccessibilityAction(down) { move(index, index + 1); true } else null,
+        )
     }
 }

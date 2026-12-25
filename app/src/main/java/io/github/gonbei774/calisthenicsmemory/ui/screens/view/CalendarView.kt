@@ -1,5 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.view
 
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -80,9 +82,10 @@ fun CalendarView(
         }
     }
 
-    var selectedDate by remember { mutableStateOf<LocalDate?>(null) }
+    var selectedDate by rememberSaveable { mutableStateOf<LocalDate?>(null) }
     // The month a tap elsewhere (the year view, a week strip) asked for; the list scrolls to it.
-    var scrollTarget by remember { mutableStateOf<LocalDate?>(null) }
+    // A day kept when Android recreates the screen is one too, as its month loads after the first frame.
+    var scrollTarget by remember { mutableStateOf(selectedDate) }
     val listState = androidx.compose.foundation.lazy.rememberLazyListState()
     // A day asked for elsewhere is scrolled into view, past the header and the month grid.
     var dayRequested by remember { mutableStateOf(false) }
@@ -231,6 +234,7 @@ private fun MonthGrid(
         val daysInMonth = yearMonth.lengthOfMonth()
         val totalCells = startOffset + daysInMonth
         val rows = (totalCells + 6) / 7
+        val fullDateFormat = remember(locale) { java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.FULL).withLocale(locale) }
 
         for (row in 0 until rows) {
             Row(modifier = Modifier.fillMaxWidth()) {
@@ -245,8 +249,11 @@ private fun MonthGrid(
                         val isToday = date == today
                         val isSelected = date == selectedDate
 
+                        val sets = dayInfo?.sets ?: 0
+                        val fullDate = date.format(fullDateFormat)
                         DayCell(
                             dayOfMonth = dayOfMonth,
+                            description = if (sets > 0) "$fullDate, ${pluralStringResource(R.plurals.set_count, sets, sets)}" else fullDate,
                             isToday = isToday,
                             isSelected = isSelected,
                             sets = dayInfo?.sets ?: 0,
@@ -270,6 +277,8 @@ private data class DayInfo(
 @Composable
 private fun DayCell(
     dayOfMonth: Int,
+    /** The full date and what was done, for a screen reader: the cell shows bare numbers. */
+    description: String,
     isToday: Boolean,
     isSelected: Boolean,
     sets: Int,
@@ -283,6 +292,7 @@ private fun DayCell(
             .then(if (isSelected) Modifier.background(MaterialTheme.colorScheme.surfaceContainerHighest) else Modifier)
             .then(if (isToday) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, MaterialTheme.shapes.medium) else Modifier)
             .selectable(selected = isSelected, onClick = onClick)
+            .semantics { contentDescription = description }
     ) {
         Text(
             text = dayOfMonth.toString(),
@@ -328,7 +338,7 @@ private fun DayRecordSummary(
                 headline = record.programName,
                 supporting = names.joinToString(", ").ifEmpty { null },
                 shapes = shapes,
-                trailing = { Text("${record.completedRounds}/${record.rounds}", style = MaterialTheme.typography.labelLarge) },
+                trailing = { Text(pluralStringResource(R.plurals.interval_rounds_progress, record.rounds, record.completedRounds, record.rounds), style = MaterialTheme.typography.labelLarge) },
             )
         }
     }

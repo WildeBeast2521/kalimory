@@ -115,6 +115,8 @@ fun IntervalListScreen(
                 } else {
                     LazyColumn(
                         modifier = Modifier.fillMaxSize(),
+                        // Room for the add button, so it never covers the last row's Play.
+                        contentPadding = PaddingValues(bottom = Sizes.fabClearance),
                         verticalArrangement = Arrangement.spacedBy(SegmentGap)
                     ) {
                         itemsIndexed(

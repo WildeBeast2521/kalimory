@@ -48,13 +48,13 @@
     <string name="select_exercise_please">Choose an exercise</string>
     <string name="select_from_top">Choose from \"Select exercise\" above</string>
     <string name="no_records_for_exercise">No records for this exercise</string>
+    <string name="no_records_in_period">Nothing recorded in this period</string>
     <string name="target_display">Target: %1$s × %2$s</string>
     <string name="target_display_unilateral">Target: %1$s × %2$s (per side)</string>
     <string name="side_values_short">R%1$d L%2$d</string>
     <string name="set_number_format">Set %d</string>
     <string name="date_format">Date: %s</string>
     <string name="time_format">Time: %s</string>
-    <string name="record_button">Record</string>
     <!-- Set indicator (current / done / pending) -->
     <string name="status_complete">Complete</string>
     <string name="previous_value_label">Last</string>
@@ -131,7 +131,7 @@
     <string name="group_renamed">Group renamed</string>
     <string name="group_deleted">Group deleted</string>
     <string name="export_complete">Export complete: %1$s, %2$s, %3$s</string>
-    <string name="export_error">Export error: %s</string>
+    <string name="export_error">The file could not be written. Check the free space, or choose another place.</string>
     <string name="import_complete">Import complete: %1$s, %2$s, %3$s</string>
     <string name="import_error">Import error: %s</string>
     <string name="workout_title">Workout</string>
@@ -149,6 +149,7 @@
     <string name="workout_label_assistance">Assistance</string>
     <string name="unit_cm">cm</string>
     <string name="unit_kg">kg</string>
+    <string name="unit_tonnes">t</string>
     <string name="start_workout">Start</string>
     <string name="set_format">Set %1$d/%2$d</string>
     <string name="set_format_with_side">Set %1$d/%2$d - %3$s</string>
@@ -226,6 +227,7 @@
     <string name="delete_group_confirm_message">Delete \"%s\"?\nExercises in this group will be moved to \"No group\".</string>
     <string name="delete_exercise_confirm_title">Delete \"%s\"?</string>
     <string name="delete_exercise_record_count">Records to be deleted: %d</string>
+    <string name="delete_exercise_kept_sets">Sets that stay in Progress: %d</string>
     <string name="delete_exercise_in_use">This exercise is in use:</string>
     <string name="delete_exercise_used_in_programs">• Programs: %s</string>
     <string name="delete_exercise_used_in_intervals">• Intervals: %s</string>
@@ -381,6 +383,7 @@
     <string name="body_weight_kg_label">Weight (kg)</string>
     <string name="body_weight_date_label">Date</string>
     <string name="body_weight_date_exists">This date already has a weight; saving changes it</string>
+    <string name="body_weight_range">Enter a weight from 1 to 500 kg</string>
     <string name="body_weight_share">Share of body weight</string>
     <string name="body_weight_share_description">Each rep counts this share of your body weight on the day, plus any added weight, in the volume. Leave it empty to count only added weight.</string>
     <string name="body_weight_not_counted">Days before your first body weight are not counted: %1$d</string>
@@ -424,6 +427,7 @@
     <string name="todo_repeat_cycle">Day cycle</string>
     <string name="todo_repeat_cycle_length">Cycle length</string>
     <string name="todo_repeat_cycle_days">Days in the cycle</string>
+    <string name="todo_repeat_needs_day">Choose at least one day</string>
     <string name="todo_repeat_today_is">Today is day</string>
     <string name="todo_repeat_today_of">of %1$d</string>
     <string name="unit_days">days</string>
@@ -500,6 +504,7 @@
     <string name="discard_changes_message">Your changes will be lost.</string>
     <string name="discard">Discard</string>
     <string name="undo">Undo</string>
+    <string name="item_removed">Removed</string>
     <string name="keep_editing">Keep editing</string>
     <string name="program_exercises_required">Add at least one exercise</string>
     <string name="program_validation_missing_sets">Some exercises have no sets</string>
@@ -587,7 +592,7 @@
     <string name="interval_list_title">Intervals</string>
     <string name="interval_kind">Interval</string>
     <string name="interval_empty">No intervals yet</string>
-    <string name="interval_summary_format" tools:ignore="PluralsCandidate">%1$ds/%2$ds · %3$d rounds</string>
+    <string name="interval_summary_format">%1$ds/%2$ds · %3$s</string>
     <string name="new_interval_program">New interval</string>
     <string name="edit_interval_program">Edit interval</string>
     <string name="interval_program_name">Name</string>
@@ -629,7 +634,6 @@
     <string name="interval_unsaved_message">The workout record has not been saved. Leave without saving?</string>
     <string name="interval_unsaved_leave">Leave</string>
     <string name="interval_settings_format">%1$ds × %2$s × %3$s</string>
-    <string name="interval_record_rounds_format" tools:ignore="PluralsCandidate">%1$d/%2$d rounds</string>
     <string name="interval_record_complete">Complete</string>
     <string name="interval_record_partial">Stopped early</string>
     <string name="interval_record_settings_format">Work %1$ds / rest %2$ds / round rest %3$ds</string>
@@ -1194,8 +1198,8 @@
     <string name="tour_body_map_how">Each muscle is coloured by the volume of your recent sets. Exercises you create count once you choose their muscles.</string>
     <string name="tour_body_map_use">Open it from the chips at the top of Progress.</string>
     <string name="tour_year_title">Year view</string>
-    <string name="tour_year_what">One square for every day of the year, darker on days with more sets.</string>
-    <string name="tour_year_how">A day with no sets stays light, so gaps and streaks show at a glance.</string>
+    <string name="tour_year_what">One square for every day of the year, in a stronger colour on days with more sets.</string>
+    <string name="tour_year_how">A day with no sets stays empty, so gaps and streaks show at a glance.</string>
     <string name="tour_year_use">Open it from Progress. Tap a day or a month to see it in the calendar.</string>
     <string name="tour_equipment_title">What I own</string>
     <string name="tour_equipment_what">A list of your equipment, so the app suggests only steps you can do.</string>
@@ -1302,6 +1306,7 @@
     <string name="weekly_review_same">Same as last week</string>
     <string name="contrast_setting">Contrast</string>
     <string name="contrast_setting_description">Colour contrast: standard, medium or high</string>
+    <string name="contrast_setting_wallpaper">Wallpaper colours follow the phone\'s own contrast setting</string>
     <string name="contrast_standard">Standard</string>
     <string name="contrast_medium">Medium</string>
     <string name="contrast_high">High</string>

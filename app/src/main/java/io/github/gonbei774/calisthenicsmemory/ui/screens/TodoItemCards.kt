@@ -2,6 +2,7 @@
 
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalIconButton
 import io.github.gonbei774.calisthenicsmemory.ui.navigation.startsWorkout
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.rowShape
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalButton
@@ -113,12 +114,13 @@ internal fun ExerciseTaskCard(
 
 /**
  * A task whose exercise, group, or program no longer exists, or whose type this app
- * does not know. Shown so the user can still swipe it away; the row itself is kept.
+ * does not know. Shown so the user can still delete it; the row itself is kept.
  */
 @Composable
 internal fun UnavailableTaskCard(
     isDragging: Boolean,
     elevation: androidx.compose.ui.unit.Dp,
+    onDelete: () -> Unit,
     dragHandle: (@Composable () -> Unit)? = null
 ) {
     Card(
@@ -138,8 +140,10 @@ internal fun UnavailableTaskCard(
             Text(
                 text = stringResource(R.string.todo_missing_item),
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.weight(1f),
             )
+            KalIconButton(AppIcons.Delete, stringResource(R.string.delete), onDelete)
         }
     }
 }

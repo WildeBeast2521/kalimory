@@ -31,16 +31,19 @@ data class WorkoutSet(
     var isPersonalBest: Boolean = false,
 ) : EditableSet
 
-/** The single-workout twin of [raiseLaterTargets] for programs: later sets of the same side aim for at least what was just done. */
-internal fun raiseLaterTargets(sets: MutableList<WorkoutSet>, index: Int) {
+/** The single-workout twin of [raiseLaterTargets] for programs: later sets of the same side aim for at least what was just done. Returns the targets it raised, by index, as they were. */
+internal fun raiseLaterTargets(sets: MutableList<WorkoutSet>, index: Int): Map<Int, Int> {
     val done = sets[index]
-    if (!done.isCompleted || done.isWarmUp || done.actualValue <= 0) return
+    if (!done.isCompleted || done.isWarmUp || done.actualValue <= 0) return emptyMap()
+    val before = mutableMapOf<Int, Int>()
     for (i in index + 1..sets.lastIndex) {
         val later = sets[i]
         if (!later.isCompleted && !later.isSkipped && later.side == done.side && later.targetValue < done.actualValue) {
+            before[i] = later.targetValue
             sets[i] = later.copy(targetValue = done.actualValue)
         }
     }
+    return before
 }
 
 /**
@@ -58,7 +61,8 @@ internal fun dropUnreached(session: WorkoutSession, from: Int) {
     } else {
         unreached.asReversed().forEach { sets.removeAt(it) }
     }
-    session.totalSets = sets.size
+    // The two sides of a one-sided set are one set.
+    session.totalSets = sets.distinctBy { it.setNumber }.size
 }
 
 /**

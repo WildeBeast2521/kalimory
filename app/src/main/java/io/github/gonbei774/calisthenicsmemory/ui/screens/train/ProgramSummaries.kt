@@ -73,7 +73,7 @@ fun ProgramSummary?.describe(): String = when {
 @Composable
 fun intervalSummary(interval: IntervalProgram, exerciseCount: Int): String {
     val summary = pluralStringResource(R.plurals.exercise_count, exerciseCount, exerciseCount) + " · " + stringResource(
-        R.string.interval_summary_format, interval.workSeconds, interval.restSeconds, interval.rounds,
+        R.string.interval_summary_format, interval.workSeconds, interval.restSeconds, pluralStringResource(R.plurals.loop_round_count, interval.rounds, interval.rounds),
     )
     val seconds = ProgramTimeEstimator.estimateIntervalSeconds(interval, exerciseCount)
     // Rounded like program estimates, so both kinds of list read the same way.

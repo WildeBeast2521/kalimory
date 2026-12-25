@@ -71,7 +71,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.positionInWindow
@@ -417,14 +417,15 @@ internal fun RegisterShortcut(kind: ShortcutKind, action: () -> Unit, enabled: B
     }
 }
 
-internal fun Modifier.shortcutKeys(shortcuts: Shortcuts, pause: PauseHost): Modifier = this.onPreviewKeyEvent { event ->
-    if (event.type != KeyEventType.KeyUp) return@onPreviewKeyEvent false
+/** The keys the focused control did not take: Space on a focused button presses that button, not the main one. */
+internal fun Modifier.shortcutKeys(shortcuts: Shortcuts, pause: PauseHost): Modifier = this.onKeyEvent { event ->
+    if (event.type != KeyEventType.KeyUp) return@onKeyEvent false
     val kind = when (event.key) {
         Key.Spacebar -> ShortcutKind.Primary
         Key.Plus, Key.Equals, Key.NumPadAdd -> ShortcutKind.Plus
         Key.Minus, Key.NumPadSubtract -> ShortcutKind.Minus
-        Key.P -> { pause.active?.let { it.value = !it.value }; return@onPreviewKeyEvent pause.active != null }
-        else -> return@onPreviewKeyEvent false
+        Key.P -> { pause.active?.let { it.value = !it.value }; return@onKeyEvent pause.active != null }
+        else -> return@onKeyEvent false
     }
     shortcuts.actions[kind]?.invoke() != null
 }

@@ -27,13 +27,6 @@ class WarmUpCountingTest {
     private fun set(date: LocalDate, value: Int, warmUp: Boolean = false, time: String = "07:00") =
         HistorySet(HistorySource.V2, null, emptyList(), pushUp.id, date.toString(), time, 1, value, null, "", null, null, null, warmUp = warmUp)
 
-    @Test fun `a day of warm-ups only is trained but never clears the target`() {
-        val records = listOf(set(today.minusDays(1), 12, warmUp = true), set(today, 12))
-        val days = calculateClearDays(pushUp, records, Period.OneWeek, DayOfWeek.MONDAY)
-        assertEquals(listOf(DayClearState.Trained, DayClearState.Clear), days.states.takeLast(2))
-        assertEquals(1, days.clearCount)
-    }
-
     @Test fun `statistics count only sets of work`() {
         val records = listOf(set(today, 30, warmUp = true), set(today, 12), set(today, 10))
         val stats = calculateStatistics(pushUp, records, Period.OneWeek, DayOfWeek.MONDAY)

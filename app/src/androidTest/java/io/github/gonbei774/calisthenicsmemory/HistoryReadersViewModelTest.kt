@@ -100,7 +100,7 @@ class HistoryReadersViewModelTest {
     @Test
     fun csvExportIncludesV2SetsAndReimportingItAddsNothing() = runBlocking {
         val viewModel = viewModel()
-        val csv = viewModel.exportRecords()
+        val csv = viewModel.exportRecords {}
         val ours = csv.lines().filter { it.startsWith(exerciseName) }
         // Columns: exerciseName, exerciseType, date, time, setNumber, valueRight, ...
         assertEquals(

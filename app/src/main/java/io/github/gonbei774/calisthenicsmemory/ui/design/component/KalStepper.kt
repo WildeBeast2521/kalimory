@@ -1,5 +1,8 @@
 package io.github.gonbei774.calisthenicsmemory.ui.design.component
 
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.draw.clip
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.semantics.setProgress
 import androidx.compose.foundation.layout.RowScope
@@ -57,6 +60,8 @@ fun KalStepper(
     modifier: Modifier = Modifier,
     step: Int = 1,
     size: StepperSize = StepperSize.Planning,
+    /** What the number is, for a screen reader. */
+    label: String? = null,
 ) {
     val haptics = LocalHapticFeedback.current
     val current by rememberUpdatedState(value)
@@ -72,8 +77,9 @@ fun KalStepper(
         minHeight = size.height,
         modifier = modifier
             .clearAndSetSemantics {
-                contentDescription = "$valueText $unit"
-                stateDescription = "$valueText $unit"
+                val spoken = "$valueText $unit"
+                contentDescription = label ?: spoken
+                if (label != null) stateDescription = spoken
                 progressBarRangeInfo = ProgressBarRangeInfo(value.toFloat(), range.first.toFloat()..range.last.toFloat(), (range.last - range.first - 1).coerceAtLeast(0))
                 // TalkBack's swipe up or down: one step each way, whatever the step size.
                 setProgress { target -> if (target == value.toFloat()) false else apply(if (target > value) 1 else -1) }
@@ -118,7 +124,9 @@ private fun StepButton(icon: ImageVector, size: Dp, enabled: Boolean, onStep: ()
     Box(
         Modifier
             .size(size)
-            .background(MaterialTheme.colorScheme.secondaryContainer.let { if (enabled) it else it.copy(alpha = 0.38f) }, CircleShape)
+            .clip(CircleShape)
+            .background(MaterialTheme.colorScheme.secondaryContainer.let { if (enabled) it else it.copy(alpha = 0.38f) })
+            .clickable(enabled = enabled, role = Role.Button) { step() }
             .stepPresses(enabled, scope) { step() },
         contentAlignment = Alignment.Center,
     ) {

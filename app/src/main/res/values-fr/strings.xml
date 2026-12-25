@@ -11,48 +11,48 @@
     <string name="back">Retour</string>
     <string name="settings">Paramètres</string>
     <string name="comment">Commentaire</string>
-    <string name="comment_optional">Commentaire (Facultatif)</string>
+    <string name="comment_optional">Commentaire (facultatif)</string>
     <string name="group">Groupe</string>
     <string name="none">Aucun</string>
     <string name="type">Type</string>
     <string name="menu">Menu</string>
     <!-- Home Screen -->
-    <string name="home_record">Enregistrer l\'Entraînement</string>
+    <string name="home_record">Enregistrer une séance passée</string>
     <string name="home_workout">S\'entraîner</string>
     <string name="copied_to_clipboard">Copié dans le presse-papiers</string>
     <!-- Create Screen -->
-    <string name="exercise_name">Nom de l\'Exercice</string>
-    <string name="set_challenge">Définir un Objectif</string>
+    <string name="exercise_name">Nom de l\'exercice</string>
+    <string name="set_challenge">Définir un objectif</string>
     <string name="sets_count">Séries</string>
     <!-- Will be replaced with "Reps" or "Seconds" -->
     <string name="target_format">%1$s × %2$s</string>
     <string name="target_format_unilateral">%1$s × %2$s (par côté)</string>
     <string name="laterality">Côtés</string>
     <string name="one_sided">Un côté</string>
-    <string name="group_optional">Groupe (Facultatif)</string>
+    <string name="group_optional">Groupe (facultatif)</string>
     <string name="exercise_muscles">Muscles (facultatif)</string>
     <string name="exercise_muscles_hint">La carte du corps compte chaque série en entier pour les muscles travaillés et pour moitié pour ceux qui aident.</string>
-    <string name="new_group_name">Nom du Nouveau Groupe</string>
-    <string name="no_group">Aucun Groupe</string>
+    <string name="new_group_name">Nom du nouveau groupe</string>
+    <string name="no_group">Aucun groupe</string>
     <string name="create_type">Quoi ajouter</string>
     <string name="exercise">Exercice</string>
-    <string name="group_name">Nom du Groupe</string>
-    <string name="rename_group">Renommer le Groupe</string>
-    <string name="delete_group">Supprimer le Groupe</string>
+    <string name="group_name">Nom du groupe</string>
+    <string name="rename_group">Renommer le groupe</string>
+    <string name="delete_group">Supprimer le groupe</string>
     <string name="character_count">%1$d/%2$d</string>
     <!-- Record Screen -->
-    <string name="training_record">Enregistrement d\'Entraînement</string>
-    <string name="select_exercise">Sélectionner un Exercice</string>
+    <string name="training_record">Enregistrer une séance passée</string>
+    <string name="select_exercise">Sélectionner un exercice</string>
     <string name="select_exercise_please">Choisissez un exercice</string>
-    <string name="select_from_top">Choisissez depuis \"Sélectionner un Exercice\" ci-dessus</string>
+    <string name="select_from_top">Choisissez depuis \"Sélectionner un exercice\" ci-dessus</string>
     <string name="no_records_for_exercise">Aucun enregistrement pour cet exercice</string>
+    <string name="no_records_in_period">Rien d\'enregistré sur cette période</string>
     <string name="target_display">Objectif : %1$s × %2$s</string>
     <string name="target_display_unilateral">Objectif : %1$s × %2$s (par côté)</string>
     <string name="side_values_short">D%1$d G%2$d</string>
     <string name="set_number_format">Série %d</string>
     <string name="date_format">Date : %s</string>
     <string name="time_format">Heure : %s</string>
-    <string name="record_button">Enregistrer</string>
     <string name="reps_label">Répétitions</string>
     <string name="time_label">Temps</string>
     <string name="dynamic_type">Répétitions</string>
@@ -61,12 +61,12 @@
     <string name="exercise_type_isometric">Chronométré</string>
     <!-- View Screen -->
     <string name="no_records_yet">Aucun enregistrement pour le moment</string>
-    <string name="unknown_exercise">Exercice Inconnu</string>
-    <string name="edit_session_info">Modifier les Infos de Séance</string>
+    <string name="unknown_exercise">Exercice inconnu</string>
+    <string name="edit_session_info">Modifier les infos de séance</string>
     <string name="delete_record_warning">Supprimer l\'enregistrement de \"%1$s\" ?\n%2$s %3$s\n%4$s</string>
-    <string name="right_value_label">Valeur Droite</string>
-    <string name="left_value_label">Valeur Gauche</string>
-    <string name="show_all">Tout Afficher</string>
+    <string name="right_value_label">Valeur droite</string>
+    <string name="left_value_label">Valeur gauche</string>
+    <string name="show_all">Tout afficher</string>
     <string name="search_exercise">Rechercher un Exercice…</string>
     <!-- Period filters -->
     <string name="period_one_week">1 Semaine</string>
@@ -77,10 +77,10 @@
     <!-- Graph Screen -->
     <string name="no_data">Aucune donnée</string>
     <string name="record_training_for_exercise">Enregistrer l\'entraînement pour cet exercice</string>
-    <string name="statistics_summary">Résumé des Statistiques</string>
-    <string name="total_sets">Total de Séries</string>
+    <string name="statistics_summary">Résumé des statistiques</string>
+    <string name="total_sets">Total de séries</string>
     <string name="average">Moyenne</string>
-    <string name="weekly_change">Changement Hebdomadaire</string>
+    <string name="weekly_change">Changement hebdomadaire</string>
     <string name="unit_reps">rép.</string>
     <string name="unit_seconds">sec.</string>
     <!-- Challenge Screen -->
@@ -90,18 +90,18 @@
     <string name="data_last_backup">Dernière sauvegarde</string>
     <string name="data_never_backed_up">Jamais sauvegardé</string>
     <string name="data_back_up_now">Sauvegarder maintenant</string>
-    <string name="export_data">Exporter les Données</string>
+    <string name="export_data">Exporter les données</string>
     <string name="import_data">Restaurer une sauvegarde</string>
     <string name="restore_from_backup">Restaurer depuis une Sauvegarde</string>
     <string name="import_data_preview_title">Restaurer une sauvegarde</string>
-    <string name="file_name">Nom du Fichier</string>
-    <string name="data_contents">Contenu des Données</string>
+    <string name="file_name">Nom du fichier</string>
+    <string name="data_contents">Contenu des données</string>
     <string name="groups">Groupes</string>
     <string name="exercises">Exercices</string>
     <string name="records">Enregistrements</string>
     <string name="import_data_preview_message">Restaurer cette sauvegarde ?</string>
     <string name="next">Suivant</string>
-    <string name="data_overwrite_title">Écrasement des Données</string>
+    <string name="data_overwrite_title">Écrasement des données</string>
     <string name="existing_data_will_be_deleted">Toutes les données existantes seront supprimées.</string>
     <string name="cannot_undo">Cette action ne peut pas être annulée.</string>
     <string name="import_backup_verified">Sauvegarde enregistrée et vérifiée.</string>
@@ -123,15 +123,15 @@
     <string name="group_renamed">Groupe renommé</string>
     <string name="group_deleted">Groupe supprimé</string>
     <string name="export_complete">Exportation terminée : %1$s, %2$s, %3$s</string>
-    <string name="export_error">Erreur d\'exportation : %s</string>
+    <string name="export_error">Le fichier n\'a pas pu être écrit. Vérifiez l\'espace libre ou choisissez un autre emplacement.</string>
     <string name="import_complete">Importation terminée : %1$s, %2$s, %3$s</string>
     <string name="import_error">Erreur d\'importation : %s</string>
     <!-- Workout Screen (if exists) -->
     <string name="workout_title">Entraînement</string>
     <string name="no_exercises_yet_workout">Aucun exercice pour le moment</string>
-    <string name="no_group_workout">Aucun Groupe</string>
-    <string name="target_sets_label">Séries Objectif</string>
-    <string name="target_reps_label">Répétitions Objectif</string>
+    <string name="no_group_workout">Aucun groupe</string>
+    <string name="target_sets_label">Séries objectif</string>
+    <string name="target_reps_label">Répétitions objectif</string>
     <string name="target_duration_label">Durée Objectif (sec.)</string>
     <string name="start_workout">Démarrer</string>
     <string name="set_format">Série %1$d/%2$d</string>
@@ -189,7 +189,7 @@
     <string name="graph_type_max">Maximum</string>
     <string name="graph_type_total">Total</string>
     <!-- Additional hardcoded strings that need to be moved -->
-    <string name="delete_group_confirm_message">Supprimer \"%s\" ?\nLes exercices de ce groupe seront déplacés vers \"Aucun Groupe\".</string>
+    <string name="delete_group_confirm_message">Supprimer \"%s\" ?\nLes exercices de ce groupe seront déplacés vers \"Aucun groupe\".</string>
     <string name="name_required">Saisissez un nom</string>
     <string name="duplicate_exercise_name">Ce nom d\'exercice est déjà utilisé</string>
     <string name="duplicate_group_name">Ce nom de groupe est déjà utilisé</string>
@@ -198,15 +198,15 @@
     <string name="example_bilateral">ex. Pompes, Squats</string>
     <string name="example_unilateral">ex. Pistol Squats, Pompes à Un Bras</string>
     <string name="per_side_parenthesis">(par côté)</string>
-    <string name="no_group_display">Aucun Groupe</string>
+    <string name="no_group_display">Aucun groupe</string>
     <string name="new_group_plus">+ Nouveau Groupe</string>
     <string name="save_button">Enregistrer</string>
     <string name="create_button">Créer</string>
     <string name="add_button">Ajouter</string>
-    <string name="select_exercise_filter">Sélectionner un Exercice</string>
-    <string name="edit_exercise_title">Modifier l\'Exercice</string>
-    <string name="create_group_title">Créer un Nouveau Groupe</string>
-    <string name="add_exercise_title">Ajouter un Nouvel Exercice</string>
+    <string name="select_exercise_filter">Sélectionner un exercice</string>
+    <string name="edit_exercise_title">Modifier l\'exercice</string>
+    <string name="create_group_title">Créer un nouveau groupe</string>
+    <string name="add_exercise_title">Ajouter un nouvel exercice</string>
     <!-- GraphView specific strings -->
     <!-- Additional format strings for remaining hardcoded Japanese -->
     <string name="unknown_short">Inconnu</string>
@@ -234,7 +234,7 @@
     <string name="csv_export_exercises_description">Exporter tous les exercices</string>
     <string name="csv_export_records">Enregistrements</string>
     <string name="csv_export_records_description">Exporter tous les enregistrements d\'entraînement</string>
-    <string name="csv_export_record_template">Modèle d\'Enregistrement</string>
+    <string name="csv_export_record_template">Modèle d\'enregistrement</string>
     <string name="csv_export_record_template_description">Exporter le modèle pour ajouter des enregistrements</string>
     <!-- CSV Import Preview Dialog -->
     <string name="csv_import_preview">Aperçu d\'Importation CSV</string>
@@ -243,7 +243,7 @@
     <string name="csv_items">Éléments</string>
     <string name="import_action">Importer</string>
     <!-- CSV Import Result Dialog -->
-    <string name="csv_import_completed">Importation Terminée</string>
+    <string name="csv_import_completed">Importation terminée</string>
     <string name="csv_import_success_label">Succès</string>
     <string name="csv_import_skipped_label">Ignorés</string>
     <string name="csv_import_error_label">Erreurs</string>
@@ -252,7 +252,7 @@
     <!-- Settings Screen Sections -->
     <string name="section_full_backup">Sauvegarde complète</string>
     <string name="section_full_backup_description">Enregistrez et restaurez vos exercices, séances, programmes, intervalles et tâches dans un fichier JSON. Les réglages ne sont pas inclus. Utile pour changer d’appareil.</string>
-    <string name="section_partial_data_management">Gestion Partielle des Données (CSV)</string>
+    <string name="section_partial_data_management">Fichiers CSV</string>
     <string name="section_partial_data_management_description">Pour l\'échange de données avec d\'autres applications et tableurs.\nExportez et importez des groupes, exercices et enregistrements individuellement via CSV.</string>
     <!-- Legacy key for compatibility -->
     <!-- Favorites -->
@@ -267,31 +267,31 @@
     <!-- Training Days Display -->
     <string name="last_record_short">Dernier : %s</string>
     <!-- Backup Before Import -->
-    <string name="backup_before_import_title">Confirmation avant l\'importation</string>
+    <string name="backup_before_import_title">Sauvegarde avant l\'importation</string>
     <string name="backup_before_import_message">Sauvegarder les données actuelles ?</string>
     <string name="backup_and_continue">Sauvegarder et continuer</string>
     <string name="skip_and_continue">Ignorer et continuer</string>
-    <string name="backup_saved_successfully">Sauvegarde enregistrée dans le dossier Téléchargements</string>
+    <string name="backup_saved_successfully">Sauvegarde enregistrée</string>
     <string name="backup_failed">Échec de la sauvegarde</string>
     <!-- Auto-fill Settings -->
     <string name="settings_prefill_previous">Partir de la dernière séance</string>
     <string name="settings_prefill_previous_description">Les exercices seuls et les saisies reprennent les valeurs de la dernière fois ; les programmes les proposent à la demande</string>
     <!-- Workout Settings -->
-    <string name="start_countdown_setting">Compte à Rebours de Départ</string>
+    <string name="start_countdown_setting">Compte à rebours de départ</string>
     <string name="set_interval_setting">Repos par défaut entre les séries</string>
     <string name="set_interval_note">Utilisé quand un exercice n’a pas son propre temps de repos.</string>
     <!-- Timer Settings (Per-Exercise) -->
-    <string name="timer_settings_optional">Paramètres du Minuteur (Optionnel)</string>
+    <string name="timer_settings_optional">Paramètres du minuteur (optionnel)</string>
     <string name="timer_settings_description">Configurer les minuteurs pour cet exercice. Laisser vide pour utiliser les paramètres par défaut.</string>
     <string name="rep_duration_seconds">Secondes par rép. (rythme du comptage)</string>
     <string name="rest_interval_seconds">Intervalle de Repos (secondes)</string>
     <!-- Distance/Weight Tracking Settings -->
-    <string name="tracking_settings_optional">Paramètres de Suivi (Optionnel)</string>
-    <string name="track_distance">Suivre la Distance</string>
+    <string name="tracking_settings_optional">Paramètres de suivi (optionnel)</string>
+    <string name="track_distance">Suivre la distance</string>
     <string name="track_distance_description">Enregistrer la distance (cm) de chaque série</string>
-    <string name="track_weight">Suivre le Poids</string>
+    <string name="track_weight">Suivre le poids</string>
     <string name="track_weight_description">Enregistrer le poids ajouté (kg) pour chaque séance</string>
-    <string name="track_assistance">Suivre l\'Assistance</string>
+    <string name="track_assistance">Suivre l\'assistance</string>
     <string name="track_assistance_description">Enregistrer l\'assistance bande/machine (kg) pour chaque séance</string>
     <string name="distance_input_label">Distance (cm)</string>
     <string name="weight_input_label">Poids (kg)</string>
@@ -310,7 +310,7 @@
     <string name="max_weight">Poids max</string>
     <string name="avg_weight">Poids moyen</string>
     <!-- Apply Exercise Settings Button -->
-    <string name="apply_exercise_settings">Appliquer les Paramètres de l\'Exercice</string>
+    <string name="apply_exercise_settings">Appliquer les paramètres de l\'exercice</string>
     <!-- App Info Section -->
     <string name="app_description">Application d\'enregistrement d\'entraînement au poids du corps</string>
     <string name="app_version">Version</string>
@@ -351,13 +351,14 @@
     <string name="body_weight_kg_label">Poids (kg)</string>
     <string name="body_weight_date_label">Date</string>
     <string name="body_weight_date_exists">Cette date a déjà un poids ; l\'enregistrement le modifie</string>
+    <string name="body_weight_range">Saisissez un poids de 1 à 500 kg</string>
     <string name="body_weight_share">Part du poids de corps</string>
     <string name="body_weight_share_description">Chaque répétition compte cette part de votre poids de corps du jour, plus la charge ajoutée, dans le volume. Laissez vide pour ne compter que la charge ajoutée.</string>
     <string name="body_weight_not_counted">Les jours avant votre premier poids de corps ne sont pas comptés : %1$d</string>
     <string name="body_weight_none_yet">Aucun poids de corps n\'est enregistré, la part du poids de corps n\'est donc pas comptée.</string>
     <string name="heaviest_load_per_body_weight">Charge la plus lourde par rapport au poids de corps</string>
     <string name="csv_export_body_weights_description">Exporter la liste du poids de corps, date et kg</string>
-    <string name="csv_issue_body_weight_percent">Ligne %1$d : bodyWeightPercent « %2$s » non valide</string>
+    <string name="csv_issue_body_weight_percent">Ligne %1$d : la part du poids du corps « %2$s » doit être de 1 à 100</string>
     <string name="share_issue_body_weight_percent">%1$s : la part du poids de corps doit être de 1 à 100, pas %2$d</string>
     <string name="body_weight_issue_columns">Le fichier doit avoir une colonne de date et une colonne de poids</string>
     <!-- 2026-11-11 is an example of an ISO date, not a range of numbers. -->
@@ -395,6 +396,7 @@
     <string name="todo_repeat_cycle">Cycle de jours</string>
     <string name="todo_repeat_cycle_length">Durée du cycle</string>
     <string name="todo_repeat_cycle_days">Jours du cycle</string>
+    <string name="todo_repeat_needs_day">Choisissez au moins un jour</string>
     <string name="todo_repeat_today_is">Aujourd\'hui, c\'est le jour</string>
     <string name="todo_repeat_today_of">sur %1$d</string>
     <string name="unit_days">jours</string>
@@ -467,6 +469,7 @@
     <string name="discard_changes_message">Vos modifications seront perdues.</string>
     <string name="discard">Abandonner</string>
     <string name="undo">Annuler</string>
+    <string name="item_removed">Retiré</string>
     <string name="keep_editing">Continuer la modification</string>
     <string name="program_exercises_required">Ajoutez au moins un exercice</string>
     <string name="target_value_label">Objectif</string>
@@ -542,7 +545,7 @@
     <string name="move_to_loop">Déplacer vers la boucle</string>
     <string name="loop_number_format">Boucle %d</string>
     <!-- Exercise Description -->
-    <string name="description_optional">Description (Optionnel)</string>
+    <string name="description_optional">Description (optionnel)</string>
     <!-- Theme Settings -->
     <string name="theme_setting">Thème</string>
     <string name="current_theme">Actuel : %s</string>
@@ -570,7 +573,7 @@
     <string name="interval_duplicate">Dupliquer</string>
     <string name="interval_delete_program">Supprimer l\'intervalle</string>
     <string name="interval_delete_program_warning">Supprimer \"%s\" ?</string>
-    <string name="interval_summary_format">%1$ds/%2$ds · %3$d tours</string>
+    <string name="interval_summary_format">%1$ds/%2$ds · %3$s</string>
     <string name="interval_settings_format">%1$ds × %2$s × %3$s</string>
     <string name="interval_total_time">Temps estimé</string>
     <string name="interval_get_ready">Préparez-vous</string>
@@ -583,7 +586,7 @@
     <string name="interval_next">Suivant</string>
     <string name="interval_next_round">Tour suivant</string>
     <string name="interval_complete_title">Terminé</string>
-    <string name="interval_ended_title">Terminé</string>
+    <string name="interval_ended_title">Arrêté</string>
     <string name="interval_partial_format">%1$s + %2$s</string>
     <string name="interval_partial_note">(Arrêté en avance)</string>
     <string name="interval_exercises_done">Exercices</string>
@@ -594,7 +597,6 @@
     <string name="interval_unsaved_message">L\'enregistrement de l\'entraînement n\'a pas été sauvegardé. Quitter sans sauvegarder ?</string>
     <string name="interval_unsaved_leave">Quitter</string>
     <string name="interval_delete_record_confirm">Supprimer l\'enregistrement d\'intervalle pour \"%1$s\" (%2$s) ?</string>
-    <string name="interval_record_rounds_format">%1$d/%2$d tours</string>
     <string name="interval_record_settings_format">Travail %1$ds / Repos %2$ds / Repos entre tours %3$ds</string>
     <string name="interval_record_complete">Terminé</string>
     <string name="interval_record_partial">Arrêté en avance</string>
@@ -603,8 +605,8 @@
     <string name="share_section_description">Partagez vos programmes et exercices avec d\'autres</string>
     <string name="share_export_title">Exporter pour partager</string>
     <string name="share_export_description">Sélectionnez des programmes et exercices à partager</string>
-    <string name="share_import_title">Importer un fichier JSON partagé</string>
-    <string name="share_import_description">Importez des programmes et exercices depuis un fichier JSON partagé</string>
+    <string name="share_import_title">Importer un fichier partagé</string>
+    <string name="share_import_description">Ajoutez des programmes et des exercices depuis un fichier partagé avec vous</string>
     <string name="share_export_screen_title">Export de partage</string>
     <string name="share_export_preview_title">Aperçu de l\'export</string>
     <string name="share_export_button">Exporter</string>
@@ -623,7 +625,7 @@
     <string name="share_no_exercises">Aucun exercice</string>
     <string name="share_exercise_auto_included">Inclus automatiquement depuis un programme/intervalle</string>
     <string name="share_ungrouped">Sans groupe</string>
-    <string name="share_import_dialog_title">Importer un fichier JSON partagé</string>
+    <string name="share_import_dialog_title">Importer un fichier partagé</string>
     <string name="share_import_preview_new">Nouveau (sera ajouté)</string>
     <string name="share_import_preview_exists">Existe déjà (sera ignoré)</string>
     <string name="share_import_preview_nothing">Tous les éléments existent déjà. Rien ne sera ajouté.</string>
@@ -634,8 +636,8 @@
     <string name="exercise_type_dynamic_description">Par exemple : pompes, tractions… Comptées en répétitions.</string>
     <string name="exercise_type_isometric_description">Par exemple : planche, équerre, jumping jacks. Comptées en temps.</string>
     <string name="import_anomalies_notice">Éléments ne correspondant pas au format de l\'application : %1$d. Ils seront importés tels quels.</string>
-    <string name="db_unavailable_title">Impossible d\'ouvrir tes données d\'entraînement</string>
-    <string name="db_unavailable_unsupported">Cette base de données (version %1$d) a été créée par une version de l\'application que cette version ne peut pas mettre à jour. Rien n\'a été modifié ni supprimé.</string>
+    <string name="db_unavailable_title">Impossible d\'ouvrir vos données d\'entraînement</string>
+    <string name="db_unavailable_unsupported">Cette base de données (version %1$d) vient d\'une version plus récente de Kalimory. Mettez l\'application à jour pour l\'ouvrir. Rien n\'a été modifié ni supprimé.</string>
     <string name="db_unavailable_open_failed">Impossible d\'ouvrir la base de données. Rien n\'a été supprimé.</string>
     <string name="db_unavailable_corruption_reported">La base de données a signalé des dommages auparavant. Une copie des fichiers endommagés a été conservée. Certaines données peuvent ne pas se charger.</string>
     <string name="db_unavailable_export_hint">Exporte les fichiers de la base de données et conserve-les. Ne désinstalle pas l\'application et n\'efface pas son stockage : les données seraient perdues.</string>
@@ -892,6 +894,7 @@
     <string name="delete_exercise_confirm_title">Supprimer « %s » ?</string>
     <string name="delete_exercise_in_use">Cet exercice est utilisé :</string>
     <string name="delete_exercise_record_count">Enregistrements supprimés : %d</string>
+    <string name="delete_exercise_kept_sets">Séries conservées dans Progrès : %d</string>
     <string name="delete_exercise_removed_note">Il en sera aussi retiré.</string>
     <string name="delete_exercise_used_in_intervals">• Intervalles : %s</string>
     <string name="delete_exercise_used_in_programs">• Programmes : %s</string>
@@ -918,6 +921,7 @@
     <string name="stats_total_minutes_format">%d min</string>
     <string name="unit_cm">cm</string>
     <string name="unit_kg">kg</string>
+    <string name="unit_tonnes">t</string>
     <string name="workout_label_assistance">Assistance</string>
     <string name="workout_label_distance">Distance</string>
     <string name="workout_label_interval">Repos entre les séries</string>
@@ -1154,7 +1158,7 @@
     <string name="csv_issue_required">Ligne %1$d : le nom, le type ou la latéralité est manquant</string>
     <string name="csv_issue_type">Ligne %1$d : type « %2$s » non valide (Dynamic ou Isometric attendu)</string>
     <string name="csv_issue_laterality">Ligne %1$d : latéralité « %2$s » non valide (Bilateral ou Unilateral attendu)</string>
-    <string name="csv_issue_catalog_id">Ligne %1$d : catalogId « %2$s » non valide</string>
+    <string name="csv_issue_catalog_id">Ligne %1$d : l\'étape du catalogue « %2$s » est inconnue</string>
     <string name="csv_issue_unknown_muscle">Ligne %1$d : muscle inconnu « %2$s »</string>
     <string name="csv_issue_text">Ligne %1$d : %2$s</string>
     <string name="csv_issue_record_columns">Ligne %1$d : pas assez de colonnes</string>
@@ -1183,9 +1187,9 @@
     <string name="share_issue_name_long">%1$s : le nom est trop long (maximum : %2$d)</string>
     <string name="share_issue_invalid_type">%1$s : type « %2$s » non valide</string>
     <string name="share_issue_invalid_laterality">%1$s : latéralité « %2$s » non valide</string>
-    <string name="share_issue_invalid_catalog">%1$s : catalogId « %2$s » non valide</string>
+    <string name="share_issue_invalid_catalog">%1$s : l\'étape du catalogue « %2$s » est inconnue</string>
     <string name="share_issue_range">%1$s : %2$s doit être compris entre %3$d et %4$d</string>
-    <string name="share_issue_dup_catalog">%1$s : le catalogId « %2$s » est utilisé deux fois</string>
+    <string name="share_issue_dup_catalog">%1$s : l\'étape du catalogue « %2$s » est utilisée deux fois</string>
     <string name="share_issue_unknown_muscle">%1$s : muscle inconnu « %2$s »</string>
     <string name="share_issue_dup_exercise">%1$s : l’exercice « %2$s » apparaît deux fois</string>
     <string name="share_issue_dup_program">%1$s : le nom de programme « %2$s » est utilisé deux fois</string>
@@ -1226,8 +1230,8 @@
     <string name="tour_body_map_how">Chaque muscle est coloré selon le volume de vos séries récentes. Les exercices que vous créez comptent dès que vous choisissez leurs muscles.</string>
     <string name="tour_body_map_use">Ouvrez-la depuis Progrès, avec la puce Carte du corps.</string>
     <string name="tour_year_title">Vue de l\'année</string>
-    <string name="tour_year_what">Un carré pour chaque jour de l\'année, plus foncé les jours avec plus de séries.</string>
-    <string name="tour_year_how">Un jour sans série reste clair : les pauses et les périodes régulières se voient d\'un coup d\'œil.</string>
+    <string name="tour_year_what">Un carré pour chaque jour de l\'année, d\'une couleur plus vive les jours avec plus de séries.</string>
+    <string name="tour_year_how">Un jour sans série reste vide : les pauses et les périodes régulières se voient d\'un coup d\'œil.</string>
     <string name="tour_year_use">Ouvrez-la depuis Progrès. Touchez un jour ou un mois pour le voir dans le calendrier.</string>
     <string name="tour_equipment_title">Ce que je possède</string>
     <string name="tour_equipment_what">La liste de votre matériel, pour que l\'application ne propose que des étapes que vous pouvez faire.</string>
@@ -1271,7 +1275,7 @@
     <string name="tour_import_title">Apportez votre historique</string>
     <string name="tour_import_what">Importez des entraînements depuis Strong, Hevy ou FitNotes.</string>
     <string name="tour_import_how">Chaque série garde son heure. FitNotes n\'a pas d\'heure, ses séries sont donc gardées par jour. Importer deux fois un fichier n\'ajoute rien.</string>
-    <string name="tour_import_use">Dans Bibliothèque, ouvrez Réglages, puis Fichiers CSV, choisissez Import CSV et sélectionnez l\'export.</string>
+    <string name="tour_import_use">Dans Bibliothèque, ouvrez Paramètres, puis Fichiers CSV, choisissez Importer CSV et sélectionnez l\'export.</string>
     <string name="tour_todo_items_title">Tâches à plusieurs éléments</string>
     <string name="tour_todo_items_what">Une tâche peut contenir plusieurs exercices, groupes ou programmes.</string>
     <string name="tour_todo_items_how">Elle est faite quand chaque élément l\'est. Chaque élément a son propre Démarrer.</string>
@@ -1279,7 +1283,7 @@
     <string name="tour_day_cycles_title">Cycles de jours</string>
     <string name="tour_day_cycles_what">Répétez une tâche sur un cycle de jours plutôt que sur la semaine, par exemple tous les 9 jours.</string>
     <string name="tour_day_cycles_how">Choisissez les jours du cycle où vous vous entraînez et le jour du cycle où l\'on est aujourd\'hui. Aujourd\'hui et le widget le suivent.</string>
-    <string name="tour_day_cycles_use">Ouvrez une tâche, touchez Modifier et choisissez Cycle de jours sous Répéter.</string>
+    <string name="tour_day_cycles_use">Ouvrez le menu ⋮ d\'une tâche, choisissez Modifier, puis Cycle de jours sous Répéter.</string>
     <string name="file_unreadable">Ce fichier n\'a pas pu être lu</string>
     <string name="backup_failure_invalid">Ce fichier n\'est pas une sauvegarde Kalimory valide, ou il est endommagé.</string>
     <string name="backup_failure_newer">Cette sauvegarde a été faite avec une version plus récente de Kalimory. Mettez l\'application à jour pour la restaurer.</string>
@@ -1337,6 +1341,7 @@
     <string name="weekly_review_same">Comme la semaine dernière</string>
     <string name="contrast_setting">Contraste</string>
     <string name="contrast_setting_description">Contraste des couleurs : standard, moyen ou élevé</string>
+    <string name="contrast_setting_wallpaper">Les couleurs du fond d\'écran suivent le réglage de contraste du téléphone</string>
     <string name="contrast_standard">Standard</string>
     <string name="contrast_medium">Moyen</string>
     <string name="contrast_high">Élevé</string>
@@ -1344,8 +1349,8 @@
     <string name="reduce_motion_description">Fige les animations, quel que soit le réglage du système</string>
     <string name="tour_new_look_title">Un nouveau look</string>
     <string name="tour_new_look_what">Kalimory a un nouveau look : un anneau de braise chaud pour l\'effort, un anneau glacier froid pour le repos et une pierre de plus sur le cairn à chaque série.</string>
-    <string name="tour_new_look_how">L\'écran d\'entraînement, Aujourd\'hui, Progression, Suivi et Bibliothèque ont été refaits avec les mêmes données et les mêmes fonctions. Les réglages ont de nouvelles options Contraste et Réduire les animations.</string>
-    <string name="tour_new_look_use">Ouvrez un entraînement et regardez l\'anneau se remplir. Choisissez Contraste ou Réduire les animations dans les réglages, sous Thème.</string>
+    <string name="tour_new_look_how">L\'écran d\'entraînement, Aujourd\'hui, Ascension, Progrès et Bibliothèque ont été refaits avec les mêmes données et les mêmes fonctions. Les paramètres ont de nouvelles options Contraste et Réduire les animations.</string>
+    <string name="tour_new_look_use">Ouvrez un entraînement et regardez l\'anneau se remplir. Choisissez Contraste ou Réduire les animations dans les paramètres, sous Thème.</string>
     <string name="catalogue_clear_filters">Effacer les filtres</string>
     <string name="body_weight_chart_latest">Dernier : %1$s %2$s</string>
     <string name="body_weight_chart_summary">Le poids est passé de %1$s à %2$s %3$s</string>

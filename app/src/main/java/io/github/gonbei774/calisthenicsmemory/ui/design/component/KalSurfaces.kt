@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.design.component
 
+import androidx.compose.ui.window.DialogProperties
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
@@ -254,15 +255,21 @@ fun KalSwitchRow(
     }
 }
 
-/** A workout the system interrupted: continue it or throw it away. Both buttons span the dialog. */
+/** A workout the system interrupted: continue it, throw it away or leave it for later. Both buttons span the dialog. */
 @Composable
 fun KalResumeDialog(
     title: String,
     resumeLabel: String,
     discardLabel: String,
-    onResume: () -> Unit, onDiscard: () -> Unit, message: @Composable () -> Unit) {
+    onResume: () -> Unit,
+    onDiscard: () -> Unit,
+    /** Back: leave with the workout kept. A tap beside the dialog does nothing. */
+    onLeave: () -> Unit,
+    message: @Composable () -> Unit,
+) {
     AlertDialog(
-        onDismissRequest = {},
+        onDismissRequest = onLeave,
+        properties = DialogProperties(dismissOnClickOutside = false),
         title = { Text(title) },
         text = message,
         confirmButton = {

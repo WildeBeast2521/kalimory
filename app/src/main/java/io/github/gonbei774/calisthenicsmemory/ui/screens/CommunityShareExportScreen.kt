@@ -1,5 +1,9 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import android.util.Log
+import kotlinx.coroutines.CancellationException
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalButton
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
 import io.github.gonbei774.calisthenicsmemory.ui.components.countText
@@ -134,16 +138,17 @@ fun CommunityShareExportScreen(
             scope.launch {
                 isExporting = true
                 try {
-                    withContext(Dispatchers.IO) {
-                        val jsonData = viewModel.exportCommunityShare(
-                            selectedProgramIds = selectedProgramIds,
-                            selectedIntervalProgramIds = selectedIntervalProgramIds,
-                            selectedExerciseIds = selectedExerciseIds
-                        )
-                        context.contentResolver.openOutputStream(uri)?.use { outputStream ->
-                            outputStream.write(jsonData.toByteArray())
-                        }
-                    }
+                    viewModel.exportCommunityShare(
+                        selectedProgramIds = selectedProgramIds,
+                        selectedIntervalProgramIds = selectedIntervalProgramIds,
+                        selectedExerciseIds = selectedExerciseIds,
+                        write = { json -> BackupFileIo.writeUtf8({ context.contentResolver.openOutputStream(uri) }, json) },
+                    )
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    // The export has already shown the error.
+                    Log.e("CommunityShareExportScreen", "Share export failed", e)
                 } finally {
                     isExporting = false
                     showPreviewDialog = false
@@ -283,7 +288,7 @@ fun CommunityShareExportScreen(
                 )
             },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(modifier = Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (selectedPrograms.isNotEmpty()) {
                         Text(
                             text = stringResource(R.string.share_preview_programs, selectedPrograms.size),

@@ -45,20 +45,28 @@ fun volumeWeeks(data: List<VolumeDataPoint>, firstDay: DayOfWeek, from: LocalDat
     }
 }
 
+/** The most volume in one whole week before the one holding [from]; 0 when there is none. */
+internal fun bestWeekBefore(data: List<VolumeDataPoint>, firstDay: DayOfWeek, from: LocalDate): Float {
+    val start = from.with(TemporalAdjusters.previousOrSame(firstDay))
+    val first = data.minOfOrNull { it.date }?.let(LocalDate::parse)?.takeIf { it < start } ?: return 0f
+    return volumeWeeks(data, firstDay, first, start.minusDays(1), compare = false).maxOf { it.right }
+}
+
 /** Weekly volume as bars: ember for the chosen period, hatched for the one before (docs/ux.md). */
 @Composable
-internal fun VolumeBars(weeks: List<VolumeWeek>) {
+internal fun VolumeBars(weeks: List<VolumeWeek>, bestBefore: Float = 0f) {
     val cs = MaterialTheme.colorScheme
     val numberLocale = LocalConfiguration.current.locales[0]
     val rightShort = stringResource(R.string.right_short)
     val leftShort = stringResource(R.string.left_short)
     val kg = stringResource(R.string.unit_kg)
+    val tonnes = stringResource(R.string.unit_tonnes)
     val summary = stringResource(R.string.chart_title_volume) + ": " +
-        weeks.filter { it.right > 0f }.joinToString("; ") { "${it.start} ${it.right.roundToInt()}" }
+        weeks.filter { it.right > 0f }.joinToString("; ") { "${formatDate(it.start, numberLocale)} ${it.right.roundToInt()} $kg" }
     val compare = weeks.any { (it.previous ?: 0f) > 0f }
     val labels = calculateVolumeYAxisLabels(0f, maxOf(weeks.maxOfOrNull { maxOf(it.right, it.left ?: 0f, it.previous ?: 0f) } ?: 0f, 1f))
     val top = labels.last()
-    var best = 0f
+    var best = bestBefore
     val slots = weeks.map { week ->
         val isBest = best > 0f && week.right > best
         best = maxOf(best, week.right)
@@ -76,6 +84,6 @@ internal fun VolumeBars(weeks: List<VolumeWeek>) {
         Modifier.fillMaxWidth().height(ChartHeight).clearAndSetSemantics { contentDescription = summary },
         slots = slots,
         xLabels = weeks.mapIndexed { i, week -> ChartLabel((i + 0.5f) / weeks.size, axisDate(week.start)) },
-        yLabels = labels.map { ChartLabel(it / top, if (it >= 1000) "${kgRoundedText(it / 1000f, numberLocale)} t" else "${kgRoundedText(it, numberLocale)} $kg") },
+        yLabels = labels.map { ChartLabel(it / top, if (it >= 1000) "${kgRoundedText(it / 1000f, numberLocale)} $tonnes" else "${kgRoundedText(it, numberLocale)} $kg") },
     )
 }

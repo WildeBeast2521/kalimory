@@ -19,6 +19,9 @@ import io.github.gonbei774.calisthenicsmemory.data.v2.countsAsWork
 fun formatRecordsForClipboard(
     records: List<HistorySet>,
     exercises: List<Exercise>,
+    // The language's own letters for the right side alone and for seconds.
+    rightShort: String = "R",
+    secondsShort: String = "s",
     // How a one-sided set reads, right then left; the screen passes the language's own letters.
     sideValues: (right: Int, left: Int) -> String = { right, left -> "R$right L$left" },
 ): String {
@@ -43,14 +46,14 @@ fun formatRecordsForClipboard(
             // Unilateral exercise - format: R6 L5/R5 L4
             exercise.laterality == "Unilateral" -> {
                 val pairs = sortedRecords.map { record ->
-                    record.valueLeft?.let { sideValues(record.valueRight, it) } ?: "R${record.valueRight}"
+                    record.valueLeft?.let { sideValues(record.valueRight, it) } ?: "$rightShort${record.valueRight}"
                 }
                 pairs.joinToString("/")
             }
 
             // Isometric exercise - format: 35s/32s/30s
             exercise.type == "Isometric" -> {
-                val values = sortedRecords.map { "${it.valueRight}s" }
+                val values = sortedRecords.map { "${it.valueRight}$secondsShort" }
                 values.joinToString("/")
             }
 

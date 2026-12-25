@@ -31,72 +31,71 @@ class CsvTransfer(
     // CSV export and import.
     // ========================================
 
-    /**
-     * Exports the groups CSV.
-     */
-    suspend fun exportGroups(): String = withContext(Dispatchers.IO) {
+    /** Builds a file, has [write] save it, and only then says it was exported; a failed write is an error too. */
+    private suspend fun export(write: (String) -> Unit, build: suspend () -> Pair<String, UiMessage>): String = withContext(Dispatchers.IO) {
         try {
-            val currentGroups = groupDao.getAllGroupsSync()
-
-            val csvBuilder = StringBuilder()
-            csvBuilder.appendLine("name")
-
-            currentGroups.forEach { group ->
-                csvBuilder.appendLine(csvEscape(group.name))
-            }
-
-            onMessage(UiMessage.CsvExportSuccess("Groups", currentGroups.size))
-
-            csvBuilder.toString()
+            val (text, done) = build()
+            write(text)
+            onMessage(done)
+            text
         } catch (e: Exception) {
-            onMessage(UiMessage.ExportError(e.message ?: ""))
+            onMessage(UiMessage.ExportError)
             throw e
         }
     }
 
     /**
+     * Exports the groups CSV.
+     */
+    suspend fun exportGroups(write: (String) -> Unit = {}): String = export(write) {
+        val currentGroups = groupDao.getAllGroupsSync()
+
+        val csvBuilder = StringBuilder()
+        csvBuilder.appendLine("name")
+
+        currentGroups.forEach { group ->
+            csvBuilder.appendLine(csvEscape(group.name))
+        }
+
+        csvBuilder.toString() to UiMessage.CsvExportSuccess(R.string.csv_export_groups, currentGroups.size)
+    }
+
+    /**
      * Exports the exercises CSV.
      */
-    suspend fun exportExercises(): String = withContext(Dispatchers.IO) {
-        try {
-            val currentExercises = exerciseDao.getAllExercises().first()
+    suspend fun exportExercises(write: (String) -> Unit = {}): String = export(write) {
+        val currentExercises = exerciseDao.getAllExercises().first()
 
-            val csvBuilder = StringBuilder()
-            csvBuilder.appendLine("name,type,group,sortOrder,laterality,targetSets,targetValue,isFavorite,displayOrder,restInterval,repDuration,distanceTrackingEnabled,weightTrackingEnabled,assistanceTrackingEnabled,description,catalogId,primaryMuscles,secondaryMuscles,bodyWeightPercent")
+        val csvBuilder = StringBuilder()
+        csvBuilder.appendLine("name,type,group,sortOrder,laterality,targetSets,targetValue,isFavorite,displayOrder,restInterval,repDuration,distanceTrackingEnabled,weightTrackingEnabled,assistanceTrackingEnabled,description,catalogId,primaryMuscles,secondaryMuscles,bodyWeightPercent")
 
-            currentExercises.forEach { exercise ->
-                csvBuilder.appendLine(
-                    csvRow(
-                        exercise.name,
-                        exercise.type,
-                        exercise.group ?: "",
-                        exercise.sortOrder.toString(),
-                        exercise.laterality,
-                        exercise.targetSets?.toString() ?: "",
-                        exercise.targetValue?.toString() ?: "",
-                        exercise.isFavorite.toString(),
-                        exercise.displayOrder.toString(),
-                        exercise.restInterval?.toString() ?: "",
-                        exercise.repDuration?.toString() ?: "",
-                        exercise.distanceTrackingEnabled.toString(),
-                        exercise.weightTrackingEnabled.toString(),
-                        exercise.assistanceTrackingEnabled.toString(),
-                        exercise.description ?: "",
-                        exercise.catalogId ?: "",
-                        exercise.primaryMuscles.toCsvCell(),
-                        exercise.secondaryMuscles.toCsvCell(),
-                        exercise.bodyWeightPercent?.toString() ?: ""
-                    )
+        currentExercises.forEach { exercise ->
+            csvBuilder.appendLine(
+                csvRow(
+                    exercise.name,
+                    exercise.type,
+                    exercise.group ?: "",
+                    exercise.sortOrder.toString(),
+                    exercise.laterality,
+                    exercise.targetSets?.toString() ?: "",
+                    exercise.targetValue?.toString() ?: "",
+                    exercise.isFavorite.toString(),
+                    exercise.displayOrder.toString(),
+                    exercise.restInterval?.toString() ?: "",
+                    exercise.repDuration?.toString() ?: "",
+                    exercise.distanceTrackingEnabled.toString(),
+                    exercise.weightTrackingEnabled.toString(),
+                    exercise.assistanceTrackingEnabled.toString(),
+                    exercise.description ?: "",
+                    exercise.catalogId ?: "",
+                    exercise.primaryMuscles.toCsvCell(),
+                    exercise.secondaryMuscles.toCsvCell(),
+                    exercise.bodyWeightPercent?.toString() ?: ""
                 )
-            }
-
-            onMessage(UiMessage.CsvExportSuccess("Exercises", currentExercises.size))
-
-            csvBuilder.toString()
-        } catch (e: Exception) {
-            onMessage(UiMessage.ExportError(e.message ?: ""))
-            throw e
+            )
         }
+
+        csvBuilder.toString() to UiMessage.CsvExportSuccess(R.string.csv_export_exercises, currentExercises.size)
     }
 
     /**
@@ -104,12 +103,11 @@ class CsvTransfer(
      * Exercise list and example comments.
      */
     /** The body weight list as "date,weightKg": the date as stored and the weight exactly, without trailing zeros. */
-    suspend fun exportBodyWeights(): String = withContext(Dispatchers.IO) {
+    suspend fun exportBodyWeights(write: (String) -> Unit = {}): String = export(write) {
         val rows = database.bodyWeightDao().observeAll().first()
         val builder = StringBuilder("date,weightKg\n")
         rows.forEach { builder.appendLine(csvRow(it.date, BigDecimal(it.weightG).movePointLeft(3).stripTrailingZeros().toPlainString())) }
-        onMessage(UiMessage.CsvExportSuccess("Body weight", rows.size))
-        builder.toString()
+        builder.toString() to UiMessage.CsvExportSuccess(R.string.body_weight_title, rows.size)
     }
 
     /** What a body weight CSV would add, before anything is written: the preview of an import. */
@@ -146,63 +144,50 @@ class CsvTransfer(
         )
     }
 
-    suspend fun exportRecordTemplate(): String = withContext(Dispatchers.IO) {
-        try {
-            val currentExercises = exerciseDao.getAllExercises().first()
+    suspend fun exportRecordTemplate(write: (String) -> Unit = {}): String = export(write) {
+        val currentExercises = exerciseDao.getAllExercises().first()
 
-            val csvBuilder = StringBuilder()
+        val csvBuilder = StringBuilder()
 
-            // Header: 16 columns, the last five (warmUp, effortLeft and the left side's weight, assistance and distance) optional on import
-            csvBuilder.appendLine(RECORDS_CSV_HEADER)
+        // Header: 16 columns, the last five (warmUp, effortLeft and the left side's weight, assistance and distance) optional on import
+        csvBuilder.appendLine(RECORDS_CSV_HEADER)
 
-            // Example input (comment, English only).
-            csvBuilder.appendLine("# Example: Multiple sets with same date/time (one session)")
-            csvBuilder.appendLine("# Wall Push-up,Dynamic,2025-11-09,10:00,1,20,,Morning session,,,")
-            csvBuilder.appendLine("# Wall Push-up,Dynamic,2025-11-09,10:00,2,19,,Morning session,,,")
-            csvBuilder.appendLine("# Wall Push-up,Dynamic,2025-11-09,10:00,3,15,,Morning session,,,")
-            csvBuilder.appendLine("# Unilateral exercise example (with valueLeft)")
-            csvBuilder.appendLine("# One-leg Squat,Dynamic,2025-11-09,10:30,1,8,7,Right leg stronger,,,")
-            csvBuilder.appendLine("# With distance (cm) and weight (g)")
-            csvBuilder.appendLine("# Running,Dynamic,2025-11-09,08:00,1,1,,5km run,500000,,")
-            csvBuilder.appendLine("# Weighted Push-up,Dynamic,2025-11-09,10:00,1,10,,With vest,,10000,")
-            csvBuilder.appendLine("# With assistance (g) - band assisted")
-            csvBuilder.appendLine("# Pull-up,Dynamic,2025-11-09,11:00,1,5,,With band,,,22000")
-            csvBuilder.appendLine("# One-sided set with a different weight (g) on the left: the last three cells are weightLeftG, assistanceLeftG, distanceLeftCm; empty means the same as the right")
-            csvBuilder.appendLine("# One-arm Pull-up,Dynamic,2025-11-09,11:30,1,3,3,Right assisted less,,,5000,,,,9000,")
-            csvBuilder.appendLine("# Warm-up mark (warmUp true) and effort (effortLeft 0-4, reps in reserve)")
-            csvBuilder.appendLine("# Wall Push-up,Dynamic,2025-11-09,09:55,1,12,,Warm-up,,,,true,4")
-            csvBuilder.appendLine("#")
+        // Example input (comment, English only).
+        csvBuilder.appendLine("# Example: Multiple sets with same date/time (one session)")
+        csvBuilder.appendLine("# Wall Push-up,Dynamic,2025-11-09,10:00,1,20,,Morning session,,,")
+        csvBuilder.appendLine("# Wall Push-up,Dynamic,2025-11-09,10:00,2,19,,Morning session,,,")
+        csvBuilder.appendLine("# Wall Push-up,Dynamic,2025-11-09,10:00,3,15,,Morning session,,,")
+        csvBuilder.appendLine("# Unilateral exercise example (with valueLeft)")
+        csvBuilder.appendLine("# One-leg Squat,Dynamic,2025-11-09,10:30,1,8,7,Right leg stronger,,,")
+        csvBuilder.appendLine("# With distance (cm) and weight (g)")
+        csvBuilder.appendLine("# Running,Dynamic,2025-11-09,08:00,1,1,,5km run,500000,,")
+        csvBuilder.appendLine("# Weighted Push-up,Dynamic,2025-11-09,10:00,1,10,,With vest,,10000,")
+        csvBuilder.appendLine("# With assistance (g) - band assisted")
+        csvBuilder.appendLine("# Pull-up,Dynamic,2025-11-09,11:00,1,5,,With band,,,22000")
+        csvBuilder.appendLine("# One-sided set with a different weight (g) on the left: the last three cells are weightLeftG, assistanceLeftG, distanceLeftCm; empty means the same as the right")
+        csvBuilder.appendLine("# One-arm Pull-up,Dynamic,2025-11-09,11:30,1,3,3,Right assisted less,,,5000,,,,9000,")
+        csvBuilder.appendLine("# Warm-up mark (warmUp true) and effort (effortLeft 0-4, reps in reserve)")
+        csvBuilder.appendLine("# Wall Push-up,Dynamic,2025-11-09,09:55,1,12,,Warm-up,,,,true,4")
+        csvBuilder.appendLine("#")
 
-            // Exercise list (blank template).
-            currentExercises.forEach { exercise ->
-                csvBuilder.appendLine(csvRow(exercise.name, exercise.type) + ",,,,,,,,,,,")
-            }
-
-            onMessage(UiMessage.CsvTemplateExported(currentExercises.size))
-
-            csvBuilder.toString()
-        } catch (e: Exception) {
-            onMessage(UiMessage.ExportError(e.message ?: ""))
-            throw e
+        // Exercise list (blank template).
+        currentExercises.forEach { exercise ->
+            csvBuilder.appendLine(csvRow(exercise.name, exercise.type) + ",,,,,,,,,,,")
         }
+
+        csvBuilder.toString() to UiMessage.CsvTemplateExported(currentExercises.size)
     }
 
     /**
      * Exports the records as CSV (v12: 11 columns).
      */
-    suspend fun exportRecords(): String = withContext(Dispatchers.IO) {
-        try {
-            // Every set in history, legacy or v2, so v2-only workouts are exported too.
-            val currentRecords = CompatibilityHistory.read(database, ZoneId.systemDefault())
-            val csv = recordsCsv(currentRecords, exerciseDao.getAllExercises().first())
+    suspend fun exportRecords(write: (String) -> Unit = {}): String = export(write) {
+        // Every set in history, legacy or v2, so v2-only workouts are exported too.
+        val currentRecords = CompatibilityHistory.read(database, ZoneId.systemDefault())
+        val deleted = database.workoutSessionDao().observeDeletedExercises().first().map { it.toExercise() }
+        val csv = recordsCsv(currentRecords, exerciseDao.getAllExercises().first() + deleted)
 
-            onMessage(UiMessage.CsvExportSuccess("Records", currentRecords.size))
-
-            csv
-        } catch (e: Exception) {
-            onMessage(UiMessage.ExportError(e.message ?: ""))
-            throw e
-        }
+        csv to UiMessage.CsvExportSuccess(R.string.csv_export_records, currentRecords.size)
     }
 
     /**
@@ -255,7 +240,7 @@ class CsvTransfer(
             }
 
         } catch (e: Exception) {
-            onMessage(UiMessage.ImportError(e.message ?: ""))
+            onMessage(UiMessage.ErrorOccurred)
         }
 
         return@withContext CsvImportReport(CsvType.GROUPS, successCount, skippedCount, errorCount, skippedItems, errors)
@@ -439,7 +424,7 @@ class CsvTransfer(
             }
 
         } catch (e: Exception) {
-            onMessage(UiMessage.ImportError(e.message ?: ""))
+            onMessage(UiMessage.ErrorOccurred)
         }
 
         return@withContext CsvImportReport(
@@ -566,7 +551,7 @@ class CsvTransfer(
             CsvWorkoutImport.write(database, plan)
             added = plan.added
         } catch (e: Exception) {
-            onMessage(UiMessage.ImportError(e.message ?: ""))
+            onMessage(UiMessage.ErrorOccurred)
         }
 
         return@withContext CsvImportReport(CsvType.RECORDS, added, skipped, errorCount, skippedItems, errors)

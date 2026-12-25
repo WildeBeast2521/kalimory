@@ -558,7 +558,8 @@ internal fun ProgramConfirmExerciseCard(
                             unit = "",
                             decreaseLabel = stringResource(R.string.nav_step_decrement),
                             increaseLabel = stringResource(R.string.nav_step_increment),
-                            step = 15,
+                            step = 5,
+                            label = stringResource(R.string.workout_label_interval),
                         )
                     }
                     // One row a set: a one-sided set has one target, and its own load for each side.
@@ -663,7 +664,10 @@ private fun ProgramTargetRow(
         right.previousAssistanceG?.takeIf { fields.assistance }?.let { "${kgText(it)} $kgUnit" },
     ).joinToString(" · ")
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-        SetRow(number, shown, fields, onChange = { new ->
+        SetRow(number, shown, fields, onChange = { typed ->
+            // A target outside its range is not taken; the field may be emptied to type another.
+            val count = typed.value.toIntOrNull()
+            val new = if (count != null && count !in 1..9999) typed.copy(value = shown.value) else typed
             // The right side first: it moves a left side that still equals it, and the left's own change follows.
             if (new.value != shown.value) new.value.toIntOrNull()?.let(onValue)
             if (new.distanceCm != shown.distanceCm) onDistance(false, new.distanceCm.toIntOrNull())

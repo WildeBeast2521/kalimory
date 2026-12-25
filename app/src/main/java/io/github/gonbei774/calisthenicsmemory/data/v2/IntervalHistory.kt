@@ -82,3 +82,10 @@ object IntervalHistory {
             )
         }
 }
+
+/** Sets of work done on each stored date: working sets of workouts, and every work interval of an interval workout. */
+fun setsPerDate(history: List<HistorySet>, intervals: List<IntervalHistoryItem>): Map<String, Int> {
+    val sets = history.filter { it.countsAsWork }.groupingBy { it.date }.eachCount()
+    val intervalSets = intervals.groupBy({ it.record.date }, { it.completedSets }).mapValues { it.value.sum() }
+    return (sets.keys + intervalSets.keys).associateWith { (sets[it] ?: 0) + (intervalSets[it] ?: 0) }
+}

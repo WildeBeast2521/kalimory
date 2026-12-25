@@ -143,7 +143,10 @@ object Progressions {
     fun percentOf(session: StepSession, standard: Standard): Int {
         val total = standard.sets * standard.value
         if (total <= 0) return 0
-        val done = session.unassisted.take(standard.sets).sumOf { minOf(it, standard.value) }
-        return done * 100 / total
+        return doneToward(session, standard) * 100 / total
     }
+
+    /** The best sets, each counted up to the standard's value: the whole standard only when it is met. */
+    fun doneToward(session: StepSession, standard: Standard): Int =
+        session.unassisted.take(standard.sets).sumOf { minOf(it, standard.value) }
 }

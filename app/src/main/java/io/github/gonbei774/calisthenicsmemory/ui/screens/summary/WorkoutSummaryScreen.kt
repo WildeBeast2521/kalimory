@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.summary
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.isLargeFontScale
 import io.github.gonbei774.calisthenicsmemory.ui.navigation.sharedAcross
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -108,10 +109,9 @@ fun WorkoutSummaryScreen(viewModel: TrainingViewModel, sessionId: Long, onDone: 
         summary?.let { done ->
             val unitReps = stringResource(R.string.unit_reps)
             val unitSeconds = stringResource(R.string.unit_seconds)
+            val lines = done.exercises.map { ex -> "${ex.name}: ${ex.total} ${unitFor(ex.total, if (ex.kind == ExerciseKind.DYNAMIC) unitReps else unitSeconds)}" }
             KalTextButton(shareTitle, {
-                val text = done.exercises.joinToString("\n") { ex ->
-                    "${ex.name}: ${ex.total} ${if (ex.kind == ExerciseKind.DYNAMIC) unitReps else unitSeconds}"
-                }
+                val text = lines.joinToString("\n")
                 val send = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
                     type = "text/plain"
                     putExtra(android.content.Intent.EXTRA_TEXT, text)
@@ -202,14 +202,18 @@ private fun Totals(summary: WorkoutSummary, progress: Float) {
         if (summary.totalRepetitions > 0) add(Tile(stringResource(R.string.summary_reps), summary.totalRepetitions) { "$it" })
         if (summary.totalHoldSeconds > 0) add(Tile(stringResource(R.string.summary_hold), summary.totalHoldSeconds) { String.format(withUnit, it, secondsUnit) })
     }
-    Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-        tiles.forEach { tile ->
-            KalStatTile(
-                label = tile.label,
-                value = tile.format((tile.value * progress).roundToInt()),
-                spokenAs = "${tile.label}: ${tile.format(tile.value)}",
-                modifier = Modifier.weight(1f).fillMaxHeight(),
-            )
+    @Composable fun tile(tile: Tile, modifier: Modifier) = KalStatTile(
+        label = tile.label,
+        value = tile.format((tile.value * progress).roundToInt()),
+        spokenAs = "${tile.label}: ${tile.format(tile.value)}",
+        modifier = modifier,
+    )
+    // At large text a third of the width is too narrow, so the tiles stack.
+    if (isLargeFontScale()) {
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) { tiles.forEach { tile(it, Modifier.fillMaxWidth()) } }
+    } else {
+        Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+            tiles.forEach { tile(it, Modifier.weight(1f).fillMaxHeight()) }
         }
     }
 }
@@ -227,7 +231,7 @@ internal fun ExerciseRow(exercise: ExerciseResult, interval: Boolean, family: Mo
         else -> exercise.sets.joinToString(", ") { set ->
             val value = set.left?.let { "${set.right}/$it" } ?: "${set.right}"
             if (set.warmUp) "$value ($warmUp)" else value
-        } + " " + unit
+        } + " " + (exercise.sets.singleOrNull()?.takeIf { it.left == null }?.let { unitFor(it.right, unit) } ?: unit)
     }
     val lastTimeLine = exercise.lastTimeTotal?.takeIf { !interval }?.let { total ->
         stringResource(R.string.summary_last_time, stringResource(R.string.value_with_unit, total, unitFor(total, unit)))
@@ -260,7 +264,7 @@ private fun CairnsRow(summary: WorkoutSummary) {
         verticalAlignment = Alignment.Bottom,
     ) {
         summary.exercises.forEachIndexed { index, ex ->
-            val best = summary.personalBests.any { it.exerciseName == ex.name }
+            val best = summary.personalBests.any { it.exerciseName == ex.name && it.kind == ex.kind }
             val lastWork = ex.sets.indexOfLast { !it.warmUp }
             // The same shapes as during the workout, which are drawn from the exercise's id.
             val seed = ex.exerciseId ?: ex.name.hashCode().toLong()

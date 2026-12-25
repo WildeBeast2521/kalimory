@@ -30,8 +30,8 @@ internal class GroupMutations(
             try {
                 // After every existing group; the group count can repeat an order once one is deleted.
                 val group = ExerciseGroup(name = name, displayOrder = groupDao.nextGroupDisplayOrder())
-                groupDao.insertGroup(group)
-                message.value = UiMessage.GroupCreated
+                // The insert skips a name that exists and returns -1.
+                message.value = if (groupDao.insertGroup(group) == -1L) UiMessage.GroupAlreadyExists else UiMessage.GroupCreated
             } catch (e: Exception) {
                 message.value = UiMessage.GroupAlreadyExists
             }

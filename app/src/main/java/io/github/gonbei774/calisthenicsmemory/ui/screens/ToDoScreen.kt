@@ -2,6 +2,7 @@
 
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.ui.Alignment
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentGap
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentRow
@@ -83,6 +84,9 @@ fun ToDoScreen(
     var selecting by remember { mutableStateOf(false) }
     var picked by remember { mutableStateOf(setOf<Long>()) }
     var repeatForPicked by remember { mutableStateOf(false) }
+
+    // Back ends the selection first; it used to leave the screen as well.
+    BackHandler(enabled = selecting) { selecting = false; picked = emptySet() }
 
     // Map IDs to objects for display
     val exerciseMap = remember(exercises) {
@@ -239,7 +243,7 @@ fun ToDoScreen(
                                     enableDismissFromEndToStart = true
                                 ) {
                                     TodoEntry(task, today, onSelect = { selecting = true; picked = setOf(task.id) }, onDone = { done -> if (task.isRepeating()) viewModel.setTodoDone(task.id, done) else deleteTask(task) }) {
-                                    ActiveTaskContent(
+                                    TaskContent(
                                         task = task,
                                         items = todoItems[task.id].orEmpty(),
                                         exerciseMap = exerciseMap,
@@ -268,7 +272,7 @@ fun ToDoScreen(
                     }
                 }
 
-                // Inactive tasks (grayed out, no start button)
+                // Not due today: no start button
                 if (inactiveTasks.isNotEmpty()) {
                     if (activeTasks.isNotEmpty()) {
                         HorizontalDivider(
@@ -295,8 +299,9 @@ fun ToDoScreen(
                                 enableDismissFromEndToStart = true
                             ) {
                                 TodoEntry(task, today, onSelect = { selecting = true; picked = setOf(task.id) }, onDone = { done -> viewModel.setTodoDone(task.id, done) }, box = task.lastCompletedDate == today.toString()) {
-                                InactiveTaskContent(
+                                TaskContent(
                                     task = task,
+                                    items = todoItems[task.id].orEmpty(),
                                     exerciseMap = exerciseMap,
                                     groupMap = groupMap,
                                     groupExercisesMap = groupExercisesMap,
@@ -305,8 +310,16 @@ fun ToDoScreen(
                                     programEstimatedSeconds = programEstimatedSeconds,
                                     intervalProgramMap = intervalProgramMap,
                                     intervalExerciseCounts = intervalExerciseCounts,
+                                    isDragging = false,
+                                    elevation = 0.dp,
+                                    dragHandleModifier = Modifier,
+                                    onNavigateToRecord = {},
+                                    onNavigateToWorkout = {},
+                                    onNavigateToProgramPreview = {},
+                                    onNavigateToIntervalPreview = {},
                                     onLongClick = { repeatDialogTask = task },
-                                        onDelete = { deleteTask(task) }
+                                    onDelete = { deleteTask(task) },
+                                    canStart = false,
                                 )
                                 }
                             }

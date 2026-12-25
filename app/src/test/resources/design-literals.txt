@@ -15,7 +15,7 @@ fixedHeight	ui/screens/WorkoutConfirmationStep.kt	4
 fixedHeight	ui/screens/onboarding/WelcomeGuide.kt	1
 fixedHeight	ui/screens/review/WeeklyReviewScreen.kt	1
 fixedHeight	ui/screens/view/CalendarView.kt	1
-fixedHeight	ui/screens/view/ChallengeView.kt	2
+fixedHeight	ui/screens/view/ChallengeView.kt	1
 fixedHeight	ui/screens/view/ViewFilterSheet.kt	1
 fixedHeight	ui/screens/whatsnew/WhatsNewSheet.kt	1
 fixedWidth	ui/components/program/ProgramConfirmLoopBlock.kt	2
@@ -28,11 +28,10 @@ fixedWidth	ui/screens/ProgramEditScreen.kt	1
 fixedWidth	ui/screens/ProgramListScreen.kt	1
 fixedWidth	ui/screens/catalogue/CatalogueScreens.kt	1
 fixedWidth	ui/screens/review/WeeklyReviewScreen.kt	1
-fontSize	ui/components/common/GroupBadge.kt	1
 fontSize	ui/components/program/ProgramConfirmLoopBlock.kt	1
 fontSize	ui/components/program/ProgramNavigationEditors.kt	1
-fontSize	ui/components/program/ProgramNavigationExerciseCard.kt	6
-fontSize	ui/components/program/ProgramNavigationRoundCard.kt	3
+fontSize	ui/components/program/ProgramNavigationExerciseCard.kt	1
+fontSize	ui/components/program/ProgramNavigationRoundCard.kt	1
 fontSize	ui/components/program/ProgramNavigationSetParts.kt	4
 fontSize	ui/components/program/ProgramNavigationSheet.kt	2
 fontSize	ui/components/program/ProgramResultComponents.kt	2
@@ -46,7 +45,6 @@ fontSize	ui/screens/IntervalExecutionContent.kt	6
 fontSize	ui/screens/ProgramEditScreen.kt	2
 fontSize	ui/screens/RecordScreen.kt	1
 fontSize	ui/screens/ShareHubScreen.kt	5
-fontSize	ui/screens/TodoEditSheets.kt	1
 fontSize	ui/screens/WorkoutConfirmationStep.kt	1
 fontSize	ui/screens/view/CalendarView.kt	1
 fontSize	ui/screens/view/GraphView.kt	1

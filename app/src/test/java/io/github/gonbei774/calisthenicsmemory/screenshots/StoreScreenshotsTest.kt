@@ -24,6 +24,7 @@ import io.github.gonbei774.calisthenicsmemory.data.TodoTask
 import io.github.gonbei774.calisthenicsmemory.data.TrainingRecord
 import io.github.gonbei774.calisthenicsmemory.ui.navigation.PRIMARY_NAVIGATION_BAR_TAG
 import io.github.gonbei774.calisthenicsmemory.util.AppClock
+import io.github.gonbei774.calisthenicsmemory.forgetDatabase
 import kotlinx.coroutines.runBlocking
 import org.junit.Assume.assumeTrue
 import org.junit.Rule
@@ -66,7 +67,7 @@ class StoreScreenshotsTest(private val theme: AppTheme) {
             seed(AppDatabase.getDatabase(context))
         }
         override fun after() {
-            AppDatabase.closeForRestore()
+            forgetDatabase()
             AppClock.fixed = null
             zone?.let { TimeZone.setDefault(it) }
         }

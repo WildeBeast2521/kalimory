@@ -72,6 +72,14 @@ internal data class IntervalExerciseInfo(
     val description: String?
 )
 
+/** The result of a workout that ran to its end, or was stopped at the step it is on. */
+private fun completePhase(state: WorkoutState, rounds: Int, exerciseCount: Int): IntervalPhase {
+    if (state.status == WorkoutStatus.FINISHED) return IntervalPhase.Complete(rounds, exerciseCount, isFullCompletion = true)
+    val stoppedAt = IntervalWorkoutPlan.describe(state.currentStep, exerciseCount)
+    val (done, inLast) = IntervalWorkoutPlan.normalized(IntervalWorkoutPlan.progressWhenStopped(stoppedAt, exerciseCount), exerciseCount)
+    return IntervalPhase.Complete(done, inLast, isFullCompletion = false)
+}
+
 /**
  * Execution phase state machine
  */
@@ -134,6 +142,7 @@ fun IntervalExecutionScreen(
     // The three dots open the sheet as the options; Back opens it as the question about leaving.
     var sheetFromMenu by remember { mutableStateOf(false) }
     var showUnsavedDialog by remember { mutableStateOf(false) }
+    var saving by remember { mutableStateOf(false) }
 
     // Checkpoint: survives process death. Writes run in order on one background thread,
     // independent of composition, so a save is never cancelled half-way.
@@ -163,7 +172,8 @@ fun IntervalExecutionScreen(
     }
 
     fun clearCheckpoint() {
-        checkpointWriter.execute { checkpointStore.clear() }
+        // A save can finish after the screen has closed.
+        if (checkpointWriter.isShutdown) checkpointStore.clear() else checkpointWriter.execute { checkpointStore.clear() }
     }
 
     // Load program data
@@ -265,18 +275,11 @@ fun IntervalExecutionScreen(
                 // Catch up first, so a countdown that already ended counts as done.
                 val now = clock.nowMillis()
                 val caughtUp = WorkoutReducer.reduce(current, WorkoutEvent.Tick(now)).state
-                val step = IntervalWorkoutPlan.describe(caughtUp.currentStep, exercises.size)
-                val (completedRounds, completedExInLast) = IntervalWorkoutPlan.normalized(
-                    IntervalWorkoutPlan.progressWhenStopped(step, exercises.size), exercises.size,
-                )
-                workout = WorkoutReducer.reduce(caughtUp, WorkoutEvent.Abandon(now)).state
-                clearCheckpoint()
-
-                phase = IntervalPhase.Complete(
-                    completedRounds = completedRounds,
-                    completedExercisesInLastRound = completedExInLast,
-                    isFullCompletion = false
-                )
+                val ended = WorkoutReducer.reduce(caughtUp, WorkoutEvent.Abandon(now)).state
+                workout = ended
+                // Kept until the result is saved or thrown away, so neither a failed save nor a closed app loses it.
+                saveCheckpoint(ended)
+                phase = completePhase(ended, program?.rounds ?: 0, exercises.size)
             },
             onDiscard = {
                 showLeaveSheet = false
@@ -306,6 +309,7 @@ fun IntervalExecutionScreen(
             title = stringResource(R.string.interval_resume_title),
             resumeLabel = stringResource(R.string.interval_resume_confirm),
             discardLabel = stringResource(R.string.interval_resume_discard),
+            onLeave = onNavigateBack,
             onResume = {
                 pendingResume = null
                 program = IntervalProgram(
@@ -327,17 +331,9 @@ fun IntervalExecutionScreen(
                 nowMillis = now
                 // Countdowns that ended while the app was gone get no sound now.
                 observedResultCount = resumed.results.size
-                if (resumed.status == WorkoutStatus.FINISHED) {
-                    clearCheckpoint()
-                    phase = IntervalPhase.Complete(
-                        completedRounds = interval.rounds,
-                        completedExercisesInLastRound = interval.exercises.size,
-                        isFullCompletion = true
-                    )
-                } else {
-                    saveCheckpoint(resumed)
-                    phase = IntervalPhase.Running
-                }
+                saveCheckpoint(resumed)
+                phase = if (resumed.status == WorkoutStatus.ACTIVE) IntervalPhase.Running
+                else completePhase(resumed, interval.rounds, interval.exercises.size)
             },
             onDiscard = {
                 pendingResume = null
@@ -360,6 +356,7 @@ fun IntervalExecutionScreen(
             message = stringResource(R.string.interval_unsaved_message),
             onConfirm = {
                 showUnsavedDialog = false
+                clearCheckpoint()
                 onComplete()
             },
             onDismiss = { showUnsavedDialog = false },
@@ -393,12 +390,8 @@ fun IntervalExecutionScreen(
                 }
             }
             if (state.status == WorkoutStatus.FINISHED) {
-                clearCheckpoint()
-                phase = IntervalPhase.Complete(
-                    completedRounds = program?.rounds ?: 0,
-                    completedExercisesInLastRound = exercises.size,
-                    isFullCompletion = true
-                )
+                saveCheckpoint(state)
+                phase = completePhase(state, program?.rounds ?: 0, exercises.size)
                 break
             }
 
@@ -619,7 +612,9 @@ fun IntervalExecutionScreen(
                 completedRounds = currentPhase.completedRounds,
                 completedExercisesInLastRound = currentPhase.completedExercisesInLastRound,
                 isFullCompletion = currentPhase.isFullCompletion,
-                onSave = { comment ->
+                onSave = save@{ comment ->
+                    if (saving) return@save
+                    saving = true
                     scope.launch {
                         // The snapshot taken at the start; a resumed workout brings it from its checkpoint.
                         val p = program!!
@@ -629,7 +624,8 @@ fun IntervalExecutionScreen(
                         )
                         val library = viewModel.exercises.value.associateBy { it.id }
                         val groups = viewModel.groups.value
-                        viewModel.recordIntervalWorkout(
+                        // The checkpoint goes only once the workout is saved; a failed save keeps this screen open.
+                        saving = viewModel.recordIntervalWorkout(
                             IntervalRun(
                                 programId = context.programId,
                                 programName = context.programName,
@@ -654,9 +650,10 @@ fun IntervalExecutionScreen(
                                 comment = comment,
                                 startedAtWallMillis = context.startedAtWallMillis,
                                 savedAtWallMillis = System.currentTimeMillis()
-                            )
-                        )
-                        onComplete()
+                            ),
+                            // Leaves before the summary opens, so the summary goes back to where the workout came from.
+                            onSaved = { clearCheckpoint(); onComplete() },
+                        ).await()
                     }
                 }
             )
