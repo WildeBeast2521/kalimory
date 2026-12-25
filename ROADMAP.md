@@ -29,7 +29,6 @@ Match the catalogue and the schedule to how people actually train: rings, parall
 | Ask what you own, and offer a plan, in the welcome guide | proposed | small | "What I own" and starter programs are only in the Library, so a new user ends the guide with a few exercises and no plan. |
 | Reorder the rotation | proposed | small | The only way today is to remove a program and add it again. |
 | More catalogue steps | proposed | small each | A straight-bar dip, ring rows and possibly an elbow lever are missing. Equivalents already there are not duplicated. |
-| An optional time limit on a program loop ([#479](https://github.com/WildeBeast2521/kalimory/issues/479)) | in progress | medium | A circuit with a fixed time budget should be able to stop when time is up and keep what was done. |
 
 **1.8 Data that travels**
 

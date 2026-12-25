@@ -172,7 +172,6 @@ request that did it.
 - [ ] Ask what you own, and offer a plan, in the welcome guide
 - [ ] Reorder the rotation
 - [ ] More catalogue steps
-- [ ] An optional time limit on a program loop
 
 **Later: 1.8 Data that travels**
 
