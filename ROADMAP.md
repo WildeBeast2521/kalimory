@@ -11,23 +11,11 @@ Ideas that need any of those are out of scope. Every item has to make calistheni
 app as a training tool, better; an item that only adds a screen or a setting does not belong here.
 
 Status of an item: **proposed** (an idea, not yet taken), **accepted** (it has a design and a
-milestone), **in progress**, **done** (merged, not released yet), **shipped in x.y.z**. Size is a
-rough guess: small is a day or two of work, medium about a week, large more than that. Fixes and
-tidy-ups are not listed here; they ship with the next release and are recorded in the changelog.
+milestone), **in progress**, **shipped in x.y.z**. Size is a rough guess: small is a day or two of
+work, medium about a week, large more than that. Fixes and tidy-ups are not listed here; they ship
+with the next release and are recorded in the changelog.
 
 Versions follow [semantic versioning](https://semver.org/): a new feature goes in a minor release.
-
-## Now: 1.6 Programs that progress
-
-Make a program the place where progressions happen: the same routine every session, each exercise
-moving up in reps and then to the next step. It builds on the progressions from 1.3.
-
-| Item | Status | Size | Why |
-|---|---|---|---|
-| Suggested targets in a program | done ([#475](https://github.com/WildeBeast2521/kalimory/pull/475)) | medium | Targets that say why reach Today and single exercises, but a program only offers its fixed values, the exercise's own target or a copy of last time. Most people follow a routine as a program. |
-| Replace an exercise in a program | done ([#474](https://github.com/WildeBeast2521/kalimory/pull/474)) | small | Swapping a step now means deleting it and typing everything again, and its place in a loop is lost. |
-| Ready for the next step, inside the program | done ([#476](https://github.com/WildeBeast2521/kalimory/pull/476)) | medium | When you meet a step's standard, the program keeps the old step. Offer the next one for today or for the program, and change nothing unless you choose. |
-| Starter programs start at your step | done ([#477](https://github.com/WildeBeast2521/kalimory/pull/477)) | small | A starter uses fixed steps, such as a knee push-up for someone doing archer push-ups. It should begin where you are. |
 
 ## Later
 
@@ -50,6 +38,21 @@ Make moving phones and keeping copies easy without breaking the offline promise.
 |---|---|---|---|
 | Training settings in backups | proposed | small | "What I own", followed chains and the weekly goal are lost on restore, so Climb and suggestions change silently on a new phone. |
 | Effort from Strong and Hevy imports | proposed | small | Their RPE column is dropped today. A whole-number RPE converts exactly to reps left; anything else stays unrated. |
+
+<details>
+<summary><b>1.6 Programs that progress</b></summary>
+
+Make a program the place where progressions happen: the same routine every session, each exercise
+moving up in reps and then to the next step.
+
+4 of 4 done. For 1.6.0.
+
+- [x] Suggested targets in a program (done in [#475](https://github.com/WildeBeast2521/kalimory/pull/475))
+- [x] Replace an exercise in a program (done in [#474](https://github.com/WildeBeast2521/kalimory/pull/474))
+- [x] Ready for the next step, inside the program (done in [#476](https://github.com/WildeBeast2521/kalimory/pull/476))
+- [x] Starter programs start at your step (done in [#477](https://github.com/WildeBeast2521/kalimory/pull/477))
+
+</details>
 
 <details>
 <summary><b>Released: 1.1 to 1.5</b></summary>
