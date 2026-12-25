@@ -172,6 +172,7 @@ request that did it.
 - [ ] Ask what you own, and offer a plan, in the welcome guide
 - [ ] Reorder the rotation
 - [ ] More catalogue steps
+- [ ] An optional time limit on a program loop
 
 **Later: 1.8 Data that travels**
 
@@ -179,17 +180,7 @@ request that did it.
 - [ ] Effort from Strong and Hevy imports
 
 <details>
-<summary><b>1.6 Programs that progress</b></summary>
-
-- [x] Suggested targets in a program
-- [x] Replace an exercise in a program
-- [x] Ready for the next step, inside the program
-- [x] Starter programs start at your step
-
-</details>
-
-<details>
-<summary><b>Released: 1.1 to 1.5</b></summary>
+<summary><b>Released: 1.1 to 1.6</b></summary>
 
 **1.1 Trust and polish** (released in 1.1.0)
 
@@ -242,6 +233,13 @@ request that did it.
 - [x] Timed sets that count up and wait for you to start
 - [x] To Do entries on a cycle of days
 - [x] Automatic backups to a folder you choose
+
+**1.6 Programs that progress** (released in 1.6.0)
+
+- [x] Suggested targets in a program
+- [x] Replace an exercise in a program
+- [x] Ready for the next step, inside the program
+- [x] Starter programs start at your step
 
 </details>
 

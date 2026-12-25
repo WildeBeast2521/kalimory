@@ -29,6 +29,7 @@ Match the catalogue and the schedule to how people actually train: rings, parall
 | Ask what you own, and offer a plan, in the welcome guide | proposed | small | "What I own" and starter programs are only in the Library, so a new user ends the guide with a few exercises and no plan. |
 | Reorder the rotation | proposed | small | The only way today is to remove a program and add it again. |
 | More catalogue steps | proposed | small each | A straight-bar dip, ring rows and possibly an elbow lever are missing. Equivalents already there are not duplicated. |
+| An optional time limit on a program loop ([#479](https://github.com/WildeBeast2521/kalimory/issues/479)) | in progress | medium | A circuit with a fixed time budget should be able to stop when time is up and keep what was done. |
 
 **1.8 Data that travels**
 
@@ -40,22 +41,7 @@ Make moving phones and keeping copies easy without breaking the offline promise.
 | Effort from Strong and Hevy imports | proposed | small | Their RPE column is dropped today. A whole-number RPE converts exactly to reps left; anything else stays unrated. |
 
 <details>
-<summary><b>1.6 Programs that progress</b></summary>
-
-Make a program the place where progressions happen: the same routine every session, each exercise
-moving up in reps and then to the next step.
-
-4 of 4 done. For 1.6.0.
-
-- [x] Suggested targets in a program (done in [#475](https://github.com/WildeBeast2521/kalimory/pull/475))
-- [x] Replace an exercise in a program (done in [#474](https://github.com/WildeBeast2521/kalimory/pull/474))
-- [x] Ready for the next step, inside the program (done in [#476](https://github.com/WildeBeast2521/kalimory/pull/476))
-- [x] Starter programs start at your step (done in [#477](https://github.com/WildeBeast2521/kalimory/pull/477))
-
-</details>
-
-<details>
-<summary><b>Released: 1.1 to 1.5</b></summary>
+<summary><b>Released: 1.1 to 1.6</b></summary>
 
 ## 1.1 Trust and polish
 
@@ -132,6 +118,18 @@ Timed sets that follow you, schedules that are not a week, and backups that happ
 - [x] To Do entries on a cycle of days ([#457](https://github.com/WildeBeast2521/kalimory/issues/457), done in [#465](https://github.com/WildeBeast2521/kalimory/pull/465))
 - [x] Automatic backups to a folder you choose ([#458](https://github.com/WildeBeast2521/kalimory/issues/458), done in [#467](https://github.com/WildeBeast2521/kalimory/pull/467))
 
+## 1.6 Programs that progress
+
+Make a program the place where progressions happen: the same routine every session, each exercise
+moving up in reps and then to the next step.
+
+4 of 4 done. Released in 1.6.0.
+
+- [x] Suggested targets in a program (done in [#475](https://github.com/WildeBeast2521/kalimory/pull/475))
+- [x] Replace an exercise in a program (done in [#474](https://github.com/WildeBeast2521/kalimory/pull/474))
+- [x] Ready for the next step, inside the program (done in [#476](https://github.com/WildeBeast2521/kalimory/pull/476))
+- [x] Starter programs start at your step (done in [#477](https://github.com/WildeBeast2521/kalimory/pull/477))
+
 </details>
 
 ## Not planned
@@ -155,4 +153,4 @@ Open an issue with the feature request template. An idea moves to **accepted** w
 design note and a milestone, and into **Now** when a milestone takes it. A bug is not a roadmap
 item: use the bug template. Security problems go through [SECURITY.md](SECURITY.md).
 
-Last reviewed: 2026-12-19. The README carries a shorter checklist of the same plan; this page is the detail.
+Last reviewed: 2026-12-25. The README carries a shorter checklist of the same plan; this page is the detail.
