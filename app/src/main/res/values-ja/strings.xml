@@ -1335,4 +1335,8 @@
     <string name="reduce_motion_system_off">端末でアニメーションがオフになっているため、Kalimory は動きません。端末の設定で「アニメーションの削除」とバッテリー セーバーを確認してください。</string>
     <string name="spoken_cues_test">音声をテスト</string>
     <string name="settings_cue_test">テスト</string>
+    <string name="program_loop_time_limit">ループの制限時間</string>
+    <string name="program_loop_time_up">ループの制限時間に達しました</string>
+    <string name="program_loop_end">ループを終了</string>
+    <string name="program_loop_dismiss">現在のセットを終える</string>
 </resources>

@@ -27,10 +27,11 @@ import io.github.gonbei774.calisthenicsmemory.ui.design.component.PatternGlyph
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalPatternGlyph
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalListRow
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalStepper
+import io.github.gonbei774.calisthenicsmemory.ui.design.space.KalSpace
 import io.github.gonbei774.calisthenicsmemory.ui.components.targetText
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.LabelledNumberStepper
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SetFields
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SetRow
-import io.github.gonbei774.calisthenicsmemory.ui.components.common.LabelledNumberStepper
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.CountingChoice
 import io.github.gonbei774.calisthenicsmemory.util.kgStringToG
 import io.github.gonbei774.calisthenicsmemory.util.kgText
@@ -114,7 +115,9 @@ internal fun ProgramConfirmStep(
     onDynamicCountSoundChange: (Boolean) -> Unit,
     onIsometricIntervalSoundChange: (Boolean) -> Unit,
     onIsometricIntervalSecondsChange: (Int) -> Unit,
-    onStart: () -> Unit
+    onStart: () -> Unit,
+    loopLimitMinutes: Map<Long, Int> = emptyMap(),
+    onLoopLimitChange: (Long, Int?) -> Unit = { _, _ -> },
 ) {
     val cs = MaterialTheme.colorScheme
     var refreshKey by remember { mutableIntStateOf(0) }
@@ -337,6 +340,8 @@ internal fun ProgramConfirmStep(
 
                             ProgramConfirmLoopBlock(
                                 loop = loop,
+                                limitMinutes = loopLimitMinutes[loop.id],
+                                onLimitChange = { onLoopLimitChange(loop.id, it) },
                                 exercises = item.exercises,
                                 session = session,
                                 isExpanded = isLoopExpanded,
@@ -558,6 +563,7 @@ internal fun ProgramConfirmExerciseCard(
                             unit = "",
                             decreaseLabel = stringResource(R.string.nav_step_decrement),
                             increaseLabel = stringResource(R.string.nav_step_increment),
+                            modifier = Modifier.heightIn(min = KalSpace.barHeight),
                             step = 5,
                             label = stringResource(R.string.workout_label_interval),
                         )
@@ -627,7 +633,7 @@ private fun NextStepSheet(
     }
 }
 
-private fun restText(seconds: Int): String = "%d:%02d".format(seconds / 60, seconds % 60)
+internal fun restText(seconds: Int): String = "%d:%02d".format(seconds / 60, seconds % 60)
 
 /** One planned set: what to aim for and what to use, with last time's values under it. */
 @Composable

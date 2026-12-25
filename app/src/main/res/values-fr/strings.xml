@@ -1406,4 +1406,8 @@
     <string name="reduce_motion_system_off">Les animations sont désactivées sur votre téléphone, Kalimory reste donc immobile. Vérifiez « Supprimer les animations » et l’économiseur de batterie dans les paramètres du téléphone.</string>
     <string name="spoken_cues_test">Tester la voix</string>
     <string name="settings_cue_test">Tester</string>
+    <string name="program_loop_time_limit">Durée maximale du circuit</string>
+    <string name="program_loop_time_up">Le temps du circuit est écoulé</string>
+    <string name="program_loop_end">Terminer le circuit</string>
+    <string name="program_loop_dismiss">Finir la série en cours</string>
 </resources>

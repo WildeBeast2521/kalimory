@@ -2,6 +2,8 @@ package io.github.gonbei774.calisthenicsmemory.ui.components.program
 
 import io.github.gonbei774.calisthenicsmemory.ui.theme.Spacing
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalStepper
+import io.github.gonbei774.calisthenicsmemory.ui.design.space.KalSpace
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.expandVertically
@@ -36,6 +38,8 @@ import io.github.gonbei774.calisthenicsmemory.ui.theme.*
 @Composable
 internal fun ProgramConfirmLoopBlock(
     loop: ProgramLoop,
+    limitMinutes: Int?,
+    onLimitChange: (Int?) -> Unit,
     exercises: List<Triple<Int, ProgramExercise, Exercise>>,  // exerciseIndex, pe, exercise
     session: ProgramExecutionSession,
     isExpanded: Boolean,
@@ -148,6 +152,27 @@ internal fun ProgramConfirmLoopBlock(
                         .padding(start = 8.dp, end = 8.dp, bottom = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
+                    Column(
+                        modifier = Modifier.padding(Spacing.xs),
+                        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
+                    ) {
+                        Text(
+                            stringResource(R.string.program_loop_time_limit),
+                            modifier = Modifier.padding(horizontal = Spacing.xs),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = cs.onSurfaceVariant,
+                        )
+                        KalStepper(
+                            value = limitMinutes ?: 0,
+                            onValueChange = { onLimitChange(it.takeIf { minutes -> minutes > 0 }) },
+                            range = 0..120,
+                            valueText = restText((limitMinutes ?: 0) * 60),
+                            unit = "",
+                            decreaseLabel = stringResource(R.string.nav_step_decrement),
+                            increaseLabel = stringResource(R.string.nav_step_increment),
+                            modifier = Modifier.heightIn(min = KalSpace.barHeight),
+                        )
+                    }
                     exercises.forEach { (exerciseIndex, pe, exercise) ->
                         val setsForExercise = session.sets.filter { it.exerciseIndex == exerciseIndex }
                         val firstRoundSets = setsForExercise.filter { it.roundNumber == 1 }

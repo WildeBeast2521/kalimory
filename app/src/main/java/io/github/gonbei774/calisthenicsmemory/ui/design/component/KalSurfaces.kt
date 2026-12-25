@@ -267,6 +267,27 @@ fun KalResumeDialog(
     onLeave: () -> Unit,
     message: @Composable () -> Unit,
 ) {
+    KalConfirmDialog(
+        title = title,
+        confirmLabel = resumeLabel,
+        dismissLabel = discardLabel,
+        onConfirm = onResume,
+        onDismiss = onDiscard,
+        message = message,
+        onLeave = onLeave,
+    )
+}
+
+@Composable
+internal fun KalConfirmDialog(
+    title: String,
+    confirmLabel: String,
+    dismissLabel: String,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit,
+    message: (@Composable () -> Unit)? = null,
+    onLeave: () -> Unit = {},
+) {
     AlertDialog(
         onDismissRequest = onLeave,
         properties = DialogProperties(dismissOnClickOutside = false),
@@ -274,8 +295,8 @@ fun KalResumeDialog(
         text = message,
         confirmButton = {
             Column(verticalArrangement = Arrangement.spacedBy(KalSpace.s)) {
-                KalButton(resumeLabel, onResume, Modifier.fillMaxWidth())
-                KalOutlinedButton(discardLabel, onDiscard, Modifier.fillMaxWidth())
+                KalButton(confirmLabel, onConfirm, Modifier.fillMaxWidth())
+                KalOutlinedButton(dismissLabel, onDismiss, Modifier.fillMaxWidth())
             }
         },
     )
