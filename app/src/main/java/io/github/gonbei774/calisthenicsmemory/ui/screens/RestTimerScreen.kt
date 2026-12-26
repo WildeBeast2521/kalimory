@@ -1,13 +1,12 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutScaffold
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -52,7 +51,6 @@ import io.github.gonbei774.calisthenicsmemory.ui.components.workout.formatCountd
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.rememberRunning
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalConnectedChoice
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalStepper
-import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalTopBar
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.StepperSize
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.WorkoutButtonTone
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
@@ -81,13 +79,10 @@ private fun RestDurationChooser(initial: Int, onClose: () -> Unit, onStart: (Int
     var length by rememberSaveable { mutableIntStateOf(initial) }
     val presets = remember { listOf(30, 60, 90, 120, 180) }
     WorkoutPhaseEffect(io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutPhase.Rest)
-    Scaffold(
-        containerColor = MaterialTheme.colorScheme.background,
-        topBar = { KalTopBar(title = stringResource(R.string.rest_timer_title), onBack = onClose) },
-    ) { padding ->
+    WorkoutScaffold(stringResource(R.string.rest_timer_title), onClose) { padding ->
         Box(Modifier.padding(padding)) {
             WorkoutStage(
-                context = {},
+                context = null,
                 hero = {
                     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
                         WorkoutStatus(stringResource(R.string.interval_rest_label), WorkoutTone.rest)
@@ -188,14 +183,11 @@ private fun RestTimerRunning(plannedSeconds: Int, onClose: () -> Unit) {
         countdownProgress(now, restLabel, "", WorkoutPhase.REST, remainingMillis, !isRunning, 0, 0, canSkipRest = true)
     }
 
-    Scaffold(
-        containerColor = MaterialTheme.colorScheme.background,
-        topBar = { KalTopBar(title = stringResource(R.string.rest_timer_title), onBack = onClose) },
-    ) { padding ->
+    WorkoutScaffold(stringResource(R.string.rest_timer_title), onClose) { padding ->
         Box(Modifier.padding(padding)) {
             val breathing = remember { preferences.isBreathingGuideEnabled() }
             WorkoutStage(
-                context = {},
+                context = null,
                 hero = {
                     val left = countdownSeconds(remainingMillis)
                     TimerDial(

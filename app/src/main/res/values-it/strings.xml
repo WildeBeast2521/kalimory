@@ -92,7 +92,6 @@
     <string name="data_back_up_now">Esegui il backup ora</string>
     <string name="export_data">Esporta dati</string>
     <string name="import_data">Ripristina backup</string>
-    <string name="restore_from_backup">Ripristina da Backup</string>
     <string name="import_data_preview_title">Ripristina backup</string>
     <string name="file_name">Nome file</string>
     <string name="data_contents">Contenuti dati</string>
@@ -502,7 +501,7 @@
     <string name="auto_mode_disabled_hint">Richiede il timer delle rip</string>
     <!-- Program Settings -->
     <string name="auto_fill_target_label">Compila auto valori obiettivo</string>
-    <string name="program_estimated_time">Circa %d min</string>
+    <string name="program_estimated_time">Circa %d\u00a0min</string>
     <!-- Navigation Sheet (Program Execution) -->
     <string name="nav_program_overview">Panoramica programma</string>
     <string name="nav_overall_progress">Progresso generale</string>
@@ -538,7 +537,6 @@
     <string name="loop_settings">Impostazioni ciclo</string>
     <string name="loop_rounds">Round</string>
     <string name="loop_rest_between_rounds">Riposo tra i round (sec)</string>
-    <string name="loop_rest_format">Riposo: %ds</string>
     <string name="loop_current_round">Round %1$d/%2$d</string>
     <string name="loop_empty">Nessun esercizio ancora</string>
     <string name="add_exercise_to_loop">Aggiungi esercizio</string>
@@ -1304,7 +1302,7 @@
     <string name="settings_tap_to_start">Avvia tu le serie a tempo</string>
     <string name="settings_tap_to_start_description">Una serie a tempo aspetta che tu avvii il timer, così puoi prima metterti in posizione</string>
     <string name="backup_auto_title">Backup automatico</string>
-    <string name="backup_auto_description">Salva un backup nella cartella scelta circa una volta al giorno, quando Android lo consente. Il file non è cifrato e una cartella sincronizzata lo copia dove quell\'app lo invia. Vengono conservati gli ultimi 7.</string>
+    <string name="backup_auto_description">Salva un backup nella cartella scelta circa una volta al giorno, quando An\u2060droid lo consente. Il file non è cifrato e una cartella sincronizzata lo copia dove quell\'app lo invia. Vengono conservati gli ultimi 7.</string>
     <string name="backup_auto_folder">Cartella: %1$s</string>
     <string name="backup_auto_change">Cambia cartella</string>
     <string name="backup_auto_folder_lost">La cartella non è più disponibile. Sceglila di nuovo.</string>
@@ -1346,7 +1344,6 @@
     <string name="weekly_review_same">Come la settimana scorsa</string>
     <string name="contrast_setting">Contrasto</string>
     <string name="contrast_setting_description">Contrasto dei colori: standard, medio o alto</string>
-    <string name="contrast_setting_wallpaper">I colori dello sfondo seguono l\'impostazione di contrasto del telefono</string>
     <string name="contrast_standard">Standard</string>
     <string name="contrast_medium">Medio</string>
     <string name="contrast_high">Alto</string>

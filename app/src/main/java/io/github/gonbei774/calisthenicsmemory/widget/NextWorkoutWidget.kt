@@ -83,12 +83,12 @@ class NextWorkoutWidget : AppWidgetProvider() {
             return views
         }
 
-        /** Up to three stones, widest at the bottom, in the widget's stone colour. */
+        /** Up to three stones, widest at the bottom. The layout tints them, so the launcher picks the colour. */
         private fun cairnBitmap(context: Context, sets: Int): Bitmap {
             val size = (36 * context.resources.displayMetrics.density).toInt()
             val bitmap = createBitmap(size, size)
             val canvas = Canvas(bitmap)
-            val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = context.getColor(R.color.widget_stone) }
+            val paint = Paint(Paint.ANTI_ALIAS_FLAG)
             val stones = sets.coerceAtMost(3)
             val height = size / 4f
             repeat(stones) { i ->

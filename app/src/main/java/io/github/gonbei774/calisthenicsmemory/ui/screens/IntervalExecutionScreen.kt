@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutScaffold
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.ConfirmDeleteDialog
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalResumeDialog
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.rememberCountdownHaptics
@@ -61,7 +62,6 @@ import io.github.gonbei774.calisthenicsmemory.ui.components.workout.DiscardWorko
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.LocalWorkoutToolbar
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutPausedSheet
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutToolbar
-import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalTopBar
 
 /**
  * Exercise info resolved from IntervalProgramExercise + Exercise
@@ -516,11 +516,7 @@ fun IntervalExecutionScreen(
                 )
             }
             androidx.compose.runtime.CompositionLocalProvider(LocalWorkoutToolbar provides toolbar) {
-            Scaffold(
-                topBar = {
-                    KalTopBar(title = program!!.name, onBack = { sheetFromMenu = false; showLeaveSheet = true })
-                },
-            ) { padding ->
+            WorkoutScaffold(program!!.name, onBack = { sheetFromMenu = false; showLeaveSheet = true }) { padding ->
                 Box(Modifier.padding(padding)) {
             when (step.type) {
                 IntervalStepType.PREPARE -> IntervalPrepareContent(

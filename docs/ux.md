@@ -77,7 +77,8 @@ The design language is built from three things bodyweight training already has.
 
 The components are Material 3 Expressive. The theme is Light, Dark, AMOLED or the system's choice, with a contrast
 setting. Wallpaper colours are optional and off by default. They never change the work, rest and achievement
-colours, and a wallpaper colour that would be hard to read is replaced by one that is not.
+colours, and a wallpaper colour that would be hard to read is replaced by one that is not. At Medium and High contrast, wallpaper text, accents
+and lines are pushed further from the page.
 
 Type is one family, with tall, heavy digits for anything read from the floor. Each movement pattern (push, pull,
 legs, core and so on) has its own shape, so an exercise is recognisable in a list before it is read.
@@ -87,9 +88,12 @@ charts, sheets, lists, buttons, steppers and switches.
 
 ### The ring
 
-Holds, rest, countdowns, intervals and rep counts share one thick ring. While a clock runs its edge ripples, and the
-pace tells the phase: slow while resting, quicker when the next set is near or a hold is close to its target, flat
-when paused or finished. In dark themes a soft glow sits behind it while the clock runs.
+Holds, rest, countdowns, intervals and rep counts share one thick ring. It is as wide as the screen allows, and the
+number is as large as fits inside it. On a phone 730 dp tall or more, upright or on its side, the ring is at least 264
+dp wide at normal text; only a rest that also asks how the set went may go below that, on a phone under 850 dp. One
+line under the ring says the phase and the target. While a clock runs its edge ripples, and the pace tells the phase:
+slow while resting, quicker when the next set is near or a hold is close to its target, flat when paused or finished.
+In dark themes a soft glow sits behind it while the clock runs.
 
 ### Motion
 
@@ -137,7 +141,8 @@ program, needs equipment the person does not have and is not among their exercis
 
 Three zones, top to bottom: what is being done, the number that matters, and the controls. The controls sit where a
 thumb reaches, at the foot of the screen: a full-width button that is always the next step, with pause, undo and the
-menu just above it. The screen stays on.
+menu just above it. The screen stays on. On a shorter phone the header and the controls take less height, so that the
+number does not shrink.
 
 | Phase | Shows | The person does |
 |---|---|---|
@@ -158,9 +163,10 @@ by themselves at the target; otherwise the time runs on and counts as done.
 empty. A second tap straight after a save is ignored, so one tap with a sweaty thumb cannot log two sets.
 
 **Rest** asks how much was left in the last set, if that setting is on. It is optional, and it is asked here so that
-it never interrupts a set. A breathing guide, off by default, lets the ring's glow swell and settle.
+it never interrupts a set. A breathing guide, off by default, lets the ring's glow swell and settle, in every theme.
 
-**Pausing** works by the button or by tapping the ring. The play symbol sits over the number and leaves it readable.
+**Pausing** works by the button or by tapping the ring. The play symbol sits under the number, inside the ring, and
+covers no digit.
 
 **Leaving** asks: save and leave, discard, or keep training. A saved or interrupted workout is the first thing Today
 shows, and continuing it starts the unfinished set again.
@@ -292,9 +298,11 @@ Formats and their rules are in [storage-and-backup.md](storage-and-backup.md).
 | 600 to 840 dp | Side rail, one centred column |
 | 840 dp and up | Side rail; Today in two columns |
 
-Phones stay in portrait except during a workout; tablets rotate everywhere. In a short, wide window the workout puts
-the number on one side and the controls on the other, and a half-open foldable puts the number above the hinge and
-the controls below. Rotation never loses a workout.
+Phones stay in portrait except during a workout, its summary or the rest timer; tablets rotate everywhere. In a short, wide window the workout
+gives the number the whole height of one side. The exercise, the way back and the controls share the other, and there
+is no title bar. A half-open foldable does the same with the number above the hinge and the rest below it. While a set
+is being entered on its side, the exercise stands above the number, so the panel has the other side to itself.
+Rotation never loses a workout.
 
 ---
 

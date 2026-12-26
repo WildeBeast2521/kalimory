@@ -150,7 +150,7 @@ fun RecordScreen(
         topBar = { KalLargeTopBar(title = stringResource(R.string.training_record), onBack = leave, scrollBehavior = topBarScroll) },
         bottomBar = {
             Surface(color = MaterialTheme.colorScheme.background) {
-                Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(KalSpace.l), horizontalAlignment = Alignment.CenterHorizontally) {
+                Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(KalSpace.m), horizontalAlignment = Alignment.CenterHorizontally) {
                     // Why saving is not possible yet, said where the button is.
                     // A set without a count would be left out of the save without a word, so it holds saving back.
                     val incomplete = entries.any { manualSets(it.exercise, it.sets).size < it.sets.size || leftEmpty(it.exercise, it.sets) }
@@ -175,7 +175,7 @@ fun RecordScreen(
     ) { padding ->
         LazyColumn(
             Modifier.fillMaxSize().padding(padding),
-            contentPadding = PaddingValues(KalSpace.l),
+            contentPadding = PaddingValues(KalSpace.m),
             verticalArrangement = Arrangement.spacedBy(KalSpace.m),
         ) {
             item(key = "when") {

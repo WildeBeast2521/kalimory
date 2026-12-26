@@ -113,10 +113,16 @@ private fun DrawScope.stepline(
 ) {
     if (from >= to) return
     val path = Path().apply {
-        moveTo(x(tread * from), y(from))
+        // The riser belongs to the tread it climbs to, so one colour never ends in a nub against the next.
+        if (from > 0) {
+            moveTo(x(tread * from), y(from - 1))
+            lineTo(x(tread * from), y(from))
+        } else {
+            moveTo(x(0f), y(0))
+        }
         for (i in from until to) {
             lineTo(x(tread * (i + 1)), y(i))
-            if (i < steps - 1) lineTo(x(tread * (i + 1)), y(i + 1))
+            if (i < to - 1) lineTo(x(tread * (i + 1)), y(i + 1))
         }
     }
     drawPath(path, color, style = Stroke(width, cap = StrokeCap.Round, pathEffect = PathEffect.cornerPathEffect(corner)))

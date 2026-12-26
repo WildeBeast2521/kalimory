@@ -100,6 +100,8 @@ fun KalStartFab(
     visible: Boolean = true,
 ) {
     val fixedContainer = MaterialTheme.colorScheme.primaryContainer
+    // The toggle button does not pick a content colour to match, and its default vanishes at raised contrast.
+    val fixedContent = MaterialTheme.colorScheme.onPrimaryContainer
     FloatingActionButtonMenu(
         expanded = expanded,
         modifier = modifier,
@@ -117,7 +119,7 @@ fun KalStartFab(
                 containerColor = { fixedContainer },
                 modifier = Modifier.animateFloatingActionButton(visible = visible || expanded, alignment = Alignment.BottomEnd)
                     .testTag(FAB_TAG).semantics { contentDescription = description },
-            ) { Icon(if (expanded) AppIcons.Close else AppIcons.Play, contentDescription = null) }
+            ) { Icon(if (expanded) AppIcons.Close else AppIcons.Play, contentDescription = null, tint = fixedContent) }
             }
         },
     ) {
@@ -152,8 +154,8 @@ fun KalChip(label: String, selected: Boolean, onClick: () -> Unit, modifier: Mod
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun KalSheet(onDismiss: () -> Unit, modifier: Modifier = Modifier, title: String? = null, content: @Composable ColumnScope.() -> Unit) =
-    KalSheet(rememberModalBottomSheetState(skipPartiallyExpanded = true), onDismiss, modifier, title, content = content)
+fun KalSheet(onDismiss: () -> Unit, modifier: Modifier = Modifier, title: String? = null, scrolls: Boolean = false, content: @Composable ColumnScope.() -> Unit) =
+    KalSheet(rememberModalBottomSheetState(skipPartiallyExpanded = true), onDismiss, modifier, title, scrolls = scrolls, content = content)
 
 /** The same sheet for a caller that watches its state. */
 @ExperimentalMaterial3Api
@@ -164,6 +166,8 @@ fun KalSheet(
     modifier: Modifier = Modifier,
     title: String? = null,
     padded: Boolean = true,
+    // For a body with no scrolling of its own: without it, a short screen squeezes the last rows together.
+    scrolls: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     ModalBottomSheet(onDismissRequest = onDismiss, modifier = modifier, sheetState = sheetState) {
@@ -175,7 +179,8 @@ fun KalSheet(
             )
         }
         Column(
-            if (padded) Modifier.padding(horizontal = KalSpace.l).padding(bottom = KalSpace.l) else Modifier,
+            (if (scrolls) Modifier.verticalScroll(rememberScrollState()) else Modifier)
+                .then(if (padded) Modifier.padding(horizontal = KalSpace.l).padding(bottom = KalSpace.l) else Modifier),
             verticalArrangement = Arrangement.spacedBy(KalSpace.m),
         ) { content() }
     }

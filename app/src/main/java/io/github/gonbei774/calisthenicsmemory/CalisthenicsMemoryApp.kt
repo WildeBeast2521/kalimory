@@ -26,6 +26,7 @@ import android.content.pm.ActivityInfo
 import android.content.pm.PackageManager
 import android.Manifest
 import androidx.compose.ui.unit.dp
+import io.github.gonbei774.calisthenicsmemory.ui.design.space.KalSpace
 import io.github.gonbei774.calisthenicsmemory.ui.navigation.PrimaryNavigationBarHeight
 import io.github.gonbei774.calisthenicsmemory.ui.navigation.LeaveGuard
 import io.github.gonbei774.calisthenicsmemory.ui.navigation.ListDetailSceneStrategy
@@ -158,6 +159,7 @@ fun CalisthenicsMemoryApp(
 
     // After a live workout is saved, its summary opens on top of wherever the workout returned.
     val appScope = rememberCoroutineScope()
+    var backupNow by rememberSaveable { mutableStateOf(false) }
     var summaryReturn by rememberSaveable(stateSaver = ScreenSaver) { mutableStateOf<Screen>(Screen.Home) }
     val finishedWorkout by viewModel.finishedWorkout.collectAsState()
     LaunchedEffect(finishedWorkout) {
@@ -330,10 +332,10 @@ fun CalisthenicsMemoryApp(
         }
     }
 
-    // A phone turns only during a workout; a tablet turns everywhere. The manifest handles the turn
+    // A phone turns only during a workout or the rest timer; a tablet turns everywhere. The manifest handles the turn
     // without recreating the activity, so a running set, its clock and an open value survive it.
     val smallestWidth = LocalConfiguration.current.smallestScreenWidthDp
-    val orientation = screenOrientationFor(currentScreen.isWorkout(), smallestWidth)
+    val orientation = screenOrientationFor(currentScreen.isWorkout() || currentScreen == Screen.RestTimer || currentScreen is Screen.WorkoutSummary, smallestWidth)
     LaunchedEffect(orientation) { context.findActivity()?.requestedOrientation = orientation }
 
     // Navigation 3 keeps each screen's saved state, such as a list's scroll position, while it is under
@@ -376,7 +378,9 @@ fun CalisthenicsMemoryApp(
                 // screens while it shows.
                 modifier = Modifier.padding(
                     bottom = screenBottomPadding() +
-                        if (showPrimaryNavigation && !keyboardVisible() && widthClass == WidthClass.Compact) PrimaryNavigationBarHeight else 0.dp
+                        (if (showPrimaryNavigation && !keyboardVisible() && widthClass == WidthClass.Compact) PrimaryNavigationBarHeight else 0.dp) +
+                        // And above the floating button, on the screens that have one.
+                        (if (currentScreen is Screen.Home || currentScreen == Screen.Create || currentScreen == Screen.ProgramList || currentScreen == Screen.IntervalList) KalSpace.giant + KalSpace.xs else 0.dp)
                 )
             )
         }
@@ -570,6 +574,7 @@ fun CalisthenicsMemoryApp(
                             onOpenWelcomeGuide = { showWelcome = true },
                             onOpenWhatsNew = { whatsNew = WHATS_NEW_SETTINGS },
                             onNavigateToBackup = { currentScreen = Screen.Backup },
+                            onBackUpNow = { backupNow = true; currentScreen = Screen.Backup },
                             onNavigateToCsvDataManagement = { currentScreen = Screen.CsvDataManagement },
                             onNavigateToShareHub = { currentScreen = Screen.ShareHub },
                             currentTheme = currentTheme,
@@ -752,6 +757,8 @@ fun CalisthenicsMemoryApp(
                     is Screen.Backup -> {
                         BackupScreen(
                             viewModel = viewModel,
+                            exportNow = backupNow,
+                            onExportStarted = { backupNow = false },
                             onNavigateBack = { currentScreen = Screen.Settings }
                         )
                     }

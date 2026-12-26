@@ -73,6 +73,11 @@ fun rungStates(total: Int, done: Int, now: Boolean = false): List<RungState> =
  * in brass while the work is not finished and [now] is true.
  */
 fun fractionRungs(fraction: Float, total: Int = 10, now: Boolean = false): List<RungState> {
-    val done = if (fraction >= 1f) total else (fraction.coerceIn(0f, 1f) * total).toInt()
+    // Anything done fills a mark: 2 of 21 sets is not nothing.
+    val done = when {
+        fraction >= 1f -> total
+        fraction > 0f -> (fraction * total).toInt().coerceAtLeast(1)
+        else -> 0
+    }
     return rungStates(total, done, now = now && done < total)
 }

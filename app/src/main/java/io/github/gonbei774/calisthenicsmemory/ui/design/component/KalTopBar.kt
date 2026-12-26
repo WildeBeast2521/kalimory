@@ -55,7 +55,8 @@ fun KalLargeTopBar(
         val small = MaterialTheme.typography.titleLarge
         val collapsed = LocalTextStyle.current.fontSize <= small.fontSize
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(KalSpace.s)) {
-            leading?.invoke()
+            // Collapsed, the title and subtitle need the room; the glyph would sit off their centre.
+            if (!collapsed) leading?.invoke()
             // Collapsed: one line shrunk to fit; at large text two, so that no word is ever lost.
             if (collapsed) Text(
                 title,

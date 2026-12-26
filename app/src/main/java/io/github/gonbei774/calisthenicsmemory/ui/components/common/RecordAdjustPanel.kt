@@ -96,8 +96,8 @@ fun RecordAdjustPanel(
             entry.unit = unit
         }
     }
-    // At large text there is no room for a heading: the stepper says the unit, and Warm-up sits beside Cancel.
-    val large = isLargeFontScale()
+    // At large text or beside the number (a short, wide window) there is no room for a heading: the stepper says the unit, and Warm-up sits beside Cancel.
+    val tight = isLargeFontScale() || LocalActionsScroll.current
     val warmUpToggle: @Composable () -> Unit = { KalToggleButton(stringResource(R.string.set_warm_up), warmUp, { warmUp = it }) }
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(KalSpace.xs)) {
         // Where the whole action column scrolls, a second scroll inside it would only trap the finger.
@@ -110,7 +110,7 @@ fun RecordAdjustPanel(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(KalSpace.xs),
             ) {
-                if (!large) {
+                if (!tight) {
                     FlowRow(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -170,7 +170,7 @@ fun RecordAdjustPanel(
                 )
             },
         )
-        if (large && showWarmUp) {
+        if (tight && showWarmUp) {
             FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically) {
                 warmUpToggle()
                 KalTextButton(stringResource(R.string.cancel), onCancel)

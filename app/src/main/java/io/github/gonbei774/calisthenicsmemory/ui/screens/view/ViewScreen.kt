@@ -240,27 +240,23 @@ fun ViewScreen(
                 // They leave as the title collapses, so what was trained gets the room.
                 val collapsed by remember { derivedStateOf { topBarScroll.state.collapsedFraction > 0.5f } }
                 AnimatedVisibility(visible = !collapsed) {
+                val chips: @Composable () -> Unit = {
+                    ShortcutChip(stringResource(R.string.weekly_review_open), AppIcons.Chart, onOpenWeeklyReview)
+                    ShortcutChip(stringResource(R.string.year_title), AppIcons.Today, onOpenYear)
+                    ShortcutChip(stringResource(R.string.body_map_open), AppIcons.BodyMap, onOpenBodyMap)
+                    ShortcutChip(stringResource(R.string.body_weight_title), AppIcons.BodyWeight, onOpenBodyWeight)
+                }
                 // One sideways row at normal text (docs/ux.md); at large text the chips wrap so none is out of reach.
                 if (isLargeFontScale()) {
                     FlowRow(
                         Modifier.fillMaxWidth().padding(horizontal = Spacing.l),
                         horizontalArrangement = Arrangement.spacedBy(Spacing.s),
-                    ) {
-                    ShortcutChip(stringResource(R.string.weekly_review_open), AppIcons.Chart, onOpenWeeklyReview)
-                    ShortcutChip(stringResource(R.string.year_title), AppIcons.Today, onOpenYear)
-                    ShortcutChip(stringResource(R.string.body_map_open), AppIcons.BodyMap, onOpenBodyMap)
-                    ShortcutChip(stringResource(R.string.body_weight_title), AppIcons.BodyWeight, onOpenBodyWeight)
-                    }
+                    ) { chips() }
                 } else {
                     Row(
                         Modifier.fillMaxWidth().fadingHorizontalScroll(rememberScrollState(), MaterialTheme.colorScheme.background).padding(horizontal = Spacing.l),
                         horizontalArrangement = Arrangement.spacedBy(Spacing.s),
-                    ) {
-                    ShortcutChip(stringResource(R.string.weekly_review_open), AppIcons.Chart, onOpenWeeklyReview)
-                    ShortcutChip(stringResource(R.string.year_title), AppIcons.Today, onOpenYear)
-                    ShortcutChip(stringResource(R.string.body_map_open), AppIcons.BodyMap, onOpenBodyMap)
-                    ShortcutChip(stringResource(R.string.body_weight_title), AppIcons.BodyWeight, onOpenBodyWeight)
-                    }
+                    ) { chips() }
                 }
                 }
             }
@@ -422,7 +418,8 @@ fun ViewScreen(
                                     // What is graphed, and the way to all its bests, on one line when it fits.
                                     graphExercise?.let { shown ->
                                         FlowRow(
-                                            Modifier.fillMaxWidth().padding(horizontal = Spacing.l, vertical = Spacing.s),
+                                            // The graph's list already pads the sides.
+                                            Modifier.fillMaxWidth().padding(vertical = Spacing.s),
                                             horizontalArrangement = Arrangement.SpaceBetween,
                                             itemVerticalAlignment = Alignment.CenterVertically,
                                         ) {

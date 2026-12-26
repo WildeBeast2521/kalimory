@@ -253,8 +253,10 @@ private fun FilterChips(
             }
         }
         Row(Modifier.fadingHorizontalScroll(rememberScrollState(), MaterialTheme.colorScheme.background), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-            Muscle.entries.forEach { muscle ->
-                KalChip(muscleLabel(muscle), muscle in muscles, { onMuscle(muscle) })
+            // In the order of their names as shown, whatever the language.
+            val collator = java.text.Collator.getInstance(LocalConfiguration.current.locales[0])
+            Muscle.entries.map { it to muscleLabel(it) }.sortedWith { a, b -> collator.compare(a.second, b.second) }.forEach { (muscle, label) ->
+                KalChip(label, muscle in muscles, { onMuscle(muscle) })
             }
         }
     }
@@ -358,7 +360,8 @@ fun CatalogueChainScreen(viewModel: TrainingViewModel, chainId: String, onNaviga
             item { FollowRow(followed = chain.id !in unfollowed) { viewModel.setChainFollowed(chain.id, it) } }
         }
         // The climb so far (#161), once a step has been trained.
-        if (chain.progression) climb?.let { item { ClimbChart(it) } }
+        // With everything on one day there is no climb to draw yet, only an empty chart.
+        if (chain.progression) climb?.takeIf { it.end > it.start }?.let { item { ClimbChart(it) } }
         // Where you are on the chain: the hardest step you have trained. Steps behind you are spruce, this one
         // is brass, the rest are still ahead. Every step can be started; none of them is a gate.
         val here = if (chain.progression) chain.steps.indexOfLast { it.id in journey } else -1
@@ -369,13 +372,16 @@ fun CatalogueChainScreen(viewModel: TrainingViewModel, chainId: String, onNaviga
                     Progressions.chains(exercises, history, emptySet()).firstOrNull { it.chain.id == chainId }?.takeIf { it.mastered && it.next != null }
                 }
                 val current = if (ready != null) chain.steps.indexOf(ready.step) + 1 else here
-                KalStepline(
-                    steps = chain.steps.size, reached = current, current = current,
-                    description = stringResource(R.string.progressions_step_of, here + 1, chain.steps.size) +
-                        if (ready != null) ". " + stringResource(R.string.progressions_ready) else "",
-                    sweep = ready != null,
-                )
-                if (ready != null) KalReadyChip(stringResource(R.string.progressions_ready))
+                // The chip stands clear of the ladder, with room for its one-time pop.
+                Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                    KalStepline(
+                        steps = chain.steps.size, reached = current, current = current,
+                        description = stringResource(R.string.progressions_step_of, here + 1, chain.steps.size) +
+                            if (ready != null) ". " + stringResource(R.string.progressions_ready) else "",
+                        sweep = ready != null,
+                    )
+                    if (ready != null) KalReadyChip(stringResource(R.string.progressions_ready))
+                }
             }
         }
         item {

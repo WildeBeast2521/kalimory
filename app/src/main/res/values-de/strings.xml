@@ -90,7 +90,6 @@
     <string name="data_back_up_now">Jetzt sichern</string>
     <string name="export_data">Daten exportieren</string>
     <string name="import_data">Sicherung wiederherstellen</string>
-    <string name="restore_from_backup">Aus Sicherung wiederherstellen</string>
     <string name="import_data_preview_title">Sicherung wiederherstellen</string>
     <string name="file_name">Dateiname</string>
     <string name="data_contents">Dateninhalt</string>
@@ -494,7 +493,7 @@
     <string name="auto_mode_disabled_hint">Benötigt den Wiederholungs-Timer</string>
     <!-- Program Settings -->
     <string name="auto_fill_target_label">Zielwerte automatisch ausfüllen</string>
-    <string name="program_estimated_time">Etwa %d Min.</string>
+    <string name="program_estimated_time">Etwa %d\u00a0Min.</string>
     <!-- Navigation Sheet (Program Execution) -->
     <string name="nav_program_overview">Programmübersicht</string>
     <string name="nav_overall_progress">Gesamtfortschritt</string>
@@ -531,7 +530,6 @@
     <string name="loop_settings">Schleifeneinstellungen</string>
     <string name="loop_rounds">Runden</string>
     <string name="loop_rest_between_rounds">Pause zwischen Runden (Sek.)</string>
-    <string name="loop_rest_format">Pause: %ds</string>
     <string name="loop_current_round">Runde %1$d/%2$d</string>
     <string name="loop_empty">Noch keine Übungen</string>
     <string name="add_exercise_to_loop">Übung hinzufügen</string>
@@ -1259,7 +1257,7 @@
     <string name="settings_tap_to_start">Zeitsätze selbst starten</string>
     <string name="settings_tap_to_start_description">Ein Zeitsatz wartet, bis du die Uhr startest, damit du dich erst in Position bringen kannst</string>
     <string name="backup_auto_title">Automatische Sicherung</string>
-    <string name="backup_auto_description">Speichert etwa einmal am Tag eine Sicherung im gewählten Ordner, wenn Android es zulässt. Die Datei ist nicht verschlüsselt, und ein synchronisierter Ordner kopiert sie dorthin, wohin diese App sie sendet. Die letzten 7 bleiben erhalten.</string>
+    <string name="backup_auto_description">Speichert etwa einmal am Tag eine Sicherung im gewählten Ordner, wenn An\u2060droid es zulässt. Die Datei ist nicht verschlüsselt, und ein synchronisierter Ordner kopiert sie dorthin, wohin diese App sie sendet. Die letzten 7 bleiben erhalten.</string>
     <string name="backup_auto_folder">Ordner: %1$s</string>
     <string name="backup_auto_change">Ordner ändern</string>
     <string name="backup_auto_folder_lost">Der Ordner ist nicht mehr verfügbar. Wähle ihn erneut.</string>
@@ -1300,7 +1298,6 @@
     <string name="weekly_review_same">Wie letzte Woche</string>
     <string name="contrast_setting">Kontrast</string>
     <string name="contrast_setting_description">Farbkontrast: Standard, Mittel oder Hoch</string>
-    <string name="contrast_setting_wallpaper">Hintergrundfarben folgen der Kontrasteinstellung des Telefons</string>
     <string name="contrast_standard">Standard</string>
     <string name="contrast_medium">Mittel</string>
     <string name="contrast_high">Hoch</string>

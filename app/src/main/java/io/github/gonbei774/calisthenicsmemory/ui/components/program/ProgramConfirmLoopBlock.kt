@@ -124,7 +124,7 @@ internal fun ProgramConfirmLoopBlock(
                             .padding(horizontal = 10.dp, vertical = 4.dp)
                     ) {
                         Text(
-                            text = stringResource(R.string.loop_rest_format, loop.restBetweenRounds),
+                            text = stringResource(R.string.program_interval_format, loop.restBetweenRounds),
                             style = MaterialTheme.typography.bodySmall,
                             color = cs.onSurfaceVariant
                         )

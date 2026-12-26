@@ -41,8 +41,8 @@ data class KalColors(
         private fun hatchOf(scheme: ColorScheme) = scheme.onSurfaceVariant.copy(alpha = HATCH_ALPHA)
 
         val Light = KalColors(
-            workSurface = Color(0xFFFFF4F1), workContent = Color(0xFF211A16), workNumeral = Color(0xFFA63B00), workTrack = Color(0xFFFFD3C4),
-            restSurface = Color(0xFFECF8FF), restContent = Color(0xFF211A16), restNumeral = Color(0xFF006781), restTrack = Color(0xFFA9E6FF),
+            workSurface = Color(0xFFFFE9E1), workContent = Color(0xFF211A16), workNumeral = Color(0xFFA63B00), workTrack = Color(0xFFFFBFA8),
+            restSurface = Color(0xFFDBF1FD), restContent = Color(0xFF211A16), restNumeral = Color(0xFF006781), restTrack = Color(0xFF99DCF7),
             medal = Color(0xFF9D6E00), medalContainer = Color(0xFFFFDEAB), onMedalContainer = Color(0xFF271900),
             heat = listOf(Color(0xFFFFE2D8), Color(0xFFFFBDA4), Color(0xFFFF834E), Color(0xFFDB5717), Color(0xFFA63B00)),
             border = BrandSchemes.light.outline, hatch = hatchOf(BrandSchemes.light),
@@ -65,7 +65,11 @@ data class KalColors(
          */
         fun from(scheme: ColorScheme, dark: Boolean, trueBlack: Boolean, contrast: ContrastLevel): KalColors {
             val brand = when { !dark -> Light; trueBlack -> Amoled; else -> Dark }
+            // At High, Light's numerals go a tone deeper to reach 7:1 on their surfaces.
+            val deeper = !dark && contrast == ContrastLevel.High
             return brand.copy(
+                workNumeral = if (deeper) Color(0xFF7F2B00) else brand.workNumeral,
+                restNumeral = if (deeper) Color(0xFF004D61) else brand.restNumeral,
                 border = scheme.outline,
                 hatch = hatchOf(scheme),
                 bloomPeakAlpha = if (contrast == ContrastLevel.Standard) brand.bloomPeakAlpha else 0f,

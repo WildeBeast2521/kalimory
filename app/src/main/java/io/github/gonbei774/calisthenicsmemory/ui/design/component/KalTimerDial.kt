@@ -1,5 +1,12 @@
 package io.github.gonbei774.calisthenicsmemory.ui.design.component
 
+import kotlin.math.hypot
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.LocalCompactStage
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.FitText
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.height
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.keyframes
@@ -24,7 +31,6 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.CircularWavyProgressIndicator
@@ -80,13 +86,33 @@ val DialMaxSize = 440.dp
 /** The least share of the ring worth drawing as unfilled track: about two stroke widths. */
 private const val SHORTEST_TRACK = 0.07f
 
-/**
- * The room a dial keeps for its words, used or not, so its ring sits at one height from phase to phase:
- * a line above and a line under it, one line under it on a short phone, or only what it needs.
- */
-enum class DialSlots { AsNeeded, Below, Both }
+/** The breathing guide's glow: how faint it gets on the out-breath, and its least strength on the in-breath. */
+private const val BREATH_REST = 0.15f
+private const val BREATH_PEAK = 0.5f
+
+/** Where a dial puts its words: above and under it, in one line under it, or in one line kept even when empty, so its ring sits at one height from phase to phase. */
+enum class DialSlots { AsNeeded, Below, KeptBelow }
 
 val LocalDialSlots = compositionLocalOf { DialSlots.AsNeeded }
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun dialWordsStyle(): TextStyle =
+    if (LocalCompactStage.current) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLargeEmphasized
+
+/** The height of the line of words kept under a dial. */
+@Composable
+fun dialWordsHeight(): Dp = with(LocalDensity.current) { dialWordsStyle().lineHeight.toDp() }
+
+/**
+ * The type size at which [text] fills a ring this wide without touching its wave: the diagonal of the
+ * digits, in ems of the hero numeral, is 70 % of the ring. One digit is sized as two, so 10 to 9 does not jump.
+ */
+fun dialNumeralSize(ring: Dp, text: String): Dp {
+    val colons = text.count { it == ':' }
+    val width = maxOf(2, text.length - colons) * 0.46f + colons * 0.24f
+    return ring * (0.7f / hypot(width, 0.74f))
+}
 
 /**
  * The living ring: a thick wavy ring that ripples while the clock runs, with a soft glow in the phase
@@ -107,6 +133,7 @@ fun KalTimerDial(
     spokenState: String,
     phase: DialPhase,
     modifier: Modifier = Modifier,
+    maxRing: Dp = DialMaxSize,
     level: WaveLevel = WaveLevel.Working,
     paused: Boolean = false,
     overtime: Boolean = false,
@@ -131,13 +158,13 @@ fun KalTimerDial(
     val pulse = remember { Animatable(1f) }
     val breathTransition = rememberInfiniteTransition(label = "breath")
     val breath: State<Float> = if (breathing && motion) breathTransition.animateFloat(
-        initialValue = 0.45f, targetValue = 1f,
+        initialValue = BREATH_REST, targetValue = 1f,
         animationSpec = infiniteRepeatable(
             keyframes {
                 durationMillis = 10_000
-                0.45f at 0
+                BREATH_REST at 0
                 1f at 5_000 using FastOutSlowInEasing
-                0.45f at 10_000 using FastOutSlowInEasing
+                BREATH_REST at 10_000 using FastOutSlowInEasing
             },
         ),
         label = "breath glow",
@@ -148,16 +175,17 @@ fun KalTimerDial(
             pulse.animateTo(1f, tween(KalMotion.PulseMillis, easing = KalMotion.EmphasizedDecelerate))
         }
     }
-    val bloomPeak = colors.bloomPeakAlpha * when { paused -> 0f; overtime -> 0.5f; else -> 1f }
+    // The breathing guide was asked for, so it shows in Light and at raised contrast too, which have no glow of their own.
+    val peak = if (breathing && motion) maxOf(colors.bloomPeakAlpha, BREATH_PEAK) else colors.bloomPeakAlpha
+    val bloomPeak = peak * when { paused -> 0f; overtime -> 0.5f; else -> 1f }
     Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(KalSpace.xs)) {
         // On a short phone the two labels share one line under the ring, so the ring gets the height.
         val slots = LocalDialSlots.current
-        val oneLine = slots == DialSlots.Below ||
-            (phaseLabel != null && targetLabel != null && shortWindow())
-        if (!oneLine && (phaseLabel != null || slots == DialSlots.Both)) Text(phaseLabel.orEmpty(), style = MaterialTheme.typography.titleLargeEmphasized, color = content, textAlign = TextAlign.Center)
+        val oneLine = phaseLabel != null && targetLabel != null && shortWindow()
+        if (slots == DialSlots.AsNeeded && !oneLine && phaseLabel != null) Text(phaseLabel, style = MaterialTheme.typography.titleLargeEmphasized, color = content, textAlign = TextAlign.Center)
         BoxWithConstraints(
             Modifier
-                .widthIn(max = DialMaxSize)
+                .widthIn(max = maxRing)
                 .fillMaxWidth()
                 .aspectRatio(1f)
                 .semantics(mergeDescendants = true) {
@@ -172,11 +200,12 @@ fun KalTimerDial(
                     val stroke = (size.minDimension * 0.07f).coerceIn(9.dp.toPx(), 16.dp.toPx())
                     val edge = ((r - stroke) / r).coerceIn(0.5f, 0.95f)
                     val fade = stroke / r
-                    val brush = Brush.radialGradient(0.6f * edge to Color.Transparent, (edge - 0.4f * fade) to arc, (edge + 0.6f * fade).coerceAtMost(1f) to Color.Transparent, center = Offset(size.width / 2f, size.height / 2f), radius = r)
+                    val end = (edge + 0.6f * fade).coerceAtMost(1f)
+                    val brush = Brush.radialGradient(0.6f * edge to Color.Transparent, (edge - 0.4f * fade) to arc, end to Color.Transparent, center = Offset(size.width / 2f, size.height / 2f), radius = r)
                     onDrawBehind {
                         // The pulse is read here, in draw, so the last seconds never recompose the screen.
                         val alpha = 0.8f * breath.value * (bloomPeak + (pulse.value - 1f) / 0.04f * 0.08f * (if (bloomPeak > 0f) 1f else 0f)).coerceIn(0f, 1f)
-                        if (alpha > 0f) drawCircle(brush, radius = r, alpha = alpha)
+                        if (alpha > 0f) drawCircle(brush, radius = r * end, alpha = alpha)
                     }
                 },
             contentAlignment = Alignment.Center,
@@ -201,23 +230,27 @@ fun KalTimerDial(
             )
             if (overtime) Box(Modifier.align(Alignment.TopCenter).size(width = 4.dp, height = 24.dp).background(content))
             // The numeral rolls like every other one; it sizes to the ring and to how many characters it has.
-            val chars = numeral.length.coerceAtLeast(2)
-            val rollSize = with(LocalDensity.current) { (ring * (if (chars <= 2) 0.4f else if (chars == 3) 0.3f else 0.25f)).toSp() }
+            val rollSize = with(LocalDensity.current) { dialNumeralSize(ring, numeral).toSp() }
             KalRollingText(
                 digits = numeral,
                 role = NumeralRole.Hero,
                 spokenAs = numeralSpokenAs,
-                modifier = Modifier.padding(horizontal = 28.dp).testTag("dialNumeral").alpha(if (paused) 0.55f else 1f),
+                modifier = Modifier.testTag("dialNumeral").alpha(if (paused) 0.55f else 1f),
                 color = if (paused || overtime) content else arc,
                 fontSize = rollSize,
             )
-            // Paused: a small play badge at the centre, so the dimmed number still reads around it.
+            // Paused: a small play badge between the dimmed number and the ring, so it covers no digit.
             if (paused) Box(
-                Modifier.align(Alignment.Center).size((ring * 0.11f).coerceIn(28.dp, 40.dp)).background(arc, MaterialShapes.Cookie9Sided.toShape()),
+                Modifier.align(Alignment.Center).offset(y = ring * 0.335f).size((ring * 0.12f).coerceAtMost(40.dp)).testTag("dialPaused").background(arc, MaterialShapes.Cookie9Sided.toShape()),
                 contentAlignment = Alignment.Center,
-            ) { Icon(AppIcons.Play, contentDescription = null, tint = scheme.surface, modifier = Modifier.size((ring * 0.06f).coerceIn(14.dp, 20.dp))) }
+            ) { Icon(AppIcons.Play, contentDescription = null, tint = scheme.surface, modifier = Modifier.size((ring * 0.07f).coerceAtMost(20.dp))) }
         }
-        if (oneLine) Text(listOfNotNull(phaseLabel, targetLabel).joinToString(" · "), style = MaterialTheme.typography.titleMedium, color = content, textAlign = TextAlign.Center)
-        else if (targetLabel != null || slots == DialSlots.Both) Text(targetLabel.orEmpty(), style = MaterialTheme.typography.titleMedium, color = content, textAlign = TextAlign.Center)
+        // Exactly one line high whatever it says: a taller script draws past it, uncut, and a long line shrinks to fit.
+        if (slots == DialSlots.KeptBelow || slots == DialSlots.Below && (phaseLabel ?: targetLabel) != null) Box(Modifier.fillMaxWidth().height(dialWordsHeight()), contentAlignment = Alignment.Center) {
+            FitText(listOfNotNull(phaseLabel, targetLabel).joinToString(" · "), Modifier.wrapContentHeight(unbounded = true), style = dialWordsStyle(), color = content, textAlign = TextAlign.Center)
+        }
+        else if (slots != DialSlots.AsNeeded) Unit
+        else if (oneLine) Text(listOfNotNull(phaseLabel, targetLabel).joinToString(" · "), style = MaterialTheme.typography.titleMedium, color = content, textAlign = TextAlign.Center)
+        else if (targetLabel != null) Text(targetLabel, style = MaterialTheme.typography.titleMedium, color = content, textAlign = TextAlign.Center)
     }
 }

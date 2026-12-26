@@ -74,7 +74,7 @@ fun KalStepper(
         return true
     }
     StepperPill(
-        minHeight = size.height,
+        minHeight = if (size == StepperSize.Planning) KalSpace.barHeight else size.height,
         modifier = modifier
             .clearAndSetSemantics {
                 val spoken = "$valueText $unit"
@@ -91,7 +91,9 @@ fun KalStepper(
         minus = { StepButton(AppIcons.Remove, size.button, enabled = value > range.first) { apply(-1) } },
         plus = { StepButton(AppIcons.Add, size.button, enabled = value < range.last) { apply(1) } },
     ) {
-        KalNumeral(valueText, NumeralRole.Stepper, "$valueText $unit", color = MaterialTheme.colorScheme.onSurface)
+        // A planning value reads in the type of the typed number inputs beside it; a workout's is a numeral.
+        if (size == StepperSize.Planning) Text(valueText, style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.onSurface)
+        else KalNumeral(valueText, NumeralRole.Stepper, "$valueText $unit", color = MaterialTheme.colorScheme.onSurface)
         Text(unitFor(valueText.toIntOrNull() ?: 0, unit), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(bottom = KalSpace.xxs))
     }
 }

@@ -54,7 +54,10 @@ import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalLargeTopBar
 @Composable
 fun BackupScreen(
     viewModel: TrainingViewModel,
-    onNavigateBack: () -> Unit
+    onNavigateBack: () -> Unit,
+    /** Opened from "Back up now": asks where to save straight away. */
+    exportNow: Boolean = false,
+    onExportStarted: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -139,6 +142,13 @@ fun BackupScreen(
             } finally {
                 isLoading = false
             }
+        }
+    }
+
+    LaunchedEffect(exportNow) {
+        if (exportNow) {
+            onExportStarted()
+            exportLauncher.launch(backupFileName())
         }
     }
 
@@ -266,15 +276,12 @@ fun BackupScreen(
                         icon = AppIcons.Upload,
                         onClick = {
                             if (!isLoading) {
-                                val dateTime = LocalDateTime.now()
-                                val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss")
-                                exportLauncher.launch("kalimory_backup_${dateTime.format(formatter)}.json")
+                                exportLauncher.launch(backupFileName())
                             }
                         },
                     )
                     SettingLinkRow(
                         title = stringResource(R.string.import_data),
-                        description = stringResource(R.string.restore_from_backup),
                         icon = AppIcons.Download,
                         onClick = { if (!isLoading) importLauncher.launch(arrayOf("application/json")) },
                     )
@@ -286,7 +293,7 @@ fun BackupScreen(
                     SettingSwitchRow(
                         title = stringResource(R.string.backup_auto_title),
                         description = stringResource(R.string.backup_auto_description),
-                        icon = AppIcons.Upload,
+                        icon = AppIcons.Save,
                         checked = autoEnabled,
                         onCheckedChange = { on -> if (on) folderLauncher.launch(null) else turnAutoOff() },
                     )
@@ -586,3 +593,6 @@ fun BackupScreen(
 internal fun formatBackupTime(epochMillis: Long, zone: java.time.ZoneId = java.time.ZoneId.systemDefault()): String =
     java.time.Instant.ofEpochMilli(epochMillis).atZone(zone)
         .format(DateTimeFormatter.ofLocalizedDateTime(java.time.format.FormatStyle.MEDIUM, java.time.format.FormatStyle.SHORT))
+
+private fun backupFileName() =
+    "kalimory_backup_${LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss"))}.json"

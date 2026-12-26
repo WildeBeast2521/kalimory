@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutScaffold
 import androidx.compose.ui.window.DialogProperties
 import kotlinx.coroutines.launch
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
@@ -38,7 +39,6 @@ import io.github.gonbei774.calisthenicsmemory.ui.components.workout.LocalStoneFl
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.LocalWorkoutToolbar
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutToolbar
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.rememberBuzzer
-import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalTopBar
 import io.github.gonbei774.calisthenicsmemory.ui.design.haptics.HapticCue
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -258,9 +258,11 @@ fun WorkoutScreen(
         LocalWorkoutToolbar provides toolbar,
         LocalEffortAsked provides isEffortRatingEnabled,
     ) {
-    Scaffold(
-        topBar = {
-            KalTopBar(title = selectedExercise?.name?.takeIf { currentStep is WorkoutStep.Settings } ?: stringResource(R.string.workout_title), onBack = {
+    WorkoutScaffold(
+        title = selectedExercise?.name?.takeIf { currentStep is WorkoutStep.Settings } ?: stringResource(R.string.workout_title),
+        // The toolbar shows exactly while a set, its countdown or a rest is on.
+        running = toolbar != null,
+        onBack = {
                     when (currentStep) {
                         is WorkoutStep.ExerciseSelection,
                         is WorkoutStep.Settings -> leaveSetup()
@@ -269,8 +271,7 @@ fun WorkoutScreen(
                         is WorkoutStep.Interval -> { sheetFromMenu = false; showNavigationSheet = true }
                         else -> showExitConfirmDialog = true
                     }
-                })
-        }
+        },
     ) { paddingValues ->
         Box(
             modifier = Modifier

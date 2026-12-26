@@ -24,9 +24,9 @@ FONT = os.path.join(ROOT, "app/src/main/res/font/roboto_flex.ttf")
 SYMBOLS = "https://raw.githubusercontent.com/google/material-design-icons/bd8cb85bd4bad964fe6918f79665bb40c3a8efef/symbols/web"
 
 # The app's palette (ui/design/color/BrandSchemes.kt and KalColors.kt).
-LIGHT = dict(bg="#FFF8F5", card="#FFF1EA", ink="#211A16", muted="#554339", line="#DBC2B4", primary="#A63B00", soft="#FFDBCE", accent="#006781", on_primary="#FFFFFF")
+LIGHT = dict(bg="#FFF8F5", card="#FFE9DF", ink="#211A16", muted="#554339", line="#DBC2B4", primary="#A63B00", soft="#FFCCB8", accent="#006781", on_primary="#FFFFFF")
 DARK = dict(bg="#19120E", card="#211A16", ink="#EEE0D9", muted="#DBC2B4", line="#554339", primary="#FFB599", soft="#7F2B00", accent="#59B7D8", on_primary="#19120E")
-ICON_BG, ICON_FG = "#FFDBCE", "#7F2B00"
+ICON_BG, ICON_FG = "#FFCCB8", "#7F2B00"
 
 _fonts = {}
 

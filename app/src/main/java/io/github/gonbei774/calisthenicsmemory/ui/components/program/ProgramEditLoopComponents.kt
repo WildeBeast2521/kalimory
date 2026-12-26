@@ -141,7 +141,7 @@ fun LoopBlock(
                             // Rest between rounds
                             if (loop.restBetweenRounds > 0) {
                                 Text(
-                                    text = stringResource(R.string.loop_rest_format, loop.restBetweenRounds),
+                                    text = stringResource(R.string.program_interval_format, loop.restBetweenRounds),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier
@@ -311,12 +311,8 @@ private fun LoopExerciseItemWithDrag(
         Card(
             onClick = onEdit,
             modifier = Modifier
-                .fillMaxWidth()
-                .border(
-                    width = 2.dp,
-                    color = MaterialTheme.colorScheme.primary,
-                    shape = rowShape()
-                ),
+                // No outline of its own: the superset's outline already holds its members.
+                .fillMaxWidth(),
             colors = CardDefaults.cardColors(
                 containerColor = if (isDragging) MaterialTheme.colorScheme.surfaceContainerHighest else MaterialTheme.colorScheme.surfaceContainerHigh
             ),
@@ -344,8 +340,7 @@ private fun LoopExerciseItemWithDrag(
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = exercise.name,
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.Medium,
+                        style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Row(
@@ -354,7 +349,7 @@ private fun LoopExerciseItemWithDrag(
                     ) {
                         Text(
                             text = countText(R.plurals.set_count, programExercise.sets),
-                            style = MaterialTheme.typography.labelSmall,
+                            style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.secondary
                         )
                         if (programExercise.targetValue > 0) {
@@ -364,13 +359,13 @@ private fun LoopExerciseItemWithDrag(
                                     programExercise.targetValue,
                                     stringResource(if (exercise.type == "Dynamic") R.string.unit_reps else R.string.unit_seconds)
                                 ),
-                                style = MaterialTheme.typography.labelSmall,
+                                style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.primary
                             )
                         }
                         Text(
                             text = stringResource(R.string.program_interval_format, programExercise.intervalSeconds),
-                            style = MaterialTheme.typography.labelSmall,
+                            style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }

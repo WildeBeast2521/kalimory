@@ -78,6 +78,7 @@ fun SettingsScreenNew(
     onOpenWelcomeGuide: () -> Unit = {},
     onOpenWhatsNew: () -> Unit = {},
     onNavigateToBackup: () -> Unit = {},
+    onBackUpNow: () -> Unit = {},
     onNavigateToCsvDataManagement: () -> Unit = {},
     onNavigateToShareHub: () -> Unit = {},
     currentTheme: AppTheme = AppTheme.SYSTEM,
@@ -117,7 +118,7 @@ fun SettingsScreenNew(
             // Your data
             item {
                 SettingsGroup(stringResource(R.string.data_management)) {
-                    DataStatus(viewModel, onBackUp = onNavigateToBackup)
+                    DataStatus(viewModel, onBackUp = onBackUpNow)
                     SettingLinkRow(title = stringResource(R.string.backup_auto_title), icon = AppIcons.Save, onClick = onNavigateToBackup)
                     SettingLinkRow(
                         title = stringResource(R.string.section_partial_data_management),
@@ -182,15 +183,12 @@ fun SettingsScreenNew(
                             icon = AppIcons.Wallpaper,
                         )
                     }
-                    // The phone makes the wallpaper colours, contrast included.
-                    val wallpaperColors = dynamicColor && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S
                     LocalDisplaySettings.current?.let { display ->
                         SettingChoiceRow(
                             title = stringResource(R.string.contrast_setting),
-                            description = stringResource(if (wallpaperColors) R.string.contrast_setting_wallpaper else R.string.contrast_setting_description),
+                            description = stringResource(R.string.contrast_setting_description),
                             icon = AppIcons.Contrast,
                         ) {
-                            if (wallpaperColors) return@SettingChoiceRow
                             val options = ContrastSetting.entries
                             KalConnectedChoice(
                                 options = options,
@@ -463,6 +461,7 @@ fun SettingsScreenNew(
                         },
                         unit = stringResource(R.string.unit_seconds_short),
                         icon = AppIcons.Rest,
+                        clock = true,
                         step = 5,
                         max = WorkoutPreferences.MAX_SET_INTERVAL,
                     )

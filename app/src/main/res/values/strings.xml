@@ -100,7 +100,6 @@
     <string name="data_back_up_now">Back up now</string>
     <string name="export_data">Export data</string>
     <string name="import_data">Restore backup</string>
-    <string name="restore_from_backup">Restore from backup</string>
     <string name="import_data_preview_title">Restore backup</string>
     <string name="file_name">File name</string>
     <string name="data_contents">Data contents</string>
@@ -528,7 +527,7 @@
     <string name="program_next_step_today">Just for today</string>
     <string name="program_next_step_program">In the program from now on</string>
     <string name="auto_fill_target_label">Auto-fill target values</string>
-    <string name="program_estimated_time">About %d min</string>
+    <string name="program_estimated_time">About %d\u00a0min</string>
     <!-- Isometric Manual Mode -->
     <string name="previous_value_format">Previous: %s</string>
     <!-- Executing screen: previous/target stats and rep pace -->
@@ -578,7 +577,6 @@
     <string name="loop_settings">Loop settings</string>
     <string name="loop_rounds">Rounds</string>
     <string name="loop_rest_between_rounds">Rest between rounds (sec)</string>
-    <string name="loop_rest_format">Rest: %ds</string>
     <string name="loop_current_round">Round %1$d/%2$d</string>
     <string name="loop_empty">No exercises yet</string>
     <string name="add_exercise_to_loop">Add exercise</string>
@@ -1264,7 +1262,7 @@
     <string name="settings_tap_to_start">Start timed sets yourself</string>
     <string name="settings_tap_to_start_description">A timed set waits for you to start its clock, so you can get into position first</string>
     <string name="backup_auto_title">Automatic backup</string>
-    <string name="backup_auto_description">Saves a backup into the folder you choose about once a day, when Android allows. The file is not encrypted, and a synced folder copies it wherever that app sends it. The last 7 are kept.</string>
+    <string name="backup_auto_description">Saves a backup into the folder you choose about once a day, when An\u2060droid allows. The file is not encrypted, and a synced folder copies it wherever that app sends it. The last 7 are kept.</string>
     <string name="backup_auto_folder">Folder: %1$s</string>
     <string name="backup_auto_change">Change folder</string>
     <string name="backup_auto_folder_lost">The folder is no longer available. Choose it again.</string>
@@ -1306,7 +1304,6 @@
     <string name="weekly_review_same">Same as last week</string>
     <string name="contrast_setting">Contrast</string>
     <string name="contrast_setting_description">Colour contrast: standard, medium or high</string>
-    <string name="contrast_setting_wallpaper">Wallpaper colours follow the phone\'s own contrast setting</string>
     <string name="contrast_standard">Standard</string>
     <string name="contrast_medium">Medium</string>
     <string name="contrast_high">High</string>

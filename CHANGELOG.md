@@ -45,6 +45,9 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Fixed
 
+- Open source licenses is no longer blank. ([#483](https://github.com/WildeBeast2521/kalimory/pull/483))
+- Restoring a recovery file no longer fails on Android 14 and later when the zip holds oddly named entries. ([#483](https://github.com/WildeBeast2521/kalimory/pull/483))
+- Back up now in Settings asks where to save at once. ([#483](https://github.com/WildeBeast2521/kalimory/pull/483))
 - Deleting an exercise no longer hides its sets from past workouts, and the question counts them correctly. ([#481](https://github.com/WildeBeast2521/kalimory/pull/481))
 - A workout that cannot be saved stays open instead of being lost, and Save & exit during a rest resumes at the next set. ([#481](https://github.com/WildeBeast2521/kalimory/pull/481))
 - The offer to resume an interrupted workout is no longer lost while data is still loading. ([#481](https://github.com/WildeBeast2521/kalimory/pull/481))

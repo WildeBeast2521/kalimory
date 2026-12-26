@@ -107,7 +107,7 @@ class ProgramEstimateTest {
 
         // The row's summary reads "1 exercise · ~N min" once the estimate has loaded; the row
         // merges its texts, so the program's own node carries its estimate.
-        val estimate = Regex("About \\d+ min")
+        val estimate = Regex("About \\d+\\u00a0min")
         fun rowEstimate(): String? = rule.onAllNodesWithText(programName, substring = true).fetchSemanticsNodes()
             .firstNotNullOfOrNull { node -> estimate.find(node.config.getOrNull(SemanticsProperties.Text).orEmpty().joinToString())?.value }
         rule.waitUntil(TIMEOUT_MS) { rowEstimate() != null }
@@ -122,7 +122,7 @@ class ProgramEstimateTest {
             .first()
 
         // The plan's 2 x 5 reps x 3 s + 60 s rest = 90 s: ~2 min, not last time's ~12 min.
-        assertEquals("About 2 min", startEstimate)
+        assertEquals("About 2\u00a0min", startEstimate)
         assertEquals(startEstimate, listEstimate)
     }
 

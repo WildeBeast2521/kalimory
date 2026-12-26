@@ -95,8 +95,9 @@ fun KalRollingNumber(
     color: Color = Color.Unspecified,
     /** A rep was just counted by hand: the numeral flashes heavier and swells 6 %. */
     punch: Boolean = false,
+    fontSize: TextUnit = TextUnit.Unspecified,
 ) {
-    KalRollingText(value.toString(), role, spokenAs, modifier, color, punch = punch)
+    KalRollingText(value.toString(), role, spokenAs, modifier, color, punch, fontSize)
 }
 
 /** The same roll for any short text such as "0:54": each character that changes rolls, the rest stay put. [fontSize] overrides the role's size. */

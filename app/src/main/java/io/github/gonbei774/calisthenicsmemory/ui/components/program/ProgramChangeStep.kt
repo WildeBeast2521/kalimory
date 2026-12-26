@@ -22,11 +22,10 @@ import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.data.ProgramExecutionSession
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutPhaseEffect
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutPhase
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.ReviewCairn
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutPrimaryButton
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutStage
 import io.github.gonbei774.calisthenicsmemory.ui.design.color.LocalKalColors
-import io.github.gonbei774.calisthenicsmemory.ui.design.component.CairnSize
-import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalCairn
 import io.github.gonbei774.calisthenicsmemory.ui.design.space.KalSpace
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
 
@@ -54,8 +53,7 @@ fun ProgramChangeStep(session: ProgramExecutionSession, nextExerciseIndex: Int, 
                 session.exercises.forEachIndexed { index, (_, done) ->
                     val mine = session.sets.filter { it.exerciseIndex == index }
                     if (mine.none { it.isCompleted || it.isSkipped }) return@forEachIndexed
-                    val stones = programStones(mine.filter { it.isCompleted || it.isSkipped }).mapIndexed { i, stone -> stone.copy(seed = done.id * 31 + i) }
-                    KalCairn(stones, "${done.name}: ${pluralStringResource(R.plurals.sets_recorded, stones.size, stones.size)}", cairnSize = CairnSize.Small)
+                    ReviewCairn(done.id, programStones(mine.filter { it.isCompleted || it.isSkipped }), done.name, session.exercises.take(index).count { it.second.id == done.id })
                 }
             }
         },

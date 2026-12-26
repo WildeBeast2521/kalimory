@@ -10,7 +10,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonShapes
 import androidx.compose.foundation.shape.CircleShape
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.shortWindow
-import io.github.gonbei774.calisthenicsmemory.ui.components.workout.tallEnoughForCairn
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.LocalCompactStage
 import io.github.gonbei774.calisthenicsmemory.ui.design.shape.KalShapes
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -57,7 +57,7 @@ fun KalWorkoutButton(
             val now = System.nanoTime()
             if (now - lastCommit[0] >= DEBOUNCE_NANOS) { lastCommit[0] = now; onClick() }
         },
-        modifier = modifier.fillMaxWidth().heightIn(min = if (isLargeFontScale()) 64.dp else if (tallEnoughForCairn() && !shortWindow()) KalSpace.workoutPrimaryHeight else 72.dp),
+        modifier = modifier.fillMaxWidth().heightIn(min = if (isLargeFontScale()) 64.dp else if (LocalCompactStage.current || shortWindow()) 72.dp else KalSpace.workoutPrimaryHeight),
         enabled = enabled,
         // The pill squares its corners under the thumb (docs/ux.md).
         shapes = ButtonShapes(shape = CircleShape, pressedShape = KalShapes.extraLarge),

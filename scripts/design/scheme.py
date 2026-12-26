@@ -20,6 +20,15 @@ from materialyoucolor.palettes.tonal_palette import TonalPalette
 # (hue, chroma) in HCT
 PRIMARY, SECONDARY, TERTIARY, NEUTRAL, ERROR = (40, 70), (40, 18), (225, 42), (50, 5), (5, 84)
 
+# Light mode's pale embers sit too close to white in the stock tones, so they are a few steps deeper here.
+_PEACH = {r: 0xFFCCB8 for r in ("primaryContainer", "secondaryContainer", "primaryFixed", "secondaryFixed")}
+OVERRIDES = {
+    "light": {**_PEACH, "surfaceContainerLow": 0xFFE9DF, "surfaceContainer": 0xFCE2D7,
+              "surfaceContainerHigh": 0xF7DCD0, "surfaceContainerHighest": 0xF1D6CA},
+    "lightMedium": {"surfaceContainerLow": 0xFFE9DF},
+    "lightHigh": {"surfaceContainerLow": 0xFFE9DF},
+}
+
 ROLES = [
     "primary", "onPrimary", "primaryContainer", "onPrimaryContainer", "inversePrimary",
     "secondary", "onSecondary", "secondaryContainer", "onSecondaryContainer",
@@ -73,7 +82,7 @@ def render():
         s = scheme(dark, contrast)
         out.append(f"    val {name}: ColorScheme = {'dark' if dark else 'light'}ColorScheme(")
         for r in ROLES:
-            out.append(f"        {r} = Color(0xFF{role(s, r):06X}),")
+            out.append(f"        {r} = Color(0xFF{OVERRIDES.get(name, {}).get(r, role(s, r)):06X}),")
         out.append(f"        surfaceTint = Color(0xFF{role(s, 'primary'):06X}),")
         out.append("    )")
         out.append("")
