@@ -166,13 +166,6 @@ Each version has one theme. There are no dates: a version ships when its work is
 The short checklist is below; [ROADMAP.md](ROADMAP.md) has each item with its issue and the pull
 request that did it.
 
-**Next: 1.6 Programs that progress**
-
-- [x] Suggested targets in a program
-- [x] Replace an exercise in a program
-- [x] Ready for the next step, inside the program
-- [x] Starter programs start at your step
-
 **Later: 1.7 Fit your kit and your week**
 
 - [ ] Equipment that stands in for other equipment
@@ -186,7 +179,7 @@ request that did it.
 - [ ] Effort from Strong and Hevy imports
 
 <details>
-<summary><b>Released: 1.1 to 1.5</b></summary>
+<summary><b>Released: 1.1 to 1.6</b></summary>
 
 **1.1 Trust and polish** (released in 1.1.0)
 
@@ -239,6 +232,13 @@ request that did it.
 - [x] Timed sets that count up and wait for you to start
 - [x] To Do entries on a cycle of days
 - [x] Automatic backups to a folder you choose
+
+**1.6 Programs that progress** (released in 1.6.0)
+
+- [x] Suggested targets in a program
+- [x] Replace an exercise in a program
+- [x] Ready for the next step, inside the program
+- [x] Starter programs start at your step
 
 </details>
 

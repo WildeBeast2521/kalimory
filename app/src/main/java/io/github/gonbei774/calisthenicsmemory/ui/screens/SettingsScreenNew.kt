@@ -119,7 +119,12 @@ fun SettingsScreenNew(
             item {
                 SettingsGroup(stringResource(R.string.data_management)) {
                     DataStatus(viewModel, onBackUp = onBackUpNow)
-                    SettingLinkRow(title = stringResource(R.string.backup_auto_title), icon = AppIcons.Save, onClick = onNavigateToBackup)
+                    SettingLinkRow(
+                        title = stringResource(R.string.section_full_backup),
+                        description = stringResource(R.string.section_full_backup_description),
+                        icon = AppIcons.Save,
+                        onClick = onNavigateToBackup,
+                    )
                     SettingLinkRow(
                         title = stringResource(R.string.section_partial_data_management),
                         description = stringResource(R.string.section_partial_data_management_description),

@@ -10,7 +10,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ## [Unreleased]
 
-## [1.6.0] - 2026-12-25
+## [1.6.0] - 2026-12-26
 
 ### Added
 
