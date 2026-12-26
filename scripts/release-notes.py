@@ -12,8 +12,7 @@ heading, its sections and its link definition, so the heading links to the compa
 version before it. A release with first-time contributors lists them under its sections, in the words
 GitHub generates; --check-published and --sync keep that list as published. Then comes .github/release-notes-template.md's footer: how to verify the APK,
 with the certificate from .github/release-certificate.sha256. A published release may also carry an
-introduction written by hand above that heading and lines written below the footer; --check-published
-and --sync leave both as they are.
+introduction written by hand above that heading; --check-published and --sync leave it as it is.
 
 --new-contributors and the two published modes use the gh CLI (GH_TOKEN in CI). Drafts are left alone; the release workflow
 writes theirs.
@@ -82,9 +81,7 @@ def expected_body(body: str, version: str) -> str:
     """What a published release should say: CHANGELOG.md's text, with what [body] adds to it kept."""
     heading = re.search(rf"^## \[{re.escape(version)}\]", body, re.MULTILINE)
     start = heading.start() if heading else 0
-    footer = re.search(r"^\*\*Verify the download:\*\*[^\r\n]*", body, re.MULTILINE)
-    text = notes(version, contributors(body[start:]))
-    return body[:start] + (text.rstrip("\n") + body[footer.end():] if footer else text)
+    return body[:start] + notes(version, contributors(body[start:]))
 
 
 def published():
