@@ -103,11 +103,14 @@ jobs:
           echo "signed with the release key, version $VERSION ($code), no INTERNET"
 
       - name: Name the files and write the checksum and notes
+        # GitHub is asked who contributed for the first time.
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           mkdir dist
           cp app/build/outputs/apk/release/app-release.apk "dist/kalimory-$VERSION.apk"
           (cd dist && sha256sum "kalimory-$VERSION.apk" | tee "kalimory-$VERSION.apk.sha256")
-          python3 -I scripts/release-notes.py "$VERSION" > release-notes.md
+          python3 -I scripts/release-notes.py "$VERSION" --new-contributors > release-notes.md
 
       - name: Keep the R8 mapping file
         # Turns a reported stack trace back into source names. Download it from this run and keep
