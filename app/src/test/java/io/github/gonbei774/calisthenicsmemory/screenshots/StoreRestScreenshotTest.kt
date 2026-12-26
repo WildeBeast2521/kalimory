@@ -14,6 +14,7 @@ import io.github.gonbei774.calisthenicsmemory.data.Program
 import io.github.gonbei774.calisthenicsmemory.data.ProgramExecutionSession
 import io.github.gonbei774.calisthenicsmemory.data.ProgramExercise
 import io.github.gonbei774.calisthenicsmemory.data.ProgramWorkoutSet
+import io.github.gonbei774.calisthenicsmemory.data.WorkoutPreferences
 import io.github.gonbei774.calisthenicsmemory.ui.components.program.ProgramIntervalStep
 import io.github.gonbei774.calisthenicsmemory.ui.theme.CalisthenicsMemoryTheme
 import io.github.gonbei774.calisthenicsmemory.util.FlashController
@@ -58,6 +59,7 @@ class StoreRestScreenshotTest(private val dark: Boolean) {
             sets = MutableList(3) { ProgramWorkoutSet(exerciseIndex = 0, setNumber = it + 1, side = null, targetValue = 12, intervalSeconds = 90, previousValue = 11) }
                 .also { it[0].actualValue = 12; it[0].isCompleted = true },
         )
+        WorkoutPreferences(context).setBreathingGuideEnabled(true)
         compose.mainClock.autoAdvance = false
         compose.setContent {
             CalisthenicsMemoryTheme(darkTheme = dark) {
@@ -72,7 +74,8 @@ class StoreRestScreenshotTest(private val dark: Boolean) {
         // The stopwatch reads SystemClock, which Robolectric moves with the main looper: 18 s into the rest.
         compose.mainClock.advanceTimeBy(500)
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(18_000))
-        compose.mainClock.advanceTimeBy(500)
+        // To the top of the breathing guide's in-breath.
+        compose.mainClock.advanceTimeBy(4_500)
         captureScreenRoboImage(File(out!!, "rest-${if (dark) "dark" else "light"}.png").path)
     }
 

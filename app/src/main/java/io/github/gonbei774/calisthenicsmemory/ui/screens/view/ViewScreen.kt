@@ -36,7 +36,6 @@ import androidx.compose.ui.semantics.semantics
 import io.github.gonbei774.calisthenicsmemory.R
 import androidx.compose.foundation.layout.Arrangement
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.isLargeFontScale
-import io.github.gonbei774.calisthenicsmemory.ui.components.workout.shortWindow
 import androidx.compose.ui.unit.dp
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.IntervalRecord
@@ -247,9 +246,8 @@ fun ViewScreen(
                     ShortcutChip(stringResource(R.string.body_map_open), AppIcons.BodyMap, onOpenBodyMap)
                     ShortcutChip(stringResource(R.string.body_weight_title), AppIcons.BodyWeight, onOpenBodyWeight)
                 }
-                // They wrap where there is height for it, so none is a sliver past the edge; a short
-                // screen keeps one sideways row. At large text they always wrap.
-                if (isLargeFontScale() || !shortWindow()) {
+                // One sideways row at normal text (docs/ux.md); at large text the chips wrap so none is out of reach.
+                if (isLargeFontScale()) {
                     FlowRow(
                         Modifier.fillMaxWidth().padding(horizontal = Spacing.l),
                         horizontalArrangement = Arrangement.spacedBy(Spacing.s),

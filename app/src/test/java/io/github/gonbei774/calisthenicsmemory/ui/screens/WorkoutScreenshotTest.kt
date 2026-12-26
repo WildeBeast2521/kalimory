@@ -17,6 +17,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.github.takahirom.roborazzi.captureRoboImage
 import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
+import io.github.gonbei774.calisthenicsmemory.data.WorkoutPreferences
 import io.github.gonbei774.calisthenicsmemory.ui.components.SharedComponentScreenshotTest.ScreenshotTheme
 import io.github.gonbei774.calisthenicsmemory.ui.components.single.SingleExecutingStepDynamicManual
 import io.github.gonbei774.calisthenicsmemory.ui.components.single.SingleExecutingStepIsometricManual
@@ -86,6 +87,9 @@ class WorkoutScreenshotTest(private val shot: Shot, private val theme: Screensho
         val context = withAppLanguage(ApplicationProvider.getApplicationContext<Application>())
         val sound = SoundPlayer(context)
         val flash = FlashController(context)
+        // The plain rest, which the README shows, has the breathing guide on, caught at the top of the in-breath.
+        val breathing = shot == Shot.Rest
+        WorkoutPreferences(context).setBreathingGuideEnabled(breathing)
         // The ring's wave drifts forever, so the clock is moved by hand.
         compose.mainClock.autoAdvance = false
         compose.setContent {
@@ -108,7 +112,7 @@ class WorkoutScreenshotTest(private val shot: Shot, private val theme: Screensho
         compose.mainClock.advanceTimeBy(500)
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(shot.seconds))
         // Long enough for the digits, the wave and the phase colour to settle.
-        compose.mainClock.advanceTimeBy(2_000)
+        compose.mainClock.advanceTimeBy(if (breathing) 4_500 else 2_000)
         compose.onRoot().captureRoboImage("src/test/screenshots/Workout${shot.name}_${theme.label}.png")
     }
 
