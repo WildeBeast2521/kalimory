@@ -30,6 +30,13 @@ internal fun List<ProgramWorkoutSet>.shouldEndLoopAt(index: Int, loopId: Long): 
     return next.loopId == loopId && !isOtherSide(this[index], next)
 }
 
+/** An upcoming set can be skipped at the cutoff unless its other side was already handled. */
+internal fun List<ProgramWorkoutSet>.canSkipAtLoopCutoff(index: Int): Boolean {
+    val previous = getOrNull(index - 1) ?: return true
+    val current = this[index]
+    return previous.loopId != current.loopId || previous.isPending || !isOtherSide(previous, current)
+}
+
 /** Preserve completed sets and bypass any rest attached to the loop's final set. */
 internal fun MutableList<ProgramWorkoutSet>.endLoop(loopId: Long, countdown: Int): AfterSet {
     val last = indexOfLast { it.loopId == loopId }

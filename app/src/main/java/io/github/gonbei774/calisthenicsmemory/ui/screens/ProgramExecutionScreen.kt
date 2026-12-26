@@ -9,6 +9,7 @@ import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.delay
 import io.github.gonbei774.calisthenicsmemory.workout.MonotonicClock
 import io.github.gonbei774.calisthenicsmemory.data.shouldEndLoopAt
+import io.github.gonbei774.calisthenicsmemory.data.canSkipAtLoopCutoff
 import io.github.gonbei774.calisthenicsmemory.data.ProgramLoopLimit
 import io.github.gonbei774.calisthenicsmemory.data.endLoop
 import io.github.gonbei774.calisthenicsmemory.ui.design.haptics.HapticCue
@@ -80,10 +81,7 @@ import kotlinx.coroutines.launch
 import io.github.gonbei774.calisthenicsmemory.data.ProgramLoop
 import io.github.gonbei774.calisthenicsmemory.data.ProgramSessionCheckpoint
 import io.github.gonbei774.calisthenicsmemory.data.ProgramSessionCheckpointStore
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import java.io.File
-import java.util.concurrent.Executors
 import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySet
 import io.github.gonbei774.calisthenicsmemory.ui.components.program.ProgramChangeStep
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.DiscardWorkoutDialog
@@ -141,15 +139,16 @@ fun ProgramExecutionScreen(
     val checkpointStore = remember {
         ProgramSessionCheckpointStore(File(context.filesDir, ProgramSessionCheckpointStore.FILE_NAME))
     }
-    val checkpointWriter = remember { Executors.newSingleThreadExecutor() }
+    val checkpointWriter = ProgramSessionCheckpointStore.queue
+    val checkpointClosed = remember { java.util.concurrent.atomic.AtomicBoolean(false) }
     var pendingResume by remember { mutableStateOf<ProgramSessionCheckpoint?>(null) }
 
     // Last time's sets per exercise, kept so a set added again can show them.
     val previousRecordsMap = remember { mutableMapOf<Long, List<HistorySet>>() }
 
-    fun clearCheckpoint() {
-        // A save can finish after the screen has closed.
-        if (checkpointWriter.isShutdown) checkpointStore.clear() else checkpointWriter.execute { checkpointStore.clear() }
+    fun clearCheckpoint(close: Boolean = true) {
+        if (close && !checkpointClosed.compareAndSet(false, true)) return
+        checkpointWriter.execute { checkpointStore.clear() }
     }
 
     // Goes on with a saved workout at the first set from [index] still to do, or at the review when none is left.
@@ -206,7 +205,7 @@ fun ProgramExecutionScreen(
         }
 
         // Read before the session is set: new data restarts this effect, which stops once there is a session.
-        val interrupted = withContext(Dispatchers.IO) { checkpointStore.load() }
+        val interrupted = checkpointStore.loadOrdered()
 
         val newSession = ProgramExecutionSession(
             program = prog,
@@ -245,7 +244,7 @@ fun ProgramExecutionScreen(
         if (stepSession.startedAtWallMillis == null && !atResult) {
             stepSession.startedAtWallMillis = System.currentTimeMillis()
         }
-        do {
+        while (!checkpointClosed.get()) {
             val checkpoint = ProgramSessionCheckpoint(
                 programId = programId,
                 currentSetIndex = index.coerceIn(0, (stepSession.sets.size - 1).coerceAtLeast(0)),
@@ -260,7 +259,7 @@ fun ProgramExecutionScreen(
             )
             checkpointWriter.execute {
                 try {
-                    checkpointStore.save(checkpoint)
+                    if (!checkpointClosed.get()) checkpointStore.save(checkpoint)
                 } catch (e: java.io.IOException) {
                     android.util.Log.e("ProgramCheckpoint", "Could not save the program checkpoint", e)
                 }
@@ -268,7 +267,7 @@ fun ProgramExecutionScreen(
             val activeLimit = loopLimits.values.firstOrNull { it.startedAtMillis != null }
             if (atResult || activeLimit == null || activeLimit.timeLeft(loopClock.nowMillis()) == 0L) break
             delay(1_000L)
-        } while (true)
+        }
     }
 
     val soundPlayer = remember { SoundPlayer(context) }
@@ -324,8 +323,6 @@ fun ProgramExecutionScreen(
             flashController.turnOff()
             WorkoutProgressBus.clear()
             WorkoutTimerService.stopService(context)
-            // Let pending writes finish.
-            checkpointWriter.shutdown()
         }
     }
 
@@ -353,6 +350,26 @@ fun ProgramExecutionScreen(
     // The later targets each saved set raised, by its index, as they were: Undo puts them back.
     // shortcut: gone after the process dies, so a workout resumed then keeps the raised targets.
     val raisedTargets = remember { mutableMapOf<Int, Map<Int, Int>>() }
+    val pauseHost = LocalPauseHost.current
+    fun workoutNavigationOpen(): Boolean =
+        showNavigationSheet || showOptionsSheet || showExitConfirmDialog || showLeaveSheet || showSaveOverwriteDialog
+
+    fun isLoopPaused(): Boolean = pauseHost?.active?.value == true || workoutNavigationOpen()
+    val loopPaused = isLoopPaused()
+
+    fun moveAfter(session: ProgramExecutionSession, finished: ProgramWorkoutSet?, after: AfterSet) {
+        isRedoMode = after.redoMode
+        val upcoming = session.sets.getOrNull(after.index)
+        exerciseChange = if (finished != null && upcoming != null && upcoming.exerciseIndex != finished.exerciseIndex &&
+            (after.kind == AfterSet.Kind.COUNTDOWN || after.kind == AfterSet.Kind.RUN)) upcoming.exerciseIndex else null
+        currentStep = when (after.kind) {
+            AfterSet.Kind.REST -> ProgramExecutionStep.Interval(session, after.index)
+            AfterSet.Kind.COUNTDOWN -> ProgramExecutionStep.StartInterval(session, after.index)
+            AfterSet.Kind.RUN -> ProgramExecutionStep.Executing(session, after.index)
+            AfterSet.Kind.RESULT -> ProgramExecutionStep.Result(session)
+        }
+    }
+
     // Moves to whatever afterSet() decided: a rest, the start countdown, the next set or the result.
     fun follow(session: ProgramExecutionSession, next: AfterSet) {
         val index = when (val step = currentStep) {
@@ -370,16 +387,7 @@ fun ProgramExecutionScreen(
         } else {
             next
         }
-        isRedoMode = after.redoMode
-        val upcoming = session.sets.getOrNull(after.index)
-        exerciseChange = if (finished != null && upcoming != null && upcoming.exerciseIndex != finished.exerciseIndex &&
-            (after.kind == AfterSet.Kind.COUNTDOWN || after.kind == AfterSet.Kind.RUN)) upcoming.exerciseIndex else null
-        currentStep = when (after.kind) {
-            AfterSet.Kind.REST -> ProgramExecutionStep.Interval(session, after.index)
-            AfterSet.Kind.COUNTDOWN -> ProgramExecutionStep.StartInterval(session, after.index)
-            AfterSet.Kind.RUN -> ProgramExecutionStep.Executing(session, after.index)
-            AfterSet.Kind.RESULT -> ProgramExecutionStep.Result(session)
-        }
+        moveAfter(session, finished, after)
     }
 
     val activeStep = currentStep
@@ -397,13 +405,28 @@ fun ProgramExecutionScreen(
     }
     val activeLoop = activeIndex?.let { runningSession?.sets?.getOrNull(it)?.loopId }
     val activeLimit = loopLimits[activeLoop]
+    fun skipExpiredUpcoming(session: ProgramExecutionSession, index: Int): Boolean {
+        val set = session.sets[index]
+        val loopId = set.loopId ?: return false
+        if (isRedoMode || isLoopPaused() ||
+            loopLimits[loopId]?.timeLeft(loopClock.nowMillis()) != 0L ||
+            !session.sets.canSkipAtLoopCutoff(index)
+        ) return false
+        moveAfter(session, set, session.sets.endLoop(loopId, startCountdownSeconds))
+        return true
+    }
+
     var expiredLoop by remember { mutableStateOf<Long?>(null) }
-    LaunchedEffect(activeLoop, activeLimit, activeStep, exerciseChange) {
+    LaunchedEffect(activeLoop, activeLimit, activeStep, exerciseChange, loopPaused) {
         val now = loopClock.nowMillis()
         loopLimits.entries.firstOrNull { (id, limit) -> id != activeLoop && limit.startedAtMillis != null }
             ?.let { (id, limit) -> loopLimits = loopLimits + (id to limit.pause(now)) }
         val loopId = activeLoop ?: return@LaunchedEffect
         val limit = activeLimit ?: return@LaunchedEffect
+        if (loopPaused) {
+            if (limit.startedAtMillis != null) loopLimits = loopLimits + (loopId to limit.pause(now))
+            return@LaunchedEffect
+        }
         if (activeStep is ProgramExecutionStep.Interval &&
             !activeStep.session.sets.shouldEndLoopAt(activeStep.currentSetIndex, loopId)
         ) {
@@ -411,16 +434,21 @@ fun ProgramExecutionScreen(
             return@LaunchedEffect
         }
         if (limit.startedAtMillis == null && limit.remainingMillis > 0) {
-            if (activeStep is ProgramExecutionStep.Executing && exerciseChange == null) {
+            if (limit.remainingMillis < limit.minutes * 60_000L ||
+                (activeStep is ProgramExecutionStep.Executing && exerciseChange == null)
+            ) {
                 loopLimits = loopLimits + (loopId to limit.start(now))
             }
             return@LaunchedEffect
         }
 
         delay(limit.timeLeft(now))
-        if (currentStep != activeStep) return@LaunchedEffect
+        if (currentStep != activeStep || isLoopPaused()) return@LaunchedEffect
         if (expiredLoop != loopId) soundPlayer.playSetComplete()
         expiredLoop = loopId
+        if ((activeStep is ProgramExecutionStep.StartInterval || exerciseChange != null) &&
+            runningSession != null && activeIndex != null && skipExpiredUpcoming(runningSession, activeIndex)
+        ) return@LaunchedEffect
         if (activeStep is ProgramExecutionStep.Interval &&
             activeStep.session.sets.shouldEndLoopAt(activeStep.currentSetIndex, loopId)
         ) {
@@ -464,7 +492,7 @@ fun ProgramExecutionScreen(
             },
             onDiscard = {
                 pendingResume = null
-                clearCheckpoint()
+                clearCheckpoint(close = false)
             },
         ) {
             Text(stringResource(R.string.program_resume_message))
@@ -524,7 +552,6 @@ fun ProgramExecutionScreen(
         else -> false
     }
 
-    val pauseHost = LocalPauseHost.current
     // The last saved set can be taken back from the bar.
     val undoSession = (currentStep as? ProgramExecutionStep.Executing)?.session ?: (currentStep as? ProgramExecutionStep.Interval)?.session
     val undoIndex = undoSession?.sets?.let { lastSavedIndex(it) } ?: -1
@@ -545,7 +572,12 @@ fun ProgramExecutionScreen(
                     canPause = pauseHost?.active != null,
                     onTogglePause = { pauseHost?.active?.let { it.value = !it.value } },
                     onMore = {
-                        if (currentStep is ProgramExecutionStep.Executing) showOptionsSheet = true else { leaveAsOptions = true; showLeaveSheet = true }
+                        if (currentStep is ProgramExecutionStep.Executing && exerciseChange == null) {
+                            showOptionsSheet = true
+                        } else {
+                            leaveAsOptions = true
+                            showLeaveSheet = true
+                        }
                     },
                     onUndo = undoLast?.let { undo -> { undo() } },
                     onOverview = { showNavigationSheet = true },
@@ -605,7 +637,11 @@ fun ProgramExecutionScreen(
                     ProgramChangeStep(
                         session = if (changeStep is ProgramExecutionStep.Executing) changeStep.session else (changeStep as ProgramExecutionStep.StartInterval).session,
                         nextExerciseIndex = change,
-                        onStart = { exerciseChange = null },
+                        onStart = {
+                            if (runningSession != null && activeIndex != null &&
+                                !skipExpiredUpcoming(runningSession, activeIndex)
+                            ) exerciseChange = null
+                        },
                     )
                 } else when (val step = currentStep) {
                     is ProgramExecutionStep.Confirm -> {
@@ -938,12 +974,16 @@ fun ProgramExecutionScreen(
                             soundPlayer = soundPlayer,
                             flashController = flashController,
                             isFlashEnabled = isFlashEnabled,
-                            isNavigationOpen = showNavigationSheet || showOptionsSheet || showExitConfirmDialog || showLeaveSheet,
+                            isNavigationOpen = workoutNavigationOpen(),
                             onComplete = {
-                                currentStep = ProgramExecutionStep.Executing(step.session, step.currentSetIndex)
+                                if (!skipExpiredUpcoming(step.session, step.currentSetIndex)) {
+                                    currentStep = ProgramExecutionStep.Executing(step.session, step.currentSetIndex)
+                                }
                             },
                             onSkip = {
-                                currentStep = ProgramExecutionStep.Executing(step.session, step.currentSetIndex)
+                                if (!skipExpiredUpcoming(step.session, step.currentSetIndex)) {
+                                    currentStep = ProgramExecutionStep.Executing(step.session, step.currentSetIndex)
+                                }
                             }
                         )
                     }
@@ -1024,7 +1064,7 @@ fun ProgramExecutionScreen(
                                         isFlashEnabled = isFlashEnabled,
                                         isIntervalSoundEnabled = isIsometricIntervalSoundEnabled,
                                         intervalSeconds = isometricIntervalSeconds,
-                                        isNavigationOpen = showNavigationSheet || showOptionsSheet || showExitConfirmDialog || showLeaveSheet,
+                                        isNavigationOpen = workoutNavigationOpen(),
                                         tapToStart = tapToStart,
                                         onSetComplete = completeSet,
                                         onAbort = {
@@ -1057,7 +1097,7 @@ fun ProgramExecutionScreen(
                                     flashController = flashController,
                                     isFlashEnabled = isFlashEnabled,
                                     isCountSoundEnabled = isDynamicCountSoundEnabled,
-                                    isNavigationOpen = showNavigationSheet || showOptionsSheet || showExitConfirmDialog || showLeaveSheet,
+                                    isNavigationOpen = workoutNavigationOpen(),
                                     onSetComplete = completeSet,
                                     onAbort = {
                                         currentStep = ProgramExecutionStep.Result(step.session)
@@ -1078,7 +1118,7 @@ fun ProgramExecutionScreen(
                                         isFlashEnabled = isFlashEnabled,
                                         isIntervalSoundEnabled = isIsometricIntervalSoundEnabled,
                                         intervalSeconds = isometricIntervalSeconds,
-                                        isNavigationOpen = showNavigationSheet || showOptionsSheet || showExitConfirmDialog || showLeaveSheet,
+                                        isNavigationOpen = workoutNavigationOpen(),
                                         tapToStart = tapToStart,
                                         onSetComplete = completeSet,
                                         onAbort = {
@@ -1111,7 +1151,7 @@ fun ProgramExecutionScreen(
                                         flashController = flashController,
                                         isFlashEnabled = isFlashEnabled,
                                         isCountSoundEnabled = isDynamicCountSoundEnabled,
-                                        isNavigationOpen = showNavigationSheet || showOptionsSheet || showExitConfirmDialog || showLeaveSheet,
+                                        isNavigationOpen = workoutNavigationOpen(),
                                         onSetComplete = completeSet,
                                         onAbort = {
                                             currentStep = ProgramExecutionStep.Result(step.session)
@@ -1135,7 +1175,7 @@ fun ProgramExecutionScreen(
                             soundPlayer = soundPlayer,
                             flashController = flashController,
                             isFlashEnabled = isFlashEnabled,
-                            isNavigationOpen = showNavigationSheet || showOptionsSheet || showExitConfirmDialog || showLeaveSheet,
+                            isNavigationOpen = workoutNavigationOpen(),
                             nextSetIndexOverride = nextPendingIndex(step.session.sets, step.currentSetIndex),
                             // Skipping a rest is the rest ending: no countdown between sets.
                             onComplete = {
@@ -1154,7 +1194,7 @@ fun ProgramExecutionScreen(
                                 if (!saving) {
                                     saving = true
                                     // The checkpoint goes only once the workout is saved; a failed save keeps the review open.
-                                    val save = saveProgramResults(viewModel, step.session, onSaved = ::clearCheckpoint)
+                                    val save = saveProgramResults(viewModel, step.session, onSaved = { clearCheckpoint() })
                                     scope.launch { saving = save.await() }
                                     onComplete(save)
                                 }

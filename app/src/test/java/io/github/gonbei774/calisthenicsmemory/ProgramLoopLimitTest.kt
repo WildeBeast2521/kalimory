@@ -6,6 +6,7 @@ import io.github.gonbei774.calisthenicsmemory.data.ProgramWorkoutSet
 import io.github.gonbei774.calisthenicsmemory.data.endLoop
 import io.github.gonbei774.calisthenicsmemory.data.shouldEndLoopAt
 import io.github.gonbei774.calisthenicsmemory.data.afterSet
+import io.github.gonbei774.calisthenicsmemory.data.canSkipAtLoopCutoff
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -33,6 +34,19 @@ class ProgramLoopLimitTest {
         )
         assertFalse(sets.shouldEndLoopAt(0, loopId = 1))
         assertTrue(sets.shouldEndLoopAt(1, loopId = 1))
+        assertTrue(sets.canSkipAtLoopCutoff(0))
+        assertFalse(sets.canSkipAtLoopCutoff(1))
+        assertTrue(sets.canSkipAtLoopCutoff(2))
+    }
+
+    @Test
+    fun manualSkipOfTheFirstSideStillAllowsTheSecondSide() {
+        val sets = listOf(
+            ProgramWorkoutSet(0, 1, "Right", 8, isSkipped = true, intervalSeconds = 15, loopId = 1),
+            ProgramWorkoutSet(0, 1, "Left", 8, intervalSeconds = 15, loopId = 1),
+        )
+        assertFalse(sets.shouldEndLoopAt(0, loopId = 1))
+        assertFalse(sets.canSkipAtLoopCutoff(1))
     }
 
     @Test

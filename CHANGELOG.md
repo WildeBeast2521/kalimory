@@ -10,10 +10,6 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ## [Unreleased]
 
-### Added
-
-- Set an optional time limit on a program loop before starting a workout. ([#480](https://github.com/WildeBeast2521/kalimory/pull/480))
-
 ## [1.6.0] - 2026-12-25
 
 ### Added
@@ -23,6 +19,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 - Persian (فارسی), for the whole app and the exercise catalogue. ([#473](https://github.com/WildeBeast2521/kalimory/pull/473))
 - Replace an exercise in a program without losing its place, sets or rest. ([#474](https://github.com/WildeBeast2521/kalimory/pull/474))
 - Suggested targets in a program: choose Suggested on its start screen to see what to aim for and why. ([#475](https://github.com/WildeBeast2521/kalimory/pull/475))
+- Set an optional time limit on a program loop before starting a workout. ([#480](https://github.com/WildeBeast2521/kalimory/pull/480))
 - Contrast and Reduce motion in Settings › Look. ([#472](https://github.com/WildeBeast2521/kalimory/pull/472))
 - Choose how reps are counted before you start: Tap, Timer, or Simple, which counts nothing. ([#472](https://github.com/WildeBeast2521/kalimory/pull/472))
 - During a workout you can undo the last set, turn the sound off, and see a personal best as you set it. ([#472](https://github.com/WildeBeast2521/kalimory/pull/472))
