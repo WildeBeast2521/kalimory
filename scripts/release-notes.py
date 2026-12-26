@@ -8,7 +8,8 @@
 The text is the version's block exactly as CHANGELOG.md has it: the `## [x.y.z] - YYYY-MM-DD`
 heading, its sections and its link definition, so the heading links to the comparison with the
 version before it. Then comes .github/release-notes-template.md's footer: how to verify the APK,
-with the certificate from .github/release-certificate.sha256. Nothing else goes on the release page.
+with the certificate from .github/release-certificate.sha256. A published release may also carry an
+introduction written by hand above that heading; --check-published and --sync leave it as it is.
 
 The two release modes use the gh CLI (GH_TOKEN in CI). Drafts are left alone; the release workflow
 writes theirs.
@@ -56,6 +57,12 @@ def normalise(text: str) -> str:
     return "\n".join(line.rstrip() for line in text.replace("\r\n", "\n").strip().split("\n"))
 
 
+def with_intro(body: str, version: str, text: str) -> str:
+    """[text] under whatever [body] has above the version's heading."""
+    heading = re.search(rf"^## \[{re.escape(version)}\]", body, re.MULTILINE)
+    return (body[:heading.start()] if heading else "") + text
+
+
 def published():
     out = subprocess.run(["gh", "api", "--paginate", f"repos/{REPO}/releases?per_page=100"],
                          check=True, capture_output=True, text=True).stdout
@@ -65,8 +72,10 @@ def published():
 
 def drifted():
     for release in published():
-        expected = notes(release["tag_name"][1:])
-        if normalise(release["body"] or "") != normalise(expected):
+        version = release["tag_name"][1:]
+        body = release["body"] or ""
+        expected = with_intro(body, version, notes(version))
+        if normalise(body) != normalise(expected):
             yield release["tag_name"], expected
 
 
