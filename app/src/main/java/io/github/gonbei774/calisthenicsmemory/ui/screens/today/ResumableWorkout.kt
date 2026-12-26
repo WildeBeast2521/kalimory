@@ -39,13 +39,13 @@ data class ResumeSources(
 ) {
     companion object {
         /** Reads the files and preferences; call off the main thread. Unreadable slots count as empty. */
-        fun load(context: Context): ResumeSources {
+        suspend fun load(context: Context): ResumeSources {
             val directory = context.filesDir
             val saved = SavedWorkoutState(context)
             val interval = WorkoutCheckpointStore(File(directory, INTERVAL_CHECKPOINT_FILE)).load()
             return ResumeSources(
                 single = SingleSessionCheckpoint.file(directory).load(),
-                program = ProgramSessionCheckpointStore(File(directory, ProgramSessionCheckpointStore.FILE_NAME)).load(),
+                program = ProgramSessionCheckpointStore(File(directory, ProgramSessionCheckpointStore.FILE_NAME)).loadOrdered(),
                 savedProgramId = saved.getSavedProgramId(),
                 savedProgramAtWallMillis = saved.getSavedAt(),
                 interval = (interval as? WorkoutCheckpointStore.LoadResult.Found)?.checkpoint,

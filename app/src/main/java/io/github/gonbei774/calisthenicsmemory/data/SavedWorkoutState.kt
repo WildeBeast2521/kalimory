@@ -24,7 +24,8 @@ class SavedWorkoutState(context: Context) {
         sets: List<ProgramWorkoutSet>,
         comment: String,
         startedAtWallMillis: Long? = null,
-        exerciseIds: List<Long>? = null
+        exerciseIds: List<Long>? = null,
+        loopLimits: Map<Long, ProgramLoopLimit> = emptyMap()
     ) {
         val setsJson = json.encodeToString(sets)
         prefs.edit {
@@ -35,6 +36,7 @@ class SavedWorkoutState(context: Context) {
             putLong(KEY_SAVED_AT, System.currentTimeMillis())
             if (startedAtWallMillis != null) putLong(KEY_STARTED_AT, startedAtWallMillis) else remove(KEY_STARTED_AT)
             putString(KEY_EXERCISE_IDS, exerciseIds?.joinToString(","))
+            putString(KEY_LOOP_LIMITS, json.encodeToString(loopLimits))
         }
     }
 
@@ -79,6 +81,11 @@ class SavedWorkoutState(context: Context) {
     fun getExerciseIds(): List<Long>? =
         prefs.getString(KEY_EXERCISE_IDS, null)?.split(",")?.mapNotNull { it.toLongOrNull() }
 
+    fun getLoopLimits(): Map<Long, ProgramLoopLimit> =
+        prefs.getString(KEY_LOOP_LIMITS, null)?.let {
+            runCatching { json.decodeFromString<Map<Long, ProgramLoopLimit>>(it) }.getOrNull()
+        }.orEmpty()
+
     fun clear() {
         prefs.edit { clear() }
     }
@@ -91,6 +98,7 @@ class SavedWorkoutState(context: Context) {
         private const val KEY_COMMENT = "comment"
         private const val KEY_SAVED_AT = "saved_at"
         private const val KEY_STARTED_AT = "started_at"
+        private const val KEY_LOOP_LIMITS = "loop_limits"
         private const val KEY_EXERCISE_IDS = "exercise_ids"
     }
 }

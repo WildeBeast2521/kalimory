@@ -1368,4 +1368,6 @@
     <string name="program_next_step_added">به حرکت‌های شما هم اضافه می‌شود.</string>
     <string name="program_next_step_today">فقط برای امروز</string>
     <string name="program_next_step_program">از این پس در برنامه</string>
+    <string name="program_loop_time_limit">محدودیت زمانی چرخه</string>
+    <string name="program_loop_time_up">زمان چرخه تمام شد</string>
 </resources>

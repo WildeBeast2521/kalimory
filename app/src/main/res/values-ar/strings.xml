@@ -1473,4 +1473,6 @@
     <string name="reduce_motion_system_off">الرسوم المتحركة متوقفة في هاتفك، لذا يبقى Kalimory ثابتًا. تحقّق من خيار إزالة الرسوم المتحركة وموفّر البطارية في إعدادات الهاتف.</string>
     <string name="spoken_cues_test">اختبار الصوت</string>
     <string name="settings_cue_test">اختبار</string>
+    <string name="program_loop_time_limit">الحد الزمني للجولة المتكررة</string>
+    <string name="program_loop_time_up">انتهى وقت الجولة المتكررة</string>
 </resources>

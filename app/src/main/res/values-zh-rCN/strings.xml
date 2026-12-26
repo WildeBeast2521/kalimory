@@ -1329,4 +1329,6 @@
     <string name="reduce_motion_system_off">手机已关闭动画，因此 Kalimory 保持静止。请在手机设置中检查“移除动画”和省电模式。</string>
     <string name="spoken_cues_test">测试语音</string>
     <string name="settings_cue_test">测试</string>
+    <string name="program_loop_time_limit">循环时限</string>
+    <string name="program_loop_time_up">循环时间已到</string>
 </resources>

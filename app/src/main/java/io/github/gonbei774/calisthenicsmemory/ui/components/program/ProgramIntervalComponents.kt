@@ -82,10 +82,14 @@ internal fun ProgramStartIntervalStep(
             if (isFlashEnabled) {
                 launch { flashController.flashComplete() }
             }
-            launch {
-                delay(300L)
-                onComplete()
-            }
+        }
+    }
+    val complete by rememberUpdatedState(onComplete)
+    val navigationOpen by rememberUpdatedState(isNavigationOpen)
+    LaunchedEffect(finished, effectivelyPaused) {
+        if (finished && !effectivelyPaused) {
+            delay(300L)
+            if (!isPaused && !navigationOpen) complete()
         }
     }
     val remainingMillis = totalMillis - stopwatch.elapsedMillis
@@ -168,10 +172,14 @@ internal fun ProgramIntervalStep(
             if (isFlashEnabled) {
                 launch { flashController.flashComplete() }
             }
-            launch {
-                delay(300L)
-                onComplete()
-            }
+        }
+    }
+    val complete by rememberUpdatedState(onComplete)
+    val navigationOpen by rememberUpdatedState(isNavigationOpen)
+    LaunchedEffect(finished, effectivelyRunning) {
+        if (finished && effectivelyRunning) {
+            delay(300L)
+            if (isRunning && !navigationOpen) complete()
         }
     }
     val remainingMillis = totalInterval * 1_000L + extraMillis - stopwatch.elapsedMillis

@@ -1406,4 +1406,6 @@
     <string name="reduce_motion_system_off">Tu teléfono tiene las animaciones desactivadas, así que Kalimory no se mueve. Revisa Quitar animaciones y el ahorro de batería en los ajustes del teléfono.</string>
     <string name="spoken_cues_test">Probar voz</string>
     <string name="settings_cue_test">Probar</string>
+    <string name="program_loop_time_limit">Límite de tiempo del circuito</string>
+    <string name="program_loop_time_up">Se acabó el tiempo del circuito</string>
 </resources>

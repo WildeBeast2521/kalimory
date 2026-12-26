@@ -1370,4 +1370,6 @@
     <string name="reduce_motion_system_off">Your phone has animations turned off, so Kalimory holds still. Check Remove animations and Battery saver in the phone’s settings.</string>
     <string name="spoken_cues_test">Test voice</string>
     <string name="settings_cue_test">Test</string>
+    <string name="program_loop_time_limit">Loop time limit</string>
+    <string name="program_loop_time_up">Loop time is up</string>
 </resources>

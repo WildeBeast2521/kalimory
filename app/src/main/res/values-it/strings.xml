@@ -1411,4 +1411,6 @@
     <string name="reduce_motion_system_off">Sul telefono le animazioni sono disattivate, quindi Kalimory resta fermo. Controlla Rimuovi animazioni e il risparmio energetico nelle impostazioni del telefono.</string>
     <string name="spoken_cues_test">Prova la voce</string>
     <string name="settings_cue_test">Prova</string>
+    <string name="program_loop_time_limit">Limite di tempo del circuito</string>
+    <string name="program_loop_time_up">Tempo del circuito scaduto</string>
 </resources>

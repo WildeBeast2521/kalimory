@@ -1364,4 +1364,6 @@
     <string name="reduce_motion_system_off">Auf deinem Telefon sind Animationen ausgeschaltet, deshalb bleibt Kalimory still. Prüfe in den Telefoneinstellungen „Animationen entfernen“ und den Energiesparmodus.</string>
     <string name="spoken_cues_test">Stimme testen</string>
     <string name="settings_cue_test">Testen</string>
+    <string name="program_loop_time_limit">Zeitlimit für die Schleife</string>
+    <string name="program_loop_time_up">Zeitlimit erreicht</string>
 </resources>

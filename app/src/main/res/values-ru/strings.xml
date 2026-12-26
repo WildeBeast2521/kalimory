@@ -1391,4 +1391,6 @@
     <string name="reduce_motion_system_off">На телефоне отключена анимация, поэтому Kalimory ничего не двигает. Проверьте в настройках телефона «Удалить анимацию» и режим энергосбережения.</string>
     <string name="spoken_cues_test">Проверить голос</string>
     <string name="settings_cue_test">Проверить</string>
+    <string name="program_loop_time_limit">Лимит времени цикла</string>
+    <string name="program_loop_time_up">Время цикла истекло</string>
 </resources>
