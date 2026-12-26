@@ -10,6 +10,10 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ## [Unreleased]
 
+### Added
+
+- Set an optional time limit on a program loop before starting a workout. ([#480](https://github.com/WildeBeast2521/kalimory/pull/480))
+
 ## [1.6.0] - 2026-12-25
 
 ### Added

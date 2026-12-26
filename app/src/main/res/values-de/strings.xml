@@ -1366,6 +1366,4 @@
     <string name="settings_cue_test">Testen</string>
     <string name="program_loop_time_limit">Zeitlimit für die Schleife</string>
     <string name="program_loop_time_up">Zeitlimit erreicht</string>
-    <string name="program_loop_end">Schleife beenden</string>
-    <string name="program_loop_dismiss">Aktuellen Satz beenden</string>
 </resources>

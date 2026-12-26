@@ -7,11 +7,12 @@ import io.github.gonbei774.calisthenicsmemory.data.resumeIndex
 import io.github.gonbei774.calisthenicsmemory.data.lastSavedIndex
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.delay
+import io.github.gonbei774.calisthenicsmemory.workout.MonotonicClock
+import io.github.gonbei774.calisthenicsmemory.data.shouldEndLoopAt
 import io.github.gonbei774.calisthenicsmemory.data.ProgramLoopLimit
 import io.github.gonbei774.calisthenicsmemory.data.endLoop
 import io.github.gonbei774.calisthenicsmemory.ui.design.haptics.HapticCue
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.rememberBuzzer
-import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalConfirmDialog
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalResumeDialog
 import io.github.gonbei774.calisthenicsmemory.util.exercisesToResume
 import io.github.gonbei774.calisthenicsmemory.util.fitsPlan
@@ -122,6 +123,7 @@ fun ProgramExecutionScreen(
         isLoading = false
     }
 
+    val loopClock = MonotonicClock.SYSTEM
     var loopLimits by remember(programId) { mutableStateOf(emptyMap<Long, ProgramLoopLimit>()) }
     var session by remember { mutableStateOf<ProgramExecutionSession?>(null) }
     val history by viewModel.history.collectAsState()
@@ -225,6 +227,11 @@ fun ProgramExecutionScreen(
         }
     }
 
+    fun pausedLoopLimits(): Map<Long, ProgramLoopLimit> {
+        val now = loopClock.nowMillis()
+        return loopLimits.mapValues { (_, limit) -> limit.pause(now) }
+    }
+
     // Checkpoint on every step after the start (the result screen keeps the unrecorded sets).
     LaunchedEffect(currentStep, loopLimits) {
         val step = currentStep
@@ -238,25 +245,30 @@ fun ProgramExecutionScreen(
         if (stepSession.startedAtWallMillis == null && !atResult) {
             stepSession.startedAtWallMillis = System.currentTimeMillis()
         }
-        val checkpoint = ProgramSessionCheckpoint(
-            programId = programId,
-            currentSetIndex = index.coerceIn(0, (stepSession.sets.size - 1).coerceAtLeast(0)),
-            atResult = atResult,
-            // copy() snapshots the mutable set fields as they are now
-            sets = stepSession.sets.map { it.copy() },
-            comment = stepSession.comment,
-            savedAtWallMillis = System.currentTimeMillis(),
-            startedAtWallMillis = stepSession.startedAtWallMillis,
-            exerciseIds = stepSession.exercises.map { it.second.id },
-            loopLimits = loopLimits
-        )
-        checkpointWriter.execute {
-            try {
-                checkpointStore.save(checkpoint)
-            } catch (e: java.io.IOException) {
-                android.util.Log.e("ProgramCheckpoint", "Could not save the program checkpoint", e)
+        do {
+            val checkpoint = ProgramSessionCheckpoint(
+                programId = programId,
+                currentSetIndex = index.coerceIn(0, (stepSession.sets.size - 1).coerceAtLeast(0)),
+                atResult = atResult,
+                // copy() snapshots the mutable set fields as they are now
+                sets = stepSession.sets.map { it.copy() },
+                comment = stepSession.comment,
+                savedAtWallMillis = System.currentTimeMillis(),
+                startedAtWallMillis = stepSession.startedAtWallMillis,
+                exerciseIds = stepSession.exercises.map { it.second.id },
+                loopLimits = pausedLoopLimits()
+            )
+            checkpointWriter.execute {
+                try {
+                    checkpointStore.save(checkpoint)
+                } catch (e: java.io.IOException) {
+                    android.util.Log.e("ProgramCheckpoint", "Could not save the program checkpoint", e)
+                }
             }
-        }
+            val activeLimit = loopLimits.values.firstOrNull { it.startedAtMillis != null }
+            if (atResult || activeLimit == null || activeLimit.timeLeft(loopClock.nowMillis()) == 0L) break
+            delay(1_000L)
+        } while (true)
     }
 
     val soundPlayer = remember { SoundPlayer(context) }
@@ -342,23 +354,21 @@ fun ProgramExecutionScreen(
     // shortcut: gone after the process dies, so a workout resumed then keeps the raised targets.
     val raisedTargets = remember { mutableMapOf<Int, Map<Int, Int>>() }
     // Moves to whatever afterSet() decided: a rest, the start countdown, the next set or the result.
-    fun follow(session: ProgramExecutionSession, next: AfterSet?) {
-        val finished = when (val cs = currentStep) {
-            is ProgramExecutionStep.Executing -> session.sets.getOrNull(cs.currentSetIndex)
-            is ProgramExecutionStep.Interval -> session.sets.getOrNull(cs.currentSetIndex)
-            is ProgramExecutionStep.StartInterval -> session.sets.getOrNull(cs.currentSetIndex)
+    fun follow(session: ProgramExecutionSession, next: AfterSet) {
+        val index = when (val step = currentStep) {
+            is ProgramExecutionStep.Executing -> step.currentSetIndex
+            is ProgramExecutionStep.Interval -> step.currentSetIndex
             else -> null
         }
+        val finished = index?.let { session.sets.getOrNull(it) }
         val loopId = finished?.loopId
-        val limit = loopLimits[loopId]
-        val after = if (loopId != null && (next == null || limit?.hasExpired(System.currentTimeMillis()) == true)) {
-            session.sets.endLoop(loopId, startCountdownSeconds)
-        } else if (limit != null && next != null && next.kind == AfterSet.Kind.REST &&
-            nextPendingIndex(session.sets, next.index)?.let { session.sets[it].loopId } != loopId
+        val after = if (index != null && loopId != null &&
+            loopLimits[loopId]?.timeLeft(loopClock.nowMillis()) == 0L &&
+            session.sets.shouldEndLoopAt(index, loopId)
         ) {
-            afterSet(session.sets, next.index, next.redoMode, startCountdownSeconds, restDone = true)
+            session.sets.endLoop(loopId, startCountdownSeconds)
         } else {
-            next ?: return
+            next
         }
         isRedoMode = after.redoMode
         val upcoming = session.sets.getOrNull(after.index)
@@ -388,33 +398,35 @@ fun ProgramExecutionScreen(
     val activeLoop = activeIndex?.let { runningSession?.sets?.getOrNull(it)?.loopId }
     val activeLimit = loopLimits[activeLoop]
     var expiredLoop by remember { mutableStateOf<Long?>(null) }
-    var acknowledgedLoop by remember { mutableStateOf<Long?>(null) }
-    LaunchedEffect(activeLoop, activeLimit, activeStep is ProgramExecutionStep.Executing, exerciseChange) {
+    LaunchedEffect(activeLoop, activeLimit, activeStep, exerciseChange) {
+        val now = loopClock.nowMillis()
+        loopLimits.entries.firstOrNull { (id, limit) -> id != activeLoop && limit.startedAtMillis != null }
+            ?.let { (id, limit) -> loopLimits = loopLimits + (id to limit.pause(now)) }
         val loopId = activeLoop ?: return@LaunchedEffect
         val limit = activeLimit ?: return@LaunchedEffect
-        val now = System.currentTimeMillis()
-        val deadline = limit.endsAtMillis
-        if (deadline == null) {
+        if (activeStep is ProgramExecutionStep.Interval &&
+            !activeStep.session.sets.shouldEndLoopAt(activeStep.currentSetIndex, loopId)
+        ) {
+            if (limit.startedAtMillis != null) loopLimits = loopLimits + (loopId to limit.pause(now))
+            return@LaunchedEffect
+        }
+        if (limit.startedAtMillis == null && limit.remainingMillis > 0) {
             if (activeStep is ProgramExecutionStep.Executing && exerciseChange == null) {
                 loopLimits = loopLimits + (loopId to limit.start(now))
             }
-        } else {
-            delay((deadline - now).coerceAtLeast(0))
-            if (expiredLoop != loopId && acknowledgedLoop != loopId) soundPlayer.playSetComplete()
-            expiredLoop = loopId
+            return@LaunchedEffect
         }
-    }
-    if (activeLoop != null && activeLoop == expiredLoop && activeLoop != acknowledgedLoop) {
-        KalConfirmDialog(
-            title = stringResource(R.string.program_loop_time_up),
-            confirmLabel = stringResource(R.string.program_loop_end),
-            dismissLabel = stringResource(R.string.program_loop_dismiss),
-            onConfirm = {
-                acknowledgedLoop = activeLoop
-                runningSession?.let { follow(it, next = null) }
-            },
-            onDismiss = { acknowledgedLoop = activeLoop },
-        )
+
+        delay(limit.timeLeft(now))
+        if (currentStep != activeStep) return@LaunchedEffect
+        if (expiredLoop != loopId) soundPlayer.playSetComplete()
+        expiredLoop = loopId
+        if (activeStep is ProgramExecutionStep.Interval &&
+            activeStep.session.sets.shouldEndLoopAt(activeStep.currentSetIndex, loopId)
+        ) {
+            val sets = activeStep.session.sets
+            follow(activeStep.session, afterSet(sets, activeStep.currentSetIndex, isRedoMode, startCountdownSeconds, restDone = true))
+        }
     }
 
     BackHandler {
@@ -487,7 +499,7 @@ fun ProgramExecutionScreen(
                                 comment = saveSession.comment,
                                 startedAtWallMillis = saveSession.startedAtWallMillis,
                                 exerciseIds = saveSession.exercises.map { it.second.id },
-                                loopLimits = loopLimits
+                                loopLimits = pausedLoopLimits()
                             )
                         }
                         pendingSaveSession = null
@@ -548,15 +560,24 @@ fun ProgramExecutionScreen(
     ) {
     Scaffold(
         topBar = {
-            KalTopBar(title = program?.name ?: stringResource(R.string.program_list_title), onBack = {
-                    when (currentStep) {
-                        is ProgramExecutionStep.Confirm -> onNavigateBack()
-                        is ProgramExecutionStep.StartInterval,
-                        is ProgramExecutionStep.Executing,
-                        is ProgramExecutionStep.Interval -> { leaveAsOptions = false; showLeaveSheet = true }
-                        else -> showExitConfirmDialog = true
-                    }
-                })
+            Column {
+                KalTopBar(title = program?.name ?: stringResource(R.string.program_list_title), onBack = {
+                        when (currentStep) {
+                            is ProgramExecutionStep.Confirm -> onNavigateBack()
+                            is ProgramExecutionStep.StartInterval,
+                            is ProgramExecutionStep.Executing,
+                            is ProgramExecutionStep.Interval -> { leaveAsOptions = false; showLeaveSheet = true }
+                            else -> showExitConfirmDialog = true
+                        }
+                    })
+                if (activeLoop != null && activeLoop == expiredLoop && activeStep is ProgramExecutionStep.Executing) {
+                    Text(
+                        stringResource(R.string.program_loop_time_up),
+                        modifier = Modifier.padding(horizontal = Spacing.l, vertical = Spacing.s),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+            }
         }
     ) { paddingValues ->
         Box(
@@ -1498,7 +1519,7 @@ fun ProgramExecutionScreen(
                         comment = navSession.comment,
                         startedAtWallMillis = navSession.startedAtWallMillis,
                         exerciseIds = navSession.exercises.map { it.second.id },
-                        loopLimits = loopLimits,
+                        loopLimits = pausedLoopLimits(),
                     )
                     showNavigationSheet = false
                     clearCheckpoint()

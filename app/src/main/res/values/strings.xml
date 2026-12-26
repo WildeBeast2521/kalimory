@@ -1372,6 +1372,4 @@
     <string name="settings_cue_test">Test</string>
     <string name="program_loop_time_limit">Loop time limit</string>
     <string name="program_loop_time_up">Loop time is up</string>
-    <string name="program_loop_end">End loop</string>
-    <string name="program_loop_dismiss">Finish current set</string>
 </resources>

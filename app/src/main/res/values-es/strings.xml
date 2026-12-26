@@ -1408,6 +1408,4 @@
     <string name="settings_cue_test">Probar</string>
     <string name="program_loop_time_limit">Límite de tiempo del circuito</string>
     <string name="program_loop_time_up">Se acabó el tiempo del circuito</string>
-    <string name="program_loop_end">Terminar circuito</string>
-    <string name="program_loop_dismiss">Terminar la serie actual</string>
 </resources>

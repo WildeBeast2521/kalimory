@@ -1475,6 +1475,4 @@
     <string name="settings_cue_test">اختبار</string>
     <string name="program_loop_time_limit">الحد الزمني للجولة المتكررة</string>
     <string name="program_loop_time_up">انتهى وقت الجولة المتكررة</string>
-    <string name="program_loop_end">إنهاء التكرار</string>
-    <string name="program_loop_dismiss">إكمال المجموعة الحالية</string>
 </resources>

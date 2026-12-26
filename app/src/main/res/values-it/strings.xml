@@ -1413,6 +1413,4 @@
     <string name="settings_cue_test">Prova</string>
     <string name="program_loop_time_limit">Limite di tempo del circuito</string>
     <string name="program_loop_time_up">Tempo del circuito scaduto</string>
-    <string name="program_loop_end">Termina circuito</string>
-    <string name="program_loop_dismiss">Completa la serie corrente</string>
 </resources>

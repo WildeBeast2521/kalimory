@@ -1331,6 +1331,4 @@
     <string name="settings_cue_test">测试</string>
     <string name="program_loop_time_limit">循环时限</string>
     <string name="program_loop_time_up">循环时间已到</string>
-    <string name="program_loop_end">结束循环</string>
-    <string name="program_loop_dismiss">完成当前组</string>
 </resources>

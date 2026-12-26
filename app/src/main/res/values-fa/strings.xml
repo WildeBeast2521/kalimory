@@ -1370,6 +1370,4 @@
     <string name="program_next_step_program">از این پس در برنامه</string>
     <string name="program_loop_time_limit">محدودیت زمانی چرخه</string>
     <string name="program_loop_time_up">زمان چرخه تمام شد</string>
-    <string name="program_loop_end">پایان چرخه</string>
-    <string name="program_loop_dismiss">تکمیل ست فعلی</string>
 </resources>

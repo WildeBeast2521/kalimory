@@ -1408,6 +1408,4 @@
     <string name="settings_cue_test">Tester</string>
     <string name="program_loop_time_limit">Durée maximale du circuit</string>
     <string name="program_loop_time_up">Le temps du circuit est écoulé</string>
-    <string name="program_loop_end">Terminer le circuit</string>
-    <string name="program_loop_dismiss">Finir la série en cours</string>
 </resources>

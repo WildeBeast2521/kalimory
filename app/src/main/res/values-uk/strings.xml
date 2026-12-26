@@ -1396,6 +1396,4 @@
     <string name="settings_cue_test">Перевірити</string>
     <string name="program_loop_time_limit">Обмеження часу циклу</string>
     <string name="program_loop_time_up">Час циклу вичерпано</string>
-    <string name="program_loop_end">Завершити цикл</string>
-    <string name="program_loop_dismiss">Закінчити поточний підхід</string>
 </resources>
