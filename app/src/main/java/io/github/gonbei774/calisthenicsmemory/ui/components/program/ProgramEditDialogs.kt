@@ -209,7 +209,7 @@ fun LoopSettingsDialog(
     var restBetweenRounds by remember(loop) { mutableStateOf(loop?.restBetweenRounds?.toString() ?: "60") }
 
     // A form collects input, so it is a sheet (docs/ux.md).
-    KalSheet(onDismiss = onDismiss, title = stringResource(if (superset) R.string.superset_settings else R.string.loop_settings)) {
+    KalSheet(onDismiss = onDismiss, title = stringResource(if (superset) R.string.superset_settings else R.string.loop_settings), scrolls = true) {
         Column(Modifier.keyboardInsets(), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
                 LabelledNumberStepper(
                     label = stringResource(if (superset) R.string.superset_sets_label else R.string.loop_rounds),

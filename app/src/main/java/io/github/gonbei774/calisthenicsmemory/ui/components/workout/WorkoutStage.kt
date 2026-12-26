@@ -1,5 +1,16 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.workout
 
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.WindowInsets
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalRollingNumber
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalIconButton
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalTopBar
+import androidx.compose.ui.unit.toSize
+import androidx.compose.material3.Scaffold
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.ui.res.pluralStringResource
 import io.github.gonbei774.calisthenicsmemory.ui.navigation.sharedAcross
 import android.graphics.Rect
@@ -56,6 +67,10 @@ import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -65,7 +80,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.unitFor
-import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalRollingNumber
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.NumeralRole
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.TransformOrigin
@@ -104,107 +118,166 @@ val LocalContextRoom = compositionLocalOf { Dp.Unspecified }
 /** True while the "how many more could you have done?" setting is on, so a tall phone keeps its room. */
 val LocalEffortAsked = staticCompositionLocalOf { false }
 
+/** True where the controls take less height, so that the dial gets it: every stage but a tall upright one. */
+val LocalCompactStage = compositionLocalOf { false }
+
+/** The way back, for a stage whose screen shows no top bar: the arrow then stands beside the exercise. */
+val LocalWorkoutBack = compositionLocalOf<(() -> Unit)?> { null }
+
+/**
+ * A workout screen's frame. While its stage is [running] in a short, wide window or over a half-open fold, the
+ * top bar's height goes to the dial and the stage shows the way back itself.
+ */
+@Composable
+fun WorkoutScaffold(
+    title: String,
+    onBack: () -> Unit,
+    running: Boolean = true,
+    /** One line about the workout, kept in sight also where the title bar is left out. */
+    notice: String? = null,
+    content: @Composable (PaddingValues) -> Unit,
+) {
+    val window = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.toSize().toDpSize() }
+    val bare = running && (rememberTabletopFold() != null || window.height < 480.dp && window.width > window.height)
+    CompositionLocalProvider(LocalWorkoutBack provides onBack.takeIf { bare }) {
+        val topBar: @Composable () -> Unit = {
+            Column {
+                if (!bare) KalTopBar(title = title, onBack = onBack)
+                if (notice != null) {
+                    val inset = if (bare) Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)) else Modifier
+                    Text(notice, inset.padding(horizontal = KalSpace.m, vertical = KalSpace.xs), style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+        }
+        Scaffold(topBar = topBar, content = content)
+    }
+}
+
 /** How much of the stage the hero zone has, so a dial never grows past it. */
 val LocalHeroHeight = compositionLocalOf { Dp.Unspecified }
 
 /**
  * The frame of every workout phase (docs/ux.md): a context zone with the exercise, the set and the
  * cairn; a hero zone with the one big number or dial; an action zone with every control. Landscape phones
- * (under 480 dp high) get two panes, with the actions on the end side.
+ * (under 480 dp high) get two panes: the dial has the whole height of the first, the rest stands in the other.
  */
 @Composable
 fun WorkoutStage(
     modifier: Modifier = Modifier,
-    context: @Composable ColumnScope.() -> Unit,
+    /** Null where there is nothing to say, so no room is kept for it. */
+    context: (@Composable ColumnScope.() -> Unit)?,
     hero: @Composable BoxScope.() -> Unit,
     actions: @Composable ColumnScope.() -> Unit,
+    fold: Rect? = rememberTabletopFold(),
 ) {
     // Turning the phone lays the zones out afresh. They are moved, not rebuilt, so a typed value,
     // the warm-up choice or an open sheet survives the turn.
     val latestContext by rememberUpdatedState(context)
     val latestHero by rememberUpdatedState(hero)
     val latestActions by rememberUpdatedState(actions)
-    val movedContext = remember { movableContentWithReceiverOf<ColumnScope> { latestContext() } }
+    val movedContext = remember { movableContentWithReceiverOf<ColumnScope> { latestContext?.invoke(this) } }
     val movedHero = remember { movableContentWithReceiverOf<BoxScope> { latestHero(); EntryNumber() } }
     val movedActions = remember { movableContentWithReceiverOf<ColumnScope> { latestActions() } }
-    BoxWithConstraints(modifier.fillMaxSize().padding(horizontal = KalSpace.m, vertical = KalSpace.xs)) {
+    BoxWithConstraints(modifier.fillMaxSize().padding(start = KalSpace.m, end = KalSpace.m, bottom = KalSpace.xs)) {
         val stageWidth = maxWidth
         val landscape = maxHeight < 480.dp && maxWidth > maxHeight
-        val fold = rememberTabletopFold()
         var stageTop by remember { mutableFloatStateOf(0f) }
+        val header: @Composable () -> Unit = { StageContext(movedContext) }
         if (fold != null) {
-            // A foldable half open on a table: the dial and number above the hinge, the controls on the table.
+            // A foldable half open on a table: the dial or number above the hinge, all the rest on the table.
             val density = LocalDensity.current
             val panes = with(density) { tabletopPanes(stageTop, maxHeight.toPx(), fold.top.toFloat(), fold.bottom.toFloat()) }
-            Column(Modifier.fillMaxSize().onGloballyPositioned { stageTop = it.positionInWindow().y }, horizontalAlignment = Alignment.CenterHorizontally) {
-                Column(Modifier.height(with(density) { panes.first.toDp() }).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                    movedContext()
-                    BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                        CompositionLocalProvider(LocalHeroHeight provides maxHeight) { movedHero() }
-                    }
-                }
+            Column(Modifier.fillMaxSize().onGloballyPositioned { stageTop = it.positionInWindow().y }) {
+                HeroPane(Modifier.height(with(density) { panes.first.toDp() }), compact = true, movedHero)
                 // Nothing is drawn across the hinge itself.
                 Spacer(Modifier.height(with(density) { panes.second.toDp() }))
-                Column(Modifier.weight(1f).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center, content = { movedActions() })
+                ControlsPane(Modifier.weight(1f), header, movedActions)
             }
         } else if (landscape) {
-            // At large text the name would leave the dial no height, so it heads the scrolling column instead.
-            val crowded = isLargeFontScale()
+            // The panel a set is entered in needs the controls' whole pane, and the number less than a dial does.
+            val entering = setEntryOpen()
             Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(KalSpace.m)) {
                 Column(Modifier.weight(1f).fillMaxHeight()) {
-                    if (!crowded) movedContext()
-                    BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                        CompositionLocalProvider(LocalHeroHeight provides maxHeight) { movedHero() }
-                    }
+                    if (entering) header()
+                    HeroPane(Modifier.weight(1f), compact = true, movedHero)
                 }
-                // A short window at large text has more controls than height: the column scrolls, and starts at
-                // its end so the main button is always on screen.
-                Box(Modifier.width(stageWidth * 0.4f).fillMaxHeight(), contentAlignment = Alignment.BottomCenter) {
-                    Column(
-                        Modifier.fillMaxWidth().verticalScroll(rememberScrollState(), reverseScrolling = true),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(KalSpace.xs),
-                    ) {
-                        if (crowded) movedContext()
-                        CompositionLocalProvider(LocalActionsScroll provides true) { movedActions() }
-                    }
-                }
+                ControlsPane(Modifier.width(stageWidth * 0.4f).fillMaxHeight(), if (entering) null else header, movedActions)
             }
         } else {
             // At normal text each zone keeps its height from phase to phase, so the dial and the main button
             // stay put. Elsewhere the hero takes what the other two leave.
             val fixed = maxHeight >= 540.dp && !isLargeFontScale()
-            val tall = maxHeight >= 700.dp
-            val contextRoom = if (tall) KalSpace.workoutContextHeight else KalSpace.workoutShortContextHeight
             // The effort question is kept room for only where the dial can spare it.
-            val actionsRoom = KalSpace.workoutActionsHeight + if (tall && LocalEffortAsked.current) KalSpace.workoutEffortHeight else 0.dp
-            val slots = when {
-                !fixed -> DialSlots.AsNeeded
-                // With the effort question the words share one line under the dial, which gives the dial their
-                // other line: it stays near its full share of the width.
-                tall && !LocalEffortAsked.current -> DialSlots.Both
-                else -> DialSlots.Below
+            val asked = LocalEffortAsked.current
+            val effortRoom = if (asked && maxHeight >= 700.dp) KalSpace.workoutEffortHeight else 0.dp
+            val spare = if (asked) maxHeight - KalSpace.workoutEffortHeight else maxHeight
+            // Below these heights the zones around the dial give way, so that its ring keeps at least 264 dp down to a 731 dp phone.
+            val compact = !fixed || spare < 740.dp
+            val contextRoom = when {
+                !fixed || context == null -> 0.dp
+                spare >= 660.dp -> KalSpace.workoutContextHeight
+                spare >= 620.dp -> KalSpace.workoutShortContextHeight
+                else -> KalSpace.workoutCompactContextHeight
             }
+            val actionsRoom = if (fixed) (if (compact) KalSpace.workoutCompactActionsHeight else KalSpace.workoutActionsHeight) + effortRoom else 0.dp
             Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
                 // The context is never cut, so larger text makes it taller instead.
-                Column(Modifier.fillMaxWidth().heightIn(min = if (fixed) contextRoom else 0.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                Column(Modifier.fillMaxWidth().heightIn(min = contextRoom), horizontalAlignment = Alignment.CenterHorizontally) {
                     CompositionLocalProvider(LocalContextRoom provides if (fixed) contextRoom else Dp.Unspecified) { movedContext() }
                 }
-                BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                    CompositionLocalProvider(
-                        LocalHeroHeight provides maxHeight,
-                        LocalDialSlots provides slots,
-                    ) { movedHero() }
+                HeroPane(Modifier.weight(1f), compact, movedHero, if (fixed) DialSlots.KeptBelow else DialSlots.Below)
+                CompositionLocalProvider(LocalCompactStage provides compact) {
+                    Column(
+                        Modifier.fillMaxWidth().padding(top = if (compact) KalSpace.xxs else KalSpace.xs).heightIn(min = actionsRoom),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(KalSpace.xs, Alignment.Bottom),
+                    ) { movedActions() }
                 }
-                Column(
-                    Modifier.fillMaxWidth().padding(top = if (tall) KalSpace.l else KalSpace.xs).heightIn(min = if (fixed) actionsRoom else 0.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(KalSpace.xs, Alignment.Bottom),
-                ) { movedActions() }
             }
         }
     }
 }
+
+/** The dial or number, told how high it may be. */
+@Composable
+private fun HeroPane(modifier: Modifier, compact: Boolean, hero: @Composable BoxScope.() -> Unit, slots: DialSlots = DialSlots.KeptBelow) =
+    BoxWithConstraints(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        CompositionLocalProvider(LocalHeroHeight provides maxHeight, LocalDialSlots provides slots, LocalCompactStage provides compact) { hero() }
+    }
+
+/**
+ * Everything but the dial, beside or below it: the header at the top, the controls at the foot. Where they
+ * need more than the height the pane scrolls, and starts at its end so the main button is always on screen.
+ */
+@Composable
+private fun ControlsPane(modifier: Modifier, header: (@Composable () -> Unit)?, actions: @Composable ColumnScope.() -> Unit) =
+    BoxWithConstraints(modifier) {
+        Column(
+            Modifier.fillMaxWidth().verticalScroll(rememberScrollState(), reverseScrolling = true).heightIn(min = maxHeight),
+            verticalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Box { header?.invoke() }
+            CompositionLocalProvider(LocalActionsScroll provides true, LocalCompactStage provides true) {
+                Column(
+                    Modifier.fillMaxWidth().padding(top = KalSpace.xs),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(KalSpace.xs),
+                    content = actions,
+                )
+            }
+        }
+    }
+
+/** The context zone, with the way back beside it where the screen shows no top bar. */
+@Composable
+private fun StageContext(context: @Composable ColumnScope.() -> Unit) = Row(Modifier.fillMaxWidth()) {
+    LocalWorkoutBack.current?.let { KalIconButton(AppIcons.Back, stringResource(R.string.back), it) }
+    Column(Modifier.weight(1f), content = context)
+}
+
+/** The header's cairn is never higher than the room the context zone keeps, so a growing pile does not push the dial. */
+@Composable
+internal fun headerCairnHeight(): Dp = LocalContextRoom.current.let { if (it == Dp.Unspecified) HeaderCairnHeight else minOf(HeaderCairnHeight, it - KalSpace.m) }
 
 /**
  * The cairn of what is done, in the context zone. It registers its slot for the stone in flight and squashes
@@ -224,7 +297,7 @@ fun WorkoutCairn(done: List<StoneSpec>, description: String, modifier: Modifier 
     val shown = if (flight?.inFlight == true) done.dropLast(1) else done
     // The outline on top is the set still to come; the stone in flight takes its shape.
     val stones = remember(shown, seed) { (shown + StoneSpec(0, StoneKind.Next)).mapIndexed { i, stone -> stone.copy(seed = seed * 31 + i) } }
-    val stoneSize = cairnStone(cairnSize, stones.size, HeaderCairnHeight)
+    val stoneSize = cairnStone(cairnSize, stones.size, headerCairnHeight())
     val stonePx = with(LocalDensity.current) { stoneSize.toPx() }
     SideEffect { flight?.stoneSeed = seed * 31 + shown.size }
     Box(
@@ -241,7 +314,7 @@ fun WorkoutCairn(done: List<StoneSpec>, description: String, modifier: Modifier 
     ) {
         // The stones under the newest one; while a best turns into its burst, the newest is not in the pile yet.
         val below = if (flight?.bursting == true) shown.size else shown.size - 1
-        KalCairn(stones, description, cairnSize = cairnSize, maxHeight = HeaderCairnHeight, placeholder = false, dipped = below, dip = { squash.value })
+        KalCairn(stones, description, cairnSize = cairnSize, maxHeight = headerCairnHeight(), placeholder = false, dipped = below, dip = { squash.value })
         if (flight?.bursting == true) StoneBurst(flight, stoneSize, Modifier.matchParentSize())
     }
 }
@@ -289,7 +362,7 @@ fun WorkoutToolbar(
 
 @Composable
 private fun ToolbarAction(icon: ImageVector, description: String, onClick: () -> Unit, enabled: Boolean = true) {
-    IconButton(onClick, Modifier.size(KalSpace.workoutSecondaryHeight).semantics { contentDescription = description }, enabled) {
+    IconButton(onClick, Modifier.size(if (LocalCompactStage.current) KalSpace.workoutCompactSecondaryHeight else KalSpace.workoutSecondaryHeight).semantics { contentDescription = description }, enabled) {
         Icon(icon, contentDescription = null)
     }
 }
@@ -342,10 +415,11 @@ fun setEntryOpen(): Boolean = LocalSetEntry.current?.open == true
 private fun BoxScope.EntryNumber() {
     val entry = LocalSetEntry.current?.takeIf { it.open } ?: return
     Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
-        // By the hero's own height: the rolling digits do not shrink, and the unit must stay under them.
-        val room = LocalHeroHeight.current
-        val role = if (room >= 240.dp) NumeralRole.Hero else if (room >= 150.dp) NumeralRole.Large else NumeralRole.Medium
-        KalRollingNumber(value = entry.value, role = role, spokenAs = "${entry.value} ${unitFor(entry.value, entry.unit)}", color = WorkoutTone.work)
+        val unitLine = with(LocalDensity.current) { MaterialTheme.typography.titleMedium.lineHeight.toDp() }
+        KalRollingNumber(
+            value = entry.value, role = NumeralRole.Hero, spokenAs = "${entry.value} ${unitFor(entry.value, entry.unit)}",
+            color = WorkoutTone.work, fontSize = heroNumeralSize(entry.value.toString(), below = unitLine),
+        )
         Text(unitFor(entry.value, entry.unit), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
@@ -459,9 +533,21 @@ fun rememberTabletopFold(): Rect? {
 /** An exercise's cairn on a review screen, which the summary then takes over. */
 @Composable
 internal fun ReviewCairn(exerciseId: Long, stones: List<StoneSpec>, exerciseName: String, occurrence: Int = 0) =
-    KalCairn(
-        stones.mapIndexed { i, stone -> stone.copy(seed = exerciseId * 31 + i) },
-        "$exerciseName: ${pluralStringResource(R.plurals.sets_recorded, stones.size, stones.size)}",
-        cairnSize = CairnSize.Small,
-        modifier = Modifier.sharedAcross("cairn-$exerciseId-$occurrence"),
-    )
+    // Named, so that one lone stone does not read as a stray dot.
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        KalCairn(
+            stones.mapIndexed { i, stone -> stone.copy(seed = exerciseId * 31 + i) },
+            "$exerciseName: ${pluralStringResource(R.plurals.sets_recorded, stones.size, stones.size)}",
+            cairnSize = CairnSize.Small,
+            modifier = Modifier.sharedAcross("cairn-$exerciseId-$occurrence"),
+        )
+        Text(
+            exerciseName,
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(top = KalSpace.xs).widthIn(max = 96.dp).clearAndSetSemantics {},
+        )
+    }

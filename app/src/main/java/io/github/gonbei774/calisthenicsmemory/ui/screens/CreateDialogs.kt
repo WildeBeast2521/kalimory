@@ -809,7 +809,7 @@ fun GroupEditDialog(
     // A group from the catalogue or a shared file may be longer than the limit; it stays renamable.
     val limit = TextLimits.allowed(TextLimits.GROUP_NAME, oldName)
 
-    KalSheet(onDismiss = onDismiss, title = stringResource(R.string.rename_group)) {
+    KalSheet(onDismiss = onDismiss, title = stringResource(R.string.rename_group), scrolls = true) {
         Column(Modifier.keyboardInsets(), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
             KalTextField(
                 value = newName,

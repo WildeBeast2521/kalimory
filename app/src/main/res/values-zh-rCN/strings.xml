@@ -92,7 +92,6 @@
     <string name="data_back_up_now">立即备份</string>
     <string name="export_data">导出数据</string>
     <string name="import_data">恢复备份</string>
-    <string name="restore_from_backup">从备份恢复</string>
     <string name="import_data_preview_title">恢复备份</string>
     <string name="file_name">文件名</string>
     <string name="data_contents">数据内容</string>
@@ -528,7 +527,6 @@
     <string name="loop_settings">循环设置</string>
     <string name="loop_rounds">回合数</string>
     <string name="loop_rest_between_rounds">回合间休息（秒）</string>
-    <string name="loop_rest_format">休息：%d秒</string>
     <string name="loop_current_round">回合 %1$d/%2$d</string>
     <string name="loop_empty">还没有动作</string>
     <string name="add_exercise_to_loop">添加动作</string>
@@ -1266,7 +1264,6 @@
     <string name="weekly_review_same">与上周相同</string>
     <string name="contrast_setting">对比度</string>
     <string name="contrast_setting_description">颜色对比度：标准、中或高</string>
-    <string name="contrast_setting_wallpaper">壁纸颜色跟随手机自身的对比度设置</string>
     <string name="contrast_standard">标准</string>
     <string name="contrast_medium">中</string>
     <string name="contrast_high">高</string>

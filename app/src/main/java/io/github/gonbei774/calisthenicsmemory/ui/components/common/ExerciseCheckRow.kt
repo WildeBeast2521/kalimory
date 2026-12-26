@@ -52,7 +52,7 @@ fun ExerciseCheckRow(
             modifier = Modifier
                 .fillMaxWidth()
                 .toggleable(value = isSelected || locked, enabled = !locked, role = Role.Checkbox, onValueChange = { _ -> onToggle(exercise.id) })
-                .padding(horizontal = 8.dp, vertical = 4.dp),
+                .padding(horizontal = 16.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Checkbox(

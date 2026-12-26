@@ -21,6 +21,7 @@ object KalSpace {
     val minTarget: Dp = 48.dp
     val workoutPrimaryHeight: Dp = 96.dp
     val workoutSecondaryHeight: Dp = 64.dp
+    val workoutCompactSecondaryHeight: Dp = 56.dp
     // The workout's context and action zones are at least this high, so the dial and the main button
     // stay where they are from phase to phase.
     /** The least height of the small top bar. */
@@ -29,6 +30,8 @@ object KalSpace {
     val barHeightLargeText: Dp = 112.dp
     val workoutContextHeight: Dp = 156.dp
     val workoutShortContextHeight: Dp = 112.dp
+    val workoutCompactContextHeight: Dp = 88.dp
     val workoutActionsHeight: Dp = 248.dp
+    val workoutCompactActionsHeight: Dp = 192.dp
     val workoutEffortHeight: Dp = 88.dp
 }

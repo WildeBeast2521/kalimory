@@ -26,6 +26,7 @@ import io.github.gonbei774.calisthenicsmemory.ui.design.color.BrandSchemes
 import io.github.gonbei774.calisthenicsmemory.ui.design.color.KalColors
 import io.github.gonbei774.calisthenicsmemory.ui.design.color.LocalKalColors
 import io.github.gonbei774.calisthenicsmemory.ui.design.color.fadeTo
+import io.github.gonbei774.calisthenicsmemory.ui.design.color.withContrast
 import io.github.gonbei774.calisthenicsmemory.ui.design.color.withReadableColors
 import io.github.gonbei774.calisthenicsmemory.ui.design.motion.KalMotion
 import io.github.gonbei774.calisthenicsmemory.ui.design.shape.KalShapes
@@ -53,12 +54,12 @@ private fun resolveScheme(context: Context, dark: Boolean, dynamicColor: Boolean
     val wallpaper = if (dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
         if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
     } else null
-    val base = wallpaper?.withReadableColors() ?: brandScheme(dark, contrast)
+    val base = wallpaper?.withReadableColors()?.withContrast(contrast) ?: brandScheme(dark, contrast)
     return when {
         !dark || !trueBlack -> base
-        wallpaper != null -> base.trueBlack(lines = base.outline)
         // The raised-contrast lines are brighter than the ones made for black.
         contrast != ContrastLevel.Standard -> base.trueBlack(lines = base.outlineVariant)
+        wallpaper != null -> base.trueBlack(lines = base.outline)
         else -> base.trueBlack()
     }
 }

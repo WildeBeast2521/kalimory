@@ -444,7 +444,7 @@ fun IntervalRecordEditDialog(
     val timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
 
     // A form collects input, so it is a sheet (docs/ux.md); the pickers stay dialogs.
-    KalSheet(onDismiss = onDismiss, title = stringResource(R.string.edit_session_info)) {
+    KalSheet(onDismiss = onDismiss, title = stringResource(R.string.edit_session_info), scrolls = true) {
         Column(Modifier.keyboardInsets(), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
                 KalOutlinedButton(stringResource(R.string.date_format, formatStoredDate(editDate, androidx.compose.ui.platform.LocalConfiguration.current.locales[0])), { showDatePicker = true }, modifier = Modifier.fillMaxWidth())
 

@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import kotlin.math.hypot
 import android.app.Application
 import android.os.Looper
 import androidx.compose.material3.Text
@@ -198,7 +199,7 @@ class WorkoutOnRealPhoneTest(private val width: Int, private val height: Int, pr
             CalisthenicsMemoryTheme {
                 Column(Modifier.fillMaxSize()) {
                     Spacer(Modifier.height(24.dp))
-                    Spacer(Modifier.height(64.dp)) // the workout's top bar
+                    if (width < height) Spacer(Modifier.height(64.dp)) // the workout's top bar, which a landscape phone does not show
                     Box(Modifier.weight(1f).fillMaxWidth()) {
                         CompositionLocalProvider(
                             LocalContext provides context,
@@ -248,6 +249,8 @@ class WorkoutOnRealPhoneTest(private val width: Int, private val height: Int, pr
             if (name.contains("hold") || name.contains("rest") || name.contains("ready") || name.endsWith("auto") || name.endsWith("manual")) {
                 problems += ringProblems(name)
             }
+            // The effort question belongs to the check that keeps room for it.
+            if (font == 1f && name != "value entry" && (effortAsked || name != "rest" && name != "program rest")) problems += sizeProblems(name, ring = if (effortAsked) 290 else dialFloor)
         }
         // A dp or two is a line of another script being taller, not a jump anyone sees.
         val all = places.values
@@ -308,6 +311,7 @@ class WorkoutOnRealPhoneTest(private val width: Int, private val height: Int, pr
             if (seconds > 0) shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(seconds))
             compose.mainClock.advanceTimeBy(500)
             if (!shows(shown)) problems += "$name: not on screen, no \"$shown\""
+            if (font == 1f) problems += sizeProblems(name, dialFloor)
             problems += controlProblems(name, compose.onAllNodes(hasClickAction()).fetchSemanticsNodes()) + ringProblems(name)
         }
         assertTrue(problems.joinToString("\n"), problems.isEmpty())
@@ -336,15 +340,43 @@ class WorkoutOnRealPhoneTest(private val width: Int, private val height: Int, pr
         return problems
     }
 
-    /** The dial's number lies inside its ring, on all four sides. */
+    /**
+     * The least a ring may measure here, in dp. Version 1.5.0 drew every ring 264 dp wide; only the shortest
+     * phone, whose controls leave less than that, may go below it.
+     */
+    private val dialFloor = when {
+        width > height -> 285
+        height >= 800 -> 305
+        height >= 731 -> 264
+        else -> 173
+    }
+
+    /** The dial and its number can be read from two metres away: both as large as intended, neither smaller than in 1.5.0. */
+    private fun sizeProblems(name: String, ring: Int): List<String> {
+        val d = compose.density.density
+        val measured = bounds("dialRing")?.let { it.height / d }
+        // The numeral's line is 1.17 times its type size.
+        val counted = compose.onAllNodesWithContentDescription("12").fetchSemanticsNodes().firstOrNull()?.boundsInRoot
+        val type = (bounds("dialNumeral") ?: counted)?.let { it.height / d / 1.17f }
+        return listOfNotNull(
+            "$name: the ring is $measured dp, not $ring".takeIf { measured != null && measured < ring },
+            // 1.5.0 used 120 sp for a count, 96 sp for one or two digits in a dial and at most 72 sp for more.
+            "$name: the number is set in $type dp".takeIf { type == null || type < if (name.contains("reps")) 117 else if (name == "rest, no question" || name == "program rest, no question") (if (height == 640) 69 else 100) else 96 },
+        )
+    }
+
+    private fun bounds(tag: String) = compose.onAllNodes(hasTestTag(tag), useUnmergedTree = true).fetchSemanticsNodes().firstOrNull()?.boundsInRoot
+
+    /** The dial's number lies inside its ring, on all four sides and at its corners. */
     private fun ringProblems(name: String): List<String> {
-        fun bounds(tag: String) = compose.onAllNodes(hasTestTag(tag), useUnmergedTree = true).fetchSemanticsNodes().firstOrNull()?.boundsInRoot
         val ring = bounds("dialRing")
         val number = bounds("dialNumeral")
         return when {
             ring == null || number == null -> listOf("$name: no living ring around the number")
             number.left < ring.left || number.right > ring.right -> listOf("$name: the number is wider than its ring")
             number.top < ring.top || number.bottom > ring.bottom -> listOf("$name: the number is taller than its ring")
+            // The digits are 0.63 of their line high; the wave's inner edge leaves 0.77 of the ring free.
+            hypot(number.width, number.height * 0.63f) > ring.width * 0.77f -> listOf("$name: the number touches its ring")
             else -> emptyList()
         }
     }

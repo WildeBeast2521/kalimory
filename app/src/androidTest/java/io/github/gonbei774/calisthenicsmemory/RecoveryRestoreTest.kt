@@ -122,4 +122,15 @@ class RecoveryRestoreTest {
         assertEquals(RecoveryRestore.Check.Rejected(RecoveryRestore.Problem.NO_DATABASE), check)
         assertFalse(escape.exists())
     }
+
+    @Test
+    fun theDatabaseIsStillRestoredFromAfterEntriesWithOddNames() {
+        val source = databaseWith(sourceName, "Restored squat")
+
+        val check = RecoveryRestore.stageAndCheck(
+            ByteArrayInputStream(zipOf("../up" to byteArrayOf(1), "/absolute" to byteArrayOf(2), targetName to source.readBytes())),
+            targetName, staging, supported,
+        )
+        assertTrue(check is RecoveryRestore.Check.Ready)
+    }
 }

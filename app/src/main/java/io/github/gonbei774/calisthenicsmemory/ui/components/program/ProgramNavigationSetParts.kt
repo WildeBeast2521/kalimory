@@ -330,9 +330,10 @@ internal fun UnilateralValueText(
     } else null
 
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        // The second side drops to its own line rather than running under the row's button.
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             UnilateralSidePill(
                 side = stringResource(R.string.side_right),

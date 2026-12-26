@@ -108,7 +108,7 @@ private fun LibraryRow(icon: ImageVector, title: String, count: Int?, shapes: Li
         shapes = shapes,
         onClick = onClick,
         supporting = supporting,
-        leading = { Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSecondaryContainer) },
+        leading = { Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
         trailing = {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
                 if (count != null) {

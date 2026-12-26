@@ -6,6 +6,7 @@ import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalButton
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.Rungs
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.fractionRungs
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.shortWindow
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.rungStates
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.DialogSystemBars
 import androidx.compose.ui.res.pluralStringResource
@@ -94,11 +95,12 @@ fun ProgramNavigationSheet(
             ) {
                 NavigationSheetHeader(onDismiss = onDismiss)
 
-                NavigationProgressSection(
-                    completedSets = completedSets,
-                    totalSets = totalSets,
-                    progress = progress
-                )
+                // In a short window it scrolls with the sets, so they keep the height.
+                val progressSection: @Composable () -> Unit = {
+                    NavigationProgressSection(completedSets = completedSets, totalSets = totalSets, progress = progress)
+                }
+                val short = shortWindow()
+                if (!short) progressSection()
 
                 // Set list and footer (the footer is at the end of the list).
                 NavigationSetsList(
@@ -130,6 +132,7 @@ fun ProgramNavigationSheet(
                     onFinish = onFinish,
                     onSaveAndExit = onSaveAndExit,
                     onDiscard = onDiscard,
+                    header = progressSection.takeIf { short },
                     modifier = Modifier.weight(1f)
                 )
             }
@@ -313,6 +316,7 @@ private fun NavigationSetsList(
     onFinish: () -> Unit,
     onSaveAndExit: () -> Unit,
     onDiscard: () -> Unit,
+    header: (@Composable () -> Unit)?,
     modifier: Modifier = Modifier
 ) {
     val lazyListState = rememberLazyListState()
@@ -334,7 +338,7 @@ private fun NavigationSetsList(
     // Scroll to the current item when the sheet opens.
     LaunchedEffect(currentItemIndex) {
         if (currentItemIndex > 0) {
-            lazyListState.animateScrollToItem(currentItemIndex)
+            lazyListState.animateScrollToItem(currentItemIndex + if (header != null) 1 else 0)
         }
     }
 
@@ -344,6 +348,7 @@ private fun NavigationSetsList(
         contentPadding = PaddingValues(top = 16.dp, bottom = 96.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
+        if (header != null) item { header() }
         items(displayItems.size) { index ->
             when (val item = displayItems[index]) {
                 is NavigationDisplayItem.StandaloneExercise -> {

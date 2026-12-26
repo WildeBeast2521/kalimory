@@ -54,7 +54,7 @@ fontWeight	ui/components/common/ExercisePickRow.kt	1
 fontWeight	ui/components/common/FitText.kt	1
 fontWeight	ui/components/program/ProgramConfirmLoopBlock.kt	2
 fontWeight	ui/components/program/ProgramEditDialogs.kt	2
-fontWeight	ui/components/program/ProgramEditLoopComponents.kt	2
+fontWeight	ui/components/program/ProgramEditLoopComponents.kt	1
 fontWeight	ui/components/program/ProgramNavigationEditors.kt	4
 fontWeight	ui/components/program/ProgramNavigationExerciseCard.kt	9
 fontWeight	ui/components/program/ProgramNavigationRoundCard.kt	4
@@ -69,9 +69,7 @@ fontWeight	ui/screens/CsvDataManagementScreen.kt	18
 fontWeight	ui/screens/DatabaseUnavailableScreen.kt	2
 fontWeight	ui/screens/IntervalEditScreen.kt	1
 fontWeight	ui/screens/IntervalExecutionContent.kt	9
-fontWeight	ui/screens/IntervalListScreen.kt	1
 fontWeight	ui/screens/ProgramEditScreen.kt	2
-fontWeight	ui/screens/ProgramListScreen.kt	1
 fontWeight	ui/screens/RecordScreen.kt	1
 fontWeight	ui/screens/SettingsScreenNew.kt	1
 fontWeight	ui/screens/ShareHubScreen.kt	15

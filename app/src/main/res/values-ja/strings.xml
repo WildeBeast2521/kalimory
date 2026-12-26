@@ -97,7 +97,6 @@
     <string name="data_back_up_now">今すぐバックアップ</string>
     <string name="export_data">データをエクスポート</string>
     <string name="import_data">バックアップから復元</string>
-    <string name="restore_from_backup">バックアップから復元</string>
     <string name="import_data_preview_title">バックアップから復元</string>
     <string name="file_name">ファイル名</string>
     <string name="data_contents">データ内容</string>
@@ -573,7 +572,6 @@
     <string name="loop_settings">ループ設定</string>
     <string name="loop_rounds">周回数</string>
     <string name="loop_rest_between_rounds">周間レスト（秒）</string>
-    <string name="loop_rest_format">レスト: %d秒</string>
     <string name="loop_current_round">周回 %1$d/%2$d</string>
     <string name="loop_empty">種目がまだありません</string>
     <string name="add_exercise_to_loop">種目を追加</string>
@@ -1272,7 +1270,6 @@
     <string name="weekly_review_same">先週と同じ</string>
     <string name="contrast_setting">コントラスト</string>
     <string name="contrast_setting_description">色のコントラスト：標準、中、高</string>
-    <string name="contrast_setting_wallpaper">壁紙の色は端末のコントラスト設定に従います</string>
     <string name="contrast_standard">標準</string>
     <string name="contrast_medium">中</string>
     <string name="contrast_high">高</string>

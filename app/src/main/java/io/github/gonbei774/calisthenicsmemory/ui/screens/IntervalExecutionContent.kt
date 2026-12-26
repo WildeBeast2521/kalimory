@@ -290,7 +290,8 @@ internal fun IntervalTimerContent(
                 accent = phaseColor,
                 paused = isPaused,
                 onToggle = onPauseToggle,
-                phaseLabel = phaseLabel,
+                // A rest's title already says "Rest".
+                phaseLabel = phaseLabel.takeUnless { resting },
                 targetLabel = stringResource(R.string.workout_of_target, formatClock(totalSeconds)),
                 ready = resting && remainingSeconds in 1..10,
             )

@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutScaffold
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalEmptyState
 import io.github.gonbei774.calisthenicsmemory.data.takeBack
 import io.github.gonbei774.calisthenicsmemory.data.skipBetween
@@ -90,7 +91,6 @@ import io.github.gonbei774.calisthenicsmemory.ui.components.workout.LocalPauseHo
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.LocalWorkoutToolbar
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutPausedSheet
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutToolbar
-import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalTopBar
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -590,27 +590,20 @@ fun ProgramExecutionScreen(
         LocalWorkoutToolbar provides toolbar,
         LocalEffortAsked provides isEffortRatingEnabled,
     ) {
-    Scaffold(
-        topBar = {
-            Column {
-                KalTopBar(title = program?.name ?: stringResource(R.string.program_list_title), onBack = {
-                        when (currentStep) {
-                            is ProgramExecutionStep.Confirm -> onNavigateBack()
-                            is ProgramExecutionStep.StartInterval,
-                            is ProgramExecutionStep.Executing,
-                            is ProgramExecutionStep.Interval -> { leaveAsOptions = false; showLeaveSheet = true }
-                            else -> showExitConfirmDialog = true
-                        }
-                    })
-                if (activeLoop != null && activeLoop == expiredLoop && activeStep is ProgramExecutionStep.Executing) {
-                    Text(
-                        stringResource(R.string.program_loop_time_up),
-                        modifier = Modifier.padding(horizontal = Spacing.l, vertical = Spacing.s),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                }
-            }
-        }
+    WorkoutScaffold(
+        title = program?.name ?: stringResource(R.string.program_list_title),
+        running = toolbar != null,
+        notice = stringResource(R.string.program_loop_time_up)
+            .takeIf { activeLoop != null && activeLoop == expiredLoop && activeStep is ProgramExecutionStep.Executing },
+        onBack = {
+                    when (currentStep) {
+                        is ProgramExecutionStep.Confirm -> onNavigateBack()
+                        is ProgramExecutionStep.StartInterval,
+                        is ProgramExecutionStep.Executing,
+                        is ProgramExecutionStep.Interval -> { leaveAsOptions = false; showLeaveSheet = true }
+                        else -> showExitConfirmDialog = true
+                    }
+        },
     ) { paddingValues ->
         Box(
             modifier = Modifier

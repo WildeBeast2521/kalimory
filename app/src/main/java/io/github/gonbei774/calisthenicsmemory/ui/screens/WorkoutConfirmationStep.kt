@@ -3,6 +3,7 @@ package io.github.gonbei774.calisthenicsmemory.ui.screens
 import androidx.compose.runtime.saveable.rememberSaveable
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.stoneKinds
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.ReviewCairn
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.shortWindow
 import androidx.compose.ui.Alignment
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentGap
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentRow
@@ -85,64 +86,14 @@ fun ConfirmationStep(
         }
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp)
-    ) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(
-                text = stringResource(R.string.workout_review_title),
-                fontSize = 24.sp,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.weight(1f)
-            )
-            ReviewCairn(session.exercise.id, stoneKinds(session.sets), session.exercise.name)
-        }
+    // On a short screen "Add another set" scrolls with the sets and only Record stays pinned.
+    val short = shortWindow()
+    val addSet: @Composable () -> Unit = {
+        KalTonalButton(stringResource(R.string.add_extra_set_button), { showAddSetDialog = true }, modifier = Modifier.fillMaxWidth())
+    }
 
-        Spacer(modifier = Modifier.height(16.dp))
-
-        OutlinedTextField(
-            value = comment,
-            onValueChange = { comment = it },
-            label = { Text(stringResource(R.string.comment_label)) },
-            modifier = Modifier.fillMaxWidth(),
-            maxLines = 3,
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = MaterialTheme.colorScheme.primary,
-                focusedLabelColor = MaterialTheme.colorScheme.primary
-            )
-        )
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        val exercise = session.exercise
-        val fields = SetFields(
-            dynamic = exercise.type != "Isometric", unilateral = exercise.laterality == "Unilateral",
-            distance = exercise.distanceTrackingEnabled, weight = exercise.weightTrackingEnabled,
-            assistance = exercise.assistanceTrackingEnabled, warmUp = showWarmUp, effort = showEffort,
-        )
-        LazyColumn(
-            modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(SegmentGap)
-        ) {
-            if (fields.unilateral) {
-                items(displaySets.size) { index ->
-                    val (setNumber, rightSet, leftSet) = displaySets[index]
-                    SegmentRow(index, displaySets.size) { LiveSetRow(setNumber, rightSet, leftSet, fields, empties, onChanged = { edits++ }) }
-                }
-            } else {
-                items(session.sets.size) { index ->
-                    val set = session.sets[index]
-                    // A skipped set has nothing to mark.
-                    SegmentRow(index, session.sets.size) { LiveSetRow(set.setNumber, set, null, if (set.isSkipped) fields.copy(marks = false) else fields, empties, onChanged = { edits++ }) }
-                }
-            }
-        }
-
-        Spacer(modifier = Modifier.height(16.dp))
-
+    // On a short screen the warning scrolls with the sets: pinned, it left them a sliver.
+    val warning: @Composable () -> Unit = {
         // Warn about 0 sets.
         if (hasZeroSets) {
             Card(
@@ -159,6 +110,73 @@ fun ConfirmationStep(
                 )
             }
         }
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp)
+    ) {
+        val exercise = session.exercise
+        val fields = SetFields(
+            dynamic = exercise.type != "Isometric", unilateral = exercise.laterality == "Unilateral",
+            distance = exercise.distanceTrackingEnabled, weight = exercise.weightTrackingEnabled,
+            assistance = exercise.assistanceTrackingEnabled, warmUp = showWarmUp, effort = showEffort,
+        )
+        LazyColumn(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(SegmentGap)
+        ) {
+            // The heading scrolls with the sets: pinned, it left none of them on screen in landscape.
+            item(key = "heading") {
+                Column {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(
+                            text = stringResource(R.string.workout_review_title),
+                            fontSize = 24.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.weight(1f)
+                        )
+                        ReviewCairn(session.exercise.id, stoneKinds(session.sets), session.exercise.name)
+                    }
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    OutlinedTextField(
+                        value = comment,
+                        onValueChange = { comment = it },
+                        label = { Text(stringResource(R.string.comment_label)) },
+                        modifier = Modifier.fillMaxWidth(),
+                        maxLines = 3,
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = MaterialTheme.colorScheme.primary,
+                            focusedLabelColor = MaterialTheme.colorScheme.primary
+                        )
+                    )
+
+                    Spacer(modifier = Modifier.height(16.dp))
+                }
+            }
+            if (fields.unilateral) {
+                items(displaySets.size) { index ->
+                    val (setNumber, rightSet, leftSet) = displaySets[index]
+                    SegmentRow(index, displaySets.size) { LiveSetRow(setNumber, rightSet, leftSet, fields, empties, onChanged = { edits++ }) }
+                }
+            } else {
+                items(session.sets.size) { index ->
+                    val set = session.sets[index]
+                    // A skipped set has nothing to mark.
+                    SegmentRow(index, session.sets.size) { LiveSetRow(set.setNumber, set, null, if (set.isSkipped) fields.copy(marks = false) else fields, empties, onChanged = { edits++ }) }
+                }
+            }
+            if (short) item(key = "add-set") { addSet() }
+            if (short && hasZeroSets) item(key = "zero-warning") { warning() }
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        if (!short) warning()
 
         if (!empties.none) {
             Text(stringResource(R.string.enter_a_number), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
@@ -170,8 +188,10 @@ fun ConfirmationStep(
                 .fillMaxWidth()
                 .heightIn(min = 56.dp))
 
-        Spacer(Modifier.height(8.dp))
-        KalTonalButton(stringResource(R.string.add_extra_set_button), { showAddSetDialog = true }, modifier = Modifier.fillMaxWidth())
+        if (!short) {
+            Spacer(Modifier.height(8.dp))
+            addSet()
+        }
     }
 
     if (showAddSetDialog) {
@@ -222,7 +242,7 @@ fun AddExtraSetDialog(
     val isValid = targetValueStr.toIntOrNull()?.let { it > 0 } == true
 
     // A form collects input, so it is a sheet (docs/ux.md).
-    KalSheet(onDismiss = onDismiss, title = stringResource(R.string.add_extra_set_title)) {
+    KalSheet(onDismiss = onDismiss, title = stringResource(R.string.add_extra_set_title), scrolls = true) {
         Column(
             modifier = Modifier.keyboardInsets(),
             verticalArrangement = Arrangement.spacedBy(Spacing.m),

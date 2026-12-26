@@ -266,7 +266,11 @@ internal fun BodyWeightDialog(editing: BodyWeight?, weights: List<BodyWeight>, t
                     decorationBox = { field ->
                         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                             Text(fieldLabel, style = MaterialTheme.typography.labelMedium, color = if (isError) accent else MaterialTheme.colorScheme.onSurfaceVariant)
-                            field()
+                            Box(contentAlignment = Alignment.Center) {
+                                // A faint zero shows that the empty space is where the number goes.
+                                if (text.isEmpty()) Text(kgText(0), style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.clearAndSetSemantics {})
+                                field()
+                            }
                         }
                     },
                 )

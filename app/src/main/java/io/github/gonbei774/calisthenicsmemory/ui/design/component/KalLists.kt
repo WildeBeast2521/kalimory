@@ -115,7 +115,8 @@ fun KalInfoRow(
     Row(
         Modifier.heightIn(min = Sizes.row).padding(horizontal = KalSpace.m, vertical = KalSpace.s),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(KalSpace.m),
+        // The gap a KalListRow leaves, so both kinds of row line their text up.
+        horizontalArrangement = Arrangement.spacedBy(KalSpace.s),
     ) {
         leading?.invoke()
         Column(Modifier.weight(1f).alpha(if (enabled) 1f else Opacity.DISABLED)) {

@@ -36,6 +36,7 @@ import androidx.compose.ui.semantics.semantics
 import io.github.gonbei774.calisthenicsmemory.R
 import androidx.compose.foundation.layout.Arrangement
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.isLargeFontScale
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.shortWindow
 import androidx.compose.ui.unit.dp
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.IntervalRecord
@@ -240,27 +241,24 @@ fun ViewScreen(
                 // They leave as the title collapses, so what was trained gets the room.
                 val collapsed by remember { derivedStateOf { topBarScroll.state.collapsedFraction > 0.5f } }
                 AnimatedVisibility(visible = !collapsed) {
-                // One sideways row at normal text (docs/ux.md); at large text the chips wrap so none is out of reach.
-                if (isLargeFontScale()) {
-                    FlowRow(
-                        Modifier.fillMaxWidth().padding(horizontal = Spacing.l),
-                        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
-                    ) {
+                val chips: @Composable () -> Unit = {
                     ShortcutChip(stringResource(R.string.weekly_review_open), AppIcons.Chart, onOpenWeeklyReview)
                     ShortcutChip(stringResource(R.string.year_title), AppIcons.Today, onOpenYear)
                     ShortcutChip(stringResource(R.string.body_map_open), AppIcons.BodyMap, onOpenBodyMap)
                     ShortcutChip(stringResource(R.string.body_weight_title), AppIcons.BodyWeight, onOpenBodyWeight)
-                    }
+                }
+                // They wrap where there is height for it, so none is a sliver past the edge; a short
+                // screen keeps one sideways row. At large text they always wrap.
+                if (isLargeFontScale() || !shortWindow()) {
+                    FlowRow(
+                        Modifier.fillMaxWidth().padding(horizontal = Spacing.l),
+                        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
+                    ) { chips() }
                 } else {
                     Row(
                         Modifier.fillMaxWidth().fadingHorizontalScroll(rememberScrollState(), MaterialTheme.colorScheme.background).padding(horizontal = Spacing.l),
                         horizontalArrangement = Arrangement.spacedBy(Spacing.s),
-                    ) {
-                    ShortcutChip(stringResource(R.string.weekly_review_open), AppIcons.Chart, onOpenWeeklyReview)
-                    ShortcutChip(stringResource(R.string.year_title), AppIcons.Today, onOpenYear)
-                    ShortcutChip(stringResource(R.string.body_map_open), AppIcons.BodyMap, onOpenBodyMap)
-                    ShortcutChip(stringResource(R.string.body_weight_title), AppIcons.BodyWeight, onOpenBodyWeight)
-                    }
+                    ) { chips() }
                 }
                 }
             }
@@ -422,7 +420,8 @@ fun ViewScreen(
                                     // What is graphed, and the way to all its bests, on one line when it fits.
                                     graphExercise?.let { shown ->
                                         FlowRow(
-                                            Modifier.fillMaxWidth().padding(horizontal = Spacing.l, vertical = Spacing.s),
+                                            // The graph's list already pads the sides.
+                                            Modifier.fillMaxWidth().padding(vertical = Spacing.s),
                                             horizontalArrangement = Arrangement.SpaceBetween,
                                             itemVerticalAlignment = Alignment.CenterVertically,
                                         ) {

@@ -1,18 +1,13 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.summary
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.shortWindow
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.isLargeFontScale
 import io.github.gonbei774.calisthenicsmemory.ui.navigation.sharedAcross
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.IntrinsicSize
-import io.github.gonbei774.calisthenicsmemory.data.review.family
-import io.github.gonbei774.calisthenicsmemory.ui.screens.catalogue.icon
-import io.github.gonbei774.calisthenicsmemory.ui.screens.catalogue.glyph
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalStatTile
-import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalPatternGlyph
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalIconButton
-import io.github.gonbei774.calisthenicsmemory.data.review.MovementFamily
-import io.github.gonbei774.calisthenicsmemory.data.catalogue.Catalogue
 import androidx.compose.ui.text.style.TextAlign
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.unitFor
 import androidx.compose.animation.core.Animatable
@@ -96,29 +91,35 @@ fun WorkoutSummaryScreen(viewModel: TrainingViewModel, sessionId: Long, onDone: 
             .padding(horizontal = Spacing.l, vertical = Spacing.l),
     ) {
         KalIconButton(AppIcons.Close, stringResource(R.string.summary_done), onDone, Modifier.align(Alignment.End))
+        // In a short window Share scrolls with the rest and only Done stays pinned, to leave room to read.
+        val short = shortWindow()
+        val share: @Composable () -> Unit = {
+            val context = androidx.compose.ui.platform.LocalContext.current
+            val shareTitle = stringResource(R.string.summary_share)
+            summary?.let { done ->
+                val unitReps = stringResource(R.string.unit_reps)
+                val unitSeconds = stringResource(R.string.unit_seconds)
+                val lines = done.exercises.map { ex -> "${ex.name}: ${ex.total} ${unitFor(ex.total, if (ex.kind == ExerciseKind.DYNAMIC) unitReps else unitSeconds)}" }
+                KalTextButton(shareTitle, {
+                    val text = lines.joinToString("\n")
+                    val send = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(android.content.Intent.EXTRA_TEXT, text)
+                    }
+                    context.startActivity(android.content.Intent.createChooser(send, shareTitle))
+                }, Modifier.fillMaxWidth())
+            }
+        }
         Column(
             Modifier.weight(1f).verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(Spacing.xl),
         ) {
             summary?.let { SummaryContent(viewModel, it) }
+            if (short) Column { share() }
         }
         Spacer(Modifier.height(Spacing.l))
-        val context = androidx.compose.ui.platform.LocalContext.current
-        val shareTitle = stringResource(R.string.summary_share)
         WorkoutPrimaryButton(stringResource(R.string.summary_done), onDone)
-        summary?.let { done ->
-            val unitReps = stringResource(R.string.unit_reps)
-            val unitSeconds = stringResource(R.string.unit_seconds)
-            val lines = done.exercises.map { ex -> "${ex.name}: ${ex.total} ${unitFor(ex.total, if (ex.kind == ExerciseKind.DYNAMIC) unitReps else unitSeconds)}" }
-            KalTextButton(shareTitle, {
-                val text = lines.joinToString("\n")
-                val send = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
-                    type = "text/plain"
-                    putExtra(android.content.Intent.EXTRA_TEXT, text)
-                }
-                context.startActivity(android.content.Intent.createChooser(send, shareTitle))
-            }, Modifier.fillMaxWidth())
-        }
+        if (!short) share()
     }
 }
 
@@ -165,12 +166,8 @@ private fun SummaryContent(viewModel: TrainingViewModel, summary: WorkoutSummary
     if (summary.exercises.isNotEmpty()) {
         Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainerLow) {
             Column(Modifier.padding(vertical = Spacing.s)) {
-                val library by viewModel.exercises.collectAsState()
-                summary.exercises.forEachIndexed { index, exercise ->
-                    val family = library.firstOrNull { it.id == exercise.exerciseId }?.catalogId?.let { Catalogue.step(it) }
-                        ?.let { Catalogue.chain(it.chainId) }?.pattern?.family()
-                    ExerciseRow(exercise, interval = summary.sourceType == WorkoutSourceType.INTERVAL_TEMPLATE, family = family)
-                }
+                // No movement glyph here: beside "Last time" its arrow reads as a trend.
+                summary.exercises.forEach { ExerciseRow(it, interval = summary.sourceType == WorkoutSourceType.INTERVAL_TEMPLATE) }
             }
         }
     }
@@ -219,7 +216,7 @@ private fun Totals(summary: WorkoutSummary, progress: Float) {
 }
 
 @Composable
-internal fun ExerciseRow(exercise: ExerciseResult, interval: Boolean, family: MovementFamily? = null) {
+internal fun ExerciseRow(exercise: ExerciseResult, interval: Boolean) {
     val unit = stringResource(if (exercise.kind == ExerciseKind.DYNAMIC) R.string.unit_reps else R.string.unit_seconds)
     // A warm-up is listed with its label, in words; the totals above leave it out.
     val warmUp = warmUpLabel()
@@ -242,7 +239,6 @@ internal fun ExerciseRow(exercise: ExerciseResult, interval: Boolean, family: Mo
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.l),
     ) {
-        if (family != null) KalPatternGlyph(family.glyph(), family.icon(), size = 32.dp)
         Column(Modifier.weight(1f)) {
             Text(exercise.name, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
             Text(setsLine, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)

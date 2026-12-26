@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.year
 
+import androidx.compose.foundation.layout.BoxWithConstraints
 import io.github.gonbei774.calisthenicsmemory.ui.screens.view.formatYearMonth
 import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.border
@@ -246,34 +247,39 @@ private fun Grid(heat: YearHeat, locale: java.util.Locale) {
                     drawText(layout, topLeft = Offset(0f, top + r * slot + (cell - layout.size.height) / 2))
                 }
             }
-            Canvas(
-                Modifier
-                    .horizontalScroll(scroll)
-                    .width(with(density) { widthPx.toDp() }).height(with(density) { heightPx.toDp() })
-                    .semantics { contentDescription = summary },
-            ) {
-                // Mirrored in right-to-left, so the oldest week is still at the start edge.
-                fun slotX(week: Int) = if (rtl) widthPx - (week + 1) * slot else week * slot
-                heat.weeks.forEachIndexed { w, week ->
-                    week.forEachIndexed { d, day ->
-                        if (day != null) {
-                            val x = slotX(w) + if (rtl) gap else 0f
-                            val y = top + d * slot
-                            drawRoundRect(heatColor(day.level, rest, kal.heat), Offset(x, y), Size(cell, cell), CornerRadius(cell / 4))
-                            // Inset by half its width, so the outline stays out of the gap.
-                            val line = 1.dp.toPx()
-                            drawRoundRect(kal.border, Offset(x + line / 2, y + line / 2), Size(cell - line, cell - line), CornerRadius(cell / 4), style = Stroke(line))
+            // Shown in whole weeks, so that the oldest column on screen is never cut in half.
+            BoxWithConstraints(Modifier.weight(1f)) {
+                val shown = with(density) { (kotlin.math.floor(maxWidth.toPx() / slot) * slot).toDp() }
+                Box(Modifier.width(shown).horizontalScroll(scroll)) {
+                    Canvas(
+                        Modifier
+                            .width(with(density) { widthPx.toDp() }).height(with(density) { heightPx.toDp() })
+                            .semantics { contentDescription = summary },
+                    ) {
+                        // Mirrored in right-to-left, so the oldest week is still at the start edge.
+                        fun slotX(week: Int) = if (rtl) widthPx - (week + 1) * slot else week * slot
+                        heat.weeks.forEachIndexed { w, week ->
+                            week.forEachIndexed { d, day ->
+                                if (day != null) {
+                                    val x = slotX(w) + if (rtl) gap else 0f
+                                    val y = top + d * slot
+                                    drawRoundRect(heatColor(day.level, rest, kal.heat), Offset(x, y), Size(cell, cell), CornerRadius(cell / 4))
+                                    // Inset by half its width, so the outline stays out of the gap.
+                                    val line = 1.dp.toPx()
+                                    drawRoundRect(kal.border, Offset(x + line / 2, y + line / 2), Size(cell - line, cell - line), CornerRadius(cell / 4), style = Stroke(line))
+                                }
+                            }
                         }
-                    }
-                }
-                // A name that would touch the one before it, or run off the end, is left out.
-                var lastEnd = Float.NEGATIVE_INFINITY
-                monthLabels.forEach { (w, layout) ->
-                    val start = w * slot
-                    val end = start + layout.size.width
-                    if (start >= lastEnd + gap && end <= widthPx) {
-                        drawText(layout, topLeft = Offset(if (rtl) widthPx - end else start, 0f))
-                        lastEnd = end
+                        // A name that would touch the one before it, or run off the end, is left out.
+                        var lastEnd = Float.NEGATIVE_INFINITY
+                        monthLabels.forEach { (w, layout) ->
+                            val start = w * slot
+                            val end = start + layout.size.width
+                            if (start >= lastEnd + gap && end <= widthPx) {
+                                drawText(layout, topLeft = Offset(if (rtl) widthPx - end else start, 0f))
+                                lastEnd = end
+                            }
+                        }
                     }
                 }
             }

@@ -99,7 +99,6 @@
     <string name="data_back_up_now">پشتیبان‌گیری</string>
     <string name="export_data">خروجی گرفتن از داده‌ها</string>
     <string name="import_data">بازیابی پشتیبان</string>
-    <string name="restore_from_backup">بازیابی از پشتیبان</string>
     <string name="import_data_preview_title">بازیابی پشتیبان</string>
     <string name="file_name">نام فایل</string>
     <string name="data_contents">محتوای داده‌ها</string>
@@ -519,7 +518,7 @@
     <string name="program_use_challenge_desc">از هدف خود هر حرکت استفاده می‌کند (اگر نداشته باشد، از هدف برنامه)</string>
     <string name="program_use_previous_desc">از مقدارهای تمرین قبلی شما استفاده می‌کند (اگر سابقه‌ای نباشد، از مقدارهای برنامه)</string>
     <string name="auto_fill_target_label">پر کردن خودکار هدف‌ها</string>
-    <string name="program_estimated_time">حدود %d دقیقه</string>
+    <string name="program_estimated_time">حدود %d\u00a0دقیقه</string>
     <!-- Isometric Manual Mode -->
     <string name="previous_value_format">قبلی: %s</string>
     <!-- Executing screen: previous/target stats and rep pace -->
@@ -569,7 +568,6 @@
     <string name="loop_settings">تنظیمات حلقه</string>
     <string name="loop_rounds">دورها</string>
     <string name="loop_rest_between_rounds">استراحت بین دورها (ثانیه)</string>
-    <string name="loop_rest_format">استراحت: %d ث</string>
     <string name="loop_current_round">دور %1$d/%2$d</string>
     <string name="loop_empty">هنوز حرکتی نیست</string>
     <string name="add_exercise_to_loop">افزودن حرکت</string>
@@ -1297,7 +1295,6 @@
     <string name="weekly_review_same">مثل هفتهٔ گذشته</string>
     <string name="contrast_setting">کنتراست</string>
     <string name="contrast_setting_description">کنتراست رنگ: معمولی، متوسط یا زیاد</string>
-    <string name="contrast_setting_wallpaper">رنگ‌های کاغذدیواری از تنظیم کنتراست خود گوشی پیروی می‌کنند</string>
     <string name="contrast_standard">معمولی</string>
     <string name="contrast_medium">متوسط</string>
     <string name="contrast_high">زیاد</string>

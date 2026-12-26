@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.program
 
+import io.github.gonbei774.calisthenicsmemory.ui.components.workout.shortWindow
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.horizontalScroll
@@ -60,47 +61,72 @@ internal fun ProgramResultStep(
         }.any { it }
     }
 
+    val short = shortWindow()
+    // On a short screen the warning scrolls with the sets: pinned, it left them a sliver.
+    val warning: @Composable () -> Unit = {
+        // Warn about 0 sets.
+        if (hasZeroSets) {
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 12.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)
+            ) {
+                Text(
+                    text = stringResource(R.string.program_result_zero_warning),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                    modifier = Modifier.padding(12.dp)
+                )
+            }
+        }
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(16.dp)
     ) {
-        Text(
-            text = stringResource(R.string.workout_review_title),
-            fontSize = 24.sp,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onSurface
-        )
-        Row(Modifier.horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            session.exercises.forEachIndexed { index, (_, done) ->
-                val mine = session.sets.filter { it.exerciseIndex == index && (it.isCompleted || it.isSkipped) }
-                if (mine.isNotEmpty()) ReviewCairn(done.id, programStones(mine), done.name, session.exercises.take(index).count { it.second.id == done.id })
-            }
-        }
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        OutlinedTextField(
-            value = comment,
-            onValueChange = {
-                comment = it
-                session.comment = it
-            },
-            label = { Text(stringResource(R.string.comment_label)) },
-            modifier = Modifier.fillMaxWidth(),
-            maxLines = 3,
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = MaterialTheme.colorScheme.primary,
-                focusedLabelColor = MaterialTheme.colorScheme.primary
-            )
-        )
-
-        Spacer(modifier = Modifier.height(16.dp))
-
         LazyColumn(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(SegmentGap)
         ) {
+            // The heading scrolls with the sets: pinned, it left none of them on screen in landscape.
+            item(key = "heading") {
+                Column {
+                    Text(
+                        text = stringResource(R.string.workout_review_title),
+                        fontSize = 24.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Row(Modifier.horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                        session.exercises.forEachIndexed { index, (_, done) ->
+                            val mine = session.sets.filter { it.exerciseIndex == index && (it.isCompleted || it.isSkipped) }
+                            if (mine.isNotEmpty()) ReviewCairn(done.id, programStones(mine), done.name, session.exercises.take(index).count { it.second.id == done.id })
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    OutlinedTextField(
+                        value = comment,
+                        onValueChange = {
+                            comment = it
+                            session.comment = it
+                        },
+                        label = { Text(stringResource(R.string.comment_label)) },
+                        modifier = Modifier.fillMaxWidth(),
+                        maxLines = 3,
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = MaterialTheme.colorScheme.primary,
+                            focusedLabelColor = MaterialTheme.colorScheme.primary
+                        )
+                    )
+
+                    Spacer(modifier = Modifier.height(16.dp))
+                }
+            }
             session.exercises.forEachIndexed { exerciseIndex, (_, exercise) ->
                 val fields = SetFields(
                     dynamic = exercise.type != "Isometric", unilateral = exercise.laterality == "Unilateral",
@@ -161,26 +187,12 @@ internal fun ProgramResultStep(
                     }
                 }
             }
+            if (short && hasZeroSets) item(key = "zero-warning") { warning() }
         }
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Warn about 0 sets.
-        if (hasZeroSets) {
-            Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = 12.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)
-            ) {
-                Text(
-                    text = stringResource(R.string.program_result_zero_warning),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer,
-                    modifier = Modifier.padding(12.dp)
-                )
-            }
-        }
+        if (!short) warning()
 
         if (!empties.none) {
             Text(stringResource(R.string.enter_a_number), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)

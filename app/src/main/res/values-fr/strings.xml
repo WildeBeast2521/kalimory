@@ -92,7 +92,6 @@
     <string name="data_back_up_now">Sauvegarder maintenant</string>
     <string name="export_data">Exporter les données</string>
     <string name="import_data">Restaurer une sauvegarde</string>
-    <string name="restore_from_backup">Restaurer depuis une Sauvegarde</string>
     <string name="import_data_preview_title">Restaurer une sauvegarde</string>
     <string name="file_name">Nom du fichier</string>
     <string name="data_contents">Contenu des données</string>
@@ -502,7 +501,7 @@
     <string name="auto_mode_disabled_hint">Nécessite le minuteur de rép.</string>
     <!-- Program Settings -->
     <string name="auto_fill_target_label">Remplir auto les valeurs cibles</string>
-    <string name="program_estimated_time">Environ %d min</string>
+    <string name="program_estimated_time">Environ %d\u00a0min</string>
     <!-- Navigation Sheet (Program Execution) -->
     <string name="nav_program_overview">Aperçu du programme</string>
     <string name="nav_overall_progress">Progression globale</string>
@@ -538,7 +537,6 @@
     <string name="loop_settings">Paramètres de la boucle</string>
     <string name="loop_rounds">Tours</string>
     <string name="loop_rest_between_rounds">Repos entre les tours (sec)</string>
-    <string name="loop_rest_format">Repos : %ds</string>
     <string name="loop_current_round">Tour %1$d/%2$d</string>
     <string name="loop_empty">Aucun exercice pour le moment</string>
     <string name="add_exercise_to_loop">Ajouter un exercice</string>
@@ -1299,7 +1297,7 @@
     <string name="settings_tap_to_start">Lancer soi-même les séries chronométrées</string>
     <string name="settings_tap_to_start_description">Une série chronométrée attend que vous lanciez le chronomètre, le temps de vous mettre en position</string>
     <string name="backup_auto_title">Sauvegarde automatique</string>
-    <string name="backup_auto_description">Enregistre une sauvegarde dans le dossier choisi environ une fois par jour, quand Android le permet. Le fichier n\'est pas chiffré, et un dossier synchronisé le copie là où cette appli l\'envoie. Les 7 dernières sont conservées.</string>
+    <string name="backup_auto_description">Enregistre une sauvegarde dans le dossier choisi environ une fois par jour, quand An\u2060droid le permet. Le fichier n\'est pas chiffré, et un dossier synchronisé le copie là où cette appli l\'envoie. Les 7 dernières sont conservées.</string>
     <string name="backup_auto_folder">Dossier : %1$s</string>
     <string name="backup_auto_change">Changer de dossier</string>
     <string name="backup_auto_folder_lost">Le dossier n\'est plus disponible. Choisissez-le à nouveau.</string>
@@ -1341,7 +1339,6 @@
     <string name="weekly_review_same">Comme la semaine dernière</string>
     <string name="contrast_setting">Contraste</string>
     <string name="contrast_setting_description">Contraste des couleurs : standard, moyen ou élevé</string>
-    <string name="contrast_setting_wallpaper">Les couleurs du fond d\'écran suivent le réglage de contraste du téléphone</string>
     <string name="contrast_standard">Standard</string>
     <string name="contrast_medium">Moyen</string>
     <string name="contrast_high">Élevé</string>

@@ -41,7 +41,7 @@ fun WorkoutPausedSheet(
     // The top bar's menu opens it as the options; Back opens it as the question about leaving.
     asOptions: Boolean = false,
 ) {
-    KalSheet(onDismiss = onKeepTraining) {
+    KalSheet(onDismiss = onKeepTraining, scrolls = true) {
         Text(stringResource(if (asOptions) R.string.workout_options else R.string.workout_leave_title), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(KalSpace.xs)) {
             KalButton(stringResource(R.string.keep_training), onKeepTraining, Modifier.fillMaxWidth())

@@ -372,7 +372,6 @@
     <string name="data_back_up_now">انسخ احتياطيًا الآن</string>
     <string name="export_data">تصدير البيانات</string>
     <string name="import_data">استعادة نسخة احتياطية</string>
-    <string name="restore_from_backup">الاستعادة من نسخة احتياطية</string>
     <string name="import_data_preview_title">استعادة نسخة احتياطية</string>
     <string name="file_name">اسم الملف</string>
     <string name="data_contents">المحتوى</string>
@@ -782,7 +781,7 @@
     <string name="program_next_step_today">لليوم فقط</string>
     <string name="program_next_step_program">في البرنامج من الآن فصاعدًا</string>
     <string name="auto_fill_target_label">ملء القيم المستهدفة تلقائيًا</string>
-    <string name="program_estimated_time">حوالي %d دقيقة</string>
+    <string name="program_estimated_time">حوالي %d\u00a0دقيقة</string>
     <string name="previous_value_format">السابق: %s</string>
     <string name="stat_previous_label">السابق</string>
     <string name="stat_target_label">الهدف</string>
@@ -828,7 +827,6 @@
     <string name="loop_settings">إعدادات الحلقة</string>
     <string name="loop_rounds">الجولات</string>
     <string name="loop_rest_between_rounds">الراحة بين الجولات (ث)</string>
-    <string name="loop_rest_format">الراحة: %d ث</string>
     <string name="loop_current_round">الجولة %1$d/%2$d</string>
     <string name="loop_empty">لا توجد تمارين بعد</string>
     <string name="add_exercise_to_loop">إضافة تمرين</string>
@@ -1405,7 +1403,6 @@
     <string name="weekly_review_same">مثل الأسبوع الماضي</string>
     <string name="contrast_setting">التباين</string>
     <string name="contrast_setting_description">تباين الألوان: عادي أو متوسط أو عالٍ</string>
-    <string name="contrast_setting_wallpaper">ألوان الخلفية تتبع إعداد التباين في الهاتف</string>
     <string name="contrast_standard">عادي</string>
     <string name="contrast_medium">متوسط</string>
     <string name="contrast_high">عالٍ</string>

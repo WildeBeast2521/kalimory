@@ -28,7 +28,6 @@ import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalSheet
 import io.github.gonbei774.calisthenicsmemory.ui.design.space.KalSpace
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.StoneSpec
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.cairnStone
-import io.github.gonbei774.calisthenicsmemory.ui.design.component.HeaderCairnHeight
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -77,6 +76,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.ButtonSize
 import androidx.compose.ui.unit.dp
 import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.data.WorkoutPreferences
@@ -243,12 +243,14 @@ fun WorkoutHeader(
     val room = LocalContextRoom.current
     // Under a tall stage's header there is room for a longer cue; otherwise it sits beside the cairn.
     val roomy = room != Dp.Unspecified && room >= KalSpace.workoutContextHeight
+    // The shortest stage gives this gap to the dial: the top bar above it has air of its own.
+    val top = if (room < KalSpace.workoutShortContextHeight) 0.dp else Spacing.s
     val measurer = rememberTextMeasurer()
     BoxWithConstraints(modifier.fillMaxWidth()) {
         // The cue is written out only if it fits the room the stage keeps in every phase, so the dial
         // never moves for it. Elsewhere, and on a short stage, that means one line.
         val folded = !note.isNullOrBlank() && (isLargeFontScale() || shortWindow() || with(LocalDensity.current) {
-            val cairnWidth = if (cairn) cairnStone(if (rest) CairnSize.Medium else CairnSize.Small, stones.orEmpty().size + 1, HeaderCairnHeight) * 2.4f + Spacing.m else 0.dp
+            val cairnWidth = if (cairn) cairnStone(if (rest) CairnSize.Medium else CairnSize.Small, stones.orEmpty().size + 1, headerCairnHeight()) * 2.4f + Spacing.m else 0.dp
             val textWidth = (this@BoxWithConstraints.maxWidth - if (roomy) 0.dp else cairnWidth).roundToPx().coerceAtLeast(0)
             fun measure(text: String, style: TextStyle, lines: Int = Int.MAX_VALUE) =
                 measurer.measure(text, style, maxLines = lines, constraints = Constraints(maxWidth = textWidth))
@@ -259,8 +261,8 @@ fun WorkoutHeader(
                 if (detail != null) words += measure(detail, detailStyle).size.height
                 if (caption != null) words += Spacing.xs.roundToPx() + measure(caption, detailStyle).size.height
                 val cueHeight = Spacing.xs.roundToPx() + cue.size.height
-                val pile = if (cairn) (Spacing.s + HeaderCairnHeight).roundToPx() else 0
-                val height = Spacing.s.roundToPx() + if (roomy) maxOf(words, pile) + cueHeight else maxOf(words + cueHeight, pile)
+                val pile = if (cairn) (Spacing.s + headerCairnHeight()).roundToPx() else 0
+                val height = top.roundToPx() + if (roomy) maxOf(words, pile) + cueHeight else maxOf(words + cueHeight, pile)
                 // Two pixels for rounding at odd densities.
                 (!roomy && cue.lineCount > 1) || height > room.roundToPx() + 2
             }
@@ -268,7 +270,7 @@ fun WorkoutHeader(
         val cue: @Composable () -> Unit = {
             Text(note.orEmpty(), style = noteStyle, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = Spacing.xs))
         }
-        Column(Modifier.fillMaxWidth().padding(top = Spacing.s)) {
+        Column(Modifier.fillMaxWidth().padding(top = top)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
                 Column(Modifier.weight(1f)) {
                     Text(
@@ -297,7 +299,7 @@ fun WorkoutHeader(
                         label = { Text(stringResource(R.string.workout_cue), style = MaterialTheme.typography.labelLarge) },
                     )
                     if (cueOpen) {
-                        KalSheet(onDismiss = { cueOpen = false }) {
+                        KalSheet(onDismiss = { cueOpen = false }, scrolls = true) {
                             Text(exerciseName, style = MaterialTheme.typography.headlineSmall)
                             Text(note.orEmpty(), style = MaterialTheme.typography.bodyLarge)
                         }
@@ -392,8 +394,9 @@ fun RestToolbar(onMinus: () -> Unit, onPlus: () -> Unit, onSkip: () -> Unit, mod
     // Two small adjustments side by side and the skip full width beneath: no label ever has to wrap.
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            KalOutlinedButton(minus, onMinus, Modifier.weight(1f))
-            KalOutlinedButton(plus, onPlus, Modifier.weight(1f))
+            val height = if (LocalCompactStage.current) KalSpace.minTarget else ButtonSize.Medium.height
+            KalOutlinedButton(minus, onMinus, Modifier.weight(1f).heightIn(min = height), size = ButtonSize.Small)
+            KalOutlinedButton(plus, onPlus, Modifier.weight(1f).heightIn(min = height), size = ButtonSize.Small)
         }
         LocalWorkoutToolbar.current?.let { Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { it() } }
         KalWorkoutButton(skip, AppIcons.SkipNext, onSkip, tone = WorkoutButtonTone.Rest)
@@ -451,7 +454,8 @@ fun CountNumber(counter: Counter) {
 @Composable
 fun CountButtons(counter: Counter) {
     if (setEntryOpen()) return
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+    // At most a phone's width, so a wide pane does not send them to opposite corners.
+    Row(Modifier.widthIn(max = 360.dp).fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
         StepButton(AppIcons.Remove, stringResource(R.string.workout_count_decrease), enabled = counter.value > 0) { counter.count(-1) }
         StepButton(AppIcons.Add, stringResource(R.string.workout_count_increase)) { counter.count(1) }
     }

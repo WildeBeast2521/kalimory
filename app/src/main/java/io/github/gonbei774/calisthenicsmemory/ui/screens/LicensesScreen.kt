@@ -39,7 +39,8 @@ fun LicensesScreen(
         topBar = { KalLargeTopBar(title = stringResource(R.string.open_source_licenses), onBack = onNavigateBack, scrollBehavior = topBarScroll) }
     ) { paddingValues ->
         // Generated at build time by the AboutLibraries Android plugin (res/raw/aboutlibraries).
-        val libraries by produceLibraries()
+        // By id, not by name: the resource shrinker drops a file that is only looked up by name.
+        val libraries by produceLibraries(R.raw.aboutlibraries)
         val all = libraries?.libraries.orEmpty()
         var shown by remember { mutableStateOf<Library?>(null) }
         KalListGroup(all.size, Modifier.fillMaxSize().padding(paddingValues).verticalScroll(rememberScrollState()).padding(Spacing.l)) { index, shapes ->

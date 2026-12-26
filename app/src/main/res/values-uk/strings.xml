@@ -104,7 +104,7 @@
     <string name="program_use_program">Програма</string>
     <string name="program_use_challenge">Вправа</string>
     <string name="program_use_previous">Попередня</string>
-    <string name="program_estimated_time">Близько %d хв</string>
+    <string name="program_estimated_time">Близько %d\u00a0хв</string>
     <string name="isometric_interval_sound_description">Короткий сигнал кожні кілька секунд під час підходу за часом</string>
     <string name="program_copy_suffix">(копія)</string>
     <string name="print_program">Друк або збереження як PDF</string>
@@ -146,7 +146,6 @@
     <string name="program_empty">Програм ще немає</string>
     <string name="edit_exercise_title">Редагувати вправу</string>
     <string name="edit_program">Редагувати програму</string>
-    <string name="restore_from_backup">Відновити з резервної копії</string>
     <string name="backup_failed">Не вдалося створити резервну копію</string>
     <string name="select_exercise">Виберіть вправу</string>
     <string name="select_exercise_filter">Виберіть вправу</string>
@@ -426,7 +425,6 @@
     <string name="loop_rounds">Раундів</string>
     <string name="loop_rest_between_rounds">Відпочинок між раундами (с)</string>
     <string name="loop_current_round">Раунд %1$d/%2$d</string>
-    <string name="loop_rest_format">Відпочинок: %d с</string>
     <string name="add_superset">Додати суперсет</string>
     <string name="superset_pick_title">Виберіть дві вправи</string>
     <string name="superset_label">Суперсет</string>
@@ -1328,7 +1326,6 @@
     <string name="weekly_review_same">Стільки ж, як минулого тижня</string>
     <string name="contrast_setting">Контрастність</string>
     <string name="contrast_setting_description">Контрастність кольорів: звичайна, середня або висока</string>
-    <string name="contrast_setting_wallpaper">Кольори шпалер відповідають налаштуванню контрастності телефону</string>
     <string name="contrast_standard">Звичайна</string>
     <string name="contrast_medium">Середня</string>
     <string name="contrast_high">Висока</string>

@@ -24,6 +24,14 @@ class KalContrastTest {
         }
     }
 
+    @Test fun `at High the numerals reach 7 to 1`() {
+        for ((name, s) in mapOf("lightHigh" to BrandSchemes.lightHigh, "darkHigh" to BrandSchemes.darkHigh)) {
+            val c = KalColors.from(s, dark = name == "darkHigh", trueBlack = false, ContrastLevel.High)
+            check(name, "workNumeral", c.workNumeral to c.workSurface, 7.0)
+            check(name, "restNumeral", c.restNumeral to c.restSurface, 7.0)
+        }
+    }
+
     @Test fun `borders show on every surface, at every contrast level`() {
         val schemes = mapOf(
             "light" to BrandSchemes.light, "lightMedium" to BrandSchemes.lightMedium, "lightHigh" to BrandSchemes.lightHigh,
@@ -49,6 +57,22 @@ class KalContrastTest {
         for ((name, c) in listOf("light" to KalColors.Light, "dark" to KalColors.Dark)) {
             assertEquals(5, c.heat.size)
             c.heat.zipWithNext().forEachIndexed { i, step -> check(name, "heat${i + 1} to heat${i + 2}", step, 1.3) }
+        }
+    }
+
+    @Test fun `wallpaper colours gain contrast at Medium and High`() {
+        // The brand's standard schemes stand in for a wallpaper's: the same roles at the same tones.
+        for ((name, wallpaper) in listOf("light" to BrandSchemes.light, "dark" to BrandSchemes.dark)) {
+            assertEquals(wallpaper, wallpaper.withContrast(ContrastLevel.Standard))
+            for ((level, ratio) in listOf(ContrastLevel.Medium to 7.0, ContrastLevel.High to 11.0)) {
+                val s = wallpaper.withContrast(level)
+                val at = "$name $level"
+                check(at, "primary", s.primary to s.surfaceContainerHighest, ratio)
+                check(at, "onPrimaryContainer", s.onPrimaryContainer to s.primaryContainer, ratio)
+                check(at, "onSurfaceVariant", s.onSurfaceVariant to s.surface, ratio)
+                check(at, "outline", s.outline to s.surface, 4.5)
+                assertTrue("$at is not legible", s.isLegible())
+            }
         }
     }
 

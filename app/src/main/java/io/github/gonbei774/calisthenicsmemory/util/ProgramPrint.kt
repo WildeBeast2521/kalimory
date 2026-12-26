@@ -31,7 +31,7 @@ private class ResourceSheetStrings(private val context: Context) : SheetStrings 
     override fun rest(seconds: Int) = context.getString(R.string.program_interval_format, seconds)
     override fun rounds(count: Int) = res.getQuantityString(R.plurals.loop_round_count, count, count)
     override fun supersetSets(count: Int) = res.getQuantityString(R.plurals.superset_set_count, count, count)
-    override fun loopRest(seconds: Int) = context.getString(R.string.loop_rest_format, seconds)
+    override fun loopRest(seconds: Int) = context.getString(R.string.program_interval_format, seconds)
     override fun estimate(minutes: Int) = context.getString(R.string.program_estimated_time, minutes)
     override fun printed(date: String) = context.getString(R.string.print_sheet_date, date)
 }

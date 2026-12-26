@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.common
 
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalStepper
 import androidx.compose.ui.focus.onFocusChanged
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.middleSegmentShapes
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalInfoRow
@@ -123,7 +124,7 @@ fun SettingSwitchRow(
         row(Modifier)
         if (testShown) {
             // Past the row's padding and icon, so it starts where the title does.
-            val start = if (icon == null) KalSpace.m else KalSpace.m + KalSpace.l + KalSpace.m
+            val start = if (icon == null) KalSpace.m else KalSpace.m + KalSpace.l + KalSpace.s
             KalTonalButton(
                 testLabel ?: stringResource(R.string.settings_cue_test), onTest,
                 Modifier.padding(start = start, end = KalSpace.m, bottom = KalSpace.s), icon = AppIcons.Play,
@@ -150,10 +151,25 @@ fun SettingValueRow(
     min: Int = 1,
     max: Int = 999,
     step: Int = 1,
+    /** Seconds shown and stepped as minutes and seconds, as a rest is everywhere else. */
+    clock: Boolean = false,
 ) {
     SegmentSurface(modifier) {
         SettingSwitchRow(title = title, checked = checked, onCheckedChange = onCheckedChange, icon = icon, description = description)
-        if (checked) {
+        if (checked && clock) {
+            KalStepper(
+                value = value,
+                onValueChange = onValueChange,
+                range = min..max,
+                valueText = "%d:%02d".format(value / 60, value % 60),
+                unit = "",
+                decreaseLabel = stringResource(R.string.nav_step_decrement),
+                increaseLabel = stringResource(R.string.nav_step_increment),
+                step = step,
+                label = title,
+                modifier = Modifier.padding(start = Spacing.l, end = Spacing.l, bottom = Spacing.s),
+            )
+        } else if (checked) {
             var text by remember(value) { mutableStateOf(value.toString()) }
             NumberStepper(
                 value = text,

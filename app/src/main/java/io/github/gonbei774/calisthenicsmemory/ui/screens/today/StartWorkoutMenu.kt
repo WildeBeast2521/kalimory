@@ -23,7 +23,7 @@ fun StartWorkoutSheet(
     onInterval: () -> Unit,
     onLogPast: () -> Unit,
 ) {
-    KalSheet(onDismiss = onDismiss, title = stringResource(R.string.today_start_workout)) {
+    KalSheet(onDismiss = onDismiss, title = stringResource(R.string.today_start_workout), scrolls = true) {
         val choices = listOf(
             Triple(R.string.exercise, AppIcons.Exercise, onExercise),
             Triple(R.string.today_kind_program, AppIcons.Program, onProgram),

@@ -66,9 +66,10 @@ fun PrimaryNavigationBar(
                 },
                 label = { FitText(stringResource(destination.label)) },
                 // The default selected label uses the secondary color, green here, which clashes with the blue
-                // indicator and is low-contrast on the dark bar. Match the indicator's content color instead.
+                // indicator and is low-contrast on the dark bar. The label sits on the bar, not on the indicator,
+                // so it takes the text color: the indicator's content color vanishes there at raised contrast.
                 colors = ShortNavigationBarItemDefaults.colors(
-                    selectedTextColorTopIconPosition = MaterialTheme.colorScheme.onSecondaryContainer,
+                    selectedTextColorTopIconPosition = MaterialTheme.colorScheme.onSurface,
                 ),
             )
         }

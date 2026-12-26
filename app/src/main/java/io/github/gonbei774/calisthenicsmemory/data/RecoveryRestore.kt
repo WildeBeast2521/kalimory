@@ -2,6 +2,8 @@ package io.github.gonbei774.calisthenicsmemory.data
 
 import android.database.DatabaseErrorHandler
 import android.database.sqlite.SQLiteDatabase
+import android.os.Build
+import dalvik.system.ZipPathValidator
 import java.io.File
 import java.io.IOException
 import java.io.InputStream
@@ -46,6 +48,9 @@ internal object RecoveryRestore {
         if (!staging.mkdirs()) throw IOException("Cannot create $staging")
         val wanted = SIDECAR_SUFFIXES.map { databaseName + it }.toSet()
         var total = 0L
+        // Android 14+ throws on a name such as "../x", which would fail the whole restore. Only the exact names
+        // in `wanted` are ever written and nothing else in the app reads zips, so such entries are skipped instead.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) ZipPathValidator.clearCallback()
         ZipInputStream(zip).use { input ->
             while (true) {
                 val entry = input.nextEntry ?: break
