@@ -6,7 +6,9 @@ Every way of training saves the same kind of workout, so your history, graphs an
 
 Start one exercise from Today › Start › Exercise. An exercise's description (Library › Exercises and groups › the exercise) shows under the set label at every set, so use it for a cue such as "slower negatives". For reps, choose how to count before you start: Tap (you count with − and +), Timer (the app counts at your pace, with a sound for each rep) or Simple (nothing is counted: a single exercise asks for the number when you tap Done, with the target filled in, and a program saves the target, which you can correct on its results). For timed sets, the dial counts down your target and keeps counting past it (+12 means 12 seconds over), so a hold that goes longer still shows how long you held. With Start timed sets yourself turned on in Settings, a timed set waits until you tap Start, so you can get into position first. Between sets it counts down your rest.
 
-Tap Done when a set is over (Finish on the last one). Pause, undo and the menu sit just above that button. Going back asks whether to keep training, save and leave, or discard the workout.
+Tap Done when a set is over (Finish on the last one). Pause, undo and the menu sit just above that button. Going back asks whether to keep training, save and leave, or discard the workout. A workout, its summary and the rest timer also turn to landscape; on a tablet every screen does.
+
+When you count reps yourself, Tap the number to count (Settings, in the Training group, off by default) makes the big number a button: a tap adds one and a long press takes one off. Breathing guide during rest, also off by default, adds a soft ring that swells and settles to help you slow your breath. The summary at the end has a Share button that sends your totals as text.
 
 With Finish sets automatically on, a set ends by itself when it reaches its target, in single exercises and programs alike. It needs the Timer way of counting for reps. To end a set earlier, tap Done: the app asks for the value to save, as it does when that switch is off. Cancel to carry on with the set.
 
@@ -17,6 +19,8 @@ A one-sided exercise can take its own weight, assistance and distance for each s
 A program is a list of exercises with their sets, run in order. Create one in Library › Programs. While it runs, the overview lets you jump to another exercise, redo a set or skip one.
 
 To swap an exercise, tap it in the program editor and choose Replace exercise. The new one takes its place, in its loop or superset too, with the same sets and rest. The target stays as well, unless one counts reps and the other time: then it is the new exercise's own target, or its best set last time, or empty when there is neither. Check the values, then save the exercise and the program. Your history keeps the old exercise, and a workout you paused earlier carries on with it.
+
+A loop repeats its exercises for a number of rounds. To cap one by time, open the loop on the start screen and set Loop time limit, from 1 to 120 minutes; 0 means no limit. It applies to this workout only and is not saved in the program. The clock starts with the loop's first set, runs through the rests between its sets and stops while the workout is paused. When the time is up you get a sound, and a set you are doing is yours to finish, both sides for a one-sided exercise. The rest of the loop is then skipped. A superset can be capped the same way.
 
 You can save a program part-way through and finish it later. Only one workout can be saved at a time.
 
