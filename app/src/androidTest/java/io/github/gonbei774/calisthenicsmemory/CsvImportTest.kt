@@ -93,7 +93,7 @@ class CsvImportTest {
     }
 
     @Test
-    fun importGroups_emptyName_error() = runBlocking {
+    fun importGroups_blankLinesAreSkippedWithoutAnError() = runBlocking {
         val csv = """
             name
             Step 1 Pushups
@@ -382,9 +382,15 @@ class CsvImportTest {
         val importId = dao.latestImportId()!!
         assertEquals(1, dao.countImport(importId))
 
-        // An edited import is the user's now, and an undo leaves it alone.
         assertEquals(1, dao.deleteImport(importId))
         assertEquals(listOf("2026-11-11"), database.backupDao().bodyWeights().map { it.date })
+
+        // An edited import is the user's now (the edit clears the marker), and an undo leaves it alone.
+        transfer().importBodyWeights(csv)
+        val again = dao.latestImportId()!!
+        dao.update(dao.onDate("2026-08-08")!!.copy(weightG = 65_000, importId = null))
+        assertEquals(0, dao.deleteImport(again))
+        assertEquals(listOf("2026-08-08" to 65_000, "2026-11-11" to 70_000), database.backupDao().bodyWeights().map { it.date to it.weightG })
     }
 
     @Test

@@ -30,6 +30,7 @@ import io.github.gonbei774.calisthenicsmemory.ui.components.rememberStepStopwatc
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.ReportWorkoutProgress
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.countdownProgress
 import io.github.gonbei774.calisthenicsmemory.workout.WorkoutPhase
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.ConfirmDeleteDialog
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.GetReady
@@ -268,5 +269,17 @@ fun IntervalStep(
                 onSkip = onSkip,
             )
         },
+    )
+}
+
+/** Asks before a workout starts that would replace an interrupted one of another program: only one is kept. */
+@Composable
+internal fun ReplaceInterruptedDialog(onStart: () -> Unit, onDismiss: () -> Unit) {
+    ConfirmDeleteDialog(
+        title = stringResource(R.string.interrupted_replace_title),
+        message = stringResource(R.string.interrupted_replace_message),
+        onConfirm = onStart,
+        onDismiss = onDismiss,
+        confirmLabel = stringResource(R.string.start_workout),
     )
 }

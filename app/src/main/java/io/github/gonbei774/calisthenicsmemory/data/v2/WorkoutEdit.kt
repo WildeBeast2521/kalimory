@@ -1,5 +1,8 @@
 package io.github.gonbei774.calisthenicsmemory.data.v2
 
+import io.github.gonbei774.calisthenicsmemory.util.LocalDateAsText
+import io.github.gonbei774.calisthenicsmemory.util.LocalTimeAsText
+import kotlinx.serialization.Serializable
 import java.time.LocalDate
 import java.time.LocalTime
 
@@ -10,6 +13,7 @@ import java.time.LocalTime
  * [value] is the right side of a unilateral set (or the only value of a bilateral one) and
  * [valueLeft] its left side; a unilateral set may hold either side alone, as it was recorded.
  */
+@Serializable
 data class DraftSet(
     val ids: List<Long> = emptyList(),
     val value: Int?,
@@ -35,6 +39,7 @@ data class DraftSet(
  * One exercise of a workout in the editor. [key] names an exercise that was loaded: its v2
  * occurrence id, or its exercise id in a legacy workout. It is null for one added in the editor.
  */
+@Serializable
 data class DraftExercise(
     val key: Long?,
     val exerciseId: Long,
@@ -43,18 +48,22 @@ data class DraftExercise(
 )
 
 /** A workout as the editor holds it: what was loaded, or what the user has made of it. */
+@Serializable
 data class WorkoutDraft(
-    val date: LocalDate,
+    @Serializable(with = LocalDateAsText::class) val date: LocalDate,
     /** The start, to the minute: the precision History shows and the editor enters. */
-    val time: LocalTime,
+    @Serializable(with = LocalTimeAsText::class) val time: LocalTime,
     val comment: String,
     val exercises: List<DraftExercise>,
 )
 
 /** The saved workout an editor opens: a v2 session, or the legacy records of one save. */
+@Serializable
 sealed interface WorkoutRef {
+    @Serializable
     data class V2(val sessionId: Long) : WorkoutRef
 
+    @Serializable
     data class Legacy(val date: String, val time: String, val comment: String) : WorkoutRef
 }
 

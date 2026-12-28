@@ -40,7 +40,9 @@ class IntervalWorkoutPlanTest {
         assertEquals(0 to 0, IntervalWorkoutPlan.progressWhenStopped(at("prepare"), 2))
         assertEquals(1 to 1, IntervalWorkoutPlan.progressWhenStopped(at("work:2:1"), 2))
         assertEquals(1 to 1, IntervalWorkoutPlan.progressWhenStopped(at("rest:2:0"), 2))
-        assertEquals(1 to 2, IntervalWorkoutPlan.progressWhenStopped(at("roundRest:1"), 2))
+        assertEquals(1 to 0, IntervalWorkoutPlan.progressWhenStopped(at("roundRest:1"), 2))
+        // One round done, as the history says; not the next one too.
+        assertEquals(1 to 0, IntervalWorkoutPlan.normalized(IntervalWorkoutPlan.progressWhenStopped(at("roundRest:1"), 2), 2))
     }
 
     @Test fun `a finished last round counts as a round on the result screen`() {

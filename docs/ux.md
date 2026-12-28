@@ -150,9 +150,9 @@ number does not shrink.
 | Reps | The count and the target | Counts, then presses Done |
 | Hold | The time against the target | Holds, then presses Done |
 | Rest | Time left and what is next | Waits, adds or removes 15 seconds, or skips |
-| Change of exercise | The next exercise and its cue | Starts it |
 
-**Counting.** Reps are counted by hand, paced by a timer, or not counted at all. A setting makes the big number
+**Counting.** Reps are counted by hand, paced by a timer, or not counted at all. A count starts at 0; with nothing counted, the
+target is offered when the set is saved. A setting makes the big number
 itself the button: a tap adds one and a long press takes one off. It is off by default, because a phone brushed
 while getting into position would count.
 

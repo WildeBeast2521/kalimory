@@ -703,12 +703,10 @@ fun CalisthenicsMemoryApp(
                             resumeSavedState = execScreen.resumeSavedState,
                             onNavigateBack = { currentScreen = backDestination },
                             onComplete = { save ->
+                                if (execScreen.fromToDo) viewModel.completeTodoTaskWhenSaved(save, TodoTask.TYPE_PROGRAM, execScreen.programId)
                                 // A saved run opens its summary from here; only without one does the screen go back.
                                 appScope.launch {
                                     if (!save.await()) return@launch
-                                    if (execScreen.fromToDo) {
-                                        viewModel.completeTodoTaskByReference(TodoTask.TYPE_PROGRAM, execScreen.programId)
-                                    }
                                     if (viewModel.finishedWorkout.value == null) currentScreen = backDestination
                                 }
                             }

@@ -71,10 +71,14 @@ internal object DatabaseQuarantine {
         return directory.isDirectory && !File(directory, ACKNOWLEDGED_MARKER).exists()
     }
 
-    /** Records that the user saw the corruption notice. The copy itself is kept. */
+    /** Records that the user saw the corruption notice. The copy itself is kept. Without room for the marker the notice only comes again. */
     fun acknowledge(database: File) {
         val directory = directoryFor(database)
-        if (directory.isDirectory) File(directory, ACKNOWLEDGED_MARKER).createNewFile()
+        try {
+            if (directory.isDirectory) File(directory, ACKNOWLEDGED_MARKER).createNewFile()
+        } catch (e: IOException) {
+            Log.e("CalisthenicsMemoryDb", "Could not mark the corruption notice as seen", e)
+        }
     }
 
     /**

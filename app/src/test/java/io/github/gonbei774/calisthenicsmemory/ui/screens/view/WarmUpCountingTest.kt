@@ -40,4 +40,22 @@ class WarmUpCountingTest {
         assertTrue(text, text.contains("12"))
         assertFalse(text, text.contains("9"))
     }
+
+    @Test fun `a deleted exercise leaves no gap in the summary and a one-sided hold says seconds`() {
+        val hold = Exercise(id = 2, name = "Side plank", type = "Isometric", laterality = "Unilateral")
+        val records = listOf(set(today, 5).copy(exerciseId = 9), set(today, 35).copy(exerciseId = 2, valueLeft = 32), set(today, 12))
+        assertEquals("Side plank: R35 L32s, Push-up: 12", formatRecordsForClipboard(records, listOf(pushUp, hold)))
+    }
+
+    @Test fun `statistics of a period stop at today, as its graph does`() {
+        val stats = calculateStatistics(pushUp, listOf(set(today, 10), set(today.plusDays(2), 40)), Period.OneWeek, DayOfWeek.MONDAY)
+        assertEquals(1 to 10, stats.totalSets to stats.max)
+    }
+
+    @Test fun `assistance counts both sides`() {
+        val lunge = pushUp.copy(assistanceTrackingEnabled = true)
+        val record = set(today, 5).copy(valueLeft = 5, assistanceG = 5_000, assistanceLeftG = 9_000)
+        assertEquals(listOf(7f), prepareAssistanceData(lunge, listOf(record), Period.OneWeek, DayOfWeek.MONDAY).map { it.assistanceKg })
+        assertEquals(listOf(9f), prepareAssistanceData(lunge, listOf(record.copy(assistanceG = null)), Period.OneWeek, DayOfWeek.MONDAY).map { it.assistanceKg })
+    }
 }

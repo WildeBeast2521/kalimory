@@ -200,4 +200,26 @@ class WorkoutSummaryBuilderTest {
         // 12 beats the 10 of work before; neither 20 nor 30 counts, as both were warm-ups.
         assertEquals(listOf(PersonalBest("Push-up", ExerciseKind.DYNAMIC, 12, 10)), summary.personalBests)
     }
+
+    @Test fun `a workout resumed the next day shows no duration`() {
+        val hour = 60 * 60_000L
+        fun duration(vararg completedAfter: Long) = WorkoutSummaryBuilder.build(
+            WorkoutSessionGraph(
+                session(minutes = 20 * 60),
+                listOf(exercise(1, "Push-up") to completedAfter.mapIndexed { i, after -> set(i + 1, reps = 10).copy(completedAtEpochMillis = start + after) }),
+            ),
+            emptyList(),
+        ).durationMinutes
+        assertNull(duration(hour / 6, 20 * hour))
+        // A very long workout with sets all along keeps its time.
+        assertEquals(20 * 60, duration(*LongArray(20) { it * hour }))
+    }
+
+    @Test fun `one name done twice in a workout gives one personal best`() {
+        val summary = WorkoutSummaryBuilder.build(
+            WorkoutSessionGraph(session(), listOf(exercise(1, "Push-up") to listOf(set(1, reps = 12)), exercise(1, "Push-up").copy(id = 11) to listOf(set(1, reps = 14)))),
+            history = listOf(history(1, "2025-01-01", "08:00", right = 10)),
+        )
+        assertEquals(listOf(14), summary.personalBests.map { it.value })
+    }
 }

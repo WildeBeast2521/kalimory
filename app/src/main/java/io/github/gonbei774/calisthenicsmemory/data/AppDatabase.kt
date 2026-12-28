@@ -45,9 +45,8 @@ abstract class AppDatabase : RoomDatabase() {
 
         fun getDatabase(context: Context): AppDatabase {
             return INSTANCE ?: synchronized(this) {
-                val instance = build(context, DATABASE_NAME)
-                INSTANCE = instance
-                instance
+                // Checked again: another thread may have built it while this one waited for the lock.
+                INSTANCE ?: build(context, DATABASE_NAME).also { INSTANCE = it }
             }
         }
 

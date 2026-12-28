@@ -2,9 +2,11 @@ package io.github.gonbei774.calisthenicsmemory.data.v2
 
 import androidx.room.withTransaction
 import io.github.gonbei774.calisthenicsmemory.data.AppDatabase
+import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
+import java.time.temporal.ChronoUnit
 
 /**
  * Edits and deletes v2 history from the legacy-shaped history screens. Each call is one
@@ -43,7 +45,8 @@ object V2HistoryEditor {
 
     /**
      * Moves a whole workout to [date] and [time] in [zone] and sets its [comment]. Every set
-     * time shifts by the same amount, and a moved workout becomes MINUTE precision.
+     * time shifts by the same amount, and a moved workout becomes MINUTE precision. A workout that already
+     * starts in that minute keeps its exact start.
      */
     suspend fun updateSession(
         database: AppDatabase,
@@ -54,8 +57,12 @@ object V2HistoryEditor {
         zone: ZoneId,
         nowEpochMillis: Long,
     ) {
-        val start = LocalDate.parse(date).atTime(LocalTime.parse(time)).atZone(zone).toInstant().toEpochMilli()
-        database.withTransaction { moveSession(database, sessionId, start, comment, nowEpochMillis) }
+        val minute = LocalDate.parse(date).atTime(LocalTime.parse(time))
+        database.withTransaction {
+            val stored = database.workoutSessionDao().session(sessionId)?.startedAtEpochMillis
+                ?.takeIf { Instant.ofEpochMilli(it).atZone(zone).toLocalDateTime().truncatedTo(ChronoUnit.MINUTES) == minute }
+            moveSession(database, sessionId, stored ?: minute.atZone(zone).toInstant().toEpochMilli(), comment, nowEpochMillis)
+        }
     }
 
     /** Deletes a whole workout; its exercises and sets cascade. */

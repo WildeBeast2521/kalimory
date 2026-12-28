@@ -46,8 +46,8 @@ internal object BodyWeightCsv {
         val clean = text.removePrefix(BOM)
         val first = clean.lineSequence().firstOrNull { it.isNotBlank() && !it.startsWith("#") } ?: ""
         val separator = separatorOf(first)
-        val records = parseCsv(clean, separator).filter { row -> row.any { it.isNotBlank() } && !row.first().startsWith("#") }
-        val header = records.firstOrNull()?.map { it.trim().lowercase() }.orEmpty()
+        val records = parseCsvLines(clean, separator)
+        val header = records.firstOrNull()?.fields?.map { it.trim().lowercase() }.orEmpty()
         val dateColumn = header.indexOf("date")
         val weightColumn = header.indexOf("weightkg").takeIf { it >= 0 } ?: header.indexOf("weight")
         val timeColumn = header.indexOf("time")
@@ -60,19 +60,20 @@ internal object BodyWeightCsv {
         val errors = mutableListOf<ImportIssue>()
         var sameDate = 0
         var empty = 0
-        records.drop(1).forEachIndexed { index, row ->
-            val line = index + 2
+        records.drop(1).forEach { record ->
+            val line = record.line
+            val row = record.fields
             val dateText = row.getOrNull(dateColumn)?.trim().orEmpty()
             val weightText = row.getOrNull(weightColumn)?.trim().orEmpty()
-            if (weightText.isEmpty()) { empty++; return@forEachIndexed }
+            if (weightText.isEmpty()) { empty++; return@forEach }
             val date = runCatching { LocalDate.parse(dateText) }.getOrNull()
-            if (date == null) { errors += ImportIssue(R.string.body_weight_issue_date, listOf(dateText)).atLine(line); return@forEachIndexed }
+            if (date == null) { errors += ImportIssue(R.string.body_weight_issue_date, listOf(dateText)).atLine(line); return@forEach }
             val kg = (if (separator == ';') weightText.replace(',', '.') else weightText).toBigDecimalOrNull()
-            if (kg == null) { errors += ImportIssue(R.string.body_weight_issue_weight, listOf(weightText)).atLine(line); return@forEachIndexed }
+            if (kg == null) { errors += ImportIssue(R.string.body_weight_issue_weight, listOf(weightText)).atLine(line); return@forEach }
             val grams = kg.multiply(BigDecimal(1000)).setScale(0, RoundingMode.HALF_UP)
             if (grams < BigDecimal(1_000) || grams > BigDecimal(500_000)) {
                 errors += ImportIssue(R.string.body_weight_issue_range, listOf(weightText)).atLine(line)
-                return@forEachIndexed
+                return@forEach
             }
             val time = timeColumn.takeIf { it >= 0 }?.let { row.getOrNull(it)?.trim() }?.let { runCatching { LocalTime.parse(it) }.getOrNull() }
             val reading = Reading(ParsedWeight(date, grams.toInt(), line), time)

@@ -47,4 +47,9 @@ class RecordsCsvExportTest {
         assertEquals(listOf(true, false), rows.map { it.warmUp })
         assertEquals(listOf(3, null), rows.map { it.effortLeft })
     }
+
+    @Test fun `a left side without the right side's load is written as zero, not as the same`() {
+        val csv = recordsCsv(listOf(oneSided(5_000, null)), listOf(push))
+        assertEquals(0, parseRecordCsvRow(parseCsvRecords(csv).drop(1).single()).getOrThrow().weightLeftG)
+    }
 }

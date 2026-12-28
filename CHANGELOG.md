@@ -10,6 +10,19 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ## [Unreleased]
 
+### Changed
+
+- Workouts go on to the next exercise by themselves; only timed sets can wait for Start. ([#489](https://github.com/WildeBeast2521/kalimory/pull/489))
+- With Tap counting, the count starts at 0 instead of the target. ([#489](https://github.com/WildeBeast2521/kalimory/pull/489))
+- CSV import reads more Strong files, and keeps the set notes of other apps. ([#489](https://github.com/WildeBeast2521/kalimory/pull/489))
+
+### Fixed
+
+- Fixed cases where editing, saving, restoring or exporting could lose or duplicate data. ([#489](https://github.com/WildeBeast2521/kalimory/pull/489))
+- Fixed interrupted workouts being replaced without asking, and interval rounds being counted wrong. ([#489](https://github.com/WildeBeast2521/kalimory/pull/489))
+- A set done on the left alone stays on the left after a CSV export and import. ([#489](https://github.com/WildeBeast2521/kalimory/pull/489))
+- The delete button is no longer pink in the light theme. ([#489](https://github.com/WildeBeast2521/kalimory/pull/489))
+
 ## [1.6.0] - 2026-12-26
 
 ### Added

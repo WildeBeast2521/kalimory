@@ -14,7 +14,7 @@ import io.github.gonbei774.calisthenicsmemory.data.v2.countsAsWork
  * - Within each exercise, sort by time + set number
  * - Merge multiple sessions into one
  * - One side at a time: R6 L5/R5 L4 (sets separated by a slash).
- * - Isometric: 35s/32s/30s
+ * - Isometric: 35s/32s/30s, one side at a time R35 L32s
  */
 fun formatRecordsForClipboard(
     records: List<HistorySet>,
@@ -22,6 +22,7 @@ fun formatRecordsForClipboard(
     // The language's own letters for the right side alone and for seconds.
     rightShort: String = "R",
     secondsShort: String = "s",
+    leftShort: String = "L",
     // How a one-sided set reads, right then left; the screen passes the language's own letters.
     sideValues: (right: Int, left: Int) -> String = { right, left -> "R$right L$left" },
 ): String {
@@ -38,15 +39,16 @@ fun formatRecordsForClipboard(
             recs.sortedWith(compareBy({ it.time }, { it.setNumber }))
         }
 
-    return recordsByExercise.entries.joinToString(", ") { (exerciseId, sortedRecords) ->
-        val exercise = exerciseMap[exerciseId] ?: return@joinToString ""
+    return recordsByExercise.entries.mapNotNull { (exerciseId, sortedRecords) ->
+        val exercise = exerciseMap[exerciseId] ?: return@mapNotNull null
         val exerciseName = exercise.name
 
         val valuesText = when {
             // Unilateral exercise - format: R6 L5/R5 L4
             exercise.laterality == "Unilateral" -> {
+                val unit = if (exercise.type == "Isometric") secondsShort else ""
                 val pairs = sortedRecords.map { record ->
-                    record.valueLeft?.let { sideValues(record.valueRight, it) } ?: "$rightShort${record.valueRight}"
+                    (record.valueLeft?.let { sideValues(record.valueRight, it) } ?: "${if (record.leftOnly) leftShort else rightShort}${record.valueRight}") + unit
                 }
                 pairs.joinToString("/")
             }
@@ -65,5 +67,5 @@ fun formatRecordsForClipboard(
         }
 
         "$exerciseName: $valuesText"
-    }
+    }.joinToString(", ")
 }

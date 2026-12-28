@@ -57,6 +57,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -73,6 +74,7 @@ import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.v2.WorkoutDraft
 import io.github.gonbei774.calisthenicsmemory.data.v2.WorkoutRef
 import io.github.gonbei774.calisthenicsmemory.data.v2.WorkoutSaveResult
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.jsonSaver
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.screenBottomInsets
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.DialogSystemBars
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.TopBarAction
@@ -100,10 +102,12 @@ fun WorkoutEditorScreen(ref: WorkoutRef, viewModel: TrainingViewModel, onClose: 
     val showEffort = remember { WorkoutPreferences(context).isEffortRatingEnabled() }
     var library by remember { mutableStateOf<List<Exercise>>(emptyList()) }
     // The workout as loaded, and what the user has made of it; null until loaded.
-    var original by remember { mutableStateOf<WorkoutDraft?>(null) }
-    var state by remember { mutableStateOf<EditorState?>(null) }
+    var original by rememberSaveable(stateSaver = jsonSaver()) { mutableStateOf<WorkoutDraft?>(null) }
+    var state by rememberSaveable(stateSaver = jsonSaver()) { mutableStateOf<EditorState?>(null) }
     var loaded by remember { mutableStateOf(false) }
-    var reloads by remember { mutableIntStateOf(0) }
+    var reloads by rememberSaveable { mutableIntStateOf(0) }
+    // The reload the draft came from: after a recreation the draft is kept as typed, not read again.
+    var draftOf by rememberSaveable { mutableIntStateOf(-1) }
     var message by remember { mutableStateOf<Int?>(null) }
     var confirmDelete by remember { mutableStateOf(false) }
     var confirmDiscard by remember { mutableStateOf(false) }
@@ -115,10 +119,15 @@ fun WorkoutEditorScreen(ref: WorkoutRef, viewModel: TrainingViewModel, onClose: 
     val undoText = stringResource(R.string.undo)
 
     LaunchedEffect(ref, reloads) {
-        val draft = viewModel.loadWorkoutDraft(ref)
-        library = viewModel.libraryExercises()
-        original = draft
-        state = draft?.let { WorkoutEditorModel.from(it, library, legacy = ref is WorkoutRef.Legacy) }
+        if (draftOf == reloads) {
+            library = viewModel.libraryExercises()
+        } else {
+            val draft = viewModel.loadWorkoutDraft(ref)
+            library = viewModel.libraryExercises()
+            original = draft
+            state = draft?.let { WorkoutEditorModel.from(it, library, legacy = ref is WorkoutRef.Legacy) }
+            draftOf = reloads
+        }
         loaded = true
     }
 

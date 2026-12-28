@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.data.isPlain
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutScaffold
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalEmptyState
 import io.github.gonbei774.calisthenicsmemory.data.takeBack
@@ -84,7 +85,6 @@ import io.github.gonbei774.calisthenicsmemory.data.ProgramSessionCheckpoint
 import io.github.gonbei774.calisthenicsmemory.data.ProgramSessionCheckpointStore
 import java.io.File
 import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySet
-import io.github.gonbei774.calisthenicsmemory.ui.components.program.ProgramChangeStep
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.DiscardWorkoutDialog
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.LocalEffortAsked
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.LocalPauseHost
@@ -151,6 +151,17 @@ fun ProgramExecutionScreen(
         checkpointWriter.execute { checkpointStore.clear() }
     }
 
+    // An interrupted workout of another program is waiting, and starting this one would replace it.
+    var replacesInterrupted by remember { mutableStateOf(false) }
+    var askReplace by remember { mutableStateOf<(() -> Unit)?>(null) }
+    askReplace?.let { start ->
+        ReplaceInterruptedDialog(
+            onStart = { askReplace = null; replacesInterrupted = false; start() },
+            // Resuming a saved workout has no screen to go back to yet: leave, with both workouts kept.
+            onDismiss = { askReplace = null; if (session == null) onNavigateBack() },
+        )
+    }
+
     // Goes on with a saved workout at the first set from [index] still to do, or at the review when none is left.
     fun resumeStep(session: ProgramExecutionSession, index: Int): ProgramExecutionStep {
         val open = resumeIndex(session.sets, index) ?: return ProgramExecutionStep.Result(session)
@@ -176,6 +187,10 @@ fun ProgramExecutionScreen(
 
         val allSets = ProgramSetPlanner.plan(exercisePairs, programLoops, previousRecordsMap).toMutableList()
 
+        // Read before the session is set: new data restarts this effect, which stops once there is a session.
+        val interrupted = checkpointStore.loadOrdered()
+        val interruptedKept = interrupted != null && viewModel.getProgramById(interrupted.programId) != null
+
         val savedState = SavedWorkoutState(context)
         if (resumeSavedState && savedState.getSavedProgramId() == programId) {
             val savedSets = savedState.getSets()
@@ -193,19 +208,17 @@ fun ProgramExecutionScreen(
                     loops = programLoops,
                     startedAtWallMillis = savedState.getStartedAt()
                 )
-                session = newSession
-
-                loopLimits = savedState.getLoopLimits()
-                savedState.clear()
-
-                // Resume at the saved set (when there is a start countdown).
-                currentStep = resumeStep(newSession, savedSetIndex)
+                val resume = {
+                    session = newSession
+                    loopLimits = savedState.getLoopLimits()
+                    savedState.clear()
+                    // Resume at the saved set (when there is a start countdown).
+                    currentStep = resumeStep(newSession, savedSetIndex)
+                }
+                if (interruptedKept) askReplace = resume else resume()
                 return@LaunchedEffect
             }
         }
-
-        // Read before the session is set: new data restarts this effect, which stops once there is a session.
-        val interrupted = checkpointStore.loadOrdered()
 
         val newSession = ProgramExecutionSession(
             program = prog,
@@ -224,6 +237,7 @@ fun ProgramExecutionScreen(
             interrupted.sets.exercisesToResume(interrupted.exerciseIds, exercisePairs, exercises) != null) {
             pendingResume = interrupted
         }
+        replacesInterrupted = interruptedKept && interrupted?.programId != programId
     }
 
     fun pausedLoopLimits(): Map<Long, ProgramLoopLimit> {
@@ -345,8 +359,6 @@ fun ProgramExecutionScreen(
 
     // Redo mode: afterwards, jump to the next unfinished set.
     var isRedoMode by remember { mutableStateOf(false) }
-    // The exercise whose change screen is waiting for its Start button.
-    var exerciseChange by remember { mutableStateOf<Int?>(null) }
     // The later targets each saved set raised, by its index, as they were: Undo puts them back.
     // shortcut: gone after the process dies, so a workout resumed then keeps the raised targets.
     val raisedTargets = remember { mutableMapOf<Int, Map<Int, Int>>() }
@@ -357,11 +369,8 @@ fun ProgramExecutionScreen(
     fun isLoopPaused(): Boolean = pauseHost?.active?.value == true || workoutNavigationOpen()
     val loopPaused = isLoopPaused()
 
-    fun moveAfter(session: ProgramExecutionSession, finished: ProgramWorkoutSet?, after: AfterSet) {
+    fun moveAfter(session: ProgramExecutionSession, after: AfterSet) {
         isRedoMode = after.redoMode
-        val upcoming = session.sets.getOrNull(after.index)
-        exerciseChange = if (finished != null && upcoming != null && upcoming.exerciseIndex != finished.exerciseIndex &&
-            (after.kind == AfterSet.Kind.COUNTDOWN || after.kind == AfterSet.Kind.RUN)) upcoming.exerciseIndex else null
         currentStep = when (after.kind) {
             AfterSet.Kind.REST -> ProgramExecutionStep.Interval(session, after.index)
             AfterSet.Kind.COUNTDOWN -> ProgramExecutionStep.StartInterval(session, after.index)
@@ -387,7 +396,7 @@ fun ProgramExecutionScreen(
         } else {
             next
         }
-        moveAfter(session, finished, after)
+        moveAfter(session, after)
     }
 
     val activeStep = currentStep
@@ -412,12 +421,12 @@ fun ProgramExecutionScreen(
             loopLimits[loopId]?.timeLeft(loopClock.nowMillis()) != 0L ||
             !session.sets.canSkipAtLoopCutoff(index)
         ) return false
-        moveAfter(session, set, session.sets.endLoop(loopId, startCountdownSeconds))
+        moveAfter(session, session.sets.endLoop(loopId, startCountdownSeconds))
         return true
     }
 
     var expiredLoop by remember { mutableStateOf<Long?>(null) }
-    LaunchedEffect(activeLoop, activeLimit, activeStep, exerciseChange, loopPaused) {
+    LaunchedEffect(activeLoop, activeLimit, activeStep, loopPaused) {
         val now = loopClock.nowMillis()
         loopLimits.entries.firstOrNull { (id, limit) -> id != activeLoop && limit.startedAtMillis != null }
             ?.let { (id, limit) -> loopLimits = loopLimits + (id to limit.pause(now)) }
@@ -435,7 +444,7 @@ fun ProgramExecutionScreen(
         }
         if (limit.startedAtMillis == null && limit.remainingMillis > 0) {
             if (limit.remainingMillis < limit.minutes * 60_000L ||
-                (activeStep is ProgramExecutionStep.Executing && exerciseChange == null)
+                activeStep is ProgramExecutionStep.Executing
             ) {
                 loopLimits = loopLimits + (loopId to limit.start(now))
             }
@@ -446,7 +455,7 @@ fun ProgramExecutionScreen(
         if (currentStep != activeStep || isLoopPaused()) return@LaunchedEffect
         if (expiredLoop != loopId) soundPlayer.playSetComplete()
         expiredLoop = loopId
-        if ((activeStep is ProgramExecutionStep.StartInterval || exerciseChange != null) &&
+        if (activeStep is ProgramExecutionStep.StartInterval &&
             runningSession != null && activeIndex != null && skipExpiredUpcoming(runningSession, activeIndex)
         ) return@LaunchedEffect
         if (activeStep is ProgramExecutionStep.Interval &&
@@ -559,7 +568,6 @@ fun ProgramExecutionScreen(
         {
             undoSession.sets.takeBack(undoIndex, raisedTargets.remove(undoIndex).orEmpty())
             newBest = null
-            exerciseChange = null
             pauseHost?.startPausedKey = undoIndex
             currentStep = ProgramExecutionStep.Executing(undoSession, undoIndex)
         }
@@ -572,7 +580,7 @@ fun ProgramExecutionScreen(
                     canPause = pauseHost?.active != null,
                     onTogglePause = { pauseHost?.active?.let { it.value = !it.value } },
                     onMore = {
-                        if (currentStep is ProgramExecutionStep.Executing && exerciseChange == null) {
+                        if (currentStep is ProgramExecutionStep.Executing) {
                             showOptionsSheet = true
                         } else {
                             leaveAsOptions = true
@@ -624,19 +632,7 @@ fun ProgramExecutionScreen(
                     color = MaterialTheme.colorScheme.primary
                 )
             } else {
-                val change = exerciseChange
-                val changeStep = currentStep
-                if (change != null && (changeStep is ProgramExecutionStep.Executing || changeStep is ProgramExecutionStep.StartInterval)) {
-                    ProgramChangeStep(
-                        session = if (changeStep is ProgramExecutionStep.Executing) changeStep.session else (changeStep as ProgramExecutionStep.StartInterval).session,
-                        nextExerciseIndex = change,
-                        onStart = {
-                            if (runningSession != null && activeIndex != null &&
-                                !skipExpiredUpcoming(runningSession, activeIndex)
-                            ) exerciseChange = null
-                        },
-                    )
-                } else when (val step = currentStep) {
+                when (val step = currentStep) {
                     is ProgramExecutionStep.Confirm -> {
                         val showSuggestions by viewModel.showSuggestions.collectAsState()
                         val unfollowed by viewModel.unfollowedChains.collectAsState()
@@ -949,12 +945,11 @@ fun ProgramExecutionScreen(
                                 workoutPreferences.setIsometricIntervalSeconds(value)
                             },
                             onStart = {
-                                // Only with a start countdown above 0.
-                                if (startCountdownSeconds > 0) {
-                                    currentStep = ProgramExecutionStep.StartInterval(step.session, 0)
-                                } else {
-                                    currentStep = ProgramExecutionStep.Executing(step.session, 0)
+                                val start = {
+                                    // Only with a start countdown above 0.
+                                    currentStep = if (startCountdownSeconds > 0) ProgramExecutionStep.StartInterval(step.session, 0) else ProgramExecutionStep.Executing(step.session, 0)
                                 }
+                                if (replacesInterrupted) askReplace = start else start()
                             }
                         )
                     }
@@ -993,7 +988,7 @@ fun ProgramExecutionScreen(
                         val completeSet: (Int) -> Unit = { actualValue ->
                             val sets = step.session.sets
                             val done = sets[step.currentSetIndex]
-                            fun ProgramWorkoutSet.plain() = !isWarmUp && weightG == null && distanceCm == null && assistanceG == null
+                            fun ProgramWorkoutSet.plain() = !isWarmUp && isPlain
                             val here = sets.filterIndexed { i, o -> i != step.currentSetIndex && step.session.exercises[o.exerciseIndex].second.id == currentExercise.id && o.isCompleted && o.plain() }.map { it.actualValue }
                             val beaten = if (done.plain()) beatenBest(history, currentExercise.id, here, actualValue) else null
                             newBest = beaten?.let { actualValue to it }
@@ -1269,7 +1264,6 @@ fun ProgramExecutionScreen(
                     while (nextIncomplete < sets.size && (sets[nextIncomplete].isCompleted || sets[nextIncomplete].isSkipped)) {
                         nextIncomplete++
                     }
-                    exerciseChange = null
                     currentStep = if (nextIncomplete < sets.size) {
                         if (startCountdownSeconds > 0) {
                             ProgramExecutionStep.StartInterval(navSession, nextIncomplete)
@@ -1285,7 +1279,6 @@ fun ProgramExecutionScreen(
             onJumpToSet = { targetIndex ->
                 // Jump also goes past finished sets.
                 isRedoMode = true
-                exerciseChange = null
                 // Mark the sets jumped over as skipped (not from the result screen).
                 if (!isFromResult) {
                     navSession.sets.skipBetween(navCurrentSetIndex, targetIndex)
@@ -1300,7 +1293,6 @@ fun ProgramExecutionScreen(
             onRedoSet = { targetIndex ->
                 // Turn on Redo mode.
                 isRedoMode = true
-                exerciseChange = null
                 // Reset the set.
                 navSession.sets[targetIndex] = navSession.sets[targetIndex].copy(
                     isCompleted = false,

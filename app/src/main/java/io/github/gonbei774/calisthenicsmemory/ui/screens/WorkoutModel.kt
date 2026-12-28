@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.data.v2.countsAsWork
 import io.github.gonbei774.calisthenicsmemory.data.v2.isPlain
 import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySet
 import io.github.gonbei774.calisthenicsmemory.data.EditableSet
@@ -112,11 +113,11 @@ sealed class WorkoutStep {
 }
 
 /**
- * The best that [value] beat, or null. Only plain sets count: the earlier ones in [history]
+ * The best that [value] beat, or null. Only plain work sets count: the earlier ones in [history]
  * and [here], this workout's. A first ever session beats nothing.
  */
 internal fun beatenBest(history: List<HistorySet>, exerciseId: Long, here: List<Int>, value: Int): Int? {
-    val past = history.filter { it.exerciseId == exerciseId && it.isPlain }.map { maxOf(it.valueRight, it.valueLeft ?: 0) }
+    val past = history.filter { it.exerciseId == exerciseId && it.countsAsWork && it.isPlain }.map { maxOf(it.valueRight, it.valueLeft ?: 0) }
     val before = (past + here).maxOrNull() ?: return null
     return before.takeIf { past.isNotEmpty() && value > it }
 }

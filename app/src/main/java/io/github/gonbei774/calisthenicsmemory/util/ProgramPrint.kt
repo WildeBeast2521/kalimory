@@ -7,6 +7,7 @@ import android.content.pm.PackageManager
 import android.print.PrintManager
 import android.text.TextUtils
 import android.text.format.DateUtils
+import android.util.Log
 import android.view.View
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -90,8 +91,12 @@ fun printProgram(
             override fun onPageFinished(view: WebView, url: String?) {
                 // Printing earlier gives a blank page. The print job keeps the adapter, and so the view, alive
                 // once print() has run; until then pendingView does.
-                val manager = activity.getSystemService(Context.PRINT_SERVICE) as PrintManager
-                manager.print(program.name, view.createPrintDocumentAdapter(program.name), null)
+                try {
+                    val manager = activity.getSystemService(Context.PRINT_SERVICE) as PrintManager
+                    manager.print(program.name, view.createPrintDocumentAdapter(program.name), null)
+                } catch (e: RuntimeException) {
+                    Log.e("ProgramPrint", "Printing failed", e) // the activity closed while the page loaded: no one is left to tell
+                }
                 pendingView = null
             }
         }

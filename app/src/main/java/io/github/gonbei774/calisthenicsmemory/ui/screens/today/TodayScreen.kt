@@ -358,6 +358,7 @@ fun TodayScreen(
                 val workouts = formatRecordsForClipboard(
                     doneToday.flatMap { it.second }, historyExercises,
                     rightShort = resources.getString(R.string.right_short), secondsShort = resources.getString(R.string.unit_seconds_short),
+                    leftShort = resources.getString(R.string.left_short),
                 ) { right, left -> resources.getString(R.string.side_values_short, right, left) }
                 val intervals = intervalsToday.map { "${it.record.programName}: " + resources.getQuantityString(R.plurals.set_count, it.completedSets, it.completedSets) }
                 (listOf(workouts).filter { it.isNotEmpty() } + intervals).joinToString(", ")

@@ -1,5 +1,11 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.data.WorkoutPreferences
+import org.junit.Assert.assertEquals
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import android.app.Application
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
@@ -144,6 +150,26 @@ class WorkoutScreensAccessibilityTest {
         compose.onNodeWithText("Start").performClick()
         compose.waitForIdle()
         compose.onNodeWithText("Done").assertIsDisplayed()
+    }
+
+    @Test fun tapCountingStartsAtZeroAndSimpleOffersTheTarget() {
+        val preferences = WorkoutPreferences(context)
+        var saved = -1
+        var counted by mutableStateOf(true)
+        compose.setContent {
+            CalisthenicsMemoryTheme {
+                key(counted) {
+                    ProgramExecutingStepDynamicSimple(program("Dynamic"), 0, onSetComplete = { saved = it }, onAbort = {}, onRetry = {}, onSkipSet = {}, onSkipExercise = {})
+                }
+            }
+        }
+        fun done(): Int { compose.onNodeWithText("Done").performClick(); compose.waitForIdle(); return saved }
+        assertEquals(0, done())
+        preferences.setRepCountEnabled(false)
+        counted = false
+        compose.waitForIdle()
+        assertEquals(12, done())
+        preferences.setRepCountEnabled(true)
     }
 
     @Test fun programGetReady() = audit("Program get ready") {

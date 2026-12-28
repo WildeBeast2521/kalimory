@@ -85,10 +85,10 @@ def expected_body(body: str, version: str) -> str:
 
 
 def published():
-    out = subprocess.run(["gh", "api", "--paginate", f"repos/{REPO}/releases?per_page=100"],
+    out = subprocess.run(["gh", "api", "--paginate", "--slurp", f"repos/{REPO}/releases?per_page=100"],
                          check=True, capture_output=True, text=True).stdout
-    releases = json.loads(out.replace("][", ","))
-    return [r for r in releases if not r["draft"] and re.fullmatch(r"v\d+\.\d+\.\d+", r["tag_name"])]
+    # --slurp puts the pages in one array.
+    return [r for page in json.loads(out) for r in page if not r["draft"] and re.fullmatch(r"v\d+\.\d+\.\d+", r["tag_name"])]
 
 
 def drifted():

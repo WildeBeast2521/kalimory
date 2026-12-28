@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import android.util.Log
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalButton
@@ -39,13 +40,11 @@ import io.github.gonbei774.calisthenicsmemory.data.BackupPreferences
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingSwitchRow
 import io.github.gonbei774.calisthenicsmemory.ui.theme.*
 import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel
-import io.github.gonbei774.calisthenicsmemory.viewmodel.BackupData
 import io.github.gonbei774.calisthenicsmemory.viewmodel.BackupResult
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.IOException
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalLargeTopBar
@@ -64,10 +63,9 @@ fun BackupScreen(
 
     var showDataPreview by remember { mutableStateOf(false) }
     var showImportWarning by remember { mutableStateOf(false) }
-    var pendingImportData by remember { mutableStateOf<BackupData?>(null) }
     // A restore overwrites everything. A backup first is offered, not required; when one was saved and
     // read back for this restore the dialog says so. A new file starts over.
-    var restoreBackupVerified by remember(pendingImportData) { mutableStateOf(false) }
+    var restoreBackupVerified by remember(viewModel.pendingBackupImport) { mutableStateOf(false) }
     var importFileName by remember { mutableStateOf<String?>(null) }
     var importGroupCount by remember { mutableIntStateOf(0) }
     var importExerciseCount by remember { mutableIntStateOf(0) }
@@ -90,7 +88,14 @@ fun BackupScreen(
     var autoResult by remember { mutableStateOf(backupPrefs.getAutoResult()) }
     val folderLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri: Uri? ->
         if (uri != null) {
-            context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+            // Without a lasting permission the daily job could never write there.
+            try {
+                context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+            } catch (e: SecurityException) {
+                Log.e("BackupScreen", "The folder gives no lasting permission", e)
+                viewModel.showSnackbar(UiMessage.ErrorOccurred)
+                return@rememberLauncherForActivityResult
+            }
             autoFolder?.takeIf { it != uri.toString() }?.let { old ->
                 runCatching { context.contentResolver.releasePersistableUriPermission(old.toUri(), Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION) }
             }
@@ -123,21 +128,29 @@ fun BackupScreen(
             try {
                 when (val result = viewModel.exportData()) {
                     is BackupResult.Success -> {
-                        withContext(Dispatchers.IO) {
-                            BackupFileIo.writeUtf8(
-                                { context.contentResolver.openOutputStream(uri) },
-                                result.value.json
+                        val readable = withContext(Dispatchers.IO) {
+                            BackupFileIo.writeAndVerify(
+                                openOutput = { context.contentResolver.openOutputStream(uri, "wt") },
+                                openInput = { context.contentResolver.openInputStream(uri) },
+                                value = result.value.json,
+                                isRestorable = { viewModel.parseBackupData(it) is BackupResult.Success },
                             )
                         }
-                        markBackedUp()
-                        val summary = result.value.summary
-                        viewModel.showSnackbar(UiMessage.ExportComplete(summary.groups, summary.exercises, summary.sets))
+                        if (readable) {
+                            markBackedUp()
+                            val summary = result.value.summary
+                            viewModel.showSnackbar(UiMessage.ExportComplete(summary.groups, summary.exercises, summary.sets))
+                        } else {
+                            viewModel.showSnackbar(UiMessage.ExportError)
+                        }
                     }
                     is BackupResult.Failure -> viewModel.showSnackbar(UiMessage.ExportError)
                 }
             } catch (_: CancellationException) {
                 // Cancellation is not a failed export.
-            } catch (e: IOException) {
+            } catch (e: Exception) {
+                // A provider may refuse with more than an IOException (a SecurityException, for one).
+                Log.e("BackupScreen", "Export failed", e)
                 viewModel.showSnackbar(UiMessage.ExportError)
             } finally {
                 isLoading = false
@@ -165,7 +178,7 @@ fun BackupScreen(
                         is BackupResult.Success -> {
                             val readable = withContext(Dispatchers.IO) {
                                 BackupFileIo.writeAndVerify(
-                                    openOutput = { context.contentResolver.openOutputStream(uri) },
+                                    openOutput = { context.contentResolver.openOutputStream(uri, "wt") },
                                     openInput = { context.contentResolver.openInputStream(uri) },
                                     value = result.value.json,
                                     isRestorable = { viewModel.parseBackupData(it) is BackupResult.Success },
@@ -183,7 +196,8 @@ fun BackupScreen(
                     }
                 } catch (_: CancellationException) {
                     // Keep the parsed payload and do not report cancellation as failure.
-                } catch (e: IOException) {
+                } catch (e: Exception) {
+                    Log.e("BackupScreen", "Backup before import failed", e)
                     viewModel.showBackupResult(false)
                 } finally {
                     isLoading = false
@@ -219,7 +233,7 @@ fun BackupScreen(
                 } else when (val parsed = viewModel.parseBackupData(jsonData)) {
                     is BackupResult.Success -> {
                         val backupData = parsed.value.data
-                        pendingImportData = backupData
+                        viewModel.pendingBackupImport = backupData
                         importAnomalyCount = parsed.value.anomalies.size
                         importFileName = fileName
                         importGroupCount = backupData.groups.size
@@ -239,7 +253,8 @@ fun BackupScreen(
                 // Cancellation is not a failed import.
             } catch (e: BackupSizeLimitException) {
                 viewModel.showSnackbar(UiMessage.FileTooLarge(BackupFileIo.MAX_BACKUP_BYTES / (1024 * 1024)))
-            } catch (e: IOException) {
+            } catch (e: Exception) {
+                Log.e("BackupScreen", "Reading the backup failed", e)
                 viewModel.showSnackbar(UiMessage.ImportError(unreadableText))
             } finally {
                 isLoading = false
@@ -352,7 +367,7 @@ fun BackupScreen(
         AlertDialog(
             onDismissRequest = {
                 showDataPreview = false
-                pendingImportData = null
+                viewModel.pendingBackupImport = null
             },
             title = {
                 Text(
@@ -509,18 +524,19 @@ fun BackupScreen(
             dismissButton = {
                 KalOutlinedButton(stringResource(R.string.cancel), {
                         showDataPreview = false
-                        pendingImportData = null
+                        viewModel.pendingBackupImport = null
                     })
             }
         )
     }
 
     // Step 2: the import warning.
-    if (showImportWarning) {
+    // Without a file (the app was closed meanwhile) there is nothing to confirm.
+    if (showImportWarning && viewModel.pendingBackupImport != null) {
         AlertDialog(
             onDismissRequest = {
                 showImportWarning = false
-                pendingImportData = null
+                viewModel.pendingBackupImport = null
             },
             title = {
                 Text(
@@ -553,7 +569,7 @@ fun BackupScreen(
             },
             confirmButton = {
                 KalButton(stringResource(R.string.import_confirm), {
-                        pendingImportData?.let { backupData ->
+                        viewModel.pendingBackupImport?.let { backupData ->
                             scope.launch {
                                 isLoading = true
                                 try {
@@ -562,7 +578,7 @@ fun BackupScreen(
                                             val summary = result.value
                                             viewModel.showSnackbar(UiMessage.ImportComplete(summary.groups, summary.exercises, summary.sets))
                                             showImportWarning = false
-                                            pendingImportData = null
+                                            viewModel.pendingBackupImport = null
                                         }
                                         is BackupResult.Failure -> {
                                             viewModel.showSnackbar(UiMessage.ImportError(result.userText(context)))
@@ -581,7 +597,7 @@ fun BackupScreen(
             dismissButton = {
                 KalOutlinedButton(stringResource(R.string.cancel), {
                         showImportWarning = false
-                        pendingImportData = null
+                        viewModel.pendingBackupImport = null
                     })
             }
         )

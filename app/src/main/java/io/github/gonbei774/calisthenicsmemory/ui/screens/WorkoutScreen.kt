@@ -18,6 +18,7 @@ import androidx.compose.ui.res.stringResource
 import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Standard
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
+import io.github.gonbei774.calisthenicsmemory.data.isPlain
 import io.github.gonbei774.calisthenicsmemory.data.WorkoutPreferences
 import io.github.gonbei774.calisthenicsmemory.ui.theme.*
 import androidx.compose.ui.platform.LocalContext
@@ -29,9 +30,9 @@ import io.github.gonbei774.calisthenicsmemory.util.SoundPlayer
 import io.github.gonbei774.calisthenicsmemory.service.WorkoutTimerService
 import io.github.gonbei774.calisthenicsmemory.ui.components.single.*
 import io.github.gonbei774.calisthenicsmemory.workout.WorkoutProgressBus
-import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.withContext
-import java.util.concurrent.Executors
+import io.github.gonbei774.calisthenicsmemory.data.ProgramSessionCheckpointStore
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.DiscardWorkoutDialog
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.LocalEffortAsked
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.LocalPauseHost
@@ -108,15 +109,14 @@ fun WorkoutScreen(
 
     // Automatic checkpoint for resuming after the process dies, written in order on one background thread.
     val checkpointFile = remember { SingleSessionCheckpoint.file(context.filesDir) }
-    val checkpointWriter = remember { Executors.newSingleThreadExecutor() }
+    val checkpointWriter = ProgramSessionCheckpointStore.queue
     var pendingResume by remember { mutableStateOf<Pair<SingleSessionCheckpoint, Exercise>?>(null) }
     var resumeChecked by remember { mutableStateOf(false) }
     // A resumed workout started from a To Do completes it when saved.
     var resumedFromToDo by remember { mutableStateOf(false) }
 
     fun clearCheckpoint() {
-        // A save can finish after the screen has closed.
-        if (checkpointWriter.isShutdown) checkpointFile.clear() else checkpointWriter.execute { checkpointFile.clear() }
+        checkpointWriter.execute { checkpointFile.clear() }
     }
 
     // Offer to resume an interrupted workout once, when the setup screen opens.
@@ -124,7 +124,7 @@ fun WorkoutScreen(
     @Suppress("UnreachableCode")
     LaunchedEffect(exercises) {
         if (resumeChecked || exercises.isEmpty()) return@LaunchedEffect
-        val saved = withContext(Dispatchers.IO) { checkpointFile.load() }
+        val saved = withContext(checkpointWriter.asCoroutineDispatcher()) { checkpointFile.load() }
         // Marked after the read: a change to the exercises restarts this effect and must not skip the offer.
         resumeChecked = true
         val notStarted = currentStep is WorkoutStep.ExerciseSelection || currentStep is WorkoutStep.Settings
@@ -212,8 +212,6 @@ fun WorkoutScreen(
             flashController.turnOff()
             WorkoutProgressBus.clear()
             WorkoutTimerService.stopService(context)
-            // Let pending writes finish.
-            checkpointWriter.shutdown()
         }
     }
 
@@ -363,8 +361,8 @@ fun WorkoutScreen(
                         val doneSet = updatedSession.sets.getOrNull(step.currentSetIndex)
                         // Beating the best of earlier plain sets, in history and in this workout, earns the medal.
                         val beaten = doneSet?.let { d ->
-                            val plain = !d.isWarmUp && d.weightG == null && d.distanceCm == null && d.assistanceG == null
-                            val here = updatedSession.sets.filterIndexed { i, o -> i != step.currentSetIndex && o.isCompleted && !o.isWarmUp && o.weightG == null && o.distanceCm == null && o.assistanceG == null }.map { it.actualValue }
+                            val plain = !d.isWarmUp && d.isPlain
+                            val here = updatedSession.sets.filterIndexed { i, o -> i != step.currentSetIndex && o.isCompleted && !o.isWarmUp && o.isPlain }.map { it.actualValue }
                             if (plain) beatenBest(history, updatedSession.exercise.id, here, d.actualValue) else null
                         }
                         doneSet?.isPersonalBest = beaten != null

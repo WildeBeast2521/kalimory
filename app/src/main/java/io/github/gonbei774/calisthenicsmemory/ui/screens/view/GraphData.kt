@@ -10,6 +10,7 @@ import io.github.gonbei774.calisthenicsmemory.data.v2.leftWeightG
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySet
 import io.github.gonbei774.calisthenicsmemory.data.v2.countsAsWork
+import io.github.gonbei774.calisthenicsmemory.data.v2.leftAssistanceG
 import java.time.LocalDate
 import kotlin.math.roundToInt
 
@@ -189,9 +190,9 @@ fun prepareGraphData(
         val (valueRight, valueLeft, distanceCm) = values
 
         val label = if (valueLeft != null) {
-            String.format(Locale.getDefault(), "$date: R%d$unit / L%d$unit", valueRight.roundToInt(), valueLeft.roundToInt())
+            String.format(Locale.getDefault(), "%s: R%d$unit / L%d$unit", date, valueRight.roundToInt(), valueLeft.roundToInt())
         } else {
-            String.format(Locale.getDefault(), "$date: %d$unit", valueRight.roundToInt())
+            String.format(Locale.getDefault(), "%s: %d$unit", date, valueRight.roundToInt())
         }
 
         GraphDataPoint(
@@ -358,20 +359,23 @@ fun prepareAssistanceData(
     }
 
     // Only records with assistance.
-    val recordsWithAssistance = filteredRecords.filter { it.assistanceG != null && it.assistanceG > 0 }
+    val recordsWithAssistance = filteredRecords.filter { (it.assistanceG ?: 0) > 0 || (it.leftAssistanceG ?: 0) > 0 }
     if (recordsWithAssistance.isEmpty()) {
         return emptyList()
     }
 
-    // Per date, assistance averaged by reps.
+    // Per date, assistance averaged by reps, over both sides of a one-sided set.
     val assistanceByDate = recordsWithAssistance
         .groupBy { it.date }
         .mapValues { (_, sessionRecords) ->
-            val totalReps = sessionRecords.sumOf { it.valueRight }
+            // Assistance and reps of each assisted side.
+            val sides = sessionRecords.flatMap { listOf((it.assistanceG ?: 0) to it.valueRight, (it.leftAssistanceG ?: 0) to (it.valueLeft ?: 0)) }
+                .filter { (grams, _) -> grams > 0 }
+            val totalReps = sides.sumOf { it.second }
             if (totalReps > 0) {
-                sessionRecords.sumOf { (it.assistanceG ?: 0) * it.valueRight } / totalReps.toFloat() / 1000f
+                sides.sumOf { (grams, reps) -> grams.toLong() * reps } / totalReps.toFloat() / 1000f
             } else {
-                sessionRecords.mapNotNull { it.assistanceG }.average().toFloat() / 1000f
+                sides.map { it.first }.average().toFloat() / 1000f
             }
         }
 
@@ -461,10 +465,11 @@ fun calculateStatistics(
     val filteredRecords = if (period == null) {
         exerciseRecords
     } else {
-        val cutoffDate = period.startDate(AppClock.today(), firstDay)
+        // Up to today, as the graphs.
+        val dates = period.startDate(AppClock.today(), firstDay)..AppClock.today()
         exerciseRecords.filter {
             try {
-                LocalDate.parse(it.date) >= cutoffDate
+                LocalDate.parse(it.date) in dates
             } catch (e: Exception) {
                 false
             }
@@ -484,7 +489,7 @@ fun calculateStatistics(
     val weekStart = AppClock.today().minusDays(6)
     val thisWeekRecords = exerciseRecords.filter {
         try {
-            LocalDate.parse(it.date) >= weekStart
+            LocalDate.parse(it.date) in weekStart..AppClock.today()
         } catch (e: Exception) {
             false
         }

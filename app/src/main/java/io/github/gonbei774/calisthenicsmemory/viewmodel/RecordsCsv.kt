@@ -11,7 +11,7 @@ import java.time.format.ResolverStyle
 
 /**
  * The records CSV header (16 columns). The last five are optional on import, so older files still read: warmUp, effortLeft,
- * and the left side's own weightLeftG, assistanceLeftG and distanceLeftCm, where an empty cell means "the same as the right side".
+ * and the left side's own weightLeftG, assistanceLeftG and distanceLeftCm, where an empty cell means "the same as the right side" and 0 means none.
  */
 internal const val RECORDS_CSV_HEADER =
     "exerciseName,exerciseType,date,time,setNumber,valueRight,valueLeft,comment,distanceCm,weightG,assistanceG,warmUp,effortLeft,weightLeftG,assistanceLeftG,distanceLeftCm"
@@ -35,8 +35,9 @@ internal fun recordsCsv(records: List<HistorySet>, exercises: List<Exercise>): S
                     record.date,
                     record.time,
                     record.setNumber.toString(),
-                    record.valueRight.toString(),
-                    record.valueLeft?.toString() ?: "",
+                    // A set done on the left alone has an empty right value.
+                    if (record.leftOnly) "" else record.valueRight.toString(),
+                    if (record.leftOnly) record.valueRight.toString() else record.valueLeft?.toString() ?: "",
                     record.comment,
                     record.distanceCm?.toString() ?: "",
                     record.weightG?.toString() ?: "",
@@ -72,11 +73,13 @@ internal data class RecordCsvRow(
     val weightLeftG: Int? = null,
     val assistanceLeftG: Int? = null,
     val distanceLeftCm: Int? = null,
+    /** An empty right value beside a left one: [valueRight] then holds the left side's value. */
+    val leftOnly: Boolean = false,
 )
 
-/** The cell for a left-side value: only when the set has a left side and it differs from the right side's. */
+/** The cell for a left-side value: only when the set has a left side and it differs from the right side's. A left side without one is 0, as empty means "the same". */
 private fun leftCell(valueLeft: Int?, right: Int?, left: Int?): String =
-    if (valueLeft != null && left != right) left?.toString() ?: "" else ""
+    if (valueLeft != null && left != right) (left ?: 0).toString() else ""
 
 private val CSV_DATE = DateTimeFormatter.ofPattern("uuuu-MM-dd").withResolverStyle(ResolverStyle.STRICT)
 private val CSV_TIME = DateTimeFormatter.ofPattern("HH:mm").withResolverStyle(ResolverStyle.STRICT)
@@ -96,13 +99,14 @@ internal fun parseRecordCsvRow(columns: List<String>): Result<RecordCsvRow> {
     val date = field(2)
     val time = field(3)
     val setNumber = field(4)
-    val valueRight = field(5)
+    val leftOnly = field(5).isEmpty() && field(6).isNotEmpty()
+    val valueRight = field(if (leftOnly) 6 else 5)
     if (name.isEmpty() || type.isEmpty() || date.isEmpty() || time.isEmpty() || setNumber.isEmpty() || valueRight.isEmpty()) {
         return invalid(R.string.csv_issue_record_required)
     }
     if (runCatching { LocalDate.parse(date, CSV_DATE) }.isFailure) return invalid(R.string.csv_issue_date, date)
     if (runCatching { LocalTime.parse(time, CSV_TIME) }.isFailure) return invalid(R.string.csv_issue_time, time)
-    val optional = listOf(6, 8, 9, 10, 13, 14, 15).associateWith { field(it) }
+    val optional = listOf(6, 8, 9, 10, 13, 14, 15).associateWith { if (it == 6 && leftOnly) "" else field(it) }
     val numbers = (listOf(setNumber, valueRight) + optional.values.filter { it.isNotEmpty() }).map { it.toIntOrNull() }
     if (numbers.any { it == null }) return invalid(R.string.csv_issue_number)
     // Every number but the distance must be 0 or more; a distance may be negative, as every distance
@@ -134,6 +138,7 @@ internal fun parseRecordCsvRow(columns: List<String>): Result<RecordCsvRow> {
             weightLeftG = number(13),
             assistanceLeftG = number(14),
             distanceLeftCm = number(15),
+            leftOnly = leftOnly,
         )
     )
 }

@@ -117,4 +117,16 @@ class CsvWorkoutImportTest {
         assertEquals(1, p.refused.size)
         assertEquals(0, p.legacy.size)
     }
+
+    @Test fun `an explicit zero on the left is no load there`() {
+        val p = plan(listOf(row(2, lunge, 1, 5, left = 5, weight = 5_000, weightLeft = 0)))
+        assertEquals(listOf<Int?>(5_000, null), p.sessions.single().exercises.single().sets.map { it.addedWeightGrams })
+    }
+
+    @Test fun `a time the clocks skipped is known again by the time History shows`() {
+        val berlin = ZoneId.of("Europe/Berlin")
+        val rows = listOf(row(2, push, 1, 10, date = "2026-03-29", time = "02:30"))
+        val shown = setOf(listOf<Any>(1L, "2026-03-29", "03:30", 1))
+        assertEquals(1, CsvWorkoutImport.plan(rows, emptyList(), shown, emptySet(), berlin, 1_000L).skipped.size)
+    }
 }

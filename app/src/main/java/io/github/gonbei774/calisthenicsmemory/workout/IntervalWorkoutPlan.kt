@@ -56,13 +56,13 @@ object IntervalWorkoutPlan {
 
     /**
      * Completed rounds and completed exercises in the last round when the user stops
-     * during [step]. These are the same rules the screen used before.
+     * during [step]. A rest between rounds follows a whole round, so nothing of the next one is done.
      */
     fun progressWhenStopped(step: IntervalStep, exerciseCount: Int): Pair<Int, Int> = when (step.type) {
         IntervalStepType.PREPARE -> 0 to 0
         IntervalStepType.WORK -> (step.round - 1) to step.exerciseIndex
         IntervalStepType.REST -> (step.round - 1) to (step.exerciseIndex + 1)
-        IntervalStepType.ROUND_REST -> step.round to exerciseCount
+        IntervalStepType.ROUND_REST -> step.round to 0
     }
 }
 

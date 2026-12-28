@@ -40,6 +40,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -146,84 +147,81 @@ fun UnifiedAddDialog(
         else -> isExerciseNameValid && (!isCreatingNewGroup || (newGroupName.isNotBlank() && !isNewGroupDuplicate)) && !targetHalfFilled
     }
 
+    // The form closes once the write has succeeded, so a failed one loses nothing typed.
+    val scope = rememberCoroutineScope()
+    var saving by remember { mutableStateOf(false) }
     val onSave: () -> Unit = {
-        when {
-            creationType == "group" && exercise == null && isGroupNameValid -> {
-                viewModel.createGroup(groupName)
-                onDismiss()
+        saving = true
+        scope.launch {
+            val newGroup = newGroupName.takeIf { creationType == "exercise" && isCreatingNewGroup && it.isNotBlank() }
+            if (newGroup != null && viewModel.createGroup(newGroup).await()) {
+                selectedGroup = newGroup
+                isCreatingNewGroup = false
             }
-            exercise != null && isExerciseNameValid -> {
-                val finalGroup = if (isCreatingNewGroup && newGroupName.isNotBlank()) {
-                    viewModel.createGroup(newGroupName)
-                    newGroupName
-                } else {
-                    selectedGroup
+            val saved = when {
+                newGroup != null && selectedGroup != newGroup -> false
+                creationType == "group" && exercise == null && isGroupNameValid -> {
+                    viewModel.createGroup(groupName).await()
                 }
+                exercise != null && isExerciseNameValid -> {
+                    val finalTargetSets = if (hasTarget) targetSets.toIntOrNull() else null
+                    val finalTargetValue = if (hasTarget) targetValue.toIntOrNull() else null
+                    val finalSortOrder = levelToSave(levelChanged, selectedLevel, storedLevel)
+                    val finalRepDuration = repDuration.toIntOrNull()
+                    val finalRestInterval = restInterval.toIntOrNull()
 
-                val finalTargetSets = if (hasTarget) targetSets.toIntOrNull() else null
-                val finalTargetValue = if (hasTarget) targetValue.toIntOrNull() else null
-                val finalSortOrder = levelToSave(levelChanged, selectedLevel, storedLevel)
-                val finalRepDuration = repDuration.toIntOrNull()
-                val finalRestInterval = restInterval.toIntOrNull()
-
-                viewModel.updateExercise(
-                    exercise.copy(
-                        name = exerciseName,
-                        type = selectedType,
-                        laterality = selectedLaterality,
-                        group = finalGroup,
-                        sortOrder = finalSortOrder,
-                        targetSets = finalTargetSets,
-                        targetValue = finalTargetValue,
-                        isFavorite = isFavorite,
-                        repDuration = finalRepDuration,
-                        restInterval = finalRestInterval,
-                        distanceTrackingEnabled = distanceTrackingEnabled,
-                        weightTrackingEnabled = weightTrackingEnabled,
-                        assistanceTrackingEnabled = assistanceTrackingEnabled,
-                        description = description.ifBlank { null },
-                        primaryMuscles = if (choosesMuscles) primaryMuscles else exercise.primaryMuscles,
-                        secondaryMuscles = if (choosesMuscles) secondaryMuscles else exercise.secondaryMuscles,
-                        bodyWeightPercent = bodyWeightPercent.toIntOrNull()?.takeIf { it in 1..100 }
-                    )
-                )
-                onDismiss()
-            }
-            creationType == "exercise" && exercise == null && isExerciseNameValid -> {
-                val finalGroup = if (isCreatingNewGroup && newGroupName.isNotBlank()) {
-                    viewModel.createGroup(newGroupName)
-                    newGroupName
-                } else {
-                    selectedGroup
+                    viewModel.updateExercise(
+                        exercise.copy(
+                            name = exerciseName,
+                            type = selectedType,
+                            laterality = selectedLaterality,
+                            group = selectedGroup,
+                            sortOrder = finalSortOrder,
+                            targetSets = finalTargetSets,
+                            targetValue = finalTargetValue,
+                            isFavorite = isFavorite,
+                            repDuration = finalRepDuration,
+                            restInterval = finalRestInterval,
+                            distanceTrackingEnabled = distanceTrackingEnabled,
+                            weightTrackingEnabled = weightTrackingEnabled,
+                            assistanceTrackingEnabled = assistanceTrackingEnabled,
+                            description = description.ifBlank { null },
+                            primaryMuscles = if (choosesMuscles) primaryMuscles else exercise.primaryMuscles,
+                            secondaryMuscles = if (choosesMuscles) secondaryMuscles else exercise.secondaryMuscles,
+                            bodyWeightPercent = bodyWeightPercent.toIntOrNull()?.takeIf { it in 1..100 }
+                        )
+                    ).await()
                 }
+                creationType == "exercise" && exercise == null && isExerciseNameValid -> {
+                    val finalTargetSets = if (hasTarget) targetSets.toIntOrNull() else null
+                    val finalTargetValue = if (hasTarget) targetValue.toIntOrNull() else null
+                    val finalSortOrder = levelToSave(levelChanged, selectedLevel, 0)
+                    val finalRepDuration = repDuration.toIntOrNull()
+                    val finalRestInterval = restInterval.toIntOrNull()
 
-                val finalTargetSets = if (hasTarget) targetSets.toIntOrNull() else null
-                val finalTargetValue = if (hasTarget) targetValue.toIntOrNull() else null
-                val finalSortOrder = levelToSave(levelChanged, selectedLevel, 0)
-                val finalRepDuration = repDuration.toIntOrNull()
-                val finalRestInterval = restInterval.toIntOrNull()
-
-                viewModel.addExercise(
-                    exerciseName,
-                    selectedType,
-                    finalGroup,
-                    finalSortOrder,
-                    selectedLaterality,
-                    finalTargetSets,
-                    finalTargetValue,
-                    isFavorite,
-                    finalRestInterval,
-                    finalRepDuration,
-                    distanceTrackingEnabled,
-                    weightTrackingEnabled,
-                    assistanceTrackingEnabled,
-                    description.ifBlank { null },
-                    primaryMuscles,
-                    secondaryMuscles,
-                    bodyWeightPercent.toIntOrNull()?.takeIf { it in 1..100 }
-                )
-                onDismiss()
+                    viewModel.addExercise(
+                        exerciseName,
+                        selectedType,
+                        selectedGroup,
+                        finalSortOrder,
+                        selectedLaterality,
+                        finalTargetSets,
+                        finalTargetValue,
+                        isFavorite,
+                        finalRestInterval,
+                        finalRepDuration,
+                        distanceTrackingEnabled,
+                        weightTrackingEnabled,
+                        assistanceTrackingEnabled,
+                        description.ifBlank { null },
+                        primaryMuscles,
+                        secondaryMuscles,
+                        bodyWeightPercent.toIntOrNull()?.takeIf { it in 1..100 }
+                    ).await()
+                }
+                else -> false
             }
+            if (saved) onDismiss() else saving = false
         }
     }
 
@@ -279,7 +277,7 @@ fun UnifiedAddDialog(
                                 }
                             ),
                             enabled = true,
-                            onClick = { if (isFormValid) onSave() else triedToSave = true },
+                            onClick = { if (!isFormValid) triedToSave = true else if (!saving) onSave() },
                         )
                     }
                 },
@@ -787,7 +785,7 @@ fun UnifiedAddDialog(
                                 else -> R.string.add_button
                             }
                         ),
-                        { if (isFormValid) onSave() else triedToSave = true },
+                        { if (!isFormValid) triedToSave = true else if (!saving) onSave() },
                         modifier = Modifier.fillMaxWidth(),
                     )
                     Spacer(modifier = Modifier.height(16.dp))

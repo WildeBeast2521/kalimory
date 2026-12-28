@@ -46,6 +46,11 @@ class MuscleTrendTest {
         assertEquals(listOf(LocalDate.of(2026, 11, 1)), MuscleVolume.trendStarts(TrendSpan.ALL, today, DayOfWeek.MONDAY, null))
     }
 
+    @Test fun `all time starts at the oldest believable date`() {
+        val history = listOf(set(LocalDate.of(1, 1, 1), 1), set(LocalDate.of(1899, 12, 31), 1), set(LocalDate.of(1900, 1, 1), 1), set(today, 1))
+        assertEquals(LocalDate.of(1900, 1, 1), MuscleVolume.earliest(history))
+    }
+
     @Test fun `a pull-up counts the back once, as working, and the arms as helping`() {
         val exercise = Exercise(id = 1, name = "Pull-up", type = "Dynamic", catalogId = pullUp.id)
         val starts = listOf(LocalDate.of(2026, 11, 23))
@@ -111,5 +116,9 @@ class MuscleTrendTest {
             summary.muscles.forEach { assertEquals("${b.start} ${it.muscle}", SetCounts(it.direct, it.helping), b.muscles[it.muscle]) }
             assertEquals(summary.muscles.size, b.muscles.size)
         }
+    }
+
+    @Test fun `a mistyped year does not start the trend centuries ago`() {
+        assertEquals(today, MuscleVolume.earliest(listOf(set(LocalDate.of(1, 1, 1), 1), set(today, 1))))
     }
 }

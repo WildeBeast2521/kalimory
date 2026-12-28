@@ -53,6 +53,13 @@ jobs:
       - name: Check the generated catalogue
         run: python3 -I scripts/catalogue/generate_catalogue.py . --check
 
+      # BrandSchemes.kt is generated too. The package is for this check only; nothing of it ships.
+      - name: Check the generated colour schemes
+        run: |
+          python3 -m venv "$RUNNER_TEMP/colour"
+          "$RUNNER_TEMP/colour/bin/pip" install --quiet materialyoucolor==3.1.2
+          "$RUNNER_TEMP/colour/bin/python" scripts/design/scheme.py . --check
+
       # Runs before the build, which would otherwise regenerate the schema first.
       - name: Check Room schemas
         timeout-minutes: 15

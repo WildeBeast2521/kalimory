@@ -164,7 +164,8 @@ class CsvTransfer(
         csvBuilder.appendLine("# Weighted Push-up,Dynamic,2025-11-09,10:00,1,10,,With vest,,10000,")
         csvBuilder.appendLine("# With assistance (g) - band assisted")
         csvBuilder.appendLine("# Pull-up,Dynamic,2025-11-09,11:00,1,5,,With band,,,22000")
-        csvBuilder.appendLine("# One-sided set with a different weight (g) on the left: the last three cells are weightLeftG, assistanceLeftG, distanceLeftCm; empty means the same as the right")
+        csvBuilder.appendLine("# One-sided set with a different weight (g) on the left: the last three cells are weightLeftG, assistanceLeftG, distanceLeftCm; empty means the same as the right, 0 means none")
+        csvBuilder.appendLine("# A set done on the left alone: leave valueRight empty")
         csvBuilder.appendLine("# One-arm Pull-up,Dynamic,2025-11-09,11:30,1,3,3,Right assisted less,,,5000,,,,9000,")
         csvBuilder.appendLine("# Warm-up mark (warmUp true) and effort (effortLeft 0-4, reps in reserve)")
         csvBuilder.appendLine("# Wall Push-up,Dynamic,2025-11-09,09:55,1,12,,Warm-up,,,,true,4")
@@ -201,7 +202,7 @@ class CsvTransfer(
         val errors = mutableListOf<ImportIssue>()
 
         try {
-            val records = parseCsvRecords(csvString)
+            val records = parseCsvLines(csvString)
 
             if (records.isEmpty()) {
                 onMessage(UiMessage.CsvEmpty)
@@ -211,14 +212,15 @@ class CsvTransfer(
             // Skip the header.
             val dataRecords = records.drop(1)
 
-            dataRecords.forEachIndexed { index, record ->
+            dataRecords.forEach { record ->
+                val line = record.line
                 try {
-                    val name = record.firstOrNull()?.trim() ?: ""
+                    val name = record.fields.firstOrNull()?.trim() ?: ""
 
                     if (name.isEmpty()) {
-                        errors.add(ImportIssue(R.string.csv_issue_group_empty).atLine(index + 2))
+                        errors.add(ImportIssue(R.string.csv_issue_group_empty).atLine(line))
                         errorCount++
-                        return@forEachIndexed
+                        return@forEach
                     }
 
                     // Duplicate check.
@@ -226,7 +228,7 @@ class CsvTransfer(
                     if (existing != null) {
                         skippedItems.add(ImportIssue(R.string.csv_skip_exists, listOf(name)))
                         skippedCount++
-                        return@forEachIndexed
+                        return@forEach
                     }
 
                     // After the existing groups, as a group added by hand is.
@@ -234,7 +236,7 @@ class CsvTransfer(
                     successCount++
 
                 } catch (e: Exception) {
-                    errors.add(ImportIssue(R.string.csv_issue_text, listOf(e.message ?: "")).atLine(index + 2))
+                    errors.add(ImportIssue(R.string.csv_issue_text, listOf(e.message ?: "")).atLine(line))
                     errorCount++
                 }
             }
@@ -261,7 +263,7 @@ class CsvTransfer(
         val catalogIdsSeen = mutableSetOf<String>()
 
         try {
-            val records = parseCsvRecords(csvString)
+            val records = parseCsvLines(csvString)
 
             if (records.isEmpty()) {
                 onMessage(UiMessage.CsvEmpty)
@@ -271,13 +273,15 @@ class CsvTransfer(
             // Skip the header.
             val dataRecords = records.drop(1)
 
-            dataRecords.forEachIndexed { index, columns ->
+            dataRecords.forEach { record ->
+                val line = record.line
+                val columns = record.fields
                 try {
                     // 8 columns (old) or 11 (new).
                     if (columns.size < 8) {
-                        errors.add(ImportIssue(R.string.csv_issue_columns, listOf(8, columns.size)).atLine(index + 2))
+                        errors.add(ImportIssue(R.string.csv_issue_columns, listOf(8, columns.size)).atLine(line))
                         errorCount++
-                        return@forEachIndexed
+                        return@forEach
                     }
 
                     val name = columns[0].trim()
@@ -304,49 +308,32 @@ class CsvTransfer(
 
                     // Required fields.
                     if (name.isEmpty() || type.isEmpty() || laterality.isEmpty()) {
-                        errors.add(ImportIssue(R.string.csv_issue_required).atLine(index + 2))
+                        errors.add(ImportIssue(R.string.csv_issue_required).atLine(line))
                         errorCount++
-                        return@forEachIndexed
+                        return@forEach
                     }
 
                     // Validation.
                     if (type !in listOf("Dynamic", "Isometric")) {
-                        errors.add(ImportIssue(R.string.csv_issue_type, listOf(type)).atLine(index + 2))
+                        errors.add(ImportIssue(R.string.csv_issue_type, listOf(type)).atLine(line))
                         errorCount++
-                        return@forEachIndexed
+                        return@forEach
                     }
 
                     if (laterality !in listOf("Bilateral", "Unilateral")) {
-                        errors.add(ImportIssue(R.string.csv_issue_laterality, listOf(laterality)).atLine(index + 2))
+                        errors.add(ImportIssue(R.string.csv_issue_laterality, listOf(laterality)).atLine(line))
                         errorCount++
-                        return@forEachIndexed
+                        return@forEach
                     }
 
                     // The catalogue link, when the file has one: a malformed id is refused before anything is created.
                     if (catalogIdStr.isNotEmpty() && (catalogIdStr.length > MAX_CATALOG_ID_LENGTH || !CATALOG_ID_PATTERN.matches(catalogIdStr))) {
-                        errors.add(ImportIssue(R.string.csv_issue_catalog_id, listOf(catalogIdStr)).atLine(index + 2))
+                        errors.add(ImportIssue(R.string.csv_issue_catalog_id, listOf(catalogIdStr)).atLine(line))
                         errorCount++
-                        return@forEachIndexed
+                        return@forEach
                     }
 
-                    // Create the group if it does not exist.
-                    if (group != null) {
-                        val groupExists = groupDao.getGroupByName(group) != null
-                        if (!groupExists) {
-                            val newGroup = ExerciseGroup(name = group, displayOrder = groupDao.nextGroupDisplayOrder())
-                            groupDao.insertGroup(newGroup)
-                            groupsCreatedCount++
-                        }
-                    }
-
-                    // Number conversion.
-                    val sortOrder = sortOrderStr.toIntOrNull() ?: 0
-                    val targetSets = targetSetsStr.toIntOrNull()
-                    val targetValue = targetValueStr.toIntOrNull()
                     val isFavorite = isFavoriteStr.toBooleanStrictOrNull() ?: false
-                    val displayOrder = displayOrderStr.toIntOrNull() ?: 0
-                    val restInterval = restIntervalStr.toIntOrNull()
-                    val repDuration = repDurationStr.toIntOrNull()
                     val distanceTrackingEnabled = distanceTrackingEnabledStr.toBooleanStrictOrNull() ?: false
                     val weightTrackingEnabled = weightTrackingEnabledStr.toBooleanStrictOrNull() ?: false
                     val assistanceTrackingEnabled = assistanceTrackingEnabledStr.toBooleanStrictOrNull() ?: false
@@ -359,13 +346,39 @@ class CsvTransfer(
                         if (existing.laterality != laterality) {
                             skippedItems.add(ImportIssue(R.string.csv_skip_mismatch, listOf("$name, $type", existing.laterality, laterality)))
                             skippedCount++
-                            return@forEachIndexed
+                            return@forEach
                         }
                         // Also skip an exact match. The existing exercise's catalogue link is never changed.
                         val linkKept = catalogIdStr.isNotEmpty() && catalogIdStr != existing.catalogId
                         skippedItems.add(ImportIssue(if (linkKept) R.string.csv_skip_exists_link else R.string.csv_skip_exists, listOf("$name, $type")))
                         skippedCount++
-                        return@forEachIndexed
+                        return@forEach
+                    }
+
+                    // Numbers: one that does not read, or is outside what the app and a shared file allow, is refused, never quietly dropped or stored.
+                    val numberTexts = listOf(sortOrderStr, targetSetsStr, targetValueStr, displayOrderStr, restIntervalStr, repDurationStr)
+                    if (numberTexts.any { it.isNotEmpty() && it.toIntOrNull() == null }) {
+                        errors.add(ImportIssue(R.string.csv_issue_number).atLine(line))
+                        errorCount++
+                        return@forEach
+                    }
+                    val sortOrder = sortOrderStr.toIntOrNull() ?: 0
+                    val targetSets = targetSetsStr.toIntOrNull()
+                    val targetValue = targetValueStr.toIntOrNull()
+                    val displayOrder = displayOrderStr.toIntOrNull() ?: 0
+                    val restInterval = restIntervalStr.toIntOrNull()
+                    val repDuration = repDurationStr.toIntOrNull()
+                    val outOfRange = listOf(
+                        Triple("targetSets", targetSets, 1..MAX_NUMERIC_VALUE),
+                        Triple("targetValue", targetValue, 1..MAX_TARGET_VALUE),
+                        Triple("restInterval", restInterval, 0..MAX_REST_SECONDS),
+                        Triple("repDuration", repDuration, 1..MAX_NUMERIC_VALUE),
+                    ).firstOrNull { (_, value, range) -> value != null && value !in range }
+                    if (outOfRange != null) {
+                        val (column, _, range) = outOfRange
+                        errors.add(ImportIssue(R.string.csv_issue_range, listOf(column, range.first, range.last)).atLine(line))
+                        errorCount++
+                        return@forEach
                     }
 
                     // The muscles chosen for an own exercise, when the file has them: an unknown one is refused before anything is created.
@@ -373,16 +386,16 @@ class CsvTransfer(
                     val secondaryMuscles = musclesOfCsvCell(secondaryMusclesStr)
                     val unknownMuscle = (primaryMuscles.unknown + secondaryMuscles.unknown).firstOrNull()
                     if (unknownMuscle != null) {
-                        errors.add(ImportIssue(R.string.csv_issue_unknown_muscle, listOf(unknownMuscle)).atLine(index + 2))
+                        errors.add(ImportIssue(R.string.csv_issue_unknown_muscle, listOf(unknownMuscle)).atLine(line))
                         errorCount++
-                        return@forEachIndexed
+                        return@forEach
                     }
                     // The share of body weight, when the file has one: whole percent from 1 to 100, refused before anything is created.
                     val bodyWeightPercent = bodyWeightPercentStr.takeIf { it.isNotEmpty() }?.let { text ->
                         text.toIntOrNull()?.takeIf { it in 1..100 } ?: run {
-                            errors.add(ImportIssue(R.string.csv_issue_body_weight_percent, listOf(text)).atLine(index + 2))
+                            errors.add(ImportIssue(R.string.csv_issue_body_weight_percent, listOf(text)).atLine(line))
                             errorCount++
-                            return@forEachIndexed
+                            return@forEach
                         }
                     }
                     // A catalogue step can be linked to one exercise only: one that is already linked here, or
@@ -391,6 +404,16 @@ class CsvTransfer(
                         val taken = exerciseDao.getExerciseByCatalogId(id) != null || !catalogIdsSeen.add(id)
                         if (taken) skippedItems.add(ImportIssue(R.string.csv_skip_no_link, listOf("$name, $type")))
                         !taken
+                    }
+
+                    // Create the group if it does not exist, now that the exercise is sure to be added.
+                    if (group != null) {
+                        val groupExists = groupDao.getGroupByName(group) != null
+                        if (!groupExists) {
+                            val newGroup = ExerciseGroup(name = group, displayOrder = groupDao.nextGroupDisplayOrder())
+                            groupDao.insertGroup(newGroup)
+                            groupsCreatedCount++
+                        }
                     }
 
                     val exercise = Exercise(
@@ -418,7 +441,7 @@ class CsvTransfer(
                     successCount++
 
                 } catch (e: Exception) {
-                    errors.add(ImportIssue(R.string.csv_issue_text, listOf(e.message ?: "")).atLine(index + 2))
+                    errors.add(ImportIssue(R.string.csv_issue_text, listOf(e.message ?: "")).atLine(line))
                     errorCount++
                 }
             }
@@ -480,7 +503,8 @@ class CsvTransfer(
                 )
             }
             val history = CompatibilityHistory.read(database, zone)
-            val existingKeys = history.map { listOf<Any>(it.exerciseId, it.date, it.time, it.setNumber) }.toHashSet()
+            val existingKeys = history.map { listOf<Any>(it.exerciseId, it.date, it.time, it.setNumber) }.toHashSet() +
+                CsvWorkoutImport.storedKeys(database.workoutSessionDao().v2OnlyHistoryRows(), zone)
             val existingMinutes = history.map { listOf<Any>(it.exerciseId, it.date, it.time) }.toHashSet()
             val plan = CsvWorkoutImport.plan(rows, database.backupDao().groups(), existingKeys, existingMinutes, zone, System.currentTimeMillis())
             plan.refused.forEach { errors += ImportIssue(R.string.csv_issue_old_format).atLine(it.line) }
@@ -503,7 +527,7 @@ class CsvTransfer(
         var skipped = 0
 
         try {
-            val csvRecords = parseCsvRecords(csvString)
+            val csvRecords = parseCsvLines(csvString)
 
             if (csvRecords.isEmpty()) {
                 onMessage(UiMessage.CsvEmpty)
@@ -513,22 +537,29 @@ class CsvTransfer(
             // Sets already in history, legacy or v2, so an exported v2 set is not imported again as a duplicate.
             val zone = ZoneId.systemDefault()
             val history = CompatibilityHistory.read(database, zone)
-            val existingKeys = history.map { listOf<Any>(it.exerciseId, it.date, it.time, it.setNumber) }.toHashSet()
+            val existingKeys = history.map { listOf<Any>(it.exerciseId, it.date, it.time, it.setNumber) }.toHashSet() +
+                CsvWorkoutImport.storedKeys(database.workoutSessionDao().v2OnlyHistoryRows(), zone)
             val existingMinutes = history.map { listOf<Any>(it.exerciseId, it.date, it.time) }.toHashSet()
 
             val rows = mutableListOf<CsvWorkoutImport.Row>()
-            csvRecords.drop(1).forEachIndexed { index, columns ->
-                val line = index + 2
-                val row = parseRecordCsvRow(columns).getOrElse {
+            csvRecords.drop(1).forEach { record ->
+                val line = record.line
+                val row = parseRecordCsvRow(record.fields).getOrElse {
                     errors.add(((it as? ImportIssueException)?.issue ?: ImportIssue(R.string.csv_issue_text, listOf(it.message ?: ""))).atLine(line))
                     errorCount++
-                    return@forEachIndexed
+                    return@forEach
                 }
                 val exercise = exerciseDao.getExerciseByNameAndType(row.exerciseName, row.exerciseType)
                 if (exercise == null) {
                     errors.add(ImportIssue(R.string.csv_issue_exercise_missing, listOf(row.exerciseName, row.exerciseType)).atLine(line))
                     errorCount++
-                    return@forEachIndexed
+                    return@forEach
+                }
+                // Only a one-sided exercise can have a set without a right side.
+                if (row.leftOnly && exercise.laterality != "Unilateral") {
+                    errors.add(ImportIssue(R.string.csv_issue_record_required).atLine(line))
+                    errorCount++
+                    return@forEach
                 }
                 rows += CsvWorkoutImport.Row(
                     line = line, exercise = exercise, date = row.date, time = row.time, setNumber = row.setNumber,
@@ -536,6 +567,7 @@ class CsvTransfer(
                     distanceCm = row.distanceCm, weightG = row.weightG, assistanceG = row.assistanceG,
                     warmUp = row.warmUp, effortLeft = row.effortLeft,
                     weightLeftG = row.weightLeftG, assistanceLeftG = row.assistanceLeftG, distanceLeftCm = row.distanceLeftCm,
+                    leftOnly = row.leftOnly,
                 )
             }
 

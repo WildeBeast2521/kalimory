@@ -50,8 +50,7 @@ interface ExerciseDao : TodoCleanup {
     suspend fun deleteExerciseTodoTasks(exerciseId: Long) {
         val entries = exerciseTodoEntries(exerciseId)
         deleteExerciseTodoItems(exerciseId)
-        resyncTodoMirrors(entries)
-        deleteEmptyTodoTasks(entries)
+        tidyTodoTasks(entries)
     }
 
     @Query("SELECT DISTINCT todoTaskId FROM todo_items WHERE type = 'EXERCISE' AND referenceId = :exerciseId")

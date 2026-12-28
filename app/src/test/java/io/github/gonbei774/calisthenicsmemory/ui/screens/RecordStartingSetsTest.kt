@@ -21,4 +21,11 @@ class RecordStartingSetsTest {
         assertEquals(listOf("", "", ""), startingSets(exercise, last, prefill = false).map { it.value })
         assertEquals(listOf("12"), startingSets(exercise.copy(targetSets = null), last, prefill = true).map { it.value })
     }
+
+    @Test fun `a warm-up of last time is not prefilled as a set`() {
+        val exercise = Exercise(id = 1, name = "Push-up", type = "Dynamic", targetSets = 2)
+        val withWarmUp = listOf(last[0].copy(warmUp = true, valueRight = 20)) + last
+        assertEquals(listOf("12", "11"), startingSets(exercise, withWarmUp, prefill = true).map { it.value })
+        assertEquals(listOf("", ""), startingSets(exercise, withWarmUp.take(1), prefill = true).map { it.value })
+    }
 }

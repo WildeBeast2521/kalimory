@@ -30,6 +30,9 @@ fun withAppLanguage(context: Context): Context {
     // Nothing to do when following the system.
     if (selectedLanguage == AppLanguage.SYSTEM) {
         Log.d("AppLocale", "Using system language")
+        // Before Android 13 switching back leaves the process running with the language chosen before as its default.
+        if (defaultReplaced) LocaleList.setDefault(context.resources.configuration.locales)
+        defaultReplaced = false
         val system = context.resources.configuration.locales[0]
         return if (system.language in WESTERN_DIGITS) context.inLocale(system) else context
     }
@@ -56,6 +59,9 @@ fun withAppLanguage(context: Context): Context {
 /** Languages whose own digits Android would use; the app writes them with Western digits, like the rest (docs/ux.md). */
 private val WESTERN_DIGITS = setOf("ar", "fa")
 
+/** Whether [inLocale] has replaced the process's default locale, which formats numbers and dates. */
+private var defaultReplaced = false
+
 @SuppressLint("AppBundleLocaleChanges")
 private fun Context.inLocale(locale: Locale): Context {
     val shown = if (locale.language in WESTERN_DIGITS) {
@@ -67,6 +73,7 @@ private fun Context.inLocale(locale: Locale): Context {
         locale
     }
     Locale.setDefault(shown)
+    defaultReplaced = true
     val config = Configuration(resources.configuration)
     config.setLocale(shown)
     return createConfigurationContext(config)

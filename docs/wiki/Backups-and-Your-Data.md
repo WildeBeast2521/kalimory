@@ -20,7 +20,7 @@ Settings › Your data › CSV files exports and imports groups, exercises and r
 
 - **Groups, exercises and records.** Dates are written as 2026-10-08 and times as 07:30. An input template helps you prepare records to import. The records file also carries warm-up marks, effort ratings and, for a one-sided exercise, each side's own weight, assistance and distance, in optional last columns. The exercises file carries the muscles you chose for your own exercises. Older files import as before, and older app versions ignore the new columns.
 - **Body weight.** The body weight list has its own CSV file (a date and kg). An openScale CSV export is read by its date and weight columns as kilograms, with a preview and an undo of the latest import.
-- **Strong and Hevy.** Weights in kg or lb are read, and each set keeps its own start time. Exercises are matched by name and missing ones are created. Sets already in History are skipped, so importing a file twice adds nothing.
+- **Strong and Hevy.** Weights in kg or lb are read, and each set keeps its own start time. Exercises are matched by name and missing ones are created. Sets already in History are skipped, so importing a file twice adds nothing. Notes on sets and exercises are added to the workout's comment.
 - **FitNotes.** The export has no time of day, so its sets are kept by day (stored at 00:00, marked as day-only) and a day is one workout.
 
 ## Share

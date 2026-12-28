@@ -63,3 +63,4 @@ Each source commit is the commit that introduced the version. Across the full hi
 | 28 | `9dca98306198493f270e4b14a58ff48c` | `f2376809` (body weights, MIGRATION_27_28) | v1.1.2–v1.3.1 |
 | 29 | `4512272363f1fadb3c2927569c9e71db` | `8cfb24ff` (rotation order, MIGRATION_28_29) | none (development builds only) |
 | 30 | `36c40a9b18d297e7ea681ecc38cd693c` | `84eaff4c` (To Do items, MIGRATION_29_30) | v1.4.0 |
+| 31 | `ae74ac8a54b89f047ab179eb2b25c75f` | `82619712` (To Do cycles, MIGRATION_30_31) | v1.5.0–v1.6.0 |

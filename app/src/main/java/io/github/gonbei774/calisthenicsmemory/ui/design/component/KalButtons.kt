@@ -19,6 +19,7 @@ import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -73,9 +74,11 @@ fun KalTextButton(label: String, onClick: () -> Unit, modifier: Modifier = Modif
 @Composable
 fun KalDestructiveButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, icon: ImageVector? = null) {
     val scheme = MaterialTheme.colorScheme
+    // On a light page the pale error container is no darker than the surfaces around it.
+    val light = scheme.surface.luminance() > 0.5f
     Button(
         onClick = onClick, modifier = modifier.heightIn(min = ButtonSize.Medium.height), enabled = enabled, shapes = ButtonDefaults.shapes(),
-        colors = ButtonDefaults.buttonColors(containerColor = scheme.errorContainer, contentColor = scheme.onErrorContainer),
+        colors = ButtonDefaults.buttonColors(containerColor = if (light) scheme.error else scheme.errorContainer, contentColor = if (light) scheme.onError else scheme.onErrorContainer),
         contentPadding = ButtonSize.Medium.padding(),
     ) { ButtonContent(label, icon) }
 }

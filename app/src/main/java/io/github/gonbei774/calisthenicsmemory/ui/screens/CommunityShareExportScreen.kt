@@ -142,7 +142,7 @@ fun CommunityShareExportScreen(
                         selectedProgramIds = selectedProgramIds,
                         selectedIntervalProgramIds = selectedIntervalProgramIds,
                         selectedExerciseIds = selectedExerciseIds,
-                        write = { json -> BackupFileIo.writeUtf8({ context.contentResolver.openOutputStream(uri) }, json) },
+                        write = { json -> BackupFileIo.writeUtf8({ context.contentResolver.openOutputStream(uri, "wt") }, json) },
                     )
                 } catch (e: CancellationException) {
                     throw e

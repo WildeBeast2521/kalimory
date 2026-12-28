@@ -35,7 +35,8 @@ object BackupFileIo {
                 bytes.write(buffer, 0, read)
                 total += read
             }
-            bytes.toString(StandardCharsets.UTF_8.name())
+            // Some editors put a byte order mark in front of a file they save again.
+            bytes.toString(StandardCharsets.UTF_8.name()).removePrefix("\uFEFF")
         }
     }
 

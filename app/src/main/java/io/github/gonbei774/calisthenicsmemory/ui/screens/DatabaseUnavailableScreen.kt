@@ -59,7 +59,7 @@ fun DatabaseUnavailableScreen(state: DatabaseStartupState, onContinue: () -> Uni
         if (uri != null) scope.launch {
             exportResult = try {
                 withContext(Dispatchers.IO) {
-                    val output = context.contentResolver.openOutputStream(uri)
+                    val output = context.contentResolver.openOutputStream(uri, "wt")
                         ?: throw IOException("Unable to open $uri for writing")
                     val entries = DatabaseFileExport.entries(context.getDatabasePath(AppDatabase.DATABASE_NAME))
                     output.use { DatabaseFileExport.writeZip(entries, it) }

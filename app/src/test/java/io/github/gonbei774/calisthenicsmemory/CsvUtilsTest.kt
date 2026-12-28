@@ -3,6 +3,7 @@ package io.github.gonbei774.calisthenicsmemory
 import io.github.gonbei774.calisthenicsmemory.viewmodel.csvEscape
 import io.github.gonbei774.calisthenicsmemory.viewmodel.csvRow
 import io.github.gonbei774.calisthenicsmemory.viewmodel.parseCsv
+import io.github.gonbei774.calisthenicsmemory.viewmodel.parseCsvLines
 import io.github.gonbei774.calisthenicsmemory.viewmodel.parseCsvRecords
 import org.junit.Assert.*
 import org.junit.Test
@@ -177,5 +178,18 @@ class CsvUtilsTest {
         val records = parseCsvRecords(csv)
         assertEquals(2, records.size) // header + 1 data record
         assertEquals("multi\nline note", records[1][7])
+    }
+
+    @Test
+    fun parseCsvLines_givesTheLineOfTheFileEachRecordStartsOn() {
+        val text = "# help\r\n\r\nname,note\r\na,\"two\r\nlines\"\r\nb,x"
+        assertEquals(listOf(3, 4, 6), parseCsvLines(text).map { it.line })
+        assertEquals(listOf(1, 2, 3), parseCsvLines("a\rb\rc").map { it.line })
+    }
+
+    @Test
+    fun aNameStartingWithHashIsReadBack_andACommentIsNot() {
+        val text = "name,type\n# a comment\n" + csvRow("#1 Pull", "Dynamic")
+        assertEquals(listOf(listOf("name", "type"), listOf("#1 Pull", "Dynamic")), parseCsvRecords(text))
     }
 }

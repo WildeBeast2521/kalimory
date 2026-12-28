@@ -68,10 +68,13 @@ class TrainingViewModelOrderTest {
 
         val viewModel = viewModel()
         InstrumentationRegistry.getInstrumentation().runOnMainSync {
-            repeat(10) { viewModel.reorderExercises(group, it % 6, (it * 5 + 3) % 6) }
+            repeat(10) { viewModel.reorderExercises(group, it % 6, (it * 2 + 1) % 6) }
         }
 
-        until { database.exerciseDao().getExercisesByGroup(group).map { it.displayOrder }.sorted() == (0..5).toList() }
-        assertEquals((0..5).toList(), database.exerciseDao().getExercisesByGroup(group).map { it.displayOrder }.sorted())
+        val expected = (0..5).map { "Order $tag $it" }.toMutableList()
+        repeat(10) { expected.add((it * 2 + 1) % 6, expected.removeAt(it % 6)) }
+        assertTrue("the moves must change the order", expected != expected.sorted())
+        until { database.exerciseDao().getExercisesByGroup(group).map { it.name } == expected }
+        assertEquals((0..5).toList(), database.exerciseDao().getExercisesByGroup(group).map { it.displayOrder })
     }
 }

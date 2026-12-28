@@ -504,6 +504,8 @@
     <string name="nav_save_and_exit">Speichern &amp; Beenden</string>
     <string name="nav_save_overwrite_title">Gespeichertes Training überschreiben?</string>
     <string name="nav_save_overwrite_message">Es kann nur ein Training gespeichert werden. Das vorherige Training wird überschrieben.</string>
+    <string name="interrupted_replace_title">Unterbrochenes Training verwerfen?</string>
+    <string name="interrupted_replace_message">Ein anderes Training wurde unterbrochen. Wenn du mit diesem weitermachst, wird es verworfen.</string>
     <string name="nav_discard">Verwerfen</string>
     <string name="nav_resume">Fortsetzen</string>
     <string name="nav_skipped">Übersprungen</string>
@@ -1127,6 +1129,7 @@
     <string name="csv_issue_date">Zeile %1$d: Ungültiges Datum \"%2$s\" (Form: 2026‑10‑08)</string>
     <string name="csv_issue_time">Zeile %1$d: Ungültige Uhrzeit \"%2$s\" (Form: 07:30)</string>
     <string name="csv_issue_number">Zeile %1$d: Eine Zahl ist keine ganze Zahl</string>
+    <string name="csv_issue_range">Zeile %1$d: %2$s muss zwischen %3$d und %4$d liegen</string>
     <string name="csv_issue_negative">Zeile %1$d: Ein Wert ist negativ</string>
     <string name="csv_issue_warmup">Zeile %1$d: Ungültiger warmUp-Wert „%2$s“ (erwartet true oder false)</string>
     <string name="csv_issue_effort">Zeile %1$d: Ungültiger effortLeft-Wert „%2$s“ (erwartet 0 bis %3$d)</string>
@@ -1283,8 +1286,6 @@
     <string name="workout_skip_rest">Pause überspringen</string>
     <string name="workout_finish">Beenden</string>
     <string name="summary_share">Teilen</string>
-    <string name="workout_change_next">Als Nächstes</string>
-    <string name="workout_start_named">%1$s starten</string>
     <string name="today_all_done">Gut gemacht. Ruh dich aus.</string>
     <string name="library_group_training">Dein Training</string>
     <string name="library_group_discover">Entdecken</string>

@@ -799,6 +799,8 @@
     <string name="nav_save_and_exit">حفظ وخروج</string>
     <string name="nav_save_overwrite_title">استبدال التمرين المحفوظ؟</string>
     <string name="nav_save_overwrite_message">يمكن حفظ تمرين واحد فقط. سيُستبدل التمرين المحفوظ سابقًا.</string>
+    <string name="interrupted_replace_title">تجاهل التمرين المنقطع؟</string>
+    <string name="interrupted_replace_message">انقطع تمرين آخر. المتابعة بهذا التمرين تحذفه.</string>
     <string name="nav_discard">تجاهل</string>
     <string name="nav_resume">متابعة</string>
     <string name="nav_skipped">تم تخطيها</string>
@@ -1216,6 +1218,7 @@
     <string name="csv_issue_date">السطر %1$d: التاريخ \"%2$s\" غير صالح (استخدم الشكل \u200E2026\u201110\u201108)</string>
     <string name="csv_issue_time">السطر %1$d: الوقت \"%2$s\" غير صالح (استخدم الشكل 07:30)</string>
     <string name="csv_issue_number">السطر %1$d: رقم ليس عددًا صحيحًا</string>
+    <string name="csv_issue_range">السطر %1$d: يجب أن تكون %2$s من %3$d إلى %4$d</string>
     <string name="csv_issue_negative">السطر %1$d: قيمة سالبة</string>
     <string name="csv_issue_warmup">السطر %1$d: قيمة warmUp \"%2$s\" غير صالحة (المتوقع true أو false)</string>
     <string name="csv_issue_effort">السطر %1$d: قيمة effortLeft \"%2$s\" غير صالحة (المتوقع من 0 إلى %3$d)</string>
@@ -1388,8 +1391,6 @@
     <string name="workout_skip_rest">تخطي الراحة</string>
     <string name="workout_finish">إنهاء</string>
     <string name="summary_share">مشاركة</string>
-    <string name="workout_change_next">التالي</string>
-    <string name="workout_start_named">ابدأ %1$s</string>
     <string name="today_all_done">عمل رائع. استرح جيدًا.</string>
     <string name="library_group_training">تدريبك</string>
     <string name="library_group_discover">اكتشف</string>

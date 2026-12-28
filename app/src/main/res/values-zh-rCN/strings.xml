@@ -504,6 +504,8 @@
     <string name="nav_save_and_exit">保存并退出</string>
     <string name="nav_save_overwrite_title">覆盖已保存的训练？</string>
     <string name="nav_save_overwrite_message">一次只能保存一个训练。之前保存的训练将被覆盖。</string>
+    <string name="interrupted_replace_title">放弃中断的训练？</string>
+    <string name="interrupted_replace_message">另一个训练被中断。继续当前训练将放弃它。</string>
     <string name="nav_discard">放弃</string>
     <string name="nav_resume">继续</string>
     <string name="nav_skipped">已跳过</string>
@@ -1097,6 +1099,7 @@
     <string name="csv_issue_date">第 %1$d 行：日期\"%2$s\"无效（应写成 2026‑10‑08 的形式）</string>
     <string name="csv_issue_time">第 %1$d 行：时间\"%2$s\"无效（应写成 07:30 的形式）</string>
     <string name="csv_issue_number">第 %1$d 行：有数值不是整数</string>
+    <string name="csv_issue_range">第 %1$d 行：%2$s 必须在 %3$d 到 %4$d 之间</string>
     <string name="csv_issue_negative">第 %1$d 行：有数值为负</string>
     <string name="csv_issue_warmup">第 %1$d 行：warmUp“%2$s”无效（应为 true 或 false）</string>
     <string name="csv_issue_effort">第 %1$d 行：effortLeft“%2$s”无效（应为 0 到 %3$d）</string>
@@ -1249,8 +1252,6 @@
     <string name="workout_skip_rest">跳过休息</string>
     <string name="workout_finish">完成训练</string>
     <string name="summary_share">分享</string>
-    <string name="workout_change_next">下一个动作</string>
-    <string name="workout_start_named">开始 %1$s</string>
     <string name="today_all_done">做得好，好好休息。</string>
     <string name="library_group_training">我的训练</string>
     <string name="library_group_discover">发现</string>

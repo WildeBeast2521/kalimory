@@ -1,11 +1,17 @@
 package io.github.gonbei774.calisthenicsmemory.viewmodel
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import kotlinx.coroutines.async
+import androidx.room.withTransaction
+import io.github.gonbei774.calisthenicsmemory.data.BodyWeightDao
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Equipment
 import io.github.gonbei774.calisthenicsmemory.data.EquipmentPreferences
+import android.util.Log
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -168,12 +174,22 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
      * is edited to another date, its old entry goes. A typed or edited entry is never one an import added.
      */
     fun saveBodyWeight(date: LocalDate, weightG: Int, replacing: BodyWeight? = null) {
-        viewModelScope.launch {
-            val dao = database.bodyWeightDao()
+        changeBodyWeights { dao ->
             if (replacing != null && replacing.date != date.toString()) dao.delete(replacing.id)
             val existing = dao.onDate(date.toString())
             if (existing == null) dao.insert(BodyWeight(date = date.toString(), weightG = weightG))
             else dao.update(existing.copy(weightG = weightG, importId = null))
+        }
+    }
+
+    /** Runs [change] in one transaction, so an entry that is moved is never lost half-way; a failure changes nothing and says so. */
+    private fun changeBodyWeights(change: suspend (BodyWeightDao) -> Unit) {
+        viewModelScope.launch {
+            try {
+                database.withTransaction { change(database.bodyWeightDao()) }
+            } catch (e: Exception) {
+                _snackbarMessage.value = UiMessage.ErrorOccurred
+            }
         }
     }
 
@@ -185,20 +201,18 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
 
     /** Removes the entries the latest import added, and only those: typed, edited and restored entries have no import marker. */
     fun undoBodyWeightImport() {
-        viewModelScope.launch {
-            val dao = database.bodyWeightDao()
+        changeBodyWeights { dao ->
             dao.latestImportId()?.let { dao.deleteImport(it) }
         }
     }
 
     /** Deletes at once, so leaving the screen cannot cancel it; Undo puts the entry back with [restoreBodyWeight]. */
     fun deleteBodyWeight(id: Long) {
-        viewModelScope.launch { database.bodyWeightDao().delete(id) }
+        changeBodyWeights { it.delete(id) }
     }
 
     fun restoreBodyWeight(entry: BodyWeight) {
-        viewModelScope.launch {
-            val dao = database.bodyWeightDao()
+        changeBodyWeights { dao ->
             // A weight typed for that day since the delete wins: one entry per day.
             if (dao.onDate(entry.date) == null) dao.insert(entry)
         }
@@ -250,6 +264,12 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
     }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.Eagerly, LastDone())
 
     // Snackbar message (a UiMessage, so it follows the language).
+    // The file picked for an import, kept here while the backup before it is saved in another app: a change of
+    // language or text size meanwhile recreates the screen.
+    var pendingBackupImport by mutableStateOf<BackupData?>(null)
+    var pendingCsvImport by mutableStateOf<Pair<CsvType, String>?>(null)
+    var pendingShareImport by mutableStateOf<String?>(null)
+
     private val _snackbarMessage = MutableStateFlow<UiMessage?>(null)
     val snackbarMessage: StateFlow<UiMessage?> = _snackbarMessage.asStateFlow()
 
@@ -439,6 +459,7 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
     fun setTodoDone(taskId: Long, done: Boolean) = todoMutations.setTodoDone(taskId, done)
     fun restoreTodoTasks(tasks: List<TodoTask>) = todoMutations.restoreTodoTasks(tasks)
     fun completeTodoTaskByReference(type: String, referenceId: Long) = todoMutations.completeTodoTaskByReference(type, referenceId)
+    fun completeTodoTaskWhenSaved(save: Deferred<Boolean>, type: String, referenceId: Long) = todoMutations.completeTodoTaskWhenSaved(save, type, referenceId)
     fun updateTodoRepeatDays(taskIds: Collection<Long>, repeat: TodoRepeat) = todoMutations.updateTodoRepeatDays(taskIds, repeat)
     fun updateTodoTask(taskId: Long, referenceId: Long, repeat: TodoRepeat) = todoMutations.updateTodoTask(taskId, referenceId, repeat)
     fun reorderTodoTasks(taskIds: List<Long>) = todoMutations.reorderTodoTasks(taskIds)
@@ -500,20 +521,28 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
 
     /**
      * Saves one or more exercises entered by hand as one v2 session, then completes the to-do
-     * the entry came from, in that order.
+     * the entry came from, in that order. The result says whether the workout was saved.
      */
-    fun recordManualWorkouts(workouts: List<ManualWorkout>, completeTodoFor: Long?) {
-        viewModelScope.launch {
+    fun recordManualWorkouts(workouts: List<ManualWorkout>, completeTodoFor: Long?): Deferred<Boolean> =
+        viewModelScope.async {
             try {
                 if (ManualWorkoutWriter.write(database, workouts, ZoneId.systemDefault()) != null) {
                     _snackbarMessage.value = UiMessage.SetsRecorded(workouts.sumOf { it.sets.size })
                 }
-                if (completeTodoFor != null) todoMutations.completeTodoTask(TodoTask.TYPE_EXERCISE, completeTodoFor)
             } catch (e: Exception) {
                 _snackbarMessage.value = UiMessage.ErrorOccurred
+                return@async false
             }
+            // On its own: the workout is saved by now, and an error about it would have it entered twice.
+            if (completeTodoFor != null) {
+                try {
+                    todoMutations.completeTodoTask(TodoTask.TYPE_EXERCISE, completeTodoFor)
+                } catch (e: Exception) {
+                    Log.e("TrainingViewModel", "Completing the to-do of a saved workout failed", e)
+                }
+            }
+            true
         }
-    }
 
     suspend fun hasRecordOnDate(exerciseId: Long, date: String): Boolean =
         CompatibilityHistory.hasSetOn(database, exerciseId, LocalDate.parse(date), ZoneId.systemDefault())
@@ -602,6 +631,7 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
         intervalRecordDao.getAllRecords(),
         database.workoutSessionDao().observeIntervalSessionRows()
     ) { legacy, v2 -> IntervalHistory.merge(legacy, v2, ZoneId.systemDefault()) }
+        .flowOn(Dispatchers.Default)
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.Eagerly,

@@ -3,6 +3,7 @@ package io.github.gonbei774.calisthenicsmemory.data.v2
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.AppDatabase
 import io.github.gonbei774.calisthenicsmemory.data.TrainingRecord
+import kotlinx.serialization.Serializable
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -15,6 +16,7 @@ enum class HistorySource { LEGACY, V2 }
  * read-only: [source] says which store owns it, and only [HistorySource.LEGACY]
  * rows carry a [legacyRecordId] that legacy edit and delete actions may use.
  */
+@Serializable
 data class HistorySet(
     val source: HistorySource,
     val legacyRecordId: Long?,
@@ -45,6 +47,8 @@ data class HistorySet(
     val distanceLeftCm: Int? = null,
     val weightLeftG: Int? = null,
     val assistanceLeftG: Int? = null,
+    /** A one-sided set done on the left alone: [valueRight] then holds the left side's value. */
+    val leftOnly: Boolean = false,
 ) {
     /** The legacy row behind this set, for legacy edit and delete actions; null for v2-only sets. */
     fun toLegacyRecord(): TrainingRecord? = legacyRecordId?.takeIf { source == HistorySource.LEGACY }?.let {
@@ -160,6 +164,7 @@ object CompatibilityHistory {
                 distanceLeftCm = left?.takeIf { primary.side != BodySide.BILATERAL && it !== primary }?.distanceCm,
                 weightLeftG = left?.takeIf { primary.side != BodySide.BILATERAL && it !== primary }?.addedWeightGrams,
                 assistanceLeftG = left?.takeIf { primary.side != BodySide.BILATERAL && it !== primary }?.assistanceGrams,
+                leftOnly = primary.side == BodySide.LEFT,
             )
         }
         return (legacySets + v2Sets).sortedWith(

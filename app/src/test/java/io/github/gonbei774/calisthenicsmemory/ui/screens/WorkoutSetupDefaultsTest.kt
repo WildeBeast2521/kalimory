@@ -15,6 +15,13 @@ import io.github.gonbei774.calisthenicsmemory.data.WorkoutPreferences
 import io.github.gonbei774.calisthenicsmemory.ui.theme.CalisthenicsMemoryTheme
 import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel
 import org.junit.Assert.assertEquals
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.junit4.StateRestorationTester
+import androidx.compose.ui.test.performTextReplacement
+import io.github.gonbei774.calisthenicsmemory.data.AppDatabase
+import io.github.gonbei774.calisthenicsmemory.viewmodel.CsvTransfer
+import io.github.gonbei774.calisthenicsmemory.viewmodel.RECORDS_CSV_HEADER
+import kotlinx.coroutines.runBlocking
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.RuleChain
@@ -73,5 +80,29 @@ class WorkoutSetupDefaultsTest {
         val prefs = WorkoutPreferences(context)
         assertEquals(false, prefs.isDynamicCountSoundEnabled())
         assertEquals(false, prefs.isRepCountEnabled())
+    }
+
+    @Test fun `last time's warm-up decides neither the reps nor the weight, and typed values survive a recreation`() {
+        val context = ApplicationProvider.getApplicationContext<Application>()
+        val db = AppDatabase.getDatabase(context)
+        val dip = runBlocking {
+            db.exerciseDao().insertExercise(Exercise(name = "Dip", type = "Dynamic", weightTrackingEnabled = true)).let { db.exerciseDao().getExerciseById(it)!! }
+        }
+        runBlocking {
+            CsvTransfer(db) {}.importRecordsFromCsv(
+                RECORDS_CSV_HEADER + "\nDip,Dynamic,2026-03-01,10:00,1,15,,,,10000,,true,,,,\nDip,Dynamic,2026-03-01,10:00,2,8,,,,20000,,false,,,,",
+            )
+        }
+        val vm = TrainingViewModel(context)
+        val restoration = StateRestorationTester(compose)
+        restoration.setContent { CalisthenicsMemoryTheme { SettingsStep(exercise = dip, viewModel = vm, onStartWorkout = {}) } }
+        compose.waitUntil(5_000) { compose.onAllNodes(hasText("20", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNode(hasSetTextAction() and hasText("8")).assertExists()
+        compose.onNode(hasSetTextAction() and hasText("15")).assertDoesNotExist()
+
+        compose.onNode(hasSetTextAction() and hasText("8")).performTextReplacement("11")
+        restoration.emulateSavedInstanceStateRestore()
+        repeat(4) { compose.waitForIdle(); Thread.sleep(200) }
+        compose.onNode(hasSetTextAction() and hasText("11")).assertExists()
     }
 }

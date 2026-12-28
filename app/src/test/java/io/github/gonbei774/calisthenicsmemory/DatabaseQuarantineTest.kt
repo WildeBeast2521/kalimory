@@ -5,6 +5,11 @@ import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Rule
+import io.github.gonbei774.calisthenicsmemory.data.DatabaseFileExport
+import io.github.gonbei774.calisthenicsmemory.data.RecoveryRestore
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
@@ -36,5 +41,19 @@ class DatabaseQuarantineTest {
 
         assertNull(DatabaseQuarantine.preserve(db))
         assertArrayEquals(byteArrayOf(1), File(DatabaseQuarantine.directoryFor(db), "app.db").readBytes())
+    }
+
+    @Test fun `after a recovery restore new damage is copied and told again`() {
+        val db = file("app.db", byteArrayOf(1))
+        DatabaseQuarantine.preserve(db)
+        DatabaseQuarantine.acknowledge(db)
+
+        RecoveryRestore.install(file("staged.db", byteArrayOf(5)), db, "2026-03-09")
+        assertFalse(DatabaseQuarantine.needsAttention(db))
+        // The first copy still travels with a recovery export.
+        assertArrayEquals(byteArrayOf(1), DatabaseFileExport.entries(db).single { it.first == "app.db.before-restore-2026-03-09-corrupt/app.db" }.second.readBytes())
+
+        assertNotNull(DatabaseQuarantine.preserve(db))
+        assertTrue(DatabaseQuarantine.needsAttention(db))
     }
 }

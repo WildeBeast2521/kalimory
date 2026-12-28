@@ -31,8 +31,9 @@ import org.junit.runner.RunWith
 /** The body weight list from Progress: add, change and delete an entry. */
 @RunWith(AndroidJUnit4::class)
 class BodyWeightTest {
-    @get:Rule(order = 0) val welcomeSeen = WelcomeSeenRule()
-    @get:Rule(order = 1) val rule = createEmptyComposeRule()
+    @get:Rule(order = 0) val emulatorOnly = EmulatorOnlyRule()
+    @get:Rule(order = 1) val welcomeSeen = WelcomeSeenRule()
+    @get:Rule(order = 2) val rule = createEmptyComposeRule()
 
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
     private val database = AppDatabase.getDatabase(context)
@@ -90,5 +91,7 @@ class BodyWeightTest {
         runBlocking { database.bodyWeightDao().insert(BodyWeight(date = "2020-01-01", weightG = 70_000)) }
         rule.waitUntil(10_000) { rule.onAllNodes(hasText("70 kg")).fetchSemanticsNodes().isNotEmpty() }
         check(runBlocking { database.backupDao().snapshot() }.bodyWeights.size == 2)
+        rule.onNode(hasClickAction() and hasText("70 kg")).performTouchInput { swipeLeft() }
+        rule.waitUntil(10_000) { runBlocking { database.backupDao().bodyWeights() }.map { it.weightG } == listOf(62_510) }
     }
 }

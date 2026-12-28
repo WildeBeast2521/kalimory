@@ -3,6 +3,7 @@ package io.github.gonbei774.calisthenicsmemory.migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import io.github.gonbei774.calisthenicsmemory.data.AppDatabase
 import io.github.gonbei774.calisthenicsmemory.data.BackupSnapshot
+import io.github.gonbei774.calisthenicsmemory.data.BodyWeight
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.ExerciseGroup
 import io.github.gonbei774.calisthenicsmemory.data.IntervalProgram
@@ -14,6 +15,17 @@ import io.github.gonbei774.calisthenicsmemory.data.ProgramLoop
 import io.github.gonbei774.calisthenicsmemory.data.TodoItem
 import io.github.gonbei774.calisthenicsmemory.data.TodoTask
 import io.github.gonbei774.calisthenicsmemory.data.TrainingRecord
+import io.github.gonbei774.calisthenicsmemory.data.progression.ChainPlacement
+import io.github.gonbei774.calisthenicsmemory.data.v2.BodySide
+import io.github.gonbei774.calisthenicsmemory.data.v2.ExerciseKind
+import io.github.gonbei774.calisthenicsmemory.data.v2.Laterality
+import io.github.gonbei774.calisthenicsmemory.data.v2.SessionExerciseEntity
+import io.github.gonbei774.calisthenicsmemory.data.v2.SetEntryEntity
+import io.github.gonbei774.calisthenicsmemory.data.v2.SetEntryStatus
+import io.github.gonbei774.calisthenicsmemory.data.v2.TimePrecision
+import io.github.gonbei774.calisthenicsmemory.data.v2.WorkoutSessionEntity
+import io.github.gonbei774.calisthenicsmemory.data.v2.WorkoutSessionStatus
+import io.github.gonbei774.calisthenicsmemory.data.v2.WorkoutSourceType
 import org.junit.Assert.assertEquals
 
 /**
@@ -45,6 +57,8 @@ object MigrationFixtures {
             if (version >= 22) add("workout_sessions")
             if (version >= 22) add("session_exercises")
             if (version >= 22) add("set_entries")
+            if (version >= 25) add("chain_placements")
+            if (version >= 28) add("body_weights")
         }
     }
 
@@ -124,6 +138,29 @@ object MigrationFixtures {
                 "completedRounds" to 8, "completedExercisesInLastRound" to 0, "exercisesJson" to "[]", "comment" to null,
             )
         }
+
+        // A workout only the v2 tables hold: no legacy record could bring it back if a migration lost it.
+        if (version >= 22) {
+            db.row(
+                "workout_sessions", version, "id" to 40L, "status" to "COMPLETED", "sourceType" to "INTERVAL_TEMPLATE", "sourceTemplateId" to 1L,
+                "sourceNameSnapshot" to "Tabata", "startedAtEpochMillis" to 1_000L, "endedAtEpochMillis" to 90_000L, "updatedAtEpochMillis" to 91_000L,
+                "timePrecision" to "EXACT", "comment" to "v2 only",
+                "intervalWorkSeconds" to (24 to 20), "intervalRestSeconds" to (24 to 10), "intervalRounds" to (24 to 8), "intervalRoundRestSeconds" to (24 to 60),
+            )
+            db.insertRow(
+                "session_exercises", "id" to 41L, "workoutSessionId" to 40L, "orderIndex" to 0, "exerciseId" to 5L, "exerciseNameSnapshot" to "Bulgarian Split Squat",
+                "exerciseKindSnapshot" to "DYNAMIC", "lateralitySnapshot" to "UNILATERAL", "targetSets" to 1,
+            )
+            for ((id, side, reps) in listOf(Triple(42L, "RIGHT", 9), Triple(43L, "LEFT", 7))) {
+                db.row(
+                    "set_entries", version, "id" to id, "sessionExerciseId" to 41L, "orderIndex" to (id - 42).toInt(), "setNumber" to 1, "status" to "COMPLETED",
+                    "side" to side, "repetitions" to reps, "addedWeightGrams" to 5_000, "completedAtEpochMillis" to 60_000L, "timePrecision" to "EXACT",
+                    "isWarmUp" to (26 to if (id == 42L) 1 else 0), "effortLeft" to (26 to if (id == 43L) 2 else null),
+                )
+            }
+        }
+        if (version >= 25) db.insertRow("chain_placements", "exerciseId" to 3L, "chainId" to "push", "afterStepId" to null)
+        if (version >= 28) db.insertRow("body_weights", "id" to 1L, "date" to "2025-01-05", "weightG" to 70_500, "importId" to 7L)
     }
 
     /** The exact current-version contents after migrating a database seeded at [sourceVersion]. */
@@ -186,6 +223,33 @@ object MigrationFixtures {
                     if (s >= 19) TodoItem(4, 9, TodoTask.TYPE_PROGRAM, 1, 0) else null,
                 )
             } else emptyList(),
+            workoutSessions = if (s >= 22) {
+                listOf(
+                    WorkoutSessionEntity(
+                        40, WorkoutSessionStatus.COMPLETED, WorkoutSourceType.INTERVAL_TEMPLATE, 1, "Tabata", 1_000, 90_000, 91_000, TimePrecision.EXACT, "v2 only",
+                        if (s >= 24) 20 else null, if (s >= 24) 10 else null, if (s >= 24) 8 else null, if (s >= 24) 60 else null,
+                    ),
+                )
+            } else emptyList(),
+            sessionExercises = if (s >= 22) {
+                listOf(
+                    SessionExerciseEntity(
+                        id = 41, workoutSessionId = 40, orderIndex = 0, exerciseId = 5, exerciseNameSnapshot = "Bulgarian Split Squat",
+                        exerciseKindSnapshot = ExerciseKind.DYNAMIC, lateralitySnapshot = Laterality.UNILATERAL, targetSets = 1,
+                    ),
+                )
+            } else emptyList(),
+            setEntries = if (s >= 22) {
+                listOf(Triple(42L, BodySide.RIGHT, 9), Triple(43L, BodySide.LEFT, 7)).map { (id, side, reps) ->
+                    SetEntryEntity(
+                        id = id, sessionExerciseId = 41, orderIndex = (id - 42).toInt(), setNumber = 1, status = SetEntryStatus.COMPLETED, side = side,
+                        repetitions = reps, addedWeightGrams = 5_000, completedAtEpochMillis = 60_000, timePrecision = TimePrecision.EXACT,
+                        isWarmUp = s >= 26 && id == 42L, effortLeft = if (s >= 26 && id == 43L) 2 else null,
+                    )
+                }
+            } else emptyList(),
+            chainPlacements = if (s >= 25) listOf(ChainPlacement(3, "push", null)) else emptyList(),
+            bodyWeights = if (s >= 28) listOf(BodyWeight(1, "2025-01-05", 70_500, 7)) else emptyList(),
         )
     }
 
@@ -203,6 +267,11 @@ object MigrationFixtures {
         "interval_programs" to 1,
         "interval_program_exercises" to 2,
         "interval_records" to 1,
+        "workout_sessions" to 1,
+        "session_exercises" to 1,
+        "set_entries" to 2,
+        "chain_placements" to 1,
+        "body_weights" to 1,
     ).filterKeys { it == "todo_items" || it in TABLES_BY_VERSION.getValue(version) }
 
     fun rowCounts(db: SupportSQLiteDatabase, tables: Collection<String>): Map<String, Int> =
