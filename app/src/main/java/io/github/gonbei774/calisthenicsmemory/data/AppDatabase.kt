@@ -17,8 +17,8 @@ import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
-    entities = [Exercise::class, TrainingRecord::class, ExerciseGroup::class, TodoTask::class, TodoItem::class, Program::class, ProgramExercise::class, ProgramLoop::class, IntervalProgram::class, IntervalProgramExercise::class, IntervalRecord::class, WorkoutSessionEntity::class, SessionExerciseEntity::class, SetEntryEntity::class, ChainPlacement::class, BodyWeight::class],
-    version = 31,
+    entities = [Exercise::class, TrainingRecord::class, ExerciseGroup::class, TodoTask::class, TodoItem::class, Program::class, ProgramExercise::class, ProgramLoop::class, IntervalProgram::class, IntervalProgramExercise::class, IntervalRecord::class, WorkoutSessionEntity::class, SessionExerciseEntity::class, SetEntryEntity::class, ChainPlacement::class, BodyWeight::class, ProfileSyncState::class],
+    version = 32,
     exportSchema = true
 )
 @TypeConverters(WorkoutTypeConverters::class, MuscleSetConverters::class)
@@ -59,7 +59,7 @@ abstract class AppDatabase : RoomDatabase() {
         }
 
         // Must equal the version in @Database; MigrationRegistrationTest checks it against the schemas.
-        const val CURRENT_VERSION = 31
+        const val CURRENT_VERSION = 32
 
         // The production configuration. Migration tests open their databases through it.
         // Unsupported installed versions are refused before Room can modify the file, and
@@ -513,6 +513,18 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        // Version 32: the sync baseline is committed with the profile it describes.
+        val MIGRATION_31_32 = object : Migration(31, 32) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `profile_sync_state` (" +
+                        "`id` INTEGER NOT NULL PRIMARY KEY, `session` TEXT NOT NULL, " +
+                        "`baseline` TEXT, `observedHeads` TEXT NOT NULL, " +
+                        "`pendingRevision` TEXT, `pendingLocalHash` TEXT, `pendingDocument` TEXT)"
+                )
+            }
+        }
+
         // Oldest installed database version that can migrate to the current version.
         const val OLDEST_SUPPORTED_VERSION = 9
 
@@ -541,6 +553,7 @@ abstract class AppDatabase : RoomDatabase() {
             MIGRATION_28_29,
             MIGRATION_29_30,
             MIGRATION_30_31,
+            MIGRATION_31_32,
         )
     }
 }

@@ -7,4 +7,5 @@
 -->
 <full-backup-content>
     <exclude domain="file" path="crash-reports/" />
+    <exclude domain="sharedpref" path="profile_sync.xml" />
 </full-backup-content>

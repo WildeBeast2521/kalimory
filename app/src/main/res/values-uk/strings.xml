@@ -1394,4 +1394,22 @@
     <string name="settings_cue_test">Перевірити</string>
     <string name="program_loop_time_limit">Обмеження часу циклу</string>
     <string name="program_loop_time_up">Час циклу вичерпано</string>
+    <string name="profile_sync_title">Синхронізація профілю через папку</string>
+    <string name="profile_sync_description">Виберіть одну й ту саму папку на кожному пристрої. Інший застосунок копіює резервні копії профілю між пристроями.</string>
+    <string name="profile_sync_choose_folder">Вибрати папку синхронізації</string>
+    <string name="profile_sync_check_now">Перевірити синхронізацію</string>
+    <string name="profile_sync_checking">Очікування перевірки папки.</string>
+    <string name="profile_sync_current">Профіль відповідає файлам на цьому пристрої.</string>
+    <string name="profile_sync_workout">Завершіть або скасуйте відкрите тренування, щоб відновити синхронізацію.</string>
+    <string name="profile_sync_waiting">Деякі файли відсутні. Дочекайтеся завершення синхронізації папки.</string>
+    <string name="profile_sync_folder_unsupported">У цій папці не можна створювати або перейменовувати файли синхронізації. Виберіть іншу папку.</string>
+    <string name="profile_sync_folder_lost">Kalimory втратила доступ до цієї папки. Виберіть її знову.</string>
+    <string name="profile_sync_failed">Не вдалося синхронізувати. Перевірте доступ до папки й версію застосунку на обох пристроях.</string>
+    <string name="profile_sync_review">Переглянути конфліктні версії</string>
+    <string name="profile_sync_notice">Конфлікт синхронізації</string>
+    <string name="profile_sync_notice_action">Переглянути</string>
+    <string name="profile_sync_conflict">Пристрої зберегли різні версії. Виберіть потрібну.</string>
+    <string name="profile_sync_conflict_explanation">Вибрана версія стане активним профілем. Усі версії залишаться в папці як окремі резервні копії, які можна відновити.</string>
+    <string name="profile_sync_local_version">На цьому пристрої · %1$s</string>
+    <string name="profile_sync_use_version">Використати вибрану версію</string>
 </resources>

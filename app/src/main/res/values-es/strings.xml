@@ -1406,4 +1406,22 @@
     <string name="settings_cue_test">Probar</string>
     <string name="program_loop_time_limit">Límite de tiempo del circuito</string>
     <string name="program_loop_time_up">Se acabó el tiempo del circuito</string>
+    <string name="profile_sync_title">Sincronización del perfil por carpeta</string>
+    <string name="profile_sync_description">Elige la misma carpeta en cada dispositivo. Otra aplicación copia las copias de seguridad del perfil entre dispositivos.</string>
+    <string name="profile_sync_choose_folder">Elegir carpeta de sincronización</string>
+    <string name="profile_sync_check_now">Comprobar sincronización ahora</string>
+    <string name="profile_sync_checking">Pendiente de comprobar la carpeta.</string>
+    <string name="profile_sync_current">El perfil coincide con los archivos de este dispositivo.</string>
+    <string name="profile_sync_workout">Termina o descarta el entrenamiento abierto para reanudar la sincronización.</string>
+    <string name="profile_sync_waiting">Faltan archivos. Espera a que la aplicación de la carpeta termine de sincronizar.</string>
+    <string name="profile_sync_folder_unsupported">Esta carpeta no permite crear ni renombrar archivos de sincronización. Elige otra carpeta.</string>
+    <string name="profile_sync_folder_lost">Kalimory ha perdido el acceso a la carpeta. Elígela de nuevo.</string>
+    <string name="profile_sync_failed">No se pudo sincronizar. Comprueba el acceso a la carpeta y la versión de la app en ambos dispositivos.</string>
+    <string name="profile_sync_review">Revisar versiones en conflicto</string>
+    <string name="profile_sync_notice">Conflicto de sincronización</string>
+    <string name="profile_sync_notice_action">Revisar</string>
+    <string name="profile_sync_conflict">Los dispositivos guardaron versiones distintas. Elige cuál usar.</string>
+    <string name="profile_sync_conflict_explanation">La versión elegida será el perfil activo. Todas las versiones quedan en la carpeta como copias de seguridad independientes que puedes restaurar.</string>
+    <string name="profile_sync_local_version">En este dispositivo · %1$s</string>
+    <string name="profile_sync_use_version">Usar la versión elegida</string>
 </resources>

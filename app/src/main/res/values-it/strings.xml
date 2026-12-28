@@ -1411,4 +1411,22 @@
     <string name="settings_cue_test">Prova</string>
     <string name="program_loop_time_limit">Limite di tempo del circuito</string>
     <string name="program_loop_time_up">Tempo del circuito scaduto</string>
+    <string name="profile_sync_title">Sincronizzazione del profilo tramite cartella</string>
+    <string name="profile_sync_description">Scegli la stessa cartella su ogni dispositivo. Un’altra app copia i backup del profilo tra i dispositivi.</string>
+    <string name="profile_sync_choose_folder">Scegli cartella di sincronizzazione</string>
+    <string name="profile_sync_check_now">Verifica sincronizzazione</string>
+    <string name="profile_sync_checking">In attesa di controllare la cartella.</string>
+    <string name="profile_sync_current">Il profilo corrisponde ai file su questo dispositivo.</string>
+    <string name="profile_sync_workout">Termina o scarta l’allenamento aperto per riprendere la sincronizzazione.</string>
+    <string name="profile_sync_waiting">Mancano alcuni file. Attendi che l’app della cartella completi la sincronizzazione.</string>
+    <string name="profile_sync_folder_unsupported">Questa cartella non permette di creare o rinominare i file di sincronizzazione. Scegli un’altra cartella.</string>
+    <string name="profile_sync_folder_lost">Kalimory non può più accedere alla cartella. Selezionala di nuovo.</string>
+    <string name="profile_sync_failed">Sincronizzazione non riuscita. Controlla l’accesso alla cartella e la versione dell’app su entrambi i dispositivi.</string>
+    <string name="profile_sync_review">Esamina le versioni in conflitto</string>
+    <string name="profile_sync_notice">Conflitto di sincronizzazione</string>
+    <string name="profile_sync_notice_action">Esamina</string>
+    <string name="profile_sync_conflict">I dispositivi hanno salvato versioni diverse. Scegli quale usare.</string>
+    <string name="profile_sync_conflict_explanation">La versione selezionata diventa il profilo attivo. Tutte le versioni rimangono nella cartella come backup separati e ripristinabili.</string>
+    <string name="profile_sync_local_version">Su questo dispositivo · %1$s</string>
+    <string name="profile_sync_use_version">Usa la versione selezionata</string>
 </resources>

@@ -5,6 +5,7 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
+import androidx.room.Upsert
 import io.github.gonbei774.calisthenicsmemory.data.progression.ChainPlacement
 import io.github.gonbei774.calisthenicsmemory.data.v2.SessionExerciseEntity
 import io.github.gonbei774.calisthenicsmemory.data.v2.SetEntryEntity
@@ -31,6 +32,12 @@ data class BackupSnapshot(
 
 @Dao
 interface BackupDao {
+    @Query("SELECT * FROM profile_sync_state WHERE id = 1")
+    suspend fun profileSyncState(): ProfileSyncState?
+
+    @Upsert
+    suspend fun writeProfileSyncState(state: ProfileSyncState)
+
     @Query("SELECT * FROM exercise_groups ORDER BY id")
     suspend fun groups(): List<ExerciseGroup>
 

@@ -1368,4 +1368,22 @@
     <string name="program_next_step_program">از این پس در برنامه</string>
     <string name="program_loop_time_limit">محدودیت زمانی چرخه</string>
     <string name="program_loop_time_up">زمان چرخه تمام شد</string>
+    <string name="profile_sync_title">همگام‌سازی نمایه از طریق پوشه</string>
+    <string name="profile_sync_description">در هر دستگاه همان پوشه را انتخاب کنید. برنامه‌ای جداگانه نسخه‌های پشتیبان نمایه را بین دستگاه‌ها کپی می‌کند.</string>
+    <string name="profile_sync_choose_folder">انتخاب پوشهٔ همگام‌سازی</string>
+    <string name="profile_sync_check_now">بررسی همگام‌سازی</string>
+    <string name="profile_sync_checking">در انتظار بررسی پوشه.</string>
+    <string name="profile_sync_current">نمایه با فایل‌های روی این دستگاه مطابقت دارد.</string>
+    <string name="profile_sync_workout">برای ادامهٔ همگام‌سازی، تمرین باز را تمام یا لغو کنید.</string>
+    <string name="profile_sync_waiting">برخی فایل‌ها هنوز نرسیده‌اند. صبر کنید تا همگام‌سازی پوشه کامل شود.</string>
+    <string name="profile_sync_folder_unsupported">این پوشه از ایجاد یا تغییر نام فایل‌های همگام‌سازی پشتیبانی نمی‌کند. پوشهٔ دیگری انتخاب کنید.</string>
+    <string name="profile_sync_folder_lost">دسترسی Kalimory به این پوشه قطع شده است. دوباره آن را انتخاب کنید.</string>
+    <string name="profile_sync_failed">همگام‌سازی ناموفق بود. دسترسی به پوشه و نسخهٔ برنامه را در هر دو دستگاه بررسی کنید.</string>
+    <string name="profile_sync_review">بررسی نسخه‌های متعارض</string>
+    <string name="profile_sync_notice">تعارض همگام‌سازی</string>
+    <string name="profile_sync_notice_action">بررسی</string>
+    <string name="profile_sync_conflict">دستگاه‌ها نسخه‌های متفاوتی ذخیره کرده‌اند. نسخهٔ مورد نظر را انتخاب کنید.</string>
+    <string name="profile_sync_conflict_explanation">نسخهٔ انتخاب‌شده نمایهٔ فعال می‌شود. تمام نسخه‌ها به‌صورت پشتیبان‌های جداگانه و قابل بازیابی در پوشه باقی می‌مانند.</string>
+    <string name="profile_sync_local_version">روی این دستگاه · %1$s</string>
+    <string name="profile_sync_use_version">استفاده از نسخهٔ انتخاب‌شده</string>
 </resources>

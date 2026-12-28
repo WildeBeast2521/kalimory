@@ -1364,4 +1364,22 @@
     <string name="settings_cue_test">Testen</string>
     <string name="program_loop_time_limit">Zeitlimit für die Schleife</string>
     <string name="program_loop_time_up">Zeitlimit erreicht</string>
+    <string name="profile_sync_title">Profil-Synchronisierung per Ordner</string>
+    <string name="profile_sync_description">Wähle auf jedem Gerät denselben Ordner. Eine separate App kopiert die Profilsicherungen zwischen den Geräten.</string>
+    <string name="profile_sync_choose_folder">Synchronisierungsordner wählen</string>
+    <string name="profile_sync_check_now">Jetzt synchronisieren</string>
+    <string name="profile_sync_checking">Ordnerprüfung steht aus.</string>
+    <string name="profile_sync_current">Das Profil entspricht den Dateien auf diesem Gerät.</string>
+    <string name="profile_sync_workout">Beende oder verwirf das offene Training, um weiter zu synchronisieren.</string>
+    <string name="profile_sync_waiting">Einige Dateien fehlen. Warte, bis deine Ordner-App die Übertragung abgeschlossen hat.</string>
+    <string name="profile_sync_folder_unsupported">In diesem Ordner lassen sich Synchronisierungsdateien nicht erstellen oder umbenennen. Wähle einen anderen Ordner.</string>
+    <string name="profile_sync_folder_lost">Kalimory hat keinen Zugriff mehr auf diesen Ordner. Wähle ihn erneut.</string>
+    <string name="profile_sync_failed">Synchronisierung fehlgeschlagen. Prüfe den Ordnerzugriff und die App-Version auf beiden Geräten.</string>
+    <string name="profile_sync_review">Konflikte prüfen</string>
+    <string name="profile_sync_notice">Synchronisierungskonflikt</string>
+    <string name="profile_sync_notice_action">Prüfen</string>
+    <string name="profile_sync_conflict">Die Geräte haben unterschiedliche Versionen gespeichert. Wähle eine Version aus.</string>
+    <string name="profile_sync_conflict_explanation">Die gewählte Version wird zum aktiven Profil. Alle Versionen bleiben als separate, wiederherstellbare Sicherungen im Ordner.</string>
+    <string name="profile_sync_local_version">Auf diesem Gerät · %1$s</string>
+    <string name="profile_sync_use_version">Ausgewählte Version verwenden</string>
 </resources>

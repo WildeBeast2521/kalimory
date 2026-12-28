@@ -1406,4 +1406,22 @@
     <string name="settings_cue_test">Tester</string>
     <string name="program_loop_time_limit">Durée maximale du circuit</string>
     <string name="program_loop_time_up">Le temps du circuit est écoulé</string>
+    <string name="profile_sync_title">Synchronisation du profil par dossier</string>
+    <string name="profile_sync_description">Choisissez le même dossier sur chaque appareil. Une autre application copie les sauvegardes du profil entre les appareils.</string>
+    <string name="profile_sync_choose_folder">Choisir le dossier de synchronisation</string>
+    <string name="profile_sync_check_now">Vérifier la synchronisation</string>
+    <string name="profile_sync_checking">En attente de la vérification du dossier.</string>
+    <string name="profile_sync_current">Le profil correspond aux fichiers sur cet appareil.</string>
+    <string name="profile_sync_workout">Terminez ou abandonnez la séance en cours pour reprendre la synchronisation.</string>
+    <string name="profile_sync_waiting">Des fichiers manquent. Attendez la fin de la synchronisation par votre application de dossier.</string>
+    <string name="profile_sync_folder_unsupported">Ce dossier ne permet pas de créer ou de renommer les fichiers de synchronisation. Choisissez un autre dossier.</string>
+    <string name="profile_sync_folder_lost">Kalimory a perdu l’accès à ce dossier. Sélectionnez-le de nouveau.</string>
+    <string name="profile_sync_failed">La synchronisation a échoué. Vérifiez l’accès au dossier et la version de Kalimory sur les deux appareils.</string>
+    <string name="profile_sync_review">Examiner les versions en conflit</string>
+    <string name="profile_sync_notice">Conflit de synchronisation</string>
+    <string name="profile_sync_notice_action">Examiner</string>
+    <string name="profile_sync_conflict">Les appareils ont enregistré des versions différentes. Choisissez celle à utiliser.</string>
+    <string name="profile_sync_conflict_explanation">La version choisie devient le profil actif. Toutes les versions restent dans le dossier sous forme de sauvegardes distinctes et restaurables.</string>
+    <string name="profile_sync_local_version">Sur cet appareil · %1$s</string>
+    <string name="profile_sync_use_version">Utiliser la version choisie</string>
 </resources>

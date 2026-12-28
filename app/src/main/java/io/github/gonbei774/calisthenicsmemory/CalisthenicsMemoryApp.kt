@@ -49,6 +49,7 @@ import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import androidx.navigation3.ui.NavDisplay
 import io.github.gonbei774.calisthenicsmemory.data.AppDatabase
+import io.github.gonbei774.calisthenicsmemory.data.sync.ProfileSyncStatus
 import io.github.gonbei774.calisthenicsmemory.data.TodoTask
 import io.github.gonbei774.calisthenicsmemory.data.AppTheme
 import io.github.gonbei774.calisthenicsmemory.data.OnboardingPreferences
@@ -72,6 +73,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -85,7 +87,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import kotlinx.coroutines.delay
 import io.github.gonbei774.calisthenicsmemory.ui.navigation.PrimaryDestination
 import io.github.gonbei774.calisthenicsmemory.ui.navigation.PrimaryShell
 import io.github.gonbei774.calisthenicsmemory.ui.navigation.WidthClass
@@ -156,6 +162,17 @@ fun CalisthenicsMemoryApp(
     // Set by an exercise's own Edit so the list opens that exercise's editor.
     var editExerciseId by rememberSaveable { mutableStateOf<Long?>(null) }
     val snackbarHostState = remember { SnackbarHostState() }
+    val syncFolder by viewModel.profileSync.folder.collectAsState()
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val canSync = currentScreen == Screen.Home && launchRequest == null
+    LaunchedEffect(lifecycle, syncFolder, canSync) {
+        if (syncFolder != null && canSync) lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            while (true) {
+                viewModel.syncProfile()
+                delay(20_000)
+            }
+        }
+    }
 
     // After a live workout is saved, its summary opens on top of wherever the workout returned.
     val appScope = rememberCoroutineScope()
@@ -172,6 +189,18 @@ fun CalisthenicsMemoryApp(
 
     // The rail, its Start button and the widget leave an editor only after its question about unsaved input.
     val leaveGuard = remember { LeaveGuard() }
+    val syncStatus by viewModel.profileSync.status.collectAsState()
+    val syncConflict = syncStatus as? ProfileSyncStatus.Conflict
+    val conflictMessage = stringResource(R.string.profile_sync_notice)
+    val reviewVersions = stringResource(R.string.profile_sync_notice_action)
+    LaunchedEffect(canSync, syncConflict) {
+        if (canSync && syncConflict != null &&
+            snackbarHostState.showSnackbar(conflictMessage, reviewVersions, duration = SnackbarDuration.Long) ==
+            SnackbarResult.ActionPerformed
+        ) {
+            leaveGuard.leave { currentScreen = Screen.Backup }
+        }
+    }
 
     // A workout the widget asked for never opens over a workout or a rest under way, and only
     // when its target still exists (this activity is exported, so the request is checked like any input).

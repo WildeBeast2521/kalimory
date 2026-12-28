@@ -96,7 +96,7 @@ fun BackupScreen(
                 viewModel.showSnackbar(UiMessage.ErrorOccurred)
                 return@rememberLauncherForActivityResult
             }
-            autoFolder?.takeIf { it != uri.toString() }?.let { old ->
+            autoFolder?.takeIf { it != uri.toString() && it != viewModel.profileSync.folder.value?.toString() }?.let { old ->
                 runCatching { context.contentResolver.releasePersistableUriPermission(old.toUri(), Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION) }
             }
             backupPrefs.setAuto(true, uri.toString())
@@ -108,7 +108,7 @@ fun BackupScreen(
     }
     val turnAutoOff = {
         AutoBackup.cancel(context)
-        autoFolder?.let { old ->
+        autoFolder?.takeIf { it != viewModel.profileSync.folder.value?.toString() }?.let { old ->
             runCatching { context.contentResolver.releasePersistableUriPermission(old.toUri(), Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION) }
         }
         backupPrefs.setAuto(false, null)
@@ -326,6 +326,10 @@ fun BackupScreen(
                         )
                     }
                 }
+            }
+
+            item {
+                ProfileSyncSection(viewModel, scope)
             }
 
             // Raw database restore, for recovery files the app exports when it cannot open its data.

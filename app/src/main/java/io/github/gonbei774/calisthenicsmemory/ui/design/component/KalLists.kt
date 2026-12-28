@@ -9,6 +9,8 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import io.github.gonbei774.calisthenicsmemory.ui.theme.Sizes
 import io.github.gonbei774.calisthenicsmemory.ui.theme.Opacity
@@ -17,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Row
 import androidx.compose.ui.graphics.Color
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.heading
@@ -94,6 +97,26 @@ fun KalListRow(
     trailingContent = trailing,
     supportingContent = supporting?.let { { Text(it, style = MaterialTheme.typography.bodyMedium) } },
 ) { Text(headline, style = MaterialTheme.typography.titleMedium) }
+
+/** A choice with a fixed trailing radio indicator and a highlighted selected surface. */
+@Composable
+fun KalSingleChoice(
+    title: String,
+    description: String,
+    checked: Boolean,
+    onClick: () -> Unit,
+) = KalListRow(
+    headline = title,
+    supporting = description,
+    shapes = middleSegmentShapes(),
+    onClick = onClick,
+    modifier = Modifier.semantics {
+        role = Role.RadioButton
+        selected = checked
+    },
+    selected = checked,
+    trailing = { RadioButton(selected = checked, onClick = null) },
+)
 
 /** The shapes of a row in a group that already clips its own outer corners. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
