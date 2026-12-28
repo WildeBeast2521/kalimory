@@ -496,9 +496,9 @@ internal fun ProgramExecutingStepDynamicSimple(
     val (_, exercise) = session.exercises[currentSet.exerciseIndex]
 
     val context = androidx.compose.ui.platform.LocalContext.current
-    // "Simple" counting keeps the target as the value offered when the set is saved.
+    // Tap counting starts at 0. "Simple" counts nothing and offers the target when the set is saved.
     val counted = remember { WorkoutPreferences(context).isRepCountEnabled() }
-    var repsCount by remember(currentSetIndex) { mutableIntStateOf(currentSet.targetValue) }
+    var repsCount by remember(currentSetIndex) { mutableIntStateOf(if (counted) 0 else currentSet.targetValue) }
 
     val notificationDetail = programSetDetail(session, currentSetIndex)
     val notificationSet = programSpokenSet(session, currentSetIndex)

@@ -71,4 +71,44 @@ class ForeignWorkoutCsvTest {
         assertEquals(720, file.sets[2].seconds); assertEquals(200_000, file.sets[2].distanceCm)
         assertEquals(CsvType.RECORDS, detectCsvType(fitNotes))
     }
+
+    @Test
+    fun aUnitColumnDecidesTheUnit() {
+        val text = """Date,Workout Name,Duration,Exercise Name,Set Order,Weight,Weight Unit,Reps,Distance,Distance Unit,Seconds,Notes,Workout Notes,RPE
+2026-01-15 10:30:00,Pull day,45m,Pull Up,1,22,lbs,8,0,,0,,,
+2026-01-15 10:30:00,Pull day,45m,Pull Up,2,22,kg,8,0,,0,,,
+2026-01-15 10:30:00,Pull day,45m,Run,1,0,,0,1,mi,600,,,
+"""
+        val sets = ForeignWorkoutCsv.parse(text)!!.sets
+        assertEquals(listOf(9_979, 22_000, null), sets.map { it.weightG })
+        assertEquals(160_934, sets[2].distanceCm)
+    }
+
+    @Test
+    fun strongRestTimerRowsAreNotSetsAndSetNotesBecomeTheWorkoutComment() {
+        val text = """Date,Workout Name,Duration,Exercise Name,Set Order,Weight,Reps,Distance,Seconds,Notes,Workout Notes,RPE
+2026-01-15 10:30:00,Core,45m,Plank,1,0,0,0,60,shaky,Good day,
+2026-01-15 10:30:00,Core,45m,Plank,Rest Timer,0,0.0,0,120.0,,,
+2026-01-15 10:30:00,Core,45m,Plank,2,0,0,0,45,,,
+2026-01-15 10:30:00,Core,45m,Plank,Note,0,0,0,0,elbows out,,
+"""
+        val file = ForeignWorkoutCsv.parse(text)!!
+        assertEquals(listOf(60, 45), file.sets.map { it.seconds })
+        assertEquals(0, file.unreadable.size)
+        assertEquals(List(2) { "Good day\nPlank: shaky\nPlank: elbows out" }, file.sets.map { it.comment })
+    }
+
+    @Test
+    fun readsStrongWithSemicolonsDecimalCommasAndUnitsInTheHeaders() {
+        val text = """"Workout #";"Date";"Workout Name";"Duration (sec)";"Exercise Name";"Set Order";"Weight (kg)";"Reps";"RPE";"Distance (km)";"Seconds";"Notes";"Workout Notes"
+"1";"2026-10-07 18:00:00";"Pull; back day";"3900";"Deadlift";"1";"140,5";"5";"8,5";"";"";"";""
+"1";"2026-10-07 18:00:00";"Pull; back day";"3900";"Deadlift";"Rest Timer";"";"";"";"";"180";"";""
+"1";"2026-10-07 18:00:00";"Pull; back day";"3900";"Running";"1";"";"";"";"5,2";"1800";"";""
+"""
+        val file = ForeignWorkoutCsv.parse(text)!!
+        assertEquals(2, file.sets.size)
+        assertEquals("Pull; back day", file.sets[0].workout)
+        assertEquals(140_500, file.sets[0].weightG)
+        assertEquals(520_000, file.sets[1].distanceCm)
+    }
 }

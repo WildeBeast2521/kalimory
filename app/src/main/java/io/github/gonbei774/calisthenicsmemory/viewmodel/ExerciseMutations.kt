@@ -11,6 +11,8 @@ import io.github.gonbei774.calisthenicsmemory.ui.UiMessage
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import android.database.sqlite.SQLiteConstraintException
 import kotlinx.coroutines.CoroutineScope
@@ -54,7 +56,7 @@ internal class ExerciseMutations(
         }
     }
 
-    // Exercise operations
+    // Exercise operations. Each result says whether it was saved, so a form can stay open when it was not.
     fun addExercise(
         name: String,
         type: String,
@@ -73,8 +75,8 @@ internal class ExerciseMutations(
         primaryMuscles: Set<Muscle> = emptySet(),  // the muscles chosen for an own exercise
         secondaryMuscles: Set<Muscle> = emptySet(),
         bodyWeightPercent: Int? = null             // the share of body weight a rep lifts
-    ) {
-        scope.launch {
+    ): Deferred<Boolean> =
+        scope.async {
             try {
                 val existingExercises = exercises.value
                 val isDuplicate = existingExercises.any {
@@ -83,7 +85,7 @@ internal class ExerciseMutations(
 
                 if (isDuplicate) {
                     message.value = UiMessage.AlreadyRegistered(name, type)
-                    return@launch
+                    return@async false
                 }
 
                 val exercise = Exercise(
@@ -109,16 +111,18 @@ internal class ExerciseMutations(
                 )
                 exerciseDao.insertExercise(exercise)
                 message.value = UiMessage.ExerciseAdded
+                true
             } catch (e: SQLiteConstraintException) {
                 message.value = UiMessage.ExerciseAlreadyExists
+                false
             } catch (e: Exception) {
                 message.value = UiMessage.ErrorOccurred
+                false
             }
         }
-    }
 
-    fun updateExercise(exercise: Exercise) {
-        scope.launch {
+    fun updateExercise(exercise: Exercise): Deferred<Boolean> =
+        scope.async {
             try {
                 val existingExercises = exercises.value
                 val isDuplicate = existingExercises.any {
@@ -129,18 +133,20 @@ internal class ExerciseMutations(
 
                 if (isDuplicate) {
                     message.value = UiMessage.AlreadyInUse(exercise.name, exercise.type)
-                    return@launch
+                    return@async false
                 }
 
                 exerciseDao.updateExercise(exercise)
                 message.value = UiMessage.ExerciseUpdated
+                true
             } catch (e: SQLiteConstraintException) {
                 message.value = UiMessage.ExerciseAlreadyExists
+                false
             } catch (e: Exception) {
                 message.value = UiMessage.ErrorOccurred
+                false
             }
         }
-    }
 
     // What deleting an exercise affects (for the confirmation).
     private val _deleteImpact = MutableStateFlow<ExerciseDeleteImpact?>(null)

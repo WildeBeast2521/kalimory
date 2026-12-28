@@ -19,6 +19,35 @@ interface TodoCleanup {
     /** An entry with no item left has nothing to do. */
     @Query("DELETE FROM todo_tasks WHERE id IN (:entryIds) AND id NOT IN (SELECT todoTaskId FROM todo_items)")
     suspend fun deleteEmptyTodoTasks(entryIds: List<Long>)
+
+    /** A one-time entry whose remaining items are all ticked is done, and goes as it does when its last item is ticked. */
+    @Query(
+        """
+        DELETE FROM todo_tasks WHERE id IN (:entryIds) AND repeatDays = ''
+            AND NOT EXISTS (SELECT 1 FROM todo_items WHERE todoTaskId = todo_tasks.id AND lastCompletedDate IS NULL)
+        """
+    )
+    suspend fun deleteFinishedTodoTasks(entryIds: List<Long>)
+
+    /** A repeating entry whose remaining items were all ticked on one day is done for that day. */
+    @Query(
+        """
+        UPDATE todo_tasks SET lastCompletedDate = (SELECT MAX(lastCompletedDate) FROM todo_items WHERE todoTaskId = todo_tasks.id)
+        WHERE id IN (:entryIds) AND repeatDays != ''
+            AND EXISTS (SELECT 1 FROM todo_items WHERE todoTaskId = todo_tasks.id)
+            AND NOT EXISTS (SELECT 1 FROM todo_items WHERE todoTaskId = todo_tasks.id AND lastCompletedDate IS NULL)
+            AND (SELECT COUNT(DISTINCT lastCompletedDate) FROM todo_items WHERE todoTaskId = todo_tasks.id) = 1
+        """
+    )
+    suspend fun completeFinishedTodoTasks(entryIds: List<Long>)
+
+    /** Everything an entry needs after it lost an item. */
+    suspend fun tidyTodoTasks(entryIds: List<Long>) {
+        resyncTodoMirrors(entryIds)
+        deleteEmptyTodoTasks(entryIds)
+        deleteFinishedTodoTasks(entryIds)
+        completeFinishedTodoTasks(entryIds)
+    }
 }
 
 @Dao
@@ -81,8 +110,7 @@ interface TodoTaskDao : TodoCleanup {
     suspend fun deleteByReference(type: String, referenceId: Long) {
         val entries = entriesHolding(type, referenceId)
         deleteItemRows(type, referenceId)
-        resyncTodoMirrors(entries)
-        deleteEmptyTodoTasks(entries)
+        tidyTodoTasks(entries)
     }
 
     @Query("SELECT EXISTS(SELECT 1 FROM todo_items WHERE type = :type AND referenceId = :referenceId)")

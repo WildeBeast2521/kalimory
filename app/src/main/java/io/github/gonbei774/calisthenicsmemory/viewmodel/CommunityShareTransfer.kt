@@ -73,6 +73,7 @@ class CommunityShareTransfer(
 
             // Exercises the programs need.
             val sharePrograms = mutableListOf<ShareProgram>()
+            val programNames = mutableSetOf<String>()
             for (programId in selectedProgramIds) {
                 val program = programDao.getProgramById(programId) ?: continue
                 val programExercises = programExerciseDao.getExercisesForProgramSync(programId)
@@ -98,7 +99,7 @@ class CommunityShareTransfer(
                 val shareProgramExercises = programExercises.map { pe ->
                     val exercise = exerciseDao.getExerciseById(pe.exerciseId)
                     ShareProgramExercise(
-                        exerciseName = exercise?.name ?: "",
+                        exerciseName = exercise?.name.orEmpty().take(MAX_NAME_LENGTH),
                         exerciseType = exercise?.type ?: "",
                         sortOrder = pe.sortOrder,
                         sets = pe.sets,
@@ -110,7 +111,7 @@ class CommunityShareTransfer(
 
                 sharePrograms.add(
                     ShareProgram(
-                        name = program.name,
+                        name = uniqueName(program.name, programNames),
                         exercises = shareProgramExercises,
                         loops = shareLoops
                     )
@@ -119,6 +120,7 @@ class CommunityShareTransfer(
 
             // Exercises the interval programs need.
             val shareIntervalPrograms = mutableListOf<ShareIntervalProgram>()
+            val intervalNames = mutableSetOf<String>()
             for (intervalId in selectedIntervalProgramIds) {
                 val interval = intervalProgramDao.getProgramById(intervalId) ?: continue
                 val intervalExercises = intervalProgramExerciseDao.getExercisesForProgramSync(intervalId)
@@ -128,7 +130,7 @@ class CommunityShareTransfer(
                 val shareIntervalExercises = intervalExercises.map { ie ->
                     val exercise = exerciseDao.getExerciseById(ie.exerciseId)
                     ShareIntervalProgramExercise(
-                        exerciseName = exercise?.name ?: "",
+                        exerciseName = exercise?.name.orEmpty().take(MAX_NAME_LENGTH),
                         exerciseType = exercise?.type ?: "",
                         sortOrder = ie.sortOrder
                     )
@@ -136,7 +138,7 @@ class CommunityShareTransfer(
 
                 shareIntervalPrograms.add(
                     ShareIntervalProgram(
-                        name = interval.name,
+                        name = uniqueName(interval.name, intervalNames),
                         workSeconds = interval.workSeconds,
                         restSeconds = interval.restSeconds,
                         rounds = interval.rounds,
@@ -152,9 +154,9 @@ class CommunityShareTransfer(
             for (exerciseId in allExerciseIds) {
                 val exercise = exerciseDao.getExerciseById(exerciseId) ?: continue
                 exerciseMap[exerciseId] = ShareExercise(
-                    name = exercise.name,
+                    name = exercise.name.take(MAX_NAME_LENGTH),
                     type = exercise.type,
-                    group = exercise.group,
+                    group = exercise.group?.take(MAX_NAME_LENGTH),
                     sortOrder = exercise.sortOrder,
                     laterality = exercise.laterality,
                     targetSets = exercise.targetSets,
@@ -171,7 +173,7 @@ class CommunityShareTransfer(
                     secondaryMuscles = if (exercise.catalogId == null) exercise.secondaryMuscles.map { it.code } else emptyList(),
                     bodyWeightPercent = exercise.bodyWeightPercent
                 )
-                exercise.group?.let { groupNames.add(it) }
+                exercise.group?.let { groupNames.add(it.take(MAX_NAME_LENGTH)) }
             }
 
             val shareGroups = groupNames.sorted().map { ShareGroup(name = it) }
@@ -209,6 +211,15 @@ class CommunityShareTransfer(
             throw e
         }
     }
+
+    /**
+     * The name a shared file gives a program: the import takes each name once and at most [MAX_NAME_LENGTH] long,
+     * while the app allows two programs of one name.
+     */
+    private fun uniqueName(name: String, used: MutableSet<String>): String =
+        generateSequence(1) { it + 1 }
+            .map { n -> if (n == 1) name.take(MAX_NAME_LENGTH) else "$n".let { "${name.take(MAX_NAME_LENGTH - it.length - 3)} ($it)" } }
+            .first(used::add)
 
     /**
      * Imports community share JSON.

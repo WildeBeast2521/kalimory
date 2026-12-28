@@ -547,6 +547,8 @@
     <string name="nav_save_and_exit">保存して終了</string>
     <string name="nav_save_overwrite_title">保存データを上書きしますか？</string>
     <string name="nav_save_overwrite_message">保存できるワークアウトは1つだけです。以前の保存データは上書きされます。</string>
+    <string name="interrupted_replace_title">中断したワークアウトを破棄しますか？</string>
+    <string name="interrupted_replace_message">別のワークアウトが中断されています。こちらを進めると破棄されます。</string>
     <string name="nav_discard">破棄</string>
     <string name="nav_resume">再開</string>
     <string name="nav_skipped">スキップ</string>
@@ -1103,6 +1105,7 @@
     <string name="csv_issue_date">%1$d行目: 日付\"%2$s\"が正しくありません（2026‑10‑08 の形式）</string>
     <string name="csv_issue_time">%1$d行目: 時刻\"%2$s\"が正しくありません（07:30 の形式）</string>
     <string name="csv_issue_number">%1$d行目: 整数でない数値があります</string>
+    <string name="csv_issue_range">%1$d行目: %2$sは%3$d〜%4$dにしてください</string>
     <string name="csv_issue_negative">%1$d行目: 負の値があります</string>
     <string name="csv_issue_warmup">%1$d行目: warmUp「%2$s」が正しくありません（true または false）</string>
     <string name="csv_issue_effort">%1$d行目: effortLeft「%2$s」が正しくありません（0〜%3$d）</string>
@@ -1255,8 +1258,6 @@
     <string name="workout_skip_rest">レストをスキップ</string>
     <string name="workout_finish">終了</string>
     <string name="summary_share">共有</string>
-    <string name="workout_change_next">次の種目</string>
-    <string name="workout_start_named">%1$s を開始</string>
     <string name="today_all_done">お疲れさまでした。しっかり休みましょう。</string>
     <string name="library_group_training">トレーニング</string>
     <string name="library_group_discover">見つける</string>

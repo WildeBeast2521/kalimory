@@ -47,8 +47,7 @@ interface ExerciseGroupDao : TodoCleanup {
     suspend fun deleteGroupTodoTasks(name: String) {
         val entries = groupTodoEntries(name)
         deleteGroupTodoItems(name)
-        resyncTodoMirrors(entries)
-        deleteEmptyTodoTasks(entries)
+        tidyTodoTasks(entries)
     }
 
     @Query("SELECT DISTINCT todoTaskId FROM todo_items WHERE type = 'GROUP' AND referenceId IN (SELECT id FROM exercise_groups WHERE name = :name)")

@@ -44,8 +44,14 @@ object ForeignWorkoutCsv {
     private val OUT_DATE = DateTimeFormatter.ofPattern("uuuu-MM-dd")
     private val OUT_TIME = DateTimeFormatter.ofPattern("HH:mm")
 
+    /** Some Strong exports put ";" between fields, and then write decimals with a comma. */
+    private fun separatorFor(text: String): Char {
+        val first = text.lineSequence().firstOrNull { it.isNotBlank() } ?: ""
+        return if (first.count { it == ';' } > first.count { it == ',' }) ';' else ','
+    }
+
     private fun headerOf(text: String): List<String> =
-        parseCsvRecords(text.removePrefix("\uFEFF")).firstOrNull()?.map { it.trim().lowercase() }.orEmpty()
+        parseCsvLines(text.removePrefix("\uFEFF"), separatorFor(text)).firstOrNull()?.fields?.map { it.trim().lowercase() }.orEmpty()
 
     fun detect(text: String): ForeignApp? {
         val header = headerOf(text)
@@ -65,31 +71,51 @@ object ForeignWorkoutCsv {
 
     fun parse(text: String): ForeignFile? {
         val app = detect(text) ?: return null
-        val records = parseCsvRecords(text.removePrefix("\uFEFF"))
-        val header = records.first().map { it.trim().lowercase() }
+        val separator = separatorFor(text)
+        val records = parseCsvLines(text.removePrefix("\uFEFF"), separator)
+        val header = records.first().fields.map { it.trim().lowercase() }
         fun col(vararg names: String) = names.firstNotNullOfOrNull { n -> header.indexOf(n).takeIf { it >= 0 } }
         val weightCol = header.indexOfFirst { it == "weight" || it.startsWith("weight (") || it == "weight_kg" || it == "weight_lbs" }
         val lbs = weightCol >= 0 && header[weightCol].let { it.contains("lb") }
         val repsCol = col("reps")
         val distanceCol = header.indexOfFirst { it == "distance" || it.startsWith("distance (") || it == "distance_km" || it == "distance_miles" }
-        val miles = distanceCol >= 0 && header[distanceCol].contains("mi")
-        // Strong writes distance in metres; Hevy in kilometres.
-        val distanceFactor = when { app == ForeignApp.HEVY && miles -> 1_609_344.0 / 10; app == ForeignApp.HEVY -> 100_000.0; else -> 100.0 }
+        val distanceHeader = header.getOrNull(distanceCol).orEmpty()
+        // A unit in the header wins; without one, Strong writes distance in metres and Hevy in kilometres.
+        val distanceFactor = when {
+            "mile" in distanceHeader || "(mi)" in distanceHeader -> 160_934.4
+            "km" in distanceHeader -> 100_000.0
+            "meter" in distanceHeader || "(m)" in distanceHeader -> 100.0
+            app == ForeignApp.HEVY -> 100_000.0
+            else -> 100.0
+        }
         val secondsCol = col("seconds", "duration_seconds")
         val dateCol = col("date", "start_time")!!
         val titleCol = col("workout name", "title")
         val exerciseCol = col("exercise name", "exercise_title", "exercise")!!
-        val unitCol = col("distance unit")
+        // A unit column says more than the header of the value: some exports write "Weight" with the unit beside it.
+        val distanceUnitCol = col("distance unit", "distance_unit")
+        val weightUnitCol = col("weight unit", "weight_unit")
         val timeCol = col("time")
         val noteCol = col("workout notes", "description")
+        // A note on a set or on an exercise: Strong "Notes", Hevy "exercise_notes", FitNotes "Comment".
+        val setNoteCol = col("notes", "exercise_notes", "comment")
         val typeCol = col("set_type")
         val orderCol = col("set order")
 
         val sets = mutableListOf<ForeignSet>()
         val bad = mutableListOf<ImportIssue>()
-        records.drop(1).forEachIndexed { index, row ->
-            val line = index + 2
+        // The notes of each workout and of its sets, each said once, in file order. Strong may write the
+        // workout's note on its first row only.
+        val workoutNotes = HashMap<Triple<String, String, String>, LinkedHashSet<String>>()
+        val notes = HashMap<Triple<String, String, String>, LinkedHashSet<String>>()
+        records.drop(1).forEach { record ->
+            val line = record.line
+            val row = record.fields
             fun cell(i: Int?) = i?.let { row.getOrNull(it) }?.trim().orEmpty()
+            fun number(i: Int?) = cell(i).let { if (separator == ';') it.replace(',', '.') else it }.toDoubleOrNull()
+            // Strong writes a row for the rest after a set, and for a note: neither is a set. The note is kept.
+            val kind = if (app == ForeignApp.STRONG) cell(orderCol).lowercase() else ""
+            if (kind == "rest timer" || kind == "rest") return@forEach
             val start = try {
                 when (app) {
                     ForeignApp.STRONG -> LocalDateTime.parse(cell(dateCol), STRONG_DATE)
@@ -97,26 +123,48 @@ object ForeignWorkoutCsv {
                     ForeignApp.FITNOTES -> LocalDate.parse(cell(dateCol), FITNOTES_DATE).atStartOfDay()
                 }
             } catch (e: DateTimeParseException) {
-                bad += ImportIssue(R.string.csv_issue_foreign_date, listOf(cell(dateCol))).atLine(line); return@forEachIndexed
+                bad += ImportIssue(R.string.csv_issue_foreign_date, listOf(cell(dateCol))).atLine(line); return@forEach
             }
             val name = cell(exerciseCol)
-            if (name.isEmpty()) { bad += ImportIssue(R.string.csv_issue_no_name).atLine(line); return@forEachIndexed }
-            val reps = cell(repsCol).toDoubleOrNull()?.toInt() ?: 0
-            val seconds = if (app == ForeignApp.FITNOTES) clockSeconds(cell(timeCol)) else cell(secondsCol).toDoubleOrNull()?.toInt() ?: 0
-            if (reps <= 0 && seconds <= 0) { bad += ImportIssue(R.string.csv_issue_no_value).atLine(line); return@forEachIndexed }
-            val weight = cell(weightCol.takeIf { it >= 0 }).toDoubleOrNull()?.takeIf { it > 0 }
-                ?.let { Math.round(it * if (lbs) GRAMS_PER_POUND else 1000.0).toInt() }
-            val distance = cell(distanceCol.takeIf { it >= 0 }).toDoubleOrNull()?.takeIf { it > 0 }?.let {
-                val factor = if (app == ForeignApp.FITNOTES) when (cell(unitCol).lowercase()) { "km" -> 100_000.0; "mi" -> 160_934.4; "m" -> 100.0; else -> 0.0 } else distanceFactor
+            if (name.isEmpty()) { bad += ImportIssue(R.string.csv_issue_no_name).atLine(line); return@forEach }
+            fun keepNote() {
+                val workout = Triple(start.format(OUT_DATE), start.format(OUT_TIME), cell(titleCol))
+                cell(noteCol).takeIf { it.isNotEmpty() }?.let { workoutNotes.getOrPut(workout) { LinkedHashSet() }.add(it) }
+                cell(setNoteCol).takeIf { it.isNotEmpty() }?.let { notes.getOrPut(workout) { LinkedHashSet() }.add("$name: $it") }
+            }
+            if (kind == "note") { keepNote(); return@forEach }
+            val reps = number(repsCol)?.toInt() ?: 0
+            val seconds = if (app == ForeignApp.FITNOTES) clockSeconds(cell(timeCol)) else number(secondsCol)?.toInt() ?: 0
+            if (reps <= 0 && seconds <= 0) { bad += ImportIssue(R.string.csv_issue_no_value).atLine(line); return@forEach }
+            val weight = number(weightCol.takeIf { it >= 0 })?.takeIf { it > 0 }
+                ?.let {
+                    val pounds = cell(weightUnitCol).lowercase().let { unit -> if (unit.isEmpty()) lbs else unit.startsWith("lb") || unit.startsWith("pound") }
+                    Math.round(it * if (pounds) GRAMS_PER_POUND else 1000.0).toInt()
+                }
+            val distance = number(distanceCol.takeIf { it >= 0 })?.takeIf { it > 0 }?.let {
+                val factor = when (cell(distanceUnitCol).lowercase()) {
+                    "km" -> 100_000.0
+                    "mi", "mile", "miles" -> 160_934.4
+                    "m" -> 100.0
+                    // FitNotes always names the unit; the others only name one the header does not.
+                    "" -> if (app == ForeignApp.FITNOTES) 0.0 else distanceFactor
+                    else -> 0.0
+                }
                 if (factor > 0) Math.round(it * factor).toInt() else null
             }
             val warmUp = cell(typeCol).equals("warmup", ignoreCase = true) || cell(orderCol).equals("W", ignoreCase = true)
             sets += ForeignSet(
                 line, start.format(OUT_DATE), start.format(OUT_TIME), cell(titleCol), name,
                 reps = reps, seconds = if (reps > 0) 0 else seconds, weightG = weight, distanceCm = distance,
-                warmUp = warmUp, comment = cell(noteCol), dayOnly = app == ForeignApp.FITNOTES,
+                warmUp = warmUp, comment = "", dayOnly = app == ForeignApp.FITNOTES,
             )
+            keepNote()
         }
-        return ForeignFile(app, sets, bad)
+        // A workout has one comment here, and its sets must share it: the workout's own note, then the set notes.
+        val commented = sets.map { set ->
+            val workout = Triple(set.date, set.time, set.workout)
+            set.copy(comment = (workoutNotes[workout].orEmpty() + notes[workout].orEmpty()).joinToString("\n"))
+        }
+        return ForeignFile(app, commented, bad)
     }
 }

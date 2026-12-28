@@ -25,7 +25,8 @@ def key(step_id):
 
 
 def esc(s):
-    return s.replace("&", "&amp;").replace("<", "&lt;").replace("'", "\\'").replace('"', '\\"')
+    s = s.replace("&", "&amp;").replace("<", "&lt;").replace("'", "\\'").replace('"', '\\"')
+    return "\\" + s if s[:1] in ("@", "?") else s  # a resource reference otherwise
 
 
 def muscles(ms):
@@ -128,6 +129,9 @@ page = ["# Exercise catalogue", "",
         + (f" and {len(GROUPS)} groups" if GROUPS else "") + ", written for this project. Each step has a starting standard and a move-on standard; "
         "they guide what to train next and never lock anything. See [Progressions and the catalogue](Progressions-and-the-Catalogue.md) for how they are used. "
         "Found a mistake or a missing exercise? Use the link on a step to open a catalogue issue.", ""]
+unlisted = {c[2] for c in CHAINS} - {p for _, patterns in FAMILIES for p in patterns}
+if unlisted:
+    sys.exit(f"generate_catalogue: no family on the wiki page for {', '.join(sorted(unlisted))}")
 for family, patterns in FAMILIES:
     chains = [c for c in CHAINS if c[2] in patterns]
     if not chains:

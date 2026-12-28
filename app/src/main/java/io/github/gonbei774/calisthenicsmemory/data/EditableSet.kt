@@ -11,3 +11,7 @@ interface EditableSet {
     var isWarmUp: Boolean
     var effortLeft: Int?
 }
+
+/** Done with the body alone, as `HistorySet.isPlain`: a typed 0 counts as none. */
+val EditableSet.isPlain: Boolean
+    get() = (weightG ?: 0) == 0 && (assistanceG ?: 0) == 0 && (distanceCm ?: 0) == 0

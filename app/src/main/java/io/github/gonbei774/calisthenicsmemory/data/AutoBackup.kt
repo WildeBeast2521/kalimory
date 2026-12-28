@@ -2,6 +2,7 @@ package io.github.gonbei774.calisthenicsmemory.data
 
 import android.content.Context
 import android.net.Uri
+import android.util.Log
 import androidx.core.net.toUri
 import android.provider.DocumentsContract
 import androidx.work.Constraints
@@ -18,6 +19,7 @@ import java.time.Instant
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.CancellationException
 
 /** How the last automatic backup ended, kept as a code so the screen words it in the person's language. */
 enum class AutoBackupResult { OK, FOLDER_LOST, FAILED }
@@ -67,16 +69,22 @@ class AutoBackupWorker(context: Context, params: WorkerParameters) : CoroutineWo
             prefs.setAutoResult(AutoBackupResult.FOLDER_LOST)
             return Result.success()
         }
-        val service = BackupService(AppDatabase.getDatabase(applicationContext).backupDao())
         val outcome = try {
+            val service = BackupService(AppDatabase.getDatabase(applicationContext).backupDao())
             val json = (service.export() as? BackupResult.Success)?.value?.json
             if (json == null) AutoBackupResult.FAILED else write(tree, json, service)
         } catch (e: IOException) {
             AutoBackupResult.FAILED
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: SecurityException) {
             AutoBackupResult.FOLDER_LOST
         } catch (e: IllegalArgumentException) {
             AutoBackupResult.FOLDER_LOST
+        } catch (e: Exception) {
+            // Anything else, such as a database that does not open, is still a day without a backup.
+            Log.e("AutoBackup", "Automatic backup failed", e)
+            AutoBackupResult.FAILED
         }
         prefs.setAutoResult(outcome)
         if (outcome == AutoBackupResult.OK) prefs.setLastBackupAtMillis(System.currentTimeMillis())
@@ -104,7 +112,8 @@ class AutoBackupWorker(context: Context, params: WorkerParameters) : CoroutineWo
             runCatching { DocumentsContract.deleteDocument(resolver, file) }
             return AutoBackupResult.FAILED
         }
-        prune(tree, parent)
+        // The new backup is good whatever happens to the old ones.
+        runCatching { prune(tree, parent) }.onFailure { Log.w("AutoBackup", "Could not remove old backups", it) }
         return AutoBackupResult.OK
     }
 

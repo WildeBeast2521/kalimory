@@ -45,6 +45,7 @@ data class SetResult(val right: Int, val left: Int?, val warmUp: Boolean = false
 data class PersonalBest(val exerciseName: String, val kind: ExerciseKind, val value: Int, val previousBest: Int)
 
 object WorkoutSummaryBuilder {
+    private const val LONGEST_PAUSE_MILLIS = 2 * 60 * 60 * 1_000L
 
     fun build(graph: WorkoutSessionGraph, history: List<HistorySet>): WorkoutSummary {
         val session = graph.session
@@ -93,7 +94,10 @@ object WorkoutSummaryBuilder {
         }
 
         val ended = session.endedAtEpochMillis
-        val duration = if (ended != null && session.timePrecision == TimePrecision.EXACT) {
+        // A workout saved for later and resumed the next day was not that long: with hours between two sets, no duration is shown.
+        val moments = (listOfNotNull(session.startedAtEpochMillis, ended) + graph.exercises.flatMap { (_, sets) -> sets.mapNotNull { it.completedAtEpochMillis } }).sorted()
+        val interrupted = moments.zipWithNext().any { (before, after) -> after - before > LONGEST_PAUSE_MILLIS }
+        val duration = if (ended != null && session.timePrecision == TimePrecision.EXACT && !interrupted) {
             ((ended - session.startedAtEpochMillis) / 60_000L).toInt().coerceAtLeast(1)
         } else null
 
@@ -105,7 +109,8 @@ object WorkoutSummaryBuilder {
             totalHoldSeconds = results.filter { it.kind == ExerciseKind.ISOMETRIC }.sumOf { it.total },
             durationMinutes = duration,
             exercises = results,
-            personalBests = bests,
+            // An exercise that comes twice in the workout has one best.
+            personalBests = bests.groupBy { it.exerciseName to it.kind }.map { (_, same) -> same.maxBy { it.value } },
             stoppedEarly = session.status == WorkoutSessionStatus.ABANDONED ||
                 results.any { it.sets.size < it.plannedSets },
         )

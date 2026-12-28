@@ -6,6 +6,9 @@ import io.github.gonbei774.calisthenicsmemory.data.v2.linkedLeft
 import io.github.gonbei774.calisthenicsmemory.data.v2.DraftExercise
 import io.github.gonbei774.calisthenicsmemory.data.v2.DraftSet
 import io.github.gonbei774.calisthenicsmemory.data.v2.WorkoutDraft
+import io.github.gonbei774.calisthenicsmemory.util.LocalDateAsText
+import io.github.gonbei774.calisthenicsmemory.util.LocalTimeAsText
+import kotlinx.serialization.Serializable
 import java.time.LocalDate
 import java.time.LocalTime
 
@@ -15,6 +18,7 @@ import java.time.LocalTime
  * Weight and assistance are kilograms, written exactly ("2.5", "2.55"), so an untouched value saves
  * back to the same grams.
  */
+@Serializable
 data class EditorSet(
     val ids: List<Long> = emptyList(),
     val value: String = "",
@@ -36,6 +40,7 @@ data class EditorSet(
 )
 
 /** One exercise in the editor, with what its fields need from the library. */
+@Serializable
 data class EditorExercise(
     val key: Long?,
     val exerciseId: Long,
@@ -48,9 +53,10 @@ data class EditorExercise(
     val sets: List<EditorSet>,
 )
 
+@Serializable
 data class EditorState(
-    val date: LocalDate,
-    val time: LocalTime,
+    @Serializable(with = LocalDateAsText::class) val date: LocalDate,
+    @Serializable(with = LocalTimeAsText::class) val time: LocalTime,
     val comment: String,
     val exercises: List<EditorExercise>,
     /** A legacy workout stores each set as one record, which always has a right value. */

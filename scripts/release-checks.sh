@@ -43,6 +43,17 @@ case "$version_name" in
         ;;
 esac
 
+# Every catalogue step that ships goes into the ledger that keeps its id from being renamed or removed.
+missing_ids="$(python3 -I - <<'PY'
+import runpy
+spec = runpy.run_path("scripts/catalogue/catalogue_spec.py")
+with open("scripts/catalogue/released_ids.txt", encoding="utf-8") as ledger:
+    released = set(ledger.read().split("\n"))
+print(*sorted({f"{chain[0]}.{step[0]}" for chain in spec["CHAINS"] for step in chain[3]} - released))
+PY
+)"
+[ -z "$missing_ids" ] || fail "add the new step ids to scripts/catalogue/released_ids.txt: $missing_ids"
+
 # The notes render: the section exists, is not empty and carries no attribution.
 python3 -I scripts/release-notes.py "$version_name" > /dev/null
 

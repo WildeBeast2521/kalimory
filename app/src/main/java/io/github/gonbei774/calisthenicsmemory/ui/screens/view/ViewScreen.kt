@@ -27,6 +27,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import java.time.LocalDate
 import kotlinx.coroutines.launch
+import androidx.compose.runtime.saveable.rememberSaveable
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.jsonSaver
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.Row
@@ -161,7 +163,7 @@ fun ViewScreen(
     }
 
     var showDeleteDialog by remember { mutableStateOf<SessionInfo?>(null) }
-    var editingWorkoutOf by remember { mutableStateOf<SessionInfo?>(null) }
+    var editingWorkout by rememberSaveable(stateSaver = jsonSaver()) { mutableStateOf<WorkoutRef?>(null) }
     var showIntervalDeleteDialog by remember { mutableStateOf<RecordItem.Interval?>(null) }
     var showIntervalEditDialog by remember { mutableStateOf<RecordItem.Interval?>(null) }
 
@@ -385,7 +387,7 @@ fun ViewScreen(
                                 selectedExerciseFilter = exercise
                             },
                             onSessionLongPress = { session ->
-                                editingWorkoutOf = session
+                                editingWorkout = session.workoutRef()
                             },
                             onDeleteClick = { session ->
                                 showDeleteDialog = session
@@ -495,8 +497,8 @@ fun ViewScreen(
     }
 
     // The whole workout behind a card, in the workout editor.
-    editingWorkoutOf?.workoutRef()?.let { ref ->
-        WorkoutEditorScreen(ref = ref, viewModel = viewModel, onClose = { editingWorkoutOf = null })
+    editingWorkout?.let { ref ->
+        WorkoutEditorScreen(ref = ref, viewModel = viewModel, onClose = { editingWorkout = null })
     }
 
     // Delete Dialog

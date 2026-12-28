@@ -228,8 +228,11 @@ object MuscleVolume {
         }
     }
 
+    /** A mistyped date, such as year 1, must not give the month views tens of thousands of months. */
+    val PLAUSIBLE_YEARS = 1900..2100
+
     /** The oldest date among the sets that count as work and can be read, for [trendStarts] of all time. */
-    fun earliest(history: List<HistorySet>): LocalDate? = history.asSequence().filter { it.countsAsWork }.mapNotNull { parse(it.date) }.minOrNull()
+    fun earliest(history: List<HistorySet>): LocalDate? = history.asSequence().filter { it.countsAsWork }.mapNotNull { parse(it.date) }.filter { it.year in PLAUSIBLE_YEARS }.minOrNull()
 
     /**
      * Sets per muscle and per group in each bucket that starts at [starts] (ascending; a bucket ends

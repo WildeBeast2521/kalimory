@@ -195,8 +195,8 @@ class ProgramActions(private val database: AppDatabase) {
 
     /**
      * Saves the program editor's [draft] over program [programId], or as a new program when it is
-     * null, in one transaction: loops first (removed, added, changed), then exercises with their
-     * loops mapped to the stored ones. A failure part-way saves nothing.
+     * null, in one transaction: loops first (added, changed), then exercises with their
+     * loops mapped to the stored ones, then the removed loops. A failure part-way saves nothing.
      */
     suspend fun saveProgram(programId: Long?, draft: ProgramDraft) = database.withTransaction {
         if (programId != null) {
@@ -204,10 +204,6 @@ class ProgramActions(private val database: AppDatabase) {
 
             val originalLoopIds = draft.originalLoops.map { it.id }.toSet()
             val loopIds = mutableMapOf<Long, Long>()
-            // Removed loops go first; their exercises cascade with them.
-            (originalLoopIds - draft.loops.map { it.id }.toSet()).forEach { id ->
-                draft.originalLoops.find { it.id == id }?.let { programLoopDao.delete(it) }
-            }
             draft.loops.filter { it.id !in originalLoopIds }.forEach { loop ->
                 loopIds[loop.id] = programLoopDao.insert(
                     ProgramLoop(
@@ -233,6 +229,10 @@ class ProgramActions(private val database: AppDatabase) {
             draft.exercises.filter { it.id in originalIds }.forEach { pe ->
                 val updated = pe.copy(loopId = pe.loopId?.let(loopIds::get))
                 if (draft.originalExercises.find { it.id == pe.id }.let { it != null && it != updated }) programExerciseDao.update(updated)
+            }
+            // Removed loops go last: deleting one also deletes the exercises still stored in it, and a kept one has moved out by now.
+            (originalLoopIds - draft.loops.map { it.id }.toSet()).forEach { id ->
+                draft.originalLoops.find { it.id == id }?.let { programLoopDao.delete(it) }
             }
         } else {
             val newProgramId = programDao.insert(Program(name = draft.name))

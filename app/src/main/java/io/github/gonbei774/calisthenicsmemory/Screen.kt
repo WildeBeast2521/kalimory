@@ -4,16 +4,16 @@ import androidx.compose.runtime.saveable.mapSaver
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Standard
 
 sealed class Screen {
-    object Home : Screen()
-    object ToDo : Screen()
-    object Create : Screen()
-    object Settings : Screen()
-    object Licenses : Screen()
-    object WeeklyReview : Screen()
-    object Year : Screen()
+    data object Home : Screen()
+    data object ToDo : Screen()
+    data object Create : Screen()
+    data object Settings : Screen()
+    data object Licenses : Screen()
+    data object WeeklyReview : Screen()
+    data object Year : Screen()
     data class BodyMap(val fromReview: Boolean = false) : Screen()
-    object BodyWeight : Screen()
-    object RestTimer : Screen()
+    data object BodyWeight : Screen()
+    data object RestTimer : Screen()
     data class Record(val exerciseId: Long? = null, val fromToDo: Boolean = false) : Screen()
     // fromToday: opened from the Today destination, so back returns there.
     // suggestedTarget: sets and value from Today's suggestion, which the settings step starts at.
@@ -23,7 +23,7 @@ sealed class Screen {
         val fromToday: Boolean = false,
         val suggestedTarget: Standard? = null
     ) : Screen()
-    object ProgramList : Screen()
+    data object ProgramList : Screen()
     data class ProgramEdit(val programId: Long?, val addExerciseId: Long? = null) : Screen()
     data class ProgramExecution(
         val programId: Long,
@@ -31,15 +31,15 @@ sealed class Screen {
         val fromToDo: Boolean = false,
         val fromToday: Boolean = false
     ) : Screen()
-    object IntervalList : Screen()
+    data object IntervalList : Screen()
     data class IntervalEdit(val programId: Long?) : Screen()
     data class IntervalExecution(val programId: Long, val fromToDo: Boolean = false, val fromToday: Boolean = false) : Screen()
-    object CommunityShareExport : Screen()
-    object Backup : Screen()
-    object CsvDataManagement : Screen()
-    object ShareHub : Screen()
+    data object CommunityShareExport : Screen()
+    data object Backup : Screen()
+    data object CsvDataManagement : Screen()
+    data object ShareHub : Screen()
     data class WorkoutSummary(val sessionId: Long) : Screen()
-    object Catalogue : Screen()
+    data object Catalogue : Screen()
     data class ExerciseDetail(val exerciseId: Long, val fromLibrary: Boolean = false) : Screen()
     // fromHome: opened from Today or Progress; fromReview: opened from the weekly review.
     data class CatalogueChain(val chainId: String, val fromHome: Boolean = false, val fromReview: Boolean = false) : Screen() {

@@ -51,6 +51,10 @@ import io.github.gonbei774.calisthenicsmemory.util.kgStringToG
 import io.github.gonbei774.calisthenicsmemory.util.kgText
 import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel
 import kotlinx.coroutines.launch
+import kotlinx.serialization.Serializable
+import androidx.compose.runtime.saveable.rememberSaveable
+import io.github.gonbei774.calisthenicsmemory.data.v2.countsAsWork
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.jsonSaver
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
@@ -58,6 +62,7 @@ import java.time.format.DateTimeFormatter
 private const val MAX_SETS = 10
 
 /** One exercise of the past workout being typed in; [initial] is what it opened with. */
+@Serializable
 private data class RecordEntry(
     val key: Int,
     val exercise: Exercise,
@@ -85,16 +90,17 @@ fun RecordScreen(
     val exercises by viewModel.exercises.collectAsState()
     val groups by viewModel.groups.collectAsState()
 
-    var entries by remember { mutableStateOf(listOf<RecordEntry>()) }
-    var nextKey by remember { mutableIntStateOf(0) }
-    var picking by remember { mutableStateOf(initialExerciseId == null) }
-    var date by remember { mutableStateOf(AppClock.today()) }
-    var time by remember { mutableStateOf(AppClock.timeNow()) }
-    val openedAt = remember { date to time }
-    var comment by remember { mutableStateOf("") }
+    var entries by rememberSaveable(stateSaver = jsonSaver()) { mutableStateOf(listOf<RecordEntry>()) }
+    var nextKey by rememberSaveable { mutableIntStateOf(0) }
+    var picking by rememberSaveable { mutableStateOf(initialExerciseId == null) }
+    var date by rememberSaveable { mutableStateOf(AppClock.today()) }
+    var time by rememberSaveable { mutableStateOf(AppClock.timeNow()) }
+    val openedAt = rememberSaveable { date to time }
+    var comment by rememberSaveable { mutableStateOf("") }
     var pickDate by remember { mutableStateOf(false) }
     var pickTime by remember { mutableStateOf(false) }
     var discard by remember { mutableStateOf(false) }
+    var saving by remember { mutableStateOf(false) }
 
     suspend fun add(exercise: Exercise) {
         val session = viewModel.getLatestSession(exercise.id)
@@ -162,12 +168,15 @@ fun RecordScreen(
                     KalButton(
                         stringResource(R.string.record_save_workout),
                         {
-                            viewModel.recordManualWorkouts(workouts, initialExerciseId.takeIf { fromToDo })
-                            onNavigateBack()
+                            saving = true
+                            // The form closes once the workout is saved, so a failed save loses nothing typed.
+                            scope.launch {
+                                if (viewModel.recordManualWorkouts(workouts, initialExerciseId.takeIf { fromToDo }).await()) onNavigateBack() else saving = false
+                            }
                         },
                         modifier = Modifier.fillMaxWidth().heightIn(min = KalSpace.barHeight),
                         icon = AppIcons.Check,
-                        enabled = workouts.isNotEmpty() && !incomplete,
+                        enabled = workouts.isNotEmpty() && !incomplete && !saving,
                     )
                 }
             }
@@ -270,8 +279,11 @@ fun RecordScreen(
 
 /** As many sets as the exercise plans (else one); with [prefill], each starts from last time's same set. */
 internal fun startingSets(exercise: Exercise, last: List<HistorySet>, prefill: Boolean): List<EditorSet> =
-    List(exercise.targetSets?.takeIf { it > 0 } ?: 1) { i ->
-        if (prefill && last.isNotEmpty()) prefilled(exercise, last.getOrElse(i) { last.last() }) else EditorSet()
+    // A warm-up is not a set of the plan, and its mark would be lost here.
+    last.filter { it.countsAsWork }.let { work ->
+        List(exercise.targetSets?.takeIf { it > 0 } ?: 1) { i ->
+            if (prefill && work.isNotEmpty()) prefilled(exercise, work.getOrElse(i) { work.last() }) else EditorSet()
+        }
     }
 
 /** A set as last time's [set] was; the marks are never prefilled. */
@@ -280,8 +292,9 @@ private fun prefilled(exercise: Exercise, set: HistorySet): EditorSet {
     val weight = exercise.weightTrackingEnabled
     val assistance = exercise.assistanceTrackingEnabled
     return EditorSet(
-        value = set.valueRight.toString(),
-        valueLeft = set.valueLeft?.toString() ?: "",
+        // A set done on the left alone stays on the left; the blank right side holds Save back until typed.
+        value = if (set.leftOnly) "" else set.valueRight.toString(),
+        valueLeft = if (set.leftOnly) set.valueRight.toString() else set.valueLeft?.toString() ?: "",
         distanceCm = set.distanceCm?.takeIf { distance }?.toString() ?: "",
         weightKg = set.weightG?.takeIf { weight }?.let { kgText(it) } ?: "",
         assistanceKg = set.assistanceG?.takeIf { assistance }?.let { kgText(it) } ?: "",

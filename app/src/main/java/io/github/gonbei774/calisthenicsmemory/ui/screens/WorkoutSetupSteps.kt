@@ -49,6 +49,7 @@ import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel
 import io.github.gonbei774.calisthenicsmemory.util.SearchUtils
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutPrimaryButton
 import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySet
+import io.github.gonbei774.calisthenicsmemory.data.v2.countsAsWork
 
 // Step 1: choose the exercise (grouped).
 @Composable
@@ -173,36 +174,42 @@ fun SettingsStep(
     var previousSessionRecords by remember { mutableStateOf<List<HistorySet>>(emptyList()) }
 
     // Prefill: read the previous session.
+    var prefilled by rememberSaveable(exercise.id) { mutableStateOf(false) }
     LaunchedEffect(exercise.id) {
         val prevSession = viewModel.getLatestSession(exercise.id)
         previousSessionRecords = prevSession
-        if (workoutPrefs.isPrefillPreviousRecordEnabled() && prevSession.isNotEmpty()) {
+        // Once: after a recreation the values already typed stay.
+        if (prefilled) return@LaunchedEffect
+        prefilled = true
+        // Warm-ups never decide what to start with.
+        val work = prevSession.filter { it.countsAsWork }
+        if (workoutPrefs.isPrefillPreviousRecordEnabled() && work.isNotEmpty()) {
             // The suggested target already builds on the last session, so it is kept.
             if (suggestedTarget == null) {
                 // Prefill the target (the best of last time).
-                val maxValue = prevSession.maxOf { it.valueRight }
+                val maxValue = work.maxOf { it.valueRight }
                 targetValue = maxValue.toString()
             }
             // Prefill distance, when tracked.
             if (exercise.distanceTrackingEnabled) {
-                prevSession.firstOrNull()?.distanceCm?.let {
+                work.first().distanceCm?.let {
                     distanceInput = it.toString()
                 }
-                distanceLeftInput = prevSession.firstOrNull()?.leftDistanceCm?.toString() ?: distanceInput
+                distanceLeftInput = work.first().leftDistanceCm?.toString() ?: distanceInput
             }
             // Prefill weight, when tracked.
             if (exercise.weightTrackingEnabled) {
-                prevSession.firstOrNull()?.weightG?.let {
+                work.first().weightG?.let {
                     weightInput = kgText(it)
                 }
-                weightLeftInput = prevSession.firstOrNull()?.leftWeightG?.let { kgText(it) } ?: weightInput
+                weightLeftInput = work.first().leftWeightG?.let { kgText(it) } ?: weightInput
             }
             // Prefill assistance, when tracked.
             if (exercise.assistanceTrackingEnabled) {
-                prevSession.firstOrNull()?.assistanceG?.let {
+                work.first().assistanceG?.let {
                     assistanceInput = kgText(it)
                 }
-                assistanceLeftInput = prevSession.firstOrNull()?.leftAssistanceG?.let { kgText(it) } ?: assistanceInput
+                assistanceLeftInput = work.first().leftAssistanceG?.let { kgText(it) } ?: assistanceInput
             }
         }
         // No target of its own and none suggested: start from what was done last time, if anything.

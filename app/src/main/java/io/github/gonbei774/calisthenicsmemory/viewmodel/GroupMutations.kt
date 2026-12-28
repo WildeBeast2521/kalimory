@@ -9,6 +9,8 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import android.database.sqlite.SQLiteConstraintException
 import kotlinx.coroutines.flow.combine
@@ -24,19 +26,22 @@ internal class GroupMutations(
 ) {
     private val groupDao = database.exerciseGroupDao()
 
-    fun createGroup(name: String) {
-        scope.launch {
+    /** Adds a group; the result says whether it was added. */
+    fun createGroup(name: String): Deferred<Boolean> =
+        scope.async {
             flushGroupOrder()
             try {
                 // After every existing group; the group count can repeat an order once one is deleted.
                 val group = ExerciseGroup(name = name, displayOrder = groupDao.nextGroupDisplayOrder())
                 // The insert skips a name that exists and returns -1.
-                message.value = if (groupDao.insertGroup(group) == -1L) UiMessage.GroupAlreadyExists else UiMessage.GroupCreated
+                val added = groupDao.insertGroup(group) != -1L
+                message.value = if (added) UiMessage.GroupCreated else UiMessage.GroupAlreadyExists
+                added
             } catch (e: Exception) {
-                message.value = UiMessage.GroupAlreadyExists
+                message.value = UiMessage.ErrorOccurred
+                false
             }
         }
-    }
 
     fun renameGroup(oldName: String, newName: String) {
         scope.launch {
@@ -158,7 +163,13 @@ internal class GroupMutations(
 
     private val libraryActions = LibraryActions(database)
 
-    private suspend fun writeGroupOrder(order: List<ExerciseGroup>) = libraryActions.saveGroupOrder(order)
+    private suspend fun writeGroupOrder(order: List<ExerciseGroup>) {
+        try {
+            libraryActions.saveGroupOrder(order)
+        } catch (e: Exception) {
+            message.value = UiMessage.ErrorOccurred
+        }
+    }
 }
 
 /** Why a group rename failed: the name is taken by another group (nothing changed), or something else went wrong. */

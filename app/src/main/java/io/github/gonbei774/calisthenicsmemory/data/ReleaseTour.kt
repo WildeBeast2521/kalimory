@@ -11,7 +11,7 @@ enum class TourVisual { SUPERSET, TARGET_WHY, CLIMB, EXERCISE_PAGE, WEEKLY_REVIE
  *
  * To add a page for a release: add an entry below with its strings (`tour_<id>_title`, `_what`, `_how`,
  * `_use`, in every locale) and, for a new picture, a [TourVisual] and its scene. [issues] are the
- * ROADMAP issues the page covers; `ReleaseTourRoadmapTest` fails when a ticked item of a toured
+ * ROADMAP issues the page covers; `ReleaseTourTest` fails when a ticked item of a toured
  * milestone is neither covered here nor listed in [ReleaseTour.notToured].
  */
 data class TourEntry(

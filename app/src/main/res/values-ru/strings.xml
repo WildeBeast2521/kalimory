@@ -775,6 +775,8 @@
     <string name="nav_save_and_exit">Сохранить и выйти</string>
     <string name="nav_save_overwrite_title">Заменить сохранённую тренировку?</string>
     <string name="nav_save_overwrite_message">Можно сохранить только одну тренировку. Предыдущая будет заменена.</string>
+    <string name="interrupted_replace_title">Удалить прерванную тренировку?</string>
+    <string name="interrupted_replace_message">Другая тренировка была прервана. Если продолжить эту, она будет удалена.</string>
     <string name="nav_discard">Удалить</string>
     <string name="nav_resume">Продолжить</string>
     <string name="nav_skipped">Пропущено</string>
@@ -1144,6 +1146,7 @@
     <string name="csv_issue_date">Строка %1$d: недопустимая дата \"%2$s\" (нужна форма 2026‑10‑08)</string>
     <string name="csv_issue_time">Строка %1$d: недопустимое время \"%2$s\" (нужна форма 07:30)</string>
     <string name="csv_issue_number">Строка %1$d: одно из чисел не является целым</string>
+    <string name="csv_issue_range">Строка %1$d: %2$s должно быть от %3$d до %4$d</string>
     <string name="csv_issue_negative">Строка %1$d: одно из значений отрицательное</string>
     <string name="csv_issue_warmup">Строка %1$d: недопустимое значение warmUp «%2$s» (нужно true или false)</string>
     <string name="csv_issue_effort">Строка %1$d: недопустимое значение effortLeft «%2$s» (нужно от 0 до %3$d)</string>
@@ -1308,8 +1311,6 @@
     <string name="workout_skip_rest">Пропустить отдых</string>
     <string name="workout_finish">Завершить</string>
     <string name="summary_share">Поделиться</string>
-    <string name="workout_change_next">Дальше</string>
-    <string name="workout_start_named">Начать: %1$s</string>
     <string name="today_all_done">Отличная работа. Хорошо отдохните.</string>
     <string name="library_group_training">Ваши тренировки</string>
     <string name="library_group_discover">Обзор</string>

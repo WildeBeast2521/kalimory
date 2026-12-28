@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.time.ZoneId
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Deferred
 
 /** Changes to the To Do list, and the Undo of a delete. */
 internal class TodoMutations(
@@ -101,6 +102,11 @@ internal class TodoMutations(
                 message.value = UiMessage.ErrorOccurred
             }
         }
+    }
+
+    /** The same once [save] has succeeded; the screen that asked may be gone by then. */
+    fun completeTodoTaskWhenSaved(save: Deferred<Boolean>, type: String, referenceId: Long) {
+        scope.launch { if (save.await()) completeTodoTaskByReference(type, referenceId) }
     }
 
     suspend fun completeTodoTask(type: String, referenceId: Long) =

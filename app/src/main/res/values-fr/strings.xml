@@ -512,6 +512,8 @@
     <string name="nav_save_and_exit">Sauvegarder et Quitter</string>
     <string name="nav_save_overwrite_title">Écraser l\'entraînement sauvegardé ?</string>
     <string name="nav_save_overwrite_message">Un seul entraînement peut être sauvegardé à la fois. L\'entraînement précédent sera écrasé.</string>
+    <string name="interrupted_replace_title">Abandonner l\'entraînement interrompu ?</string>
+    <string name="interrupted_replace_message">Un autre entraînement a été interrompu. Continuer avec celui-ci l\'abandonne.</string>
     <string name="nav_discard">Abandonner</string>
     <string name="nav_resume">Reprendre</string>
     <string name="nav_skipped">Sauté</string>
@@ -1164,6 +1166,7 @@
     <string name="csv_issue_date">Ligne %1$d : date \"%2$s\" non valide (forme attendue : 2026‑10‑08)</string>
     <string name="csv_issue_time">Ligne %1$d : heure \"%2$s\" non valide (forme attendue : 07:30)</string>
     <string name="csv_issue_number">Ligne %1$d : un nombre n’est pas un entier</string>
+    <string name="csv_issue_range">Ligne %1$d : %2$s doit être compris entre %3$d et %4$d</string>
     <string name="csv_issue_negative">Ligne %1$d : une valeur est négative</string>
     <string name="csv_issue_warmup">Ligne %1$d : warmUp « %2$s » non valide (true ou false attendu)</string>
     <string name="csv_issue_effort">Ligne %1$d : effortLeft « %2$s » non valide (0 à %3$d attendu)</string>
@@ -1324,8 +1327,6 @@
     <string name="workout_skip_rest">Passer le repos</string>
     <string name="workout_finish">Terminer</string>
     <string name="summary_share">Partager</string>
-    <string name="workout_change_next">Ensuite</string>
-    <string name="workout_start_named">Commencer %1$s</string>
     <string name="today_all_done">Beau travail. Reposez-vous bien.</string>
     <string name="library_group_training">Votre entraînement</string>
     <string name="library_group_discover">Découvrir</string>

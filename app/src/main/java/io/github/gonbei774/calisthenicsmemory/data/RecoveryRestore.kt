@@ -3,6 +3,7 @@ package io.github.gonbei774.calisthenicsmemory.data
 import android.database.DatabaseErrorHandler
 import android.database.sqlite.SQLiteDatabase
 import android.os.Build
+import android.util.Log
 import dalvik.system.ZipPathValidator
 import java.io.File
 import java.io.IOException
@@ -128,5 +129,8 @@ internal object RecoveryRestore {
             incoming.delete()
             throw e
         }
+        // The corruption copy belongs to the replaced database: set aside with it, so damage to the new one is copied and told again.
+        val corrupt = DatabaseQuarantine.directoryFor(database)
+        if (corrupt.isDirectory && !corrupt.renameTo(File("${aside.path}-corrupt"))) Log.w("CalisthenicsMemoryDb", "Could not set $corrupt aside")
     }
 }

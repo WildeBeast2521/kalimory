@@ -35,8 +35,8 @@ import org.junit.runner.RunWith
 /** The welcome guide opens on first launch, can be skipped, stays away after, and reopens from Settings. */
 @RunWith(AndroidJUnit4::class)
 class WelcomeGuideTest {
-    @get:Rule
-    val rule = createEmptyComposeRule()
+    @get:Rule(order = 0) val emulatorOnly = EmulatorOnlyRule()
+    @get:Rule(order = 1) val rule = createEmptyComposeRule()
 
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
     private lateinit var scenario: ActivityScenario<MainActivity>

@@ -265,16 +265,16 @@ class MigrationDataPreservationTest {
             listOf(listOf<Any?>(1L, "COMPLETED", "AD_HOC", 1000L, 2000L, "EXACT", "kept", null, null, null, null)),
             db.rows(
                 "SELECT id, status, sourceType, startedAtEpochMillis, updatedAtEpochMillis, timePrecision, comment, " +
-                    "intervalWorkSeconds, intervalRestSeconds, intervalRounds, intervalRoundRestSeconds FROM workout_sessions"
+                    "intervalWorkSeconds, intervalRestSeconds, intervalRounds, intervalRoundRestSeconds FROM workout_sessions WHERE id = 1"
             ),
         )
-        assertEquals(listOf(listOf<Any?>(12L)), db.rows("SELECT repetitions FROM set_entries"))
+        assertEquals(listOf(listOf<Any?>(12L)), db.rows("SELECT repetitions FROM set_entries WHERE id = 1"))
 
         // The new columns accept values after the migration.
         db.execSQL("UPDATE workout_sessions SET intervalWorkSeconds = 20, intervalRestSeconds = 10, intervalRounds = 8, intervalRoundRestSeconds = 60")
         assertEquals(
             listOf(listOf<Any?>(20L, 10L, 8L, 60L)),
-            db.rows("SELECT intervalWorkSeconds, intervalRestSeconds, intervalRounds, intervalRoundRestSeconds FROM workout_sessions"),
+            db.rows("SELECT intervalWorkSeconds, intervalRestSeconds, intervalRounds, intervalRoundRestSeconds FROM workout_sessions WHERE id = 1"),
         )
         db.close()
     }
@@ -329,7 +329,7 @@ class MigrationDataPreservationTest {
         // Every set is kept as it was, and none is given a mark or a rating it never had.
         assertEquals(
             listOf(listOf<Any?>(1L, "COMPLETED", 12L, "kept", 0L, null), listOf<Any?>(2L, "SKIPPED", null, null, 0L, null)),
-            db.rows("SELECT id, status, repetitions, comment, isWarmUp, effortLeft FROM set_entries ORDER BY id"),
+            db.rows("SELECT id, status, repetitions, comment, isWarmUp, effortLeft FROM set_entries WHERE id < 40 ORDER BY id"),
         )
         // The new columns accept the values the app writes.
         db.execSQL("UPDATE set_entries SET isWarmUp = 1, effortLeft = 2 WHERE id = 1")

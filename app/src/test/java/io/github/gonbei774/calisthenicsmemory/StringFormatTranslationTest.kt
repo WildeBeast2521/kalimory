@@ -60,4 +60,11 @@ class StringFormatTranslationTest {
         val offenders = locales.flatMap { dir -> (english.keys - read(dir).second.keys).map { "${dir.name}/$it" } }
         assertTrue("Missing plurals: $offenders", offenders.isEmpty())
     }
+
+    @Test fun `numbers are written with Western digits in every language`() {
+        val offenders = locales.flatMap { dir ->
+            Regex("[\\u0660-\\u0669\\u06F0-\\u06F9]").findAll(dir.resolve("strings.xml").readText()).map { "${dir.name}: ${it.value}" }
+        }
+        assertTrue(offenders.joinToString("\n"), offenders.isEmpty())
+    }
 }

@@ -52,12 +52,12 @@ import io.github.gonbei774.calisthenicsmemory.workout.WorkoutEvent
 import io.github.gonbei774.calisthenicsmemory.workout.WorkoutReducer
 import io.github.gonbei774.calisthenicsmemory.workout.WorkoutState
 import io.github.gonbei774.calisthenicsmemory.workout.WorkoutStatus
-import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
-import java.util.concurrent.Executors
+import io.github.gonbei774.calisthenicsmemory.data.ProgramSessionCheckpointStore
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.DiscardWorkoutDialog
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.LocalWorkoutToolbar
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutPausedSheet
@@ -147,11 +147,16 @@ fun IntervalExecutionScreen(
     // Checkpoint: survives process death. Writes run in order on one background thread,
     // independent of composition, so a save is never cancelled half-way.
     val checkpointStore = remember { WorkoutCheckpointStore(File(context.filesDir, INTERVAL_CHECKPOINT_FILE)) }
-    val checkpointWriter = remember { Executors.newSingleThreadExecutor() }
+    val checkpointWriter = ProgramSessionCheckpointStore.queue
     var sessionContext by remember { mutableStateOf<IntervalSessionContext?>(null) }
     // The checkpoint and how it will be timed; recovery itself runs when the user taps Resume,
     // so time spent reading the dialog is not added to an estimate.
     var pendingResume by remember { mutableStateOf<Pair<WorkoutCheckpoint, RecoveryTiming>?>(null) }
+
+    // An interrupted workout of another interval program is waiting, and starting this one would replace it.
+    var replacesInterrupted by remember { mutableStateOf(false) }
+    var askReplace by remember { mutableStateOf<(() -> Unit)?>(null) }
+    askReplace?.let { start -> ReplaceInterruptedDialog(onStart = { askReplace = null; replacesInterrupted = false; start() }, onDismiss = { askReplace = null }) }
 
     fun saveCheckpoint(state: WorkoutState) {
         val interval = sessionContext ?: return
@@ -172,8 +177,7 @@ fun IntervalExecutionScreen(
     }
 
     fun clearCheckpoint() {
-        // A save can finish after the screen has closed.
-        if (checkpointWriter.isShutdown) checkpointStore.clear() else checkpointWriter.execute { checkpointStore.clear() }
+        checkpointWriter.execute { checkpointStore.clear() }
     }
 
     // Load program data
@@ -186,8 +190,8 @@ fun IntervalExecutionScreen(
         program = loadedProgram
 
         val programExercises = viewModel.getIntervalProgramExercisesSync(programId)
-        val allExercises = viewModel.exercises.value
-        val exerciseMap = allExercises.associateBy { it.id }
+        // From the database: right after the app starts, the shared list is still empty.
+        val exerciseMap = viewModel.libraryExercises().associateBy { it.id }
 
         val resolved = programExercises
             .sortedBy { it.sortOrder }
@@ -204,7 +208,7 @@ fun IntervalExecutionScreen(
         phase = IntervalPhase.Confirm(loadedProgram, resolved)
 
         // Offer to resume a workout of this program that the system interrupted.
-        val saved = withContext(Dispatchers.IO) { checkpointStore.load() }
+        val saved = withContext(checkpointWriter.asCoroutineDispatcher()) { checkpointStore.load() }
         val checkpoint = (saved as? WorkoutCheckpointStore.LoadResult.Found)?.checkpoint
         val interval = checkpoint?.interval
         if (checkpoint != null && interval != null && interval.programId == programId) {
@@ -213,6 +217,7 @@ fun IntervalExecutionScreen(
             ).timing
             pendingResume = checkpoint to timing
         }
+        replacesInterrupted = interval != null && interval.programId != programId && viewModel.getIntervalProgramById(interval.programId) != null
     }
 
     // Keep screen on
@@ -248,8 +253,6 @@ fun IntervalExecutionScreen(
             flashController.turnOff()
             WorkoutProgressBus.clear()
             WorkoutTimerService.stopService(context)
-            // Queued checkpoint writes still finish; no new ones are accepted.
-            checkpointWriter.shutdown()
         }
     }
 
@@ -454,29 +457,32 @@ fun IntervalExecutionScreen(
                 program = currentPhase.program,
                 exercises = currentPhase.exercises,
                 onStart = {
-                    val p = currentPhase.program
-                    val steps = IntervalWorkoutPlan.build(
-                        p.workSeconds, p.restSeconds, p.rounds, p.roundRestSeconds, currentPhase.exercises.size
-                    )
-                    val now = clock.nowMillis()
-                    val started = WorkoutReducer.reduce(WorkoutState(steps), WorkoutEvent.Start(now)).state
-                    workout = started
-                    nowMillis = now
-                    observedResultCount = 0
-                    sessionContext = IntervalSessionContext(
-                        programId = p.id,
-                        programName = p.name,
-                        workSeconds = p.workSeconds,
-                        restSeconds = p.restSeconds,
-                        rounds = p.rounds,
-                        roundRestSeconds = p.roundRestSeconds,
-                        exercises = currentPhase.exercises.map {
-                            IntervalExerciseSnapshot(it.exerciseId, it.name, it.description)
-                        },
-                        startedAtWallMillis = System.currentTimeMillis()
-                    )
-                    saveCheckpoint(started)
-                    phase = IntervalPhase.Running
+                    val start = {
+                        val p = currentPhase.program
+                        val steps = IntervalWorkoutPlan.build(
+                            p.workSeconds, p.restSeconds, p.rounds, p.roundRestSeconds, currentPhase.exercises.size
+                        )
+                        val now = clock.nowMillis()
+                        val started = WorkoutReducer.reduce(WorkoutState(steps), WorkoutEvent.Start(now)).state
+                        workout = started
+                        nowMillis = now
+                        observedResultCount = 0
+                        sessionContext = IntervalSessionContext(
+                            programId = p.id,
+                            programName = p.name,
+                            workSeconds = p.workSeconds,
+                            restSeconds = p.restSeconds,
+                            rounds = p.rounds,
+                            roundRestSeconds = p.roundRestSeconds,
+                            exercises = currentPhase.exercises.map {
+                                IntervalExerciseSnapshot(it.exerciseId, it.name, it.description)
+                            },
+                            startedAtWallMillis = System.currentTimeMillis()
+                        )
+                        saveCheckpoint(started)
+                        phase = IntervalPhase.Running
+                    }
+                    if (replacesInterrupted) askReplace = start else start()
                 },
                 onBack = onNavigateBack
             )

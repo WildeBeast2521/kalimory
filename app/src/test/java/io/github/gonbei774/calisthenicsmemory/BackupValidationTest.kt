@@ -328,4 +328,12 @@ class BackupValidationTest {
             BackupAnomalyKind.V2_UNEXPECTED_MARK to 23L,
         )
     }
+
+    @Test fun `reports a further to do item without its target, once`() {
+        val items = listOf(ExportTodoItem(1, 10, "EXERCISE", 2, 0), ExportTodoItem(2, 10, "PROGRAM", 99, 1), ExportTodoItem(3, 10, "LATER", 1, 2))
+        assertAcceptedWith(
+            valid().copy(version = BackupService.CURRENT_VERSION, todoItems = items),
+            BackupAnomalyKind.TODO_MISSING_TARGET to 10L, BackupAnomalyKind.TODO_UNKNOWN_TYPE to 10L,
+        )
+    }
 }

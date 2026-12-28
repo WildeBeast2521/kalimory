@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.view
 
+import io.github.gonbei774.calisthenicsmemory.data.review.MuscleVolume
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.layout.width
@@ -104,6 +105,7 @@ fun CalendarView(
     val months = remember(items, today) {
         val now = YearMonth.from(today)
         val data = items.mapNotNull { runCatching { YearMonth.from(LocalDate.parse(it.date)) }.getOrNull() }
+            .filter { it.year in MuscleVolume.PLAUSIBLE_YEARS }
         val latest = maxOf(data.maxOrNull() ?: now, now)
         generateSequence(minOf(data.minOrNull() ?: now, now)) { it.plusMonths(1) }.takeWhile { it <= latest }.toList()
     }

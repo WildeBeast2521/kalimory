@@ -552,6 +552,8 @@
     <string name="nav_save_and_exit">Save &amp; exit</string>
     <string name="nav_save_overwrite_title">Overwrite saved workout?</string>
     <string name="nav_save_overwrite_message">Only one workout can be saved at a time. The previous saved workout will be overwritten.</string>
+    <string name="interrupted_replace_title">Discard interrupted workout?</string>
+    <string name="interrupted_replace_message">Another workout was interrupted. Going on with this one discards it.</string>
     <string name="nav_discard">Discard</string>
     <string name="nav_resume">Resume</string>
     <string name="nav_skipped">Skipped</string>
@@ -1131,6 +1133,7 @@
     <string name="csv_issue_date">Line %1$d: invalid date \"%2$s\" (use the form 2026‑10‑08)</string>
     <string name="csv_issue_time">Line %1$d: invalid time \"%2$s\" (use the form 07:30)</string>
     <string name="csv_issue_number">Line %1$d: a number is not a whole number</string>
+    <string name="csv_issue_range">Line %1$d: %2$s must be from %3$d to %4$d</string>
     <string name="csv_issue_negative">Line %1$d: a value is negative</string>
     <string name="csv_issue_warmup">Line %1$d: invalid warmUp \"%2$s\" (expected true or false)</string>
     <string name="csv_issue_effort">Line %1$d: invalid effortLeft \"%2$s\" (expected 0 to %3$d)</string>
@@ -1289,8 +1292,6 @@
     <string name="workout_skip_rest">Skip rest</string>
     <string name="workout_finish">Finish</string>
     <string name="summary_share">Share</string>
-    <string name="workout_change_next">Next</string>
-    <string name="workout_start_named">Start %1$s</string>
     <string name="today_all_done">Nice work. Rest well.</string>
     <string name="library_group_training">Your training</string>
     <string name="library_group_discover">Discover</string>

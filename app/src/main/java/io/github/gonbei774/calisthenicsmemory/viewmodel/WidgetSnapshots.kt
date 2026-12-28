@@ -20,13 +20,38 @@ import io.github.gonbei774.calisthenicsmemory.widget.WidgetSnapshot
 import io.github.gonbei774.calisthenicsmemory.widget.WidgetTodo
 import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySet
 import kotlinx.coroutines.launch
+import io.github.gonbei774.calisthenicsmemory.data.AppDatabase
+import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.Dispatchers
 
+/**
+ * The shared flows start out empty, and a snapshot made from them then would say "nothing planned" until the
+ * database answers, or for good if the app is closed before: wait until each shows what is stored.
+ */
+private suspend fun TrainingViewModel.awaitStored() {
+    val stored = AppDatabase.getDatabase(getApplication())
+    suspend fun Flow<Collection<*>>.awaitAll(rows: Flow<Collection<*>>) { if (rows.first().isNotEmpty()) first { it.isNotEmpty() } }
+    // Rows without anything to show for them must not hold the widget back for ever.
+    withTimeoutOrNull(10_000) {
+        todoTasks.awaitAll(stored.todoTaskDao().getAllTasks())
+        todoItems.map { it.keys }.awaitAll(stored.todoTaskDao().getAllItems())
+        exercises.awaitAll(stored.exerciseDao().getAllExercises())
+        groups.awaitAll(stored.exerciseGroupDao().getAllGroups())
+        programs.awaitAll(stored.programDao().getAllPrograms())
+        intervalPrograms.awaitAll(stored.intervalProgramDao().getAllPrograms())
+        if (stored.backupDao().hasWorkouts()) lastDone.first { it != LastDone() }
+    }
+}
+
 // The widget reads this snapshot instead of the database; it is rewritten whenever what it shows can change.
 internal fun TrainingViewModel.publishWidgetSnapshots() {
     viewModelScope.launch(Dispatchers.Default) {
+        awaitStored()
         combine(todoTasks, exercises, groups, programs, intervalPrograms, lastDone, todoItems, history, intervalHistory) { values ->
             @Suppress("UNCHECKED_CAST")
             val tasks = values[0] as List<TodoTask>

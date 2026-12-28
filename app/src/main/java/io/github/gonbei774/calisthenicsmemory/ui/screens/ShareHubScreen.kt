@@ -57,7 +57,6 @@ fun ShareHubScreen(
 
     var showShareImportPreview by remember { mutableStateOf(false) }
     var showShareImportResult by remember { mutableStateOf(false) }
-    var pendingShareImportJson by remember { mutableStateOf<String?>(null) }
     var shareImportFileName by remember { mutableStateOf<String?>(null) }
     var shareImportPreviewData by remember { mutableStateOf<CommunityShareData?>(null) }
     var shareImportPreviewReport by remember { mutableStateOf<CommunityShareImportReport?>(null) }
@@ -98,7 +97,7 @@ fun ShareHubScreen(
                             val preview = viewModel.previewCommunityShareImport(shareData)
 
                             withContext(Dispatchers.Main) {
-                                pendingShareImportJson = jsonData
+                                viewModel.pendingShareImport = jsonData
                                 shareImportFileName = fileName
                                 shareImportPreviewData = shareData
                                 shareImportPreviewReport = preview
@@ -133,11 +132,12 @@ fun ShareHubScreen(
                             is BackupResult.Success -> result.value
                             is BackupResult.Failure -> throw IOException(result.message, result.cause)
                         }
-                        BackupFileIo.writeUtf8(
-                            openStream = { context.contentResolver.openOutputStream(uri) },
-                            value = exported.json
+                        BackupFileIo.writeAndVerify(
+                            openOutput = { context.contentResolver.openOutputStream(uri, "wt") },
+                            openInput = { context.contentResolver.openInputStream(uri) },
+                            value = exported.json,
+                            isRestorable = { viewModel.parseBackupData(it) is BackupResult.Success },
                         )
-                        true
                     }
                 } catch (e: CancellationException) {
                     throw e
@@ -155,7 +155,7 @@ fun ShareHubScreen(
                 }
 
                 try {
-                    pendingShareImportJson?.let { jsonData ->
+                    viewModel.pendingShareImport?.let { jsonData ->
                         val report = withContext(Dispatchers.IO) {
                             viewModel.importCommunityShare(jsonData)
                         }
@@ -169,7 +169,7 @@ fun ShareHubScreen(
                 } finally {
                     withContext(Dispatchers.Main) {
                         isLoading = false
-                        pendingShareImportJson = null
+                        viewModel.pendingShareImport = null
                     }
                 }
             }
@@ -237,7 +237,7 @@ fun ShareHubScreen(
         AlertDialog(
             onDismissRequest = {
                 showShareImportPreview = false
-                pendingShareImportJson = null
+                viewModel.pendingShareImport = null
                 shareImportPreviewData = null
                 shareImportPreviewReport = null
             },
@@ -431,7 +431,7 @@ fun ShareHubScreen(
             dismissButton = {
                 KalOutlinedButton(stringResource(R.string.cancel), {
                         showShareImportPreview = false
-                        pendingShareImportJson = null
+                        viewModel.pendingShareImport = null
                         shareImportPreviewData = null
                         shareImportPreviewReport = null
                     })
@@ -448,7 +448,7 @@ fun ShareHubScreen(
             },
             title = {
                 Text(
-                    text = stringResource(R.string.share_import_complete),
+                    text = stringResource(R.string.csv_import_completed),
                     fontWeight = FontWeight.Bold,
                     fontSize = 20.sp
                 )
@@ -610,7 +610,7 @@ fun ShareHubScreen(
         )
     }
 
-    if (showBackupConfirmation) {
+    if (showBackupConfirmation && viewModel.pendingShareImport != null) {
         AlertDialog(
             onDismissRequest = {
                 showBackupConfirmation = false
@@ -644,7 +644,7 @@ fun ShareHubScreen(
 
                     KalOutlinedButton(stringResource(R.string.skip_and_continue), {
                             showBackupConfirmation = false
-                            pendingShareImportJson?.let { jsonData ->
+                            viewModel.pendingShareImport?.let { jsonData ->
                                 scope.launch {
                                     isLoading = true
                                     try {
@@ -657,7 +657,7 @@ fun ShareHubScreen(
                                         android.util.Log.e("ShareHubScreen", "Share import error", e)
                                     } finally {
                                         isLoading = false
-                                        pendingShareImportJson = null
+                                        viewModel.pendingShareImport = null
                                     }
                                 }
                             }
@@ -670,7 +670,7 @@ fun ShareHubScreen(
             dismissButton = {
                 KalOutlinedButton(stringResource(R.string.cancel), {
                         showBackupConfirmation = false
-                        pendingShareImportJson = null
+                        viewModel.pendingShareImport = null
                     })
             }
         )

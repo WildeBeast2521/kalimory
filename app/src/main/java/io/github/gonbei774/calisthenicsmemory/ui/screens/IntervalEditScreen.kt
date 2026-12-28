@@ -19,6 +19,8 @@ import io.github.gonbei774.calisthenicsmemory.ui.navigation.GuardLeaving
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.NumberStepper
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.ConfirmDeleteDialog
 import io.github.gonbei774.calisthenicsmemory.ui.design.color.LocalKalColors
+import io.github.gonbei774.calisthenicsmemory.viewmodel.MAX_NUMERIC_VALUE
+import io.github.gonbei774.calisthenicsmemory.viewmodel.MAX_REST_SECONDS
 import io.github.gonbei774.calisthenicsmemory.workout.StepKind
 import io.github.gonbei774.calisthenicsmemory.workout.IntervalWorkoutPlan
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalTonalButton
@@ -267,7 +269,8 @@ OutlinedTextField(
                             label = stringResource(R.string.interval_rest_seconds),
                             value = restSeconds,
                             onValueChange = { restSeconds = it.filter { c -> c.isDigit() } },
-                            suffix = stringResource(R.string.interval_seconds_suffix)
+                            suffix = stringResource(R.string.interval_seconds_suffix),
+                            max = MAX_REST_SECONDS,
                         )
                     }
                     TimerSettingRow(
@@ -282,7 +285,8 @@ OutlinedTextField(
                         label = stringResource(R.string.interval_round_rest_seconds),
                         value = roundRestSeconds,
                         onValueChange = { roundRestSeconds = it.filter { c -> c.isDigit() } },
-                        suffix = stringResource(R.string.interval_seconds_suffix)
+                        suffix = stringResource(R.string.interval_seconds_suffix),
+                        max = MAX_REST_SECONDS,
                     )
                     }
                 }
@@ -463,6 +467,7 @@ internal fun List<IntervalProgramExercise>.moved(from: Any, to: Any): List<Inter
     return toMutableList().apply { add(toIndex, removeAt(fromIndex)) }.inOrder()
 }
 
+/** One number of the timer, at most what a shared interval program may hold. */
 @Composable
 private fun TimerSettingRow(
     label: String,
@@ -471,6 +476,7 @@ private fun TimerSettingRow(
     suffix: String,
     step: Int = 5,
     min: Int = 0,
+    max: Int = MAX_NUMERIC_VALUE,
 ) {
     val large = isLargeFontScale()
     val labelText: @Composable (Modifier) -> Unit = { modifier ->
@@ -482,7 +488,7 @@ private fun TimerSettingRow(
         )
     }
     val stepper: @Composable (Modifier) -> Unit = { modifier ->
-        NumberStepper(value = value, onValueChange = onValueChange, unit = suffix, modifier = modifier, step = step, min = min)
+        NumberStepper(value = value, onValueChange = onValueChange, unit = suffix, modifier = modifier, step = step, min = min, max = max)
     }
     // At large text the label goes above the stepper, so neither is squeezed or clipped.
     if (large) {

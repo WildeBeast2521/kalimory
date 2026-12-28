@@ -43,6 +43,7 @@ import io.github.gonbei774.calisthenicsmemory.viewmodel.BackupResult
 import io.github.gonbei774.calisthenicsmemory.viewmodel.CsvImportReport
 import io.github.gonbei774.calisthenicsmemory.viewmodel.BodyWeightPreview
 import io.github.gonbei774.calisthenicsmemory.viewmodel.CsvType
+import io.github.gonbei774.calisthenicsmemory.viewmodel.ForeignWorkoutCsv
 import io.github.gonbei774.calisthenicsmemory.viewmodel.parseCsvRecords
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -65,7 +66,7 @@ private fun rememberCsvExportLauncher(
         if (uri != null) scope.launch {
             onLoading(true)
             try {
-                export { text -> BackupFileIo.writeUtf8({ context.contentResolver.openOutputStream(uri) }, text) }
+                export { text -> BackupFileIo.writeUtf8({ context.contentResolver.openOutputStream(uri, "wt") }, text) }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -76,6 +77,9 @@ private fun rememberCsvExportLauncher(
         }
     }
 }
+
+/** Some file providers name a CSV file plain text, an Excel file or nothing in particular; the content decides what it is. */
+private val CSV_MIME_TYPES = arrayOf("text/*", "application/csv", "application/vnd.ms-excel", "application/octet-stream")
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -90,9 +94,7 @@ fun CsvDataManagementScreen(
     var showCsvImportPreview by remember { mutableStateOf(false) }
     // What a body weight file would add, for its preview; null for the other kinds of file.
     var bodyWeightPreview by remember { mutableStateOf<BodyWeightPreview?>(null) }
-    var csvImportType by remember { mutableStateOf<CsvType?>(null) }
     var csvImportDataCount by remember { mutableIntStateOf(0) }
-    var pendingCsvString by remember { mutableStateOf<String?>(null) }
     var csvFileName by remember { mutableStateOf<String?>(null) }
     var showImportResult by remember { mutableStateOf(false) }
     var importReport by remember { mutableStateOf<CsvImportReport?>(null) }
@@ -131,15 +133,15 @@ fun CsvDataManagementScreen(
 
                             if (detectedType != null) {
                                 val records = parseCsvRecords(csvData)
-                                val dataCount = if (records.size > 1) records.size - 1 else 0
+                                // Another app's file also holds rows that are not sets, such as rest timers.
+                                val dataCount = ForeignWorkoutCsv.parse(csvData)?.sets?.size ?: (records.size - 1).coerceAtLeast(0)
                                 val weightPreview = if (detectedType == CsvType.BODY_WEIGHTS) viewModel.previewBodyWeights(csvData) else null
 
                                 withContext(Dispatchers.Main) {
                                     bodyWeightPreview = weightPreview
-                                    csvImportType = detectedType
                                     csvFileName = fileName
                                     csvImportDataCount = dataCount
-                                    pendingCsvString = csvData
+                                    viewModel.pendingCsvImport = detectedType to csvData
                                     showCsvImportPreview = true
                                 }
                             } else {
@@ -177,11 +179,12 @@ fun CsvDataManagementScreen(
                             is BackupResult.Success -> result.value
                             is BackupResult.Failure -> throw IOException(result.message, result.cause)
                         }
-                        BackupFileIo.writeUtf8(
-                            openStream = { context.contentResolver.openOutputStream(uri) },
-                            value = exported.json
+                        BackupFileIo.writeAndVerify(
+                            openOutput = { context.contentResolver.openOutputStream(uri, "wt") },
+                            openInput = { context.contentResolver.openInputStream(uri) },
+                            value = exported.json,
+                            isRestorable = { viewModel.parseBackupData(it) is BackupResult.Success },
                         )
-                        true
                     }
                 } catch (e: CancellationException) {
                     throw e
@@ -199,8 +202,8 @@ fun CsvDataManagementScreen(
                 }
 
                 try {
-                    pendingCsvString?.let { csvData ->
-                        val report = executeCsvImport(viewModel, csvData, csvImportType)
+                    viewModel.pendingCsvImport?.let { (type, csvData) ->
+                        val report = executeCsvImport(viewModel, csvData, type)
                         withContext(Dispatchers.Main) {
                             if (report != null) {
                                 importReport = report
@@ -213,7 +216,7 @@ fun CsvDataManagementScreen(
                 } finally {
                     withContext(Dispatchers.Main) {
                         isLoading = false
-                        pendingCsvString = null
+                        viewModel.pendingCsvImport = null
                     }
                 }
             }
@@ -254,7 +257,7 @@ fun CsvDataManagementScreen(
                         title = stringResource(R.string.csv_import),
                         description = stringResource(R.string.csv_import_description),
                         icon = AppIcons.Download,
-                        onClick = { if (!isLoading) csvImportLauncher.launch(arrayOf("text/csv", "text/comma-separated-values")) },
+                        onClick = { if (!isLoading) csvImportLauncher.launch(CSV_MIME_TYPES) },
                     )
                 }
             }
@@ -485,7 +488,7 @@ fun CsvDataManagementScreen(
         AlertDialog(
             onDismissRequest = {
                 showCsvImportPreview = false
-                pendingCsvString = null
+                viewModel.pendingCsvImport = null
                 bodyWeightPreview = null
             },
             title = {
@@ -542,7 +545,7 @@ fun CsvDataManagementScreen(
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                                 Text(
-                                    text = getCsvTypeLocalizedString(csvImportType),
+                                    text = getCsvTypeLocalizedString(viewModel.pendingCsvImport?.first),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.primary,
                                     fontWeight = FontWeight.Bold
@@ -602,7 +605,7 @@ fun CsvDataManagementScreen(
             dismissButton = {
                 KalOutlinedButton(stringResource(R.string.cancel), {
                         showCsvImportPreview = false
-                        pendingCsvString = null
+                        viewModel.pendingCsvImport = null
                         bodyWeightPreview = null
                     })
             }
@@ -819,7 +822,8 @@ fun CsvDataManagementScreen(
         )
     }
 
-    if (showBackupConfirmation) {
+    // Without a file (the app was closed meanwhile) there is nothing to confirm.
+    if (showBackupConfirmation && viewModel.pendingCsvImport != null) {
         AlertDialog(
             onDismissRequest = {
                 showBackupConfirmation = false
@@ -853,11 +857,11 @@ fun CsvDataManagementScreen(
 
                     KalOutlinedButton(stringResource(R.string.skip_and_continue), {
                             showBackupConfirmation = false
-                            pendingCsvString?.let { csvData ->
+                            viewModel.pendingCsvImport?.let { (type, csvData) ->
                                 scope.launch {
                                     isLoading = true
                                     try {
-                                        val report = executeCsvImport(viewModel, csvData, csvImportType)
+                                        val report = executeCsvImport(viewModel, csvData, type)
                                         withContext(Dispatchers.Main) {
                                             if (report != null) {
                                                 importReport = report
@@ -868,7 +872,7 @@ fun CsvDataManagementScreen(
                                         Log.e("CsvDataManagementScreen", "CSV import error", e)
                                     } finally {
                                         isLoading = false
-                                        pendingCsvString = null
+                                        viewModel.pendingCsvImport = null
                                     }
                                 }
                             }
@@ -881,7 +885,7 @@ fun CsvDataManagementScreen(
             dismissButton = {
                 KalOutlinedButton(stringResource(R.string.cancel), {
                         showBackupConfirmation = false
-                        pendingCsvString = null
+                        viewModel.pendingCsvImport = null
                     })
             }
         )

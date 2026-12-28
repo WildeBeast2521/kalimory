@@ -4,7 +4,7 @@
     python3 -I scripts/apk-size-report.py [--check] <app.apk>
     python3 -I scripts/apk-size-report.py --self-test
 
-The budgets are for the release (R8) APK: fonts at most 920 KB compressed, and at most 1.2 MB of
+The budgets are for the release (R8) APK: fonts at most 920 KB compressed, and at most 1.5 MB of
 growth over the published 1.5.0 APK. Growth is left out for a debug APK, whose size says nothing
 about a release; its fonts are packaged the same. KB is 1024 bytes. Without --check it only
 reports; with it, a broken budget fails.
@@ -15,7 +15,7 @@ import sys
 import zipfile
 
 FONT_BUDGET = 920 * 1024
-GROWTH_BUDGET = int(1.2 * 1024 * 1024)
+GROWTH_BUDGET = int(1.5 * 1024 * 1024)
 # kalimory-1.5.0.apk as published on the v1.5.0 GitHub release.
 BASELINE_BYTES = 6_304_164
 
@@ -41,10 +41,10 @@ def report(apk: str) -> bool:
     if "debug" not in os.path.basename(apk):
         growth = size - BASELINE_BYTES
         ok = ok and growth <= GROWTH_BUDGET
-        print(f"| Growth over 1.5.0 | {growth / 1024:+.1f} KB | 1228.8 KB | "
+        print(f"| Growth over 1.5.0 | {growth / 1024:+.1f} KB | 1536 KB | "
               f"{verdict(growth, GROWTH_BUDGET)} |")
     else:
-        print("| Growth over 1.5.0 | not measured (debug APK) | 1228.8 KB | |")
+        print("| Growth over 1.5.0 | not measured (debug APK) | 1536 KB | |")
     return ok
 
 

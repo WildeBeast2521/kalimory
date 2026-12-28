@@ -311,6 +311,18 @@ class BackupService(
                 true -> Unit
             }
         }
+        // An entry's further items; its first is the one the entry itself names, checked above.
+        val todoTargets = data.todoTasks.associate { it.id to (it.type to it.referenceId) }
+        data.todoItems.filter { todoTargets[it.todoTaskId] != it.type to it.referenceId }.forEach {
+            when (TodoTask(it.id, it.type, it.referenceId, it.sortOrder).hasTarget(exerciseIds, groupIds, programIds, intervalProgramIds)) {
+                null -> anomalies += BackupAnomaly(BackupAnomalyKind.TODO_UNKNOWN_TYPE, it.todoTaskId, "Todo item ${it.id} has unknown type ${it.type}")
+                false -> anomalies += BackupAnomaly(
+                    BackupAnomalyKind.TODO_MISSING_TARGET, it.todoTaskId,
+                    "Todo item ${it.id} references missing ${it.type.lowercase()} ${it.referenceId}",
+                )
+                true -> Unit
+            }
+        }
         data.exercises.forEach {
             if (it.catalogId != null && Catalogue.step(it.catalogId) == null) {
                 anomalies += BackupAnomaly(BackupAnomalyKind.UNKNOWN_CATALOGUE_ID, it.id, "Exercise ${it.id} links to unknown catalogue step ${it.catalogId}")

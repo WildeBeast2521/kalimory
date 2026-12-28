@@ -88,6 +88,9 @@ interface BackupDao {
     )
     suspend fun userRowCount(): Int
 
+    @Query("SELECT EXISTS(SELECT 1 FROM training_records) OR EXISTS(SELECT 1 FROM workout_sessions)")
+    suspend fun hasWorkouts(): Boolean
+
     @Query("SELECT * FROM body_weights ORDER BY date")
     suspend fun bodyWeights(): List<BodyWeight>
 

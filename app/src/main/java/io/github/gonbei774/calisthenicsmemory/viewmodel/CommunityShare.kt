@@ -113,11 +113,13 @@ data class CommunityShareImportReport(
 // ===== Validation =====
 
 private const val CURRENT_FORMAT_VERSION = 1
-private const val MAX_NAME_LENGTH = 100
-private const val MAX_NUMERIC_VALUE = 999
+internal const val MAX_NAME_LENGTH = 100
+internal const val MAX_NUMERIC_VALUE = 999
 // Targets and rests go as far as the app lets them be set.
-private const val MAX_TARGET_VALUE = 9999
-private const val MAX_REST_SECONDS = 3600
+internal const val MAX_TARGET_VALUE = 9999
+internal const val MAX_REST_SECONDS = 3600
+// What a loop can hold in the editor: 99 rounds of 99 sets. More would only stall the screens that plan each set.
+private const val MAX_SETS_IN_LOOP = 99 * 99
 private val VALID_EXERCISE_TYPES = setOf("Dynamic", "Isometric")
 private val VALID_LATERALITY = setOf("Bilateral", "Unilateral")
 internal const val MAX_CATALOG_ID_LENGTH = 64
@@ -255,6 +257,10 @@ fun validateCommunityShareContent(data: CommunityShareData): List<ImportIssue> {
             if (pe.intervalSeconds < 0 || pe.intervalSeconds > MAX_REST_SECONDS) {
                 errors.add(ImportIssue(R.string.share_issue_range, listOf("programs[$pIndex].exercises[$eIndex]", "intervalSeconds", 0, MAX_REST_SECONDS)))
             }
+            val rounds = program.loops.find { it.id == pe.loopId }?.rounds ?: 1
+            if (pe.sets.toLong() * rounds > MAX_SETS_IN_LOOP) {
+                errors.add(ImportIssue(R.string.share_issue_range, listOf("programs[$pIndex].exercises[$eIndex]", "sets × rounds", 1, MAX_SETS_IN_LOOP)))
+            }
             pe.loopId?.let { lid ->
                 if (lid !in loopIds) {
                     errors.add(ImportIssue(R.string.share_issue_unknown_loop, listOf("programs[$pIndex].exercises[$eIndex]", "$lid")))
@@ -278,14 +284,14 @@ fun validateCommunityShareContent(data: CommunityShareData): List<ImportIssue> {
         if (interval.workSeconds <= 0 || interval.workSeconds > MAX_NUMERIC_VALUE) {
             errors.add(ImportIssue(R.string.share_issue_range, listOf("intervalPrograms[$iIndex]", "workSeconds", 1, MAX_NUMERIC_VALUE)))
         }
-        if (interval.restSeconds < 0 || interval.restSeconds > MAX_NUMERIC_VALUE) {
-            errors.add(ImportIssue(R.string.share_issue_range, listOf("intervalPrograms[$iIndex]", "restSeconds", 0, MAX_NUMERIC_VALUE)))
+        if (interval.restSeconds < 0 || interval.restSeconds > MAX_REST_SECONDS) {
+            errors.add(ImportIssue(R.string.share_issue_range, listOf("intervalPrograms[$iIndex]", "restSeconds", 0, MAX_REST_SECONDS)))
         }
         if (interval.rounds <= 0 || interval.rounds > MAX_NUMERIC_VALUE) {
             errors.add(ImportIssue(R.string.share_issue_range, listOf("intervalPrograms[$iIndex]", "rounds", 1, MAX_NUMERIC_VALUE)))
         }
-        if (interval.roundRestSeconds < 0 || interval.roundRestSeconds > MAX_NUMERIC_VALUE) {
-            errors.add(ImportIssue(R.string.share_issue_range, listOf("intervalPrograms[$iIndex]", "roundRestSeconds", 0, MAX_NUMERIC_VALUE)))
+        if (interval.roundRestSeconds < 0 || interval.roundRestSeconds > MAX_REST_SECONDS) {
+            errors.add(ImportIssue(R.string.share_issue_range, listOf("intervalPrograms[$iIndex]", "roundRestSeconds", 0, MAX_REST_SECONDS)))
         }
 
         // Interval exercises.

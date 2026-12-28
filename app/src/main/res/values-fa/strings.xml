@@ -380,7 +380,7 @@
     <string name="body_weight_kg_label">وزن (کیلوگرم)</string>
     <string name="body_weight_date_label">تاریخ</string>
     <string name="body_weight_date_exists">برای این تاریخ وزنی ثبت شده است؛ با ذخیره، تغییر می‌کند</string>
-    <string name="body_weight_range">وزنی از ۱ تا ۵۰۰ کیلوگرم وارد کنید</string>
+    <string name="body_weight_range">وزنی از 1 تا 500 کیلوگرم وارد کنید</string>
     <string name="body_weight_share">سهم وزن بدن</string>
     <string name="body_weight_share_description">هر تکرار این سهم از وزن بدن شما در آن روز را، به‌علاوهٔ وزنهٔ اضافه، در حجم حساب می‌کند. برای حساب کردن فقط وزنهٔ اضافه، خالی بگذارید.</string>
     <string name="body_weight_not_counted">روزهای پیش از اولین وزن بدن شما که حساب نمی‌شوند: %1$d</string>
@@ -543,6 +543,8 @@
     <string name="nav_save_and_exit">ذخیره و خروج</string>
     <string name="nav_save_overwrite_title">تمرین ذخیره‌شده جایگزین شود؟</string>
     <string name="nav_save_overwrite_message">هر بار فقط یک تمرین را می‌توان ذخیره کرد. تمرین ذخیره‌شدهٔ قبلی جایگزین می‌شود.</string>
+    <string name="interrupted_replace_title">تمرین ناتمام کنار گذاشته شود؟</string>
+    <string name="interrupted_replace_message">تمرین دیگری ناتمام مانده است. با ادامهٔ این تمرین، آن حذف می‌شود.</string>
     <string name="nav_discard">صرف‌نظر</string>
     <string name="nav_resume">ادامه</string>
     <string name="nav_skipped">ردشده</string>
@@ -1122,6 +1124,7 @@
     <string name="csv_issue_date">سطر %1$d: تاریخ «%2$s» نامعتبر است (از شکل \u200E2026\u201110\u201108 استفاده کنید)</string>
     <string name="csv_issue_time">سطر %1$d: ساعت «%2$s» نامعتبر است (از شکل 07:30 استفاده کنید)</string>
     <string name="csv_issue_number">سطر %1$d: یکی از مقدارها عدد صحیح نیست</string>
+    <string name="csv_issue_range">سطر %1$d: %2$s باید از %3$d تا %4$d باشد</string>
     <string name="csv_issue_negative">سطر %1$d: یکی از مقدارها منفی است</string>
     <string name="csv_issue_warmup">سطر %1$d: مقدار warmUp «%2$s» نامعتبر است (باید true یا false باشد)</string>
     <string name="csv_issue_effort">سطر %1$d: مقدار effortLeft «%2$s» نامعتبر است (باید از 0 تا %3$d باشد)</string>
@@ -1280,8 +1283,6 @@
     <string name="workout_skip_rest">رد کردن استراحت</string>
     <string name="workout_finish">پایان</string>
     <string name="summary_share">هم‌رسانی</string>
-    <string name="workout_change_next">بعدی</string>
-    <string name="workout_start_named">شروع %1$s</string>
     <string name="today_all_done">آفرین. خوب استراحت کنید.</string>
     <string name="library_group_training">تمرین شما</string>
     <string name="library_group_discover">کشف</string>

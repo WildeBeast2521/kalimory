@@ -4,6 +4,8 @@ import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySet
 import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySource
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import io.github.gonbei774.calisthenicsmemory.data.isPlain
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class BeatenBestTest {
@@ -18,4 +20,11 @@ class BeatenBestTest {
 
     @Test
     fun aFirstSessionBeatsNothing() = assertNull(beatenBest(history, 2L, listOf(5), 8))
+
+    @Test
+    fun anEarlierWarmUpHidesNoRecord() =
+        assertEquals(10, beatenBest(history + history[0].copy(valueRight = 12, warmUp = true), 1L, emptyList(), 11))
+
+    @Test
+    fun aTypedZeroIsNoLoad() = assertTrue(WorkoutSet(setNumber = 1, side = null, targetValue = 5, weightG = 0).isPlain)
 }

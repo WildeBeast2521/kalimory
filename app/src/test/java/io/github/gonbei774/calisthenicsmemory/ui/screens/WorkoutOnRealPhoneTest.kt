@@ -356,7 +356,7 @@ class WorkoutOnRealPhoneTest(private val width: Int, private val height: Int, pr
         val d = compose.density.density
         val measured = bounds("dialRing")?.let { it.height / d }
         // The numeral's line is 1.17 times its type size.
-        val counted = compose.onAllNodesWithContentDescription("12").fetchSemanticsNodes().firstOrNull()?.boundsInRoot
+        val counted = compose.onAllNodesWithContentDescription(if (name.endsWith("counter")) "0" else "12").fetchSemanticsNodes().firstOrNull()?.boundsInRoot
         val type = (bounds("dialNumeral") ?: counted)?.let { it.height / d / 1.17f }
         return listOfNotNull(
             "$name: the ring is $measured dp, not $ring".takeIf { measured != null && measured < ring },
