@@ -12,7 +12,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Added
 
-- Sync profiles between devices through a shared folder and choose which version to use if both devices make changes. ([#490](https://github.com/WildeBeast2521/kalimory/pull/490))
+- Sync profiles between devices through a shared folder. ([#490](https://github.com/WildeBeast2521/kalimory/pull/490))
 
 ### Changed
 
