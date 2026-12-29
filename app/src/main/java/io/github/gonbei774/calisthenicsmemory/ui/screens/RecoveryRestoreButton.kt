@@ -1,6 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
-import io.github.gonbei774.calisthenicsmemory.ui.screens.SyncAwareAlertDialog
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalAlertDialog
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalDestructiveButton
 
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
@@ -70,7 +70,7 @@ fun RecoveryRestoreButton(modifier: Modifier = Modifier) {
     KalOutlinedButton(stringResource(R.string.recovery_restore_button), { confirming = true }, modifier = modifier.fillMaxWidth())
 
     if (confirming) {
-        SyncAwareAlertDialog(
+        KalAlertDialog(
             onDismissRequest = { confirming = false },
             title = { Text(stringResource(R.string.recovery_restore_title)) },
             text = { Text(stringResource(R.string.recovery_restore_message)) },
@@ -85,12 +85,12 @@ fun RecoveryRestoreButton(modifier: Modifier = Modifier) {
     }
 
     when (val result = outcome) {
-        is RestoreOutcome.Refused -> SyncAwareAlertDialog(
+        is RestoreOutcome.Refused -> KalAlertDialog(
             onDismissRequest = { outcome = null },
             text = { Text(result.message) },
             confirmButton = { KalButton(stringResource(R.string.ok), { outcome = null }) },
         )
-        is RestoreOutcome.Restart -> SyncAwareAlertDialog(
+        is RestoreOutcome.Restart -> KalAlertDialog(
             onDismissRequest = {},
             text = { Text(result.message ?: stringResource(R.string.recovery_restore_done)) },
             confirmButton = { KalButton(stringResource(R.string.ok), { restartApp(context) }) },

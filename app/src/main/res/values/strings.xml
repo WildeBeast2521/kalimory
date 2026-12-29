@@ -1381,7 +1381,7 @@
     <string name="profile_sync_check_now">Check for changes</string>
     <string name="profile_sync_restored">Restoring a backup turned off profile sync.</string>
     <string name="profile_sync_combine_title">Combine training data?</string>
-    <string name="profile_sync_combine_message">This device has %1$d workouts and the folder has %2$d. Combine training data to start syncing.</string>
+    <string name="profile_sync_combine_message">Workouts on this device: %1$d. Workouts in the folder: %2$d. Combine training data to start syncing.</string>
     <string name="profile_sync_combine">Combine</string>
     <string name="profile_sync_applied">Profile changes synced.</string>
     <string name="profile_sync_waiting">Waiting for files from another device.</string>

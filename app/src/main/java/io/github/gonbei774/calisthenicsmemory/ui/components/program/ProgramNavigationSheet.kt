@@ -1,6 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.program
 
-import io.github.gonbei774.calisthenicsmemory.ui.screens.SyncAwareDialog
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalDialog
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalIconButton
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalDestructiveButton
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalButton
@@ -75,7 +75,7 @@ fun ProgramNavigationSheet(
     val totalSets = session.sets.size
     val progress = if (totalSets > 0) completedSets.toFloat() / totalSets else 0f
 
-    SyncAwareDialog(
+    KalDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(
             usePlatformDefaultWidth = false,

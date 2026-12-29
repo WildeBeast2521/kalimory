@@ -14,6 +14,7 @@ import androidx.lifecycle.LifecycleRegistry
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.test.core.app.ApplicationProvider
 import io.github.gonbei774.calisthenicsmemory.R
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalAlertDialog
 import io.github.gonbei774.calisthenicsmemory.data.sync.FolderSync
 import io.github.gonbei774.calisthenicsmemory.data.sync.FolderSyncController
 import io.github.gonbei774.calisthenicsmemory.data.sync.SyncFolder
@@ -44,7 +45,7 @@ class FolderSyncEffectsTest {
             CompositionLocalProvider(LocalFolderSyncApplyGuard provides guard) {
                 BlockFolderSyncWhile { editor.value }
                 if (dialog.value) {
-                    SyncAwareAlertDialog(onDismissRequest = {}, title = { Text("Confirm") }, confirmButton = {})
+                    KalAlertDialog(onDismissRequest = {}, title = { Text("Confirm") }, confirmButton = {})
                 }
             }
         }

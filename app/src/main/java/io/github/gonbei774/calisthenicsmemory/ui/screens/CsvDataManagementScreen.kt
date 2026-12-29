@@ -1,6 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
-import io.github.gonbei774.calisthenicsmemory.ui.screens.SyncAwareAlertDialog
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalAlertDialog
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.activity.compose.ManagedActivityResultLauncher
@@ -281,7 +281,7 @@ fun CsvDataManagementScreen(
     }
 
     if (showCsvExportDialog) {
-        SyncAwareAlertDialog(
+        KalAlertDialog(
             onDismissRequest = { showCsvExportDialog = false },
             title = {
                 Text(
@@ -486,7 +486,7 @@ fun CsvDataManagementScreen(
     }
 
     if (showCsvImportPreview) {
-        SyncAwareAlertDialog(
+        KalAlertDialog(
             onDismissRequest = {
                 showCsvImportPreview = false
                 viewModel.pendingCsvImport = null
@@ -618,7 +618,7 @@ fun CsvDataManagementScreen(
         var showSkippedItems by remember { mutableStateOf(false) }
         var showErrors by remember { mutableStateOf(false) }
 
-        SyncAwareAlertDialog(
+        KalAlertDialog(
             onDismissRequest = {
                 showImportResult = false
                 importReport = null
@@ -825,7 +825,7 @@ fun CsvDataManagementScreen(
 
     // Without a file (the app was closed meanwhile) there is nothing to confirm.
     if (showBackupConfirmation && viewModel.pendingCsvImport != null) {
-        SyncAwareAlertDialog(
+        KalAlertDialog(
             onDismissRequest = {
                 showBackupConfirmation = false
             },

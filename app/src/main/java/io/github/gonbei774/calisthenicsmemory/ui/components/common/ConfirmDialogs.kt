@@ -1,6 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.common
 
-import io.github.gonbei774.calisthenicsmemory.ui.screens.SyncAwareAlertDialog
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalAlertDialog
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalDestructiveButton
 
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
@@ -23,7 +23,7 @@ fun ConfirmDeleteDialog(
     onDismiss: () -> Unit,
     confirmLabel: String = stringResource(R.string.delete),
 ) {
-    SyncAwareAlertDialog(
+    KalAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = { Text(message) },
@@ -37,7 +37,7 @@ fun ConfirmDeleteDialog(
 /** Leaving an editor with changes: Discard is the destructive choice, Keep editing the way back. */
 @Composable
 fun DiscardDialog(onDiscard: () -> Unit, onKeepEditing: () -> Unit) {
-    SyncAwareAlertDialog(
+    KalAlertDialog(
         onDismissRequest = onKeepEditing,
         title = { Text(stringResource(R.string.discard_changes_title)) },
         text = { Text(stringResource(R.string.discard_changes_message)) },

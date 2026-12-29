@@ -2,6 +2,7 @@
 
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalDialog
 import androidx.compose.runtime.saveable.rememberSaveable
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.expandedState
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentGap
@@ -92,7 +93,7 @@ internal fun AddItemsDialog(
     var chosen by rememberSaveable { mutableStateOf(AddKind.EXERCISES) }
     val kind = chosen
 
-    SyncAwareDialog(
+    KalDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)
     ) {

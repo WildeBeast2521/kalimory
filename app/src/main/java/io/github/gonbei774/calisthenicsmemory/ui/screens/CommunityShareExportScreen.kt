@@ -1,6 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
-import io.github.gonbei774.calisthenicsmemory.ui.screens.SyncAwareAlertDialog
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalAlertDialog
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import android.util.Log
@@ -278,7 +278,7 @@ fun CommunityShareExportScreen(
             .distinct()
             .size
 
-        SyncAwareAlertDialog(
+        KalAlertDialog(
             onDismissRequest = { if (!isExporting) showPreviewDialog = false },
             title = {
                 Text(

@@ -1,6 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
-import io.github.gonbei774.calisthenicsmemory.ui.screens.SyncAwareAlertDialog
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalAlertDialog
 import android.util.Log
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -369,7 +369,7 @@ fun BackupScreen(
 
     // Step 1: show what the file holds.
     if (showDataPreview) {
-        SyncAwareAlertDialog(
+        KalAlertDialog(
             onDismissRequest = {
                 showDataPreview = false
                 viewModel.pendingBackupImport = null
@@ -538,7 +538,7 @@ fun BackupScreen(
     // Step 2: the import warning.
     // Without a file (the app was closed meanwhile) there is nothing to confirm.
     if (showImportWarning && viewModel.pendingBackupImport != null) {
-        SyncAwareAlertDialog(
+        KalAlertDialog(
             onDismissRequest = {
                 showImportWarning = false
                 viewModel.pendingBackupImport = null

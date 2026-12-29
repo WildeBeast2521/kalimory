@@ -3,10 +3,8 @@ package io.github.gonbei774.calisthenicsmemory.ui.screens
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -16,6 +14,9 @@ import io.github.gonbei774.calisthenicsmemory.data.sync.FolderSyncController
 import io.github.gonbei774.calisthenicsmemory.data.sync.SyncOutcome
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingLinkRow
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingSwitchRow
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalAlertDialog
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalButton
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentGroup
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
 import kotlinx.coroutines.CoroutineScope
@@ -67,17 +68,18 @@ internal fun CombineSyncDialog(
     onAccept: () -> Unit,
     onDecline: () -> Unit,
 ) {
-    AlertDialog(
+    KalAlertDialog(
         onDismissRequest = onDecline,
+        blocksFolderSync = false,
         title = { Text(stringResource(R.string.profile_sync_combine_title)) },
         text = {
             Text(stringResource(R.string.profile_sync_combine_message, question.workoutsHere, question.workoutsInFolder))
         },
         confirmButton = {
-            TextButton(onClick = onAccept) { Text(stringResource(R.string.profile_sync_combine)) }
+            KalButton(stringResource(R.string.profile_sync_combine), onAccept)
         },
         dismissButton = {
-            TextButton(onClick = onDecline) { Text(stringResource(R.string.cancel)) }
+            KalOutlinedButton(stringResource(R.string.cancel), onDecline)
         },
     )
 }

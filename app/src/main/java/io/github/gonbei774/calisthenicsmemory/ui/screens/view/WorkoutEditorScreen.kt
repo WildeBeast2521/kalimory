@@ -1,8 +1,8 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.view
 
 import io.github.gonbei774.calisthenicsmemory.ui.screens.BlockFolderSyncWhile
-import io.github.gonbei774.calisthenicsmemory.ui.screens.SyncAwareDialog
-import io.github.gonbei774.calisthenicsmemory.ui.screens.SyncAwareAlertDialog
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalDialog
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalAlertDialog
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.PastDates
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.showUndo
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalSnackbarHost
@@ -166,7 +166,7 @@ fun WorkoutEditorScreen(ref: WorkoutRef, viewModel: TrainingViewModel, onClose: 
     }
 
     // Edge to edge like the main window, so the keyboard is applied once, by screenBottomInsets (#280).
-    SyncAwareDialog(onDismissRequest = { close() }, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+    KalDialog(onDismissRequest = { close() }, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         DialogSystemBars()
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             val current = state
@@ -221,7 +221,7 @@ fun WorkoutEditorScreen(ref: WorkoutRef, viewModel: TrainingViewModel, onClose: 
             )
         }
         message?.let { text ->
-            SyncAwareAlertDialog(
+            KalAlertDialog(
                 onDismissRequest = { message = null },
                 text = { Text(stringResource(text)) },
                 confirmButton = { KalButton(stringResource(R.string.ok), { message = null }) },
@@ -341,7 +341,7 @@ internal fun EditorContent(
     }
     if (pickTime) {
         val picker = rememberTimePickerState(initialHour = state.time.hour, initialMinute = state.time.minute, is24Hour = android.text.format.DateFormat.is24HourFormat(context))
-        SyncAwareAlertDialog(
+        KalAlertDialog(
             onDismissRequest = { pickTime = false },
             confirmButton = {
                 KalButton(stringResource(R.string.ok), {

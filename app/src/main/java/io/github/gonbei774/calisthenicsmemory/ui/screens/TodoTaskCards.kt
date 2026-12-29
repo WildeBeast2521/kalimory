@@ -2,7 +2,7 @@
 
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
-import io.github.gonbei774.calisthenicsmemory.ui.screens.SyncAwareAlertDialog
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalAlertDialog
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.expandedState
 import io.github.gonbei774.calisthenicsmemory.ui.navigation.startsWorkout
 import androidx.compose.foundation.layout.Column
@@ -126,7 +126,7 @@ internal fun TaskContent(
                     showStartButton = canStart,
                 )
                 if (showModeDialog) {
-                    SyncAwareAlertDialog(
+                    KalAlertDialog(
                         onDismissRequest = { showModeDialog = false },
                         title = {
                             Text(
@@ -426,7 +426,7 @@ private fun GroupTaskCard(
                             }
 
                             if (showModeDialog) {
-                                SyncAwareAlertDialog(
+                                KalAlertDialog(
                                     onDismissRequest = { showModeDialog = false },
                                     title = {
                                         Text(

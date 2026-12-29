@@ -1,6 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
-import io.github.gonbei774.calisthenicsmemory.ui.screens.SyncAwareDialog
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalDialog
 import androidx.compose.runtime.saveable.rememberSaveable
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.ConfirmDeleteDialog
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.jsonSaver
@@ -263,7 +263,7 @@ fun UnifiedAddDialog(
 
     // Drawn edge to edge like the main window, so the keyboard reaches it as an inset and is applied
     // once, by screenBottomInsets (#280), instead of the window sliding up under it.
-    SyncAwareDialog(
+    KalDialog(
         onDismissRequest = onClose,
         properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)
     ) {

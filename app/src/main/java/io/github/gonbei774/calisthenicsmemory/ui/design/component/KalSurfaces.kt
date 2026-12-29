@@ -1,6 +1,5 @@
 package io.github.gonbei774.calisthenicsmemory.ui.design.component
 
-import io.github.gonbei774.calisthenicsmemory.ui.screens.SyncAwareAlertDialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.remember
@@ -274,7 +273,7 @@ fun KalResumeDialog(
     onLeave: () -> Unit,
     message: @Composable () -> Unit,
 ) {
-    SyncAwareAlertDialog(
+    KalAlertDialog(
         onDismissRequest = onLeave,
         properties = DialogProperties(dismissOnClickOutside = false),
         title = { Text(title) },

@@ -1482,4 +1482,18 @@
         <item quantity="many">ستُقرأ %d مجموعة محفوظة بالنوع والجوانب الجديدة.</item>
         <item quantity="other">ستُقرأ %d مجموعة محفوظة بالنوع والجوانب الجديدة.</item>
     </plurals>
+    <string name="profile_sync_title">مزامنة الملف الشخصي</string>
+    <string name="profile_sync_description">زامن بيانات التدريب عبر مجلد مشترك.</string>
+    <string name="profile_sync_choose_folder">اختيار مجلد المزامنة</string>
+    <string name="profile_sync_check_now">التحقق من التغييرات</string>
+    <string name="profile_sync_restored">أوقفت استعادة النسخة الاحتياطية مزامنة الملف الشخصي.</string>
+    <string name="profile_sync_combine_title">هل تريد دمج بيانات التدريب؟</string>
+    <string name="profile_sync_combine_message">التمارين على هذا الجهاز: %1$d. التمارين في المجلد: %2$d. ادمج بيانات التدريب لبدء المزامنة.</string>
+    <string name="profile_sync_combine">دمج</string>
+    <string name="profile_sync_applied">تمت مزامنة تغييرات الملف الشخصي.</string>
+    <string name="profile_sync_waiting">في انتظار ملفات من جهاز آخر.</string>
+    <string name="profile_sync_update_this">حدّث Kalimory على هذا الجهاز لاستئناف المزامنة.</string>
+    <string name="profile_sync_update_other">حدّث Kalimory على الجهاز الآخر لاستئناف المزامنة.</string>
+    <string name="profile_sync_lost">مجلد المزامنة غير متاح. اختره مجددًا في النسخ الاحتياطي.</string>
+    <string name="profile_sync_failed">تعذرت مزامنة الملف الشخصي. تحقق من المجلد المشترك وحاول مجددًا.</string>
 </resources>

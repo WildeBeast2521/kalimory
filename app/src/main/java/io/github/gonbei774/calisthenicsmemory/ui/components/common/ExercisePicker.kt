@@ -1,6 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.common
 
-import io.github.gonbei774.calisthenicsmemory.ui.screens.SyncAwareDialog
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalDialog
 import io.github.gonbei774.calisthenicsmemory.ui.theme.enterStagger
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.foundation.layout.PaddingValues
@@ -83,7 +83,7 @@ fun ExercisePicker(
         }
     }
 
-    SyncAwareDialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+    KalDialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         DialogSystemBars()
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {

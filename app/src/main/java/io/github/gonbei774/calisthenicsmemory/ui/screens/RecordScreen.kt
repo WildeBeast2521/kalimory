@@ -1,7 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
 import io.github.gonbei774.calisthenicsmemory.ui.screens.BlockFolderSyncWhile
-import io.github.gonbei774.calisthenicsmemory.ui.screens.SyncAwareAlertDialog
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalAlertDialog
 import io.github.gonbei774.calisthenicsmemory.ui.screens.view.formatTime
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.PastDates
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.DiscardDialog
@@ -267,7 +267,7 @@ fun RecordScreen(
     }
     if (pickTime) {
         val picker = rememberTimePickerState(initialHour = time.hour, initialMinute = time.minute, is24Hour = android.text.format.DateFormat.is24HourFormat(context))
-        SyncAwareAlertDialog(
+        KalAlertDialog(
             onDismissRequest = { pickTime = false },
             confirmButton = {
                 KalButton(stringResource(R.string.ok), {
