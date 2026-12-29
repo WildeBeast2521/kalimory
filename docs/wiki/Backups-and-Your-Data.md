@@ -14,6 +14,18 @@ Settings › Your data › Full backup › Automatic backup is off until you tur
 
 Settings › Your data › Full backup › Restore backup replaces all your data. After you pick the file, the app shows what it holds. The next step warns that your current data will be deleted and offers Backup & continue, which saves a copy of it first. Saving one first is recommended.
 
+## Folder sync
+
+Settings › Your data › Full backup › Folder sync keeps the training on two or more devices the same, through a folder you choose. Kalimory does not go online: use an app such as Syncthing or Nextcloud to copy the folder between devices, and pick the same folder on each.
+
+1. Turn it on and choose the folder. Finish or discard a saved workout first.
+2. On the second device, do the same. If both already have workouts, Kalimory asks before combining them.
+3. Kalimory checks the folder when you open it and after you change something. Check for changes looks again.
+
+What you train, add, edit or delete travels both ways. If both devices changed the same thing, the later change is kept and Backup lists it for you to check. Training settings such as the weekly goal, rest and What I own are shared; language, theme and sounds stay on each device.
+
+Before synced changes replace anything, the app keeps a safety copy, listed under Safety copies. Restoring one, or any backup, turns sync off; turn it on again to rejoin. The files in the folder are not encrypted.
+
 ## CSV files
 
 Settings › Your data › CSV files exports and imports groups, exercises and records, for use in a spreadsheet. CSV import recognises the type of file by itself and adds to your data; it skips what is already there and never replaces anything.
