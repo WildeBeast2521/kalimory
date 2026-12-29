@@ -1,5 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.view
 
+import io.github.gonbei774.calisthenicsmemory.ui.screens.BlockFolderSyncWhile
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalAlertDialog
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalTonalButton
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.PastDates
 import androidx.compose.ui.platform.LocalContext
@@ -489,6 +491,7 @@ fun IntervalRecordEditDialog(
             selectableDates = PastDates(),
         )
 
+        BlockFolderSyncWhile()
         DatePickerDialog(
             onDismissRequest = { showDatePicker = false },
             confirmButton = {
@@ -525,7 +528,7 @@ fun IntervalRecordEditDialog(
             is24Hour = android.text.format.DateFormat.is24HourFormat(LocalContext.current)
         )
 
-        AlertDialog(
+        KalAlertDialog(
             onDismissRequest = { showTimePicker = false },
             confirmButton = {
                 KalButton(stringResource(R.string.ok), {

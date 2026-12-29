@@ -1,5 +1,8 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.view
 
+import io.github.gonbei774.calisthenicsmemory.ui.screens.BlockFolderSyncWhile
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalDialog
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalAlertDialog
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.PastDates
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.showUndo
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalSnackbarHost
@@ -33,7 +36,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
@@ -65,7 +67,6 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.data.WorkoutPreferences
@@ -165,7 +166,7 @@ fun WorkoutEditorScreen(ref: WorkoutRef, viewModel: TrainingViewModel, onClose: 
     }
 
     // Edge to edge like the main window, so the keyboard is applied once, by screenBottomInsets (#280).
-    Dialog(onDismissRequest = { close() }, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+    KalDialog(onDismissRequest = { close() }, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         DialogSystemBars()
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             val current = state
@@ -220,7 +221,7 @@ fun WorkoutEditorScreen(ref: WorkoutRef, viewModel: TrainingViewModel, onClose: 
             )
         }
         message?.let { text ->
-            AlertDialog(
+            KalAlertDialog(
                 onDismissRequest = { message = null },
                 text = { Text(stringResource(text)) },
                 confirmButton = { KalButton(stringResource(R.string.ok), { message = null }) },
@@ -323,6 +324,7 @@ internal fun EditorContent(
 
     if (pickDate) {
         val picker = rememberDatePickerState(initialSelectedDateMillis = state.date.toEpochDay() * 86_400_000, selectableDates = PastDates())
+        BlockFolderSyncWhile()
         DatePickerDialog(
             onDismissRequest = { pickDate = false },
             confirmButton = {
@@ -339,7 +341,7 @@ internal fun EditorContent(
     }
     if (pickTime) {
         val picker = rememberTimePickerState(initialHour = state.time.hour, initialMinute = state.time.minute, is24Hour = android.text.format.DateFormat.is24HourFormat(context))
-        AlertDialog(
+        KalAlertDialog(
             onDismissRequest = { pickTime = false },
             confirmButton = {
                 KalButton(stringResource(R.string.ok), {

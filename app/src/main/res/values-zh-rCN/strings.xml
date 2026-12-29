@@ -1333,4 +1333,18 @@
     <plurals name="exercise_reread_message">
         <item quantity="other">已保存的 %d 组将按新的类型和单双侧读取。</item>
     </plurals>
+    <string name="profile_sync_title">个人资料同步</string>
+    <string name="profile_sync_description">通过共享文件夹同步训练数据。</string>
+    <string name="profile_sync_choose_folder">选择同步文件夹</string>
+    <string name="profile_sync_check_now">检查更改</string>
+    <string name="profile_sync_restored">还原备份后，个人资料同步已关闭。</string>
+    <string name="profile_sync_combine_title">合并训练数据？</string>
+    <string name="profile_sync_combine_message">此设备上的训练次数：%1$d。文件夹中的训练次数：%2$d。合并训练数据即可开始同步。</string>
+    <string name="profile_sync_combine">合并</string>
+    <string name="profile_sync_applied">个人资料更改已同步。</string>
+    <string name="profile_sync_waiting">正在等待另一台设备的文件。</string>
+    <string name="profile_sync_update_this">更新此设备上的 Kalimory 以恢复同步。</string>
+    <string name="profile_sync_update_other">更新另一台设备上的 Kalimory 以恢复同步。</string>
+    <string name="profile_sync_lost">同步文件夹不可用。请在备份页面重新选择。</string>
+    <string name="profile_sync_failed">个人资料同步失败。请检查共享文件夹后重试。</string>
 </resources>

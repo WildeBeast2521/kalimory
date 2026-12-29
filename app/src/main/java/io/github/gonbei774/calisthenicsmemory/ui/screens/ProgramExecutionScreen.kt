@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalAlertDialog
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.Serializable
 import io.github.gonbei774.calisthenicsmemory.data.isPlain
@@ -550,7 +551,7 @@ fun ProgramExecutionScreen(
     }
 
     if (showSaveOverwriteDialog) {
-        AlertDialog(
+        KalAlertDialog(
             onDismissRequest = { showSaveOverwriteDialog = false },
             title = { Text(stringResource(R.string.nav_save_overwrite_title)) },
             text = { Text(stringResource(R.string.nav_save_overwrite_message)) },

@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalAlertDialog
 import io.github.gonbei774.calisthenicsmemory.ui.screens.view.formatTime
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.PastDates
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.DiscardDialog
@@ -251,6 +252,7 @@ fun RecordScreen(
     }
     if (pickDate) {
         val picker = rememberDatePickerState(initialSelectedDateMillis = date.toEpochDay() * 86_400_000, selectableDates = PastDates())
+        BlockFolderSyncWhile()
         DatePickerDialog(
             onDismissRequest = { pickDate = false },
             confirmButton = {
@@ -265,7 +267,7 @@ fun RecordScreen(
     }
     if (pickTime) {
         val picker = rememberTimePickerState(initialHour = time.hour, initialMinute = time.minute, is24Hour = android.text.format.DateFormat.is24HourFormat(context))
-        AlertDialog(
+        KalAlertDialog(
             onDismissRequest = { pickTime = false },
             confirmButton = {
                 KalButton(stringResource(R.string.ok), {
