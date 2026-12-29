@@ -17,8 +17,6 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Muscle
 import io.github.gonbei774.calisthenicsmemory.data.AppDatabase
-import io.github.gonbei774.calisthenicsmemory.data.sync.ProfileSync
-import io.github.gonbei774.calisthenicsmemory.data.sync.ProfileSyncVersion
 import io.github.gonbei774.calisthenicsmemory.data.ProgressionPreferences
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.CatalogueStep
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.CatalogueStepText
@@ -95,15 +93,6 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
     private val intervalProgramExerciseDao = database.intervalProgramExerciseDao()
     private val intervalRecordDao = database.intervalRecordDao()
     private val backupService = BackupService(database.backupDao())
-    internal val profileSync = ProfileSync(application, database)
-
-    internal suspend fun syncProfile(
-        selected: ProfileSyncVersion? = null,
-        reviewedHeads: Set<String> = emptySet(),
-    ) {
-        if (profileSync.sync(selected, reviewedHeads)) publishWidgetSnapshots()
-    }
-
     private val progressionPrefs = ProgressionPreferences(application)
     private val equipmentPrefs = EquipmentPreferences(application)
 

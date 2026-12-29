@@ -1335,22 +1335,4 @@
     <string name="settings_cue_test">テスト</string>
     <string name="program_loop_time_limit">ループの制限時間</string>
     <string name="program_loop_time_up">ループの制限時間に達しました</string>
-    <string name="profile_sync_title">フォルダーでプロフィールを同期</string>
-    <string name="profile_sync_description">各端末で同じフォルダーを選んでください。別のアプリがプロフィールのバックアップを端末間でコピーします。</string>
-    <string name="profile_sync_choose_folder">同期フォルダーを選択</string>
-    <string name="profile_sync_check_now">今すぐ同期を確認</string>
-    <string name="profile_sync_checking">フォルダーの確認を待っています。</string>
-    <string name="profile_sync_current">プロフィールはこの端末上のファイルと一致しています。</string>
-    <string name="profile_sync_workout">同期を再開するには、進行中のワークアウトを終了または破棄してください。</string>
-    <string name="profile_sync_waiting">一部のファイルがありません。フォルダーを同期するアプリの転送が終わるまでお待ちください。</string>
-    <string name="profile_sync_folder_unsupported">このフォルダーでは同期ファイルの作成や名前の変更ができません。別のフォルダーを選んでください。</string>
-    <string name="profile_sync_folder_lost">Kalimory はこのフォルダーにアクセスできません。もう一度選択してください。</string>
-    <string name="profile_sync_failed">同期できませんでした。フォルダーへのアクセスと両端末のアプリのバージョンを確認してください。</string>
-    <string name="profile_sync_review">競合したバージョンを確認</string>
-    <string name="profile_sync_notice">同期の競合</string>
-    <string name="profile_sync_notice_action">確認</string>
-    <string name="profile_sync_conflict">端末ごとに異なるバージョンが保存されています。使用するバージョンを選んでください。</string>
-    <string name="profile_sync_conflict_explanation">選んだバージョンが有効なプロフィールになります。各バージョンは復元可能な個別のバックアップとしてフォルダーに残ります。</string>
-    <string name="profile_sync_local_version">この端末 · %1$s</string>
-    <string name="profile_sync_use_version">選択したバージョンを使用</string>
 </resources>

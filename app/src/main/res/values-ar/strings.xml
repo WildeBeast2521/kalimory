@@ -1473,22 +1473,4 @@
     <string name="settings_cue_test">اختبار</string>
     <string name="program_loop_time_limit">الحد الزمني للجولة المتكررة</string>
     <string name="program_loop_time_up">انتهى وقت الجولة المتكررة</string>
-    <string name="profile_sync_title">مزامنة الملف الشخصي عبر مجلد</string>
-    <string name="profile_sync_description">اختر المجلد نفسه على كل جهاز. يتولى تطبيق آخر نسخ النسخ الاحتياطية للملف الشخصي بين الأجهزة.</string>
-    <string name="profile_sync_choose_folder">اختيار مجلد المزامنة</string>
-    <string name="profile_sync_check_now">التحقق من المزامنة الآن</string>
-    <string name="profile_sync_checking">في انتظار فحص المجلد.</string>
-    <string name="profile_sync_current">الملف الشخصي مطابق للملفات على هذا الجهاز.</string>
-    <string name="profile_sync_workout">أكمل التمرين المفتوح أو تجاهله لاستئناف المزامنة.</string>
-    <string name="profile_sync_waiting">بعض الملفات مفقودة. انتظر حتى ينتهي تطبيق المجلد من المزامنة.</string>
-    <string name="profile_sync_folder_unsupported">لا يدعم هذا المجلد إنشاء ملفات المزامنة أو إعادة تسميتها. اختر مجلدًا آخر.</string>
-    <string name="profile_sync_folder_lost">فقد Kalimory الوصول إلى هذا المجلد. اختره مرة أخرى.</string>
-    <string name="profile_sync_failed">تعذرت المزامنة. تحقق من الوصول إلى المجلد وإصدار التطبيق على كلا الجهازين.</string>
-    <string name="profile_sync_review">مراجعة الإصدارات المتعارضة</string>
-    <string name="profile_sync_notice">تعارض في المزامنة</string>
-    <string name="profile_sync_notice_action">مراجعة</string>
-    <string name="profile_sync_conflict">حفظت الأجهزة إصدارات مختلفة. اختر الإصدار الذي تريد استخدامه.</string>
-    <string name="profile_sync_conflict_explanation">يصبح الإصدار المحدد هو الملف الشخصي الحالي. تبقى جميع الإصدارات في المجلد كنسخ احتياطية مستقلة يمكن استعادتها.</string>
-    <string name="profile_sync_local_version">على هذا الجهاز · %1$s</string>
-    <string name="profile_sync_use_version">استخدام الإصدار المحدد</string>
 </resources>

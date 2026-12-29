@@ -10,10 +10,6 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ## [Unreleased]
 
-### Added
-
-- Sync profiles between devices through a shared folder. ([#490](https://github.com/WildeBeast2521/kalimory/pull/490))
-
 ### Changed
 
 - Workouts go on to the next exercise by themselves; only timed sets can wait for Start. ([#489](https://github.com/WildeBeast2521/kalimory/pull/489))

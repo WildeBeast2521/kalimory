@@ -3,7 +3,7 @@ package io.github.gonbei774.calisthenicsmemory
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ComposeTimeoutException
 import androidx.compose.ui.test.SemanticsNodeInteraction
-import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.SemanticsMatcher
@@ -52,7 +52,6 @@ import io.github.gonbei774.calisthenicsmemory.ui.screens.SingleSessionCheckpoint
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Rule
@@ -492,7 +491,7 @@ class UnifiedWorkoutFlowTest {
             }
             waitForText(exerciseName)
             rule.onNodeWithText(exerciseName).performClick()
-            typeTwoSetsOfThree(round)
+            typeTwoSetsOfThree()
         }
         rule.onNodeWithText(text(R.string.record_save_workout)).performClick()
 
@@ -505,17 +504,14 @@ class UnifiedWorkoutFlowTest {
     }
 
     /** Types 3 into both of the exercise's sets; it plans two, so its entry opens with two. */
-    private fun typeTwoSetsOfThree(exerciseIndex: Int = 0) {
+    private fun typeTwoSetsOfThree() {
         waitForText(text(R.string.record_save_workout))
-        val exercise = hasTestTag("record-exercise-$exerciseIndex")
-        rule.onNode(hasScrollAction()).performScrollToNode(exercise)
-        val fields = rule.onAllNodes(hasSetTextAction() and hasAnyAncestor(exercise))
-        // Set the values without opening the IME, which changes the visible LazyColumn fields.
-        for (index in 0..1) {
-            fields[index].performSemanticsAction(SemanticsActions.SetText) { setText ->
-                assertTrue(setText(AnnotatedString("3")))
-            }
-        }
+        // "Add exercise" closes the list, so the newest entry's two fields are then the last two on screen.
+        rule.onNode(hasScrollAction()).performScrollToNode(hasText(text(R.string.record_add_exercise)))
+        val fields = rule.onAllNodes(hasSetTextAction())
+        val count = fields.fetchSemanticsNodes().size
+        fields[count - 2].performTextInput("3")
+        fields[count - 1].performTextInput("3")
     }
 
     /** The button's own action: the keyboard opened by typing may cover where a touch would land. */

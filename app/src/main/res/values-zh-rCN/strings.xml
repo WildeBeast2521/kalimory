@@ -1329,22 +1329,4 @@
     <string name="settings_cue_test">测试</string>
     <string name="program_loop_time_limit">循环时限</string>
     <string name="program_loop_time_up">循环时间已到</string>
-    <string name="profile_sync_title">通过文件夹同步个人资料</string>
-    <string name="profile_sync_description">在每台设备上选择同一个文件夹。由其他应用在设备之间复制个人资料备份。</string>
-    <string name="profile_sync_choose_folder">选择同步文件夹</string>
-    <string name="profile_sync_check_now">立即检查同步</string>
-    <string name="profile_sync_checking">等待检查文件夹。</string>
-    <string name="profile_sync_current">个人资料与此设备上的文件一致。</string>
-    <string name="profile_sync_workout">结束或放弃当前训练后即可继续同步。</string>
-    <string name="profile_sync_waiting">部分文件尚未到达。请等待文件夹同步应用完成传输。</string>
-    <string name="profile_sync_folder_unsupported">此文件夹无法创建或重命名同步文件。请选择其他文件夹。</string>
-    <string name="profile_sync_folder_lost">Kalimory 已失去对此文件夹的访问权限。请重新选择。</string>
-    <string name="profile_sync_failed">无法同步。请检查文件夹访问权限和两台设备上的应用版本。</string>
-    <string name="profile_sync_review">查看冲突版本</string>
-    <string name="profile_sync_notice">同步冲突</string>
-    <string name="profile_sync_notice_action">查看</string>
-    <string name="profile_sync_conflict">各设备保存了不同版本。请选择要使用的版本。</string>
-    <string name="profile_sync_conflict_explanation">所选版本将成为当前个人资料。各版本会作为单独的可恢复备份保留在文件夹中。</string>
-    <string name="profile_sync_local_version">此设备上 · %1$s</string>
-    <string name="profile_sync_use_version">使用所选版本</string>
 </resources>

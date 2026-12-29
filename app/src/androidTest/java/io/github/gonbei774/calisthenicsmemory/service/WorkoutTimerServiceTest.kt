@@ -2,11 +2,9 @@ package io.github.gonbei774.calisthenicsmemory.service
 
 import android.app.Notification
 import android.app.NotificationManager
-import android.app.UiAutomation
 import android.content.ComponentName
 import android.content.ContextWrapper
 import android.content.Intent
-import android.os.Build
 import android.os.ParcelFileDescriptor
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -26,18 +24,9 @@ class WorkoutTimerServiceTest {
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
     private val context = instrumentation.targetContext
 
-    // Reading dumpsys only needs shell access. Avoid registering another accessibility service.
-    private val shellAutomation by lazy {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            instrumentation.getUiAutomation(UiAutomation.FLAG_DONT_USE_ACCESSIBILITY)
-        } else {
-            instrumentation.uiAutomation
-        }
-    }
-
     private fun wakeLockHeld(): Boolean {
         val output = ParcelFileDescriptor.AutoCloseInputStream(
-            shellAutomation.executeShellCommand("dumpsys power")
+            instrumentation.uiAutomation.executeShellCommand("dumpsys power")
         ).bufferedReader().use { it.readText() }
         // Only the list of held wake locks counts. Newer Android versions also print a log of
         // past acquire and release events, where the tag stays after it is released.

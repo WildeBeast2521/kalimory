@@ -1391,22 +1391,4 @@
     <string name="settings_cue_test">Проверить</string>
     <string name="program_loop_time_limit">Лимит времени цикла</string>
     <string name="program_loop_time_up">Время цикла истекло</string>
-    <string name="profile_sync_title">Синхронизация профиля через папку</string>
-    <string name="profile_sync_description">Выберите одну и ту же папку на каждом устройстве. Другое приложение копирует резервные копии профиля между устройствами.</string>
-    <string name="profile_sync_choose_folder">Выбрать папку синхронизации</string>
-    <string name="profile_sync_check_now">Проверить синхронизацию</string>
-    <string name="profile_sync_checking">Ожидание проверки папки.</string>
-    <string name="profile_sync_current">Профиль соответствует файлам на этом устройстве.</string>
-    <string name="profile_sync_workout">Завершите или отмените открытую тренировку, чтобы возобновить синхронизацию.</string>
-    <string name="profile_sync_waiting">Некоторые файлы отсутствуют. Дождитесь окончания синхронизации папки.</string>
-    <string name="profile_sync_folder_unsupported">Эта папка не позволяет создавать или переименовывать файлы синхронизации. Выберите другую папку.</string>
-    <string name="profile_sync_folder_lost">Kalimory потеряло доступ к папке. Выберите её снова.</string>
-    <string name="profile_sync_failed">Не удалось выполнить синхронизацию. Проверьте доступ к папке и версию приложения на обоих устройствах.</string>
-    <string name="profile_sync_review">Просмотреть конфликтующие версии</string>
-    <string name="profile_sync_notice">Конфликт синхронизации</string>
-    <string name="profile_sync_notice_action">Просмотреть</string>
-    <string name="profile_sync_conflict">На устройствах сохранены разные версии. Выберите нужную.</string>
-    <string name="profile_sync_conflict_explanation">Выбранная версия станет активным профилем. Все версии останутся в папке как отдельные резервные копии, которые можно восстановить.</string>
-    <string name="profile_sync_local_version">На этом устройстве · %1$s</string>
-    <string name="profile_sync_use_version">Использовать выбранную версию</string>
 </resources>
