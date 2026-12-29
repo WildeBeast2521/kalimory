@@ -39,7 +39,6 @@ import io.github.gonbei774.calisthenicsmemory.R
 import androidx.compose.foundation.layout.Arrangement
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.isLargeFontScale
 import androidx.compose.ui.unit.dp
-import io.github.gonbei774.calisthenicsmemory.data.Exercise
 import io.github.gonbei774.calisthenicsmemory.data.IntervalRecord
 import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySet
 import io.github.gonbei774.calisthenicsmemory.data.v2.WorkoutRef
@@ -137,10 +136,12 @@ fun ViewScreen(
     }
     val coroutineScope = rememberCoroutineScope()
 
-    var selectedExerciseFilter by remember { mutableStateOf<Exercise?>(null) }
-    var selectedPeriod by remember { mutableStateOf<Period?>(Period.OneWeek) }
+    // By id, so it survives a recreation; the exercise itself follows once the list has loaded.
+    var filterId by rememberSaveable { mutableStateOf<Long?>(null) }
+    val selectedExerciseFilter = exercises.firstOrNull { it.id == filterId }
+    var selectedPeriod by rememberSaveable { mutableStateOf<Period?>(Period.OneWeek) }
     // The week suits the calendar; the graph starts on a month unless the person has picked a period.
-    var periodChosen by remember { mutableStateOf(false) }
+    var periodChosen by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(pagerState.currentPage) {
         if (!periodChosen && pagerState.currentPage == 2) selectedPeriod = Period.OneMonth
     }
@@ -156,7 +157,7 @@ fun ViewScreen(
     LaunchedEffect(focusExerciseId, exercises) {
         if (focusExerciseId != null) {
             exercises.firstOrNull { it.id == focusExerciseId }?.let {
-                selectedExerciseFilter = it
+                filterId = it.id
                 onFocusExerciseShown()
             }
         }
@@ -165,7 +166,9 @@ fun ViewScreen(
     var showDeleteDialog by remember { mutableStateOf<SessionInfo?>(null) }
     var editingWorkout by rememberSaveable(stateSaver = jsonSaver()) { mutableStateOf<WorkoutRef?>(null) }
     var showIntervalDeleteDialog by remember { mutableStateOf<RecordItem.Interval?>(null) }
-    var showIntervalEditDialog by remember { mutableStateOf<RecordItem.Interval?>(null) }
+    // The record being edited, by store and id, so the dialog and what was typed in it survive a recreation.
+    var editedInterval by rememberSaveable { mutableStateOf<String?>(null) }
+    fun key(v2SessionId: Long?, recordId: Long) = v2SessionId?.let { "v$it" } ?: "l$recordId"
 
     val sessions = remember(records, exercises) { historyCards(records) }
 
@@ -301,7 +304,7 @@ fun ViewScreen(
                     if (selectedExerciseFilter != null) {
                         FilterChip(
                             selected = true,
-                            onClick = { selectedExerciseFilter = null },
+                            onClick = { filterId = null },
                             label = {
                                 Row(
                                     horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -360,7 +363,7 @@ fun ViewScreen(
                             exercises = exercises,
                             onExerciseClick = { exercise ->
                                 // A tapped exercise opens its workouts in the list.
-                                selectedExerciseFilter = exercise
+                                filterId = exercise.id
                                 // The tapped day can lie before the chosen period.
                                 selectedPeriod = null
                                 periodChosen = true
@@ -384,7 +387,7 @@ fun ViewScreen(
                                 periodChosen = true
                             },
                             onExerciseClick = { exercise ->
-                                selectedExerciseFilter = exercise
+                                filterId = exercise.id
                             },
                             onSessionLongPress = { session ->
                                 editingWorkout = session.workoutRef()
@@ -393,7 +396,7 @@ fun ViewScreen(
                                 showDeleteDialog = session
                             },
                             onIntervalEditClick = { record ->
-                                showIntervalEditDialog = record
+                                editedInterval = key(record.v2SessionId, record.record.id)
                             },
                             onIntervalDeleteClick = { record ->
                                 showIntervalDeleteDialog = record
@@ -452,11 +455,11 @@ fun ViewScreen(
                 hierarchicalData = hierarchicalData,
                 selectedExercise = selectedExerciseFilter,
                 onExerciseSelected = { exercise ->
-                    selectedExerciseFilter = exercise
+                    filterId = exercise?.id
                     showFilterBottomSheet = false
                 },
                 onClearFilter = {
-                    selectedExerciseFilter = null
+                    filterId = null
                     showFilterBottomSheet = false
                 }
             )
@@ -480,10 +483,10 @@ fun ViewScreen(
     }
 
     // Interval edit dialog
-    showIntervalEditDialog?.let { item ->
+    intervalRecords.firstOrNull { key(it.v2SessionId, it.record.id) == editedInterval }?.let { item ->
         IntervalRecordEditDialog(
             record = item.record,
-            onDismiss = { showIntervalEditDialog = null },
+            onDismiss = { editedInterval = null },
             onConfirm = { updatedRecord ->
                 val sessionId = item.v2SessionId
                 if (sessionId != null) {
@@ -491,7 +494,7 @@ fun ViewScreen(
                 } else {
                     viewModel.updateIntervalRecordAsync(updatedRecord)
                 }
-                showIntervalEditDialog = null
+                editedInterval = null
             }
         )
     }

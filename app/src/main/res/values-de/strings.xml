@@ -1364,4 +1364,9 @@
     <string name="settings_cue_test">Testen</string>
     <string name="program_loop_time_limit">Zeitlimit für die Schleife</string>
     <string name="program_loop_time_up">Zeitlimit erreicht</string>
+    <string name="exercise_reread_title">Gespeicherte Sätze anders lesen?</string>
+    <plurals name="exercise_reread_message">
+        <item quantity="one">%d gespeicherter Satz wird mit der neuen Art und Seitigkeit gelesen.</item>
+        <item quantity="other">%d gespeicherte Sätze werden mit der neuen Art und Seitigkeit gelesen.</item>
+    </plurals>
 </resources>

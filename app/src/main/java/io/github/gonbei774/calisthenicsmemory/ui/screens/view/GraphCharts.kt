@@ -130,25 +130,27 @@ internal fun DayChart(
             add(ChartKey(leftShort, cs.primary, ChartInk.Dashed))
         }
     }
-    val summary = chartSummary(data.map { it.date }, data.map { it.value })
+    val summary = chartSummary(data.map { it.date }, data.map { it.value ?: it.valueLeft ?: 0f })
 
-    ChartCard(title, latestText(data.maxByOrNull { it.date }?.let { format(it.value) to it.date }), keys) {
+    ChartCard(title, latestText(data.maxByOrNull { it.date }?.let { format(it.value ?: it.valueLeft ?: 0f) to it.date }), keys) {
         if (data.isEmpty()) { NoChartData(emptyHint); return@ChartCard }
 
         val dates = data.mapNotNull { runCatching { LocalDate.parse(it.date) }.getOrNull() }
         val axis = remember(dates, period, today, firstDay, allRecordsDateRange) {
             DayAxis(period?.startDate(today, firstDay) ?: allRecordsDateRange?.first ?: dates.minOrNull() ?: today.minusDays(30), today, period)
         }
-        val labels = scale(maxOf(allTimeMax, data.maxOf { maxOf(it.value, it.valueLeft ?: 0f) }))
+        val labels = scale(maxOf(allTimeMax, data.maxOf { maxOf(it.value ?: 0f, it.valueLeft ?: 0f) }))
         val top = labels.last().coerceAtLeast(1f)
 
         var best = bestBefore(data, all)
         val main = data.mapNotNull { point ->
-            val isBest = marksBests && best?.let { point.value > it } == true
-            best = maxOf(best ?: point.value, point.value)
+            // A day with only the left side done has no point on the right side's line.
+            val done = point.value ?: return@mapNotNull null
+            val isBest = marksBests && best?.let { done > it } == true
+            best = maxOf(best ?: done, done)
             val at = axis.at(point.date) ?: return@mapNotNull null
-            val value = point.valueLeft?.let { "$rightShort ${format(point.value)} / $leftShort ${format(it)}" } ?: format(point.value)
-            ChartPoint(at, point.value / top, "$value · ${axisDate(LocalDate.parse(point.date))}", if (isBest) ChartMark.Best else ChartMark.Dot)
+            val value = point.valueLeft?.let { "$rightShort ${format(done)} / $leftShort ${format(it)}" } ?: format(done)
+            ChartPoint(at, done / top, "$value · ${axisDate(LocalDate.parse(point.date))}", if (isBest) ChartMark.Best else ChartMark.Dot)
         }
         val left = data.mapNotNull { point -> axis.at(point.date)?.let { at -> point.valueLeft?.let { ChartPoint(at, it / top) } } }
 
@@ -184,7 +186,7 @@ internal fun DayChart(
 /** The highest value in [all] from before the first day of [shown]; null when there is none. */
 internal fun bestBefore(shown: List<GraphDataPoint>, all: List<GraphDataPoint>): Float? {
     val from = shown.minOfOrNull { it.date } ?: return null
-    return all.filter { it.date < from }.maxOfOrNull { it.value }
+    return all.filter { it.date < from }.mapNotNull { it.value }.maxOrNull()
 }
 
 /** "Latest: 12 reps, 28 Sep", the newest value above its chart (docs/ux.md). */
@@ -210,7 +212,7 @@ fun VolumeChart(
         }
         if (period != null) add(ChartKey(stringResource(R.string.chart_previous_period), cs.outline, ChartInk.Hatched))
     }
-    ChartCard(stringResource(R.string.chart_title_volume), latestText(data.maxByOrNull { it.date }?.let { "${it.volumeRight.roundToInt()} $kg" to it.date }), keys) {
+    ChartCard(stringResource(R.string.chart_title_volume), latestText(data.maxByOrNull { it.date }?.let { "${(it.volumeRight.takeIf { right -> right > 0 || it.volumeLeft == null } ?: it.volumeLeft ?: 0f).roundToInt()} $kg" to it.date }), keys) {
         if (data.isEmpty()) { NoChartData(stringResource(R.string.record_weight_for_graph)); return@ChartCard }
         val firstDay = firstDayOfWeek()
         val today = rememberToday()
@@ -385,12 +387,12 @@ fun StatisticsSummary(
         val best = stringResource(R.string.best_record)
         val averageLeft = statistics.averageLeft
         if (averageLeft == null) {
-            StatTileRows(listOf(counted(average, statistics.average.roundToInt()), counted(best, statistics.max)))
+            StatTileRows(listOfNotNull(statistics.average?.let { counted(average, it.roundToInt()) }, statistics.max?.let { counted(best, it) }))
         } else {
             StatTileRows(
-                listOf(
-                    counted("$average · $right", statistics.average.roundToInt()), counted("$average · $left", averageLeft.roundToInt()),
-                    counted("$best · $right", statistics.max), counted("$best · $left", statistics.maxLeft ?: 0),
+                listOfNotNull(
+                    statistics.average?.let { counted("$average · $right", it.roundToInt()) }, counted("$average · $left", averageLeft.roundToInt()),
+                    statistics.max?.let { counted("$best · $right", it) }, counted("$best · $left", statistics.maxLeft ?: 0),
                 ),
             )
         }

@@ -701,9 +701,9 @@ fun CalisthenicsMemoryApp(
                             viewModel = viewModel,
                             programId = execScreen.programId,
                             resumeSavedState = execScreen.resumeSavedState,
+                            fromToDo = execScreen.fromToDo,
                             onNavigateBack = { currentScreen = backDestination },
                             onComplete = { save ->
-                                if (execScreen.fromToDo) viewModel.completeTodoTaskWhenSaved(save, TodoTask.TYPE_PROGRAM, execScreen.programId)
                                 // A saved run opens its summary from here; only without one does the screen go back.
                                 appScope.launch {
                                     if (!save.await()) return@launch
@@ -738,12 +738,8 @@ fun CalisthenicsMemoryApp(
                             viewModel = viewModel,
                             programId = execScreen.programId,
                             onNavigateBack = { currentScreen = backDestination },
-                            onComplete = {
-                                if (execScreen.fromToDo) {
-                                    viewModel.completeTodoTaskByReference(TodoTask.TYPE_INTERVAL, execScreen.programId)
-                                }
-                                currentScreen = backDestination
-                            }
+                            fromToDo = execScreen.fromToDo,
+                            onComplete = { currentScreen = backDestination }
                         ) } }
                     }
                     is Screen.CommunityShareExport -> {

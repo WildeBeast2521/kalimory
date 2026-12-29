@@ -94,8 +94,9 @@ object IntervalWorkoutWriter {
         return ProgramWorkoutRows(session, exercises)
     }
 
-    /** Writes the run as one session in one transaction and returns its id. */
-    suspend fun write(database: AppDatabase, run: IntervalRun): Long {
+    /** Writes the run as one session in one transaction; returns its id, or null when no interval was done. */
+    suspend fun write(database: AppDatabase, run: IntervalRun): Long? {
+        if (run.completedSlots.isEmpty()) return null
         val rows = rows(run)
         val dao = database.workoutSessionDao()
         return database.withTransaction {

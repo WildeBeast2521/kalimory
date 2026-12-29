@@ -25,7 +25,8 @@ class SavedWorkoutState(context: Context) {
         comment: String,
         startedAtWallMillis: Long? = null,
         exerciseIds: List<Long>? = null,
-        loopLimits: Map<Long, ProgramLoopLimit> = emptyMap()
+        loopLimits: Map<Long, ProgramLoopLimit> = emptyMap(),
+        fromToDo: Boolean = false,
     ) {
         val setsJson = json.encodeToString(sets)
         prefs.edit {
@@ -37,6 +38,7 @@ class SavedWorkoutState(context: Context) {
             if (startedAtWallMillis != null) putLong(KEY_STARTED_AT, startedAtWallMillis) else remove(KEY_STARTED_AT)
             putString(KEY_EXERCISE_IDS, exerciseIds?.joinToString(","))
             putString(KEY_LOOP_LIMITS, json.encodeToString(loopLimits))
+            putBoolean(KEY_FROM_TODO, fromToDo)
         }
     }
 
@@ -86,6 +88,8 @@ class SavedWorkoutState(context: Context) {
             runCatching { json.decodeFromString<Map<Long, ProgramLoopLimit>>(it) }.getOrNull()
         }.orEmpty()
 
+    fun getFromToDo(): Boolean = prefs.getBoolean(KEY_FROM_TODO, false)
+
     fun clear() {
         prefs.edit { clear() }
     }
@@ -100,5 +104,6 @@ class SavedWorkoutState(context: Context) {
         private const val KEY_STARTED_AT = "started_at"
         private const val KEY_LOOP_LIMITS = "loop_limits"
         private const val KEY_EXERCISE_IDS = "exercise_ids"
+        private const val KEY_FROM_TODO = "from_todo"
     }
 }

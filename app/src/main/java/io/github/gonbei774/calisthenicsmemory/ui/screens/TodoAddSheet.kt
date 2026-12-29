@@ -2,6 +2,7 @@
 
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import androidx.compose.runtime.saveable.rememberSaveable
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.expandedState
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentGap
 import androidx.compose.animation.shrinkVertically
@@ -84,12 +85,12 @@ internal fun AddItemsDialog(
     // Every kind stays on offer, and an item may be listed more than once, for example on different days.
     val kinds = AddKind.entries
 
-    var selectedExercises by remember { mutableStateOf(setOf<Long>()) }
-    var selectedGroups by remember { mutableStateOf(setOf<Long>()) }
-    var selectedPrograms by remember { mutableStateOf(setOf<Long>()) }
-    var selectedIntervals by remember { mutableStateOf(setOf<Long>()) }
+    var selectedExercises by rememberSaveable { mutableStateOf(setOf<Long>()) }
+    var selectedGroups by rememberSaveable { mutableStateOf(setOf<Long>()) }
+    var selectedPrograms by rememberSaveable { mutableStateOf(setOf<Long>()) }
+    var selectedIntervals by rememberSaveable { mutableStateOf(setOf<Long>()) }
     val count = selectedExercises.size + selectedGroups.size + selectedPrograms.size + selectedIntervals.size
-    var chosen by remember { mutableStateOf(AddKind.EXERCISES) }
+    var chosen by rememberSaveable { mutableStateOf(AddKind.EXERCISES) }
     val kind = chosen
 
     Dialog(

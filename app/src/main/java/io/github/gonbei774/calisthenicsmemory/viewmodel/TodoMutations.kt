@@ -12,7 +12,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.time.ZoneId
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Deferred
 
 /** Changes to the To Do list, and the Undo of a delete. */
 internal class TodoMutations(
@@ -94,21 +93,6 @@ internal class TodoMutations(
         }
     }
 
-    fun completeTodoTaskByReference(type: String, referenceId: Long) {
-        scope.launch {
-            try {
-                completeTodoTask(type, referenceId)
-            } catch (e: Exception) {
-                message.value = UiMessage.ErrorOccurred
-            }
-        }
-    }
-
-    /** The same once [save] has succeeded; the screen that asked may be gone by then. */
-    fun completeTodoTaskWhenSaved(save: Deferred<Boolean>, type: String, referenceId: Long) {
-        scope.launch { if (save.await()) completeTodoTaskByReference(type, referenceId) }
-    }
-
     suspend fun completeTodoTask(type: String, referenceId: Long) =
         todoActions.complete(type, referenceId, AppClock.today(), ZoneId.systemDefault())
 
@@ -126,7 +110,8 @@ internal class TodoMutations(
         scope.launch {
             try {
                 val task = todoTaskDao.getAllTasks().first().firstOrNull { it.id == taskId } ?: return@launch
-                if (task.referenceId == referenceId) todoTaskDao.updateRepeat(taskId, repeat)
+                // An entry of several items has no one target to change: only its days do.
+                if (task.referenceId == referenceId || todoTaskDao.getItems(taskId).size > 1) todoTaskDao.updateRepeat(taskId, repeat)
                 else todoTaskDao.updateTarget(taskId, referenceId, repeat)
             } catch (e: Exception) {
                 message.value = UiMessage.ErrorOccurred

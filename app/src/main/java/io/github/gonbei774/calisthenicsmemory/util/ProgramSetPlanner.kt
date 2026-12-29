@@ -9,6 +9,7 @@ import io.github.gonbei774.calisthenicsmemory.data.ProgramExercise
 import io.github.gonbei774.calisthenicsmemory.data.ProgramLoop
 import io.github.gonbei774.calisthenicsmemory.data.ProgramWorkoutSet
 import io.github.gonbei774.calisthenicsmemory.data.v2.HistorySet
+import io.github.gonbei774.calisthenicsmemory.data.v2.countsAsWork
 
 /**
  * The sets a program run will contain, in the order they are done: standalone exercises and
@@ -89,7 +90,7 @@ object ProgramSetPlanner {
             loopRestAfterSeconds: Int = 0,
             isLastExerciseInRound: Boolean = false
         ) {
-            val latestRecords = previousRecords[exercise.id] ?: emptyList()
+            val latestRecords = previousRecords[exercise.id].orEmpty().previousFor(exercisePairs, exerciseIndex)
             for (setNum in 1..pe.sets) {
                 // Loop exercises use the same previous value (last time's round 1) in every round,
                 // because the confirm screen shows round 1 only and no unseen value should run.
@@ -282,8 +283,23 @@ fun ProgramExecutionSession.withNextStep(exerciseIndex: Int, to: Exercise, targe
 }
 
 /**
+ * The last session's sets the exercise at [index] starts from: work sets only, numbered 1..n. An exercise that is in
+ * the program twice takes, the k-th time, what was done the k-th time.
+ * shortcut: legacy rows do not say which time they belong to, so both times get all of them.
+ */
+fun List<HistorySet>.previousFor(exercises: List<Pair<ProgramExercise, Exercise>>, index: Int): List<HistorySet> {
+    // Grouped before warm-ups are dropped, so a time that was all warm-up keeps its place.
+    val times = groupBy { it.workoutSessionId to it.sessionExerciseId }.values.toList()
+    val occurrence = exercises.take(index).count { it.second.id == exercises[index].second.id }
+    // Done once (a single workout, or legacy rows): every time starts from it.
+    val own = times.singleOrNull() ?: times.getOrNull(occurrence).orEmpty()
+    return own.filter { it.countsAsWork }.mapIndexed { i, set -> set.copy(setNumber = i + 1) }
+}
+
+/**
  * Whether saved sets can resume this plan: the same exercises in the same loops and rounds. Set counts
- * may differ, because Previous and the set stepper change them before a run starts.
+ * may differ, because Previous and the set stepper change them before a run starts. Only a run saved
+ * without its exercise ids has to fit; the others resume from their own sets.
  */
 fun List<ProgramWorkoutSet>.fitsPlan(plan: List<ProgramWorkoutSet>): Boolean {
     fun blocks(sets: List<ProgramWorkoutSet>) = sets.map { Triple(it.exerciseIndex, it.loopId, it.roundNumber) }.toSet()
@@ -291,9 +307,9 @@ fun List<ProgramWorkoutSet>.fitsPlan(plan: List<ProgramWorkoutSet>): Boolean {
 }
 
 /**
- * The exercises these saved sets go on with: those the run was started with ([startedWith], by `exerciseIndex`), even
- * where the program now has another in that place, so a finished set is never recorded under an exercise that was not
- * done. Null when one of them is no longer in the [library]. A run saved without the list takes the program's, [now].
+ * The exercises these saved sets go on with: those the run was started with ([startedWith], by `exerciseIndex`),
+ * however the program has been edited since, so a finished set is never dropped or recorded under an exercise that was
+ * not done. Null when one of them is no longer in the [library]. A run saved without the list takes the program's, [now].
  */
 fun List<ProgramWorkoutSet>.exercisesToResume(
     startedWith: List<Long>?,
@@ -301,13 +317,17 @@ fun List<ProgramWorkoutSet>.exercisesToResume(
     library: List<Exercise>,
 ): List<Pair<ProgramExercise, Exercise>>? {
     if (startedWith == null) return now
-    if (startedWith.size != now.size) return null
-    return now.mapIndexed { index, step ->
-        val id = startedWith[index]
-        if (step.second.id == id) return@mapIndexed step
+    if (isEmpty() || any { it.exerciseIndex !in startedWith.indices }) return null
+    return startedWith.mapIndexed { index, id ->
         val exercise = library.find { it.id == id } ?: return null
-        // The program's sets and target are the replacement's now: the run's own are in its sets.
         val own = filter { it.exerciseIndex == index }
-        step.first.copy(exerciseId = id, sets = own.maxOfOrNull { it.setNumber } ?: 0, targetValue = own.firstOrNull()?.targetValue ?: 0) to exercise
+        val first = own.firstOrNull()
+        val same = now.filter { it.second.id == id }.getOrNull(startedWith.take(index).count { it == id })?.first
+        val step = same ?: (
+            now.getOrNull(index)?.takeIf { it.second.id !in startedWith }?.first
+                ?: ProgramExercise(programId = now.firstOrNull()?.first?.programId ?: 0, exerciseId = id, sortOrder = index, targetValue = 0)
+            // The program's sets and target are another exercise's now: the run's own are in its sets.
+            ).copy(exerciseId = id, sets = own.maxOfOrNull { it.setNumber } ?: 0, targetValue = first?.targetValue ?: 0)
+        (if (first == null) step else step.copy(loopId = first.loopId)) to exercise
     }
 }

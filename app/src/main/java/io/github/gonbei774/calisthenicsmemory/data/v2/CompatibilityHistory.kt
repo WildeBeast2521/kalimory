@@ -215,6 +215,12 @@ val HistorySet.isPlain: Boolean
     get() = (weightG ?: 0) == 0 && (assistanceG ?: 0) == 0 && (distanceCm ?: 0) == 0 &&
         (leftWeightG ?: 0) == 0 && (leftAssistanceG ?: 0) == 0 && (leftDistanceCm ?: 0) == 0
 
+/** The right side's value, or both sides' together; null when only the left side was done (then [HistorySet.valueRight] is the left's). */
+val HistorySet.rightValue: Int? get() = valueRight.takeIf { !leftOnly }
+
+/** The left side's value; null when that side was not done, or the set is not one side at a time. */
+val HistorySet.leftValue: Int? get() = if (leftOnly) valueRight else valueLeft
+
 /** The left side's distance: its own for a one-sided set, the single value otherwise. */
 val HistorySet.leftDistanceCm: Int? get() = if (valueLeft != null) distanceLeftCm else distanceCm
 
