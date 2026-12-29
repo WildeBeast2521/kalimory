@@ -285,7 +285,7 @@ fun ProgramExecutionSession.withNextStep(exerciseIndex: Int, to: Exercise, targe
 /**
  * The last session's sets the exercise at [index] starts from: work sets only, numbered 1..n. An exercise that is in
  * the program twice takes, the k-th time, what was done the k-th time.
- * shortcut: legacy rows do not say which time they belong to, so both times get all of them.
+ * Legacy rows do not say which time they belong to, so both times get all of them.
  */
 fun List<HistorySet>.previousFor(exercises: List<Pair<ProgramExercise, Exercise>>, index: Int): List<HistorySet> {
     // Grouped before warm-ups are dropped, so a time that was all warm-up keeps its place.
