@@ -92,7 +92,8 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
     private val intervalProgramDao = database.intervalProgramDao()
     private val intervalProgramExerciseDao = database.intervalProgramExerciseDao()
     private val intervalRecordDao = database.intervalRecordDao()
-    private val backupService = BackupService(database.backupDao())
+    private val backupSettings = BackupSettings(application)
+    private val backupService = BackupService(database.backupDao(), settings = backupSettings)
     private val progressionPrefs = ProgressionPreferences(application)
     private val equipmentPrefs = EquipmentPreferences(application)
 
@@ -407,9 +408,23 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
         withContext(Dispatchers.IO) {
             backupService.restore(backupData).also {
                 // Restored exercises may name groups the backup lacks; give them rows so they are listed.
-                if (it is BackupResult.Success) restoreMissingGroups(database)
+                if (it is BackupResult.Success) {
+                    restoreMissingGroups(database)
+                    reloadSettings()
+                }
             }
         }
+
+    /** How many settings a restore of [backupData] would apply. */
+    fun settingsCount(backupData: BackupData): Int = backupSettings.count(backupData.settings)
+
+    /** The settings held here are read once, so a restore has to read them again. */
+    private fun reloadSettings() {
+        _ownedEquipment.value = equipmentPrefs.owned()
+        _weeklyGoal.value = progressionPrefs.weeklyGoal()
+        _showSuggestions.value = progressionPrefs.showSuggestions()
+        _unfollowedChains.value = progressionPrefs.unfollowedChains()
+    }
 
     // ========================================
     // CSV export and import (CsvTransfer).

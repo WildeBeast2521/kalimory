@@ -1,5 +1,11 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import kotlinx.serialization.json.JsonObject
+import io.github.gonbei774.calisthenicsmemory.viewmodel.BackupData
+import io.github.gonbei774.calisthenicsmemory.util.syncSystemAppLanguage
+import io.github.gonbei774.calisthenicsmemory.data.LanguagePreferences
+import android.content.Context
+import android.app.Activity
 import android.util.Log
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -244,7 +250,7 @@ fun BackupScreen(
                             R.string.interval_list_title to backupData.intervalPrograms.size,
                             R.string.todo_title to backupData.todoTasks.size,
                             R.string.body_weight_title to backupData.bodyWeights.size,
-                        )
+                        ) + listOfNotNull(viewModel.settingsCount(backupData).takeIf { it > 0 }?.let { R.string.settings to it })
                         showDataPreview = true
                     }
                     is BackupResult.Failure -> viewModel.showSnackbar(UiMessage.ImportError(parsed.userText(context)))
@@ -579,6 +585,7 @@ fun BackupScreen(
                                             viewModel.showSnackbar(UiMessage.ImportComplete(summary.groups, summary.exercises, summary.sets))
                                             showImportWarning = false
                                             viewModel.pendingBackupImport = null
+                                            if (viewModel.settingsCount(backupData) > 0) applyRestoredSettings(context, backupData)
                                         }
                                         is BackupResult.Failure -> {
                                             viewModel.showSnackbar(UiMessage.ImportError(result.userText(context)))
@@ -603,6 +610,15 @@ fun BackupScreen(
         )
     }
 
+}
+
+/** Shows restored settings: the activity reads most of them once. */
+private fun applyRestoredSettings(context: Context, backupData: BackupData) {
+    // Android 13+ keeps its own app language, which would win at the next start.
+    if ((backupData.settings as? JsonObject)?.containsKey("language") == true) {
+        syncSystemAppLanguage(context, LanguagePreferences(context).getLanguage())
+    }
+    (context as? Activity)?.recreate()
 }
 
 /** The last backup time in the user's locale and time zone, for example "Sep 28, 2026, 9:57 PM". */

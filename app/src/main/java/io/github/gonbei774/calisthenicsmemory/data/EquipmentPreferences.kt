@@ -13,9 +13,16 @@ class EquipmentPreferences(context: Context) {
         if (!prefs.contains(KEY_OWNED)) null
         else prefs.getStringSet(KEY_OWNED, null).orEmpty().mapNotNull { name -> Equipment.entries.firstOrNull { it.name == name } }.toSet()
 
-    /** Null forgets the choice, so every step is shown again. */
-    fun setOwned(owned: Set<Equipment>?) = prefs.edit {
-        if (owned == null) remove(KEY_OWNED) else putStringSet(KEY_OWNED, owned.map { it.name }.toSet())
+    /** Null forgets the choice, so every step is shown again. Names this version does not know stay. */
+    fun setOwned(owned: Set<Equipment>?) = setOwnedNames(owned?.let { chosen ->
+        chosen.map { it.name }.toSet() + ownedNames().orEmpty().filter { name -> Equipment.entries.none { it.name == name } }
+    })
+
+    /** The stored names, unknown ones included, for backups. */
+    fun ownedNames(): Set<String>? = if (!prefs.contains(KEY_OWNED)) null else prefs.getStringSet(KEY_OWNED, null).orEmpty()
+
+    fun setOwnedNames(names: Set<String>?) = prefs.edit {
+        if (names == null) remove(KEY_OWNED) else putStringSet(KEY_OWNED, names)
     }
 
     private companion object {

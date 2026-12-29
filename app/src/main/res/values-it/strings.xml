@@ -250,7 +250,7 @@
     <string name="csv_import_errors">Errori (%d)</string>
     <!-- Settings Screen Sections -->
     <string name="section_full_backup">Backup completo</string>
-    <string name="section_full_backup_description">Salva e ripristina esercizi, registrazioni, programmi, intervalli e attività in un file JSON. Le impostazioni non sono incluse. Utile quando cambi dispositivo.</string>
+    <string name="section_full_backup_description">Salva e ripristina esercizi, registrazioni, programmi, intervalli e attività in un file JSON. Utile quando cambi dispositivo.</string>
     <string name="section_partial_data_management">File CSV</string>
     <string name="section_partial_data_management_description">Per lo scambio di dati con altre app e fogli di calcolo.\nEsporta e importa gruppi, esercizi e registrazioni individualmente tramite CSV.</string>
     <!-- Legacy key for compatibility -->

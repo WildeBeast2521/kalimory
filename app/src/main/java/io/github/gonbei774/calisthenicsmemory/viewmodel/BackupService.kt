@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.viewmodel
 
+import android.util.Log
 import io.github.gonbei774.calisthenicsmemory.data.BackupDao
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Catalogue
 import io.github.gonbei774.calisthenicsmemory.data.catalogue.Muscle
@@ -103,13 +104,14 @@ data class ExportedBackup(
 class BackupService(
     private val dao: BackupDao,
     private val json: Json = Json { ignoreUnknownKeys = true },
-    private val now: () -> LocalDateTime = LocalDateTime::now
+    private val now: () -> LocalDateTime = LocalDateTime::now,
+    private val settings: BackupSettings? = null,
 ) {
     suspend fun export(): BackupResult<ExportedBackup> = try {
         val snapshot = dao.snapshot()
         val data = snapshot.toBackupData(
             now().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME)
-        )
+        ).copy(settings = settings?.read())
         BackupResult.Success(ExportedBackup(data, json.encodeToString(data), data.summary()))
     } catch (e: CancellationException) {
         throw e
@@ -136,6 +138,8 @@ class BackupService(
         }
         return try {
             dao.replaceAll(data.toSnapshot())
+            // After the data, and on its own: the data is already replaced, so this cannot fail the restore.
+            runCatching { settings?.apply(data.settings) }.onFailure { Log.w("BackupService", "Settings not restored", it) }
             BackupResult.Success(data.summary())
         } catch (e: CancellationException) {
             throw e

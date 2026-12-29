@@ -14,6 +14,7 @@ import androidx.work.WorkerParameters
 import io.github.gonbei774.calisthenicsmemory.ui.screens.BackupFileIo
 import io.github.gonbei774.calisthenicsmemory.viewmodel.BackupResult
 import io.github.gonbei774.calisthenicsmemory.viewmodel.BackupService
+import io.github.gonbei774.calisthenicsmemory.viewmodel.BackupSettings
 import java.io.IOException
 import java.time.Instant
 import java.time.ZoneOffset
@@ -70,7 +71,10 @@ class AutoBackupWorker(context: Context, params: WorkerParameters) : CoroutineWo
             return Result.success()
         }
         val outcome = try {
-            val service = BackupService(AppDatabase.getDatabase(applicationContext).backupDao())
+            val service = BackupService(
+                AppDatabase.getDatabase(applicationContext).backupDao(),
+                settings = BackupSettings(applicationContext),
+            )
             val json = (service.export() as? BackupResult.Success)?.value?.json
             if (json == null) AutoBackupResult.FAILED else write(tree, json, service)
         } catch (e: IOException) {

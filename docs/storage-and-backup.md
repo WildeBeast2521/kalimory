@@ -10,8 +10,10 @@ and every file moves through the Storage Access Framework or a share sheet that 
   kept in two places: the original per-set records, and the newer workout model (sessions, exercises and sets).
   Both are read together, so a person sees one history. Migrations only add; they never drop a row, and a
   committed schema file is never edited.
-- **Settings** live in SharedPreferences, not in the database. They are **not** part of a backup: restoring on a
-  new phone starts with default settings. The Backup screen says so.
+- **Settings** live in SharedPreferences, not in the database. A full or automatic backup carries them
+  (`BackupSettings`), and restoring applies the ones the file holds. What belongs to one phone stays out: the
+  backup folder and dates, one-time prompts, dismissals, unfinished workouts and widget contents. A recovery file
+  holds only the database.
 - **The widget** keeps its own copy of the To Do names and the rotation in SharedPreferences, so it never opens the database.
 - **Crash reports** are kept on the phone and offered for sharing on the next launch. They are left out of
   Android's own backup and are never sent automatically.
@@ -51,7 +53,8 @@ warm-up marks and effort ratings) is refused by that older version rather than s
    on. Restore itself is not blocked; keep the warning and the offer.
 5. **Additive formats.** A new field is optional on read, so older files still load. A change that older app
    versions cannot hold bumps the backup version and is listed under **Changed** or **Fixed** in the changelog,
-   because it breaks what a user may have.
+   because it breaks what a user may have. `settings` is the exception: it was added within version 17, because a
+   version that ignores it still restores all the data.
 6. **No private material in tests.** Fixtures use made-up data. Never commit a real backup or export.
 
 ## Where the code is

@@ -37,6 +37,8 @@ class ProgressionPreferences(context: Context) {
      */
     fun unfollowedChains(): Set<String> = prefs.getStringSet(KEY_UNFOLLOWED_CHAINS, null).orEmpty()
 
+    fun setUnfollowedChains(chains: Set<String>) = prefs.edit { putStringSet(KEY_UNFOLLOWED_CHAINS, chains) }
+
     fun setFollowed(chainId: String, followed: Boolean) {
         val chains = if (followed) unfollowedChains() - chainId else unfollowedChains() + chainId
         prefs.edit { putStringSet(KEY_UNFOLLOWED_CHAINS, chains) }

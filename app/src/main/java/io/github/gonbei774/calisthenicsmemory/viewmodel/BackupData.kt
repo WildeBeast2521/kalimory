@@ -1,6 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.viewmodel
 
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonElement
 
 /*
  * The JSON backup's wire format (BackupService.CURRENT_VERSION). Field names and defaults are the
@@ -31,6 +32,8 @@ data class BackupData(
     val chainPlacements: List<ExportChainPlacement> = emptyList(),                // v11: custom exercises in built-in chains
     // Format 14: the body weight list. Absent in older backups.
     val bodyWeights: List<ExportBodyWeight> = emptyList(),
+    // Added within format 17, so older versions ignore it and restore the data. Read by BackupSettings.
+    val settings: JsonElement? = null,
 )
 
 /** Format 11: a custom exercise placed in a built-in chain. */
