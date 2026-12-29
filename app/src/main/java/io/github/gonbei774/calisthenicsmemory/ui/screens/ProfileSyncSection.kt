@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.window.DialogProperties
 import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.data.sync.FolderSyncController
 import io.github.gonbei774.calisthenicsmemory.data.sync.SyncOutcome
@@ -70,6 +71,7 @@ internal fun CombineSyncDialog(
 ) {
     KalAlertDialog(
         onDismissRequest = onDecline,
+        properties = DialogProperties(dismissOnClickOutside = false),
         blocksFolderSync = false,
         title = { Text(stringResource(R.string.profile_sync_combine_title)) },
         text = {

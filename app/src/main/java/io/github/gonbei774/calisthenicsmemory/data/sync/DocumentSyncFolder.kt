@@ -6,6 +6,7 @@ import android.net.Uri
 import android.provider.DocumentsContract
 import android.provider.DocumentsContract.Document
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
 import java.io.IOException
@@ -17,12 +18,19 @@ internal class DocumentSyncFolder(
     private val rootId = DocumentsContract.getTreeDocumentId(tree)
     private val root = documentUri(rootId)
 
-    override suspend fun list(): List<SyncFile> = access {
+    /** A cloud folder can answer before it has loaded, so it is asked again for a few seconds. */
+    override suspend fun list(): List<SyncFile> {
+        repeat(LOADING_TRIES) {
+            listed()?.let { return it }
+            delay(LOADING_WAIT_MS)
+        }
+        return listed() ?: throw IOException("The provider is still loading the folder")
+    }
+
+    private suspend fun listed(): List<SyncFile>? = access {
         val children = DocumentsContract.buildChildDocumentsUriUsingTree(tree, rootId)
         query(children).use { cursor ->
-            if (cursor.extras.getBoolean(DocumentsContract.EXTRA_LOADING)) {
-                throw IOException("The provider is still loading the folder")
-            }
+            if (cursor.extras.getBoolean(DocumentsContract.EXTRA_LOADING)) return@use null
             buildList {
                 while (cursor.moveToNext()) {
                     if (cursor.getString(3) != Document.MIME_TYPE_DIR) add(cursor.syncFile())
@@ -106,10 +114,16 @@ internal class DocumentSyncFolder(
         } catch (error: IOException) {
             checkRoot()
             throw error
+        } catch (error: RuntimeException) {
+            // A provider's own failures arrive as these, for example for a file another device removed.
+            checkRoot()
+            throw IOException("The folder provider failed", error)
         }
     }
 
     private companion object {
+        const val LOADING_TRIES = 10
+        const val LOADING_WAIT_MS = 500L
         val columns = arrayOf(Document.COLUMN_DOCUMENT_ID, Document.COLUMN_DISPLAY_NAME, Document.COLUMN_SIZE, Document.COLUMN_MIME_TYPE)
     }
 }

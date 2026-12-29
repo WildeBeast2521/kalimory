@@ -2,6 +2,7 @@
 
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.BlockFolderSyncWhile
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.activity.compose.BackHandler
 import androidx.compose.ui.Alignment
@@ -236,6 +237,8 @@ fun ToDoScreen(
                                     }
                                 )
                                 val dragHandleModifier = Modifier.longPressDraggableHandle()
+                                // Synced changes must not move the list under the finger.
+                                if (isDragging) BlockFolderSyncWhile()
                                 SegmentRow(index, activeTasks.size) {
                                 SwipeToDismissBox(
                                     state = dismissState,

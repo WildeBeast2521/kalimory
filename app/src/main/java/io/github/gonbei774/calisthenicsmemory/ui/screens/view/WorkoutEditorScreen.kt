@@ -1,6 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.view
 
-import io.github.gonbei774.calisthenicsmemory.ui.screens.BlockFolderSyncWhile
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.BlockFolderSyncWhile
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalDialog
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalAlertDialog
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.PastDates

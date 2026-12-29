@@ -1412,18 +1412,25 @@
         <item quantity="many">%d de séries enregistrées seront lues avec le nouveau type et les nouveaux côtés.</item>
         <item quantity="other">%d séries enregistrées seront lues avec le nouveau type et les nouveaux côtés.</item>
     </plurals>
-    <string name="profile_sync_title">Synchronisation du profil</string>
+    <string name="profile_sync_title">Synchronisation du dossier</string>
     <string name="profile_sync_description">Synchronisez les données d’entraînement via un dossier partagé.</string>
     <string name="profile_sync_choose_folder">Choisir le dossier de synchronisation</string>
     <string name="profile_sync_check_now">Rechercher des modifications</string>
-    <string name="profile_sync_restored">La restauration d’une sauvegarde a désactivé la synchronisation du profil.</string>
+    <string name="profile_sync_restored">La restauration d’une sauvegarde a désactivé la synchronisation du dossier.</string>
     <string name="profile_sync_combine_title">Fusionner les données d’entraînement ?</string>
     <string name="profile_sync_combine_message">Séances sur cet appareil : %1$d. Séances dans le dossier : %2$d. Fusionnez les données d’entraînement pour lancer la synchronisation.</string>
     <string name="profile_sync_combine">Fusionner</string>
-    <string name="profile_sync_applied">Modifications du profil synchronisées.</string>
+    <string name="profile_sync_applied">Modifications du dossier synchronisées.</string>
     <string name="profile_sync_waiting">En attente de fichiers d’un autre appareil.</string>
     <string name="profile_sync_update_this">Mettez Kalimory à jour sur cet appareil pour reprendre la synchronisation.</string>
     <string name="profile_sync_update_other">Mettez Kalimory à jour sur l’autre appareil pour reprendre la synchronisation.</string>
     <string name="profile_sync_lost">Le dossier de synchronisation est indisponible. Sélectionnez-le de nouveau dans Sauvegarde.</string>
-    <string name="profile_sync_failed">La synchronisation du profil a échoué. Vérifiez le dossier partagé et réessayez.</string>
+    <string name="profile_sync_failed">La synchronisation du dossier a échoué. Vérifiez le dossier partagé et réessayez.</string>
+    <string name="sync_saved_workout">Terminez ou abandonnez votre séance enregistrée pour lancer la synchronisation.</string>
+    <string name="sync_clashes_title">Modifié sur les deux appareils</string>
+    <string name="sync_clashes_message">La modification la plus récente a été conservée. Vérifiez :</string>
+    <string name="sync_safety_title">Copies de sécurité</string>
+    <string name="sync_safety_description">Vos données d’avant l’arrivée de modifications synchronisées. En restaurer une désactive la synchronisation.</string>
+    <string name="sync_safety_here">%s, cet appareil avant la fusion</string>
+    <string name="sync_safety_folder">%s, le dossier avant la fusion</string>
 </resources>

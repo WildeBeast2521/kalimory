@@ -61,6 +61,19 @@ class DocumentSyncFolderTest {
         assertThrows(SyncFolderLostException::class.java) { runBlocking { folder.list() } }
     }
 
+    @Test fun providerFailuresAreFileErrorsNotCrashes() {
+        shadowOf(resolver).registerInputStream(child, object : InputStream() {
+            override fun read(): Int = throw IllegalArgumentException("no such document")
+        })
+        assertThrows(IOException::class.java) { runBlocking { folder.read(file, 8) } }
+    }
+
+    @Test fun aFolderStillLoadingIsAskedAgain() {
+        provider.loadingQueries = 2
+        assertEquals(emptyList<SyncFile>(), runBlocking { folder.list() })
+        assertEquals(0, provider.loadingQueries)
+    }
+
     @Test fun readErrorsStayFileErrors() {
         shadowOf(resolver).registerInputStream(child, object : InputStream() {
             override fun read(): Int = throw IOException("read failed")
@@ -94,6 +107,7 @@ class DocumentSyncFolderTest {
         var rootPresent = true
         var renameOnCreate = false
         var createdName: String? = null
+        var loadingQueries = 0
 
         override fun onCreate() = true
 
@@ -106,6 +120,11 @@ class DocumentSyncFolderTest {
         ): MatrixCursor {
             val columns = checkNotNull(projection)
             return MatrixCursor(columns).apply {
+                if (uri.path.orEmpty().endsWith("/children")) {
+                    extras = Bundle().apply { putBoolean(DocumentsContract.EXTRA_LOADING, loadingQueries > 0) }
+                    if (loadingQueries > 0) loadingQueries--
+                    return@apply
+                }
                 when (DocumentsContract.getDocumentId(uri)) {
                     "root" -> if (rootPresent) addRow(arrayOf("root"))
                     "file" -> createdName?.let { name -> addRow(arrayOf("file", name, null, "application/json")) }

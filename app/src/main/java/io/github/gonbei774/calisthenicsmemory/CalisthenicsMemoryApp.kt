@@ -133,8 +133,8 @@ import io.github.gonbei774.calisthenicsmemory.ui.screens.ShareHubScreen
 import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel
 import io.github.gonbei774.calisthenicsmemory.data.sync.FolderSync
 import io.github.gonbei774.calisthenicsmemory.data.sync.FolderSyncViewModel
-import io.github.gonbei774.calisthenicsmemory.ui.screens.FolderSyncApplyGuard
-import io.github.gonbei774.calisthenicsmemory.ui.screens.LocalFolderSyncApplyGuard
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.FolderSyncApplyGuard
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.LocalFolderSyncApplyGuard
 import io.github.gonbei774.calisthenicsmemory.ui.screens.FolderSyncEffects
 import io.github.gonbei774.calisthenicsmemory.ui.screens.ProfileSyncSection
 

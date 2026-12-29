@@ -45,7 +45,6 @@ import androidx.compose.material3.LinearWavyProgressIndicator
 import io.github.gonbei774.calisthenicsmemory.ui.theme.motionEnabled
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import io.github.gonbei774.calisthenicsmemory.ui.screens.BlockFolderSyncWhile
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleFloatingActionButton
 import androidx.compose.material3.rememberModalBottomSheetState
