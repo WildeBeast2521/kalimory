@@ -35,6 +35,9 @@ internal fun pair(kept: Rows, joining: Rows): Paired {
     var moving = joining
     TABLES.filter { it.name != SETTINGS && it.name != "chainPlacements" }.forEach { table ->
         val theirs = kept[table.name].orEmpty()
+        // A copied or restored database can hand two different items the same id.
+        val apart = moving[table.name].orEmpty().filter { (id, row) -> id in theirs && !sameOrigin(table.name, theirs.getValue(id), row) }
+        moving = moving.moved(table, apart.entries.associate { (id, row) -> "${table.name}/$id" to freshId(table, id, row) })
         val mine = moving[table.name].orEmpty()
         val matches = HashMap<Long, Long>()
         mine.keys.filter { it in theirs }.forEach { matches[it] = it }
@@ -52,6 +55,31 @@ internal fun pair(kept: Rows, joining: Rows): Paired {
     }
     return Paired(moving, aliases)
 }
+
+private val IDENTITY = mapOf(
+    "groups" to listOf("name"),
+    "exercises" to listOf("name", "type"),
+    "programs" to listOf("name"),
+    "programLoops" to listOf("programId"),
+    "programExercises" to listOf("programId", "exerciseId"),
+    "intervalPrograms" to listOf("name"),
+    "intervalProgramExercises" to listOf("programId", "exerciseId"),
+    "records" to listOf("exerciseId", "date", "time"),
+    "intervalRecords" to listOf("programName", "date", "time"),
+    "todoTasks" to listOf("type", "referenceId", "name"),
+    "todoItems" to listOf("todoTaskId", "type", "referenceId"),
+    "workoutSessions" to listOf("startedAtEpochMillis", "sourceType"),
+    "sessionExercises" to listOf("workoutSessionId", "exerciseId"),
+    "setEntries" to listOf("sessionExerciseId"),
+    "bodyWeights" to listOf("date"),
+)
+
+private fun sameOrigin(table: String, one: JsonObject, two: JsonObject) =
+    IDENTITY.getValue(table).all { one[it] == two[it] }
+
+/** An id no counter hands out, the same each time the same row is moved. */
+private fun freshId(table: Table, id: Long, row: JsonObject) =
+    (1L shl 62) + sha256("${table.name}/$id/${table.content(row)}".toByteArray()).take(14).toLong(16)
 
 /** Moves the rows of [table] and everything that points at them, each exactly once. */
 private fun Rows.moved(table: Table, moves: Map<String, Long>): Rows {

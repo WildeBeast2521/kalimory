@@ -83,7 +83,7 @@ internal val TABLES = listOf(
     Table("programLoops", listOf(ref("programId", "programs")), setOf("sortOrder")),
     Table(
         "programExercises",
-        listOf(ref("programId", "programs"), ref("exerciseId", "exercises"), ref("loopId", "programLoops", Link.CLEARED)),
+        listOf(ref("programId", "programs"), ref("exerciseId", "exercises"), ref("loopId", "programLoops")),
         setOf("sortOrder"), listOf(setOf("exerciseId", "targetValue")),
     ),
     Table("intervalPrograms"),
@@ -125,7 +125,10 @@ internal val TABLES = listOf(
         listOf(ref("sessionExerciseId", "sessionExercises"), ref("legacyTrainingRecordId", "records", Link.REMAP)),
         setOf("orderIndex", "setNumber"),
     ),
-    Table("chainPlacements", listOf(ref("exerciseId", "exercises"))),
+    Table(
+        "chainPlacements", listOf(ref("exerciseId", "exercises")),
+        together = listOf(setOf("chainId", "afterStepId")),
+    ),
     Table("bodyWeights"),
     Table(SETTINGS),
 )

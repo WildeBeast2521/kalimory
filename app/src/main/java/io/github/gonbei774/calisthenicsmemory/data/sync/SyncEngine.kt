@@ -260,6 +260,9 @@ internal class SyncEngine(
             publish(folder, first)
             return SyncOutcome.UpToDate
         }
+        // Older files still in the folder are where the others' common earlier version comes from.
+        if (read.others.size > 1) keepOlder(folder, me, read)
+        val between = ArrayList<Clash>()
         // The other devices' newest files, made into one.
         var theirs = read.others.first().revision
         for (incoming in read.others.drop(1)) {
@@ -269,6 +272,7 @@ internal class SyncEngine(
                 theirs.includes(other) -> theirs
                 else -> {
                     val result = combine(me, theirs, other)
+                    between += result.clashes
                     Revision(
                         theirs.header.copy(
                             seen = join(theirs.header.seen, other.header.seen),
@@ -288,6 +292,11 @@ internal class SyncEngine(
                 return SyncOutcome.AskToCombine(workouts(local.rows), workouts(theirs.rows), token)
             }
             if (!withContext(main) { mayApply() }) return SyncOutcome.TryLater
+            // Before any copy is written: the question is asked again and again while this holds.
+            if (local.rows.hasLocalIds()) {
+                waiting.value = hasSavedWorkout()
+                if (waiting.value) return SyncOutcome.TryLater
+            }
             val at = now()
             safetyCopies.beforeCombining(at, "this-device", local.json, backups)
             safetyCopies.beforeCombining(at, "folder", json(theirs.rows, local.data), backups)
@@ -313,13 +322,29 @@ internal class SyncEngine(
         read.others.forEach { store.saveCopy(it.revision.header.device, it.revision.header.number, it.bytes) }
         val outcome = if (joined.rows == local.rows) {
             save(joined, local.data)
-            note(result.clashes)
+            note(between + result.clashes)
             SyncOutcome.UpToDate
         } else {
-            apply(local, joined, result.clashes, mayApply) ?: return SyncOutcome.TryLater
+            apply(local, joined, between + result.clashes, mayApply) ?: return SyncOutcome.TryLater
         }
         publish(folder, checkNotNull(store.head(backups)))
         return outcome
+    }
+
+    private suspend fun keepOlder(folder: SyncFolder, me: String, read: Folder) {
+        folder.list().forEach { file ->
+            val (device, number) = SyncCodec.parseName(file.name) ?: return@forEach
+            if (device == me) return@forEach
+            val bytes = try {
+                folder.read(file, SyncCodec.MAX_BYTES)
+            } catch (e: SyncFolderLostException) {
+                throw e
+            } catch (e: IOException) {
+                return@forEach
+            }
+            if (SyncCodec.decode(file.name, bytes, backups) is Decoded.Ok) store.saveCopy(device, number, bytes)
+        }
+        read.others.forEach { store.saveCopy(it.revision.header.device, it.revision.header.number, it.bytes) }
     }
 
     /** Two versions against the one they share, or paired when they never shared any. */
@@ -338,7 +363,10 @@ internal class SyncEngine(
         val base = TABLES.associate { table ->
             table.name to newest.fold(emptyMap<Long, JsonObject>()) { rows, copy -> rows + copy.rows[table.name].orEmpty() }
         }
-        return merge(base, mine.version(), other.version())
+        // Both knew of these deletions, so a row that is there now was made again.
+        val known = newest.flatMap { it.header.deleted.keys }.toSet()
+        fun Version.since() = copy(deleted = deleted - known)
+        return merge(base, mine.version().since(), other.version().since())
     }
 
     private fun next(
@@ -404,11 +432,11 @@ internal class SyncEngine(
                 store.dropPending()
                 return@withContext null
             }
+            runCatching { settings.apply(merged.rows[SETTINGS]?.get(0L)) }
+                .onFailure { Log.w(TAG, "Settings not applied", it) }
             store.promotePending()
             store.backupVersion = BackupService.CURRENT_VERSION
             store.sequences = sequences(db)
-            runCatching { settings.apply(merged.rows[SETTINGS]?.get(0L)) }
-                .onFailure { Log.w(TAG, "Settings not applied", it) }
             note(clashes)
             generation.value++
             counted(local.rows, merged.rows, clashes.size)
@@ -466,8 +494,8 @@ internal class SyncEngine(
         val pending = store.pending(backups) ?: return store.dropPending()
         val rows = local().rows
         if (TABLES.filter { it.name != SETTINGS }.all { rows[it.name].orEmpty() == pending.rows[it.name].orEmpty() }) {
-            store.promotePending()
             settings.apply(pending.rows[SETTINGS]?.get(0L))
+            store.promotePending()
             store.sequences = sequences(database())
         } else {
             store.dropPending()

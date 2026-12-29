@@ -215,6 +215,71 @@ internal class SyncEngineTest {
         assertEquals(listOf("exercises\tPush-up"), b.engine.clashes.value)
     }
 
+    @Test fun `the same id on two copied databases is not taken for the same workout`() {
+        val devices = listOf(device("a"), device("b"))
+        val (a, b) = devices
+        // A transferred phone: ids already out of the low range, equal on both.
+        devices.forEach {
+            it.addExercise("Push-up")
+            it.sql("PRAGMA foreign_keys = OFF")
+            it.sql("UPDATE exercises SET id = ${SHARED_IDS + 1}")
+        }
+        a.addWorkout(SHARED_IDS + 1, "a", 10)
+        b.addWorkout(SHARED_IDS + 1, "b", 20)
+        devices.forEach { d ->
+            d.sql("UPDATE set_entries SET id = ${SHARED_IDS + 3}, sessionExerciseId = ${SHARED_IDS + 2}")
+            d.sql("UPDATE session_exercises SET id = ${SHARED_IDS + 2}, workoutSessionId = ${SHARED_IDS + 4}")
+            d.sql("UPDATE workout_sessions SET id = ${SHARED_IDS + 4}")
+            d.sql("PRAGMA foreign_keys = ON")
+        }
+        devices.forEach { it.turnOn() }
+        settle()
+        assertEquals(listOf("a", "b"), a.tokens().sorted())
+        assertEquals(listOf("a", "b"), b.tokens().sorted())
+    }
+
+    @Test fun `a third device does not bring back a name changed before it joined`() {
+        val (a, b) = pair { addExercise("Old") }
+        a.sql("UPDATE exercises SET name = 'New'")
+        a.sync()
+        b.addExercise("Other")
+        b.sync()
+        val c = device("c")
+        c.turnOn()
+        c.folder.receive()
+        c.sync()
+        assertEquals(listOf("New", "Other"), c.strings("SELECT name FROM exercises ORDER BY name"))
+    }
+
+    @Test fun `an item removed and made again with the same id stays`() {
+        val (a, b) = pair { addExercise("Push-up") }
+        val id = a.longs("SELECT id FROM exercises").single()
+        val add = "INSERT INTO chain_placements(exerciseId, chainId, afterStepId) VALUES($id, 'push', NULL)"
+        a.sql(add)
+        settle()
+        a.sql("DELETE FROM chain_placements")
+        settle()
+        a.sql(add)
+        b.addExercise("Other")
+        settle()
+        assertEquals(listOf(id), a.longs("SELECT exerciseId FROM chain_placements"))
+        assertEquals(listOf(id), b.longs("SELECT exerciseId FROM chain_placements"))
+    }
+
+    @Test fun `a saved workout on a joining device writes no safety copies while it waits`() {
+        val a = device("a")
+        a.addExercise("Push-up")
+        a.turnOn()
+        a.sync()
+        val b = device("b")
+        b.addExercise("Squat")
+        b.turnOn()
+        b.savedWorkout = true
+        b.folder.receive()
+        assertEquals(SyncOutcome.TryLater, b.sync())
+        assertEquals(0, b.engine.safetyCopies.list().size)
+    }
+
     @Test fun `the same names added on both become one, and renames that collide are numbered`() {
         val (a, b) = pair { addExercise("One"); addExercise("Two") }
         listOf(a, b).forEach { it.addGroup("Core"); it.addExercise("Plank", group = "Core") }

@@ -91,14 +91,12 @@ internal object SyncCodec {
                 val version = runCatching {
                     json.parseToJsonElement(text).jsonObject.getValue("version").jsonPrimitive.int
                 }.getOrNull()
-                if (version != null && version != BackupService.CURRENT_VERSION) {
-                    Decoded.Pause(newer = version > BackupService.CURRENT_VERSION)
-                } else Decoded.Skip
+                if (version != null && version > BackupService.CURRENT_VERSION) Decoded.Pause(newer = true) else Decoded.Skip
             }
             is BackupResult.Success -> {
                 val data = parsed.value.data
-                if (data.version != BackupService.CURRENT_VERSION) {
-                    Decoded.Pause(newer = data.version > BackupService.CURRENT_VERSION)
+                if (data.version > BackupService.CURRENT_VERSION) {
+                    Decoded.Pause(newer = true)
                 } else try {
                     Decoded.Ok(Revision(header, data.toRows()), data)
                 } catch (_: IllegalStateException) {

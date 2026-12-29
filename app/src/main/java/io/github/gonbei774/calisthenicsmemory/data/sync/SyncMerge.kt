@@ -83,6 +83,10 @@ internal fun merge(base: Rows, one: Version, two: Version): Merged {
         out[table.name] = rows
     }
 
+    // An entry emptied by a deletion goes first, so an edit to it does not bring the deleted item back.
+    val kept = out.getValue("todoItems").values.map { it.long("todoTaskId") }.toSet()
+    val had = listOf(old, high, low).flatMap { it["todoItems"].orEmpty().values }.map { it.long("todoTaskId") }.toSet()
+    out.getValue("todoTasks").keys.removeAll { it in had && it !in kept }
     bringBackParents(out, listOf(high, low, old))
     settleUniqueKeys(out, old, high, clashes)
     settleTodos(out, old, high, low)
@@ -184,11 +188,11 @@ private fun mergeRow(table: Table, was: JsonObject?, mine: JsonObject, theirs: J
             // A side that does not state a setting has no opinion on it.
             table.name == SETTINGS && group.all { it !in mine } -> z
             table.name == SETTINGS && group.all { it !in theirs } -> y
+            x != null && y == x -> z
+            x != null && z == x -> y
             single == "updatedAtEpochMillis" -> listOf(maxOfNumbers(y[0], z[0]))
             single == "lastCompletedDate" -> listOf(maxOfText(y[0], z[0]))
             single == "ownedEquipment" || single == "unfollowedChains" -> listOf(mergeNames(x?.get(0), y[0], z[0]))
-            x != null && y == x -> z
-            x != null && z == x -> y
             else -> {
                 if (table.name != SETTINGS && group.none { it in table.order }) clash()
                 y
