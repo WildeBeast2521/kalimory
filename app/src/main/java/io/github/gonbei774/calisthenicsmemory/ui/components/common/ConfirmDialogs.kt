@@ -1,10 +1,10 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.common
 
+import io.github.gonbei774.calisthenicsmemory.ui.screens.SyncAwareAlertDialog
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalDestructiveButton
 
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
 
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
@@ -23,7 +23,7 @@ fun ConfirmDeleteDialog(
     onDismiss: () -> Unit,
     confirmLabel: String = stringResource(R.string.delete),
 ) {
-    AlertDialog(
+    SyncAwareAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = { Text(message) },
@@ -37,7 +37,7 @@ fun ConfirmDeleteDialog(
 /** Leaving an editor with changes: Discard is the destructive choice, Keep editing the way back. */
 @Composable
 fun DiscardDialog(onDiscard: () -> Unit, onKeepEditing: () -> Unit) {
-    AlertDialog(
+    SyncAwareAlertDialog(
         onDismissRequest = onKeepEditing,
         title = { Text(stringResource(R.string.discard_changes_title)) },
         text = { Text(stringResource(R.string.discard_changes_message)) },

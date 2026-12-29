@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.screens.SyncAwareAlertDialog
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutScaffold
 import androidx.compose.ui.window.DialogProperties
 import kotlinx.coroutines.launch
@@ -592,7 +593,7 @@ fun WorkoutScreen(
     }
 
     pendingResume?.let { (checkpoint, exercise) ->
-        AlertDialog(
+        SyncAwareAlertDialog(
             // Back leaves with the workout kept; a tap beside the dialog does nothing.
             onDismissRequest = onNavigateBack,
             properties = DialogProperties(dismissOnClickOutside = false),

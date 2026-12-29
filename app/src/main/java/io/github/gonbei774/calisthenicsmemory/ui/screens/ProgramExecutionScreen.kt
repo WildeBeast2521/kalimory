@@ -550,7 +550,7 @@ fun ProgramExecutionScreen(
     }
 
     if (showSaveOverwriteDialog) {
-        AlertDialog(
+        SyncAwareAlertDialog(
             onDismissRequest = { showSaveOverwriteDialog = false },
             title = { Text(stringResource(R.string.nav_save_overwrite_title)) },
             text = { Text(stringResource(R.string.nav_save_overwrite_message)) },

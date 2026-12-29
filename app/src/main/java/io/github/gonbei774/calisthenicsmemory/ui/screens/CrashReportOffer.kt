@@ -1,12 +1,12 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.screens.SyncAwareAlertDialog
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
 
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalButton
 
 import android.content.Context
 import android.content.Intent
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -44,7 +44,7 @@ fun CrashReportOffer() {
         pending = emptyList()
         scope.launch(Dispatchers.IO) { reports.clear() }
     }
-    AlertDialog(
+    SyncAwareAlertDialog(
         onDismissRequest = { pending = emptyList() },
         title = { Text(stringResource(R.string.crash_report_title)) },
         text = { Text(stringResource(R.string.crash_report_message)) },

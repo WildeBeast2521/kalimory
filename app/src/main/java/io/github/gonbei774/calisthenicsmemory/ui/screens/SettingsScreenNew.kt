@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.screens.SyncAwareAlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.foundation.layout.Row
 import androidx.compose.ui.semantics.semantics
@@ -223,7 +224,7 @@ fun SettingsScreenNew(
 
 
                 if (showLanguageDialog) {
-                    AlertDialog(
+                    SyncAwareAlertDialog(
                         onDismissRequest = { showLanguageDialog = false },
                         title = {
                             Text(

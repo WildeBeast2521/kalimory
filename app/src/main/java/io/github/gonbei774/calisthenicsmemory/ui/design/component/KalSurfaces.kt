@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.design.component
 
+import io.github.gonbei774.calisthenicsmemory.ui.screens.SyncAwareAlertDialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.remember
@@ -34,7 +35,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilterChip
@@ -46,6 +46,7 @@ import androidx.compose.material3.LinearWavyProgressIndicator
 import io.github.gonbei774.calisthenicsmemory.ui.theme.motionEnabled
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import io.github.gonbei774.calisthenicsmemory.ui.screens.BlockFolderSyncWhile
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleFloatingActionButton
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -170,6 +171,7 @@ fun KalSheet(
     scrolls: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    BlockFolderSyncWhile()
     ModalBottomSheet(onDismissRequest = onDismiss, modifier = modifier, sheetState = sheetState) {
         if (title != null) {
             Text(
@@ -272,7 +274,7 @@ fun KalResumeDialog(
     onLeave: () -> Unit,
     message: @Composable () -> Unit,
 ) {
-    AlertDialog(
+    SyncAwareAlertDialog(
         onDismissRequest = onLeave,
         properties = DialogProperties(dismissOnClickOutside = false),
         title = { Text(title) },

@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.view
 
+import io.github.gonbei774.calisthenicsmemory.ui.screens.BlockFolderSyncWhile
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
@@ -288,6 +289,7 @@ internal fun BodyWeightDialog(editing: BodyWeight?, weights: List<BodyWeight>, t
 
     if (picking) {
         val state = rememberDatePickerState(initialSelectedDateMillis = LocalDate.parse(date).toEpochDay() * 86_400_000, selectableDates = PastDates(today))
+        BlockFolderSyncWhile()
         DatePickerDialog(
             onDismissRequest = { picking = false },
             confirmButton = {
