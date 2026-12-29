@@ -232,6 +232,8 @@ internal class SyncEngine(
 
         val outcome = if (merged.rows == local.rows) {
             save(merged, local.data)
+            // This device's side may have won, which changes nothing here and is still worth a look.
+            note(clashes)
             if (read.unreadable && read.others.isEmpty()) SyncOutcome.WaitingForFiles else SyncOutcome.UpToDate
         } else {
             apply(local, merged, clashes, mayApply) ?: return SyncOutcome.TryLater
@@ -311,6 +313,7 @@ internal class SyncEngine(
         read.others.forEach { store.saveCopy(it.revision.header.device, it.revision.header.number, it.bytes) }
         val outcome = if (joined.rows == local.rows) {
             save(joined, local.data)
+            note(result.clashes)
             SyncOutcome.UpToDate
         } else {
             apply(local, joined, result.clashes, mayApply) ?: return SyncOutcome.TryLater
@@ -406,12 +409,17 @@ internal class SyncEngine(
             store.sequences = sequences(db)
             runCatching { settings.apply(merged.rows[SETTINGS]?.get(0L)) }
                 .onFailure { Log.w(TAG, "Settings not applied", it) }
-            val names = clashes.map { "${it.list}\t${it.label.replace('\n', ' ')}" }
-            store.clashes = (store.clashes + names).distinct().takeLast(MAX_CLASHES)
-            changedBoth.value = store.clashes
+            note(clashes)
             generation.value++
             counted(local.rows, merged.rows, clashes.size)
         }
+    }
+
+    private fun note(clashes: List<Clash>) {
+        if (clashes.isEmpty()) return
+        val names = clashes.map { "${it.list}\t${it.label.replace('\n', ' ')}" }
+        store.clashes = (store.clashes + names).distinct().takeLast(MAX_CLASHES)
+        changedBoth.value = store.clashes
     }
 
     /** Replaces everything, inside a transaction. */

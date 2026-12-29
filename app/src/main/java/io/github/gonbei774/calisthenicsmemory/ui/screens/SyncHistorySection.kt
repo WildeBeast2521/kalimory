@@ -1,6 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
 import android.net.Uri
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.MaterialTheme
@@ -34,7 +35,12 @@ internal fun SyncHistorySection(engine: SyncEngine, onRestore: (Uri) -> Unit) {
         if (waiting) Text(stringResource(R.string.sync_saved_workout), color = MaterialTheme.colorScheme.error)
         if (clashes.isNotEmpty()) {
             Title(R.string.sync_clashes_title, R.string.sync_clashes_message)
-            clashes.forEach { Text(it, style = MaterialTheme.typography.bodyLarge) }
+            clashes.map { entry ->
+                val list = entry.substringBefore('\t')
+                val name = entry.substringAfter('\t', "")
+                val kind = stringResource(clashKind(list))
+                if (name.isEmpty()) kind else "$kind: $name"
+            }.distinct().forEach { Text(it, style = MaterialTheme.typography.bodyLarge) }
             KalOutlinedButton(stringResource(R.string.ok), engine::clearClashes)
         }
         if (copies.isNotEmpty()) {
@@ -55,6 +61,19 @@ internal fun SyncHistorySection(engine: SyncEngine, onRestore: (Uri) -> Unit) {
             }
         }
     }
+}
+
+/** What to call an item of the sync list [list]. */
+@StringRes
+internal fun clashKind(list: String): Int = when (list) {
+    "groups" -> R.string.groups
+    "exercises", "chainPlacements" -> R.string.exercises
+    "programs", "programLoops", "programExercises" -> R.string.program_list_title
+    "intervalPrograms", "intervalProgramExercises" -> R.string.interval_list_title
+    "todoTasks", "todoItems" -> R.string.todo_title
+    "bodyWeights" -> R.string.body_weight_title
+    "settings" -> R.string.settings
+    else -> R.string.records
 }
 
 @Composable
