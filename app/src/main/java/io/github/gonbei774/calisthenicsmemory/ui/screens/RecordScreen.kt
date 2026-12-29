@@ -10,7 +10,8 @@ import io.github.gonbei774.calisthenicsmemory.data.v2.resultsText
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -195,8 +196,8 @@ fun RecordScreen(
                     OutlinedTextField(comment, { comment = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.comment_optional)) }, maxLines = 3)
                 }
             }
-            items(entries, key = { it.key }) { entry ->
-                Column(Modifier.animateItem().enterStagger()) {
+            itemsIndexed(entries, key = { _, entry -> entry.key }) { entryIndex, entry ->
+                Column(Modifier.testTag("record-exercise-$entryIndex").animateItem().enterStagger()) {
                     val exercise = entry.exercise
                     val fields = SetFields(
                         dynamic = exercise.type != "Isometric", unilateral = exercise.laterality == "Unilateral",
