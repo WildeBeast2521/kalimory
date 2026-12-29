@@ -15,11 +15,11 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** The audit must be able to fail: a label cut to one line without an ellipsis is reported, a fitting one is not. */
+/** The check must be able to fail: a label cut to one line without an ellipsis is reported, a fitting one is not. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w360dp-h740dp-xhdpi")
-class TextFitAuditTest {
+class TextFitCheckTest {
     @get:Rule
     val compose = createComposeRule()
 

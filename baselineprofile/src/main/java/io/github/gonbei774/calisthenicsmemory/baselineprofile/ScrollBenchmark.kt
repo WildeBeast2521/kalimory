@@ -19,7 +19,7 @@ import org.junit.runner.RunWith
  * Frame times while scrolling the exercise catalogue, the longest list a fresh install has
  * (P90 under 16 ms, P99 under 24 ms). Run on an English device.
  */
-// shortcut: Today and the Progress list are empty on a fresh install; add them once a benchmark build can seed data.
+// Today and the Progress list are empty on a fresh install; add them once a benchmark build can seed data.
 @RunWith(AndroidJUnit4::class)
 class ScrollBenchmark {
     @get:Rule

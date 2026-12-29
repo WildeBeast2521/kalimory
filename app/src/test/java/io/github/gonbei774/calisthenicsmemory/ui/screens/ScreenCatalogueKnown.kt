@@ -4,7 +4,7 @@ package io.github.gonbei774.calisthenicsmemory.ui.screens
 internal data class KnownProblem(val screen: String, val locale: String, val start: String, val reason: String)
 
 /**
- * Problems the catalogue audit reports that are accepted until the redesign slice that removes
+ * Problems the catalogue check reports that are accepted until the change that removes
  * them. The list may only shrink: a new defect is fixed, never added here, and an entry that no
  * longer occurs fails [ScreenCatalogueTest] until it is deleted.
  */

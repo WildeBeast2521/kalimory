@@ -13,9 +13,9 @@ import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel
 
 /**
  * Every full screen of the app, drawn on its own with the made-up training history of
- * [MainScreenFixture]. [ScreenCatalogueTest] audits each at 200 % text in several languages, and
+ * [MainScreenFixture]. [ScreenCatalogueTest] checks each at 200 % text in several languages, and
  * [ScreenCatalogueCoverageTest] fails when a new `Screen` has no entry here, so a new screen cannot
- * ship without the audits.
+ * ship without the checks.
  */
 internal object ScreenCatalogue {
     val screens: Map<String, @Composable (TrainingViewModel) -> Unit> = linkedMapOf(
@@ -45,8 +45,8 @@ internal object ScreenCatalogue {
         "CatalogueChain" to { CatalogueChainScreen(it, "push", {}) },
     )
 
-    /** Screens audited elsewhere, with the reason. */
-    val auditedElsewhere = mapOf(
+    /** Screens checked elsewhere, with the reason. */
+    val checkedElsewhere = mapOf(
         "Home" to "the four tabs: LargeTextTest and the screenshot tests",
         // The licence data library is compiled for Java 21 and cannot load in the JDK 17 unit tests.
         "Licenses" to "its data cannot load in unit tests; checked on the emulator",

@@ -39,13 +39,13 @@ class MainScreenAccessibilityTest {
     val rules: TestRule = RuleChain.outerRule(MainScreenFixture.state(AppTheme.LIGHT)).around(compose)
 
     @Test fun today() {
-        audit("Today", waitFor = MainScreenFixture.PROGRAM)
+        inspect("Today", waitFor = MainScreenFixture.PROGRAM)
         assertHeadings("Today", "Done today")
     }
 
     @Test fun climb() {
         open("Climb")
-        audit("Climb", waitFor = "Your progressions")
+        inspect("Climb", waitFor = "Your progressions")
         assertHeadings("Climb")
     }
 
@@ -53,13 +53,13 @@ class MainScreenAccessibilityTest {
         open("Progress")
         // A day with its set count: only there once history has loaded.
         compose.waitUntil(STARTUP_TIMEOUT_MS) { compose.onAllNodes(hasText("2") and hasText("10")).fetchSemanticsNodes().isNotEmpty() }
-        audit("Progress", waitFor = "Calendar")
+        inspect("Progress", waitFor = "Calendar")
         assertHeadings("Progress")
     }
 
     @Test fun library() {
         open("Library")
-        audit("Library", waitFor = "4")
+        inspect("Library", waitFor = "4")
         assertHeadings("Library")
     }
 
@@ -67,7 +67,7 @@ class MainScreenAccessibilityTest {
         // Opened from Today's top bar.
         compose.waitUntil(STARTUP_TIMEOUT_MS) { compose.onAllNodes(hasContentDescription("Settings")).fetchSemanticsNodes().isNotEmpty() }
         compose.onNode(hasContentDescription("Settings")).performClick()
-        audit("Settings", waitFor = "Settings")
+        inspect("Settings", waitFor = "Settings")
     }
 
     @Test fun bodyMap() {
@@ -75,7 +75,7 @@ class MainScreenAccessibilityTest {
         open("Progress")
         compose.waitUntil(STARTUP_TIMEOUT_MS) { compose.onAllNodes(hasContentDescription("Body map")).fetchSemanticsNodes().isNotEmpty() }
         compose.onNode(hasContentDescription("Body map")).performClick()
-        audit("Body map", waitFor = "Not on the map")
+        inspect("Body map", waitFor = "Not on the map")
         assertHeadings("Body map")
     }
 
@@ -84,7 +84,7 @@ class MainScreenAccessibilityTest {
         val button = hasText("Weekly review") and hasClickAction()
         compose.waitUntil(STARTUP_TIMEOUT_MS) { compose.onAllNodes(button).fetchSemanticsNodes().isNotEmpty() }
         compose.onNode(button).performScrollTo().performClick()
-        audit("Weekly review", waitFor = "This week")
+        inspect("Weekly review", waitFor = "This week")
         assertHeadings("Weekly review", "This week", "Sets by movement")
     }
 
@@ -100,7 +100,7 @@ class MainScreenAccessibilityTest {
         compose.onNode(item).performClick()
     }
 
-    private fun audit(screen: String, waitFor: String) {
+    private fun inspect(screen: String, waitFor: String) {
         compose.waitUntil(STARTUP_TIMEOUT_MS) { compose.onAllNodes(hasText(waitFor)).fetchSemanticsNodes().isNotEmpty() }
         compose.waitForIdle()
         val problems = tapTargetProblems(compose, compose.density).map { "$screen: $it" }

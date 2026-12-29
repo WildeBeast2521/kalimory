@@ -16,7 +16,7 @@ import androidx.compose.ui.test.swipeUp
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.FAB_TAG
 
 /**
- * What the text and tap audits cannot see: two things drawn on top of each other. One line per problem.
+ * What the text and tap checks cannot see: two things drawn on top of each other. One line per problem.
  *  - A tappable element overlapping another that does not contain it (Today's button covered "See
  *    progress"; a touch lands on only one of them).
  *  - Text running past the left or right edge of the window.

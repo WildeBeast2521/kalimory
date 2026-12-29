@@ -71,7 +71,7 @@ android {
 
     buildTypes {
         debug {
-            // en-XA (long accented text) and ar-XB (mirrored) let the screen audits stress every layout.
+            // en-XA (long accented text) and ar-XB (mirrored) let the screen checks stress every layout.
             isPseudoLocalesEnabled = true
         }
         release {

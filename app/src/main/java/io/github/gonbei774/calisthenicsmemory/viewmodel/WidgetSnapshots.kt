@@ -84,7 +84,7 @@ internal fun TrainingViewModel.publishWidgetSnapshots() {
                     nameOf(t.type, t.referenceId)?.let { WidgetTodo(t.type, t.referenceId, it, t.repeatDays, t.lastCompletedDate, items, t.cycleLength, t.cycleStart) }
                         ?: items.firstOrNull()?.let { WidgetTodo(it.type, it.referenceId, it.name, t.repeatDays, t.lastCompletedDate, items, t.cycleLength, t.cycleStart) }
                 },
-                // shortcut: adding the first exercise to an empty program shows on the widget at its next refresh.
+                // Adding the first exercise to an empty program shows on the widget at its next refresh.
                 rotation = Rotation.members(programList).filter { it in startable }.mapNotNull { id ->
                     programNames[id]?.let { WidgetRotationEntry(id, it, last.programStarts[id]) }
                 },

@@ -6,11 +6,11 @@ import org.junit.Test
 import java.io.File
 
 /**
- * The design rules of the overhaul (dev-docs/plans/2026-11-29-design-pass*.md), kept so that
+ * The app's design rules, kept so that
  * inconsistency cannot grow back. Each rule lists the files that still break it, with the reason.
  * The lists may only shrink: a new offender fails the test, and so does an entry whose file no
  * longer breaks the rule, so a finished migration deletes its line. Unlike a lint baseline, every
- * entry says why it exists and which slice removes it.
+ * entry says why it exists and what will remove it.
  */
 class DesignRulesGuardTest {
     private val main = File("src/main").let { if (it.exists()) it else File("app/src/main") }

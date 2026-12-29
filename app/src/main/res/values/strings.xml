@@ -139,7 +139,7 @@
     <string name="target_sets_label">Target sets</string>
     <string name="target_reps_label">Target reps</string>
     <string name="target_duration_label">Target duration (sec)</string>
-    <!-- Single Workout Setup Redesign -->
+    <!-- Single Workout Setup -->
     <string name="workout_label_rep_duration">Rep duration</string>
     <string name="workout_label_start_countdown">Start countdown</string>
     <string name="workout_label_interval">Rest between sets</string>

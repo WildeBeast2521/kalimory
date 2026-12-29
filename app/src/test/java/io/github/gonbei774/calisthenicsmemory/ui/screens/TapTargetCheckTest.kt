@@ -33,11 +33,11 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** The accessibility audits themselves: they report what they should and pass what they should. */
+/** The accessibility checks themselves: they report what they should and pass what they should. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35])
-class TapTargetAuditTest {
+class TapTargetCheckTest {
     @get:Rule
     val compose = createComposeRule()
 

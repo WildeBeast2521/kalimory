@@ -99,7 +99,7 @@ fun WorkoutScreen(
     var saving by remember { mutableStateOf(false) }
     var newBest by remember { mutableStateOf<Pair<Int, Int>?>(null) }
     // The later targets each saved set raised, by its index, as they were: Undo puts them back.
-    // shortcut: gone after the process dies, so a workout resumed then keeps the raised targets.
+    // Gone after the process dies, so a workout resumed then keeps the raised targets.
     val raisedTargets = remember { mutableMapOf<Int, Map<Int, Int>>() }
     // Settings opened from the list go back to it; opened for one exercise, they go back to where that was.
     var pickedFromList by remember { mutableStateOf(false) }

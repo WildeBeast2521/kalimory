@@ -63,7 +63,7 @@ class ScreenCatalogueTest(private val name: String, private val locale: String) 
 class ScreenCatalogueCoverageTest {
     @Test fun `every screen has a catalogue entry`() {
         val screens = Screen::class.sealedSubclasses.mapNotNull { it.simpleName }.toSet()
-        val listed = ScreenCatalogue.screens.keys + ScreenCatalogue.auditedElsewhere.keys
+        val listed = ScreenCatalogue.screens.keys + ScreenCatalogue.checkedElsewhere.keys
         assertEquals("Screens without a catalogue entry: ${screens - listed}", emptySet<String>(), screens - listed)
         assertEquals("Catalogue entries that are not screens: ${listed - screens}", emptySet<String>(), listed - screens)
     }
