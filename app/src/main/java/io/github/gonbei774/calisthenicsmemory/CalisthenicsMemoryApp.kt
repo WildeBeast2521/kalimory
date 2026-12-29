@@ -1,5 +1,10 @@
 package io.github.gonbei774.calisthenicsmemory
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import io.github.gonbei774.calisthenicsmemory.data.ThemePreferences
+import io.github.gonbei774.calisthenicsmemory.ui.screens.SyncHistorySection
+import io.github.gonbei774.calisthenicsmemory.data.sync.SyncEngine
 import io.github.gonbei774.calisthenicsmemory.ui.navigation.forgetsWorkoutOrigin
 import androidx.compose.foundation.background
 import kotlinx.coroutines.launch
@@ -191,6 +196,16 @@ private fun AppContent(
         remember(syncViewModel, folderSync) { syncViewModel.controllerFor(folderSync) }
     }
     val syncApplyGuard = LocalFolderSyncApplyGuard.current
+    // Synced data brings shared settings with it, which are otherwise read once.
+    if (folderSync is SyncEngine) {
+        val applied by folderSync.applied.collectAsState()
+        LaunchedEffect(applied) {
+            if (applied > 0) {
+                viewModel.reloadSettings()
+                onFirstDayOfWeekChange(ThemePreferences(context).getFirstDayOfWeek())
+            }
+        }
+    }
     if (syncController != null && syncApplyGuard != null) {
         FolderSyncEffects(syncController, snackbarHostState) {
             !syncApplyGuard.isBlocked && when (currentScreen) {
@@ -798,7 +813,12 @@ private fun AppContent(
                             exportNow = backupNow,
                             onExportStarted = { backupNow = false },
                             profileSyncSection = if (syncController == null) null else {
-                                { ProfileSyncSection(syncController, appScope) }
+                                { onRestore ->
+                                    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                                        ProfileSyncSection(syncController, appScope)
+                                        if (folderSync is SyncEngine) SyncHistorySection(folderSync, onRestore)
+                                    }
+                                }
                             },
                             onNavigateBack = { currentScreen = Screen.Settings }
                         )

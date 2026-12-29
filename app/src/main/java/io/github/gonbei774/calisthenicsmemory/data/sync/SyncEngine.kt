@@ -514,7 +514,7 @@ internal class SyncEngine(
     private fun jumpIds(db: AppDatabase) {
         val sqlite = db.openHelper.writableDatabase
         ID_TABLES.forEach { table ->
-            val step = 1 + SecureRandom().nextLong(1L shl 40)
+            val step = 1 + (SecureRandom().nextLong() ushr 24)
             sqlite.execSQL(
                 "INSERT INTO sqlite_sequence(name, seq) SELECT '$table', 0 " +
                     "WHERE NOT EXISTS (SELECT 1 FROM sqlite_sequence WHERE name = '$table')",

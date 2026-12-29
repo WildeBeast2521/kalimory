@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.viewmodel
 
+import io.github.gonbei774.calisthenicsmemory.data.sync.KalimorySync
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -406,6 +407,8 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
     /** Atomically replace all backup tables with an already parsed payload. */
     suspend fun importData(backupData: BackupData): BackupResult<BackupSummary> =
         withContext(Dispatchers.IO) {
+            // Before anything is replaced, so restored data is never taken for deletions.
+            KalimorySync.engine(getApplication()).turnOffForRestore()
             backupService.restore(backupData).also {
                 // Restored exercises may name groups the backup lacks; give them rows so they are listed.
                 if (it is BackupResult.Success) {
@@ -419,7 +422,7 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
     fun settingsCount(backupData: BackupData): Int = backupSettings.count(backupData.settings)
 
     /** The settings held here are read once, so a restore has to read them again. */
-    private fun reloadSettings() {
+    fun reloadSettings() {
         _ownedEquipment.value = equipmentPrefs.owned()
         _weeklyGoal.value = progressionPrefs.weeklyGoal()
         _showSuggestions.value = progressionPrefs.showSuggestions()

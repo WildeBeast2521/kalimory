@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.data.sync.KalimorySync
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalAlertDialog
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalDestructiveButton
 
@@ -137,6 +138,7 @@ private suspend fun restore(context: Context, uri: Uri, messages: RestoreMessage
                 AppDatabase.closeForRestore()
                 val stamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"))
                 try {
+                    KalimorySync.engine(context).turnOffForRestore()
                     RecoveryRestore.install(check.staged, database, stamp)
                     RestoreOutcome.Restart(null)
                 } catch (e: IOException) {

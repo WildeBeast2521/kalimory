@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory
 
+import io.github.gonbei774.calisthenicsmemory.data.sync.KalimorySync
 import android.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import io.github.gonbei774.calisthenicsmemory.ui.design.theme.DisplaySettings
@@ -174,6 +175,7 @@ class MainActivity : ComponentActivity() {
                         },
                         launchRequest = launchRequest.value,
                         onLaunchHandled = { launchRequest.value = null; intent?.removeExtra(EXTRA_TYPE) },
+                        folderSync = KalimorySync.engine(applicationContext),
                         firstDayOfWeek = firstDayOfWeek,
                         onFirstDayOfWeekChange = { day ->
                             themePrefs.setFirstDayOfWeek(day)
