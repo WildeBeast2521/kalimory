@@ -194,6 +194,16 @@ internal class SyncEngineTest {
         assertTrue((a.engine.clashes.value + b.engine.clashes.value).any { it == "exercises\tPush-up" })
     }
 
+    @Test fun `two difficulties for one exercise are a conflict, though the column is named like an order`() {
+        val (a, b) = pair { addExercise("Push-up") }
+        a.sql("UPDATE exercises SET sortOrder = 3")
+        a.sync()
+        b.sql("UPDATE exercises SET sortOrder = 5")
+        b.folder.receive()
+        b.sync()
+        assertEquals(listOf("exercises\tPush-up"), b.engine.clashes.value)
+    }
+
     @Test fun `the device whose change wins lists the conflict too`() {
         val (a, b) = pair { addExercise("Push-up") }
         a.sql("UPDATE exercises SET restInterval = 10")

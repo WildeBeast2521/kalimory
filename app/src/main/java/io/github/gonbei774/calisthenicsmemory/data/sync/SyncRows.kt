@@ -76,7 +76,7 @@ private fun todoTarget() = Ref("referenceId", Link.LOOSE) { row ->
 internal val TABLES = listOf(
     Table("groups", order = setOf("displayOrder")),
     Table(
-        "exercises", listOf(ref("group", "groups", Link.CLEARED)), setOf("sortOrder", "displayOrder"),
+        "exercises", listOf(ref("group", "groups", Link.CLEARED)), setOf("displayOrder"), // sortOrder is the difficulty
         listOf(setOf("type", "laterality", "targetSets", "targetValue")),
     ),
     Table("programs", order = setOf("rotationOrder")),
