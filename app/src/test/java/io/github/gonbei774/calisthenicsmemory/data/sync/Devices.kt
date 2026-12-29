@@ -1,5 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.data.sync
 
+import io.github.gonbei774.calisthenicsmemory.viewmodel.BackupService
+import io.github.gonbei774.calisthenicsmemory.viewmodel.BackupResult
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.SharedPreferences
@@ -91,6 +93,16 @@ internal class Device(val name: String, cloud: Cloud, private val root: File, va
     }
 
     fun turnOn() = runBlocking { engine.turnOn() }
+
+    private val backups get() = BackupService(db.backupDao(), settings = settings)
+
+    fun export(): String = runBlocking { (backups.export() as BackupResult.Success).value.json }
+
+    /** What the app does: sync goes off first, then the data is replaced. */
+    fun restore(json: String) = runBlocking {
+        engine.turnOffForRestore()
+        backups.restore((backups.parse(json) as BackupResult.Success).value.data)
+    }
 
     fun sql(statement: String, vararg args: Any?) = db.openHelper.writableDatabase.execSQL(statement, args)
 

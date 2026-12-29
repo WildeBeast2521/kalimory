@@ -28,15 +28,18 @@ internal class Paired(val rows: Rows, val aliases: Map<String, Long>)
 /**
  * Rewrites [joining], which never merged with [kept], so that an item both have takes the kept id.
  * Merging the two afterwards then adds everything once. The renamings are returned to be recorded,
- * for a device that has seen only the joining side's ids.
+ * for a device that has seen only the joining side's ids. [known] are the "list/id" this device synced
+ * before: the same id there is the same item, however much it was edited since.
  */
-internal fun pair(kept: Rows, joining: Rows): Paired {
+internal fun pair(kept: Rows, joining: Rows, known: Set<String> = emptySet()): Paired {
     val aliases = HashMap<String, Long>()
     var moving = joining
     TABLES.filter { it.name != SETTINGS && it.name != "chainPlacements" }.forEach { table ->
         val theirs = kept[table.name].orEmpty()
         // A copied or restored database can hand two different items the same id.
-        val apart = moving[table.name].orEmpty().filter { (id, row) -> id in theirs && !sameOrigin(table.name, theirs.getValue(id), row) }
+        val apart = moving[table.name].orEmpty().filter { (id, row) ->
+            id in theirs && "${table.name}/$id" !in known && !sameOrigin(table.name, theirs.getValue(id), row)
+        }
         moving = moving.moved(table, apart.entries.associate { (id, row) -> "${table.name}/$id" to freshId(table, id, row) })
         val mine = moving[table.name].orEmpty()
         val matches = HashMap<Long, Long>()
@@ -124,8 +127,9 @@ private fun matchers(table: Table, kept: Rows, joining: Rows): List<Matcher> = w
         // A start known only to the minute or the day can name two workouts, so they must share an exercise.
         Matcher({ session(kept, it) }, { session(joining, it) }),
     )
-    "sessionExercises" -> listOf(Matcher { it.long("workoutSessionId") to it.long("orderIndex") })
-    "setEntries" -> listOf(Matcher { Triple(it.long("sessionExerciseId"), it.long("orderIndex"), it.string("side")) })
+    "sessionExercises" -> listOf(Matcher { Triple(it.long("workoutSessionId"), it.long("orderIndex"), it.long("exerciseId")) })
+    // Two sets logged apart can sit in the same place; only an identical one is the same set.
+    "setEntries" -> listOf(Matcher { it.long("orderIndex") to table.content(it).without("id") })
     "bodyWeights" -> listOf(Matcher { it.string("date") })
     else -> listOf(Matcher { table.content(it).without("id") })
 }

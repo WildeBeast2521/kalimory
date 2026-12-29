@@ -11,5 +11,6 @@
     <exclude domain="sharedpref" path="folder_sync_location.xml" />
     <exclude domain="sharedpref" path="folder_sync_state.xml" />
     <exclude domain="file" path="sync/" />
+    <exclude domain="file" path="sync_former.json" />
     <exclude domain="file" path="sync_safety/" />
 </full-backup-content>

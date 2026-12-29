@@ -306,9 +306,17 @@ internal class SyncEngine(
             // A new install: the folder's data as it is, with this device's settings where it says nothing.
             Merged(theirs.rows, theirs.header.deleted, theirs.header.replaced, emptyList())
         } else {
-            val paired = pair(theirs.rows, local.rows)
+            val known = store.former(backups)?.rows.orEmpty()
+                .flatMapTo(HashSet()) { (list, rows) -> rows.keys.map { "$list/$it" } }
+            val paired = pair(theirs.rows, local.rows, known)
+            // What is here stays, even if the folder once saw it deleted: it may be restored from a copy.
+            val folder = theirs.version().copy(
+                deleted = theirs.header.deleted.filterKeys {
+                    it.substringAfter('/').toLong() !in paired.rows[it.substringBefore('/')].orEmpty()
+                },
+            )
             // Against the defaults, a setting someone chose wins over one nobody touched.
-            merge(mapOf(SETTINGS to DEFAULT_SETTINGS), theirs.version(), Version(paired.rows, now(), me, replaced = paired.aliases))
+            merge(mapOf(SETTINGS to DEFAULT_SETTINGS), folder, Version(paired.rows, now(), me, replaced = paired.aliases))
         }
         val number = store.nextNumber()
         val joined = Revision(
@@ -550,7 +558,8 @@ internal class SyncEngine(
     private fun jumpIds(db: AppDatabase) {
         val sqlite = db.openHelper.writableDatabase
         ID_TABLES.forEach { table ->
-            val step = 1 + (SecureRandom().nextLong() ushr 24)
+            // Past SHARED_IDS, so a row made from here on is never renumbered when this device rejoins.
+            val step = SHARED_IDS + (SecureRandom().nextLong() ushr 24)
             sqlite.execSQL(
                 "INSERT INTO sqlite_sequence(name, seq) SELECT '$table', 0 " +
                     "WHERE NOT EXISTS (SELECT 1 FROM sqlite_sequence WHERE name = '$table')",

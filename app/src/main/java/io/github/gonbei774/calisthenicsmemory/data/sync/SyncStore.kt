@@ -20,6 +20,7 @@ import kotlinx.serialization.json.Json
 internal class SyncStore(context: Context, private val directory: File, preferences: String) {
     private val prefs = context.getSharedPreferences(preferences, Context.MODE_PRIVATE)
     private val copies get() = File(directory, "copies")
+    private val former = File(directory.parentFile, "${directory.name}_former.json")
 
     var isOn: Boolean
         get() = prefs.getBoolean("on", false)
@@ -71,10 +72,14 @@ internal class SyncStore(context: Context, private val directory: File, preferen
             clear()
             putBoolean("restored", restored)
         }
+        // Kept past turning off: after rejoining, its ids are known to name the same items as before.
+        val head = File(directory, HEAD)
+        if (head.isFile) Files.move(head.toPath(), former.toPath(), ATOMIC_MOVE)
         directory.deleteRecursively()
     }
 
     fun head(backups: BackupService): Revision? = load(File(directory, HEAD), backups)
+    fun former(backups: BackupService): Revision? = load(former, backups)
     fun pending(backups: BackupService): Revision? = load(File(directory, PENDING), backups)
     fun saveHead(bytes: ByteArray) = writeAtomically(File(directory, HEAD), bytes)
     fun savePending(bytes: ByteArray) = writeAtomically(File(directory, PENDING), bytes)

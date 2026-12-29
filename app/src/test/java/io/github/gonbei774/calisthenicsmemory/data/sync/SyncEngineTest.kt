@@ -280,6 +280,33 @@ internal class SyncEngineTest {
         assertEquals(0, b.engine.safetyCopies.list().size)
     }
 
+    @Test fun `a rename and a new date made while sync was off are still the same items after rejoining`() {
+        val (a, b) = pair { addExercise("Mine").also { addWorkout(it, "a", 10) } }
+        kotlinx.coroutines.runBlocking { b.engine.turnOff() }
+        b.sql("UPDATE exercises SET name = 'Renamed'")
+        b.sql("UPDATE workout_sessions SET startedAtEpochMillis = startedAtEpochMillis - 86400000, endedAtEpochMillis = endedAtEpochMillis - 86400000")
+        b.turnOn()
+        settle()
+        listOf(a, b).forEach {
+            assertEquals(listOf("Renamed"), it.strings("SELECT name FROM exercises"))
+            assertEquals(1, it.longs("SELECT id FROM workout_sessions").size)
+            assertEquals(listOf("a"), it.tokens())
+        }
+    }
+
+    @Test fun `a deleted workout restored from a safety copy survives rejoining`() {
+        val (a, b) = pair { addExercise("Push-up").also { addWorkout(it, "keep", 10) } }
+        val before = kotlinx.coroutines.runBlocking { b.export() }
+        a.sql("DELETE FROM workout_sessions")
+        settle()
+        assertEquals(emptyList<String>(), b.tokens())
+        b.restore(before)
+        b.turnOn()
+        settle()
+        assertEquals(listOf("keep"), b.tokens())
+        assertEquals(listOf("keep"), a.tokens())
+    }
+
     @Test fun `the same names added on both become one, and renames that collide are numbered`() {
         val (a, b) = pair { addExercise("One"); addExercise("Two") }
         listOf(a, b).forEach { it.addGroup("Core"); it.addExercise("Plank", group = "Core") }

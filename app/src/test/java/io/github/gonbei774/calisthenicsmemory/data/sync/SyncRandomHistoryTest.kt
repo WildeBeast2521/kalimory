@@ -86,7 +86,11 @@ internal class SyncRandomHistoryTest {
             }
             repeat(random.nextInt(4, 30)) {
                 val d = devices.random(random)
+                // Now and then sync is off for a while and the device joins again.
+                val away = random.nextInt(10) == 0
+                if (away) kotlinx.coroutines.runBlocking { d.engine.turnOff() }
                 repeat(random.nextInt(0, 4)) { edit(d) }
+                if (away) d.turnOn()
                 if (random.nextInt(3) > 0) d.folder.receive()
                 if (random.nextInt(4) > 0) sync(d)
             }
