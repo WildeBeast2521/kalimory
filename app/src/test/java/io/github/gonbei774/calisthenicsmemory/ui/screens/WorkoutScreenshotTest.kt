@@ -78,7 +78,7 @@ class WorkoutScreenshotTest(private val shot: Shot, private val theme: Screensho
     private fun Phase(sound: SoundPlayer, flash: FlashController) = when (shot.phase) {
         "reps" -> SingleExecutingStepDynamicManual(session("Dynamic", 15), 2, sound, flash, isFlashEnabled = false, isCountSoundEnabled = false, onSetComplete = {}, onSkip = {}, onAbort = {}, onRetry = {})
         "hold" -> SingleExecutingStepIsometricManual(session("Isometric", 45), 2, sound, flash, isFlashEnabled = false, isIntervalSoundEnabled = false, intervalSeconds = 0, onSetComplete = {}, onSkip = {}, onAbort = {}, onRetry = {})
-        else -> IntervalStep(session("Dynamic", 15), 2, sound, flash, isFlashEnabled = false, onIntervalComplete = {}, onSkip = {}, onUpdateInterval = {})
+        else -> IntervalStep(session("Dynamic", 15), 2, sound, flash, isFlashEnabled = false, onIntervalComplete = {}, onSkip = {})
     }
 
     @Test

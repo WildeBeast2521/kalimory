@@ -1406,4 +1406,10 @@
     <string name="settings_cue_test">Tester</string>
     <string name="program_loop_time_limit">Durée maximale du circuit</string>
     <string name="program_loop_time_up">Le temps du circuit est écoulé</string>
+    <string name="exercise_reread_title">Changer la lecture des séries enregistrées ?</string>
+    <plurals name="exercise_reread_message">
+        <item quantity="one">%d série enregistrée sera lue avec le nouveau type et les nouveaux côtés.</item>
+        <item quantity="many">%d de séries enregistrées seront lues avec le nouveau type et les nouveaux côtés.</item>
+        <item quantity="other">%d séries enregistrées seront lues avec le nouveau type et les nouveaux côtés.</item>
+    </plurals>
 </resources>

@@ -226,6 +226,9 @@ fun AddExtraSetDialog(
         }
     }
 
+    // The left side keeps its own load unless a field was changed.
+    val lastLeft = remember(session.sets.size) { session.sets.lastOrNull { it.side == "Left" } }
+
     var targetValueStr by remember {
         mutableStateOf((lastSet?.targetValue ?: session.targetValue).toString())
     }
@@ -341,9 +344,9 @@ fun AddExtraSetDialog(
                             setNumber = newSetNumber,
                             side = "Left",
                             targetValue = target,
-                            distanceCm = distanceCm,
-                            weightG = weightG,
-                            assistanceG = assistanceG
+                            distanceCm = leftLoad(distanceCm, lastSet?.distanceCm, lastLeft) { it.distanceCm },
+                            weightG = leftLoad(weightG, lastSet?.weightG, lastLeft) { it.weightG },
+                            assistanceG = leftLoad(assistanceG, lastSet?.assistanceG, lastLeft) { it.assistanceG }
                         ))
                     } else {
                         session.sets.add(WorkoutSet(
@@ -404,3 +407,7 @@ fun WorkoutSession.toSingleWorkout(
         savedAtWallMillis = savedAtWallMillis,
     )
 }
+
+/** The left side's load for an added set: its own last one while the field still shows the right side's [prefill]. */
+internal fun leftLoad(typed: Int?, prefill: Int?, lastLeft: WorkoutSet?, own: (WorkoutSet) -> Int?): Int? =
+    if (lastLeft != null && typed == prefill) own(lastLeft) else typed

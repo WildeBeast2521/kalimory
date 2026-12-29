@@ -325,15 +325,13 @@ private fun InlineDistanceEditor(
         valueDisplay = valueCm?.toString() ?: "–",
         unit = stringResource(R.string.unit_cm),
         accentColor = cs.secondary,
-        decrementEnabled = (valueCm ?: 0) > 0,
+        // Distance is signed, as everywhere else it is typed.
+        decrementEnabled = true,
         onDecrement = {
-            val next = ((valueCm ?: 0) - 1).coerceAtLeast(0)
-            if (next != (valueCm ?: 0)) {
-                onChange(next); true
-            } else false
+            onChange((valueCm ?: 0) - 1); true
         },
         onIncrement = {
-            onChange(((valueCm ?: 0) + 1).coerceAtLeast(0)); true
+            onChange((valueCm ?: 0) + 1); true
         }
     )
 }

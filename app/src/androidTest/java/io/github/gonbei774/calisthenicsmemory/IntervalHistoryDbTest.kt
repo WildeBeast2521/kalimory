@@ -62,7 +62,7 @@ class IntervalHistoryDbTest {
 
     @Test
     fun writtenRunReadsBackLikeALegacyRecord() = runBlocking {
-        val sessionId = IntervalWorkoutWriter.write(database, run)
+        val sessionId = IntervalWorkoutWriter.write(database, run)!!
         val item = intervalHistory().single()
         assertEquals(sessionId, item.v2SessionId)
         with(item.record) {
@@ -78,7 +78,7 @@ class IntervalHistoryDbTest {
 
     @Test
     fun editAndDeleteActOnTheWholeWorkout() = runBlocking {
-        val sessionId = IntervalWorkoutWriter.write(database, run)
+        val sessionId = IntervalWorkoutWriter.write(database, run)!!
         V2HistoryEditor.updateSession(database, sessionId, "2025-04-02", "07:00", "moved", zone, nowEpochMillis = 1)
         val session = database.workoutSessionDao().session(sessionId)!!
         assertEquals(TimePrecision.MINUTE, session.timePrecision)

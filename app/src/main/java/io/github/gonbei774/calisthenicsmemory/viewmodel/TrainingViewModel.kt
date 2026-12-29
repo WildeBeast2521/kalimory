@@ -321,6 +321,7 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
     ) = exerciseMutations.addExercise(name, type, group, sortOrder, laterality, targetSets, targetValue, isFavorite, restInterval, repDuration, distanceTrackingEnabled, weightTrackingEnabled, assistanceTrackingEnabled, description, primaryMuscles, secondaryMuscles, bodyWeightPercent)
     fun updateExercise(exercise: Exercise) = exerciseMutations.updateExercise(exercise)
     val deleteImpact: StateFlow<ExerciseDeleteImpact?> = exerciseMutations.deleteImpact
+    suspend fun historySetCount(exerciseId: Long): Int = exerciseMutations.historySetCount(exerciseId)
     fun loadDeleteImpact(exercise: Exercise) = exerciseMutations.loadDeleteImpact(exercise)
     fun clearDeleteImpact() = exerciseMutations.clearDeleteImpact()
     fun deleteExercise(exercise: Exercise) = exerciseMutations.deleteExercise(exercise)
@@ -458,8 +459,6 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
     fun deleteTodoTasks(taskIds: List<Long>) = todoMutations.deleteTodoTasks(taskIds)
     fun setTodoDone(taskId: Long, done: Boolean) = todoMutations.setTodoDone(taskId, done)
     fun restoreTodoTasks(tasks: List<TodoTask>) = todoMutations.restoreTodoTasks(tasks)
-    fun completeTodoTaskByReference(type: String, referenceId: Long) = todoMutations.completeTodoTaskByReference(type, referenceId)
-    fun completeTodoTaskWhenSaved(save: Deferred<Boolean>, type: String, referenceId: Long) = todoMutations.completeTodoTaskWhenSaved(save, type, referenceId)
     fun updateTodoRepeatDays(taskIds: Collection<Long>, repeat: TodoRepeat) = todoMutations.updateTodoRepeatDays(taskIds, repeat)
     fun updateTodoTask(taskId: Long, referenceId: Long, repeat: TodoRepeat) = todoMutations.updateTodoTask(taskId, referenceId, repeat)
     fun reorderTodoTasks(taskIds: List<Long>) = todoMutations.reorderTodoTasks(taskIds)
@@ -506,7 +505,8 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
             // The summary that follows confirms the save.
             sessionId?.let { _finishedWorkout.value = it }
             try {
-                then()
+                // A run with nothing done saves nothing, so it completes nothing.
+                if (sessionId != null) then()
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -516,8 +516,10 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
         }
 
     /** Saves a finished program run as one v2 session. */
-    fun recordProgramWorkout(run: ProgramRun, onSaved: () -> Unit): Deferred<Boolean> =
-        recordWorkout(onSaved) { ProgramWorkoutWriter.write(database, run) }
+    fun recordProgramWorkout(run: ProgramRun, completeTodo: Boolean, onSaved: () -> Unit): Deferred<Boolean> =
+        recordWorkout(onSaved, { if (completeTodo) todoMutations.completeTodoTask(TodoTask.TYPE_PROGRAM, run.programId) }) {
+            ProgramWorkoutWriter.write(database, run)
+        }
 
     /**
      * Saves one or more exercises entered by hand as one v2 session, then completes the to-do
@@ -525,8 +527,10 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
      */
     fun recordManualWorkouts(workouts: List<ManualWorkout>, completeTodoFor: Long?): Deferred<Boolean> =
         viewModelScope.async {
+            var saved = false
             try {
                 if (ManualWorkoutWriter.write(database, workouts, ZoneId.systemDefault()) != null) {
+                    saved = true
                     _snackbarMessage.value = UiMessage.SetsRecorded(workouts.sumOf { it.sets.size })
                 }
             } catch (e: Exception) {
@@ -534,7 +538,7 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
                 return@async false
             }
             // On its own: the workout is saved by now, and an error about it would have it entered twice.
-            if (completeTodoFor != null) {
+            if (saved && completeTodoFor != null) {
                 try {
                     todoMutations.completeTodoTask(TodoTask.TYPE_EXERCISE, completeTodoFor)
                 } catch (e: Exception) {
@@ -639,8 +643,10 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
         )
 
     /** Saves a finished or stopped interval workout as one v2 session. */
-    fun recordIntervalWorkout(run: IntervalRun, onSaved: () -> Unit): Deferred<Boolean> =
-        recordWorkout(onSaved) { IntervalWorkoutWriter.write(database, run) }
+    fun recordIntervalWorkout(run: IntervalRun, completeTodo: Boolean, onSaved: () -> Unit): Deferred<Boolean> =
+        recordWorkout(onSaved, { if (completeTodo) todoMutations.completeTodoTask(TodoTask.TYPE_INTERVAL, run.programId) }) {
+            IntervalWorkoutWriter.write(database, run)
+        }
 
     // ========================================
     // Community share export and import.

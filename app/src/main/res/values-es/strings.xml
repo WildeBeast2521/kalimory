@@ -1406,4 +1406,10 @@
     <string name="settings_cue_test">Probar</string>
     <string name="program_loop_time_limit">Límite de tiempo del circuito</string>
     <string name="program_loop_time_up">Se acabó el tiempo del circuito</string>
+    <string name="exercise_reread_title">¿Cambiar cómo se leen las series guardadas?</string>
+    <plurals name="exercise_reread_message">
+        <item quantity="one">%d serie guardada se leerá con el nuevo tipo y los nuevos lados.</item>
+        <item quantity="many">%d de series guardadas se leerán con el nuevo tipo y los nuevos lados.</item>
+        <item quantity="other">%d series guardadas se leerán con el nuevo tipo y los nuevos lados.</item>
+    </plurals>
 </resources>

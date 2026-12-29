@@ -2,6 +2,7 @@
 
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.activity.compose.BackHandler
 import androidx.compose.ui.Alignment
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentGap
@@ -78,7 +79,7 @@ fun ToDoScreen(
     val groups by viewModel.groups.collectAsState()
     val programs by viewModel.programs.collectAsState()
     val intervalPrograms by viewModel.intervalPrograms.collectAsState()
-    var showAddDialog by remember { mutableStateOf(false) }
+    var showAddDialog by rememberSaveable { mutableStateOf(false) }
     var repeatDialogTask by remember { mutableStateOf<TodoTask?>(null) }
     // Selecting several To Dos to set their days or delete them together.
     var selecting by remember { mutableStateOf(false) }
@@ -360,12 +361,14 @@ fun ToDoScreen(
                 choices = exercises.map { it.id to it.name }
             }
         }
+        // An entry of several items keeps them: only its days can be changed here.
+        val several = todoItems[task.id].orEmpty().size > 1
         EditTaskSheet(
             kindLabel = stringResource(kind),
             currentName = current?.first,
             currentRepeat = task.repeat,
             currentId = task.referenceId,
-            choices = choices,
+            choices = if (several) emptyList() else choices,
             onSave = { newId, newRepeat ->
                 viewModel.updateTodoTask(task.id, newId, newRepeat)
                 repeatDialogTask = null

@@ -166,8 +166,8 @@ class WorkoutOnRealPhoneTest(private val width: Int, private val height: Int, pr
             )
             }
         },
-        "rest" to { IntervalStep(rested(), 1, sound, flash, false, onIntervalComplete = {}, onSkip = {}, onUpdateInterval = {}, showEffort = true) },
-        "rest, no question" to { IntervalStep(rested(), 1, sound, flash, false, onIntervalComplete = {}, onSkip = {}, onUpdateInterval = {}) },
+        "rest" to { IntervalStep(rested(), 1, sound, flash, false, onIntervalComplete = {}, onSkip = {}, showEffort = true) },
+        "rest, no question" to { IntervalStep(rested(), 1, sound, flash, false, onIntervalComplete = {}, onSkip = {}) },
         "program rest, no question" to {
             ProgramIntervalStep(
                 program("Dynamic").also { it.sets[0].isCompleted = true }, 0, sound, flash, false, onComplete = {}, onSkip = {},

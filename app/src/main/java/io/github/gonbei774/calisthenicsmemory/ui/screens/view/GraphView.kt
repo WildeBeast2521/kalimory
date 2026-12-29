@@ -1,5 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.view
 
+import io.github.gonbei774.calisthenicsmemory.data.v2.leftDistanceCm
+import io.github.gonbei774.calisthenicsmemory.data.v2.leftValue
 import io.github.gonbei774.calisthenicsmemory.util.kgRoundedText
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalConnectedChoice
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalEmptyState
@@ -152,7 +154,8 @@ fun GraphView(
                 if (selectedExerciseFilter!!.distanceTrackingEnabled) {
                     val allDistances = records
                         .filter { it.exerciseId == selectedExerciseFilter!!.id }
-                        .mapNotNull { it.distanceCm?.toFloat() }
+                        .flatMap { listOfNotNull(it.distanceCm, it.leftDistanceCm) }
+                        .map { it.toFloat() }
                     if (allDistances.isNotEmpty()) {
                         Pair(allDistances.minOrNull() ?: 0f, allDistances.maxOrNull() ?: 0f)
                     } else null
@@ -351,4 +354,4 @@ fun GraphView(
  * left value. Deciding from the first set alone drew a one-sided day as two-sided when that set had no left.
  */
 internal fun isOneSided(exercise: Exercise, sets: List<HistorySet>): Boolean =
-    exercise.laterality == "Unilateral" || sets.any { it.valueLeft != null }
+    exercise.laterality == "Unilateral" || sets.any { it.leftValue != null }

@@ -22,5 +22,9 @@ object AppClock {
 
     fun timeNow(): LocalTime = LocalTime.now(clock())
 
+    /** [time] on [date], capped so that a workout is never entered later than now. */
+    fun notInFuture(date: LocalDate, time: LocalTime): LocalTime =
+        if (date == today()) minOf(time, timeNow().truncatedTo(java.time.temporal.ChronoUnit.MINUTES)) else time
+
     fun now(): LocalDateTime = LocalDateTime.now(clock())
 }

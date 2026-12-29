@@ -134,7 +134,7 @@ fun lastSavedIndex(sets: List<ProgramWorkoutSet>): Int =
 /** Where a workout saved at [index] goes on: that set, the next open one when it is already done, or null when none is left. */
 fun resumeIndex(sets: List<ProgramWorkoutSet>, index: Int): Int? {
     val saved = index.coerceIn(0, sets.lastIndex)
-    return if (sets[saved].isCompleted) nextPendingIndex(sets, saved) else saved
+    return if (sets[saved].isPending) saved else nextPendingIndex(sets, saved)
 }
 
 /** The first set after [after] that is still to do, or null when nothing is left. */

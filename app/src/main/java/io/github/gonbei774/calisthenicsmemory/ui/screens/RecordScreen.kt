@@ -171,7 +171,7 @@ fun RecordScreen(
                             saving = true
                             // The form closes once the workout is saved, so a failed save loses nothing typed.
                             scope.launch {
-                                if (viewModel.recordManualWorkouts(workouts, initialExerciseId.takeIf { fromToDo }).await()) onNavigateBack() else saving = false
+                                if (viewModel.recordManualWorkouts(workouts, initialExerciseId.takeIf { id -> fromToDo && workouts.any { it.exerciseId == id } }).await()) onNavigateBack() else saving = false
                             }
                         },
                         modifier = Modifier.fillMaxWidth().heightIn(min = KalSpace.barHeight),
@@ -255,6 +255,7 @@ fun RecordScreen(
             confirmButton = {
                 KalButton(stringResource(R.string.ok), {
                     picker.selectedDateMillis?.let { date = LocalDate.ofEpochDay(it / 86_400_000) }
+                    time = AppClock.notInFuture(date, time)
                     pickDate = false
                 })
             },
@@ -267,7 +268,7 @@ fun RecordScreen(
             onDismissRequest = { pickTime = false },
             confirmButton = {
                 KalButton(stringResource(R.string.ok), {
-                    time = LocalTime.of(picker.hour, picker.minute)
+                    time = AppClock.notInFuture(date, LocalTime.of(picker.hour, picker.minute))
                     pickTime = false
                 })
             },

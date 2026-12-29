@@ -169,7 +169,8 @@ it never interrupts a set. A breathing guide, off by default, lets the ring's gl
 covers no digit.
 
 **Leaving** asks: save and leave, discard, or keep training. A saved or interrupted workout is the first thing Today
-shows, and continuing it starts the unfinished set again.
+shows, and continuing it starts the unfinished set again. One started from a To Do still completes it. A run with
+nothing done, or an interval result thrown away, completes nothing.
 
 ### Programs
 
@@ -235,7 +236,8 @@ and how many records go with it, before anything happens. Leaving an editor with
 
 A program holds exercises, supersets and loops, can be reordered, duplicated, printed or saved as PDF, and can join
 the rotation or be given plan days. An exercise can be replaced in its place: its loop, sets and rest stay, and its
-target too unless reps and time would be mixed up. A paused workout goes on with the exercises it was started with.
+target too unless reps and time would be mixed up. A paused workout goes on with the exercises it was started with, also after
+the program was reordered or an exercise was added or removed. Changing the type or the sides of an exercise that has saved sets asks first.
 **Starter programs** are added as ordinary, editable programs. A starter begins at the person's own step in each
 progression they have trained, or the next one if they have met its standard. The preview names every step it
 changed, and one switch keeps the starter's own steps.
