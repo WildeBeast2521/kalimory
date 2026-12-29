@@ -1,5 +1,8 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.view
 
+import io.github.gonbei774.calisthenicsmemory.data.v2.leftDistanceCm
+import io.github.gonbei774.calisthenicsmemory.data.v2.leftValue
+import io.github.gonbei774.calisthenicsmemory.data.v2.rightValue
 import java.util.Locale
 import io.github.gonbei774.calisthenicsmemory.util.AppClock
 import io.github.gonbei774.calisthenicsmemory.ui.screens.today.weekOf
@@ -16,7 +19,7 @@ import kotlin.math.roundToInt
 
 data class GraphDataPoint(
     val date: String,
-    val value: Float,
+    val value: Float?,   // The right side, or both together; null when only the left side was done that day.
     val label: String = "",
     val valueLeft: Float? = null,  // The left side, for one-sided exercises.
     val distanceCm: Float? = null  // Distance tracking.
@@ -65,9 +68,10 @@ enum class GraphType(val displayNameResId: Int) {
 
 data class Statistics(
     val totalSets: Int,
-    val average: Float,
-    val max: Int,
-    val min: Int,
+    // Null when the right side of a one-sided exercise was never done.
+    val average: Float?,
+    val max: Int?,
+    val min: Int?,
     val weeklyChange: Int,
     // One side at a time.
     val averageLeft: Float? = null,
@@ -137,16 +141,18 @@ fun prepareGraphData(
 
             // Weighted average distance (with distance tracking).
             val weightedDistance: Float? = if (exercise.distanceTrackingEnabled) {
-                val distanceRecords = sessionRecords.filter { it.distanceCm != null }
-                if (distanceRecords.isNotEmpty()) {
-                    val totalReps = distanceRecords.sumOf { it.valueRight }
-                    if (totalReps > 0) {
-                        distanceRecords.sumOf { (it.distanceCm ?: 0) * it.valueRight } / totalReps.toFloat()
-                    } else {
-                        distanceRecords.mapNotNull { it.distanceCm }.average().toFloat()
-                    }
-                } else {
-                    null
+                // Distance and count of each side done.
+                val sides = sessionRecords.flatMap { record ->
+                    listOfNotNull(
+                        record.rightValue?.let { reps -> record.distanceCm?.let { it to reps } },
+                        record.leftValue?.let { reps -> record.leftDistanceCm?.let { it to reps } },
+                    )
+                }
+                val totalReps = sides.sumOf { it.second }
+                when {
+                    sides.isEmpty() -> null
+                    totalReps > 0 -> sides.sumOf { (cm, reps) -> cm * reps } / totalReps.toFloat()
+                    else -> sides.map { it.first }.average().toFloat()
                 }
             } else {
                 null
@@ -154,26 +160,13 @@ fun prepareGraphData(
 
             if (isUnilateral) {
                 // One side at a time: left and right apart.
-                val valuesRight = sessionRecords.map { it.valueRight.toDouble() }
-                val valuesLeft = sessionRecords.mapNotNull { it.valueLeft?.toDouble() }
-
-                val valueRight = when (graphType) {
-                    GraphType.Average -> valuesRight.average().toFloat()
-                    GraphType.Max -> valuesRight.maxOrNull()?.toFloat() ?: 0f
-                    GraphType.Total -> valuesRight.sum().toFloat()
+                fun of(values: List<Int>): Float? = if (values.isEmpty()) null else when (graphType) {
+                    GraphType.Average -> values.average().toFloat()
+                    GraphType.Max -> values.max().toFloat()
+                    GraphType.Total -> values.sum().toFloat()
                 }
 
-                val valueLeft = if (valuesLeft.isNotEmpty()) {
-                    when (graphType) {
-                        GraphType.Average -> valuesLeft.average().toFloat()
-                        GraphType.Max -> valuesLeft.maxOrNull()?.toFloat() ?: 0f
-                        GraphType.Total -> valuesLeft.sum().toFloat()
-                    }
-                } else {
-                    0f
-                }
-
-                Triple(valueRight, valueLeft, weightedDistance)
+                Triple(of(sessionRecords.mapNotNull { it.rightValue }), of(sessionRecords.mapNotNull { it.leftValue }), weightedDistance)
             } else {
                 // Both sides: the right value only.
                 val values = sessionRecords.map { it.valueRight.toDouble() }
@@ -182,17 +175,19 @@ fun prepareGraphData(
                     GraphType.Max -> values.maxOrNull()?.toFloat() ?: 0f
                     GraphType.Total -> values.sum().toFloat()
                 }
-                Triple(value, null, weightedDistance)
+                Triple<Float?, Float?, Float?>(value, null, weightedDistance)
             }
         }
 
     return sessionsByDate.map { (date, values) ->
         val (valueRight, valueLeft, distanceCm) = values
 
-        val label = if (valueLeft != null) {
+        val label = if (valueLeft != null && valueRight != null) {
             String.format(Locale.getDefault(), "%s: R%d$unit / L%d$unit", date, valueRight.roundToInt(), valueLeft.roundToInt())
+        } else if (valueLeft != null) {
+            String.format(Locale.getDefault(), "%s: L%d$unit", date, valueLeft.roundToInt())
         } else {
-            String.format(Locale.getDefault(), "%s: %d$unit", date, valueRight.roundToInt())
+            String.format(Locale.getDefault(), "%s: %d$unit", date, valueRight?.roundToInt() ?: 0)
         }
 
         GraphDataPoint(
@@ -265,10 +260,10 @@ fun prepareVolumeData(
 
             if (isUnilateral) {
                 val volumeRight = sessionRecords.sumOf { record ->
-                    record.valueRight * (record.weightG ?: 0) / 1000.0
+                    (record.rightValue ?: 0) * (record.weightG ?: 0) / 1000.0
                 }.toFloat()
                 val volumeLeft = sessionRecords.sumOf { record ->
-                    (record.valueLeft ?: 0) * (record.leftWeightG ?: 0) / 1000.0
+                    (record.leftValue ?: 0) * (record.leftWeightG ?: 0) / 1000.0
                 }.toFloat()
                 Pair(volumeRight, volumeLeft)
             } else {
@@ -369,8 +364,9 @@ fun prepareAssistanceData(
         .groupBy { it.date }
         .mapValues { (_, sessionRecords) ->
             // Assistance and reps of each assisted side.
-            val sides = sessionRecords.flatMap { listOf((it.assistanceG ?: 0) to it.valueRight, (it.leftAssistanceG ?: 0) to (it.valueLeft ?: 0)) }
-                .filter { (grams, _) -> grams > 0 }
+            val sides = sessionRecords.flatMap { set ->
+                listOfNotNull(set.rightValue?.let { (set.assistanceG ?: 0) to it }, set.leftValue?.let { (set.leftAssistanceG ?: 0) to it })
+            }.filter { (grams, _) -> grams > 0 }
             val totalReps = sides.sumOf { it.second }
             if (totalReps > 0) {
                 sides.sumOf { (grams, reps) -> grams.toLong() * reps } / totalReps.toFloat() / 1000f
@@ -482,7 +478,7 @@ fun calculateStatistics(
 
     val isUnilateral = isOneSided(exercise, filteredRecords)
 
-    val valuesRight = filteredRecords.map { it.valueRight }
+    val valuesRight = filteredRecords.mapNotNull { it.rightValue }
 
     // The last 7 days against the 7 before, from all of the exercise's history: judged inside the chosen
     // period, "1 week" had no earlier week to compare and the change was just this week's count.
@@ -509,11 +505,12 @@ fun calculateStatistics(
     val shareDays = if (exercise.bodyWeightPercent != null && exercise.type == "Dynamic") shareVolumes(exercise, filteredRecords, bodyWeights).days else null
     val weightStats = if (shareDays != null) {
         // A share of body weight: volume is reps times the load of the day; weights are what was added.
-        val added = filteredRecords.flatMap { listOf(it.weightG ?: 0, it.leftWeightG ?: 0) }.filter { it > 0 }.map { it / 1000f }
+        val added = filteredRecords.flatMap { it.sideWeights() }.filter { it > 0 }.map { it / 1000f }
         val left = shareDays.mapNotNull { it.volumeLeft }
+        val right = shareDays.filter { it.rightDone }.map { it.volumeRight }
         WeightStats(
-            maxDailyVolume = shareDays.maxOfOrNull { it.volumeRight },
-            avgDailyVolume = if (shareDays.isNotEmpty()) shareDays.map { it.volumeRight }.average().toFloat() else null,
+            maxDailyVolume = right.maxOrNull(),
+            avgDailyVolume = if (right.isNotEmpty()) right.average().toFloat() else null,
             maxDailyVolumeLeft = left.maxOrNull(),
             avgDailyVolumeLeft = if (left.isNotEmpty()) left.average().toFloat() else null,
             maxWeight = added.maxOrNull(),
@@ -524,6 +521,7 @@ fun calculateStatistics(
         if (recordsWithWeight.isNotEmpty()) {
             // Volume per day, left and right apart.
             val volumeByDateRight = recordsWithWeight
+                .filter { it.rightValue != null }
                 .groupBy { it.date }
                 .mapValues { (_, dayRecords) ->
                     dayRecords.sumOf { record ->
@@ -535,17 +533,18 @@ fun calculateStatistics(
 
             val volumeByDateLeft = if (isUnilateral) {
                 recordsWithWeight
+                    .filter { it.leftValue != null }
                     .groupBy { it.date }
                     .mapValues { (_, dayRecords) ->
                         dayRecords.sumOf { record ->
-                            (record.valueLeft ?: 0) * (record.leftWeightG ?: 0) / 1000.0
+                            (record.leftValue ?: 0) * (record.leftWeightG ?: 0) / 1000.0
                         }.toFloat()
                     }
                     .values
                     .toList()
             } else null
 
-            val weights = recordsWithWeight.flatMap { listOf(it.weightG ?: 0, it.leftWeightG ?: 0) }.filter { it > 0 }.map { it / 1000f }
+            val weights = recordsWithWeight.flatMap { it.sideWeights() }.filter { it > 0 }.map { it / 1000f }
 
             // Holds have no volume (seconds times kilograms means nothing), only their weights.
             val hasVolume = exercise.type == "Dynamic"
@@ -562,13 +561,13 @@ fun calculateStatistics(
 
     if (isUnilateral) {
         // One side at a time: left and right apart.
-        val valuesLeft = filteredRecords.mapNotNull { it.valueLeft }
+        val valuesLeft = filteredRecords.mapNotNull { it.leftValue }
 
         return Statistics(
             totalSets = filteredRecords.size,
-            average = valuesRight.average().toFloat(),
-            max = valuesRight.maxOrNull() ?: 0,
-            min = valuesRight.minOrNull() ?: 0,
+            average = if (valuesRight.isNotEmpty()) valuesRight.average().toFloat() else null,
+            max = valuesRight.maxOrNull(),
+            min = valuesRight.minOrNull(),
             weeklyChange = weeklyChange,
             averageLeft = if (valuesLeft.isNotEmpty()) valuesLeft.average().toFloat() else null,
             maxLeft = valuesLeft.maxOrNull(),
@@ -585,9 +584,9 @@ fun calculateStatistics(
         // Both sides: the right value only.
         return Statistics(
             totalSets = filteredRecords.size,
-            average = valuesRight.average().toFloat(),
-            max = valuesRight.maxOrNull() ?: 0,
-            min = valuesRight.minOrNull() ?: 0,
+            average = if (valuesRight.isNotEmpty()) valuesRight.average().toFloat() else null,
+            max = valuesRight.maxOrNull(),
+            min = valuesRight.minOrNull(),
             weeklyChange = weeklyChange,
             averageLeft = null,
             maxLeft = null,
@@ -602,3 +601,7 @@ fun calculateStatistics(
         )
     }
 }
+
+/** The load of each side done; one value for a set that uses both together. */
+private fun HistorySet.sideWeights(): List<Int> =
+    listOfNotNull(weightG.takeIf { rightValue != null }, leftWeightG.takeIf { leftValue != null })

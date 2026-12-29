@@ -1368,4 +1368,9 @@
     <string name="program_next_step_program">از این پس در برنامه</string>
     <string name="program_loop_time_limit">محدودیت زمانی چرخه</string>
     <string name="program_loop_time_up">زمان چرخه تمام شد</string>
+    <string name="exercise_reread_title">نحوهٔ خواندن ست‌های ذخیره‌شده تغییر کند؟</string>
+    <plurals name="exercise_reread_message">
+        <item quantity="one">%d ست ذخیره‌شده با نوع و سمت‌های جدید خوانده می‌شود.</item>
+        <item quantity="other">%d ست ذخیره‌شده با نوع و سمت‌های جدید خوانده می‌شوند.</item>
+    </plurals>
 </resources>

@@ -1335,4 +1335,8 @@
     <string name="settings_cue_test">テスト</string>
     <string name="program_loop_time_limit">ループの制限時間</string>
     <string name="program_loop_time_up">ループの制限時間に達しました</string>
+    <string name="exercise_reread_title">保存済みセットの読み方を変えますか？</string>
+    <plurals name="exercise_reread_message">
+        <item quantity="other">保存済みの%dセットが新しい種類と左右の設定で表示されます。</item>
+    </plurals>
 </resources>

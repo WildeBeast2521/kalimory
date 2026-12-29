@@ -1329,4 +1329,8 @@
     <string name="settings_cue_test">测试</string>
     <string name="program_loop_time_limit">循环时限</string>
     <string name="program_loop_time_up">循环时间已到</string>
+    <string name="exercise_reread_title">改变已保存组数的读取方式？</string>
+    <plurals name="exercise_reread_message">
+        <item quantity="other">已保存的 %d 组将按新的类型和单双侧读取。</item>
+    </plurals>
 </resources>

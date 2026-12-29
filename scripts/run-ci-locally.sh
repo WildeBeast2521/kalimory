@@ -24,6 +24,12 @@ fi
 
 python3 -I scripts/changelog-links.py --check
 python3 -I scripts/catalogue/generate_catalogue.py . --check
+# CI installs the package for this one; here it is checked when the machine already has it.
+if python3 -I -c 'import materialyoucolor' 2>/dev/null; then
+  python3 -I scripts/design/scheme.py . --check
+else
+  note=" (colour scheme not checked: install materialyoucolor==3.1.2)"
+fi
 SCHEMA_BASE_REF="$(git merge-base master HEAD)" scripts/check-room-schemas.sh
 ./gradlew testDebugUnitTest lintDebug :app:detektDebug assembleDebug compileDebugAndroidTestKotlin
 scripts/check-apk-permissions.sh app/build/outputs/apk/debug/*.apk
@@ -34,6 +40,6 @@ if (( device )); then
   adb -s "$ANDROID_SERIAL" uninstall io.github.wildebeast2521.kalimory >/dev/null 2>&1 || true
   ./gradlew connectedDebugAndroidTest
 else
-  note=" (device tests not run)"
+  note+=" (device tests not run)"
 fi
 result=PASS

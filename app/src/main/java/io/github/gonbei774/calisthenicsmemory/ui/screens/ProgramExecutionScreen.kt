@@ -1,5 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.Serializable
 import io.github.gonbei774.calisthenicsmemory.data.isPlain
 import io.github.gonbei774.calisthenicsmemory.ui.components.workout.WorkoutScaffold
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalEmptyState
@@ -19,6 +21,7 @@ import io.github.gonbei774.calisthenicsmemory.ui.components.workout.rememberBuzz
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalResumeDialog
 import io.github.gonbei774.calisthenicsmemory.util.exercisesToResume
 import io.github.gonbei774.calisthenicsmemory.util.fitsPlan
+import io.github.gonbei774.calisthenicsmemory.util.previousFor
 import io.github.gonbei774.calisthenicsmemory.util.withNextStep
 import io.github.gonbei774.calisthenicsmemory.util.withSetCount
 
@@ -35,6 +38,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -99,7 +103,8 @@ fun ProgramExecutionScreen(
     programId: Long,
     resumeSavedState: Boolean = false,
     onNavigateBack: () -> Unit,
-    onComplete: (save: Deferred<Boolean>) -> Unit
+    onComplete: (save: Deferred<Boolean>) -> Unit,
+    fromToDo: Boolean = false,
 ) {
     val context = LocalContext.current
     val exercises by viewModel.exercises.collectAsState()
@@ -142,6 +147,12 @@ fun ProgramExecutionScreen(
     val checkpointWriter = ProgramSessionCheckpointStore.queue
     val checkpointClosed = remember { java.util.concurrent.atomic.AtomicBoolean(false) }
     var pendingResume by remember { mutableStateOf<ProgramSessionCheckpoint?>(null) }
+
+    // Kept with the checkpoint and the saved run, so resuming from Today still completes the entry.
+    var completesTodo by rememberSaveable { mutableStateOf(fromToDo) }
+
+    // The start screen's edits, so a recreation (text size, language) does not reset them.
+    var confirmDraft by rememberSaveable { mutableStateOf<String?>(null) }
 
     // Last time's sets per exercise, kept so a set added again can show them.
     val previousRecordsMap = remember { mutableMapOf<Long, List<HistorySet>>() }
@@ -198,7 +209,8 @@ fun ProgramExecutionScreen(
             val savedSetIndex = savedState.getCurrentSetIndex()
 
             // An empty set list has no index to resume at (coerceIn(0, -1) would throw).
-            val savedExercises = savedSets?.takeIf { it.fitsPlan(allSets) }?.exercisesToResume(savedState.getExerciseIds(), exercisePairs, exercises)
+            val savedExercises = savedSets?.takeIf { savedState.getExerciseIds() != null || it.fitsPlan(allSets) }
+                ?.exercisesToResume(savedState.getExerciseIds(), exercisePairs, exercises)
             if (savedSets != null && savedExercises != null) {
                 val newSession = ProgramExecutionSession(
                     program = prog,
@@ -211,6 +223,7 @@ fun ProgramExecutionScreen(
                 val resume = {
                     session = newSession
                     loopLimits = savedState.getLoopLimits()
+                    completesTodo = completesTodo || savedState.getFromToDo()
                     savedState.clear()
                     // Resume at the saved set (when there is a start countdown).
                     currentStep = resumeStep(newSession, savedSetIndex)
@@ -229,15 +242,30 @@ fun ProgramExecutionScreen(
             comment = "",
             loops = programLoops
         )
-        session = newSession
-        currentStep = ProgramExecutionStep.Confirm(newSession)
+        val draft = confirmDraft?.let { runCatching { Json.decodeFromString<ConfirmDraft>(it) }.getOrNull() }
+        val draftExercises = draft?.takeIf { it.sets.fitsPlan(allSets) }?.let { it.sets.exercisesToResume(it.exerciseIds, exercisePairs, exercises) }
+        val shown = if (draft == null || draftExercises == null) newSession else {
+            loopLimits = draft.loopLimits
+            runsPrevious = draft.runsPrevious
+            newSession.copy(exercises = draftExercises, sets = draft.sets.toMutableList())
+        }
+        session = shown
+        currentStep = ProgramExecutionStep.Confirm(shown)
 
         // Offer to resume an interrupted run of the same program and set layout.
-        if (interrupted != null && interrupted.programId == programId && interrupted.sets.fitsPlan(allSets) &&
-            interrupted.sets.exercisesToResume(interrupted.exerciseIds, exercisePairs, exercises) != null) {
-            pendingResume = interrupted
+        val resumable = interrupted != null && interrupted.programId == programId &&
+            (interrupted.exerciseIds != null || interrupted.sets.fitsPlan(allSets)) &&
+            interrupted.sets.exercisesToResume(interrupted.exerciseIds, exercisePairs, exercises) != null
+        if (resumable) pendingResume = interrupted
+        // One that cannot be offered is kept too, so starting over it asks first.
+        replacesInterrupted = interruptedKept && !resumable
+    }
+
+    LaunchedEffect(currentStep, loopLimits, runsPrevious) {
+        val step = currentStep ?: return@LaunchedEffect
+        confirmDraft = (step as? ProgramExecutionStep.Confirm)?.session?.let {
+            Json.encodeToString(ConfirmDraft(it.exercises.map { pair -> pair.second.id }, it.sets, loopLimits, runsPrevious))
         }
-        replacesInterrupted = interruptedKept && interrupted?.programId != programId
     }
 
     fun pausedLoopLimits(): Map<Long, ProgramLoopLimit> {
@@ -269,7 +297,8 @@ fun ProgramExecutionScreen(
                 savedAtWallMillis = System.currentTimeMillis(),
                 startedAtWallMillis = stepSession.startedAtWallMillis,
                 exerciseIds = stepSession.exercises.map { it.second.id },
-                loopLimits = pausedLoopLimits()
+                loopLimits = pausedLoopLimits(),
+                fromToDo = completesTodo,
             )
             checkpointWriter.execute {
                 try {
@@ -497,6 +526,7 @@ fun ProgramExecutionScreen(
                 )
                 session = resumed
                 loopLimits = checkpoint.loopLimits
+                completesTodo = completesTodo || checkpoint.fromToDo
                 currentStep = if (checkpoint.atResult) ProgramExecutionStep.Result(resumed) else resumeStep(resumed, checkpoint.currentSetIndex)
             },
             onDiscard = {
@@ -536,7 +566,8 @@ fun ProgramExecutionScreen(
                                 comment = saveSession.comment,
                                 startedAtWallMillis = saveSession.startedAtWallMillis,
                                 exerciseIds = saveSession.exercises.map { it.second.id },
-                                loopLimits = pausedLoopLimits()
+                                loopLimits = pausedLoopLimits(),
+                                fromToDo = completesTodo,
                             )
                         }
                         pendingSaveSession = null
@@ -731,7 +762,8 @@ fun ProgramExecutionScreen(
                                 // Changing the set count rebuilds the set list.
                                 val (pe, exercise) = step.session.exercises[exerciseIndex]
                                 val newSets = step.session.sets.withSetCount(
-                                    exerciseIndex, newSetCount, pe, exercise.laterality == "Unilateral", previousRecordsMap[exercise.id].orEmpty(), fromLast = runsPrevious,
+                                    exerciseIndex, newSetCount, pe, exercise.laterality == "Unilateral",
+                                    previousRecordsMap[exercise.id].orEmpty().previousFor(step.session.exercises, exerciseIndex), fromLast = runsPrevious,
                                 )
                                     ?: return@ProgramConfirmStep
                                 val newSession = step.session.copy(sets = newSets.toMutableList())
@@ -768,7 +800,9 @@ fun ProgramExecutionScreen(
                                         val loopId = firstSet?.loopId
                                         val totalRounds = firstSet?.totalRounds ?: 1
 
-                                        val latestRecords = latestByIndex.getOrPut(index) { viewModel.getLatestSession(exercise.id) }
+                                        val latestRecords = latestByIndex.getOrPut(index) {
+                                            viewModel.getLatestSession(exercise.id).previousFor(step.session.exercises, index)
+                                        }
 
                                         val existingRoundSets = exerciseSets.filter { it.roundNumber == round }
                                         val loopRestAfter = existingRoundSets.lastOrNull()?.loopRestAfterSeconds ?: 0
@@ -1182,7 +1216,7 @@ fun ProgramExecutionScreen(
                                 if (!saving) {
                                     saving = true
                                     // The checkpoint goes only once the workout is saved; a failed save keeps the review open.
-                                    val save = saveProgramResults(viewModel, step.session, onSaved = { clearCheckpoint() })
+                                    val save = saveProgramResults(viewModel, step.session, completesTodo, onSaved = { clearCheckpoint() })
                                     scope.launch { saving = save.await() }
                                     onComplete(save)
                                 }
@@ -1545,6 +1579,7 @@ fun ProgramExecutionScreen(
                         startedAtWallMillis = navSession.startedAtWallMillis,
                         exerciseIds = navSession.exercises.map { it.second.id },
                         loopLimits = pausedLoopLimits(),
+                        fromToDo = completesTodo,
                     )
                     showNavigationSheet = false
                     clearCheckpoint()
@@ -1559,3 +1594,10 @@ fun ProgramExecutionScreen(
         )
     }
 }
+@Serializable
+private data class ConfirmDraft(
+    val exerciseIds: List<Long>,
+    val sets: List<ProgramWorkoutSet>,
+    val loopLimits: Map<Long, ProgramLoopLimit>,
+    val runsPrevious: Boolean,
+)

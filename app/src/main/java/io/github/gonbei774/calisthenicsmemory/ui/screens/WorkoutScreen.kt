@@ -535,9 +535,6 @@ fun WorkoutScreen(
                         },
                         onSkip = {
                             currentStep = WorkoutStep.Executing(step.session, step.currentSetIndex)
-                        },
-                        onUpdateInterval = { newInterval ->
-                            step.session.intervalDuration = newInterval
                         }
                     )
 

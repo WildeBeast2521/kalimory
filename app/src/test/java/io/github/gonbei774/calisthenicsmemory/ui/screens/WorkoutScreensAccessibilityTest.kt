@@ -98,16 +98,16 @@ class WorkoutScreensAccessibilityTest {
         StartIntervalStep(single("Dynamic"), 0, sound, flash, isFlashEnabled = false, onIntervalComplete = {}, onSkip = {})
     }
     @Test fun singleRest() = inspect("Rest") {
-        IntervalStep(single("Dynamic"), 1, sound, flash, isFlashEnabled = false, onIntervalComplete = {}, onSkip = {}, onUpdateInterval = {})
+        IntervalStep(single("Dynamic"), 1, sound, flash, isFlashEnabled = false, onIntervalComplete = {}, onSkip = {})
     }
     // With effort rating on, the rest also asks about the set just done.
     @Test fun singleRestWithEffort() = inspect("Rest, rating reps") {
         val session = single("Dynamic").also { it.sets[0].isCompleted = true; it.sets[0].actualValue = 12 }
-        IntervalStep(session, 1, sound, flash, isFlashEnabled = false, onIntervalComplete = {}, onSkip = {}, onUpdateInterval = {}, showEffort = true)
+        IntervalStep(session, 1, sound, flash, isFlashEnabled = false, onIntervalComplete = {}, onSkip = {}, showEffort = true)
     }
     @Test fun singleRestWithEffortOnAHold() = inspect("Rest, rating a hold") {
         val session = single("Isometric").also { it.sets[0].isCompleted = true; it.sets[0].actualValue = 40 }
-        IntervalStep(session, 1, sound, flash, isFlashEnabled = false, onIntervalComplete = {}, onSkip = {}, onUpdateInterval = {}, showEffort = true)
+        IntervalStep(session, 1, sound, flash, isFlashEnabled = false, onIntervalComplete = {}, onSkip = {}, showEffort = true)
     }
     @Test fun singleRepsManual() = inspect("Reps, manual") {
         SingleExecutingStepDynamicManual(single("Dynamic"), 0, sound, flash, isFlashEnabled = false, isCountSoundEnabled = false, onSetComplete = {}, onSkip = {}, onAbort = {}, onRetry = {})

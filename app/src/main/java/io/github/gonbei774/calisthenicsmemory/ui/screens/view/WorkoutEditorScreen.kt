@@ -81,6 +81,8 @@ import io.github.gonbei774.calisthenicsmemory.ui.design.component.TopBarAction
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
 import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel
 import kotlinx.coroutines.launch
+import io.github.gonbei774.calisthenicsmemory.ui.navigation.GuardLeaving
+import io.github.gonbei774.calisthenicsmemory.util.AppClock
 import java.time.LocalDate
 import java.time.LocalTime
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.ExercisePicker
@@ -132,8 +134,17 @@ fun WorkoutEditorScreen(ref: WorkoutRef, viewModel: TrainingViewModel, onClose: 
     }
 
     val unchanged = original?.let { state == WorkoutEditorModel.from(it, library, legacy = ref is WorkoutRef.Legacy) } ?: true
+    // Where a confirmed discard goes on to, as when a widget opens another screen.
+    var afterDiscard by remember { mutableStateOf<(() -> Unit)?>(null) }
     fun close() {
+        afterDiscard = null
         if (unchanged) onClose() else confirmDiscard = true
+    }
+    GuardLeaving { go ->
+        if (unchanged) go() else {
+            afterDiscard = go
+            confirmDiscard = true
+        }
     }
 
     fun save(edited: WorkoutDraft) {
@@ -231,6 +242,7 @@ fun WorkoutEditorScreen(ref: WorkoutRef, viewModel: TrainingViewModel, onClose: 
                 onDiscard = {
                     confirmDiscard = false
                     onClose()
+                    afterDiscard?.invoke()
                 },
                 onKeepEditing = { confirmDiscard = false },
             )
@@ -315,7 +327,10 @@ internal fun EditorContent(
             onDismissRequest = { pickDate = false },
             confirmButton = {
                 KalButton(stringResource(R.string.ok), {
-                    picker.selectedDateMillis?.let { onChange(state.copy(date = LocalDate.ofEpochDay(it / 86_400_000))) }
+                    picker.selectedDateMillis?.let {
+                        val date = LocalDate.ofEpochDay(it / 86_400_000)
+                        onChange(state.copy(date = date, time = AppClock.notInFuture(date, state.time)))
+                    }
                     pickDate = false
                 })
             },
@@ -328,7 +343,7 @@ internal fun EditorContent(
             onDismissRequest = { pickTime = false },
             confirmButton = {
                 KalButton(stringResource(R.string.ok), {
-                    onChange(state.copy(time = LocalTime.of(picker.hour, picker.minute)))
+                    onChange(state.copy(time = AppClock.notInFuture(state.date, LocalTime.of(picker.hour, picker.minute))))
                     pickTime = false
                 })
             },

@@ -132,7 +132,18 @@ interface TodoTaskDao : TodoCleanup {
     @Query("UPDATE todo_tasks SET repeatDays = :repeatDays, cycleLength = :cycleLength, cycleStart = :cycleStart WHERE id = :id")
     suspend fun updateRepeatDays(id: Long, repeatDays: String, cycleLength: Int?, cycleStart: String?)
 
-    suspend fun updateRepeat(id: Long, repeat: TodoRepeat) = updateRepeatDays(id, repeat.days, repeat.cycleLength, repeat.cycleStart)
+    @Query("SELECT repeatDays FROM todo_tasks WHERE id = :id")
+    suspend fun getRepeatDays(id: Long): String?
+
+    // A one-time entry reads any date as done, so the ticks of the days it repeated on are cleared with them.
+    @Transaction
+    suspend fun updateRepeat(id: Long, repeat: TodoRepeat) {
+        if (repeat.days.isEmpty() && !getRepeatDays(id).isNullOrEmpty()) {
+            updateLastCompletedDateById(id, null)
+            clearItemDates(id)
+        }
+        updateRepeatDays(id, repeat.days, repeat.cycleLength, repeat.cycleStart)
+    }
 
     @Query("UPDATE todo_tasks SET name = :name WHERE id = :id")
     suspend fun updateName(id: Long, name: String?)

@@ -1370,4 +1370,9 @@
     <string name="settings_cue_test">Test</string>
     <string name="program_loop_time_limit">Loop time limit</string>
     <string name="program_loop_time_up">Loop time is up</string>
+    <string name="exercise_reread_title">Change how saved sets read?</string>
+    <plurals name="exercise_reread_message">
+        <item quantity="one">%d saved set will be read with the new type and sides.</item>
+        <item quantity="other">%d saved sets will be read with the new type and sides.</item>
+    </plurals>
 </resources>

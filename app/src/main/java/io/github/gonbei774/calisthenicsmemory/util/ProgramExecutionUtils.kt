@@ -22,8 +22,9 @@ import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel
 fun saveProgramResults(
     viewModel: TrainingViewModel,
     session: ProgramExecutionSession,
+    completeTodo: Boolean,
     onSaved: () -> Unit,
-): Deferred<Boolean> = viewModel.recordProgramWorkout(session.toProgramRun(viewModel.groups.value, System.currentTimeMillis()), onSaved)
+): Deferred<Boolean> = viewModel.recordProgramWorkout(session.toProgramRun(viewModel.groups.value, System.currentTimeMillis()), completeTodo, onSaved)
 
 /**
  * This run as one v2 session. Every exercise occurrence keeps its own sets in execution
@@ -36,7 +37,8 @@ fun ProgramExecutionSession.toProgramRun(groups: List<ExerciseGroup>, savedAtWal
         programName = program.name,
         exercises = exercises.mapIndexed { exerciseIndex, (programExercise, exercise) ->
             ProgramRunExercise(
-                programExerciseId = programExercise.id,
+                // 0 is a resumed exercise the program no longer has.
+                programExerciseId = programExercise.id.takeIf { it != 0L },
                 exerciseId = exercise.id,
                 exerciseName = exercise.name,
                 kind = if (exercise.type == "Isometric") ExerciseKind.ISOMETRIC else ExerciseKind.DYNAMIC,
@@ -45,7 +47,7 @@ fun ProgramExecutionSession.toProgramRun(groups: List<ExerciseGroup>, savedAtWal
                 groupName = exercise.group,
                 targetSets = programExercise.sets,
                 targetValue = programExercise.targetValue,
-                sets = sets.filter { it.exerciseIndex == exerciseIndex && (it.isCompleted || it.isSkipped) }.map { set ->
+                sets = sets.filter { it.exerciseIndex == exerciseIndex && (it.isCompleted || it.isSkipped || it.actualValue > 0) }.map { set ->
                     ProgramRunSet(
                         setNumber = set.setNumber,
                         roundNumber = set.roundNumber.takeIf { set.loopId != null },
@@ -275,7 +277,8 @@ fun buildSuggestedValueSets(
     exercises.forEachIndexed { index, (pe, exercise) ->
         val target = targets[exercise.id] ?: return@forEachIndexed
         if (pe.loopId == null) {
-            sets = sets.withSetCount(index, target.sets, pe, exercise.laterality == "Unilateral", previousRecords[exercise.id].orEmpty()) ?: sets
+            val last = previousRecords[exercise.id].orEmpty().previousFor(exercises, index)
+            sets = sets.withSetCount(index, target.sets, pe, exercise.laterality == "Unilateral", last) ?: sets
         }
         sets = sets.map { if (it.exerciseIndex == index) it.copy(targetValue = target.value) else it }
     }

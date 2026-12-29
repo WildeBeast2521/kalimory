@@ -16,6 +16,7 @@ import android.view.WindowManager
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -111,7 +112,8 @@ fun IntervalExecutionScreen(
     viewModel: TrainingViewModel,
     programId: Long,
     onNavigateBack: () -> Unit,
-    onComplete: () -> Unit
+    onComplete: () -> Unit,
+    fromToDo: Boolean = false,
 ) {
     val cues = rememberCountdownHaptics()
     val cs = MaterialTheme.colorScheme
@@ -143,6 +145,8 @@ fun IntervalExecutionScreen(
     var sheetFromMenu by remember { mutableStateOf(false) }
     var showUnsavedDialog by remember { mutableStateOf(false) }
     var saving by remember { mutableStateOf(false) }
+    // Kept with the checkpoint, so a run resumed from Today still completes its entry.
+    var completesTodo by rememberSaveable { mutableStateOf(fromToDo) }
 
     // Checkpoint: survives process death. Writes run in order on one background thread,
     // independent of composition, so a save is never cancelled half-way.
@@ -165,7 +169,8 @@ fun IntervalExecutionScreen(
             savedAtMonotonicMillis = clock.nowMillis(),
             savedAtWallMillis = System.currentTimeMillis(),
             bootCount = currentBootCount(context),
-            interval = interval
+            interval = interval,
+            fromToDo = completesTodo,
         )
         checkpointWriter.execute {
             try {
@@ -325,6 +330,7 @@ fun IntervalExecutionScreen(
                 )
                 exercises = interval.exercises.map { IntervalExerciseInfo(it.exerciseId, it.name, it.description) }
                 sessionContext = interval
+                completesTodo = completesTodo || checkpoint.fromToDo
                 val now = clock.nowMillis()
                 val recovered = WorkoutRecovery.recover(
                     checkpoint, now, System.currentTimeMillis(), currentBootCount(context)
@@ -360,7 +366,7 @@ fun IntervalExecutionScreen(
             onConfirm = {
                 showUnsavedDialog = false
                 clearCheckpoint()
-                onComplete()
+                onNavigateBack()
             },
             onDismiss = { showUnsavedDialog = false },
             confirmLabel = stringResource(R.string.interval_unsaved_leave),
@@ -653,6 +659,7 @@ fun IntervalExecutionScreen(
                                 startedAtWallMillis = context.startedAtWallMillis,
                                 savedAtWallMillis = System.currentTimeMillis()
                             ),
+                            completeTodo = completesTodo,
                             // Leaves before the summary opens, so the summary goes back to where the workout came from.
                             onSaved = { clearCheckpoint(); onComplete() },
                         ).await()
