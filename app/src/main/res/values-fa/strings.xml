@@ -138,7 +138,7 @@
     <string name="target_sets_label">تعداد ست هدف</string>
     <string name="target_reps_label">تعداد تکرار هدف</string>
     <string name="target_duration_label">زمان هدف (ثانیه)</string>
-    <!-- Single Workout Setup Redesign -->
+    <!-- Single Workout Setup -->
     <string name="workout_label_rep_duration">مدت هر تکرار</string>
     <string name="workout_label_start_countdown">شمارش معکوس شروع</string>
     <string name="workout_label_interval">استراحت بین ست‌ها</string>

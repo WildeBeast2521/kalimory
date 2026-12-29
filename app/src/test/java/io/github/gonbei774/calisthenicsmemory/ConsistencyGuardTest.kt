@@ -6,7 +6,7 @@ import org.junit.Test
 import java.io.File
 
 /**
- * Guards for the consistency findings of the round 2 phone test (dev-docs). Each check reads the
+ * Guards for consistency faults seen on a phone. Each check reads the
  * sources or resources, so a screen that brings back its own variant fails here before it ships.
  */
 class ConsistencyGuardTest {

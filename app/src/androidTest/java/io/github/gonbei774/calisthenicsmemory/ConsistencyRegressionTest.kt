@@ -31,7 +31,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * Regression tests for the round 2 phone test findings that need the real app: insets, where
+ * Regression tests for consistency faults that need the real app: insets, where
  * To Dos are reached, which filters Progressions shows, the theme and language choices, and the
  * interval editor's name.
  */

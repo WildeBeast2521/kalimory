@@ -569,7 +569,7 @@ private fun IntervalExerciseItem(
 @Composable
 internal fun IntervalTimeline(work: Int, rest: Int, rounds: Int, roundRest: Int, exercises: Int) {
     val colors = LocalKalColors.current
-    // shortcut: past 12 exercises or 20 rounds the pieces are too thin to read, so the picture stops there.
+    // Past 12 exercises or 20 rounds the pieces are too thin to read, so the picture stops there.
     val steps = IntervalWorkoutPlan.build(work, rest, rounds.coerceAtMost(20), roundRest, exercises.coerceAtMost(12)).drop(1)
     val lengths = steps.map { (it.kind as StepKind.Countdown).durationMillis }
     val total = lengths.sum()

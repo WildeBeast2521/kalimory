@@ -26,7 +26,7 @@ internal fun textFitProblems(compose: SemanticsNodeInteractionsProvider): List<S
                 layout.getLineBottom(line) > layout.size.height + 1
         }
         // Text clipped by its own box, or with lines dropped by maxLines: nothing is ellipsized, yet
-        // the reader loses words ("Not worked" shown as "Not"). FitText once passed this audit.
+        // the reader loses words ("Not worked" shown as "Not"). FitText once passed this check.
         val dropped = (layout.lineCount > 0 && layout.getLineEnd(layout.lineCount - 1, visibleEnd = false) < layout.layoutInput.text.length)
         // A word split across two lines ("Mo" / "n") means the space is too narrow for it.
         val source = layout.layoutInput.text.text

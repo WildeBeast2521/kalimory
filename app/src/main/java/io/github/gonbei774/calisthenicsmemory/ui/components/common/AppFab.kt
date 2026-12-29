@@ -13,7 +13,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.graphics.vector.ImageVector
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons
 
-/** Marks a floating action button for the layout audits, which check that content can scroll clear of it. */
+/** Marks a floating action button for the layout checks, which check that content can scroll clear of it. */
 const val FAB_TAG = "fab"
 
 /**

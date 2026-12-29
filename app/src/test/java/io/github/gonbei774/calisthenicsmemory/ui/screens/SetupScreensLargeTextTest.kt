@@ -39,7 +39,7 @@ class SetupScreensLargeTextTest {
     @get:Rule
     val rules: TestRule = RuleChain.outerRule(MainScreenFixture.state(AppTheme.LIGHT)).around(compose)
 
-    private fun audit(ignore: String? = null, scale: Float = 2f, content: @Composable (TrainingViewModel) -> Unit) {
+    private fun inspect(ignore: String? = null, scale: Float = 2f, content: @Composable (TrainingViewModel) -> Unit) {
         RuntimeEnvironment.setFontScale(scale)
         try {
             val vm = TrainingViewModel(ApplicationProvider.getApplicationContext<Application>())
@@ -52,38 +52,38 @@ class SetupScreensLargeTextTest {
         }
     }
 
-    @Test fun `workout setup for a rep exercise`() = audit { WorkoutScreen(it, {}, initialExerciseId = 1L) }
+    @Test fun `workout setup for a rep exercise`() = inspect { WorkoutScreen(it, {}, initialExerciseId = 1L) }
 
-    @Test fun `workout setup for a hold`() = audit { WorkoutScreen(it, {}, initialExerciseId = 4L) }
+    @Test fun `workout setup for a hold`() = inspect { WorkoutScreen(it, {}, initialExerciseId = 4L) }
 
-    @Test fun `program setup`() = audit { ProgramExecutionScreen(it, 1L, onNavigateBack = {}, onComplete = {}) }
+    @Test fun `program setup`() = inspect { ProgramExecutionScreen(it, 1L, onNavigateBack = {}, onComplete = {}) }
 
     // The list rows: a full-size Start button used to leave the name a few letters wide.
-    @Test fun `programs list`() = audit { ProgramListScreen(it, {}, {}, {}) }
+    @Test fun `programs list`() = inspect { ProgramListScreen(it, {}, {}, {}) }
 
-    @Test fun `to do list`() = audit { ToDoScreen(it, {}, {}, {}, {}, {}) }
+    @Test fun `to do list`() = inspect { ToDoScreen(it, {}, {}, {}, {}, {}) }
 
     // The top bar's collapsed title ("New interval") is shortened beside the Save button at this size: that
     // is the top bar's own problem (one shared bar, with room for two lines, is planned), not the rows.
-    @Test fun `new interval`() = audit { IntervalEditScreen(it, null, {}, {}) }
+    @Test fun `new interval`() = inspect { IntervalEditScreen(it, null, {}, {}) }
 
-    @Test fun `log a past workout entry`() = audit { RecordScreen(it, {}, initialExerciseId = 1L) }
+    @Test fun `log a past workout entry`() = inspect { RecordScreen(it, {}, initialExerciseId = 1L) }
 
-    @Test fun `settings`() = audit { SettingsScreenNew(it, {}, {}, {}, {}, {}, {}) }
+    @Test fun `settings`() = inspect { SettingsScreenNew(it, {}, {}, {}, {}, {}, {}) }
 
     // Same top-bar limit as above: the collapsed title is shortened beside the back button at this size.
-    @Test fun `backup`() = audit { BackupScreen(it, {}) }
+    @Test fun `backup`() = inspect { BackupScreen(it, {}) }
 
-    @Test fun `csv files`() = audit { CsvDataManagementScreen(it, {}) }
+    @Test fun `csv files`() = inspect { CsvDataManagementScreen(it, {}) }
 
-    @Test fun `share`() = audit { ShareHubScreen(it, {}, {}) }
+    @Test fun `share`() = inspect { ShareHubScreen(it, {}, {}) }
 
     // Text did not fit here at normal size either, once the step buttons grew to a 48 dp touch target.
-    @Test fun `log a past workout entry at normal size`() = audit(scale = 1f) { RecordScreen(it, {}, initialExerciseId = 1L) }
+    @Test fun `log a past workout entry at normal size`() = inspect(scale = 1f) { RecordScreen(it, {}, initialExerciseId = 1L) }
 
-    @Test fun `program setup at normal size`() = audit(scale = 1f) { ProgramExecutionScreen(it, 1L, onNavigateBack = {}, onComplete = {}) }
+    @Test fun `program setup at normal size`() = inspect(scale = 1f) { ProgramExecutionScreen(it, 1L, onNavigateBack = {}, onComplete = {}) }
 
-    @Test fun `new interval at normal size`() = audit(scale = 1f) { IntervalEditScreen(it, null, {}, {}) }
+    @Test fun `new interval at normal size`() = inspect(scale = 1f) { IntervalEditScreen(it, null, {}, {}) }
 
     // A one-sided set's result row: the side names must not be split inside a word, at either size.
     private val oneSidedFields = SetFields(
@@ -92,14 +92,14 @@ class SetupScreensLargeTextTest {
     private val rightSet = WorkoutSet(setNumber = 1, side = "Right", targetValue = 4, actualValue = 4, isCompleted = true, weightG = 2_500, assistanceG = 3_500)
     private val leftSet = rightSet.copy(side = "Left", weightG = 5_000, assistanceG = 8_500)
 
-    @Test fun `one-sided set row`() = audit {
+    @Test fun `one-sided set row`() = inspect {
         // It sits in the confirmation's scrolling list, so what is below the fold is reachable.
         Column(Modifier.verticalScroll(rememberScrollState())) {
             LiveSetRow(1, rightSet, leftSet, oneSidedFields, EmptyCounts())
         }
     }
 
-    @Test fun `one-sided set row at normal size`() = audit(scale = 1f) {
+    @Test fun `one-sided set row at normal size`() = inspect(scale = 1f) {
         // It sits in the confirmation's scrolling list, so what is below the fold is reachable.
         Column(Modifier.verticalScroll(rememberScrollState())) {
             LiveSetRow(1, rightSet, leftSet, oneSidedFields, EmptyCounts())
@@ -107,7 +107,7 @@ class SetupScreensLargeTextTest {
     }
 
     // The exercise form with its muscle chips: 34 chips wrap rather than cut text off.
-    @Test fun `new exercise form with the muscle chips`() = audit { UnifiedAddDialog(exercise = null, viewModel = it, onDismiss = {}) }
+    @Test fun `new exercise form with the muscle chips`() = inspect { UnifiedAddDialog(exercise = null, viewModel = it, onDismiss = {}) }
 
-    @Test fun `new exercise form with the muscle chips at normal size`() = audit(scale = 1f) { UnifiedAddDialog(exercise = null, viewModel = it, onDismiss = {}) }
+    @Test fun `new exercise form with the muscle chips at normal size`() = inspect(scale = 1f) { UnifiedAddDialog(exercise = null, viewModel = it, onDismiss = {}) }
 }

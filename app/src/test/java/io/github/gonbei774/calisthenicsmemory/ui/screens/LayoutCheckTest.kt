@@ -25,11 +25,11 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** The overlap audit must be able to fail: a button drawn over another is reported, two apart are not. */
+/** The overlap check must be able to fail: a button drawn over another is reported, two apart are not. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w360dp-h740dp-xhdpi")
-class LayoutAuditTest {
+class LayoutCheckTest {
     @get:Rule
     val compose = createComposeRule()
 

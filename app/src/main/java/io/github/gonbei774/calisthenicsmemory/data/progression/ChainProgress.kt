@@ -44,7 +44,7 @@ data class ChainProgress(
     val next: CatalogueStep?,
 )
 
-/** One trained step of a chain over time (phase 6 trends). Dates are stored dates, never invented. */
+/** One trained step of a chain over time. Dates are stored dates, never invented. */
 data class StepJourney(
     val step: CatalogueStep,
     /** The first session of this step. */

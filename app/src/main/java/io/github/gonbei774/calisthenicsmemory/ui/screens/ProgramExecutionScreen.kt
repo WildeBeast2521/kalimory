@@ -360,7 +360,7 @@ fun ProgramExecutionScreen(
     // Redo mode: afterwards, jump to the next unfinished set.
     var isRedoMode by remember { mutableStateOf(false) }
     // The later targets each saved set raised, by its index, as they were: Undo puts them back.
-    // shortcut: gone after the process dies, so a workout resumed then keeps the raised targets.
+    // Gone after the process dies, so a workout resumed then keeps the raised targets.
     val raisedTargets = remember { mutableMapOf<Int, Map<Int, Int>>() }
     val pauseHost = LocalPauseHost.current
     fun workoutNavigationOpen(): Boolean =
