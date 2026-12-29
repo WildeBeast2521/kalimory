@@ -12,7 +12,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -28,7 +28,7 @@ internal fun FolderSyncEffects(
     snackbar: SnackbarHostState,
     canReplaceData: () -> Boolean,
 ) {
-    val context = LocalContext.current
+    val resources = LocalResources.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val lifecycleState by lifecycle.currentStateAsState()
     val window = LocalWindowInfo.current
@@ -53,10 +53,10 @@ internal fun FolderSyncEffects(
             },
         )
     }
-    LaunchedEffect(controller, snackbar, context, lifecycle) {
+    LaunchedEffect(controller, snackbar, resources, lifecycle) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             controller.presentNotices { result ->
-                result.message()?.let { snackbar.showSnackbar(context.getString(it), duration = SnackbarDuration.Short) }
+                result.message()?.let { snackbar.showSnackbar(resources.getString(it), duration = SnackbarDuration.Short) }
             }
         }
     }

@@ -3,6 +3,7 @@ package io.github.gonbei774.calisthenicsmemory.data.sync
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import androidx.core.content.edit
 import io.github.gonbei774.calisthenicsmemory.data.BackupPreferences
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.channels.Channel
@@ -136,7 +137,7 @@ internal class FolderSyncController(
     }
 
     private fun setFolder(uri: Uri?) {
-        prefs.edit().putString(FOLDER, uri?.toString()).apply()
+        prefs.edit { putString(FOLDER, uri?.toString()) }
         selectedFolder.value = uri
     }
 
