@@ -1,5 +1,8 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.onboarding
 
+import androidx.compose.runtime.snapshots.SnapshotStateMap
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.rememberSaveable
 import io.github.gonbei774.calisthenicsmemory.ui.design.color.LocalKalColors
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalTonalButton
 
@@ -86,7 +89,12 @@ fun WelcomeGuide(
 ) {
     val pageCount = BASE_PAGES + if (onPlace != null) 1 else 0
     val pager = rememberPagerState(pageCount = { pageCount })
-    val answers = remember { mutableStateMapOf<String, Int>() }
+    val answers = rememberSaveable(
+        saver = Saver<SnapshotStateMap<String, Int>, HashMap<String, Int>>(
+            save = { HashMap(it) },
+            restore = { saved -> mutableStateMapOf<String, Int>().apply { putAll(saved) } },
+        ),
+    ) { mutableStateMapOf() }
     // The steps the answers place the user on, with their texts read here where resources are resolved.
     val placed = Placement.steps(answers).map { step ->
         val chain = Catalogue.chain(step.chainId)!!

@@ -28,6 +28,8 @@ data class ProgramSessionCheckpoint(
     /** The exercise at each `exerciseIndex` of [sets]; absent in checkpoints written before it was recorded. */
     val exerciseIds: List<Long>? = null,
     val loopLimits: Map<Long, ProgramLoopLimit> = emptyMap(),
+    /** Started from a To Do entry, which saving the run completes. */
+    val fromToDo: Boolean = false,
 ) {
     companion object {
         const val CURRENT_VERSION = 1

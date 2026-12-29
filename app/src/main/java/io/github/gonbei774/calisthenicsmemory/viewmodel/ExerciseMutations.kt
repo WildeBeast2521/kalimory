@@ -153,6 +153,10 @@ internal class ExerciseMutations(
 
     val deleteImpact: StateFlow<ExerciseDeleteImpact?> = _deleteImpact.asStateFlow()
 
+    /** How many saved sets, in either store, are read by this exercise's type and sides. */
+    suspend fun historySetCount(exerciseId: Long): Int =
+        recordDao.countByExercise(exerciseId) + database.workoutSessionDao().countV2OnlySets(exerciseId)
+
     fun loadDeleteImpact(exercise: Exercise) {
         _deleteImpact.value = null
         scope.launch {

@@ -16,6 +16,8 @@ data class WorkoutCheckpoint(
     val bootCount: Int?,
     /** What the interval screen needs to resume and record the workout; null for other flows. */
     val interval: IntervalSessionContext? = null,
+    /** Started from a To Do entry, which saving the run completes. */
+    val fromToDo: Boolean = false,
 ) {
     companion object {
         const val CURRENT_VERSION = 1

@@ -1,6 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
 import androidx.compose.runtime.saveable.rememberSaveable
+import io.github.gonbei774.calisthenicsmemory.ui.components.common.ConfirmDeleteDialog
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.jsonSaver
 import androidx.compose.runtime.CompositionLocalProvider
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.segmentShape
@@ -45,6 +46,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
@@ -150,7 +152,10 @@ fun UnifiedAddDialog(
     // The form closes once the write has succeeded, so a failed one loses nothing typed.
     val scope = rememberCoroutineScope()
     var saving by remember { mutableStateOf(false) }
-    val onSave: () -> Unit = {
+    // Saved sets are read by the type and sides set now, so changing either asks first when there are any.
+    var rereadSets by remember { mutableStateOf<Int?>(null) }
+    var rereadAccepted by remember { mutableStateOf(false) }
+    val write: () -> Unit = {
         saving = true
         scope.launch {
             val newGroup = newGroupName.takeIf { creationType == "exercise" && isCreatingNewGroup && it.isNotBlank() }
@@ -223,6 +228,26 @@ fun UnifiedAddDialog(
             }
             if (saved) onDismiss() else saving = false
         }
+    }
+    val onSave: () -> Unit = {
+        if (exercise != null && !rereadAccepted && (selectedType != exercise.type || selectedLaterality != exercise.laterality)) {
+            saving = true
+            scope.launch {
+                val sets = viewModel.historySetCount(exercise.id)
+                if (sets == 0) write() else { saving = false; rereadSets = sets }
+            }
+        } else {
+            write()
+        }
+    }
+    rereadSets?.let { sets ->
+        ConfirmDeleteDialog(
+            title = stringResource(R.string.exercise_reread_title),
+            message = pluralStringResource(R.plurals.exercise_reread_message, sets, sets),
+            onConfirm = { rereadSets = null; rereadAccepted = true; write() },
+            onDismiss = { rereadSets = null },
+            confirmLabel = stringResource(R.string.save),
+        )
     }
 
     // Leaving with changes asks first (docs/ux.md).

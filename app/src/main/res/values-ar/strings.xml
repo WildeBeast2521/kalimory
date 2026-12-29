@@ -1473,4 +1473,13 @@
     <string name="settings_cue_test">اختبار</string>
     <string name="program_loop_time_limit">الحد الزمني للجولة المتكررة</string>
     <string name="program_loop_time_up">انتهى وقت الجولة المتكررة</string>
+    <string name="exercise_reread_title">تغيير طريقة قراءة المجموعات المحفوظة؟</string>
+    <plurals name="exercise_reread_message">
+        <item quantity="zero">ستُقرأ %d مجموعة محفوظة بالنوع والجوانب الجديدة.</item>
+        <item quantity="one">ستُقرأ %d مجموعة محفوظة بالنوع والجوانب الجديدة.</item>
+        <item quantity="two">ستُقرأ %d مجموعة محفوظة بالنوع والجوانب الجديدة.</item>
+        <item quantity="few">ستُقرأ %d مجموعات محفوظة بالنوع والجوانب الجديدة.</item>
+        <item quantity="many">ستُقرأ %d مجموعة محفوظة بالنوع والجوانب الجديدة.</item>
+        <item quantity="other">ستُقرأ %d مجموعة محفوظة بالنوع والجوانب الجديدة.</item>
+    </plurals>
 </resources>

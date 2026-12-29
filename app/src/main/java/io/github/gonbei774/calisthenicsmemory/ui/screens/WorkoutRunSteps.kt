@@ -140,7 +140,6 @@ fun IntervalStep(
     isNavigationOpen: Boolean = false,
     onIntervalComplete: () -> Unit,
     onSkip: () -> Unit,
-    onUpdateInterval: (Int) -> Unit,
     showEffort: Boolean = false,
     newBest: Pair<Int, Int>? = null,
     onUndo: (() -> Unit)? = null,

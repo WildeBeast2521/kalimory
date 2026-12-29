@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import io.github.gonbei774.calisthenicsmemory.data.v2.countsAsWork
@@ -434,11 +435,11 @@ fun IntervalRecordEditDialog(
     onDismiss: () -> Unit,
     onConfirm: (IntervalRecord) -> Unit
 ) {
-    var editDate by remember { mutableStateOf(record.date) }
-    var editTime by remember { mutableStateOf(record.time) }
-    var editComment by remember { mutableStateOf(record.comment ?: "") }
-    var showDatePicker by remember { mutableStateOf(false) }
-    var showTimePicker by remember { mutableStateOf(false) }
+    var editDate by rememberSaveable(record.id) { mutableStateOf(record.date) }
+    var editTime by rememberSaveable(record.id) { mutableStateOf(record.time) }
+    var editComment by rememberSaveable(record.id) { mutableStateOf(record.comment ?: "") }
+    var showDatePicker by rememberSaveable { mutableStateOf(false) }
+    var showTimePicker by rememberSaveable { mutableStateOf(false) }
 
     val dateFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
     val timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
@@ -495,6 +496,9 @@ fun IntervalRecordEditDialog(
                     datePickerState.selectedDateMillis?.let { millis ->
                         val newDate = LocalDate.ofEpochDay(millis / 86400000)
                         editDate = newDate.format(dateFormatter)
+                        runCatching { LocalTime.parse(editTime, timeFormatter) }.getOrNull()?.let {
+                            editTime = AppClock.notInFuture(newDate, it).format(timeFormatter)
+                        }
                     }
                     showDatePicker = false
                 })
@@ -526,7 +530,8 @@ fun IntervalRecordEditDialog(
             confirmButton = {
                 KalButton(stringResource(R.string.ok), {
                     val newTime = LocalTime.of(timePickerState.hour, timePickerState.minute)
-                    editTime = newTime.format(timeFormatter)
+                    val day = runCatching { LocalDate.parse(editDate, dateFormatter) }.getOrNull()
+                    editTime = (if (day == null) newTime else AppClock.notInFuture(day, newTime)).format(timeFormatter)
                     showTimePicker = false
                 })
             },

@@ -25,7 +25,7 @@ data class ProgramRunSet(
 
 /** One exercise of the program as run, with its recorded sets in execution order. */
 data class ProgramRunExercise(
-    val programExerciseId: Long,
+    val programExerciseId: Long?,
     val exerciseId: Long,
     val exerciseName: String,
     val kind: ExerciseKind,
