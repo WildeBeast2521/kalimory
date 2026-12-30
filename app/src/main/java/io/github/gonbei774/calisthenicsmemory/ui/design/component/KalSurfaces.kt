@@ -223,7 +223,7 @@ fun KalProgressBar(progress: () -> Float, modifier: Modifier = Modifier) =
         trackColor = MaterialTheme.colorScheme.progressTrack(),
     )
 
-/** The fill must stand out from the track: the default one is nearly the fill's colour at raised contrast in the dark. */
+/** The fill must stand out from the track: the default one is nearly the fill's colour at raised contrast. */
 internal fun ColorScheme.progressTrack(): Color =
     if (contrastRatio(primary, secondaryContainer) >= 3) secondaryContainer else surfaceContainerHighest
 
