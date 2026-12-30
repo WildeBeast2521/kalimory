@@ -2,6 +2,7 @@
 
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalDialog
 import androidx.compose.runtime.saveable.rememberSaveable
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.expandedState
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.SegmentGap
@@ -43,7 +44,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
-import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -93,7 +93,7 @@ internal fun AddItemsDialog(
     var chosen by rememberSaveable { mutableStateOf(AddKind.EXERCISES) }
     val kind = chosen
 
-    Dialog(
+    KalDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)
     ) {

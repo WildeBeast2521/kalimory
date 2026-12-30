@@ -1339,4 +1339,18 @@
     <plurals name="exercise_reread_message">
         <item quantity="other">保存済みの%dセットが新しい種類と左右の設定で表示されます。</item>
     </plurals>
+    <string name="folder_sync_title">フォルダ同期</string>
+    <string name="folder_sync_description">共有フォルダを使ってトレーニングデータを同期します。</string>
+    <string name="folder_sync_choose_folder">同期フォルダを選択</string>
+    <string name="folder_sync_check_now">変更を確認</string>
+    <string name="folder_sync_restored">バックアップの復元によりフォルダ同期がオフになりました。</string>
+    <string name="folder_sync_combine_title">トレーニングデータを統合しますか？</string>
+    <string name="folder_sync_combine_message">この端末のワークアウト：%1$d 件。フォルダ内のワークアウト：%2$d 件。同期を始めるにはトレーニングデータを統合してください。</string>
+    <string name="folder_sync_combine">統合</string>
+    <string name="folder_sync_applied">トレーニングデータの変更を同期しました。</string>
+    <string name="folder_sync_waiting">別の端末からのファイルを待っています。</string>
+    <string name="folder_sync_update_this">同期を再開するには、この端末の Kalimory を更新してください。</string>
+    <string name="folder_sync_update_other">同期を再開するには、もう一方の端末の Kalimory を更新してください。</string>
+    <string name="folder_sync_lost">同期フォルダを利用できません。バックアップ画面で選び直してください。</string>
+    <string name="folder_sync_failed">フォルダの同期に失敗しました。共有フォルダを確認して、もう一度お試しください。</string>
 </resources>

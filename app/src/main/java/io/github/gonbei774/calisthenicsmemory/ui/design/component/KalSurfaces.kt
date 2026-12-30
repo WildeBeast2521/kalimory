@@ -1,5 +1,8 @@
 package io.github.gonbei774.calisthenicsmemory.ui.design.component
 
+import io.github.gonbei774.calisthenicsmemory.ui.theme.contrastRatio
+import androidx.compose.ui.graphics.Color
+import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.remember
@@ -34,7 +37,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilterChip
@@ -170,6 +172,7 @@ fun KalSheet(
     scrolls: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    BlockFolderSyncWhile()
     ModalBottomSheet(onDismissRequest = onDismiss, modifier = modifier, sheetState = sheetState) {
         if (title != null) {
             Text(
@@ -215,7 +218,14 @@ fun KalEmptyState(
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun KalProgressBar(progress: () -> Float, modifier: Modifier = Modifier) =
-    LinearWavyProgressIndicator(progress = progress, modifier = modifier.fillMaxWidth(), waveSpeed = if (motionEnabled()) 30.dp else 0.dp)
+    LinearWavyProgressIndicator(
+        progress = progress, modifier = modifier.fillMaxWidth(), waveSpeed = if (motionEnabled()) 30.dp else 0.dp,
+        trackColor = MaterialTheme.colorScheme.progressTrack(),
+    )
+
+/** The fill must stand out from the track: the default one is nearly the fill's colour at raised contrast. */
+internal fun ColorScheme.progressTrack(): Color =
+    if (contrastRatio(primary, secondaryContainer) >= 3) secondaryContainer else surfaceContainerHighest
 
 /** The floating toolbar of the workout: up to four 64 dp icon actions above the primary button. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -272,7 +282,7 @@ fun KalResumeDialog(
     onLeave: () -> Unit,
     message: @Composable () -> Unit,
 ) {
-    AlertDialog(
+    KalAlertDialog(
         onDismissRequest = onLeave,
         properties = DialogProperties(dismissOnClickOutside = false),
         title = { Text(title) },

@@ -476,7 +476,7 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
     fun restoreTodoTasks(tasks: List<TodoTask>) = todoMutations.restoreTodoTasks(tasks)
     fun updateTodoRepeatDays(taskIds: Collection<Long>, repeat: TodoRepeat) = todoMutations.updateTodoRepeatDays(taskIds, repeat)
     fun updateTodoTask(taskId: Long, referenceId: Long, repeat: TodoRepeat) = todoMutations.updateTodoTask(taskId, referenceId, repeat)
-    fun reorderTodoTasks(taskIds: List<Long>) = todoMutations.reorderTodoTasks(taskIds)
+    fun reorderTodoTasks(taskIds: List<Long>): kotlinx.coroutines.Job = todoMutations.reorderTodoTasks(taskIds)
     fun reorderTodoTasks(fromIndex: Int, toIndex: Int) = todoMutations.reorderTodoTasks(fromIndex, toIndex)
 
     /** Plans a program on the given weekdays or cycle days through its To Do entry. */

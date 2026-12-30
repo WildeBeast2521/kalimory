@@ -20,6 +20,7 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ### Fixed
 
+- The weekly goal bar no longer looks full when it is empty at higher contrast. ([#496](https://github.com/WildeBeast2521/kalimory/pull/496))
 - Fixed cases where editing, saving, restoring or exporting could lose or duplicate data. ([#489](https://github.com/WildeBeast2521/kalimory/pull/489))
 - Fixed interrupted workouts being replaced without asking, and interval rounds being counted wrong. ([#489](https://github.com/WildeBeast2521/kalimory/pull/489))
 - A set done on the left alone stays on the left after a CSV export and import. ([#489](https://github.com/WildeBeast2521/kalimory/pull/489))

@@ -1375,4 +1375,18 @@
         <item quantity="one">%d saved set will be read with the new type and sides.</item>
         <item quantity="other">%d saved sets will be read with the new type and sides.</item>
     </plurals>
+    <string name="folder_sync_title">Folder sync</string>
+    <string name="folder_sync_description">Keep training data in sync through a shared folder.</string>
+    <string name="folder_sync_choose_folder">Choose sync folder</string>
+    <string name="folder_sync_check_now">Check for changes</string>
+    <string name="folder_sync_restored">Restoring a backup turned off folder sync.</string>
+    <string name="folder_sync_combine_title">Combine training data?</string>
+    <string name="folder_sync_combine_message">Workouts on this device: %1$d. Workouts in the folder: %2$d. Combine training data to start syncing.</string>
+    <string name="folder_sync_combine">Combine</string>
+    <string name="folder_sync_applied">Training changes synced.</string>
+    <string name="folder_sync_waiting">Waiting for files from another device.</string>
+    <string name="folder_sync_update_this">Update Kalimory on this device to resume sync.</string>
+    <string name="folder_sync_update_other">Update Kalimory on the other device to resume sync.</string>
+    <string name="folder_sync_lost">The sync folder is unavailable. Choose it again in Backup.</string>
+    <string name="folder_sync_failed">Folder sync failed. Check the shared folder and try again.</string>
 </resources>

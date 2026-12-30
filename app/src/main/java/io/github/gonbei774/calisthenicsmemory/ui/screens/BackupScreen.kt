@@ -6,6 +6,7 @@ import io.github.gonbei774.calisthenicsmemory.util.syncSystemAppLanguage
 import io.github.gonbei774.calisthenicsmemory.data.LanguagePreferences
 import android.content.Context
 import android.app.Activity
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalAlertDialog
 import android.util.Log
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -41,6 +42,7 @@ import androidx.compose.ui.res.stringResource
 import io.github.gonbei774.calisthenicsmemory.ui.UiMessage
 import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.data.AutoBackup
+import io.github.gonbei774.calisthenicsmemory.data.sync.FolderSyncController
 import io.github.gonbei774.calisthenicsmemory.data.AutoBackupResult
 import io.github.gonbei774.calisthenicsmemory.data.BackupPreferences
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingSwitchRow
@@ -63,6 +65,7 @@ fun BackupScreen(
     /** Opened from "Back up now": asks where to save straight away. */
     exportNow: Boolean = false,
     onExportStarted: () -> Unit = {},
+    profileSyncSection: (@Composable () -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -102,8 +105,8 @@ fun BackupScreen(
                 viewModel.showSnackbar(UiMessage.ErrorOccurred)
                 return@rememberLauncherForActivityResult
             }
-            autoFolder?.takeIf { it != uri.toString() }?.let { old ->
-                runCatching { context.contentResolver.releasePersistableUriPermission(old.toUri(), Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION) }
+            autoFolder?.toUri()?.takeIf { it != uri && !FolderSyncController.usesFolder(context, it) }?.let { old ->
+                runCatching { context.contentResolver.releasePersistableUriPermission(old, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION) }
             }
             backupPrefs.setAuto(true, uri.toString())
             autoEnabled = true
@@ -114,8 +117,8 @@ fun BackupScreen(
     }
     val turnAutoOff = {
         AutoBackup.cancel(context)
-        autoFolder?.let { old ->
-            runCatching { context.contentResolver.releasePersistableUriPermission(old.toUri(), Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION) }
+        autoFolder?.toUri()?.takeUnless { FolderSyncController.usesFolder(context, it) }?.let { old ->
+            runCatching { context.contentResolver.releasePersistableUriPermission(old, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION) }
         }
         backupPrefs.setAuto(false, null)
         autoEnabled = false
@@ -334,6 +337,8 @@ fun BackupScreen(
                 }
             }
 
+            if (profileSyncSection != null) item { profileSyncSection() }
+
             // Raw database restore, for recovery files the app exports when it cannot open its data.
             item {
                 Column(modifier = Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -370,7 +375,7 @@ fun BackupScreen(
 
     // Step 1: show what the file holds.
     if (showDataPreview) {
-        AlertDialog(
+        KalAlertDialog(
             onDismissRequest = {
                 showDataPreview = false
                 viewModel.pendingBackupImport = null
@@ -539,7 +544,7 @@ fun BackupScreen(
     // Step 2: the import warning.
     // Without a file (the app was closed meanwhile) there is nothing to confirm.
     if (showImportWarning && viewModel.pendingBackupImport != null) {
-        AlertDialog(
+        KalAlertDialog(
             onDismissRequest = {
                 showImportWarning = false
                 viewModel.pendingBackupImport = null
