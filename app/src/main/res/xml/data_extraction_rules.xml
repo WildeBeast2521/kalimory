@@ -8,8 +8,10 @@
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="file" path="crash-reports/" />
+        <exclude domain="sharedpref" path="folder_sync_location.xml" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="file" path="crash-reports/" />
+        <exclude domain="sharedpref" path="folder_sync_location.xml" />
     </device-transfer>
 </data-extraction-rules>

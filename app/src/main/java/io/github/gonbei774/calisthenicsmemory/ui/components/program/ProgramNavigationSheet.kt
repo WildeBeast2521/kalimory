@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.components.program
 
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalDialog
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalIconButton
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalDestructiveButton
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalButton
@@ -31,7 +32,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.data.Exercise
@@ -75,7 +75,7 @@ fun ProgramNavigationSheet(
     val totalSets = session.sets.size
     val progress = if (totalSets > 0) completedSets.toFloat() / totalSets else 0f
 
-    Dialog(
+    KalDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(
             usePlatformDefaultWidth = false,

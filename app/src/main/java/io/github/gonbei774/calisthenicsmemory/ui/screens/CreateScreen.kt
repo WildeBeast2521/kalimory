@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalAlertDialog
 import androidx.compose.runtime.saveable.rememberSaveable
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.jsonSaver
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.expandedState
@@ -354,7 +355,7 @@ internal fun ExerciseDeleteDialog(viewModel: TrainingViewModel, exercise: Exerci
         onDismiss()
         viewModel.clearDeleteImpact()
     }
-    AlertDialog(
+    KalAlertDialog(
         onDismissRequest = dismiss,
         title = { Text(stringResource(R.string.delete_exercise_title)) },
         text = {

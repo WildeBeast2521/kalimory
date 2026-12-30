@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalAlertDialog
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
@@ -234,7 +235,7 @@ fun ShareHubScreen(
 
     if (showShareImportPreview && shareImportPreviewReport != null) {
         val preview = shareImportPreviewReport!!
-        AlertDialog(
+        KalAlertDialog(
             onDismissRequest = {
                 showShareImportPreview = false
                 viewModel.pendingShareImport = null
@@ -441,7 +442,7 @@ fun ShareHubScreen(
 
     if (showShareImportResult && shareImportReport != null) {
         val report = shareImportReport!!
-        AlertDialog(
+        KalAlertDialog(
             onDismissRequest = {
                 showShareImportResult = false
                 shareImportReport = null
@@ -611,7 +612,7 @@ fun ShareHubScreen(
     }
 
     if (showBackupConfirmation && viewModel.pendingShareImport != null) {
-        AlertDialog(
+        KalAlertDialog(
             onDismissRequest = {
                 showBackupConfirmation = false
             },
