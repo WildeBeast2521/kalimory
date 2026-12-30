@@ -1,5 +1,8 @@
 package io.github.gonbei774.calisthenicsmemory.ui.design.component
 
+import io.github.gonbei774.calisthenicsmemory.ui.theme.contrastRatio
+import androidx.compose.ui.graphics.Color
+import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.remember
@@ -215,7 +218,14 @@ fun KalEmptyState(
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun KalProgressBar(progress: () -> Float, modifier: Modifier = Modifier) =
-    LinearWavyProgressIndicator(progress = progress, modifier = modifier.fillMaxWidth(), waveSpeed = if (motionEnabled()) 30.dp else 0.dp)
+    LinearWavyProgressIndicator(
+        progress = progress, modifier = modifier.fillMaxWidth(), waveSpeed = if (motionEnabled()) 30.dp else 0.dp,
+        trackColor = MaterialTheme.colorScheme.progressTrack(),
+    )
+
+/** The fill must stand out from the track: the default one is nearly the fill's colour at raised contrast in the dark. */
+internal fun ColorScheme.progressTrack(): Color =
+    if (contrastRatio(primary, secondaryContainer) >= 3) secondaryContainer else surfaceContainerHighest
 
 /** The floating toolbar of the workout: up to four 64 dp icon actions above the primary button. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)

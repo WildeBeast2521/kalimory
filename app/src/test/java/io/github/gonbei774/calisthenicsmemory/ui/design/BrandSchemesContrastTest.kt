@@ -3,6 +3,7 @@ package io.github.gonbei774.calisthenicsmemory.ui.design
 import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
 import io.github.gonbei774.calisthenicsmemory.ui.design.color.BrandSchemes
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.progressTrack
 import io.github.gonbei774.calisthenicsmemory.ui.theme.contrastRatio
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -24,6 +25,11 @@ class BrandSchemesContrastTest {
         Triple("onSurfaceVariant", s.onSurfaceVariant, s.surface),
         Triple("onBackground", s.onBackground, s.background),
     )
+
+    @Test fun theProgressFillStandsOutFromItsTrack() {
+        val failing = schemes.filterValues { contrastRatio(it.primary, it.progressTrack()) < 3 }.keys
+        assertTrue("Below 3:1: $failing", failing.isEmpty())
+    }
 
     @Test fun everyTextPairIsReadable() {
         val failing = schemes.flatMap { (name, scheme) ->
