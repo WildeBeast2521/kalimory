@@ -1387,4 +1387,12 @@
     <string name="folder_sync_update_other">برای ادامهٔ همگام‌سازی، Kalimory را روی دستگاه دیگر به‌روز کنید.</string>
     <string name="folder_sync_lost">پوشهٔ همگام‌سازی در دسترس نیست. آن را دوباره در بخش پشتیبان‌گیری انتخاب کنید.</string>
     <string name="folder_sync_failed">همگام‌سازی پوشه انجام نشد. پوشهٔ مشترک را بررسی کنید و دوباره تلاش کنید.</string>
+    <string name="sync_saved_workout">برای ادامهٔ همگام‌سازی، تمرین ذخیره‌شده را تمام یا رها کنید.</string>
+    <string name="sync_combine_no_workouts">پوشه از قبل داده‌های تمرین دارد. برای شروع همگام‌سازی، آن‌ها را با داده‌های این دستگاه ادغام کنید.</string>
+    <string name="sync_clashes_title">تغییریافته در هر دو دستگاه</string>
+    <string name="sync_clashes_message">تغییر دیرتر نگه داشته شد. این‌ها را بررسی کنید:</string>
+    <string name="sync_safety_title">نسخه‌های ایمنی</string>
+    <string name="sync_safety_description">داده‌های شما پیش از رسیدن تغییرات همگام‌شده. بازیابی هر کدام همگام‌سازی را خاموش می‌کند.</string>
+    <string name="sync_safety_here">%s، این دستگاه پیش از ادغام</string>
+    <string name="sync_safety_folder">%s، پوشه پیش از ادغام</string>
 </resources>

@@ -3,9 +3,14 @@
    Android Auto Backup on Android 11 and earlier. With no <include>, everything else is backed up
    on purpose: the database and settings are the user's own data, and a restore onto a new phone
    should bring them back. Crash reports stay on the phone that crashed: they leave it only when
-   the user shares one. Android 12 and later read data_extraction_rules.xml instead.
+   the user shares one. Android 12 and later read data_extraction_rules.xml instead. Folder sync state stays too: a second
+   phone must join the folder as itself.
 -->
 <full-backup-content>
     <exclude domain="file" path="crash-reports/" />
     <exclude domain="sharedpref" path="folder_sync_location.xml" />
+    <exclude domain="sharedpref" path="folder_sync_state.xml" />
+    <exclude domain="file" path="sync/" />
+    <exclude domain="file" path="sync_former.json" />
+    <exclude domain="file" path="sync_safety/" />
 </full-backup-content>

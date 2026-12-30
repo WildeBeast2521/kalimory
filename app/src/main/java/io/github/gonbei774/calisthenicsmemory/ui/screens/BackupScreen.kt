@@ -65,7 +65,7 @@ fun BackupScreen(
     /** Opened from "Back up now": asks where to save straight away. */
     exportNow: Boolean = false,
     onExportStarted: () -> Unit = {},
-    profileSyncSection: (@Composable () -> Unit)? = null,
+    profileSyncSection: (@Composable (onRestore: (Uri) -> Unit) -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -220,17 +220,15 @@ fun BackupScreen(
     }
 
     // The selected URI is read exactly once.
-    val importLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.OpenDocument()
-    ) { uri: Uri? ->
-        if (uri != null) scope.launch {
+    fun preview(uri: Uri) {
+        scope.launch {
             isLoading = true
             try {
                 val fileName = withContext(Dispatchers.IO) {
                     context.contentResolver.query(uri, null, null, null, null)?.use { cursor ->
                         val nameIndex = cursor.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME)
                         if (nameIndex >= 0 && cursor.moveToFirst()) cursor.getString(nameIndex) else null
-                    } ?: "unknown.json"
+                    } ?: uri.lastPathSegment ?: "unknown.json"
                 }
                 val jsonData = withContext(Dispatchers.IO) {
                     BackupFileIo.readUtf8(
@@ -269,6 +267,10 @@ fun BackupScreen(
                 isLoading = false
             }
         }
+    }
+
+    val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) preview(uri)
     }
 
     val topBarScroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
@@ -337,7 +339,7 @@ fun BackupScreen(
                 }
             }
 
-            if (profileSyncSection != null) item { profileSyncSection() }
+            if (profileSyncSection != null) item { profileSyncSection { if (!isLoading) preview(it) } }
 
             // Raw database restore, for recovery files the app exports when it cannot open its data.
             item {

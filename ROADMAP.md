@@ -135,7 +135,7 @@ moving up in reps and then to the next step.
 
 | Idea | Why not |
 |---|---|
-| Accounts, sync servers, cloud backup, social features, ads, analytics | The app is offline and private. |
+| Accounts, sync servers, cloud backup, social features, ads, analytics | The app is offline and private. Folder sync uses a folder you choose and another app copies. |
 | AI coaching | It needs an account or the network, and progressions already explain themselves. |
 | Photos, videos or animated figures for exercises | Exercises are described with text, form cues and the muscle map. |
 | One-rep max estimates and volume-based progression | The formulas are unreliable at bodyweight rep ranges, and the standards stay reps and seconds. |

@@ -1353,4 +1353,12 @@
     <string name="folder_sync_update_other">同期を再開するには、もう一方の端末の Kalimory を更新してください。</string>
     <string name="folder_sync_lost">同期フォルダを利用できません。バックアップ画面で選び直してください。</string>
     <string name="folder_sync_failed">フォルダの同期に失敗しました。共有フォルダを確認して、もう一度お試しください。</string>
+    <string name="sync_saved_workout">同期を続けるには、保存したワークアウトを完了するか破棄してください。</string>
+    <string name="sync_combine_no_workouts">フォルダにはすでにトレーニングデータがあります。同期を始めるには、この端末のデータと統合してください。</string>
+    <string name="sync_clashes_title">両方の端末で変更された項目</string>
+    <string name="sync_clashes_message">後の変更を残しました。次の項目を確認してください：</string>
+    <string name="sync_safety_title">安全コピー</string>
+    <string name="sync_safety_description">同期した変更が届く前のデータです。復元すると同期がオフになります。</string>
+    <string name="sync_safety_here">%s：統合前のこの端末</string>
+    <string name="sync_safety_folder">%s：統合前のフォルダ</string>
 </resources>

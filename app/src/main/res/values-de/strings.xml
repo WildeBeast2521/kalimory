@@ -1383,4 +1383,12 @@
     <string name="folder_sync_update_other">Aktualisiere Kalimory auf dem anderen Gerät, um die Synchronisierung fortzusetzen.</string>
     <string name="folder_sync_lost">Der Synchronisierungsordner ist nicht verfügbar. Wähle ihn unter Datensicherung erneut aus.</string>
     <string name="folder_sync_failed">Die Ordnersynchronisierung ist fehlgeschlagen. Prüfe den gemeinsamen Ordner und versuche es erneut.</string>
+    <string name="sync_saved_workout">Beende oder verwirf dein gespeichertes Training, damit die Synchronisierung weiterlaufen kann.</string>
+    <string name="sync_combine_no_workouts">Der Ordner enthält bereits Trainingsdaten. Führe sie mit denen dieses Geräts zusammen, um die Synchronisierung zu starten.</string>
+    <string name="sync_clashes_title">Auf beiden Geräten geändert</string>
+    <string name="sync_clashes_message">Die spätere Änderung wurde behalten. Prüfe diese:</string>
+    <string name="sync_safety_title">Sicherheitskopien</string>
+    <string name="sync_safety_description">Deine Daten vor dem Eintreffen synchronisierter Änderungen. Eine Wiederherstellung schaltet die Synchronisierung aus.</string>
+    <string name="sync_safety_here">%s, dieses Gerät vor dem Zusammenführen</string>
+    <string name="sync_safety_folder">%s, der Ordner vor dem Zusammenführen</string>
 </resources>

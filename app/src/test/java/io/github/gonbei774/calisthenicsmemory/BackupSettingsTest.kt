@@ -82,9 +82,10 @@ class BackupSettingsTest {
             .map { it.name }.sorted().toList()
         assertEquals(
             listOf(
-                // The chosen sync folder belongs to this phone, so it is left out.
-                "BackupPreferences.kt", "EquipmentPreferences.kt", "FolderSyncController.kt", "LanguagePreferences.kt", "OnboardingPreferences.kt",
-                "ProgressionPreferences.kt", "SavedWorkoutState.kt", "ThemePreferences.kt", "WidgetSnapshot.kt",
+                // The three sync files hold this device's own sync state, which must not travel.
+                "BackupPreferences.kt", "EquipmentPreferences.kt", "FolderSyncController.kt", "KalimorySync.kt",
+                "LanguagePreferences.kt", "OnboardingPreferences.kt",
+                "ProgressionPreferences.kt", "SavedWorkoutState.kt", "SyncStore.kt", "ThemePreferences.kt", "WidgetSnapshot.kt",
                 "WorkoutPreferences.kt",
             ),
             using,

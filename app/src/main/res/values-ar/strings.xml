@@ -1496,4 +1496,12 @@
     <string name="folder_sync_update_other">حدّث Kalimory على الجهاز الآخر لاستئناف المزامنة.</string>
     <string name="folder_sync_lost">مجلد المزامنة غير متاح. اختره مجددًا في النسخ الاحتياطي.</string>
     <string name="folder_sync_failed">تعذرت مزامنة المجلد. تحقق من المجلد المشترك وحاول مجددًا.</string>
+    <string name="sync_saved_workout">أنهِ التمرين المحفوظ أو تجاهله لتستمر المزامنة.</string>
+    <string name="sync_combine_no_workouts">يحتوي المجلد على بيانات تدريب. ادمجها مع بيانات هذا الجهاز لبدء المزامنة.</string>
+    <string name="sync_clashes_title">تغيّرت على الجهازين</string>
+    <string name="sync_clashes_message">تم الاحتفاظ بالتغيير الأحدث. تحقق من هذه:</string>
+    <string name="sync_safety_title">نسخ الأمان</string>
+    <string name="sync_safety_description">بياناتك قبل وصول التغييرات المتزامنة. استعادة إحداها توقف المزامنة.</string>
+    <string name="sync_safety_here">%s، هذا الجهاز قبل الدمج</string>
+    <string name="sync_safety_folder">%s، المجلد قبل الدمج</string>
 </resources>

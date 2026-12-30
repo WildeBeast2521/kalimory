@@ -361,7 +361,7 @@ class BackupService(
     }
 }
 
-private fun BackupSnapshot.toBackupData(exportDate: String) = BackupData(
+internal fun BackupSnapshot.toBackupData(exportDate: String) = BackupData(
     version = BackupService.CURRENT_VERSION,
     exportDate = exportDate,
     app = BackupService.APP_NAME,
@@ -383,7 +383,7 @@ private fun BackupSnapshot.toBackupData(exportDate: String) = BackupData(
     bodyWeights = bodyWeights.map { ExportBodyWeight(it.id, it.date, it.weightG) },
 )
 
-private fun BackupData.toSnapshot() = BackupSnapshot(
+internal fun BackupData.toSnapshot() = BackupSnapshot(
     groups.map { ExerciseGroup(it.id, it.name, it.displayOrder) },
     exercises.map { Exercise(it.id, it.name, it.type, it.group, it.sortOrder, it.displayOrder, it.laterality, it.targetSets, it.targetValue, it.isFavorite, it.restInterval, it.repDuration, it.distanceTrackingEnabled, it.weightTrackingEnabled, it.assistanceTrackingEnabled, it.description, it.catalogId, it.primaryMuscles.mapTo(linkedSetOf()) { c -> muscleOfCode(c) }, it.secondaryMuscles.mapTo(linkedSetOf()) { c -> muscleOfCode(c) }, it.bodyWeightPercent) },
     records.map { TrainingRecord(it.id, it.exerciseId, it.valueRight, it.valueLeft, it.setNumber, it.date, it.time, it.comment, it.distanceCm, it.weightG, it.assistanceG) },

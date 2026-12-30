@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.data.sync.KalimorySync
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalAlertDialog
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalDestructiveButton
 
@@ -134,6 +135,8 @@ private suspend fun restore(context: Context, uri: Uri, messages: RestoreMessage
                 // From here the open database is closed, so the app restarts whatever happens.
                 // A running automatic backup must not read the database while it is closed; the restart schedules it again.
                 AutoBackup.cancel(context)
+                // Before the database closes, so no running sync can open it again.
+                KalimorySync.engine(context).turnOffForRestore()
                 AppDatabase.closeForRestore()
                 val stamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"))
                 try {
