@@ -5,6 +5,8 @@ import android.database.Cursor
 import android.net.Uri
 import android.provider.DocumentsContract
 import android.provider.DocumentsContract.Document
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -14,37 +16,40 @@ import java.io.IOException
 internal class DocumentSyncFolder(
     private val resolver: ContentResolver,
     private val tree: Uri,
+    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : SyncFolder {
     private val rootId = DocumentsContract.getTreeDocumentId(tree)
     private val root = documentUri(rootId)
 
-    /** A cloud folder can answer before it has loaded, so it is asked again for a few seconds. */
     override suspend fun list(): List<SyncFile> {
-        repeat(LOADING_TRIES) {
-            listed()?.let { return it }
-            delay(LOADING_WAIT_MS)
-        }
-        return listed() ?: throw IOException("The provider is still loading the folder")
-    }
-
-    private suspend fun listed(): List<SyncFile>? = access {
         val children = DocumentsContract.buildChildDocumentsUriUsingTree(tree, rootId)
-        query(children).use { cursor ->
-            if (cursor.extras.getBoolean(DocumentsContract.EXTRA_LOADING)) return@use null
-            buildList {
-                while (cursor.moveToNext()) {
-                    if (cursor.getString(3) != Document.MIME_TYPE_DIR) add(cursor.syncFile())
+        repeat(LIST_ATTEMPTS) { attempt ->
+            val files = access {
+                query(children).use { cursor ->
+                    if (cursor.extras.getBoolean(DocumentsContract.EXTRA_LOADING)) null
+                    else buildList<SyncFile> {
+                        while (cursor.moveToNext()) {
+                            if (cursor.getString(3) != Document.MIME_TYPE_DIR) add(cursor.syncFile())
+                        }
+                    }
                 }
             }
+            if (files != null) return files
+            if (attempt < LIST_ATTEMPTS - 1) delay(LIST_RETRY_DELAY_MS)
         }
+        throw IOException("The provider is still loading the folder")
     }
 
-    override suspend fun read(file: SyncFile, maxBytes: Int): ByteArray = access {
+    override suspend fun read(file: SyncFile, maxBytes: Int): ByteArray {
         require(maxBytes >= 0)
+        return access { readBytes(file, maxBytes) }
+    }
+
+    private fun readBytes(file: SyncFile, maxBytes: Int): ByteArray {
         if (file.size != null && file.size > maxBytes) throw IOException("Sync file exceeds size limit")
         val input = resolver.openInputStream(documentUri(file.documentId))
             ?: throw IOException("Cannot open sync file")
-        input.use {
+        return input.use {
             val result = ByteArrayOutputStream()
             val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
             while (true) {
@@ -104,26 +109,28 @@ internal class DocumentSyncFolder(
         }
     }
 
-    private suspend fun <T> access(operation: () -> T): T = withContext(Dispatchers.IO) {
-        checkRoot()
+    private suspend fun <T> access(operation: () -> T): T = withContext(ioDispatcher) {
         try {
-            operation()
-        } catch (error: SecurityException) {
             checkRoot()
-            throw IOException("Access to the sync file was denied", error)
-        } catch (error: IOException) {
-            checkRoot()
-            throw error
+            try {
+                operation()
+            } catch (error: SecurityException) {
+                checkRoot()
+                throw IOException("Access to the sync file was denied", error)
+            } catch (error: IOException) {
+                checkRoot()
+                throw error
+            }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
         } catch (error: RuntimeException) {
-            // A provider's own failures arrive as these, for example for a file another device removed.
-            checkRoot()
-            throw IOException("The folder provider failed", error)
+            throw IOException("The sync folder provider failed", error)
         }
     }
 
     private companion object {
-        const val LOADING_TRIES = 10
-        const val LOADING_WAIT_MS = 500L
+        const val LIST_ATTEMPTS = 7
+        const val LIST_RETRY_DELAY_MS = 500L
         val columns = arrayOf(Document.COLUMN_DOCUMENT_ID, Document.COLUMN_DISPLAY_NAME, Document.COLUMN_SIZE, Document.COLUMN_MIME_TYPE)
     }
 }

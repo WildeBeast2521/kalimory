@@ -95,7 +95,7 @@ class FolderSyncEffectsTest {
         compose.runOnIdle { owner.lifecycle.currentState = Lifecycle.State.CREATED }
         engine.isOn.value = true
         runBlocking { controller.check { true } }
-        val message = context.getString(R.string.profile_sync_lost)
+        val message = context.getString(R.string.folder_sync_lost)
         compose.onNodeWithText(message).assertDoesNotExist()
 
         compose.runOnIdle { owner.lifecycle.currentState = Lifecycle.State.RESUMED }

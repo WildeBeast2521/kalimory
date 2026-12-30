@@ -119,13 +119,13 @@ internal class TodoMutations(
         }
     }
 
-    fun reorderTodoTasks(taskIds: List<Long>) {
-        scope.launch {
-            try {
-                todoTaskDao.reorderTasks(taskIds)
-            } catch (e: Exception) {
-                message.value = UiMessage.ErrorOccurred
-            }
+    fun reorderTodoTasks(taskIds: List<Long>): kotlinx.coroutines.Job = scope.launch {
+        try {
+            todoTaskDao.reorderTasks(taskIds)
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            message.value = UiMessage.ErrorOccurred
         }
     }
 

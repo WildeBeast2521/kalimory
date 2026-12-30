@@ -141,7 +141,7 @@ import io.github.gonbei774.calisthenicsmemory.data.sync.FolderSyncViewModel
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.FolderSyncApplyGuard
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.LocalFolderSyncApplyGuard
 import io.github.gonbei774.calisthenicsmemory.ui.screens.FolderSyncEffects
-import io.github.gonbei774.calisthenicsmemory.ui.screens.ProfileSyncSection
+import io.github.gonbei774.calisthenicsmemory.ui.screens.FolderSyncSection
 
 @Composable
 fun CalisthenicsMemoryApp(
@@ -815,7 +815,7 @@ private fun AppContent(
                             profileSyncSection = if (syncController == null) null else {
                                 { onRestore ->
                                     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                                        ProfileSyncSection(syncController, appScope)
+                                        FolderSyncSection(syncController, appScope)
                                         if (folderSync is SyncEngine) SyncHistorySection(folderSync, onRestore)
                                     }
                                 }
