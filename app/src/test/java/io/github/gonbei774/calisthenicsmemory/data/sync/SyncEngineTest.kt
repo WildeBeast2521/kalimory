@@ -318,6 +318,20 @@ internal class SyncEngineTest {
         devices.forEach { assertEquals(listOf(1L), it.longs("SELECT COUNT(*) FROM programs WHERE rotationOrder = 0")) }
     }
 
+    @Test fun `combining two rotation places keeps the later one`() {
+        val devices = listOf(device("a"), device("b"))
+        devices.forEachIndexed { place, d ->
+            d.addProgram("P", d.addExercise("Push-up"))
+            d.sql("UPDATE programs SET rotationOrder = $place")
+            d.turnOn()
+        }
+        settle()
+        devices.forEach { assertEquals(listOf(1L), it.longs("SELECT rotationOrder FROM programs")) }
+    }
+
+    @Test fun `the tables a saved workout names exist`() =
+        assertTrue(TABLES.map { it.name }.containsAll(listOf("exercises", "programs", "intervalPrograms")))
+
     @Test fun `a device that comes back after months does not undo newer changes`() {
         val (a, b) = pair { addExercise("Push-up") }
         time += 100L * 24 * 60 * 60 * 1000

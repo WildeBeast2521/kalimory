@@ -20,7 +20,7 @@ Settings › Your data › Full backup › Folder sync keeps the training on two
 
 1. Turn it on and choose the folder. Finish or discard a saved workout first.
 2. On the second device, do the same. If both already have workouts, Kalimory asks before combining them.
-3. Kalimory checks the folder when you open it and after you change something. Check for changes looks again.
+3. Kalimory checks the folder when you open it and after you change something. Check for changes looks again. A change that would delete something a saved workout needs waits until you finish or discard it.
 
 What you train, add, edit or delete travels both ways. If both devices changed the same thing, the later change is kept and Backup lists it for you to check. Training settings such as the weekly goal, rest and What I own are shared; language, theme and sounds stay on each device.
 
