@@ -1426,7 +1426,8 @@
     <string name="folder_sync_update_other">Actualiza Kalimory en el otro dispositivo para reanudar la sincronización.</string>
     <string name="folder_sync_lost">La carpeta de sincronización no está disponible. Vuelve a elegirla en Copia de seguridad.</string>
     <string name="folder_sync_failed">No se pudo sincronizar la carpeta. Revisa la carpeta compartida e inténtalo de nuevo.</string>
-    <string name="sync_saved_workout">Termina o descarta el entrenamiento guardado para empezar a sincronizar.</string>
+    <string name="sync_saved_workout">Termina o descarta el entrenamiento guardado para que la sincronización pueda continuar.</string>
+    <string name="sync_combine_no_workouts">La carpeta ya tiene datos de entrenamiento. Combínalos con los de este dispositivo para empezar a sincronizar.</string>
     <string name="sync_clashes_title">Cambiado en ambos dispositivos</string>
     <string name="sync_clashes_message">Se conservó el cambio posterior. Revisa estos:</string>
     <string name="sync_safety_title">Copias de seguridad previas</string>

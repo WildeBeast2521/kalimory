@@ -1426,7 +1426,8 @@
     <string name="folder_sync_update_other">Mettez Kalimory à jour sur l’autre appareil pour reprendre la synchronisation.</string>
     <string name="folder_sync_lost">Le dossier de synchronisation est indisponible. Sélectionnez-le de nouveau dans Sauvegarde.</string>
     <string name="folder_sync_failed">La synchronisation du dossier a échoué. Vérifiez le dossier partagé et réessayez.</string>
-    <string name="sync_saved_workout">Terminez ou abandonnez votre séance enregistrée pour lancer la synchronisation.</string>
+    <string name="sync_saved_workout">Terminez ou abandonnez votre séance enregistrée pour que la synchronisation continue.</string>
+    <string name="sync_combine_no_workouts">Le dossier contient déjà des données d’entraînement. Fusionnez-les avec celles de cet appareil pour lancer la synchronisation.</string>
     <string name="sync_clashes_title">Modifié sur les deux appareils</string>
     <string name="sync_clashes_message">La modification la plus récente a été conservée. Vérifiez :</string>
     <string name="sync_safety_title">Copies de sécurité</string>

@@ -75,7 +75,11 @@ internal fun CombineSyncDialog(
         blocksFolderSync = false,
         title = { Text(stringResource(R.string.folder_sync_combine_title)) },
         text = {
-            Text(stringResource(R.string.folder_sync_combine_message, question.workoutsHere, question.workoutsInFolder))
+            // With no workouts on either side the counts say nothing: only programs or exercises differ.
+            Text(
+                if (question.workoutsHere + question.workoutsInFolder == 0) stringResource(R.string.sync_combine_no_workouts)
+                else stringResource(R.string.folder_sync_combine_message, question.workoutsHere, question.workoutsInFolder),
+            )
         },
         confirmButton = {
             KalButton(stringResource(R.string.folder_sync_combine), onAccept)

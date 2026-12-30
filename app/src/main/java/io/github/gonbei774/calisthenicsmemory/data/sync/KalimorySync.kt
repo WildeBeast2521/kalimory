@@ -3,6 +3,7 @@ package io.github.gonbei774.calisthenicsmemory.data.sync
 import android.content.Context
 import android.content.SharedPreferences
 import io.github.gonbei774.calisthenicsmemory.data.AppDatabase
+import io.github.gonbei774.calisthenicsmemory.data.SavedWorkoutState
 import io.github.gonbei774.calisthenicsmemory.ui.screens.today.ResumeSources
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -20,14 +21,26 @@ internal object KalimorySync {
 
     fun engine(context: Context): SyncEngine = engine ?: synchronized(this) {
         engine ?: context.applicationContext.let { app ->
-            SyncEngine(app, { AppDatabase.getDatabase(app) }, changes(app), hasSavedWorkout = { hasSavedWorkout(app) })
+            SyncEngine(app, { AppDatabase.getDatabase(app) }, changes(app), savedWorkout = { savedWorkout(app) })
                 .also { engine = it }
         }
     }
 
-    private suspend fun hasSavedWorkout(context: Context): Boolean = withContext(Dispatchers.IO) {
+    private suspend fun savedWorkout(context: Context): Set<String> = withContext(Dispatchers.IO) {
         val saved = ResumeSources.load(context)
-        saved.single != null || saved.program != null || saved.savedProgramId != null || saved.interval != null
+        buildSet {
+            fun exercises(ids: List<Long>?) = ids?.forEach { add("exercises/$it") }
+            saved.single?.let { add("exercises/${it.exerciseId}") }
+            saved.program?.let {
+                add("programs/${it.programId}")
+                exercises(it.exerciseIds)
+            }
+            saved.savedProgramId?.let {
+                add("programs/$it")
+                exercises(SavedWorkoutState(context).getExerciseIds())
+            }
+            saved.interval?.interval?.programId?.let { add("intervalPrograms/$it") }
+        }
     }
 
     /** Saved data or a shared setting changed. */

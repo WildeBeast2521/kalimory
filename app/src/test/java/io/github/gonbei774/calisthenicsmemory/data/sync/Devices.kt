@@ -78,7 +78,8 @@ internal class Device(val name: String, cloud: Cloud, private val root: File, va
     val folder = DeviceFolder(cloud)
     val settings = BackupSettings(context)
     var mayApply = true
-    var savedWorkout = false
+    /** The "list/id" an unfinished, saved workout names. */
+    var savedWorkout = emptySet<String>()
     var engine = newEngine()
 
     fun newEngine() = SyncEngine(

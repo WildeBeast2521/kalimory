@@ -1347,7 +1347,8 @@
     <string name="folder_sync_update_other">更新另一台设备上的 Kalimory 以恢复同步。</string>
     <string name="folder_sync_lost">同步文件夹不可用。请在备份页面重新选择。</string>
     <string name="folder_sync_failed">文件夹同步失败。请检查共享文件夹后重试。</string>
-    <string name="sync_saved_workout">请先完成或放弃已保存的训练，才能开始同步。</string>
+    <string name="sync_saved_workout">请完成或放弃已保存的训练，同步才能继续。</string>
+    <string name="sync_combine_no_workouts">文件夹中已有训练数据。将其与本设备的数据合并即可开始同步。</string>
     <string name="sync_clashes_title">两台设备都改过的项目</string>
     <string name="sync_clashes_message">已保留较新的更改。请检查：</string>
     <string name="sync_safety_title">安全副本</string>

@@ -1415,7 +1415,8 @@
     <string name="folder_sync_update_other">Оновіть Kalimory на іншому пристрої, щоб відновити синхронізацію.</string>
     <string name="folder_sync_lost">Папка синхронізації недоступна. Виберіть її знову в розділі резервного копіювання.</string>
     <string name="folder_sync_failed">Не вдалося синхронізувати папку. Перевірте спільну папку та спробуйте ще раз.</string>
-    <string name="sync_saved_workout">Завершіть або видаліть збережене тренування, щоб почати синхронізацію.</string>
+    <string name="sync_saved_workout">Завершіть або видаліть збережене тренування, щоб синхронізація продовжилася.</string>
+    <string name="sync_combine_no_workouts">У папці вже є дані тренувань. Об’єднайте їх із даними цього пристрою, щоб почати синхронізацію.</string>
     <string name="sync_clashes_title">Змінено на обох пристроях</string>
     <string name="sync_clashes_message">Збережено пізнішу зміну. Перевірте:</string>
     <string name="sync_safety_title">Страхувальні копії</string>

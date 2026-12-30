@@ -65,12 +65,12 @@ internal class SyncEngineTest {
         a.addExercise("Push-up").also { a.addWorkout(it, "kept", 10) }
         val before = a.longs("SELECT id FROM exercises")
         a.turnOn()
-        a.savedWorkout = true
+        a.savedWorkout = setOf("exercises/1")
         assertEquals(SyncOutcome.TryLater, a.sync())
         assertTrue(a.engine.waitingForSavedWorkout.value)
         assertEquals(before, a.longs("SELECT id FROM exercises"))
         assertEquals(0, a.folder.created)
-        a.savedWorkout = false
+        a.savedWorkout = emptySet()
         assertEquals(SyncOutcome.UpToDate, a.sync())
         assertTrue(a.longs("SELECT id FROM exercises").single() >= SHARED_IDS)
         assertEquals(listOf("kept"), a.tokens())
@@ -274,7 +274,7 @@ internal class SyncEngineTest {
         val b = device("b")
         b.addExercise("Squat")
         b.turnOn()
-        b.savedWorkout = true
+        b.savedWorkout = setOf("exercises/1")
         b.folder.receive()
         assertEquals(SyncOutcome.TryLater, b.sync())
         assertEquals(0, b.engine.safetyCopies.list().size)
@@ -305,6 +305,54 @@ internal class SyncEngineTest {
         settle()
         assertEquals(listOf("keep"), b.tokens())
         assertEquals(listOf("keep"), a.tokens())
+    }
+
+    @Test fun `combining keeps a program in the rotation when only one side had it there`() {
+        val devices = listOf(device("a"), device("b"))
+        val (a, b) = devices
+        devices.forEach { d -> d.addProgram("P", d.addExercise("Push-up")) }
+        a.sql("UPDATE programs SET rotationOrder = 0")
+        devices.forEach { it.turnOn() }
+        // The device without it joins second, so its "not in the rotation" is the later value.
+        settle()
+        devices.forEach { assertEquals(listOf(1L), it.longs("SELECT COUNT(*) FROM programs WHERE rotationOrder = 0")) }
+    }
+
+    @Test fun `a device that comes back after months does not undo newer changes`() {
+        val (a, b) = pair { addExercise("Push-up") }
+        time += 100L * 24 * 60 * 60 * 1000
+        repeat(3) { n ->
+            a.sql("UPDATE exercises SET restInterval = ${50 + n}")
+            a.sync()
+        }
+        b.addExercise("Squat")
+        b.sync()
+        settle()
+        assertEquals(listOf(52L), b.longs("SELECT restInterval FROM exercises WHERE name = 'Push-up'"))
+    }
+
+    @Test fun `sync waits rather than delete what a saved workout names`() {
+        val (a, b) = pair { addExercise("Push-up") }
+        val id = b.longs("SELECT id FROM exercises").single()
+        b.savedWorkout = setOf("exercises/$id")
+        a.sql("DELETE FROM exercises")
+        a.sync()
+        b.folder.receive()
+        assertEquals(SyncOutcome.TryLater, b.sync())
+        assertTrue(b.engine.waitingForSavedWorkout.value)
+        assertEquals(listOf(id), b.longs("SELECT id FROM exercises"))
+        b.savedWorkout = emptySet()
+        settle()
+        assertFalse(b.engine.waitingForSavedWorkout.value)
+        assertEquals(emptyList<Long>(), b.longs("SELECT id FROM exercises"))
+    }
+
+    @Test fun `a saved workout does not hold back changes that leave its items alone`() {
+        val (a, b) = pair { addExercise("Push-up") }
+        b.savedWorkout = setOf("exercises/${b.longs("SELECT id FROM exercises").single()}", "programs/424242")
+        a.addExercise("Squat")
+        settle()
+        assertEquals(2, b.longs("SELECT id FROM exercises").size)
     }
 
     @Test fun `the same names added on both become one, and renames that collide are numbered`() {

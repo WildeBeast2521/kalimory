@@ -1389,7 +1389,8 @@
     <string name="folder_sync_update_other">Update Kalimory on the other device to resume sync.</string>
     <string name="folder_sync_lost">The sync folder is unavailable. Choose it again in Backup.</string>
     <string name="folder_sync_failed">Folder sync failed. Check the shared folder and try again.</string>
-    <string name="sync_saved_workout">Finish or discard your saved workout to start syncing.</string>
+    <string name="sync_saved_workout">Finish or discard your saved workout so sync can go on.</string>
+    <string name="sync_combine_no_workouts">The folder already has training data. Combine it with this device’s to start syncing.</string>
     <string name="sync_clashes_title">Changed on both devices</string>
     <string name="sync_clashes_message">The later change was kept. Check these:</string>
     <string name="sync_safety_title">Safety copies</string>

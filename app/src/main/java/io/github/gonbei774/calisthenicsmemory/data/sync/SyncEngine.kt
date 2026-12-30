@@ -42,7 +42,8 @@ internal class SyncEngine(
     private val main: CoroutineDispatcher = Dispatchers.Main.immediate,
     private val io: CoroutineDispatcher = Dispatchers.IO,
     private val now: () -> Long = System::currentTimeMillis,
-    private val hasSavedWorkout: suspend () -> Boolean = { false },
+    /** The "list/id" of everything an unfinished, saved workout names. */
+    private val savedWorkout: suspend () -> Set<String> = { emptySet() },
 ) : FolderSync {
     private val store = SyncStore(context, directory, preferences)
     val safetyCopies = SafetyCopies(safetyDirectory)
@@ -183,6 +184,7 @@ internal class SyncEngine(
             return SyncOutcome.Off
         }
         finishInterrupted()
+        waiting.value = false
         var local = local()
         var head = store.head(backups)
 
@@ -294,7 +296,7 @@ internal class SyncEngine(
             if (!withContext(main) { mayApply() }) return SyncOutcome.TryLater
             // Before any copy is written: the question is asked again and again while this holds.
             if (local.rows.hasLocalIds()) {
-                waiting.value = hasSavedWorkout()
+                waiting.value = savedWorkout().isNotEmpty()
                 if (waiting.value) return SyncOutcome.TryLater
             }
             val at = now()
@@ -426,7 +428,10 @@ internal class SyncEngine(
         if (backups.parse(Json.encodeToString(BackupData.serializer(), data)) !is BackupResult.Success) {
             throw IOException("The merged data does not pass the restore checks")
         }
-        if (!withContext(main) { mayApply() }) return null
+        // Deleting what a saved workout names would take it off the Resume list.
+        fun Rows.has(key: String) = this[key.substringBefore('/')]?.containsKey(key.substringAfter('/').toLong()) == true
+        waiting.value = savedWorkout().any { local.rows.has(it) && !merged.rows.has(it) }
+        if (waiting.value || !withContext(main) { mayApply() }) return null
         safetyCopies.daily(now(), local.json, backups)
         store.savePending(bytes(merged, local.data))
         val db = database()
@@ -479,7 +484,7 @@ internal class SyncEngine(
      */
     private suspend fun withOwnIds(me: String, local: Local, mayApply: () -> Boolean): Local? {
         if (!local.rows.hasLocalIds()) return local
-        waiting.value = hasSavedWorkout()
+        waiting.value = savedWorkout().isNotEmpty()
         if (waiting.value || !withContext(main) { mayApply() }) return null
         safetyCopies.daily(now(), local.json, backups)
         val data = data(local.rows.withOwnIds(me), local.data)
@@ -537,7 +542,9 @@ internal class SyncEngine(
         val latest = active.mapNotNull { peer -> copies.filter { it.header.device == peer }.maxByOrNull { it.header.number } }
         if (latest.size < active.size) return
         val common = copies.filter { copy -> latest.all { it.covers(copy) } }.maxByOrNull { it.header.seen.values.sum() } ?: return
-        copies.filter { it !== common && common.covers(it) && it !in latest }.forEach(store::deleteCopy)
+        // Each device's newest stays however long it is silent: it is the base when it comes back.
+        val newest = copies.groupBy { it.header.device }.values.map { own -> own.maxBy { it.header.number } }
+        copies.filter { it !== common && common.covers(it) && it !in newest }.forEach(store::deleteCopy)
     }
 
     private fun isEmpty(rows: Rows) = TABLES.all { it.name == SETTINGS || rows[it.name].isNullOrEmpty() }

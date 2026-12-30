@@ -52,7 +52,7 @@ moves the folder between devices (Nextcloud, Syncthing, a cable) is another app'
   Items used by something new on the other side are brought back instead of deleted.
 - **Ids.** Before a device first writes to the folder, its rows are renumbered into a range of its own, so
   one id means one item everywhere. This waits until no unfinished workout is saved, because those name items
-  by id. Database counters are also moved on by a random step, so two devices never hand out the same id.
+  by id. Later changes wait too if they would delete something a saved workout names. Database counters are also moved on by a random step, so two devices never hand out the same id.
 - **Settings** shared between devices are the training ones (`SHARED_SETTINGS` in `SyncRows.kt`). Language,
   look, sounds and screen settings stay per device.
 - **Safety.** Synced data is validated like a backup and applied in one transaction, only if the data has not

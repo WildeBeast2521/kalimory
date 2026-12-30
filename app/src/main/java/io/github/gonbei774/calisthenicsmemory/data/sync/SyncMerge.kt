@@ -190,6 +190,8 @@ private fun mergeRow(table: Table, was: JsonObject?, mine: JsonObject, theirs: J
             table.name == SETTINGS && group.all { it !in theirs } -> y
             x != null && y == x -> z
             x != null && z == x -> y
+            // Never merged before, so "not in the rotation" is only the side that never had it there.
+            x == null && single == "rotationOrder" -> listOf(if (y[0] == JsonNull) z[0] else y[0])
             single == "updatedAtEpochMillis" -> listOf(maxOfNumbers(y[0], z[0]))
             single == "lastCompletedDate" -> listOf(maxOfText(y[0], z[0]))
             single == "ownedEquipment" || single == "unfollowedChains" -> listOf(mergeNames(x?.get(0), y[0], z[0]))
