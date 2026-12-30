@@ -82,7 +82,8 @@ class BackupSettingsTest {
             .map { it.name }.sorted().toList()
         assertEquals(
             listOf(
-                "BackupPreferences.kt", "EquipmentPreferences.kt", "LanguagePreferences.kt", "OnboardingPreferences.kt",
+                // The chosen sync folder belongs to this phone, so it is left out.
+                "BackupPreferences.kt", "EquipmentPreferences.kt", "FolderSyncController.kt", "LanguagePreferences.kt", "OnboardingPreferences.kt",
                 "ProgressionPreferences.kt", "SavedWorkoutState.kt", "ThemePreferences.kt", "WidgetSnapshot.kt",
                 "WorkoutPreferences.kt",
             ),
