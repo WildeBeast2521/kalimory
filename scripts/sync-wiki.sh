@@ -4,8 +4,8 @@
 #   scripts/sync-wiki.sh            # push the pages
 #   scripts/sync-wiki.sh --dry-run  # build the pages in a temporary folder and show the diff
 #
-# docs/wiki is the source: edit pages there, in the same pull request as the app change, and run
-# this after the merge. Pages are rewritten for the wiki (links lose ".md"; links to repository
+# docs/wiki is the source: edit pages there, in the same pull request as the app change. The Wiki
+# workflow (.github/workflows/wiki.yml) runs this when a release is published and on request. Pages are rewritten for the wiki (links lose ".md"; links to repository
 # files become absolute), and a sidebar and footer are added. The wiki repository exists only
 # after its first page has been saved once in the browser (Wiki tab, "Create the first page").
 set -euo pipefail
@@ -43,7 +43,7 @@ done
 } > "$work/wiki/_Sidebar.md"
 
 cat > "$work/wiki/_Footer.md" <<EOF
-These pages are generated from [\`docs/wiki\`](${repo}/tree/master/docs/wiki). Corrections are welcome as pull requests there.
+These pages are generated from [\`docs/wiki\`](${repo}/tree/master/docs/wiki). Edits made here are overwritten; corrections are welcome as pull requests there.
 EOF
 
 cd "$work/wiki"

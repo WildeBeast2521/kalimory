@@ -1,0 +1,37 @@
+# Publishes docs/wiki to the GitHub wiki with scripts/sync-wiki.sh, so docs/wiki is the only source:
+# anything typed into the wiki itself is overwritten. Runs when a stable release is published, from
+# that release's tag, so the wiki does not describe unreleased features. For a correction between
+# releases, run it by hand from master (which publishes everything master has at that moment).
+name: Wiki
+
+on:
+  release:
+    types: [released] # not drafts or pre-releases
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wiki
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Publish docs/wiki
+    if: github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    # Pushing to the wiki needs write access; only this job has it.
+    permissions:
+      contents: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Push the pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          scripts/sync-wiki.sh
