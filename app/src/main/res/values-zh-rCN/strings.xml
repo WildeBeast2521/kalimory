@@ -1270,6 +1270,10 @@
     <string name="contrast_high">高</string>
     <string name="reduce_motion_setting">减少动效</string>
     <string name="reduce_motion_description">无论系统设置如何，都停止动画</string>
+    <string name="tour_folder_sync_title">文件夹同步</string>
+    <string name="tour_folder_sync_what">通过你选择的文件夹，让两台或多台设备保持一致。</string>
+    <string name="tour_folder_sync_how">文件夹由 Syncthing、Nextcloud 等应用复制，Kalimory 始终离线。每台设备的训练都会保留，两台设备都改过的内容会列出供你检查。</string>
+    <string name="tour_folder_sync_use">在资料库中打开设置，进入“完整备份”，开启“文件夹同步”，并在每台设备上选择同一个文件夹。</string>
     <string name="tour_new_look_title">全新外观</string>
     <string name="tour_new_look_what">Kalimory 焕然一新：训练时是温暖的炭火环，休息时是清凉的冰川环，每完成一组就在石堆上添一块石头。</string>
     <string name="tour_new_look_how">训练界面、今天、进阶、进度和资料库都已重做，数据和功能保持不变。设置中新增了“对比度”和“减少动效”。</string>

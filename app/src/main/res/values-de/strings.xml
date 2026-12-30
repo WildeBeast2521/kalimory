@@ -1304,6 +1304,10 @@
     <string name="contrast_high">Hoch</string>
     <string name="reduce_motion_setting">Bewegung reduzieren</string>
     <string name="reduce_motion_description">Animationen anhalten, unabhängig von der Systemeinstellung</string>
+    <string name="tour_folder_sync_title">Ordnersynchronisierung</string>
+    <string name="tour_folder_sync_what">Halte zwei oder mehr Geräte über einen Ordner deiner Wahl gleich.</string>
+    <string name="tour_folder_sync_how">Eine App wie Syncthing oder Nextcloud überträgt den Ordner; Kalimory bleibt offline. Das Training jedes Geräts bleibt erhalten, und was zwei Geräte geändert haben, wird dir zum Prüfen angezeigt.</string>
+    <string name="tour_folder_sync_use">Öffne in der Bibliothek die Einstellungen, dann Vollständige Sicherung, schalte Ordnersynchronisierung ein und wähle auf jedem Gerät denselben Ordner.</string>
     <string name="tour_new_look_title">Ein neuer Look</string>
     <string name="tour_new_look_what">Kalimory sieht neu aus: ein warmer Glutring für die Arbeit, ein kühler Gletscherring für die Pause und ein Stein auf dem Steinmännchen für jeden Satz.</string>
     <string name="tour_new_look_how">Trainingsansicht, Heute, Aufstieg, Fortschritt und Bibliothek wurden neu gebaut, mit denselben Daten und Funktionen. In den Einstellungen gibt es neu Kontrast und Bewegung reduzieren.</string>

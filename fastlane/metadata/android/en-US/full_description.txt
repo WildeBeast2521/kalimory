@@ -26,6 +26,7 @@ Kalimory plans your bodyweight training, runs it with you, and remembers every s
 
 <b>Your data, your files</b>
 • Full JSON backups, CSV import and export, imports from Strong, Hevy and FitNotes, and recovery files if the database is ever damaged
+• Folder sync: keep two or more devices the same through a folder you choose, copied by an app such as Syncthing or Nextcloud
 
 <b>Calm by design</b>
 • Light, dark and true-black AMOLED themes, optional wallpaper colours, and eleven languages

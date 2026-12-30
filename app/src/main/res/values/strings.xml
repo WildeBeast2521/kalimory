@@ -1310,6 +1310,10 @@
     <string name="contrast_high">High</string>
     <string name="reduce_motion_setting">Reduce motion</string>
     <string name="reduce_motion_description">Hold animations still, whatever the system setting is</string>
+    <string name="tour_folder_sync_title">Folder sync</string>
+    <string name="tour_folder_sync_what">Keep two or more devices the same through a folder you choose.</string>
+    <string name="tour_folder_sync_how">An app such as Syncthing or Nextcloud copies the folder; Kalimory stays offline. Training from every device is kept, and what two of them changed is listed for you to check.</string>
+    <string name="tour_folder_sync_use">In Library, open Settings, then Full backup, turn on Folder sync and pick the same folder on each device.</string>
     <string name="tour_new_look_title">A new look</string>
     <string name="tour_new_look_what">Kalimory has a new look: a warm ember ring for work, a cool glacier ring for rest, and a stone added to a cairn for every set.</string>
     <string name="tour_new_look_how">The workout screen, Today, Climb, Progress and Library were rebuilt with the same data and the same features. Settings has new Contrast and Reduce motion options.</string>

@@ -1345,6 +1345,10 @@
     <string name="contrast_high">Élevé</string>
     <string name="reduce_motion_setting">Réduire les animations</string>
     <string name="reduce_motion_description">Fige les animations, quel que soit le réglage du système</string>
+    <string name="tour_folder_sync_title">Synchronisation du dossier</string>
+    <string name="tour_folder_sync_what">Gardez deux appareils ou plus identiques grâce à un dossier de votre choix.</string>
+    <string name="tour_folder_sync_how">Une application comme Syncthing ou Nextcloud copie le dossier ; Kalimory reste hors ligne. L’entraînement de chaque appareil est conservé, et ce que deux appareils ont modifié est listé pour vérification.</string>
+    <string name="tour_folder_sync_use">Dans la bibliothèque, ouvrez les réglages puis Sauvegarde complète, activez Synchronisation du dossier et choisissez le même dossier sur chaque appareil.</string>
     <string name="tour_new_look_title">Un nouveau look</string>
     <string name="tour_new_look_what">Kalimory a un nouveau look : un anneau de braise chaud pour l\'effort, un anneau glacier froid pour le repos et une pierre de plus sur le cairn à chaque série.</string>
     <string name="tour_new_look_how">L\'écran d\'entraînement, Aujourd\'hui, Ascension, Progrès et Bibliothèque ont été refaits avec les mêmes données et les mêmes fonctions. Les paramètres ont de nouvelles options Contraste et Réduire les animations.</string>

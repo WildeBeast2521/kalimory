@@ -1276,6 +1276,10 @@
     <string name="contrast_high">高</string>
     <string name="reduce_motion_setting">動きを減らす</string>
     <string name="reduce_motion_description">システム設定にかかわらずアニメーションを止めます</string>
+    <string name="tour_folder_sync_title">フォルダ同期</string>
+    <string name="tour_folder_sync_what">選んだフォルダを使って、複数の端末を同じ状態に保ちます。</string>
+    <string name="tour_folder_sync_how">フォルダのコピーは Syncthing や Nextcloud などのアプリが行い、Kalimory はオフラインのままです。どの端末のトレーニングも残り、2台が変更した項目は確認用に一覧表示されます。</string>
+    <string name="tour_folder_sync_use">ライブラリで設定を開き、「完全バックアップ」で「フォルダ同期」をオンにして、各端末で同じフォルダを選びます。</string>
     <string name="tour_new_look_title">新しい見た目</string>
     <string name="tour_new_look_what">Kalimoryの見た目が新しくなりました。運動は温かな熾火のリング、レストは涼しい氷河のリング、セットごとにケルンへ石がひとつ積まれます。</string>
     <string name="tour_new_look_how">トレーニング画面、今日、ステップアップ、進捗、ライブラリを、同じデータと機能のまま作り直しました。設定に「コントラスト」と「動きを減らす」が加わりました。</string>

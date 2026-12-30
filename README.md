@@ -84,7 +84,7 @@ The phase is also written out, and sounds mark it, so you never have to rely on 
   </tr>
   <tr>
     <td align="center"><img src=".github/readme/icon-download.svg" width="40" alt=""></td>
-    <td><b>Leaves the data with you.</b> JSON backups by hand or once a day into a folder you choose, CSV import and export, and imports from Strong, Hevy and FitNotes.</td>
+    <td><b>Leaves the data with you.</b> JSON backups by hand or once a day into a folder you choose, CSV import and export, and imports from Strong, Hevy and FitNotes. Folder sync keeps two or more devices the same through a folder you choose.</td>
   </tr>
   <tr>
     <td align="center"><img src=".github/readme/icon-palette.svg" width="40" alt=""></td>
@@ -166,20 +166,19 @@ Each version has one theme. There are no dates: a version ships when its work is
 The short checklist is below; [ROADMAP.md](ROADMAP.md) has each item with its issue and the pull
 request that did it.
 
-**Later: 1.7 Fit your kit and your week**
+**Later: 1.8 Fit your kit and your week**
 
 - [ ] Equipment that stands in for other equipment
 - [ ] Ask what you own, and offer a plan, in the welcome guide
 - [ ] Reorder the rotation
 - [ ] More catalogue steps
 
-**Later: 1.8 Data that travels**
+**Later: 1.9 Bring more with you**
 
-- [ ] Training settings in backups
 - [ ] Effort from Strong and Hevy imports
 
 <details>
-<summary><b>Released: 1.1 to 1.6</b></summary>
+<summary><b>Released: 1.1 to 1.7</b></summary>
 
 **1.1 Trust and polish** (released in 1.1.0)
 
@@ -239,6 +238,11 @@ request that did it.
 - [x] Replace an exercise in a program
 - [x] Ready for the next step, inside the program
 - [x] Starter programs start at your step
+
+**1.7 Data that travels** (released in 1.7.0)
+
+- [x] Folder sync between devices
+- [x] Settings in full backups
 
 </details>
 

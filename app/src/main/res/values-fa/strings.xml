@@ -1301,6 +1301,10 @@
     <string name="contrast_high">زیاد</string>
     <string name="reduce_motion_setting">کاهش حرکت‌های صفحه</string>
     <string name="reduce_motion_description">پویانمایی‌ها را ثابت نگه می‌دارد، صرف‌نظر از تنظیم سیستم</string>
+    <string name="tour_folder_sync_title">همگام‌سازی پوشه</string>
+    <string name="tour_folder_sync_what">دو یا چند دستگاه را از راه پوشه‌ای که انتخاب می‌کنید یکسان نگه دارید.</string>
+    <string name="tour_folder_sync_how">برنامه‌ای مانند Syncthing یا Nextcloud پوشه را کپی می‌کند و Kalimory آفلاین می‌ماند. تمرین همهٔ دستگاه‌ها نگه داشته می‌شود و آنچه دو دستگاه تغییر داده‌اند برای بررسی فهرست می‌شود.</string>
+    <string name="tour_folder_sync_use">در کتابخانه، تنظیمات و سپس پشتیبان کامل را باز کنید، همگام‌سازی پوشه را روشن کنید و روی هر دستگاه همان پوشه را انتخاب کنید.</string>
     <string name="tour_new_look_title">ظاهری تازه</string>
     <string name="tour_new_look_what">Kalimory ظاهر تازه‌ای دارد: دایره‌ای گرم به رنگ اخگر برای فعالیت، دایره‌ای خنک به رنگ یخچال طبیعی برای استراحت، و سنگی که با هر ست روی سنگ‌چین گذاشته می‌شود.</string>
     <string name="tour_new_look_how">صفحهٔ تمرین، «امروز»، «صعود»، «پیشرفت» و «کتابخانه» با همان داده‌ها و همان امکانات از نو ساخته شده‌اند. در «تنظیمات» گزینه‌های تازهٔ «کنتراست» و «کاهش حرکت‌های صفحه» آمده است.</string>

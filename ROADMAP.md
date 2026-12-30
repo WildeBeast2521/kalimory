@@ -15,11 +15,15 @@ milestone), **in progress**, **shipped in x.y.z**. Size is a rough guess: small 
 work, medium about a week, large more than that. Fixes and tidy-ups are not listed here; they ship
 with the next release and are recorded in the changelog.
 
-Versions follow [semantic versioning](https://semver.org/): a new feature goes in a minor release.
+Versions follow [semantic versioning](https://semver.org/):
+
+- **Patch** (1.7.1): fixes only.
+- **Minor** (1.8.0): anything new or deliberately changed that users can notice.
+- **Major** (2.0.0): an update that cannot keep what a user has, such as dropping support for older data or backups.
 
 ## Later
 
-**1.7 Fit your kit and your week**
+**1.8 Fit your kit and your week**
 
 Match the catalogue and the schedule to how people actually train: rings, parallettes and chairs.
 
@@ -30,17 +34,16 @@ Match the catalogue and the schedule to how people actually train: rings, parall
 | Reorder the rotation | proposed | small | The only way today is to remove a program and add it again. |
 | More catalogue steps | proposed | small each | A straight-bar dip, ring rows and possibly an elbow lever are missing. Equivalents already there are not duplicated. |
 
-**1.8 Data that travels**
+**1.9 Bring more with you**
 
-Make moving phones and keeping copies easy without breaking the offline promise.
+Carry over more of what other apps recorded.
 
 | Item | Status | Size | Why |
 |---|---|---|---|
-| Training settings in backups | proposed | small | "What I own", followed chains and the weekly goal are lost on restore, so Climb and suggestions change silently on a new phone. |
 | Effort from Strong and Hevy imports | proposed | small | Their RPE column is dropped today. A whole-number RPE converts exactly to reps left; anything else stays unrated. |
 
 <details>
-<summary><b>Released: 1.1 to 1.6</b></summary>
+<summary><b>Released: 1.1 to 1.7</b></summary>
 
 ## 1.1 Trust and polish
 
@@ -129,6 +132,15 @@ moving up in reps and then to the next step.
 - [x] Ready for the next step, inside the program (done in [#476](https://github.com/WildeBeast2521/kalimory/pull/476))
 - [x] Starter programs start at your step (done in [#477](https://github.com/WildeBeast2521/kalimory/pull/477))
 
+## 1.7 Data that travels
+
+Move to a new phone, or train on two, without going online.
+
+2 of 2 done. Released in 1.7.0.
+
+- [x] Folder sync between devices ([#488](https://github.com/WildeBeast2521/kalimory/issues/488), done in [#490](https://github.com/WildeBeast2521/kalimory/pull/490) and [#497](https://github.com/WildeBeast2521/kalimory/pull/497))
+- [x] Settings in full backups (done in [#495](https://github.com/WildeBeast2521/kalimory/pull/495))
+
 </details>
 
 ## Not planned
@@ -152,4 +164,4 @@ Open an issue with the feature request template. An idea moves to **accepted** w
 design note and a milestone, and into **Now** when a milestone takes it. A bug is not a roadmap
 item: use the bug template. Security problems go through [SECURITY.md](SECURITY.md).
 
-Last reviewed: 2026-12-25. The README carries a shorter checklist of the same plan; this page is the detail.
+Last reviewed: 2026-12-30. The README carries a shorter checklist of the same plan; this page is the detail.

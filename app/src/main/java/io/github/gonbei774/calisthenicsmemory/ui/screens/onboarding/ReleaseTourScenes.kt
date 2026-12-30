@@ -54,6 +54,7 @@ internal fun TourScene(visual: TourVisual, progress: Float, modifier: Modifier =
                 TourVisual.BODY_WEIGHT -> weight(palette, progress)
                 TourVisual.EFFORT -> effort(palette, progress)
                 TourVisual.NEW_LOOK -> newLook(palette, progress)
+                TourVisual.FOLDER_SYNC -> folderSync(palette, progress)
             }
         }
     }
@@ -187,4 +188,18 @@ private fun DrawScope.newLook(p: ScenePalette, t: Float) {
     // The ember ring keeps an arc at the end, the frame reduced motion shows.
     ring(size.width * 0.3f, p.accent, 1f - 0.65f * t)
     ring(size.width * 0.7f, p.cool, t)
+}
+
+/** Two phones and the folder between them: a set made on either one reaches the other. */
+private fun DrawScope.folderSync(p: ScenePalette, t: Float) {
+    val w = size.width * 0.18f
+    listOf(0f to p.accent, size.width - w to p.cool).forEach { (x, own) ->
+        round(p.soft, x, 0f, w, size.height)
+        round(own, x + w * 0.18f, size.height * 0.18f, w * 0.64f, size.height * 0.16f)
+    }
+    round(p.base, size.width * 0.38f, size.height * 0.24f, size.width * 0.1f, size.height * 0.18f)
+    round(p.base, size.width * 0.38f, size.height * 0.34f, size.width * 0.24f, size.height * 0.44f)
+    // Each phone's set crosses to the other one.
+    round(p.accent, size.width * 0.02f * 1.6f + (size.width - w) * t, size.height * 0.46f, w * 0.64f, size.height * 0.16f)
+    round(p.cool, size.width - w * 0.82f - (size.width - w) * t, size.height * 0.68f, w * 0.64f, size.height * 0.16f)
 }

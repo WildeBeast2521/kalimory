@@ -1345,6 +1345,10 @@
     <string name="contrast_high">Alto</string>
     <string name="reduce_motion_setting">Reducir movimiento</string>
     <string name="reduce_motion_description">Detiene las animaciones, sea cual sea el ajuste del sistema</string>
+    <string name="tour_folder_sync_title">Sincronización de carpeta</string>
+    <string name="tour_folder_sync_what">Mantén iguales dos o más dispositivos con una carpeta que elijas.</string>
+    <string name="tour_folder_sync_how">Una app como Syncthing o Nextcloud copia la carpeta; Kalimory sigue sin conexión. Se conserva el entrenamiento de cada dispositivo, y lo que dos hayan cambiado aparece en una lista para que lo revises.</string>
+    <string name="tour_folder_sync_use">En Biblioteca, abre Ajustes y luego Copia de seguridad completa, activa Sincronización de carpeta y elige la misma carpeta en cada dispositivo.</string>
     <string name="tour_new_look_title">Un aspecto nuevo</string>
     <string name="tour_new_look_what">Kalimory tiene un aspecto nuevo: un anillo cálido de brasa para el trabajo, un anillo frío de glaciar para el descanso y una piedra más en el hito por cada serie.</string>
     <string name="tour_new_look_how">La pantalla de entrenamiento, Hoy, Ascenso, Progreso y Biblioteca se han reconstruido con los mismos datos y funciones. Configuración tiene nuevas opciones de Contraste y Reducir movimiento.</string>

@@ -41,7 +41,7 @@ Each source commit is the commit that introduced the version. Across the full hi
 
 | Version | Identity hash | Source commit | Release tags at this version (up to 21: Calisthenics Memory; from 22: Kalimory) |
 |---:|:---|:---|:---|
-| 9 | `752ba406a4d9425b9f74773bc987da5a` | `d60b3658` | v1.2.0–v1.6.0 |
+| 9 | `752ba406a4d9425b9f74773bc987da5a` | `d60b3658` | v1.2.0–v1.7.0 |
 | 10 | `bfd7250df1bd016b85c3a7b2bfa8c877` | `435bdce8` | v1.7.0–v1.8.1.1 |
 | 11 | `25da03becfa05d260f4f9ddf408499e7` | `398769b4` | v1.9.0–v1.10.0 |
 | 12 | `5d273ac673bcf81967b17b7a840526a0` | `47173b86` | v1.11.0–v1.12.0 |
@@ -63,4 +63,4 @@ Each source commit is the commit that introduced the version. Across the full hi
 | 28 | `9dca98306198493f270e4b14a58ff48c` | `f2376809` (body weights, MIGRATION_27_28) | v1.1.2–v1.3.1 |
 | 29 | `4512272363f1fadb3c2927569c9e71db` | `8cfb24ff` (rotation order, MIGRATION_28_29) | none (development builds only) |
 | 30 | `36c40a9b18d297e7ea681ecc38cd693c` | `84eaff4c` (To Do items, MIGRATION_29_30) | v1.4.0 |
-| 31 | `ae74ac8a54b89f047ab179eb2b25c75f` | `82619712` (To Do cycles, MIGRATION_30_31) | v1.5.0–v1.6.0 |
+| 31 | `ae74ac8a54b89f047ab179eb2b25c75f` | `82619712` (To Do cycles, MIGRATION_30_31) | v1.5.0–v1.7.0 |

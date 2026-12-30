@@ -4,7 +4,7 @@ import androidx.annotation.StringRes
 import io.github.gonbei774.calisthenicsmemory.R
 
 /** The picture a tour page draws. Each value has one small scene in `ReleaseTourScenes.kt`. */
-enum class TourVisual { SUPERSET, TARGET_WHY, CLIMB, EXERCISE_PAGE, WEEKLY_REVIEW, BODY_MAP, YEAR, EQUIPMENT, BODY_WEIGHT, EFFORT, NEW_LOOK }
+enum class TourVisual { SUPERSET, TARGET_WHY, CLIMB, EXERCISE_PAGE, WEEKLY_REVIEW, BODY_MAP, YEAR, EQUIPMENT, BODY_WEIGHT, EFFORT, NEW_LOOK, FOLDER_SYNC }
 
 /**
  * One page of the release tour: what a feature is, how it works and how to use it.
@@ -29,6 +29,7 @@ data class TourEntry(
 object ReleaseTour {
     // Newest milestone first, so the tour opened from the What's new sheet starts with what the update brought.
     val entries = listOf(
+        TourEntry("folder_sync", "1.7", setOf(488), TourVisual.FOLDER_SYNC, R.string.tour_folder_sync_title, R.string.tour_folder_sync_what, R.string.tour_folder_sync_how, R.string.tour_folder_sync_use),
         TourEntry("new_look", "1.6", emptySet(), TourVisual.NEW_LOOK, R.string.tour_new_look_title, R.string.tour_new_look_what, R.string.tour_new_look_how, R.string.tour_new_look_use),
         TourEntry("day_cycles", "1.5", setOf(457), TourVisual.YEAR, R.string.tour_day_cycles_title, R.string.tour_day_cycles_what, R.string.tour_day_cycles_how, R.string.tour_day_cycles_use),
         TourEntry("schedules", "1.4", setOf(172), TourVisual.YEAR, R.string.tour_schedules_title, R.string.tour_schedules_what, R.string.tour_schedules_how, R.string.tour_schedules_use),
