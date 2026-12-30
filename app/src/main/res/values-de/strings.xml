@@ -244,7 +244,7 @@
     <string name="csv_import_errors">Fehler (%d)</string>
     <!-- Settings Screen Sections -->
     <string name="section_full_backup">Vollständige Sicherung</string>
-    <string name="section_full_backup_description">Übungen, Einträge, Programme, Intervalle und To-dos als JSON-Datei sichern und wiederherstellen. Einstellungen sind nicht enthalten. Für einen Gerätewechsel.</string>
+    <string name="section_full_backup_description">Übungen, Einträge, Programme, Intervalle und To-dos als JSON-Datei sichern und wiederherstellen. Für einen Gerätewechsel.</string>
     <string name="section_partial_data_management">CSV-Dateien</string>
     <string name="section_partial_data_management_description">Für den Datenaustausch mit anderen Apps und Tabellenkalkulationen.\nGruppen, Übungen und Aufzeichnungen einzeln per CSV austauschen.</string>
     <!-- Legacy key for compatibility -->

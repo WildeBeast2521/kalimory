@@ -557,7 +557,7 @@
     <string name="csv_import_skipped_items">العناصر المتخطاة (%d)</string>
     <string name="csv_import_errors">الأخطاء (%d)</string>
     <string name="section_full_backup">نسخة احتياطية كاملة</string>
-    <string name="section_full_backup_description">احفظ تمارينك وسجلاتك وبرامجك وفتراتك ومهامك في ملف JSON واستعدها. لا تشمل الإعدادات. استخدمها عند تغيير الجهاز.</string>
+    <string name="section_full_backup_description">احفظ تمارينك وسجلاتك وبرامجك وفتراتك ومهامك في ملف JSON واستعدها. استخدمها عند تغيير الجهاز.</string>
     <string name="section_partial_data_management">ملفات CSV</string>
     <string name="section_partial_data_management_description">لتبادل البيانات مع التطبيقات الأخرى وجداول البيانات.\nصدّر واستورد الفئات والتمارين والسجلات كلًّا على حدة.</string>
     <string name="favorite">المفضلة</string>

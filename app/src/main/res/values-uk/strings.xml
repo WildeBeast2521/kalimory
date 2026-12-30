@@ -397,7 +397,7 @@
     <string name="nav_redo">Повторити</string>
     <string name="app_description">Додаток для запису тренувань із власною вагою</string>
     <string name="weekly_change">Зміна за тиждень</string>
-    <string name="section_full_backup_description">Зберігає й відновлює вправи, записи, програми, інтервали та завдання у файлі JSON. Налаштування не входять. Для переходу на інший пристрій.</string>
+    <string name="section_full_backup_description">Зберігає й відновлює вправи, записи, програми, інтервали та завдання у файлі JSON. Для переходу на інший пристрій.</string>
     <string name="section_partial_data_management_description">Для обміну даними з іншими програмами та електронними таблицями.\nЕкспортуйте та імпортуйте групи, вправи та записи окремо через CSV.</string>
     <string name="edit_session_info">Редагувати інформацію про заняття</string>
     <string name="legend_distance_inverted">Відстань (обернена)</string>

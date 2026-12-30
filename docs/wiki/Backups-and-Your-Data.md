@@ -4,7 +4,7 @@ Your workouts live only on your phone. If the phone is lost or the app is remove
 
 ## Full backup (JSON)
 
-Settings › Your data › Back up now asks where to save and writes a file with everything you recorded: exercises, groups, programs, intervals, To Dos, body weights and history. Settings shows when you last made one. App settings such as the theme, sounds and What I own are not included.
+Settings › Your data › Back up now asks where to save and writes a file with everything you recorded: exercises, groups, programs, intervals, To Dos, body weights and history. Settings shows when you last made one. Your settings are in it too, such as the theme, sounds and What I own, and restoring puts them back. The automatic backup folder is not: choose it again on a new phone. A backup made before settings were included leaves your current ones as they are.
 
 A full backup also keeps warm-up marks and effort ratings, the muscles you chose for your own exercises, each exercise's share of body weight, each program's place in the rotation, and To Dos with several items. A backup made by version 1.5.0 can only be restored by 1.5.0 or later; older versions refuse it rather than lose data.
 

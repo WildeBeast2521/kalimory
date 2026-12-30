@@ -273,7 +273,7 @@
     <string name="csv_import_errors">エラー (%d)</string>
     <!-- Settings Screen Sections -->
     <string name="section_full_backup">完全バックアップ</string>
-    <string name="section_full_backup_description">種目・記録・プログラム・インターバル・To Doを JSON ファイルに保存・復元します。設定は含まれません。機種変更のときに使います。</string>
+    <string name="section_full_backup_description">種目・記録・プログラム・インターバル・To Doを JSON ファイルに保存・復元します。機種変更のときに使います。</string>
     <string name="section_partial_data_management">CSVファイル</string>
     <string name="section_partial_data_management_description">他アプリや表計算ソフトとのデータ連携に。\nグループ、種目、記録をCSVで個別にやり取りできます。</string>
     <!-- Legacy key for compatibility -->

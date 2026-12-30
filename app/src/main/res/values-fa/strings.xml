@@ -289,7 +289,7 @@
     <string name="csv_import_errors">خطاها (%d)</string>
     <!-- Settings Screen Sections -->
     <string name="section_full_backup">پشتیبان کامل</string>
-    <string name="section_full_backup_description">حرکت‌ها، سوابق، برنامه‌ها، اینتروال‌ها و فهرست کارها را در یک فایل JSON ذخیره و بازیابی کنید. تنظیمات در آن نیست. هنگام عوض کردن گوشی به کار می‌آید.</string>
+    <string name="section_full_backup_description">حرکت‌ها، سوابق، برنامه‌ها، اینتروال‌ها و فهرست کارها را در یک فایل JSON ذخیره و بازیابی کنید. هنگام عوض کردن گوشی به کار می‌آید.</string>
     <string name="section_partial_data_management">فایل‌های CSV</string>
     <string name="section_partial_data_management_description">برای تبادل داده با برنامه‌های دیگر و صفحه‌گسترده‌ها.\nگروه‌ها، حرکت‌ها و سوابق را جداگانه با CSV وارد کنید یا از آن‌ها خروجی بگیرید.</string>
     <!-- Favourites -->

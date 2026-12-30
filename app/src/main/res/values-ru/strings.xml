@@ -537,7 +537,7 @@
     <string name="csv_import_skipped_items">Пропущено (%d)</string>
     <string name="csv_import_errors">Ошибки (%d)</string>
     <string name="section_full_backup">Полная резервная копия</string>
-    <string name="section_full_backup_description">Сохраняет и восстанавливает упражнения, записи, программы, интервалы и задачи в файле JSON. Настройки не входят. Для переноса на другое устройство.</string>
+    <string name="section_full_backup_description">Сохраняет и восстанавливает упражнения, записи, программы, интервалы и задачи в файле JSON. Для переноса на другое устройство.</string>
     <string name="section_partial_data_management">Файлы CSV</string>
     <string name="section_partial_data_management_description">Для обмена данными с другими приложениями и таблицами.\nЭкспорт и импорт групп, упражнений и записей по отдельности.</string>
     <string name="favorite">Избранное</string>
