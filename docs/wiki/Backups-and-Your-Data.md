@@ -19,12 +19,12 @@ Settings › Your data › Full backup › Restore backup replaces all your data
 Settings › Your data › Full backup › Folder sync keeps the training on two or more devices the same, through a folder you choose. Kalimory does not go online: use an app such as Syncthing or Nextcloud to copy the folder between devices, and pick the same folder on each.
 
 1. Turn it on and choose the folder. Finish or discard a saved workout first.
-2. On the second device, do the same. If both already have workouts, Kalimory asks before combining them.
+2. On the second device, do the same. If both already have training data, Kalimory asks before combining them.
 3. Kalimory checks the folder when you open it and after you change something. Check for changes looks again. A change that would delete something a saved workout needs waits until you finish or discard it.
 
 What you train, add, edit or delete travels both ways. If both devices changed the same thing, the later change is kept and Backup lists it for you to check. Training settings such as the weekly goal, rest and What I own are shared; language, theme and sounds stay on each device.
 
-Before synced changes replace anything, the app keeps a safety copy, listed under Safety copies. Restoring one, or any backup, turns sync off; turn it on again to rejoin. The files in the folder are not encrypted.
+Before synced changes replace anything, the app keeps a safety copy, listed under Safety copies. Restoring one, or any backup, turns sync off; turn it on again to rejoin. If you restore a backup made before you first turned sync on, change it and rejoin, an item can end up twice; delete the copy you do not want. The files in the folder are not encrypted.
 
 ## CSV files
 
