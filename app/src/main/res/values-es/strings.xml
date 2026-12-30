@@ -1412,18 +1412,18 @@
         <item quantity="many">%d de series guardadas se leerán con el nuevo tipo y los nuevos lados.</item>
         <item quantity="other">%d series guardadas se leerán con el nuevo tipo y los nuevos lados.</item>
     </plurals>
-    <string name="profile_sync_title">Sincronización del perfil</string>
-    <string name="profile_sync_description">Sincroniza los datos de entrenamiento mediante una carpeta compartida.</string>
-    <string name="profile_sync_choose_folder">Elegir carpeta de sincronización</string>
-    <string name="profile_sync_check_now">Buscar cambios</string>
-    <string name="profile_sync_restored">La restauración de una copia de seguridad desactivó la sincronización del perfil.</string>
-    <string name="profile_sync_combine_title">¿Combinar los datos de entrenamiento?</string>
-    <string name="profile_sync_combine_message">Sesiones en este dispositivo: %1$d. Sesiones en la carpeta: %2$d. Combina los datos de entrenamiento para comenzar a sincronizar.</string>
-    <string name="profile_sync_combine">Combinar</string>
-    <string name="profile_sync_applied">Se sincronizaron los cambios del perfil.</string>
-    <string name="profile_sync_waiting">Esperando archivos de otro dispositivo.</string>
-    <string name="profile_sync_update_this">Actualiza Kalimory en este dispositivo para reanudar la sincronización.</string>
-    <string name="profile_sync_update_other">Actualiza Kalimory en el otro dispositivo para reanudar la sincronización.</string>
-    <string name="profile_sync_lost">La carpeta de sincronización no está disponible. Vuelve a elegirla en Copia de seguridad.</string>
-    <string name="profile_sync_failed">No se pudo sincronizar el perfil. Revisa la carpeta compartida e inténtalo de nuevo.</string>
+    <string name="folder_sync_title">Sincronización de carpeta</string>
+    <string name="folder_sync_description">Sincroniza los datos de entrenamiento mediante una carpeta compartida.</string>
+    <string name="folder_sync_choose_folder">Elegir carpeta de sincronización</string>
+    <string name="folder_sync_check_now">Buscar cambios</string>
+    <string name="folder_sync_restored">La restauración de una copia de seguridad desactivó la sincronización de carpeta.</string>
+    <string name="folder_sync_combine_title">¿Combinar los datos de entrenamiento?</string>
+    <string name="folder_sync_combine_message">Sesiones en este dispositivo: %1$d. Sesiones en la carpeta: %2$d. Combina los datos de entrenamiento para comenzar a sincronizar.</string>
+    <string name="folder_sync_combine">Combinar</string>
+    <string name="folder_sync_applied">Se sincronizaron los cambios de entrenamiento.</string>
+    <string name="folder_sync_waiting">Esperando archivos de otro dispositivo.</string>
+    <string name="folder_sync_update_this">Actualiza Kalimory en este dispositivo para reanudar la sincronización.</string>
+    <string name="folder_sync_update_other">Actualiza Kalimory en el otro dispositivo para reanudar la sincronización.</string>
+    <string name="folder_sync_lost">La carpeta de sincronización no está disponible. Vuelve a elegirla en Copia de seguridad.</string>
+    <string name="folder_sync_failed">No se pudo sincronizar la carpeta. Revisa la carpeta compartida e inténtalo de nuevo.</string>
 </resources>

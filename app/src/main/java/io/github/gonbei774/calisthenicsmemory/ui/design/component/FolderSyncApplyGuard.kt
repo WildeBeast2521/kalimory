@@ -1,4 +1,4 @@
-package io.github.gonbei774.calisthenicsmemory.ui.screens
+package io.github.gonbei774.calisthenicsmemory.ui.design.component
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect

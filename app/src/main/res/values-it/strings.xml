@@ -1417,18 +1417,18 @@
         <item quantity="many">%d di serie salvate verranno lette con il nuovo tipo e i nuovi lati.</item>
         <item quantity="other">%d serie salvate verranno lette con il nuovo tipo e i nuovi lati.</item>
     </plurals>
-    <string name="profile_sync_title">Sincronizzazione del profilo</string>
-    <string name="profile_sync_description">Sincronizza i dati di allenamento tramite una cartella condivisa.</string>
-    <string name="profile_sync_choose_folder">Scegli cartella di sincronizzazione</string>
-    <string name="profile_sync_check_now">Verifica modifiche</string>
-    <string name="profile_sync_restored">Il ripristino di un backup ha disattivato la sincronizzazione del profilo.</string>
-    <string name="profile_sync_combine_title">Unire i dati di allenamento?</string>
-    <string name="profile_sync_combine_message">Sessioni su questo dispositivo: %1$d. Sessioni nella cartella: %2$d. Unisci i dati di allenamento per avviare la sincronizzazione.</string>
-    <string name="profile_sync_combine">Unisci</string>
-    <string name="profile_sync_applied">Modifiche del profilo sincronizzate.</string>
-    <string name="profile_sync_waiting">In attesa di file da un altro dispositivo.</string>
-    <string name="profile_sync_update_this">Aggiorna Kalimory su questo dispositivo per riprendere la sincronizzazione.</string>
-    <string name="profile_sync_update_other">Aggiorna Kalimory sull’altro dispositivo per riprendere la sincronizzazione.</string>
-    <string name="profile_sync_lost">La cartella di sincronizzazione non è disponibile. Sceglila di nuovo in Backup.</string>
-    <string name="profile_sync_failed">Sincronizzazione del profilo non riuscita. Controlla la cartella condivisa e riprova.</string>
+    <string name="folder_sync_title">Sincronizzazione della cartella</string>
+    <string name="folder_sync_description">Sincronizza i dati di allenamento tramite una cartella condivisa.</string>
+    <string name="folder_sync_choose_folder">Scegli cartella di sincronizzazione</string>
+    <string name="folder_sync_check_now">Verifica modifiche</string>
+    <string name="folder_sync_restored">Il ripristino di un backup ha disattivato la sincronizzazione della cartella.</string>
+    <string name="folder_sync_combine_title">Unire i dati di allenamento?</string>
+    <string name="folder_sync_combine_message">Sessioni su questo dispositivo: %1$d. Sessioni nella cartella: %2$d. Unisci i dati di allenamento per avviare la sincronizzazione.</string>
+    <string name="folder_sync_combine">Unisci</string>
+    <string name="folder_sync_applied">Modifiche ai dati di allenamento sincronizzate.</string>
+    <string name="folder_sync_waiting">In attesa di file da un altro dispositivo.</string>
+    <string name="folder_sync_update_this">Aggiorna Kalimory su questo dispositivo per riprendere la sincronizzazione.</string>
+    <string name="folder_sync_update_other">Aggiorna Kalimory sull’altro dispositivo per riprendere la sincronizzazione.</string>
+    <string name="folder_sync_lost">La cartella di sincronizzazione non è disponibile. Sceglila di nuovo in Backup.</string>
+    <string name="folder_sync_failed">Sincronizzazione della cartella non riuscita. Controlla la cartella condivisa e riprova.</string>
 </resources>

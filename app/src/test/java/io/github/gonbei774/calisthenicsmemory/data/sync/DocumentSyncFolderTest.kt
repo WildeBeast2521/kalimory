@@ -15,6 +15,7 @@ import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -33,6 +34,7 @@ class DocumentSyncFolderTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()
     private val resolver = context.contentResolver
     private val tree = DocumentsContract.buildTreeDocumentUri("sync-test", "root")
+    private val children = DocumentsContract.buildChildDocumentsUriUsingTree(tree, "root")
     private val child = DocumentsContract.buildDocumentUriUsingTree(tree, "file")
     private val file = SyncFile("sync.json", "file", null)
     private val folder = DocumentSyncFolder(resolver, tree)
@@ -69,6 +71,19 @@ class DocumentSyncFolderTest {
         assertEquals("read failed", error.message)
     }
 
+    @Test fun providerRuntimeExceptionDuringReadBecomesIoException() {
+        val missing = IllegalArgumentException("The other device removed this file")
+        shadowOf(resolver).registerInputStreamSupplier(child) { throw missing }
+        val error = assertThrows(IOException::class.java) { runBlocking { folder.read(file, 8) } }
+        assertTrue(generateSequence(error.cause) { it.cause }.any { it === missing })
+    }
+
+    @Test fun loadingFolderIsQueriedAgainUntilItsListingIsReady() {
+        provider.loadingListings = 2
+        assertEquals(listOf(file), runBlocking { folder.list() })
+        assertEquals(3, provider.listQueries)
+    }
+
     @Test fun readChecksActualSizeWhenProviderDoesNotKnowIt() {
         shadowOf(resolver).registerInputStream(child, ByteArrayInputStream(byteArrayOf(1, 2, 3)))
         assertThrows(IOException::class.java) { runBlocking { folder.read(file, 2) } }
@@ -92,6 +107,8 @@ class DocumentSyncFolderTest {
 
     private inner class TestProvider : ContentProvider() {
         var rootPresent = true
+        var loadingListings = 0
+        var listQueries = 0
         var renameOnCreate = false
         var createdName: String? = null
 
@@ -106,6 +123,14 @@ class DocumentSyncFolderTest {
         ): MatrixCursor {
             val columns = checkNotNull(projection)
             return MatrixCursor(columns).apply {
+                if (uri == children) {
+                    listQueries++
+                    extras = Bundle().apply {
+                        putBoolean(DocumentsContract.EXTRA_LOADING, listQueries <= loadingListings)
+                    }
+                    if (listQueries > loadingListings) addRow(arrayOf(file.documentId, file.name, null, "application/json"))
+                    return@apply
+                }
                 when (DocumentsContract.getDocumentId(uri)) {
                     "root" -> if (rootPresent) addRow(arrayOf("root"))
                     "file" -> createdName?.let { name -> addRow(arrayOf("file", name, null, "application/json")) }

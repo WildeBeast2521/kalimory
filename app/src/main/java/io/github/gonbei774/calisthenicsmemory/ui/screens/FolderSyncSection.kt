@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import androidx.compose.ui.window.DialogProperties
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
@@ -23,7 +24,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
 @Composable
-internal fun ProfileSyncSection(controller: FolderSyncController, scope: CoroutineScope) {
+internal fun FolderSyncSection(controller: FolderSyncController, scope: CoroutineScope) {
     val on by controller.isOn.collectAsState()
     val restored by controller.turnedOffByRestore.collectAsState()
     val folder by controller.folder.collectAsState()
@@ -33,9 +34,9 @@ internal fun ProfileSyncSection(controller: FolderSyncController, scope: Corouti
     }
     SegmentGroup {
         SettingSwitchRow(
-            title = stringResource(R.string.profile_sync_title),
+            title = stringResource(R.string.folder_sync_title),
             description = stringResource(
-                if (restored && !on) R.string.profile_sync_restored else R.string.profile_sync_description
+                if (restored && !on) R.string.folder_sync_restored else R.string.folder_sync_description
             ),
             icon = AppIcons.Folder,
             checked = on,
@@ -45,13 +46,13 @@ internal fun ProfileSyncSection(controller: FolderSyncController, scope: Corouti
         )
         if (on) {
             SettingLinkRow(
-                title = stringResource(R.string.profile_sync_choose_folder),
+                title = stringResource(R.string.folder_sync_choose_folder),
                 description = folder?.lastPathSegment?.substringAfterLast(':'),
                 icon = AppIcons.Folder,
                 onClick = { picker.launch(folder) },
             )
             SettingLinkRow(
-                title = stringResource(R.string.profile_sync_check_now),
+                title = stringResource(R.string.folder_sync_check_now),
                 description = outcome.takeUnless { it is SyncOutcome.Applied }?.message()?.let { stringResource(it) },
                 icon = AppIcons.Save,
                 onClick = controller::requestCheck,
@@ -70,13 +71,14 @@ internal fun CombineSyncDialog(
 ) {
     KalAlertDialog(
         onDismissRequest = onDecline,
+        properties = DialogProperties(dismissOnClickOutside = false),
         blocksFolderSync = false,
-        title = { Text(stringResource(R.string.profile_sync_combine_title)) },
+        title = { Text(stringResource(R.string.folder_sync_combine_title)) },
         text = {
-            Text(stringResource(R.string.profile_sync_combine_message, question.workoutsHere, question.workoutsInFolder))
+            Text(stringResource(R.string.folder_sync_combine_message, question.workoutsHere, question.workoutsInFolder))
         },
         confirmButton = {
-            KalButton(stringResource(R.string.profile_sync_combine), onAccept)
+            KalButton(stringResource(R.string.folder_sync_combine), onAccept)
         },
         dismissButton = {
             KalOutlinedButton(stringResource(R.string.cancel), onDecline)
@@ -86,11 +88,11 @@ internal fun CombineSyncDialog(
 
 @StringRes
 internal fun SyncOutcome.message(): Int? = when (this) {
-    is SyncOutcome.Applied -> R.string.profile_sync_applied
-    SyncOutcome.WaitingForFiles -> R.string.profile_sync_waiting
-    SyncOutcome.UpdateThisDevice -> R.string.profile_sync_update_this
-    SyncOutcome.UpdateOtherDevice -> R.string.profile_sync_update_other
-    SyncOutcome.FolderLost -> R.string.profile_sync_lost
-    SyncOutcome.Failed -> R.string.profile_sync_failed
+    is SyncOutcome.Applied -> R.string.folder_sync_applied
+    SyncOutcome.WaitingForFiles -> R.string.folder_sync_waiting
+    SyncOutcome.UpdateThisDevice -> R.string.folder_sync_update_this
+    SyncOutcome.UpdateOtherDevice -> R.string.folder_sync_update_other
+    SyncOutcome.FolderLost -> R.string.folder_sync_lost
+    SyncOutcome.Failed -> R.string.folder_sync_failed
     SyncOutcome.Off, SyncOutcome.UpToDate, SyncOutcome.TryLater, is SyncOutcome.AskToCombine -> null
 }

@@ -1373,18 +1373,18 @@
         <item quantity="one">%d ست ذخیره‌شده با نوع و سمت‌های جدید خوانده می‌شود.</item>
         <item quantity="other">%d ست ذخیره‌شده با نوع و سمت‌های جدید خوانده می‌شوند.</item>
     </plurals>
-    <string name="profile_sync_title">همگام‌سازی نمایه</string>
-    <string name="profile_sync_description">داده‌های تمرین را از طریق یک پوشهٔ مشترک همگام کنید.</string>
-    <string name="profile_sync_choose_folder">انتخاب پوشهٔ همگام‌سازی</string>
-    <string name="profile_sync_check_now">بررسی تغییرات</string>
-    <string name="profile_sync_restored">بازیابی نسخهٔ پشتیبان، همگام‌سازی نمایه را خاموش کرد.</string>
-    <string name="profile_sync_combine_title">داده‌های تمرین ادغام شوند؟</string>
-    <string name="profile_sync_combine_message">جلسه‌های تمرین روی این دستگاه: %1$d. جلسه‌های تمرین در پوشه: %2$d. برای شروع همگام‌سازی، داده‌های تمرین را ادغام کنید.</string>
-    <string name="profile_sync_combine">ادغام</string>
-    <string name="profile_sync_applied">تغییرات نمایه همگام شد.</string>
-    <string name="profile_sync_waiting">در انتظار فایل‌های دستگاهی دیگر.</string>
-    <string name="profile_sync_update_this">برای ادامهٔ همگام‌سازی، Kalimory را روی این دستگاه به‌روز کنید.</string>
-    <string name="profile_sync_update_other">برای ادامهٔ همگام‌سازی، Kalimory را روی دستگاه دیگر به‌روز کنید.</string>
-    <string name="profile_sync_lost">پوشهٔ همگام‌سازی در دسترس نیست. آن را دوباره در بخش پشتیبان‌گیری انتخاب کنید.</string>
-    <string name="profile_sync_failed">همگام‌سازی نمایه انجام نشد. پوشهٔ مشترک را بررسی کنید و دوباره تلاش کنید.</string>
+    <string name="folder_sync_title">همگام‌سازی پوشه</string>
+    <string name="folder_sync_description">داده‌های تمرین را از طریق یک پوشهٔ مشترک همگام کنید.</string>
+    <string name="folder_sync_choose_folder">انتخاب پوشهٔ همگام‌سازی</string>
+    <string name="folder_sync_check_now">بررسی تغییرات</string>
+    <string name="folder_sync_restored">بازیابی نسخهٔ پشتیبان، همگام‌سازی پوشه را خاموش کرد.</string>
+    <string name="folder_sync_combine_title">داده‌های تمرین ادغام شوند؟</string>
+    <string name="folder_sync_combine_message">جلسه‌های تمرین روی این دستگاه: %1$d. جلسه‌های تمرین در پوشه: %2$d. برای شروع همگام‌سازی، داده‌های تمرین را ادغام کنید.</string>
+    <string name="folder_sync_combine">ادغام</string>
+    <string name="folder_sync_applied">تغییرات تمرین همگام شد.</string>
+    <string name="folder_sync_waiting">در انتظار فایل‌های دستگاهی دیگر.</string>
+    <string name="folder_sync_update_this">برای ادامهٔ همگام‌سازی، Kalimory را روی این دستگاه به‌روز کنید.</string>
+    <string name="folder_sync_update_other">برای ادامهٔ همگام‌سازی، Kalimory را روی دستگاه دیگر به‌روز کنید.</string>
+    <string name="folder_sync_lost">پوشهٔ همگام‌سازی در دسترس نیست. آن را دوباره در بخش پشتیبان‌گیری انتخاب کنید.</string>
+    <string name="folder_sync_failed">همگام‌سازی پوشه انجام نشد. پوشهٔ مشترک را بررسی کنید و دوباره تلاش کنید.</string>
 </resources>

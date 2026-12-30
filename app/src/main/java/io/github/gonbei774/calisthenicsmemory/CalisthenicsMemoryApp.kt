@@ -133,10 +133,10 @@ import io.github.gonbei774.calisthenicsmemory.ui.screens.ShareHubScreen
 import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel
 import io.github.gonbei774.calisthenicsmemory.data.sync.FolderSync
 import io.github.gonbei774.calisthenicsmemory.data.sync.FolderSyncViewModel
-import io.github.gonbei774.calisthenicsmemory.ui.screens.FolderSyncApplyGuard
-import io.github.gonbei774.calisthenicsmemory.ui.screens.LocalFolderSyncApplyGuard
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.FolderSyncApplyGuard
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.LocalFolderSyncApplyGuard
 import io.github.gonbei774.calisthenicsmemory.ui.screens.FolderSyncEffects
-import io.github.gonbei774.calisthenicsmemory.ui.screens.ProfileSyncSection
+import io.github.gonbei774.calisthenicsmemory.ui.screens.FolderSyncSection
 
 @Composable
 fun CalisthenicsMemoryApp(
@@ -798,7 +798,7 @@ private fun AppContent(
                             exportNow = backupNow,
                             onExportStarted = { backupNow = false },
                             profileSyncSection = if (syncController == null) null else {
-                                { ProfileSyncSection(syncController, appScope) }
+                                { FolderSyncSection(syncController, appScope) }
                             },
                             onNavigateBack = { currentScreen = Screen.Settings }
                         )

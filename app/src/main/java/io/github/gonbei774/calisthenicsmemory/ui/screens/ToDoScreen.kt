@@ -2,6 +2,7 @@
 
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.BlockFolderSyncWhile
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.activity.compose.BackHandler
 import androidx.compose.ui.Alignment
@@ -54,6 +55,8 @@ fun ToDoScreen(
     onNavigateToProgramPreview: (Long) -> Unit,
     onNavigateToIntervalPreview: (Long) -> Unit
 ) {
+    var draggingTaskId by remember { mutableStateOf<Long?>(null) }
+    BlockFolderSyncWhile { draggingTaskId != null }
     val allTodoTasks by viewModel.todoTasks.collectAsState()
     val todoTasks = allTodoTasks
     val todoItems by viewModel.todoItems.collectAsState()
@@ -235,7 +238,10 @@ fun ToDoScreen(
                                         false
                                     }
                                 )
-                                val dragHandleModifier = Modifier.longPressDraggableHandle()
+                                val dragHandleModifier = Modifier.longPressDraggableHandle(
+                                    onDragStarted = { draggingTaskId = task.id },
+                                    onDragStopped = { if (draggingTaskId == task.id) draggingTaskId = null },
+                                )
                                 SegmentRow(index, activeTasks.size) {
                                 SwipeToDismissBox(
                                     state = dismissState,

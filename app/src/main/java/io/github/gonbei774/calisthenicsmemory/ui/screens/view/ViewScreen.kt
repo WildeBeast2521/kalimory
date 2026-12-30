@@ -1,6 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.view
 
-import io.github.gonbei774.calisthenicsmemory.ui.screens.BlockFolderSyncWhile
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.BlockFolderSyncWhile
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.foundation.layout.fillMaxWidth

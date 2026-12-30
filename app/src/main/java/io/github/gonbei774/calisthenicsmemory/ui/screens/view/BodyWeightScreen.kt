@@ -1,6 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.view
 
-import io.github.gonbei774.calisthenicsmemory.ui.screens.BlockFolderSyncWhile
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.BlockFolderSyncWhile
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import io.github.gonbei774.calisthenicsmemory.ui.icons.AppIcons

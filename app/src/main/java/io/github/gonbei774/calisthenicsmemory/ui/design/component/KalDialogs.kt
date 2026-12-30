@@ -5,7 +5,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import io.github.gonbei774.calisthenicsmemory.ui.screens.BlockFolderSyncWhile
 
 @Composable
 internal fun KalAlertDialog(
