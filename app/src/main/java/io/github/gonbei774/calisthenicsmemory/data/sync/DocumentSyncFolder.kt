@@ -6,6 +6,7 @@ import android.net.Uri
 import android.provider.DocumentsContract
 import android.provider.DocumentsContract.Document
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -15,6 +16,7 @@ import java.io.IOException
 internal class DocumentSyncFolder(
     private val resolver: ContentResolver,
     private val tree: Uri,
+    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : SyncFolder {
     private val rootId = DocumentsContract.getTreeDocumentId(tree)
     private val root = documentUri(rootId)
@@ -107,7 +109,7 @@ internal class DocumentSyncFolder(
         }
     }
 
-    private suspend fun <T> access(operation: () -> T): T = withContext(Dispatchers.IO) {
+    private suspend fun <T> access(operation: () -> T): T = withContext(ioDispatcher) {
         try {
             checkRoot()
             try {

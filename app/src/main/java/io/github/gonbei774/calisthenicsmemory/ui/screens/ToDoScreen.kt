@@ -3,6 +3,8 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.BlockFolderSyncWhile
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.LocalFolderSyncApplyGuard
+import kotlinx.coroutines.delay
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.activity.compose.BackHandler
 import androidx.compose.ui.Alignment
@@ -55,8 +57,15 @@ fun ToDoScreen(
     onNavigateToProgramPreview: (Long) -> Unit,
     onNavigateToIntervalPreview: (Long) -> Unit
 ) {
-    var draggingTaskId by remember { mutableStateOf<Long?>(null) }
-    BlockFolderSyncWhile { draggingTaskId != null }
+    val reorder = remember { TodoReorderState() }
+    val applyGuard = LocalFolderSyncApplyGuard.current
+    BlockFolderSyncWhile { reorder.blocksApply }
+    LaunchedEffect(reorder.droppedTask) {
+        if (reorder.droppedTask != null) {
+            delay(5_000)
+            reorder.cancel()
+        }
+    }
     val allTodoTasks by viewModel.todoTasks.collectAsState()
     val todoTasks = allTodoTasks
     val todoItems by viewModel.todoItems.collectAsState()
@@ -168,6 +177,9 @@ fun ToDoScreen(
 
         val activeTasks = remember(todoTasks, today) { todoTasks.filter { it.isDueOn(today) } }
         val inactiveTasks = remember(todoTasks, today) { todoTasks.filterNot { it.isDueOn(today) } }
+        val latestActiveTasks by rememberUpdatedState(activeTasks)
+        val latestInactiveTasks by rememberUpdatedState(inactiveTasks)
+        LaunchedEffect(activeTasks) { reorder.cancel() }
 
         if (todoTasks.isEmpty()) {
             // Empty state
@@ -212,15 +224,20 @@ fun ToDoScreen(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 // Active tasks with drag-and-drop reordering
-                if (activeTasks.isNotEmpty()) {
+                if (activeTasks.isNotEmpty()) key(reorder.generation) {
+                    val generation = reorder.generation
                     ReorderableColumn(
                         list = activeTasks,
-                        onSettle = { fromIndex, toIndex ->
-                            val reorderedActive = activeTasks.toMutableList()
-                            val item = reorderedActive.removeAt(fromIndex)
-                            reorderedActive.add(toIndex, item)
-                            val allIds = reorderedActive.map { it.id } + inactiveTasks.map { it.id }
-                            viewModel.reorderTodoTasks(allIds)
+                        onSettle = settle@{ fromIndex, toIndex ->
+                            val taskId = activeTasks.getOrNull(fromIndex)?.id ?: return@settle
+                            reorder.settle(generation, taskId, applyGuard) write@{
+                                if (activeTasks != latestActiveTasks || toIndex !in activeTasks.indices) return@write null
+                                val reorderedActive = activeTasks.toMutableList()
+                                val item = reorderedActive.removeAt(fromIndex)
+                                reorderedActive.add(toIndex, item)
+                                val allIds = reorderedActive.map { it.id } + latestInactiveTasks.map { it.id }
+                                viewModel.reorderTodoTasks(allIds)
+                            }
                         },
                         verticalArrangement = Arrangement.spacedBy(SegmentGap)
                     ) { index, task, isDragging ->
@@ -239,8 +256,9 @@ fun ToDoScreen(
                                     }
                                 )
                                 val dragHandleModifier = Modifier.longPressDraggableHandle(
-                                    onDragStarted = { draggingTaskId = task.id },
-                                    onDragStopped = { if (draggingTaskId == task.id) draggingTaskId = null },
+                                    enabled = reorder.droppedTask == null,
+                                    onDragStarted = { reorder.start(task.id) },
+                                    onDragStopped = { reorder.drop(task.id) },
                                 )
                                 SegmentRow(index, activeTasks.size) {
                                 SwipeToDismissBox(

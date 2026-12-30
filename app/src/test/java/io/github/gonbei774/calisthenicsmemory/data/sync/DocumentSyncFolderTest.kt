@@ -11,7 +11,14 @@ import android.os.Bundle
 import android.provider.DocumentsContract
 import android.provider.DocumentsContract.Document
 import androidx.test.core.app.ApplicationProvider
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
@@ -82,6 +89,36 @@ class DocumentSyncFolderTest {
         provider.loadingListings = 2
         assertEquals(listOf(file), runBlocking { folder.list() })
         assertEquals(3, provider.listQueries)
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test fun persistentLoadingExhaustsRetryBudget() = runTest {
+        val folder = DocumentSyncFolder(resolver, tree, StandardTestDispatcher(testScheduler))
+        provider.loadingListings = Int.MAX_VALUE
+        var failure: IOException? = null
+        launch {
+            try {
+                folder.list()
+            } catch (error: IOException) {
+                failure = error
+            }
+        }
+        advanceUntilIdle()
+        assertEquals(7, provider.listQueries)
+        assertEquals(3_000L, testScheduler.currentTime)
+        assertEquals("The provider is still loading the folder", failure?.message)
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test fun cancellingWhileLoadingStopsFurtherQueries() = runTest {
+        val folder = DocumentSyncFolder(resolver, tree, StandardTestDispatcher(testScheduler))
+        provider.loadingListings = Int.MAX_VALUE
+        val listing = launch { folder.list() }
+        runCurrent()
+        listing.cancelAndJoin()
+        advanceUntilIdle()
+        assertTrue(listing.isCancelled)
+        assertEquals(1, provider.listQueries)
     }
 
     @Test fun readChecksActualSizeWhenProviderDoesNotKnowIt() {
