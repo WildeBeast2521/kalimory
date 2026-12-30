@@ -1409,6 +1409,10 @@
     <string name="contrast_high">عالٍ</string>
     <string name="reduce_motion_setting">تقليل الحركة</string>
     <string name="reduce_motion_description">إيقاف الحركات مهما كان إعداد النظام</string>
+    <string name="tour_folder_sync_title">مزامنة المجلد</string>
+    <string name="tour_folder_sync_what">أبقِ جهازين أو أكثر متطابقين عبر مجلد تختاره.</string>
+    <string name="tour_folder_sync_how">ينسخ المجلدَ تطبيقٌ مثل Syncthing أو Nextcloud، ويبقى Kalimory بلا إنترنت. يُحفظ التدريب من كل جهاز، وما غيّره جهازان يُعرض عليك لتراجعه.</string>
+    <string name="tour_folder_sync_use">في المكتبة، افتح الإعدادات ثم نسخة احتياطية كاملة، وشغّل مزامنة المجلد واختر المجلد نفسه على كل جهاز.</string>
     <string name="tour_new_look_title">مظهر جديد</string>
     <string name="tour_new_look_what">لكاليموري مظهر جديد: حلقة جمرية دافئة للعمل، وحلقة جليدية باردة للراحة، وحجر يُضاف إلى الركام مع كل مجموعة.</string>
     <string name="tour_new_look_how">أُعيد بناء شاشة التمرين واليوم والصعود والتقدم والمكتبة بالبيانات والميزات نفسها. في الإعدادات خياران جديدان: التباين وتقليل الحركة.</string>

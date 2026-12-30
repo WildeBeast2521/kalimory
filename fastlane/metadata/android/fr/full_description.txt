@@ -26,6 +26,7 @@ Kalimory planifie votre entraînement au poids du corps, vous accompagne pendant
 
 <b>Vos données, vos fichiers</b>
 • Sauvegardes JSON complètes, import et export CSV, import depuis Strong, Hevy et FitNotes, et fichiers de récupération si la base de données est endommagée
+• Synchronisation par dossier : gardez deux appareils ou plus identiques grâce à un dossier de votre choix, copié par une application comme Syncthing ou Nextcloud
 
 <b>Calme par conception</b>
 • Thèmes clair, sombre et AMOLED noir pur, couleurs du fond d'écran en option et onze langues

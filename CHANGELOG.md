@@ -10,6 +10,8 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-30
+
 ### Added
 
 - Folder sync keeps the training on your devices the same through a folder you choose, without the app going online. ([#497](https://github.com/WildeBeast2521/kalimory/pull/497))
@@ -1035,7 +1037,8 @@ This release includes contributions from @unsealed211, @SomeTr, and @balaraz.
 - Multi-language support (Japanese, English)
 - Completely offline, privacy-focused design
 
-[Unreleased]: https://github.com/WildeBeast2521/kalimory/compare/v1.6.0...HEAD
+[Unreleased]: https://github.com/WildeBeast2521/kalimory/compare/v1.7.0...HEAD
+[1.7.0]: https://github.com/WildeBeast2521/kalimory/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/WildeBeast2521/kalimory/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/WildeBeast2521/kalimory/compare/v1.4.1...v1.5.0
 [1.4.1]: https://github.com/WildeBeast2521/kalimory/compare/v1.4.0...v1.4.1

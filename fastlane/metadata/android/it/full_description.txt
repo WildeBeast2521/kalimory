@@ -26,6 +26,7 @@ Kalimory pianifica il tuo allenamento a corpo libero, ti accompagna mentre lo fa
 
 <b>I tuoi dati, i tuoi file</b>
 • Backup JSON completi, importazione ed esportazione CSV, importazione da Strong, Hevy e FitNotes e file di ripristino se il database si danneggia
+• Sincronizzazione tramite cartella: mantieni uguali due o più dispositivi con una cartella a tua scelta, copiata da un’app come Syncthing o Nextcloud
 
 <b>Calma per scelta</b>
 • Temi chiaro, scuro e AMOLED nero puro, colori dello sfondo opzionali e undici lingue

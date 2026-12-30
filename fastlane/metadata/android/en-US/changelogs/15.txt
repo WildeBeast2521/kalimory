@@ -1,0 +1,1 @@
+Folder sync keeps the training on your devices the same through a folder you choose, without the app going online. Full backups now include your settings. Workouts move to the next exercise by themselves, and Tap counting starts at 0. Many fixes to saving, restoring, imports, To Dos and interrupted workouts. Your data is kept.

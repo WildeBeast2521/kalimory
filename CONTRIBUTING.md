@@ -33,6 +33,10 @@ reviewer cannot see from the diff: a screenshot that changed and why, a translat
 and needs a native reader, or a visible change in behaviour. If a check fails for a reason that is not yours,
 say so rather than skipping it.
 
+## Versions
+
+Releases follow [semantic versioning](https://semver.org/): fixes alone make a patch release, anything new or deliberately changed that users can notice makes a minor release, and an update that cannot keep a user's data or backups makes a major one. Pick the number from what is under **Unreleased** in the changelog.
+
 ## Building and the local check
 
 Requires JDK 17 or later and the Android SDK. Instrumented tests run on an emulator; the project uses an API 29 image.

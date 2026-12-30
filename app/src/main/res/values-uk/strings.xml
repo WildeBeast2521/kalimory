@@ -1332,6 +1332,10 @@
     <string name="contrast_high">Висока</string>
     <string name="reduce_motion_setting">Менше руху</string>
     <string name="reduce_motion_description">Вимикає анімації незалежно від налаштувань системи</string>
+    <string name="tour_folder_sync_title">Синхронізація папки</string>
+    <string name="tour_folder_sync_what">Тримайте два й більше пристроїв однаковими через вибрану папку.</string>
+    <string name="tour_folder_sync_how">Папку копіює застосунок на кшталт Syncthing чи Nextcloud, а Kalimory лишається без інтернету. Тренування з усіх пристроїв зберігаються, а те, що змінили два з них, показується списком для перевірки.</string>
+    <string name="tour_folder_sync_use">У бібліотеці відкрийте налаштування, потім «Повна резервна копія», увімкніть «Синхронізація папки» і виберіть на кожному пристрої ту саму папку.</string>
     <string name="tour_new_look_title">Новий вигляд</string>
     <string name="tour_new_look_what">Kalimory має новий вигляд: тепле жарове кільце для роботи, прохолодне льодовикове для відпочинку і камінь на пірамідці за кожен підхід.</string>
     <string name="tour_new_look_how">Екран тренування, «Сьогодні», «Підйом», «Прогрес» і «Бібліотеку» зібрано заново з тими самими даними й функціями. У налаштуваннях з\'явилися «Контрастність» і «Менше руху».</string>
