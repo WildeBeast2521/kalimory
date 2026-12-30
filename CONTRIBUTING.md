@@ -51,7 +51,7 @@ Requires JDK 17 or later and the Android SDK. Instrumented tests run on an emula
 python3 -I scripts/changelog-links.py --check
 ```
 
-`testDebugUnitTest` also compares the shared components, main screens and release tour pictures with the golden images in `app/src/test/screenshots`. After a deliberate visual change, run `./gradlew recordRoborazziDebug` and commit the updated images with the change. The store and README images come from `scripts/screenshots/update-screenshots.sh`; they, the README text and the wiki are updated once a feature's issue is closed, not with each change.
+`testDebugUnitTest` also compares the shared components, main screens and release tour pictures with the golden images in `app/src/test/screenshots`. After a deliberate visual change, run `./gradlew recordRoborazziDebug` and commit the updated images with the change. The store and README images come from `scripts/screenshots/update-screenshots.sh`; they, the README text and the wiki are updated once a feature's issue is closed, not with each change. The GitHub wiki is published from `docs/wiki` by the Wiki workflow at each stable release, or by hand from the Actions tab for a correction; do not edit it directly.
 
 Run `scripts/check-room-schemas.sh` when a Room schema changes, and `scripts/update-dependency-verification.sh` when a dependency changes (Gradle checks the SHA-256 of everything it downloads against `gradle/verification-metadata.xml`). Lint has no baseline and fails on any warning: fix the finding, or suppress it at the line with a comment saying why. Do not add a baseline, weaken validation or skip tests to make the check pass.
 
