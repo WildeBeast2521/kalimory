@@ -4,7 +4,7 @@ Your workouts live only on your phone. If the phone is lost or the app is remove
 
 ## Full backup (JSON)
 
-Settings › Your data › Back up now asks where to save and writes a file with everything you recorded: exercises, groups, programs, intervals, To Dos, body weights and history. Settings shows when you last made one. App settings such as the theme, sounds and What I own are not included.
+Settings › Your data › Back up now asks where to save and writes a file with everything you recorded: exercises, groups, programs, intervals, To Dos, body weights and history. Settings shows when you last made one. Your settings are in it too, such as the theme, sounds and What I own, and restoring puts them back. The automatic backup folder is not: choose it again on a new phone. A backup made before settings were included leaves your current ones as they are.
 
 A full backup also keeps warm-up marks and effort ratings, the muscles you chose for your own exercises, each exercise's share of body weight, each program's place in the rotation, and To Dos with several items. A backup made by version 1.5.0 can only be restored by 1.5.0 or later; older versions refuse it rather than lose data.
 
@@ -13,6 +13,18 @@ A full backup also keeps warm-up marks and effort ratings, the muscles you chose
 Settings › Your data › Full backup › Automatic backup is off until you turn it on. Choose a folder once; about once a day, when Android allows, the app saves a full backup there and checks it can be read back. It keeps the newest 7 files, named kalimory_auto_ and the time (UTC), and never touches other files in the folder, so your own backups stay. The screen shows the folder and tells you when it is gone or a backup failed; choose it again to continue. Turning it off releases the folder. The files are not encrypted, and a folder that another app syncs copies them wherever that app sends them. Restore one with Restore backup like any other full backup.
 
 Settings › Your data › Full backup › Restore backup replaces all your data. After you pick the file, the app shows what it holds. The next step warns that your current data will be deleted and offers Backup & continue, which saves a copy of it first. Saving one first is recommended.
+
+## Folder sync
+
+Settings › Your data › Full backup › Folder sync keeps the training on two or more devices the same, through a folder you choose. Kalimory does not go online: use an app such as Syncthing or Nextcloud to copy the folder between devices, and pick the same folder on each.
+
+1. Turn it on and choose the folder. Finish or discard a saved workout first.
+2. On the second device, do the same. If both already have workouts, Kalimory asks before combining them.
+3. Kalimory checks the folder when you open it and after you change something. Check for changes looks again. A change that would delete something a saved workout needs waits until you finish or discard it.
+
+What you train, add, edit or delete travels both ways. If both devices changed the same thing, the later change is kept and Backup lists it for you to check. Training settings such as the weekly goal, rest and What I own are shared; language, theme and sounds stay on each device.
+
+Before synced changes replace anything, the app keeps a safety copy, listed under Safety copies. Restoring one, or any backup, turns sync off; turn it on again to rejoin. The files in the folder are not encrypted.
 
 ## CSV files
 

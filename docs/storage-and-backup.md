@@ -2,7 +2,7 @@
 
 How Kalimory keeps data and moves it in and out, for anyone changing code that touches it. The user-facing
 version is the wiki page "Backups and your data". Nothing here sends data anywhere: there is no network access,
-and every file moves through the Storage Access Framework or a share sheet that the person starts, or into the one folder the person chose for automatic backups.
+and every file moves through the Storage Access Framework or a share sheet that the person starts, or into the folders the person chose for automatic backups and folder sync.
 
 ## What is stored
 
@@ -10,8 +10,10 @@ and every file moves through the Storage Access Framework or a share sheet that 
   kept in two places: the original per-set records, and the newer workout model (sessions, exercises and sets).
   Both are read together, so a person sees one history. Migrations only add; they never drop a row, and a
   committed schema file is never edited.
-- **Settings** live in SharedPreferences, not in the database. They are **not** part of a backup: restoring on a
-  new phone starts with default settings. The Backup screen says so.
+- **Settings** live in SharedPreferences, not in the database. A full or automatic backup carries them
+  (`BackupSettings`), and restoring applies the ones the file holds. What belongs to one phone stays out: the
+  backup folder and dates, one-time prompts, dismissals, unfinished workouts and widget contents. A recovery file
+  holds only the database.
 - **The widget** keeps its own copy of the To Do names and the rotation in SharedPreferences, so it never opens the database.
 - **Crash reports** are kept on the phone and offered for sharing on the next launch. They are left out of
   Android's own backup and are never sent automatically.
@@ -36,6 +38,29 @@ The JSON backup has a version number. The current version is `BackupService.CURR
 app still reads is `MIN_VERSION`. A backup that carries data an older app version cannot hold (for example
 warm-up marks and effort ratings) is refused by that older version rather than silently losing the data.
 
+## Folder sync
+
+Off until the person turns it on and picks a folder. Kalimory only reads and writes files in it; whatever
+moves the folder between devices (Nextcloud, Syncthing, a cable) is another app's job.
+
+- **Files.** Each device writes only its own `kalimory_sync_<device>_<number>.json` and keeps its newest 3.
+  A file is a full backup with a `sync` header: format, device, number, time, what it has seen, a hash of the
+  body, and what was deleted or renamed. A damaged or half-copied file is skipped; a newer format pauses sync
+  until the app is updated.
+- **Merge** (`SyncMerge.kt`). Three-way, against the version both devices had last. A change on one side wins
+  over no change; when both changed the same field, the later one is kept and the item is listed in Backup.
+  Items used by something new on the other side are brought back instead of deleted.
+- **Ids.** Before a device first writes to the folder, its rows are renumbered into a range of its own, so
+  one id means one item everywhere. This waits until no unfinished workout is saved, because those name items
+  by id. Later changes wait too if they would delete something a saved workout names. Database counters are also moved on by a random step, so two devices never hand out the same id.
+- **Settings** shared between devices are the training ones (`SHARED_SETTINGS` in `SyncRows.kt`). Language,
+  look, sounds and screen settings stay per device.
+- **Safety.** Synced data is validated like a backup and applied in one transaction, only if the data has not
+  changed meanwhile, never during a workout or an editor, and after a safety copy (one a day, newest 7, plus
+  the two sides of the first combination). Restoring anything turns sync off first, so restored data is never
+  taken for deletions.
+- Sync state and safety copies are private to the app and left out of Android's backup and phone transfer.
+
 ## Rules for changing any of this
 
 1. **Round trip.** Anything the app writes it must read back. A value the app can save must be accepted on
@@ -51,7 +76,8 @@ warm-up marks and effort ratings) is refused by that older version rather than s
    on. Restore itself is not blocked; keep the warning and the offer.
 5. **Additive formats.** A new field is optional on read, so older files still load. A change that older app
    versions cannot hold bumps the backup version and is listed under **Changed** or **Fixed** in the changelog,
-   because it breaks what a user may have.
+   because it breaks what a user may have. `settings` is the exception: it was added within version 17, because a
+   version that ignores it still restores all the data.
 6. **No private material in tests.** Fixtures use made-up data. Never commit a real backup or export.
 
 ## Where the code is
@@ -59,6 +85,7 @@ warm-up marks and effort ratings) is refused by that older version rather than s
 - `viewmodel/BackupService.kt`: building, validating and restoring the JSON backup.
 - `data/BackupDao.kt`: the database snapshot and the row counts the restore preview shows.
 - `data/RecoveryRestore.kt`: the recovery screen's export and restore.
+- `data/sync/`: folder sync; `SyncEngine.kt` is the entry point.
 - `viewmodel/CsvTransfer.kt` and `viewmodel/ForeignWorkoutCsv.kt`: CSV files, and the Strong, Hevy and FitNotes imports.
 - `viewmodel/CommunityShare.kt` and `viewmodel/CommunityShareImporter.kt`: shared files.
 - `app/src/test` and `app/src/androidTest`: backup, CSV and share round-trip tests; run them with

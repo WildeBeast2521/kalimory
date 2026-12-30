@@ -10,15 +10,21 @@ from which Kalimory was forked; their version numbers are the original app's, no
 
 ## [Unreleased]
 
+### Added
+
+- Folder sync keeps the training on your devices the same through a folder you choose, without the app going online. ([#497](https://github.com/WildeBeast2521/kalimory/pull/497))
+
 ### Changed
 
 - Workouts go on to the next exercise by themselves; only timed sets can wait for Start. ([#489](https://github.com/WildeBeast2521/kalimory/pull/489))
 - With Tap counting, the count starts at 0 instead of the target. ([#489](https://github.com/WildeBeast2521/kalimory/pull/489))
 - CSV import reads more Strong files, and keeps the set notes of other apps. ([#489](https://github.com/WildeBeast2521/kalimory/pull/489))
 - Changing the type or sides of an exercise with saved sets now asks first. ([#491](https://github.com/WildeBeast2521/kalimory/pull/491))
+- Full backups now include your settings, so a restored phone looks and works as before. ([#495](https://github.com/WildeBeast2521/kalimory/pull/495))
 
 ### Fixed
 
+- The weekly goal bar no longer looks full when it is empty at higher contrast. ([#496](https://github.com/WildeBeast2521/kalimory/pull/496))
 - Fixed cases where editing, saving, restoring or exporting could lose or duplicate data. ([#489](https://github.com/WildeBeast2521/kalimory/pull/489))
 - Fixed interrupted workouts being replaced without asking, and interval rounds being counted wrong. ([#489](https://github.com/WildeBeast2521/kalimory/pull/489))
 - A set done on the left alone stays on the left after a CSV export and import. ([#489](https://github.com/WildeBeast2521/kalimory/pull/489))

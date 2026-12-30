@@ -266,7 +266,8 @@ The app has no account and no network permission. A file leaves only when the pe
 | Shared programs | Adds what is new, after a preview. It never carries history |
 | Recovery file | Restores the database itself, after checking that it opens and is undamaged |
 
-- A backup holds everything except settings, and the screen says so.
+- A backup holds the data and the settings, so a restored phone looks and works as before.
+- Folder sync never interrupts: it does not change data during a workout, an editor, a dialog or a drag, asks before the first combination, and lists what both devices changed.
 - **Automatic backup** writes into a folder the person chooses about once a day and keeps the last seven. It is not
   encrypted, and the screen says so. A lost folder or a failed run is reported there.
 - A file is checked as a whole before anything is written. A bad one is refused with the reason, line by line for

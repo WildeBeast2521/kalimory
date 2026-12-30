@@ -1,5 +1,12 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import kotlinx.serialization.json.JsonObject
+import io.github.gonbei774.calisthenicsmemory.viewmodel.BackupData
+import io.github.gonbei774.calisthenicsmemory.util.syncSystemAppLanguage
+import io.github.gonbei774.calisthenicsmemory.data.LanguagePreferences
+import android.content.Context
+import android.app.Activity
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalAlertDialog
 import android.util.Log
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -35,6 +42,7 @@ import androidx.compose.ui.res.stringResource
 import io.github.gonbei774.calisthenicsmemory.ui.UiMessage
 import io.github.gonbei774.calisthenicsmemory.R
 import io.github.gonbei774.calisthenicsmemory.data.AutoBackup
+import io.github.gonbei774.calisthenicsmemory.data.sync.FolderSyncController
 import io.github.gonbei774.calisthenicsmemory.data.AutoBackupResult
 import io.github.gonbei774.calisthenicsmemory.data.BackupPreferences
 import io.github.gonbei774.calisthenicsmemory.ui.components.common.SettingSwitchRow
@@ -57,6 +65,7 @@ fun BackupScreen(
     /** Opened from "Back up now": asks where to save straight away. */
     exportNow: Boolean = false,
     onExportStarted: () -> Unit = {},
+    profileSyncSection: (@Composable (onRestore: (Uri) -> Unit) -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -96,8 +105,8 @@ fun BackupScreen(
                 viewModel.showSnackbar(UiMessage.ErrorOccurred)
                 return@rememberLauncherForActivityResult
             }
-            autoFolder?.takeIf { it != uri.toString() }?.let { old ->
-                runCatching { context.contentResolver.releasePersistableUriPermission(old.toUri(), Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION) }
+            autoFolder?.toUri()?.takeIf { it != uri && !FolderSyncController.usesFolder(context, it) }?.let { old ->
+                runCatching { context.contentResolver.releasePersistableUriPermission(old, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION) }
             }
             backupPrefs.setAuto(true, uri.toString())
             autoEnabled = true
@@ -108,8 +117,8 @@ fun BackupScreen(
     }
     val turnAutoOff = {
         AutoBackup.cancel(context)
-        autoFolder?.let { old ->
-            runCatching { context.contentResolver.releasePersistableUriPermission(old.toUri(), Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION) }
+        autoFolder?.toUri()?.takeUnless { FolderSyncController.usesFolder(context, it) }?.let { old ->
+            runCatching { context.contentResolver.releasePersistableUriPermission(old, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION) }
         }
         backupPrefs.setAuto(false, null)
         autoEnabled = false
@@ -211,17 +220,15 @@ fun BackupScreen(
     }
 
     // The selected URI is read exactly once.
-    val importLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.OpenDocument()
-    ) { uri: Uri? ->
-        if (uri != null) scope.launch {
+    fun preview(uri: Uri) {
+        scope.launch {
             isLoading = true
             try {
                 val fileName = withContext(Dispatchers.IO) {
                     context.contentResolver.query(uri, null, null, null, null)?.use { cursor ->
                         val nameIndex = cursor.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME)
                         if (nameIndex >= 0 && cursor.moveToFirst()) cursor.getString(nameIndex) else null
-                    } ?: "unknown.json"
+                    } ?: uri.lastPathSegment ?: "unknown.json"
                 }
                 val jsonData = withContext(Dispatchers.IO) {
                     BackupFileIo.readUtf8(
@@ -244,7 +251,7 @@ fun BackupScreen(
                             R.string.interval_list_title to backupData.intervalPrograms.size,
                             R.string.todo_title to backupData.todoTasks.size,
                             R.string.body_weight_title to backupData.bodyWeights.size,
-                        )
+                        ) + listOfNotNull(viewModel.settingsCount(backupData).takeIf { it > 0 }?.let { R.string.settings to it })
                         showDataPreview = true
                     }
                     is BackupResult.Failure -> viewModel.showSnackbar(UiMessage.ImportError(parsed.userText(context)))
@@ -260,6 +267,10 @@ fun BackupScreen(
                 isLoading = false
             }
         }
+    }
+
+    val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) preview(uri)
     }
 
     val topBarScroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
@@ -328,6 +339,8 @@ fun BackupScreen(
                 }
             }
 
+            if (profileSyncSection != null) item { profileSyncSection { if (!isLoading) preview(it) } }
+
             // Raw database restore, for recovery files the app exports when it cannot open its data.
             item {
                 Column(modifier = Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -364,7 +377,7 @@ fun BackupScreen(
 
     // Step 1: show what the file holds.
     if (showDataPreview) {
-        AlertDialog(
+        KalAlertDialog(
             onDismissRequest = {
                 showDataPreview = false
                 viewModel.pendingBackupImport = null
@@ -533,7 +546,7 @@ fun BackupScreen(
     // Step 2: the import warning.
     // Without a file (the app was closed meanwhile) there is nothing to confirm.
     if (showImportWarning && viewModel.pendingBackupImport != null) {
-        AlertDialog(
+        KalAlertDialog(
             onDismissRequest = {
                 showImportWarning = false
                 viewModel.pendingBackupImport = null
@@ -579,6 +592,7 @@ fun BackupScreen(
                                             viewModel.showSnackbar(UiMessage.ImportComplete(summary.groups, summary.exercises, summary.sets))
                                             showImportWarning = false
                                             viewModel.pendingBackupImport = null
+                                            if (viewModel.settingsCount(backupData) > 0) applyRestoredSettings(context, backupData)
                                         }
                                         is BackupResult.Failure -> {
                                             viewModel.showSnackbar(UiMessage.ImportError(result.userText(context)))
@@ -603,6 +617,15 @@ fun BackupScreen(
         )
     }
 
+}
+
+/** Shows restored settings: the activity reads most of them once. */
+private fun applyRestoredSettings(context: Context, backupData: BackupData) {
+    // Android 13+ keeps its own app language, which would win at the next start.
+    if ((backupData.settings as? JsonObject)?.containsKey("language") == true) {
+        syncSystemAppLanguage(context, LanguagePreferences(context).getLanguage())
+    }
+    (context as? Activity)?.recreate()
 }
 
 /** The last backup time in the user's locale and time zone, for example "Sep 28, 2026, 9:57 PM". */

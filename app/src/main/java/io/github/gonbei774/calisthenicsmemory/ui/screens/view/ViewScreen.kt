@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens.view
 
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.BlockFolderSyncWhile
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -165,6 +166,7 @@ fun ViewScreen(
 
     var showDeleteDialog by remember { mutableStateOf<SessionInfo?>(null) }
     var editingWorkout by rememberSaveable(stateSaver = jsonSaver()) { mutableStateOf<WorkoutRef?>(null) }
+    BlockFolderSyncWhile { editingWorkout != null }
     var showIntervalDeleteDialog by remember { mutableStateOf<RecordItem.Interval?>(null) }
     // The record being edited, by store and id, so the dialog and what was typed in it survive a recreation.
     var editedInterval by rememberSaveable { mutableStateOf<String?>(null) }

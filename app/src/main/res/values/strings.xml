@@ -290,7 +290,7 @@
     <string name="csv_import_errors">Errors (%d)</string>
     <!-- Settings Screen Sections -->
     <string name="section_full_backup">Full backup</string>
-    <string name="section_full_backup_description">Save and restore your exercises, records, programs, intervals and to-dos as a JSON file. Settings are not included. Use when changing devices.</string>
+    <string name="section_full_backup_description">Save and restore your exercises, records, programs, intervals and to-dos as a JSON file. Use when changing devices.</string>
     <string name="section_partial_data_management">CSV files</string>
     <string name="section_partial_data_management_description">For data exchange with other apps and spreadsheets.\nExport and import groups, exercises, and records individually via CSV.</string>
     <!-- Favourites -->
@@ -1375,4 +1375,26 @@
         <item quantity="one">%d saved set will be read with the new type and sides.</item>
         <item quantity="other">%d saved sets will be read with the new type and sides.</item>
     </plurals>
+    <string name="folder_sync_title">Folder sync</string>
+    <string name="folder_sync_description">Keep training data in sync through a shared folder.</string>
+    <string name="folder_sync_choose_folder">Choose sync folder</string>
+    <string name="folder_sync_check_now">Check for changes</string>
+    <string name="folder_sync_restored">Restoring a backup turned off folder sync.</string>
+    <string name="folder_sync_combine_title">Combine training data?</string>
+    <string name="folder_sync_combine_message">Workouts on this device: %1$d. Workouts in the folder: %2$d. Combine training data to start syncing.</string>
+    <string name="folder_sync_combine">Combine</string>
+    <string name="folder_sync_applied">Training changes synced.</string>
+    <string name="folder_sync_waiting">Waiting for files from another device.</string>
+    <string name="folder_sync_update_this">Update Kalimory on this device to resume sync.</string>
+    <string name="folder_sync_update_other">Update Kalimory on the other device to resume sync.</string>
+    <string name="folder_sync_lost">The sync folder is unavailable. Choose it again in Backup.</string>
+    <string name="folder_sync_failed">Folder sync failed. Check the shared folder and try again.</string>
+    <string name="sync_saved_workout">Finish or discard your saved workout so sync can go on.</string>
+    <string name="sync_combine_no_workouts">The folder already has training data. Combine it with this device’s to start syncing.</string>
+    <string name="sync_clashes_title">Changed on both devices</string>
+    <string name="sync_clashes_message">The later change was kept. Check these:</string>
+    <string name="sync_safety_title">Safety copies</string>
+    <string name="sync_safety_description">Your data from before synced changes arrived. Restoring one turns sync off.</string>
+    <string name="sync_safety_here">%s, this device before combining</string>
+    <string name="sync_safety_folder">%s, the folder before combining</string>
 </resources>

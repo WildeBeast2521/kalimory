@@ -1,5 +1,10 @@
 package io.github.gonbei774.calisthenicsmemory
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import io.github.gonbei774.calisthenicsmemory.data.ThemePreferences
+import io.github.gonbei774.calisthenicsmemory.ui.screens.SyncHistorySection
+import io.github.gonbei774.calisthenicsmemory.data.sync.SyncEngine
 import io.github.gonbei774.calisthenicsmemory.ui.navigation.forgetsWorkoutOrigin
 import androidx.compose.foundation.background
 import kotlinx.coroutines.launch
@@ -131,6 +136,12 @@ import kotlinx.coroutines.withContext
 import io.github.gonbei774.calisthenicsmemory.ui.screens.CsvDataManagementScreen
 import io.github.gonbei774.calisthenicsmemory.ui.screens.ShareHubScreen
 import io.github.gonbei774.calisthenicsmemory.viewmodel.TrainingViewModel
+import io.github.gonbei774.calisthenicsmemory.data.sync.FolderSync
+import io.github.gonbei774.calisthenicsmemory.data.sync.FolderSyncViewModel
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.FolderSyncApplyGuard
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.LocalFolderSyncApplyGuard
+import io.github.gonbei774.calisthenicsmemory.ui.screens.FolderSyncEffects
+import io.github.gonbei774.calisthenicsmemory.ui.screens.FolderSyncSection
 
 @Composable
 fun CalisthenicsMemoryApp(
@@ -141,7 +152,30 @@ fun CalisthenicsMemoryApp(
     launchRequest: LaunchRequest? = null,
     onLaunchHandled: () -> Unit = {},
     firstDayOfWeek: DayOfWeek? = null,
-    onFirstDayOfWeekChange: (DayOfWeek?) -> Unit = {}
+    onFirstDayOfWeekChange: (DayOfWeek?) -> Unit = {},
+    // The feature becomes available when the sync engine is supplied.
+    folderSync: FolderSync? = null,
+) {
+    val syncApplyGuard = remember(folderSync) { folderSync?.let { FolderSyncApplyGuard() } }
+    CompositionLocalProvider(LocalFolderSyncApplyGuard provides syncApplyGuard) {
+        AppContent(
+            currentTheme, onThemeChange, dynamicColor, onDynamicColorChange, launchRequest,
+            onLaunchHandled, firstDayOfWeek, onFirstDayOfWeekChange, folderSync,
+        )
+    }
+}
+
+@Composable
+private fun AppContent(
+    currentTheme: AppTheme,
+    onThemeChange: (AppTheme) -> Unit,
+    dynamicColor: Boolean,
+    onDynamicColorChange: (Boolean) -> Unit,
+    launchRequest: LaunchRequest?,
+    onLaunchHandled: () -> Unit,
+    firstDayOfWeek: DayOfWeek?,
+    onFirstDayOfWeekChange: (DayOfWeek?) -> Unit,
+    folderSync: FolderSync?,
 ) {
     val viewModel: TrainingViewModel = viewModel()
     val context = LocalContext.current
@@ -156,9 +190,34 @@ fun CalisthenicsMemoryApp(
     // Set by an exercise's own Edit so the list opens that exercise's editor.
     var editExerciseId by rememberSaveable { mutableStateOf<Long?>(null) }
     val snackbarHostState = remember { SnackbarHostState() }
+    val appScope = rememberCoroutineScope()
+    val syncController = if (folderSync == null) null else {
+        val syncViewModel: FolderSyncViewModel = viewModel()
+        remember(syncViewModel, folderSync) { syncViewModel.controllerFor(folderSync) }
+    }
+    val syncApplyGuard = LocalFolderSyncApplyGuard.current
+    // Synced data brings shared settings with it, which are otherwise read once.
+    if (folderSync is SyncEngine) {
+        val applied by folderSync.applied.collectAsState()
+        LaunchedEffect(applied) {
+            if (applied > 0) {
+                viewModel.reloadSettings()
+                onFirstDayOfWeekChange(ThemePreferences(context).getFirstDayOfWeek())
+            }
+        }
+    }
+    if (syncController != null && syncApplyGuard != null) {
+        FolderSyncEffects(syncController, snackbarHostState) {
+            !syncApplyGuard.isBlocked && when (currentScreen) {
+                is Screen.Workout, is Screen.ProgramExecution, is Screen.IntervalExecution,
+                is Screen.ProgramEdit, is Screen.IntervalEdit, is Screen.Record,
+                Screen.Create, Screen.BodyWeight, Screen.RestTimer -> false
+                else -> true
+            }
+        }
+    }
 
     // After a live workout is saved, its summary opens on top of wherever the workout returned.
-    val appScope = rememberCoroutineScope()
     var backupNow by rememberSaveable { mutableStateOf(false) }
     var summaryReturn by rememberSaveable(stateSaver = ScreenSaver) { mutableStateOf<Screen>(Screen.Home) }
     val finishedWorkout by viewModel.finishedWorkout.collectAsState()
@@ -753,6 +812,14 @@ fun CalisthenicsMemoryApp(
                             viewModel = viewModel,
                             exportNow = backupNow,
                             onExportStarted = { backupNow = false },
+                            profileSyncSection = if (syncController == null) null else {
+                                { onRestore ->
+                                    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                                        FolderSyncSection(syncController, appScope)
+                                        if (folderSync is SyncEngine) SyncHistorySection(folderSync, onRestore)
+                                    }
+                                }
+                            },
                             onNavigateBack = { currentScreen = Screen.Settings }
                         )
                     }

@@ -1,5 +1,7 @@
 package io.github.gonbei774.calisthenicsmemory.ui.screens
 
+import io.github.gonbei774.calisthenicsmemory.data.sync.KalimorySync
+import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalAlertDialog
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalDestructiveButton
 
 import io.github.gonbei774.calisthenicsmemory.ui.design.component.KalOutlinedButton
@@ -12,7 +14,6 @@ import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -70,7 +71,7 @@ fun RecoveryRestoreButton(modifier: Modifier = Modifier) {
     KalOutlinedButton(stringResource(R.string.recovery_restore_button), { confirming = true }, modifier = modifier.fillMaxWidth())
 
     if (confirming) {
-        AlertDialog(
+        KalAlertDialog(
             onDismissRequest = { confirming = false },
             title = { Text(stringResource(R.string.recovery_restore_title)) },
             text = { Text(stringResource(R.string.recovery_restore_message)) },
@@ -85,12 +86,12 @@ fun RecoveryRestoreButton(modifier: Modifier = Modifier) {
     }
 
     when (val result = outcome) {
-        is RestoreOutcome.Refused -> AlertDialog(
+        is RestoreOutcome.Refused -> KalAlertDialog(
             onDismissRequest = { outcome = null },
             text = { Text(result.message) },
             confirmButton = { KalButton(stringResource(R.string.ok), { outcome = null }) },
         )
-        is RestoreOutcome.Restart -> AlertDialog(
+        is RestoreOutcome.Restart -> KalAlertDialog(
             onDismissRequest = {},
             text = { Text(result.message ?: stringResource(R.string.recovery_restore_done)) },
             confirmButton = { KalButton(stringResource(R.string.ok), { restartApp(context) }) },
@@ -134,6 +135,8 @@ private suspend fun restore(context: Context, uri: Uri, messages: RestoreMessage
                 // From here the open database is closed, so the app restarts whatever happens.
                 // A running automatic backup must not read the database while it is closed; the restart schedules it again.
                 AutoBackup.cancel(context)
+                // Before the database closes, so no running sync can open it again.
+                KalimorySync.engine(context).turnOffForRestore()
                 AppDatabase.closeForRestore()
                 val stamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"))
                 try {

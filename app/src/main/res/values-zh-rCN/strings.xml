@@ -246,7 +246,7 @@
     <string name="csv_import_errors">错误（%d）</string>
     <!-- Settings Screen Sections -->
     <string name="section_full_backup">完整备份</string>
-    <string name="section_full_backup_description">将动作、记录、计划、间歇训练和待办保存到 JSON 文件并可恢复。不包含设置。适合更换设备时使用。</string>
+    <string name="section_full_backup_description">将动作、记录、计划、间歇训练和待办保存到 JSON 文件并可恢复。适合更换设备时使用。</string>
     <string name="section_partial_data_management">CSV 文件</string>
     <string name="section_partial_data_management_description">用于与其他应用和电子表格交换数据。\n通过CSV单独导出和导入分组、动作和记录。</string>
     <!-- Legacy key for compatibility -->
@@ -1333,4 +1333,26 @@
     <plurals name="exercise_reread_message">
         <item quantity="other">已保存的 %d 组将按新的类型和单双侧读取。</item>
     </plurals>
+    <string name="folder_sync_title">文件夹同步</string>
+    <string name="folder_sync_description">通过共享文件夹同步训练数据。</string>
+    <string name="folder_sync_choose_folder">选择同步文件夹</string>
+    <string name="folder_sync_check_now">检查更改</string>
+    <string name="folder_sync_restored">还原备份后，文件夹同步已关闭。</string>
+    <string name="folder_sync_combine_title">合并训练数据？</string>
+    <string name="folder_sync_combine_message">此设备上的训练次数：%1$d。文件夹中的训练次数：%2$d。合并训练数据即可开始同步。</string>
+    <string name="folder_sync_combine">合并</string>
+    <string name="folder_sync_applied">训练数据的更改已同步。</string>
+    <string name="folder_sync_waiting">正在等待另一台设备的文件。</string>
+    <string name="folder_sync_update_this">更新此设备上的 Kalimory 以恢复同步。</string>
+    <string name="folder_sync_update_other">更新另一台设备上的 Kalimory 以恢复同步。</string>
+    <string name="folder_sync_lost">同步文件夹不可用。请在备份页面重新选择。</string>
+    <string name="folder_sync_failed">文件夹同步失败。请检查共享文件夹后重试。</string>
+    <string name="sync_saved_workout">请完成或放弃已保存的训练，同步才能继续。</string>
+    <string name="sync_combine_no_workouts">文件夹中已有训练数据。将其与本设备的数据合并即可开始同步。</string>
+    <string name="sync_clashes_title">两台设备都改过的项目</string>
+    <string name="sync_clashes_message">已保留较新的更改。请检查：</string>
+    <string name="sync_safety_title">安全副本</string>
+    <string name="sync_safety_description">同步更改到达之前的数据。还原任一副本会关闭同步。</string>
+    <string name="sync_safety_here">%s，合并前的本设备</string>
+    <string name="sync_safety_folder">%s，合并前的文件夹</string>
 </resources>

@@ -1,5 +1,6 @@
 package io.github.gonbei774.calisthenicsmemory.viewmodel
 
+import io.github.gonbei774.calisthenicsmemory.data.sync.KalimorySync
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -92,7 +93,8 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
     private val intervalProgramDao = database.intervalProgramDao()
     private val intervalProgramExerciseDao = database.intervalProgramExerciseDao()
     private val intervalRecordDao = database.intervalRecordDao()
-    private val backupService = BackupService(database.backupDao())
+    private val backupSettings = BackupSettings(application)
+    private val backupService = BackupService(database.backupDao(), settings = backupSettings)
     private val progressionPrefs = ProgressionPreferences(application)
     private val equipmentPrefs = EquipmentPreferences(application)
 
@@ -405,11 +407,27 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
     /** Atomically replace all backup tables with an already parsed payload. */
     suspend fun importData(backupData: BackupData): BackupResult<BackupSummary> =
         withContext(Dispatchers.IO) {
+            // Before anything is replaced, so restored data is never taken for deletions.
+            KalimorySync.engine(getApplication()).turnOffForRestore()
             backupService.restore(backupData).also {
                 // Restored exercises may name groups the backup lacks; give them rows so they are listed.
-                if (it is BackupResult.Success) restoreMissingGroups(database)
+                if (it is BackupResult.Success) {
+                    restoreMissingGroups(database)
+                    reloadSettings()
+                }
             }
         }
+
+    /** How many settings a restore of [backupData] would apply. */
+    fun settingsCount(backupData: BackupData): Int = backupSettings.count(backupData.settings)
+
+    /** The settings held here are read once, so a restore has to read them again. */
+    fun reloadSettings() {
+        _ownedEquipment.value = equipmentPrefs.owned()
+        _weeklyGoal.value = progressionPrefs.weeklyGoal()
+        _showSuggestions.value = progressionPrefs.showSuggestions()
+        _unfollowedChains.value = progressionPrefs.unfollowedChains()
+    }
 
     // ========================================
     // CSV export and import (CsvTransfer).
@@ -461,7 +479,7 @@ class TrainingViewModel(application: Application) : AndroidViewModel(application
     fun restoreTodoTasks(tasks: List<TodoTask>) = todoMutations.restoreTodoTasks(tasks)
     fun updateTodoRepeatDays(taskIds: Collection<Long>, repeat: TodoRepeat) = todoMutations.updateTodoRepeatDays(taskIds, repeat)
     fun updateTodoTask(taskId: Long, referenceId: Long, repeat: TodoRepeat) = todoMutations.updateTodoTask(taskId, referenceId, repeat)
-    fun reorderTodoTasks(taskIds: List<Long>) = todoMutations.reorderTodoTasks(taskIds)
+    fun reorderTodoTasks(taskIds: List<Long>): kotlinx.coroutines.Job = todoMutations.reorderTodoTasks(taskIds)
     fun reorderTodoTasks(fromIndex: Int, toIndex: Int) = todoMutations.reorderTodoTasks(fromIndex, toIndex)
 
     /** Plans a program on the given weekdays or cycle days through its To Do entry. */

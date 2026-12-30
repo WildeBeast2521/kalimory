@@ -250,7 +250,7 @@
     <string name="csv_import_errors">Errores (%d)</string>
     <!-- Settings Screen Sections -->
     <string name="section_full_backup">Copia de seguridad completa</string>
-    <string name="section_full_backup_description">Guarda y restaura tus ejercicios, registros, programas, intervalos y tareas en un archivo JSON. No incluye los ajustes. Útil al cambiar de dispositivo.</string>
+    <string name="section_full_backup_description">Guarda y restaura tus ejercicios, registros, programas, intervalos y tareas en un archivo JSON. Útil al cambiar de dispositivo.</string>
     <string name="section_partial_data_management">Archivos CSV</string>
     <string name="section_partial_data_management_description">Para el intercambio de datos con otras aplicaciones y hojas de cálculo.\nExporta e importa grupos, ejercicios y registros individualmente mediante CSV.</string>
     <!-- Legacy key for compatibility -->
@@ -1412,4 +1412,26 @@
         <item quantity="many">%d de series guardadas se leerán con el nuevo tipo y los nuevos lados.</item>
         <item quantity="other">%d series guardadas se leerán con el nuevo tipo y los nuevos lados.</item>
     </plurals>
+    <string name="folder_sync_title">Sincronización de carpeta</string>
+    <string name="folder_sync_description">Sincroniza los datos de entrenamiento mediante una carpeta compartida.</string>
+    <string name="folder_sync_choose_folder">Elegir carpeta de sincronización</string>
+    <string name="folder_sync_check_now">Buscar cambios</string>
+    <string name="folder_sync_restored">La restauración de una copia de seguridad desactivó la sincronización de carpeta.</string>
+    <string name="folder_sync_combine_title">¿Combinar los datos de entrenamiento?</string>
+    <string name="folder_sync_combine_message">Sesiones en este dispositivo: %1$d. Sesiones en la carpeta: %2$d. Combina los datos de entrenamiento para comenzar a sincronizar.</string>
+    <string name="folder_sync_combine">Combinar</string>
+    <string name="folder_sync_applied">Se sincronizaron los cambios de entrenamiento.</string>
+    <string name="folder_sync_waiting">Esperando archivos de otro dispositivo.</string>
+    <string name="folder_sync_update_this">Actualiza Kalimory en este dispositivo para reanudar la sincronización.</string>
+    <string name="folder_sync_update_other">Actualiza Kalimory en el otro dispositivo para reanudar la sincronización.</string>
+    <string name="folder_sync_lost">La carpeta de sincronización no está disponible. Vuelve a elegirla en Copia de seguridad.</string>
+    <string name="folder_sync_failed">No se pudo sincronizar la carpeta. Revisa la carpeta compartida e inténtalo de nuevo.</string>
+    <string name="sync_saved_workout">Termina o descarta el entrenamiento guardado para que la sincronización pueda continuar.</string>
+    <string name="sync_combine_no_workouts">La carpeta ya tiene datos de entrenamiento. Combínalos con los de este dispositivo para empezar a sincronizar.</string>
+    <string name="sync_clashes_title">Cambiado en ambos dispositivos</string>
+    <string name="sync_clashes_message">Se conservó el cambio posterior. Revisa estos:</string>
+    <string name="sync_safety_title">Copias de seguridad previas</string>
+    <string name="sync_safety_description">Tus datos de antes de que llegaran cambios sincronizados. Restaurar una desactiva la sincronización.</string>
+    <string name="sync_safety_here">%s, este dispositivo antes de combinar</string>
+    <string name="sync_safety_folder">%s, la carpeta antes de combinar</string>
 </resources>

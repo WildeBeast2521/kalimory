@@ -289,7 +289,7 @@
     <string name="csv_import_errors">خطاها (%d)</string>
     <!-- Settings Screen Sections -->
     <string name="section_full_backup">پشتیبان کامل</string>
-    <string name="section_full_backup_description">حرکت‌ها، سوابق، برنامه‌ها، اینتروال‌ها و فهرست کارها را در یک فایل JSON ذخیره و بازیابی کنید. تنظیمات در آن نیست. هنگام عوض کردن گوشی به کار می‌آید.</string>
+    <string name="section_full_backup_description">حرکت‌ها، سوابق، برنامه‌ها، اینتروال‌ها و فهرست کارها را در یک فایل JSON ذخیره و بازیابی کنید. هنگام عوض کردن گوشی به کار می‌آید.</string>
     <string name="section_partial_data_management">فایل‌های CSV</string>
     <string name="section_partial_data_management_description">برای تبادل داده با برنامه‌های دیگر و صفحه‌گسترده‌ها.\nگروه‌ها، حرکت‌ها و سوابق را جداگانه با CSV وارد کنید یا از آن‌ها خروجی بگیرید.</string>
     <!-- Favourites -->
@@ -1373,4 +1373,26 @@
         <item quantity="one">%d ست ذخیره‌شده با نوع و سمت‌های جدید خوانده می‌شود.</item>
         <item quantity="other">%d ست ذخیره‌شده با نوع و سمت‌های جدید خوانده می‌شوند.</item>
     </plurals>
+    <string name="folder_sync_title">همگام‌سازی پوشه</string>
+    <string name="folder_sync_description">داده‌های تمرین را از طریق یک پوشهٔ مشترک همگام کنید.</string>
+    <string name="folder_sync_choose_folder">انتخاب پوشهٔ همگام‌سازی</string>
+    <string name="folder_sync_check_now">بررسی تغییرات</string>
+    <string name="folder_sync_restored">بازیابی نسخهٔ پشتیبان، همگام‌سازی پوشه را خاموش کرد.</string>
+    <string name="folder_sync_combine_title">داده‌های تمرین ادغام شوند؟</string>
+    <string name="folder_sync_combine_message">جلسه‌های تمرین روی این دستگاه: %1$d. جلسه‌های تمرین در پوشه: %2$d. برای شروع همگام‌سازی، داده‌های تمرین را ادغام کنید.</string>
+    <string name="folder_sync_combine">ادغام</string>
+    <string name="folder_sync_applied">تغییرات تمرین همگام شد.</string>
+    <string name="folder_sync_waiting">در انتظار فایل‌های دستگاهی دیگر.</string>
+    <string name="folder_sync_update_this">برای ادامهٔ همگام‌سازی، Kalimory را روی این دستگاه به‌روز کنید.</string>
+    <string name="folder_sync_update_other">برای ادامهٔ همگام‌سازی، Kalimory را روی دستگاه دیگر به‌روز کنید.</string>
+    <string name="folder_sync_lost">پوشهٔ همگام‌سازی در دسترس نیست. آن را دوباره در بخش پشتیبان‌گیری انتخاب کنید.</string>
+    <string name="folder_sync_failed">همگام‌سازی پوشه انجام نشد. پوشهٔ مشترک را بررسی کنید و دوباره تلاش کنید.</string>
+    <string name="sync_saved_workout">برای ادامهٔ همگام‌سازی، تمرین ذخیره‌شده را تمام یا رها کنید.</string>
+    <string name="sync_combine_no_workouts">پوشه از قبل داده‌های تمرین دارد. برای شروع همگام‌سازی، آن‌ها را با داده‌های این دستگاه ادغام کنید.</string>
+    <string name="sync_clashes_title">تغییریافته در هر دو دستگاه</string>
+    <string name="sync_clashes_message">تغییر دیرتر نگه داشته شد. این‌ها را بررسی کنید:</string>
+    <string name="sync_safety_title">نسخه‌های ایمنی</string>
+    <string name="sync_safety_description">داده‌های شما پیش از رسیدن تغییرات همگام‌شده. بازیابی هر کدام همگام‌سازی را خاموش می‌کند.</string>
+    <string name="sync_safety_here">%s، این دستگاه پیش از ادغام</string>
+    <string name="sync_safety_folder">%s، پوشه پیش از ادغام</string>
 </resources>

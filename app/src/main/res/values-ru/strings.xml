@@ -537,7 +537,7 @@
     <string name="csv_import_skipped_items">Пропущено (%d)</string>
     <string name="csv_import_errors">Ошибки (%d)</string>
     <string name="section_full_backup">Полная резервная копия</string>
-    <string name="section_full_backup_description">Сохраняет и восстанавливает упражнения, записи, программы, интервалы и задачи в файле JSON. Настройки не входят. Для переноса на другое устройство.</string>
+    <string name="section_full_backup_description">Сохраняет и восстанавливает упражнения, записи, программы, интервалы и задачи в файле JSON. Для переноса на другое устройство.</string>
     <string name="section_partial_data_management">Файлы CSV</string>
     <string name="section_partial_data_management_description">Для обмена данными с другими приложениями и таблицами.\nЭкспорт и импорт групп, упражнений и записей по отдельности.</string>
     <string name="favorite">Избранное</string>
@@ -1398,4 +1398,26 @@
         <item quantity="many">%d сохранённых подходов будут читаться с новыми типом и сторонами.</item>
         <item quantity="other">%d сохранённых подходов будут читаться с новыми типом и сторонами.</item>
     </plurals>
+    <string name="folder_sync_title">Синхронизация папки</string>
+    <string name="folder_sync_description">Синхронизируйте данные тренировок через общую папку.</string>
+    <string name="folder_sync_choose_folder">Выбрать папку синхронизации</string>
+    <string name="folder_sync_check_now">Проверить изменения</string>
+    <string name="folder_sync_restored">Восстановление резервной копии отключило синхронизацию папки.</string>
+    <string name="folder_sync_combine_title">Объединить данные тренировок?</string>
+    <string name="folder_sync_combine_message">Тренировок на этом устройстве: %1$d. Тренировок в папке: %2$d. Объедините данные тренировок, чтобы начать синхронизацию.</string>
+    <string name="folder_sync_combine">Объединить</string>
+    <string name="folder_sync_applied">Изменения данных тренировок синхронизированы.</string>
+    <string name="folder_sync_waiting">Ожидание файлов с другого устройства.</string>
+    <string name="folder_sync_update_this">Обновите Kalimory на этом устройстве, чтобы возобновить синхронизацию.</string>
+    <string name="folder_sync_update_other">Обновите Kalimory на другом устройстве, чтобы возобновить синхронизацию.</string>
+    <string name="folder_sync_lost">Папка синхронизации недоступна. Выберите её заново в разделе резервного копирования.</string>
+    <string name="folder_sync_failed">Не удалось синхронизировать папку. Проверьте общую папку и повторите попытку.</string>
+    <string name="sync_saved_workout">Завершите или удалите сохранённую тренировку, чтобы синхронизация продолжилась.</string>
+    <string name="sync_combine_no_workouts">В папке уже есть данные тренировок. Объедините их с данными этого устройства, чтобы начать синхронизацию.</string>
+    <string name="sync_clashes_title">Изменено на обоих устройствах</string>
+    <string name="sync_clashes_message">Сохранено более позднее изменение. Проверьте:</string>
+    <string name="sync_safety_title">Страховочные копии</string>
+    <string name="sync_safety_description">Ваши данные до получения синхронизированных изменений. Восстановление отключает синхронизацию.</string>
+    <string name="sync_safety_here">%s, это устройство до объединения</string>
+    <string name="sync_safety_folder">%s, папка до объединения</string>
 </resources>

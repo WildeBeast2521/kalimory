@@ -3,13 +3,24 @@
    Android 12+ cloud backup and device-to-device transfer. With no <include>, all app data (the
    database and settings) is included, so moving to a new phone keeps the user's training. The
    app's own JSON backups remain the portable, user-controlled copy. Crash reports stay on the
-   phone that crashed: they leave it only when the user shares one.
+   phone that crashed: they leave it only when the user shares one. Folder sync state stays too: a second
+   phone must join the folder as itself.
 -->
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="file" path="crash-reports/" />
+        <exclude domain="sharedpref" path="folder_sync_location.xml" />
+        <exclude domain="sharedpref" path="folder_sync_state.xml" />
+        <exclude domain="file" path="sync/" />
+        <exclude domain="file" path="sync_former.json" />
+        <exclude domain="file" path="sync_safety/" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="file" path="crash-reports/" />
+        <exclude domain="sharedpref" path="folder_sync_location.xml" />
+        <exclude domain="sharedpref" path="folder_sync_state.xml" />
+        <exclude domain="file" path="sync/" />
+        <exclude domain="file" path="sync_former.json" />
+        <exclude domain="file" path="sync_safety/" />
     </device-transfer>
 </data-extraction-rules>
